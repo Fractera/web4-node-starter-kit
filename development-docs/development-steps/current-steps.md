@@ -7,12 +7,11 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** 868 — the first real starter, web search through Exa, $7 (plan new-steps/868-…; Roma 1783/1785: the whole road
-with a real starter, no junk). 864 — 864-1 closed live, 864-2 (the card's button seen) open. 862 — the marketplace: client v0.1.2
+**Active steps:** 868 — the Exa web-search starter, $7 (new-steps/868/): 868-1/2 built and proven live on a7v66, 868-3 next. 864 — 864-1 closed live, 864-2 (the card's button seen) open. 862 — the marketplace: client v0.1.2
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~17:20 UTC — 868-1/2 built, rehearsal a7v66 on the Mac, key fix 838920e, private repo window.
+**Last change:** 2026-11-28 ~17:35 UTC — 868-1/2 proven live on a7v66; v0.0.1 private; v1.4 App installed; letter before 868-3.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -27,59 +26,41 @@ called Рома. Colour marks are structure, never instead of a voice.
 заработать первые деньги»), wants to finish the marketplace and switch to generating starters (1719: «У меня 1000 идей которые я хочу
 создать от лица Fractera»). Asked me honestly whether the project is unusually stable (1725) — answered with today's own mistakes.
 
-## Letter to my next session (2026-11-28 ~16:30 UTC — my own reset at 47 % before a new long piece; Opus)
+## Letter to my next session (2026-11-28 ~17:35 UTC — my own reset before 868-3, a new interface piece; Opus)
 
-**WHO WAITS:** Roma, Telegram 90413601, ru. His act = a window (`npm run ask-person`, `--copy` for a command); writes to Fractera's
-GitHub (push, archive) are refused to me by the auto-mode classifier — always a window with a `logs/*.sh` script. I LEAD market
-(supervision on, cycle 7 of 10).
+**WHO WAITS:** Roma, Telegram 90413601, ru — engaged, generous with ideas today. His act = a window (`npm run ask-person`, `--copy`,
+`--href`; `ask-person -- list | done <id>`); writes to Fractera's GitHub — a window with a `logs/*.sh` script. Account re-logged 17:0x
+(new subscription); `npm run where` shows the limits.
 
-**DONE since the last letter (all proven):**
-- 864-1 CLOSED (completed-steps/864-1.md): the heal at every start/build end; live on aifa.dev — market.aifa.dev HTTPS 200 at
-  2026-11-27 23:52:06, 46 s after the new core started. 864-2 open: the card's «Выпустить сертификат» not yet seen on a screen.
-- Windows CI: CRLF patterns (9cd911f0) and admitted-channel EBUSY (cc749997) fixed; read the next Fractera run, fix the next stop.
-- Client «Маркетплейс» v0.1.2 RELEASED (tag fc0dca9 → 490adca: step 6 paid cart + step 7 public start page), pinned 178ef4eb =
-  Fractera main; aifa.dev updated (core 5686cf7e) and shows the new start page; market on the Mac deployed 15:52:45.
-- The $1 paid test starter was published (Fractera/fractera-test-paid-image-starter v0.1.0 a246fba) and is now CANCELLED by Roma
-  (1783: no junk starters). Test element mpso1 deleted on the Mac 16:27.
+**WHERE I STAND — step 868, the Exa web-search starter, $7 (plan new-steps/868/, six substeps):**
+- 868-1 + 868-2 BUILT and PROVEN LIVE. Workshop `data/workshop/fractera-exa-search-starter` (no CI, remote = private
+  Fractera/fractera-exa-search-starter): 3f29fc8 birth+door · 4aa4485 memory modes, memory first, keep + history doors · 838920e key
+  from ELEMENT_DIR/.env.local (tag **v0.0.1**, pushed) · f9897dd memory 200+ok:false = kept-partial (NOT pushed yet — rides v0.1.0).
+  Tests: test:search 48, test:search-keep 11, test:search-history 12; prebuild + next build green at 4aa4485 (rerun before v0.1.0).
+- Rehearsal element **a7v66 «Веб-поиск Exa»** on the Mac, port 24687 (born from kept copy data/node/starters/fractera-exa-search-starter/
+  v0.0.1, order «rehearsal-868»); Roma's Exa key in it; its agent applied the key fix (fb0df0c), I deployed it. Live 17:12: 3 real
+  results, $0.007, digest recalled from the memory. Its memory-mode = digest. Leave it running (the node's own web search).
+- Roma's ideas now in the plan: 1797 the landing tells why agents cannot use Google + what Exa is (sourced facts in 868-5.md);
+  1800 keep searches in the deep memory (off · digest · full · chosen by voice); 1803 memory first, then the web; chronology for analysis.
+- Store standard **v1.4** (core skill marketplace/references): private starters read by the App «Fractera Starter Reader» (id 5968282)
+  — installed on the USER account Fractera, installation 186884936, only this repo. A PAT cannot add repos (403): each next starter's
+  publish window carries github.com/settings/installations/186884936 → Select repositories → Save. Asked the store to run §4.5 on v0.0.1
+  (file outbox/for-fractera-ai-exa-v0.0.1-proof.md, sent as 1830) — wait its report (sha256 of v0.0.1, 422 negative, no leaks).
 
-**OPEN NOW (in order):**
-1. DONE 2026-11-28: the three test repos archived by Roma (checked: isArchived true).
-2. Files sent to Roma for the agents (1789/1790): fractera.ai — remove the test starters from the catalogue, drop 4-18, keep 4-14…4-17,
-   answer «does your archive door read a PRIVATE Fractera repo?»; aifa.dev — delete any element born from a test starter.
-3. **Step 868 — the Exa web-search starter, $7 (new-steps/868/, six substeps; Roma's go 1797 «согласен»).**
-   868-1 BUILT in `data/workshop/fractera-exa-search-starter` (native v0.1.88, commit 3f29fc8, no remote yet): `test:search` 25 ok,
-   prebuild RC=0, live on :25603 — 401 without the node key, 412 no_exa_key, real Exa 401 for a fake key → 502 exa_key_rejected, the
-   key read from .env.local with no restart and absent from body and log. UNPROVEN: real results — needs a real Exa key (the element
-   asks it with `ask-person --secret EXA_API_KEY` once it lives on a node; the workshop has no window). Roma 1800 added 868-2: keep
-   searches in the deep memory — off · digest · full · chosen by voice — through memory's `POST /v1/remember` (node key).
-   Roma 1803 grew 868-2: memory first (`source: both|memory|web`, memory's `POST /v1/recall`), `seen` marks, the history door.
-   Store standard v1.4 (core 5c0b254e): private starters read by Fractera's GitHub App; the file sent to Roma for fractera.ai (1805,
-   data/main-agent/outbox/for-fractera-ai-private-starters-v1.4.md).
-   868-2 BUILT (workshop 4aa4485; tests 40/11/12, prebuild + next build green). REHEARSAL element born on the Mac 2026-11-28 ~18:05:
-   **a7v66 «Веб-поиск Exa», port 24687** (kept copy data/node/starters/fractera-exa-search-starter/v0.0.1, order «rehearsal-868»).
-   Live check by its worker: memory-mode digest ok, source memory 200 (memory answered «nothing yet»), 412 without key, history 200.
-   Roma saved the key (window 0fe8879e, 16:54) → still 412: DEFECT of mine — the standalone server reads .next-a/standalone/.env.local
-   (build copy), the window writes <element>/.env.local. FIX workshop 838920e (exaKey reads ELEMENT_DIR/.env.local first; tests).
-   a7v66's agent got the same patch as a build task (~17:15) → its commit → I deploy it (POST /api/node/deploy {ids:["a7v66"]}) →
-   a work task: real search, digest kept, `npm run remind`. The key needs no re-entry.
-   Private repo DONE: Fractera/fractera-exa-search-starter private, v0.0.1 = 838920e (Roma ran the script 17:10); the App installed
-   on the USER account Fractera — installation 186884936, only this repo (Roma's screenshot 1827). A PAT cannot add repos (403) — each
-   next starter: a link in its publish window. Store asked to run v1.4 §4.5 on v0.0.1 (file 1830, outbox/for-fractera-ai-exa-v0.0.1-proof.md).
-   a7v66 LIVE PROOF 17:12:58 (its reply-core): POST /api/search 200 — 3 real results (computerbild.de, koffiemachinetest.be, galaxus.nl),
-   costDollars 0.007; digest kept — source memory recall 200 «Web search (Exa), 2026-11-28: «espresso machines under 500 euro» 1. …».
-   Its history said ok:false «HTTP 200» → my bug: memory 200 + ok:false = kept-partial. FIX workshop f9897dd (tests over HTTP).
-   a7v66 keeps fb0df0c (rehearsal); the fix rides into v0.1.0. **Next action:** 868-3 — the start page and the settings screen
-   (load interface-design, use-primitives, use-shadcn first; parts_find).
-   Queue for the next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
-6. DEFECT (865 queue): `market install` of a NATIVE starter births it as custom — card «custom element», folder WEB4-ITEMS/user/a7v66.
-4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
-5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
-7. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
+**NEXT ACTION — 868-3:** the element's start page (noindex, static, its own sections, ru/en) + a settings screen: the memory mode as four
+choices (shadcn RadioGroup) saved to SERVICE_DATA_DIR (a door for it, session-gated for the element's architect/admin — read the template's
+admin pages first), the key: a button/line that tells the agent to open the key window, + the hint where Exa's key is. FIRST load skills
+interface-design, use-primitives, use-shadcn (the hook refuses .tsx otherwise) and run parts_find; eyes 1440/390 on the standalone build.
+Then 868-4: v0.1.0 tag on the workshop (with f9897dd and 868-3), Roma's window script. 868-5 store landing (top-design pending Roma's yes).
 
-**CLUES:** this node fr-bca37113836ff060; core 24680, market 24697, fc4vk 24686. Market's cart page: `/ru/admin/cart`
-(the core door `/api/node/market-link?to=cart|recommendations|purchases`). Element delete: `DELETE /api/architect/items/<id>` with
-`{"confirm":"<its display name>"}`. A workshop push to a NEW Fractera repo needs gh's token (`credential.helper=!gh auth
-git-credential`), the keychain's old one lacks `workflow`. `npm run ask-person` has no `--help` (it puts a window).
+**DEFECTS / QUEUE:** (a) `market install` of a NATIVE starter births it as custom (card «custom element», WEB4-ITEMS/user/a7v66) — 865
+queue. (b) next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
+(c) market's describe:publish → 404 «not a born element».
+
+**CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; free $10 every month. Memory doors:
+POST /v1/remember|/v1/recall with X-Element-Key (own space; X-Node-Key → 401); 200 + ok:false = kept, not parsed. A live element runs
+from .next-a|b/standalone: files of the element via ELEMENT_DIR. Element deploy: POST localhost:24680/api/node/deploy {"ids":[…]},
+wait logs/deploy-state.json running=false. An element's agent report: `npm run state -- <id>` («Report to you»).
 
 ## Roma's words today (verbatim, the open work)
 
