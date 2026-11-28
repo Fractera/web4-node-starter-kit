@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { callerOf } from "@/lib/node/caller"
 import { requireRoles } from "@/lib/auth/require-roles"
 import { listServices } from "@/lib/microservices/registry"
+import { isNativeElement } from "@/lib/a2a/element-passport"
 import power from "@/lib/web4-items/element-power.cjs"
 
 // ВЕСЬ УЗЕЛ ОДНИМ СПИСКОМ ДЛЯ ПРОДУКТОВОГО КВИЗА (шаг 563-4). Квиз элемента прежде чем планировать читает узел: что уже построено и
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest) {
     return {
       id: s.id,
       address: s.a2a?.address ?? s.address ?? s.id,
-      kind: s.kind === "user" ? "custom" : "native",
+      kind: s.kind === "user" && !isNativeElement(s.id) ? "custom" : "native", // the passport decides (853); the registry's kind is the wall
       role: roles[s.id] ?? null,
       does: s.a2a?.description ?? s.summary ?? null,
       on: !off,
