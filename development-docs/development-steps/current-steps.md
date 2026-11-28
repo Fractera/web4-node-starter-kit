@@ -56,7 +56,10 @@ bad mode; with an address /en/privacy index vs /en noindex. The shadcn CLI adds 
 landing. Promised Roma (1834/1835): a skill for a lost person (signs of confusion → «open the computer, I click via Chrome» + «send a
 screenshot here»), over help-in-browser/act-with-the-person — after 868-3, today. Roma in Stripe sandbox: test keys set on fractera.ai,
 webhook asked (1843: destination <stripe element address>/api/stripe-webhook, checkout.session.completed + charge.refunded, whsec_ to
-fractera.ai's window). 868-5's top-design waits Roma's yes.
+fractera.ai's window). 17:46 I created (Roma's yes 1846) the sandbox destination «fractera-ai-stripe-element» we_1UgphLRuFItj30Donj1XgmS2;
+Roma pasted whsec_ (window 4bcba570 done) — but POST stripe.fractera.ai/api/stripe-webhook still 503 no_webhook_secret (17:48, 3×):
+the element does not pick up the saved key; question for fractera.ai's agent sent via Roma (1851) — re-probe after its answer (want 400).
+868-5's top-design waits Roma's yes.
 
 **DEFECTS / QUEUE:** (a) `market install` of a NATIVE starter births it as custom (card «custom element», WEB4-ITEMS/user/a7v66) — 865
 queue. (b) next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
