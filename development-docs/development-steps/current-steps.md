@@ -65,7 +65,11 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
    Private repo DONE: Fractera/fractera-exa-search-starter private, v0.0.1 = 838920e (Roma ran the script 17:10); the App installed
    on the USER account Fractera — installation 186884936, only this repo (Roma's screenshot 1827). A PAT cannot add repos (403) — each
    next starter: a link in its publish window. Store asked to run v1.4 §4.5 on v0.0.1 (file 1830, outbox/for-fractera-ai-exa-v0.0.1-proof.md).
-   a7v66: agent fix fb0df0c, I deployed it 17:12 (86 s); its worker tasked with the real search + digest + recall check → report.
+   a7v66 LIVE PROOF 17:12:58 (its reply-core): POST /api/search 200 — 3 real results (computerbild.de, koffiemachinetest.be, galaxus.nl),
+   costDollars 0.007; digest kept — source memory recall 200 «Web search (Exa), 2026-11-28: «espresso machines under 500 euro» 1. …».
+   Its history said ok:false «HTTP 200» → my bug: memory 200 + ok:false = kept-partial. FIX workshop f9897dd (tests over HTTP).
+   a7v66 keeps fb0df0c (rehearsal); the fix rides into v0.1.0. **Next action:** 868-3 — the start page and the settings screen
+   (load interface-design, use-primitives, use-shadcn first; parts_find).
    Queue for the next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
 6. DEFECT (865 queue): `market install` of a NATIVE starter births it as custom — card «custom element», folder WEB4-ITEMS/user/a7v66.
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
