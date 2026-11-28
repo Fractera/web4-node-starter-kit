@@ -3,7 +3,7 @@
 **Roma, 2026-11-28 (Telegram 1783):** «Удалишь временные мусорные стартеры? Создаем первый реальный по-настоящему нужно и полезный? По-
 настоящему подключаем его в приватный репозиторий Fractera и к f2f маркетплейс Fractera? Создаем к нему потрясающий первоклассный супер
 эффектный продающий landing … Хочу теперь весь путь от начало до конца пройти с первым шаблоном и не хочу тестировать на мусорных
-стартеров». **1785:** «Хорошо пусть будет семь долларов». **1787:** «не хотелось бы раскрывать ключ всем подряд». **1797:** the landing tells why agents cannot use Google and what Exa is (verbatim and the sourced facts in 868-4.md).
+стартеров». **1785:** «Хорошо пусть будет семь долларов». **1787:** «не хотелось бы раскрывать ключ всем подряд». **1797:** the landing tells why agents cannot use Google and what Exa is (verbatim and the sourced facts in 868-5.md). **1800:** keep searches in the deep memory — off, a digest, the full answer or only the results the person names by voice (868-2).
 
 ## Decisions (mine, told to Roma in 1784/1788/1791)
 - A **native** element (CLAUDE.md §3: a heavy shared tool serves every element; «web research with Exa» is named there): one door for the
@@ -46,15 +46,12 @@ to 10 results with highlights; each result above 10 +$1 / 1k; AI summaries +$1 /
 4. aifa.dev buys it with Stripe's test card, the element is born there and answers a search.
 
 ## Substeps (each has its file 868-k.md)
-1. 868-1 the element: door `POST /api/search { query, numResults?, highlights? }` (node key) → Exa → `{ results: [{ title, url,
-   publishedDate, highlights }] }`; no key → a clear refusal with the way to add it; its tests with a stubbed Exa and negatives (no key,
-   Exa 401/402/429); its A2A card names the door; its passport «Веб-поиск Exa».
-2. 868-2 its own short start page (noindex) and the settings line for the key; eyes 1440/390.
-3. 868-3 publication: the private repository + tag (Roma's window — the classifier refuses my writes to Fractera repos), the report
-   file for fractera.ai: repository, tag, commit, price $7.
-4. 868-4 the store: catalogue entry + its selling landing (design skill after Roma's yes) — fractera.ai's agent; the creator checks the
-   page with eyes.
-5. 868-5 the road live: aifa.dev finds it (signed search) → TEST payment with Stripe's test card (Roma's test keys on fractera.ai) →
-   archive → element born on aifa.dev behind the wall → answers a search with the buyer's Exa key → a neighbour finds it. Then live keys.
+1. 868-1 the element: door `POST /api/search` → Exa with the buyer's key; refusals in words — BUILT, workshop 3f29fc8, live proof waits
+   an Exa key.
+2. 868-2 searches kept in the deep memory by the person's choice: off · digest · full · chosen by voice (Roma 1800).
+3. 868-3 its short start page (noindex), the settings screen (memory mode) and where the key goes; eyes 1440/390.
+4. 868-4 publication: the private repository + tag (Roma's window), the report file for fractera.ai.
+5. 868-5 the store: catalogue entry + the selling landing (story by Roma 1797 + the memory, 1800).
+6. 868-6 the road live on aifa.dev with Stripe's test card.
 
 **Not in it:** Fractera's own Exa key in any starter; payouts to authors; the authors' offer wire (deferred, Roma 1717).
