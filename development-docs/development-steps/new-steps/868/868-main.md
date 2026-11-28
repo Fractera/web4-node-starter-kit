@@ -13,7 +13,8 @@
   `--secret`), never in a chat; no key → the door says how to add one (402/401 named in words).
 - **Private repository** `Fractera/fractera-exa-search-starter` (a public one would be «free next door»); the store reads it with
   Fractera's token, which never leaves fractera.ai; nodes get only the archive of a paid order (core `starter-fetch.mjs` already checks
-  sha256 before unpacking). Open: the store confirms its archive door reads a private repository (asked in Roma's file 1789).
+  sha256 before unpacking). DECIDED 2026-11-28: the store reads private starters through Fractera's GitHub App (standard v1.4,
+  core 5c0b254e; the store's question came in Roma's file 1802).
 - **Price $7.00 USD, once**, in the store's catalogue only (Stripe needs nothing per starter: the store's stripe door takes amount and
   description per order).
 - **The selling landing** lives on the store's page of this starter on fractera.ai (the one indexed storefront), built by the store
@@ -48,7 +49,7 @@ to 10 results with highlights; each result above 10 +$1 / 1k; AI summaries +$1 /
 ## Substeps (each has its file 868-k.md)
 1. 868-1 the element: door `POST /api/search` → Exa with the buyer's key; refusals in words — BUILT, workshop 3f29fc8, live proof waits
    an Exa key.
-2. 868-2 searches kept in the deep memory by the person's choice: off · digest · full · chosen by voice (Roma 1800).
+2. 868-2 searches kept in the deep memory by the person's choice: off · digest · full · chosen by voice (Roma 1800); memory first, then the web, and the chronology of searches for dynamic analysis (Roma 1803).
 3. 868-3 its short start page (noindex), the settings screen (memory mode) and where the key goes; eyes 1440/390.
 4. 868-4 publication: the private repository + tag (Roma's window), the report file for fractera.ai.
 5. 868-5 the store: catalogue entry + the selling landing (story by Roma 1797 + the memory, 1800).
