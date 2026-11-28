@@ -52,7 +52,11 @@ lib/page-tree.ts + lib/branch-page.tsx — a template-wide gain, carry it into t
 _pages/exa-search + widget-dynamic-exa-search-settings, door /<lang>/admin/api/search-settings (architect/admin), settings.mjs
 (test:search-settings 9/9), RadioGroup + card. Proofs: eyes 1440/390 light+dark clean; a click saved «full»; door 401 via cf-ray, 400
 bad mode; with an address /en/privacy index vs /en noindex. The shadcn CLI adds a stray npm `cn` and `import from "cn"` — reverted.
-**NEXT ACTION — 868-4:** v0.1.0 tag on the workshop (f9897dd + b445ade), Roma's window script logs/868-publish.sh. Then 868-5 store
+**NEXT ACTION — 868-4:** tag v0.1.0 = b445ade made locally; window cd0a9cb6 waits Roma: `bash logs/868-publish.sh` (push main + tag
+to the private repo). After «Готово»: git ls-remote → v0.1.0 = b445ade, isPrivate true; report file for the store (repo, tag, commit,
+$7.00 once, name + one line ru/en). THEN (promised Roma 1858): fractera-stripe-starter v1.3.48 — keys read from ELEMENT_DIR/.env.local
+at request time (Exa keyFiles pattern), the same helper into both element templates + a prebuild guard; core pin; ask Roma before the
+core build; servers get it with the next update (workaround till then: deploy the element after saving keys). Then 868-5 store
 landing. Promised Roma (1834/1835): a skill for a lost person (signs of confusion → «open the computer, I click via Chrome» + «send a
 screenshot here»), over help-in-browser/act-with-the-person — after 868-3, today. Roma in Stripe sandbox: test keys set on fractera.ai,
 webhook asked (1843: destination <stripe element address>/api/stripe-webhook, checkout.session.completed + charge.refunded, whsec_ to
