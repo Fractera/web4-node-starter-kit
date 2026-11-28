@@ -16,9 +16,13 @@ and expires — the store's current one on 2026-11-30), not a deploy key per sta
   repository, `contents: read`; GitHub makes it live one hour), clones the tag with it in memory, drops it. The token is never written
   to disk, a log, an order, an application or an archive.
 
-**4.2 Where Fractera's own private starters live.** The organization Fractera, name `fractera-<what>-starter` (R-02), private, created
-by the creator agent (Roma's window — writes to Fractera's GitHub are his act), and added to the App's installation on Fractera in the
-same script (`gh api -X PUT /user/installations/<id>/repositories/<repo id>`). The tag is pushed before the store is told.
+**4.2 Where Fractera's own private starters live.** The GitHub account Fractera (a user account, not an organization — measured
+2026-11-28), name `fractera-<what>-starter` (R-02), private, created by the creator agent's script (Roma's window — writes to
+Fractera's GitHub are his act). The App is installed on that account ONCE, «Only select repositories» (installation 186884936, done
+2026-11-28 with `fractera-exa-search-starter`). Each next starter is added to it by Roma in the same window as its publication:
+`https://github.com/settings/installations/186884936` → «Select repositories» → the new one → Save. Measured: a personal token cannot
+do it (`/user/installations` answers 403 «an access token authorized to a GitHub App»), so it is never promised as automatic. The tag
+is pushed before the store is told.
 
 **4.3 The freeze of a private tag** (§4 of v1 and 3.1 step 5 of v1.3): only at `accepted` (or at `checking` for the read), never before
 Roma's word. No installation covers the repository → `422 repository-unreachable` with the reason «the Fractera Starter Reader App is
