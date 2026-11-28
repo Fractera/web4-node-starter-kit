@@ -20,12 +20,32 @@
   with a design skill after Roma's yes (proposed: top-design — 2.5k★, no outside service; hallmark's «hard floor» idea in our words).
   Inside projects the starter's own start page is short and noindex.
 
-## Exa API (primary source: https://exa.ai/docs/reference/search, read 2026-11-28)
-`POST https://api.exa.ai/search`, header `x-api-key`, body `{ query, type: "auto", contents: { highlights: true } }` → `{ results: [{
-title, url, publishedDate, … }] }`; answers 400 401 402 403 429 500 503. Check `numResults`, `contents.text`, costs per call on the same
-docs before coding.
+## Exa API (primary sources read 2026-11-28: https://exa.ai/docs/reference/search, https://exa.ai/pricing)
+`POST https://api.exa.ai/search`, header `x-api-key` (or `Authorization: Bearer`), body `{ query, type: "auto", numResults (1–100,
+default 10), contents: { highlights: true } }` → `{ requestId, results: [{ title, url, publishedDate, author, highlights }], costDollars:
+{ total }, searchTime }`; errors 400 401 402 (out of credits / budget) 403 429 500 503. Price: `auto` $7 / 1k requests + $1 / 1k
+results; `lite` $4 / 1k. Exa's free plan: $10 of credits on sign-up and every month again — a buyer pays Exa nothing to start.
 
-## Substeps (to unfold into a folder 868/ with files before code)
+## Reused (paths that open)
+- `data/workshop/fractera-test-image-starter` — the whole birth road of a starter from the native template: commit d80fc93 (door
+  `app/api/image/{route.ts,image.mjs,image.test.mjs}`, A2A card, props, `check-routes.mjs` line, `test:*` script, CLAUDE.md + seal).
+- Native template pinned v0.1.88 (`WEB4-ITEMS-REGISTRY/native-template.json`); its `lib/node-key` (`nodeCaller`, `needNodeKey`).
+- Core `starter-fetch.mjs` (sha256 before unpacking) and the market client v0.1.2 (search → cart → purchases).
+
+## Known limits
+- The buyer's Exa key never in git, a chat, a log line or a response body (CLAUDE.md §6 keys); only the element's own environment.
+- A public start page of an element is static, `data-block` everywhere, texts through translations (§6) — noindex inside projects.
+- Writes to Fractera's GitHub are Roma's window (`logs/*.sh`), never my push (auto-mode classifier).
+- A native element has no payments and no working-process session (§3): the price lives only in the store.
+
+## Observable results
+1. On the Mac a native element «Веб-поиск Exa» answers `POST /api/search` with real Exa results (Roma's or a test key) and refuses
+   in words with no key — shown by curl and its tests.
+2. Its start page says what it does and where the key goes — screenshots 1440/390.
+3. A private Fractera repository with tag v0.1.0 exists, the store's catalogue shows it at $7.
+4. aifa.dev buys it with Stripe's test card, the element is born there and answers a search.
+
+## Substeps (each has its file 868-k.md)
 1. 868-1 the element: door `POST /api/search { query, numResults?, highlights? }` (node key) → Exa → `{ results: [{ title, url,
    publishedDate, highlights }] }`; no key → a clear refusal with the way to add it; its tests with a stubbed Exa and negatives (no key,
    Exa 401/402/429); its A2A card names the door; its passport «Веб-поиск Exa».

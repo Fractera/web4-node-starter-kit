@@ -46,10 +46,10 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
 1. DONE 2026-11-28: the three test repos archived by Roma (checked: isArchived true).
 2. Files sent to Roma for the agents (1789/1790): fractera.ai — remove the test starters from the catalogue, drop 4-18, keep 4-14…4-17,
    answer «does your archive door read a PRIVATE Fractera repo?»; aifa.dev — delete any element born from a test starter.
-3. **Step 868 — the first real starter, web search through Exa, $7 (plan new-steps/868-the-first-real-starter-exa-web-search.md).**
-   Next action: load use-development-steps, unfold 868 into a folder with substep files, then build 868-1 in the Mac workshop (a native
-   element from the pinned native template, born like data/workshop/fractera-test-image-starter; the buyer's own Exa key). Read Exa's
-   docs (exa.ai/docs/reference/search) for numResults, contents and price before coding.
+3. **Step 868 — the first real starter, web search through Exa, $7 — UNFOLDED into new-steps/868/ (main + 868-1…5), sent to Roma
+   for his yes 2026-11-28 ~16:50.** Next action after the yes: build 868-1 — a new workshop clone
+   `data/workshop/fractera-exa-search-starter` from native v0.1.88, the door `/api/search` with the buyer's `EXA_API_KEY` (Exa facts
+   and prices are in 868-main.md, read from the primary sources). Plane 2 needs an Exa key set by Roma in the element's window.
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
 5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
 6. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
