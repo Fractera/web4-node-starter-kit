@@ -62,9 +62,10 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
    (build copy), the window writes <element>/.env.local. FIX workshop 838920e (exaKey reads ELEMENT_DIR/.env.local first; tests).
    a7v66's agent got the same patch as a build task (~17:15) → its commit → I deploy it (POST /api/node/deploy {ids:["a7v66"]}) →
    a work task: real search, digest kept, `npm run remind`. The key needs no re-entry.
-   Private repo: the store's App «Fractera Starter Reader» is LIVE (id 5968282, 0 installations; fractera.ai 1815). Workshop tag v0.0.1
-   on 838920e; window 12b107ff for Roma: `bash logs/868-publish-private.sh` (private repo + push + tag) and installing the App on that
-   one repository. After «Готово»: gh repo view isPrivate, the installation, then tell the store to run 4.5 on v0.0.1.
+   Private repo DONE: Fractera/fractera-exa-search-starter private, v0.0.1 = 838920e (Roma ran the script 17:10); the App installed
+   on the USER account Fractera — installation 186884936, only this repo (Roma's screenshot 1827). A PAT cannot add repos (403) — each
+   next starter: a link in its publish window. Store asked to run v1.4 §4.5 on v0.0.1 (file 1830, outbox/for-fractera-ai-exa-v0.0.1-proof.md).
+   a7v66: agent fix fb0df0c, I deployed it 17:12 (86 s); its worker tasked with the real search + digest + recall check → report.
    Queue for the next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
 6. DEFECT (865 queue): `market install` of a NATIVE starter births it as custom — card «custom element», folder WEB4-ITEMS/user/a7v66.
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
