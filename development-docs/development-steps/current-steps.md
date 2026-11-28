@@ -56,7 +56,10 @@ _pages/exa-search + widget-dynamic-exa-search-settings, door /<lang>/admin/api/s
 bad mode; with an address /en/privacy index vs /en noindex. The shadcn CLI adds a stray npm `cn` and `import from "cn"` — reverted.
 **868-4 DONE (17:58):** Roma ran logs/868-publish.sh — private repo, tag v0.1.0 → b445ade (ls-remote peeled; anonymous 404). Report
 to the store data/main-agent/outbox/for-fractera-ai-exa-v0.1.0.md sent via Roma (1860): freeze v0.1.0 → sha256, §4.5 lines, no catalogue
-listing before 868-5. **NEXT ACTION:** (promised Roma 1858): fractera-stripe-starter v1.3.48 — keys read from ELEMENT_DIR/.env.local
+listing before 868-5. **NEXT ACTION — Roma 1861 verbatim: «сделай так чтобы все переменные окружение запускались без нового развёртывания тогда когда это
+возможно»** — scope is EVERY env var of an element, not only Stripe: one helper (read ELEMENT_DIR/.env.local at call time, mtime cache)
+in both element templates + the Stripe starter, every server-side process.env read of a key moved onto it, a prebuild guard against a
+bare process.env key read; NEXT_PUBLIC_* are baked at build → stay deploy-only, say so on the key screens. Was (1858): fractera-stripe-starter v1.3.48 — keys read from ELEMENT_DIR/.env.local
 at request time (Exa keyFiles pattern), the same helper into both element templates + a prebuild guard; core pin; ask Roma before the
 core build; servers get it with the next update (workaround till then: deploy the element after saving keys). Then 868-5 store
 landing. Promised Roma (1834/1835): a skill for a lost person (signs of confusion → «open the computer, I click via Chrome» + «send a
