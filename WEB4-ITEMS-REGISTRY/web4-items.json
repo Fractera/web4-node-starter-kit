@@ -33,7 +33,7 @@
     {
       "id": "auth",
       "repo": "https://github.com/Fractera/fractera-auth-starter.git",
-      "version": "v2.4.47",
+      "version": "v2.4.48",
       "port": 24681,
       "provides": [
         "session",
@@ -48,7 +48,7 @@
     {
       "id": "data",
       "repo": "https://github.com/Fractera/fractera-data-starter.git",
-      "version": "v2.2.35",
+      "version": "v2.2.36",
       "port": 24682,
       "provides": [
         "tables",
@@ -65,7 +65,7 @@
     {
       "id": "storage",
       "repo": "https://github.com/Fractera/fractera-storage-starter.git",
-      "version": "v1.1.55",
+      "version": "v1.1.56",
       "port": 24693,
       "provides": [
         "media"
@@ -130,7 +130,7 @@
     {
       "id": "cache",
       "repo": "https://github.com/Fractera/fractera-redis-cache-starter.git",
-      "version": "v0.1.48",
+      "version": "v0.1.49",
       "port": 24695,
       "provides": [
         "cache"
@@ -151,7 +151,7 @@
     {
       "id": "memory",
       "repo": "https://github.com/Fractera/fractera-memory-starter.git",
-      "version": "v2.2.55",
+      "version": "v2.2.56",
       "port": 24690,
       "provides": [
         "memory",
@@ -187,7 +187,7 @@
     {
       "id": "market",
       "repo": "https://github.com/Fractera/fractera-market-client-starter.git",
-      "version": "v0.1.2",
+      "version": "v0.1.3",
       "port": 24697,
       "provides": [
         "market-client"
