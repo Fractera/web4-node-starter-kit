@@ -83,6 +83,10 @@ fires after a window already put in the same turn — add «⟦без окна: 
    failing) in prebuild, the rule in `use-development-steps` and the template's `use-development-docs` (a template release). The 58 old
    plans — a review with Roma later, his word per plan.
 
+**862-16 (2026-11-28 15:32, fractera.ai's file through Roma, his words 608/610):** market's own public start page instead of the
+native placeholder (five blocks, noindex, the two 401s) — market tasked (its step 7); then a client release so every project gets it.
+Idea kept: a template guard — a native element released with the template's hero text fails.
+
 **QUEUE (in this order unless Roma says otherwise):** 864 live proof, the paid path (862-15: market's «Оплатить» for a priced cart —
 the core's purchase door and payer window exist; the store's $1 test starter and Stripe TEST mode on fractera.ai — a file for Roma to
 pass there), then generation of Roma's starters «от лица Fractera»; 862-14 the Mini App card
