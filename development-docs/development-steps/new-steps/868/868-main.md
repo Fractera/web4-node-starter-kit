@@ -23,8 +23,8 @@
 ## Exa API (primary sources read 2026-11-28: https://exa.ai/docs/reference/search, https://exa.ai/pricing)
 `POST https://api.exa.ai/search`, header `x-api-key` (or `Authorization: Bearer`), body `{ query, type: "auto", numResults (1–100,
 default 10), contents: { highlights: true } }` → `{ requestId, results: [{ title, url, publishedDate, author, highlights }], costDollars:
-{ total }, searchTime }`; errors 400 401 402 (out of credits / budget) 403 429 500 503. Price: `auto` $7 / 1k requests + $1 / 1k
-results; `lite` $4 / 1k. Exa's free plan: $10 of credits on sign-up and every month again — a buyer pays Exa nothing to start.
+{ total }, searchTime }`; errors 400 401 402 (out of credits / budget) 403 429 500 503. Price: `auto` $7 / 1k requests, the base covers up
+to 10 results with highlights; each result above 10 +$1 / 1k; AI summaries +$1 / 1k pages; `lite` $4 / 1k. So 5 results = $0.007. Exa's free plan: $10 of credits on sign-up and every month again — ~1400 searches a month, a buyer pays Exa nothing to start.
 
 ## Reused (paths that open)
 - `data/workshop/fractera-test-image-starter` — the whole birth road of a starter from the native template: commit d80fc93 (door
