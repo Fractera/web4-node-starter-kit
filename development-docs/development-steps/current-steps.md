@@ -69,7 +69,7 @@ fires after a window already put in the same turn — add «⟦без окна: 
    23:49 fractera.ai's agent (Roma's file 1749): the store needs repo Fractera/fractera-test-paid-image-starter, public, tag v0.1.0 =
    a copy of fractera-test-image-starter v0.1.0 (af896f0), only the passport's name/description. Ready in the workshop: a246fba
    (tag v0.1.0 local). Roma's first run 70687e7f CREATED the repo, the push was refused (git took the keychain's old token without
-   `workflow`; gh's token has it) → script fixed (push via `gh auth git-credential`, this command only) → window 7b4666d7. Then: report repo/tag/commit to
+   `workflow`; gh's token has it) → script fixed → PUBLISHED 2026-11-28 by Roma: tag v0.1.0 → a246fba (checked by ls-remote); the report file sent to Roma (Telegram) for fractera.ai. Then:
    Roma as a file for fractera.ai → the store's 4-18 catalogue entry → the slug to market for 6-3. Their stripe door exists
    (`/api/stripe-checkout`, test status door, webhook); the store builds 4-14…4-17; 4-19 waits Roma's TEST keys there.
    The earlier proposal (1720), kept for its detail: a third test starter (the image copy at $1) added by the store's side on
