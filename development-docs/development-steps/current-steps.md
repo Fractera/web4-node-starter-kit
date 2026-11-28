@@ -58,12 +58,16 @@ screenshot here»), over help-in-browser/act-with-the-person — after 868-3, to
 webhook asked (1843: destination <stripe element address>/api/stripe-webhook, checkout.session.completed + charge.refunded, whsec_ to
 fractera.ai's window). 17:46 I created (Roma's yes 1846) the sandbox destination «fractera-ai-stripe-element» we_1UgphLRuFItj30Donj1XgmS2;
 Roma pasted whsec_ (window 4bcba570 done) — but POST stripe.fractera.ai/api/stripe-webhook still 503 no_webhook_secret (17:48, 3×):
-the element does not pick up the saved key; question for fractera.ai's agent sent via Roma (1851) — re-probe after its answer (want 400).
+fractera.ai's agent (1852, file for-mac-stripe-keys-reach-process.md): keys reach the element only after a DEPLOY, not a restart;
+it redeployed stripe 17:50:48 → I re-probed 17:53: 400 no_signature 🟢. Stripe keys on fractera.ai are LIVE for the test purchase.
 868-5's top-design waits Roma's yes.
 
 **DEFECTS / QUEUE:** (a) `market install` of a NATIVE starter births it as custom (card «custom element», WEB4-ITEMS/user/a7v66) — 865
 queue. (b) next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
-(c) market's describe:publish → 404 «not a born element».
+(c) market's describe:publish → 404 «not a born element». (d) SYSTEMIC (Roma 1733 «системное решение»): a key a screen writes
+into an element's .env.local is not seen until a deploy (Stripe on fractera.ai 1852; OpenAI key of the store 27.11). Fix in the native
+template: read keys from ELEMENT_DIR/.env.local at request time (the Exa starter's keyFiles pattern, 838920e), and/or saveStripe
+redeploys; proof: save → within a minute, no hands, webhook 400. (e) the Stripe element is turned OFF by every core build (fractera.ai).
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; free $10 every month. Memory doors:
 POST /v1/remember|/v1/recall with X-Element-Key (own space; X-Node-Key → 401); 200 + ok:false = kept, not parsed. A live element runs
