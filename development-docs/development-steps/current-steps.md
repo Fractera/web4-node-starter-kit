@@ -11,7 +11,20 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~19:10 UTC — 2nd core build GOOD (62260fab); Stripe page seen by eyes 1440 light + 390 dark, console clean, screenshots sent (1889-1891); window 446a839e = logs/869-fractera.sh (core → Fractera main). NEXT after it: Roma updates fractera.ai (memory server-update-exact-buttons); then check there: page green for set keys + «Сейчас: тест»; negative: lone fake pk_live_ → 400 mode-switch-pair, nothing written; webhook live without deploy. Lesson: `timeout` is absent on macOS — a tsc run through it never ran.
+**Last change:** 2026-11-28 ~20:05 UTC — 870: fractera.ai's update FAILED (Roma 1898, 1901 «Продолжай»); reproduced here, a fix found in a scratch copy, not in the core yet.
+
+**870 — THE CORE BUILD MUST NOT WALK data/ (IN FLIGHT, blocks every core update of a server).** fractera.ai: Fractera 96c71eb6 merged
+(HEAD d9dedb76), elements new (stripe v1.3.48), but the core build died: Turbopack «reading dir data/services/lidt5/keys — Permission
+denied»; the old build (16:04) runs. keys is 0700 fe-lidt5 (the store's GitHub App key) and MUST stay closed — never chmod it, never move
+data/. MEASURED in a scratch worktree (node_modules by `cp -c -R`, the gitignored generated files copied, data/services/zz9/keys mode
+000; one try 17–27 s, the verdict is «Compiled successfully» only — the failing module's name is random, modules run in parallel):
+control with the folder open → COMPILED 97 s; locked → the server's exact error. `/* turbopackIgnore: true */` on 2336 path calls →
+still fails; turbopack.resolveAlias of node:path → still fails. WORKS (COMPILED 65 s, locked): a turbopack.rules loader (not foreign,
+not browser) that rewrites the specifiers path · fs · fs/promises · child_process (from / require() / import()) to shims
+`module.exports = process.getBuiltinModule('node:…')`; without child_process or without path it fails again. NEXT: the loader + shims
++ rule in the core, a scan for specifiers inside code strings (must not be rewritten), a test in prebuild, a FULL scratch build (types,
+prerender) with the locked folder, the trap into skill server-wall, then the Mac's core build (runtime proof), Roma's Fractera push
+window, his server update; then the 869 checks on the server. Also theirs: work session lidt5--work was stopped by that build.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
