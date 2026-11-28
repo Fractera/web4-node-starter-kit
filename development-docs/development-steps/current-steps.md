@@ -52,7 +52,10 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
    key read from .env.local with no restart and absent from body and log. UNPROVEN: real results — needs a real Exa key (the element
    asks it with `ask-person --secret EXA_API_KEY` once it lives on a node; the workshop has no window). Roma 1800 added 868-2: keep
    searches in the deep memory — off · digest · full · chosen by voice — through memory's `POST /v1/remember` (node key).
-   **Next action:** build 868-2 in the workshop (settings in SERVICE_DATA_DIR, neighbourFetch("memory","/v1/remember"), keep door).
+   Roma 1803 grew 868-2: memory first (`source: both|memory|web`, memory's `POST /v1/recall`), `seen` marks, the history door.
+   Store standard v1.4 (core 5c0b254e): private starters read by Fractera's GitHub App; the file sent to Roma for fractera.ai (1805,
+   data/main-agent/outbox/for-fractera-ai-private-starters-v1.4.md).
+   **Next action:** build 868-2 in the workshop (settings in SERVICE_DATA_DIR, neighbourFetch("memory", …), keep + history doors).
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
 5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
 6. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
