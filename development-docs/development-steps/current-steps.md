@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~20:05 UTC — 870: fractera.ai's update FAILED (Roma 1898, 1901 «Продолжай»); reproduced here, a fix found in a scratch copy, not in the core yet.
+**Last change:** 2026-11-28 ~20:30 UTC — 870 fixed and proven in a copy (2b5104b2); the Mac's core build waits for Roma's yes (memory ask-before-core-build).
 
 **870 — THE CORE BUILD MUST NOT WALK data/ (IN FLIGHT, blocks every core update of a server).** fractera.ai: Fractera 96c71eb6 merged
 (HEAD d9dedb76), elements new (stripe v1.3.48), but the core build died: Turbopack «reading dir data/services/lidt5/keys — Permission
@@ -21,10 +21,15 @@ data/. MEASURED in a scratch worktree (node_modules by `cp -c -R`, the gitignore
 control with the folder open → COMPILED 97 s; locked → the server's exact error. `/* turbopackIgnore: true */` on 2336 path calls →
 still fails; turbopack.resolveAlias of node:path → still fails. WORKS (COMPILED 65 s, locked): a turbopack.rules loader (not foreign,
 not browser) that rewrites the specifiers path · fs · fs/promises · child_process (from / require() / import()) to shims
-`module.exports = process.getBuiltinModule('node:…')`; without child_process or without path it fails again. NEXT: the loader + shims
-+ rule in the core, a scan for specifiers inside code strings (must not be rewritten), a test in prebuild, a FULL scratch build (types,
-prerender) with the locked folder, the trap into skill server-wall, then the Mac's core build (runtime proof), Roma's Fractera push
-window, his server update; then the 869 checks on the server. Also theirs: work session lidt5--work was stopped by that build.
+`module.exports = process.getBuiltinModule('node:…')`; without child_process or without path it fails again. DONE 2b5104b2: lib/build/untraced/
+(loader.cjs by the TypeScript PARSER — a text replacement would have rewritten require('fs') inside the `node -e` programs of
+telegram.cjs and claude-account.cjs and broken walled elements silently — 4 shims, the test in prebuild: 17 samples + 371 files), the
+rule in next.config.ts, `npm run prove:build-wall` [--full] [--at <commit>], the trap in server-wall §5 + §6.8. PROOFS: --at 2d8a5b5d →
+FAILED with the server's own error (build/_agent-kit/server/telegram.cjs); HEAD --full → OK 144 s (types, 297 pages); the built chunks
+keep the string programs; prebuild RC=0; node-key-split, element-wall 66, terminal-auth 16, open-claude 4 green. NOT proven: the new
+build RUNNING. NEXT: Roma's yes → the Mac's core build → serve:status, terminal and bot alive, check:bundle-requires, eyes → push the
+fork → a window with a push script to Fractera (like logs/869-fractera.sh) → his server update (a walled element's bot answers before and after, memory
+walled-bot-regression-gate) → health builtAt is new → the 869 checks there. Also theirs: work session lidt5--work was stopped by that build.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
