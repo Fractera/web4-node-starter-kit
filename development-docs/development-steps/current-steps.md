@@ -12,7 +12,7 @@ with a real starter, no junk). 864 — 864-1 closed live, 864-2 (the card's butt
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~17:10 UTC — 868-1 built (workshop 3f29fc8), 868-2 (deep memory, Roma 1800) planned.
+**Last change:** 2026-11-28 ~17:20 UTC — 868-1/2 built, rehearsal a7v66 on the Mac, key fix 838920e, private repo window.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -57,8 +57,15 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
    data/main-agent/outbox/for-fractera-ai-private-starters-v1.4.md).
    868-2 BUILT (workshop 4aa4485; tests 40/11/12, prebuild + next build green). REHEARSAL element born on the Mac 2026-11-28 ~18:05:
    **a7v66 «Веб-поиск Exa», port 24687** (kept copy data/node/starters/fractera-exa-search-starter/v0.0.1, order «rehearsal-868»).
-   Its worker (a7v66--work) got the live-check job: memory-mode digest, own doors, then the Exa key window to Roma, then a real search
-   → reply-core. **Next action:** read its report (`npm run state`), then 868-3.
+   Live check by its worker: memory-mode digest ok, source memory 200 (memory answered «nothing yet»), 412 without key, history 200.
+   Roma saved the key (window 0fe8879e, 16:54) → still 412: DEFECT of mine — the standalone server reads .next-a/standalone/.env.local
+   (build copy), the window writes <element>/.env.local. FIX workshop 838920e (exaKey reads ELEMENT_DIR/.env.local first; tests).
+   a7v66's agent got the same patch as a build task (~17:15) → its commit → I deploy it (POST /api/node/deploy {ids:["a7v66"]}) →
+   a work task: real search, digest kept, `npm run remind`. The key needs no re-entry.
+   Private repo: the store's App «Fractera Starter Reader» is LIVE (id 5968282, 0 installations; fractera.ai 1815). Workshop tag v0.0.1
+   on 838920e; window 12b107ff for Roma: `bash logs/868-publish-private.sh` (private repo + push + tag) and installing the App on that
+   one repository. After «Готово»: gh repo view isPrivate, the installation, then tell the store to run 4.5 on v0.0.1.
+   Queue for the next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
 6. DEFECT (865 queue): `market install` of a NATIVE starter births it as custom — card «custom element», folder WEB4-ITEMS/user/a7v66.
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
 5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
