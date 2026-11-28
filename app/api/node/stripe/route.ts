@@ -5,7 +5,7 @@ import { requireRoles } from "@/lib/auth/require-roles"
 import { isTemporaryPublicAddress } from "@/lib/auth/temporary-address"
 import { getService } from "@/lib/microservices/registry"
 import { idOfAddress } from "@/lib/web4-items/element-address"
-import { modeOf, parseStripe, probeStripe, saveStripe, stripeState, syncStripeMcp } from "@/lib/stripe-keys"
+import { modeOf, pairMismatch, parseStripe, probeStripe, saveStripe, stripeState, syncStripeMcp } from "@/lib/stripe-keys"
 import { paymentOf } from "@/lib/web4-items/payment-elements"
 
 // КЛЮЧИ STRIPE (530-1): адрес/id платёжного элемента Stripe узла. 551-5 (владелец 2026-10-20: «Web два … не должен как скопировать
@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
   // Ключ агента без секретного в том же запросе — режим сверяется с уже записанным секретным: агент и двери работают с одним режимом.
   const stored = stripeState(target).mode
   if (v.agentKey && !v.secretKey && stored && stored !== modeOf(v.agentKey)) return refuse("agent-mode-mismatch", 400)
+  if (pairMismatch(target, v)) return refuse("mode-switch-pair", 400)
   for (const [key, rejected] of [[v.secretKey, "key-rejected"], [v.agentKey, "agent-rejected"]] as const) {
     if (!key) continue
     const probe = await probeStripe(key)

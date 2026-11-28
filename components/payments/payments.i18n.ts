@@ -3,21 +3,25 @@
 // 573-4: ключи живут только в нативном элементе Stripe; ключ агента — для инструментов MCP Stripe его агента. Пути панели Stripe — по
 // первоисточнику (docs.stripe.com/keys, /webhooks, прочитано 2026-10-23): вебхуки теперь в Workbench, «Developers → Webhooks» устарело.
 
+// 869 (the owner, 2026-11-28, Telegram 1870/1873): the page in the architect panel's own style — the mode first (what test and live
+// are, how the switch happens), then a row per key (set — green), a link to the exact Stripe page under each key, the agent key in
+// plain words, and four short lines of how it works. Paths by the primary source (docs.stripe.com/keys, /webhooks, /mcp, read
+// 2026-11-28): API keys — dashboard.stripe.com/apikeys, webhooks — the Webhooks tab of Workbench, dashboard.stripe.com/webhooks.
+export type StripeKeyName = "STRIPE_SECRET_KEY" | "STRIPE_PUBLISHABLE_KEY" | "STRIPE_WEBHOOK_SECRET" | "STRIPE_AGENT_API_KEY"
+export type StripeRow = { title: string; text: string }
+export type StripeKeyWords = { label: string; hint: string; where: string; href: string }
+
 export type StripeWords = {
-  title: string
-  lead: string
-  restartNote: string
-  secretLabel: string
-  secretHint: string
-  publishableLabel: string
-  publishableHint: string
-  webhookLabel: string
-  webhookHint: string
-  agentLabel: string
-  agentHint: string
+  modeTitle: string
+  modeLine: string
+  modeNow: Record<"test" | "live" | "none", string>
+  modeRows: { test: StripeRow; live: StripeRow; switch: StripeRow }
+  keysTitle: string
+  keysLine: string
+  keys: Record<StripeKeyName, StripeKeyWords>
+  openInStripe: string
   isSet: string
   notSet: string
-  mode: Record<"test" | "live", string>
   save: string
   saving: string
   saved: string
@@ -29,7 +33,8 @@ export type StripeWords = {
   loading: string
   loadFailed: string
   howTitle: string
-  how: string[]
+  howLine: string
+  how: StripeRow[]
 }
 
 export type PaymentsWords = { stripe: StripeWords; web3ElementNote: string; web3CoreNote: string; notBorn: string }
@@ -37,23 +42,28 @@ export type PaymentsWords = { stripe: StripeWords; web3ElementNote: string; web3
 const UI: Record<"en" | "ru", PaymentsWords> = {
   en: {
     stripe: {
-      title: "Stripe keys",
-      lead: "Card payments of your node's elements go to your own Stripe account. The keys stay on this computer, in this element only; the page shows only which of them are set.",
-      restartNote: "The element reads the keys when it starts: a new key works after its next start; the agent key — in the agent's next session.",
-      secretLabel: "Secret key",
-      secretHint: "sk_test_… or sk_live_… (a restricted key rk_… works too). Checked with Stripe before it is saved.",
-      publishableLabel: "Publishable key",
-      publishableHint: "pk_test_… or pk_live_… — the same mode as the secret key.",
-      webhookLabel: "Webhook signing secret",
-      webhookHint: "whsec_… — the signing secret of the event destination you create on dashboard.stripe.com/webhooks («Reveal secret»).",
-      agentLabel: "Agent key (Stripe tools for the agent)",
-      agentHint: "rk_test_… or rk_live_…: a restricted key created with «Authorizing agent access to your account», in the same mode as the secret key. It gives this element's agent the Stripe MCP tools; payouts, refunds and account changes made with it wait for a reviewer in Stripe. Checked with Stripe before it is saved.",
+      modeTitle: "Mode",
+      modeLine: "The keys themselves set the mode: test keys — test, live keys — real money.",
+      modeNow: { test: "Now: test", live: "Now: live", none: "No keys yet" },
+      modeRows: {
+        test: { title: "Test", text: "Keys sk_test_ and pk_test_ from a Stripe sandbox. Pay with the card 4242 4242 4242 4242, any future date and any CVC: no real money moves. Start here." },
+        live: { title: "Live", text: "Keys sk_live_ and pk_live_. Buyers pay with real cards and the money comes to your Stripe account. Stripe takes real payments once the account is activated." },
+        switch: { title: "How to switch", text: "In Stripe, switch between the sandbox and live at the top left. Then paste here the secret and the publishable key of that mode together, and a new webhook secret: each mode has its own event destination. A single key of the other mode is refused, so the node never runs half in test and half live." },
+      },
+      keysTitle: "Keys",
+      keysLine: "Green — set. The values never come back to this page.",
+      keys: {
+        STRIPE_SECRET_KEY: { label: "Secret key", hint: "sk_test_… or sk_live_… (a restricted key rk_… works too). Checked with Stripe before it is saved.", where: "Stripe → API keys → Secret key → Reveal.", href: "https://dashboard.stripe.com/apikeys" },
+        STRIPE_PUBLISHABLE_KEY: { label: "Publishable key", hint: "pk_test_… or pk_live_… — the same mode as the secret key.", where: "Stripe → API keys → Publishable key.", href: "https://dashboard.stripe.com/apikeys" },
+        STRIPE_WEBHOOK_SECRET: { label: "Webhook signing secret", hint: "whsec_…", where: "Stripe → Workbench → Webhooks → your destination https://stripe.<your domain>/api/stripe-webhook (events checkout.session.completed and charge.refunded) → Signing secret → Reveal.", href: "https://dashboard.stripe.com/webhooks" },
+        STRIPE_AGENT_API_KEY: { label: "Agent key — optional", hint: "rk_test_… or rk_live_…, the same mode as the secret key. Payments work without it.", where: "It lets this element's agent work in your Stripe itself — products, payments, refunds — and Stripe holds payouts, refunds and account changes until you approve them. Create it: Stripe → API keys → Create restricted key → mark it as a key for an AI agent (it gets the Agent badge) → give only the rights it needs. From January 11, 2027 Stripe's tools for agents accept only such keys.", href: "https://dashboard.stripe.com/apikeys" },
+      },
+      openInStripe: "Open in Stripe",
       isSet: "set",
       notSet: "not set",
-      mode: { test: "Test mode: no real money moves.", live: "Live mode: real payments." },
-      save: "Save keys",
+      save: "Save",
       saving: "Checking with Stripe…",
-      saved: "Saved. Fields stay empty: the values never come back to the page.",
+      saved: "Saved — it works now, no deploy needed.",
       mcpOn: "The agent gets the Stripe tools in its next session.",
       mcpNoScript: "This version of the element has no Stripe tools for its agent yet — update the element.",
       mcpFailed: "The agent's Stripe tools were not set up — ask the element's agent to run «npm run mcp:stripe».",
@@ -65,6 +75,7 @@ const UI: Record<"en" | "ru", PaymentsWords> = {
         "bad-webhook": "the webhook secret must start with whsec_",
         "bad-agent": "the agent key must start with rk_test_ or rk_live_",
         "mode-mismatch": "the secret and publishable keys are from different modes (test and live)",
+        "mode-switch-pair": "this key is of the other mode — to switch, paste the secret and the publishable key of that mode together",
         "agent-mode-mismatch": "the agent key and the secret key are from different modes (test and live)",
         "key-rejected": "Stripe rejected the secret key",
         "agent-rejected": "Stripe rejected the agent key",
@@ -74,13 +85,13 @@ const UI: Record<"en" | "ru", PaymentsWords> = {
       },
       loading: "Asking which keys are set…",
       loadFailed: "Could not read the keys' state.",
-      howTitle: "Where to get the keys",
+      howTitle: "How it works",
+      howLine: "Four things worth knowing.",
       how: [
-        "On dashboard.stripe.com/apikeys take the publishable and the secret key; start with the test keys of a sandbox.",
-        "For payment events open dashboard.stripe.com/webhooks, create an event destination with the address https://stripe.<your domain>/api/stripe-webhook and copy its signing secret.",
-        "For this element's agent: on the same API keys page create a restricted key and choose «Authorizing agent access to your account» — Stripe then holds payouts, refunds and account changes for a reviewer.",
-        "The other elements of the node take payments through this element's doors: these keys never go to them.",
-        "To stop a key, choose «Expire key» for it on the API keys page: it stops working at once.",
+        { title: "Where the keys live", text: "Only in this Stripe element, on this computer. Nobody else sees them, Fractera included." },
+        { title: "Who uses them", text: "Every element of the node takes card payments through this element's doors. The keys never go to them." },
+        { title: "Why the webhook", text: "Stripe tells this element that a payment went through or was refunded. Without the signing secret it accepts no event." },
+        { title: "When a key starts working", text: "Right after «Save», without a deploy. The agent key — in the agent's next session. To stop a key, choose «Expire key» for it in Stripe." },
       ],
     },
     web3ElementNote: "By default the element works with the node wallet, as with the GitHub token and the OpenAI key; its own wallet takes precedence, and once it is removed the element works with the node wallet again.",
@@ -89,23 +100,28 @@ const UI: Record<"en" | "ru", PaymentsWords> = {
   },
   ru: {
     stripe: {
-      title: "Ключи Stripe",
-      lead: "Оплата картой элементов вашего узла поступает на ваш собственный аккаунт Stripe. Ключи остаются на этом компьютере, только в этом элементе; страница показывает только, какие из них заданы.",
-      restartNote: "Элемент читает ключи при запуске: новый ключ действует после его следующего запуска, ключ агента — в следующей сессии агента.",
-      secretLabel: "Секретный ключ",
-      secretHint: "sk_test_… или sk_live_… (подойдёт и ограниченный ключ rk_…). До сохранения проверяется у Stripe.",
-      publishableLabel: "Публикуемый ключ",
-      publishableHint: "pk_test_… или pk_live_… — того же режима, что и секретный.",
-      webhookLabel: "Секрет подписи вебхука",
-      webhookHint: "whsec_… — секрет подписи адреса событий, который вы создаёте на dashboard.stripe.com/webhooks («Reveal secret»).",
-      agentLabel: "Ключ агента (инструменты Stripe для агента)",
-      agentHint: "rk_test_… или rk_live_…: ограниченный ключ, созданный с отметкой «Authorizing agent access to your account», того же режима, что и секретный. Даёт агенту этого элемента инструменты MCP Stripe; выплаты, возвраты и смена настроек аккаунта, сделанные им, ждут решения проверяющего в Stripe. До сохранения проверяется у Stripe.",
+      modeTitle: "Режим",
+      modeLine: "Режим задают сами ключи: тестовые — тест, реальные — настоящие деньги.",
+      modeNow: { test: "Сейчас: тест", live: "Сейчас: реальный", none: "Ключей ещё нет" },
+      modeRows: {
+        test: { title: "Тестовый", text: "Ключи sk_test_ и pk_test_ из песочницы Stripe. Оплата картой 4242 4242 4242 4242, любой будущей датой и любым CVC: настоящие деньги не движутся. Начинайте с него." },
+        live: { title: "Реальный", text: "Ключи sk_live_ и pk_live_. Покупатели платят настоящими картами, деньги приходят на ваш аккаунт Stripe. Настоящие платежи Stripe принимает после активации аккаунта." },
+        switch: { title: "Как переключить", text: "В Stripe переключите песочницу и реальный режим слева вверху. Затем вставьте сюда вместе секретный и публикуемый ключ этого режима и новый секрет вебхука: у каждого режима свой адрес событий. Одиночный ключ другого режима узел не примет — он никогда не работает наполовину в тесте, наполовину в реальном." },
+      },
+      keysTitle: "Ключи",
+      keysLine: "Зелёным — заданные. Значения на эту страницу не возвращаются никогда.",
+      keys: {
+        STRIPE_SECRET_KEY: { label: "Секретный ключ", hint: "sk_test_… или sk_live_… (подойдёт и ограниченный ключ rk_…). До сохранения проверяется у Stripe.", where: "Stripe → API keys → Secret key → Reveal.", href: "https://dashboard.stripe.com/apikeys" },
+        STRIPE_PUBLISHABLE_KEY: { label: "Публикуемый ключ", hint: "pk_test_… или pk_live_… — того же режима, что и секретный.", where: "Stripe → API keys → Publishable key.", href: "https://dashboard.stripe.com/apikeys" },
+        STRIPE_WEBHOOK_SECRET: { label: "Секрет подписи вебхука", hint: "whsec_…", where: "Stripe → Workbench → Webhooks → ваш адрес https://stripe.<ваш домен>/api/stripe-webhook (события checkout.session.completed и charge.refunded) → Signing secret → Reveal.", href: "https://dashboard.stripe.com/webhooks" },
+        STRIPE_AGENT_API_KEY: { label: "Ключ агента — необязательно", hint: "rk_test_… или rk_live_…, того же режима, что и секретный. Платежи работают и без него.", where: "С ним агент этого элемента сам работает в вашем Stripe — товары, платежи, возвраты, — а выплаты, возвраты и смену настроек аккаунта Stripe задерживает до вашего одобрения. Как создать: Stripe → API keys → Create restricted key → отметить, что ключ для ИИ-агента (у него появится метка Agent) → дать только нужные права. С 11 января 2027 инструменты Stripe для агентов принимают только такие ключи.", href: "https://dashboard.stripe.com/apikeys" },
+      },
+      openInStripe: "Открыть в Stripe",
       isSet: "задан",
       notSet: "не задан",
-      mode: { test: "Тестовый режим: настоящие деньги не движутся.", live: "Рабочий режим: настоящие платежи." },
-      save: "Сохранить ключи",
+      save: "Сохранить",
       saving: "Проверяю у Stripe…",
-      saved: "Сохранено. Поля остаются пустыми: значения на страницу не возвращаются никогда.",
+      saved: "Сохранено — действует сразу, без развёртывания.",
       mcpOn: "Инструменты Stripe появятся у агента в его следующей сессии.",
       mcpNoScript: "В этой версии элемента инструментов Stripe для агента ещё нет — обновите элемент.",
       mcpFailed: "Инструменты Stripe для агента не настроены — попросите агента элемента выполнить «npm run mcp:stripe».",
@@ -116,8 +132,9 @@ const UI: Record<"en" | "ru", PaymentsWords> = {
         "bad-publishable": "публикуемый ключ начинается с pk_test_ или pk_live_",
         "bad-webhook": "секрет вебхука начинается с whsec_",
         "bad-agent": "ключ агента начинается с rk_test_ или rk_live_",
-        "mode-mismatch": "секретный и публикуемый ключи из разных режимов (test и live)",
-        "agent-mode-mismatch": "ключ агента и секретный ключ из разных режимов (test и live)",
+        "mode-mismatch": "секретный и публикуемый ключи из разных режимов (тест и реальный)",
+        "mode-switch-pair": "этот ключ другого режима — чтобы переключить, вставьте вместе секретный и публикуемый ключ этого режима",
+        "agent-mode-mismatch": "ключ агента и секретный ключ из разных режимов (тест и реальный)",
         "key-rejected": "Stripe отверг секретный ключ",
         "agent-rejected": "Stripe отверг ключ агента",
         "probe-failed": "Stripe не ответил — попробуйте через минуту",
@@ -126,13 +143,13 @@ const UI: Record<"en" | "ru", PaymentsWords> = {
       },
       loading: "Спрашиваю, какие ключи заданы…",
       loadFailed: "Не удалось прочитать состояние ключей.",
-      howTitle: "Где взять ключи",
+      howTitle: "Как это работает",
+      howLine: "Четыре вещи, которые стоит знать.",
       how: [
-        "На dashboard.stripe.com/apikeys возьмите публикуемый и секретный ключи; начните с тестовых ключей песочницы.",
-        "Для событий оплаты откройте dashboard.stripe.com/webhooks, создайте адрес событий (event destination) https://stripe.<ваш домен>/api/stripe-webhook и скопируйте его секрет подписи.",
-        "Для агента этого элемента: на той же странице API keys создайте ограниченный ключ и выберите «Authorizing agent access to your account» — тогда выплаты, возвраты и смену настроек аккаунта Stripe задерживает до решения проверяющего.",
-        "Другие элементы узла принимают оплату через двери этого элемента: эти ключи им не передаются никогда.",
-        "Остановить ключ — «Expire key» у него на странице API keys: он перестаёт работать сразу.",
+        { title: "Где живут ключи", text: "Только в этом элементе Stripe, на этом компьютере. Больше их не видит никто, Fractera тоже." },
+        { title: "Кто ими пользуется", text: "Каждый элемент узла принимает оплату картой через двери этого элемента. Сами ключи им не передаются." },
+        { title: "Зачем вебхук", text: "Так Stripe сообщает этому элементу, что оплата прошла или деньги вернули. Без секрета подписи событие не принимается." },
+        { title: "Когда ключ начинает работать", text: "Сразу после «Сохранить», без развёртывания. Ключ агента — в следующей сессии агента. Остановить ключ — «Expire key» у него в Stripe." },
       ],
     },
     web3ElementNote: "По умолчанию элемент работает кошельком узла — так же, как токеном GitHub и ключом OpenAI; свой кошелёк элемента сильнее, а удалив его, элемент снова работает кошельком узла.",

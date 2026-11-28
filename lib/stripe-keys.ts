@@ -35,6 +35,16 @@ export function stripeState(target: string): { set: StripeName[]; mode: StripeMo
   return { set, mode: modeOf(readVar(target, "STRIPE_SECRET_KEY")) }
 }
 
+/** 869 (the owner, 2026-11-28, Telegram 1870: «более явно указать отличия между тестовым и реальным режимом как происходит
+ * переключение»): режим задают сами ключи. Один ключ без пары, чей режим не совпадает с уже записанной парой, — отказ
+ * `mode-switch-pair`: переключение режима — секретный и публикуемый ключ нового режима вместе, иначе узел остался бы наполовину в
+ * тесте, наполовину в реальном. */
+export function pairMismatch(target: string, v: StripeInput): boolean {
+  const secret = modeOf(v.secretKey ?? readVar(target, "STRIPE_SECRET_KEY"))
+  const publishable = modeOf(v.publishableKey ?? readVar(target, "STRIPE_PUBLISHABLE_KEY"))
+  return !!secret && !!publishable && secret !== publishable
+}
+
 /** Проверка тела: формат каждого поданного ключа и один режим у секретного, публикуемого и ключа агента. Отказ называет род. */
 export function parseStripe(body: unknown): { ok: true; value: StripeInput } | { ok: false; error: string } {
   const b = (body ?? {}) as Record<string, unknown>

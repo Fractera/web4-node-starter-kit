@@ -2,29 +2,59 @@
 
 import { useEffect, useState } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import type { StripeWords } from "./payments.i18n"
+import { H2, Small } from "@/components/ui/typography"
+import type { StripeKeyName, StripeRow, StripeWords } from "./payments.i18n"
+import { StripeKeyRow } from "./stripe-key-row.client"
 
-// «ПЛАТЕЖИ → WEB2» (530-1): ключи Stripe цели — ядра (`core`) или элемента. Состояние (какие заданы, режим) спрашивается у двери
-// `/api/node/stripe` при открытии; «Сохранить» шлёт только заполненные поля, дверь проверяет их у Stripe и пишет в `.env.local`.
-// Значения на страницу не возвращаются никогда — поля после сохранения пустые. Опроса нет.
-// 573-4: ключ агента (`rk_…` с меткой агента) — инструменты MCP Stripe агента элемента; после записи дверь отвечает, готов ли его `.mcp.json`.
+// «ПЛАТЕЖИ → WEB2» (530-1): ключи Stripe элемента Stripe. Состояние (какие заданы, режим) спрашивается у двери `/api/node/stripe` при
+// открытии; «Сохранить» шлёт все заполненные поля, дверь проверяет их у Stripe и пишет в `.env.local` элемента. Значения на страницу не
+// возвращаются никогда — поля после сохранения пустые. Опроса нет.
+// 869 (the owner, 2026-11-28, Telegram 1870/1873): the architect panel's own style (.interface-design/system.md — the «Сервер» page):
+// three parts 48 px apart, each a subheading, one muted line and a bordered accordion card, nothing open until the person opens it.
+// The mode first — what test and live are and how the switch happens; then a row per key, green when set; then how it works. A saved
+// key works at once: the element reads its .env.local live (lib/live-env.mjs of the element, 869).
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
-type Name = "STRIPE_SECRET_KEY" | "STRIPE_PUBLISHABLE_KEY" | "STRIPE_WEBHOOK_SECRET" | "STRIPE_AGENT_API_KEY"
-type State = { set: Name[]; mode: "test" | "live" | null }
+const NAMES: StripeKeyName[] = ["STRIPE_SECRET_KEY", "STRIPE_PUBLISHABLE_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_AGENT_API_KEY"]
+const FIELD: Record<StripeKeyName, "secretKey" | "publishableKey" | "webhookSecret" | "agentKey"> = {
+  STRIPE_SECRET_KEY: "secretKey",
+  STRIPE_PUBLISHABLE_KEY: "publishableKey",
+  STRIPE_WEBHOOK_SECRET: "webhookSecret",
+  STRIPE_AGENT_API_KEY: "agentKey",
+}
+const EMPTY: Record<StripeKeyName, string> = { STRIPE_SECRET_KEY: "", STRIPE_PUBLISHABLE_KEY: "", STRIPE_WEBHOOK_SECRET: "", STRIPE_AGENT_API_KEY: "" }
+const TAG = "rounded-md border px-1.5 text-[length:var(--fs-small)]"
+type State = { set: StripeKeyName[]; mode: "test" | "live" | null }
+
+function Part({ id, title, line, aside, children }: { id: string; title: string; line: string; aside?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3" data-block={`stripe-part-${id}`}>
+      <div className="flex flex-col gap-1">
+        <div className="flex flex-wrap items-center gap-2"><H2 variant="ui">{title}</H2>{aside}</div>
+        <Small className="text-muted-foreground">{line}</Small>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function Rows({ id, rows }: { id: string; rows: StripeRow[] }) {
+  return (
+    <Accordion type="single" collapsible className="rounded-lg border border-border bg-card" data-block={`stripe-rows-${id}`}>
+      {rows.map((r, i) => (
+        <AccordionItem key={r.title} value={String(i)} data-block={`stripe-rows-${id}-${i}`}>
+          <AccordionTrigger className="px-4 py-3 hover:no-underline">{r.title}</AccordionTrigger>
+          <AccordionContent className="px-4"><Small className="text-foreground">{r.text}</Small></AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  )
+}
 
 export function StripeKeys({ target, words }: { target: string; words: StripeWords }) {
   const [state, setState] = useState<State | "loading" | "failed">("loading")
-  const [secretKey, setSecret] = useState("")
-  const [publishableKey, setPublishable] = useState("")
-  const [webhookSecret, setWebhook] = useState("")
-  const [agentKey, setAgent] = useState("")
+  const [values, setValues] = useState(EMPTY)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null)
 
@@ -39,15 +69,13 @@ export function StripeKeys({ target, words }: { target: string; words: StripeWor
     setBusy(true)
     setNote(null)
     try {
-      const r = await fetch(`${BASE}/api/node/stripe`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ target, secretKey, publishableKey, webhookSecret, agentKey }),
-      })
+      const body: Record<string, string> = { target }
+      for (const n of NAMES) body[FIELD[n]] = values[n]
+      const r = await fetch(`${BASE}/api/node/stripe`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       const j = (await r.json().catch(() => null)) as ({ ok?: boolean; error?: string; mcp?: "on" | "off" | "failed" | "no-script" } & Partial<State>) | null
       if (j?.ok) {
         setState({ set: j.set ?? [], mode: j.mode ?? null })
-        setSecret(""); setPublishable(""); setWebhook(""); setAgent("")
+        setValues(EMPTY)
         const mcp = j.mcp === "on" ? ` ${words.mcpOn}` : j.mcp === "no-script" ? ` ${words.mcpNoScript}` : j.mcp === "failed" ? ` ${words.mcpFailed}` : ""
         setNote({ ok: j.mcp !== "failed" && j.mcp !== "no-script", text: words.saved + mcp })
       } else setNote({ ok: false, text: `${words.failed} ${words.errors[j?.error ?? ""] ?? j?.error ?? r.status}` })
@@ -57,61 +85,51 @@ export function StripeKeys({ target, words }: { target: string; words: StripeWor
     setBusy(false)
   }
 
-  const badge = (name: Name) =>
-    state !== "loading" && state !== "failed" && state.set.includes(name)
-      ? <Badge variant="secondary" data-stripe-set={name}>{words.isSet}</Badge>
-      : <Badge variant="outline" data-stripe-unset={name}>{words.notSet}</Badge>
+  const ready = state !== "loading" && state !== "failed"
+  const mode = ready ? state.mode : null
+  const modeTag = ready ? (
+    <span className={`${TAG} ${mode === "live" ? "border-success/50 text-success" : mode === "test" ? "border-warning/50 text-warning" : "border-border text-muted-foreground"}`} data-stripe-mode={mode ?? "none"}>
+      {words.modeNow[mode ?? "none"]}
+    </span>
+  ) : null
+  const filled = NAMES.some((n) => values[n].trim())
 
   return (
-    <Card className="my-4 max-w-3xl" data-stripe-keys={target}>
-      <CardHeader>
-        <CardTitle className="text-xl font-semibold">{words.title}</CardTitle>
-        <CardDescription>{words.lead}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
+    <div className="flex flex-col gap-12" data-block="stripe-keys" data-stripe-keys={target}>
+      <Part id="mode" title={words.modeTitle} line={words.modeLine} aside={modeTag}>
+        <Rows id="mode" rows={[words.modeRows.test, words.modeRows.live, words.modeRows.switch]} />
+      </Part>
+      <Part id="keys" title={words.keysTitle} line={words.keysLine}>
         {state === "loading" ? (
-          <p className="inline-flex items-center gap-2 text-sm text-muted-foreground"><Spinner /> {words.loading}</p>
+          <Small className="inline-flex items-center gap-2 text-muted-foreground"><Spinner /> {words.loading}</Small>
         ) : state === "failed" ? (
-          <p className="text-sm text-destructive" role="alert">{words.loadFailed}</p>
-        ) : (
-          state.mode && <p className="text-sm text-foreground" data-stripe-mode={state.mode}>{words.mode[state.mode]}</p>
-        )}
-        <Field>
-          <div className="flex items-center gap-2"><FieldLabel htmlFor="stripe-secret">{words.secretLabel}</FieldLabel>{badge("STRIPE_SECRET_KEY")}</div>
-          <Input id="stripe-secret" type="password" autoComplete="off" spellCheck={false} className="font-mono" value={secretKey} onChange={(e) => setSecret(e.target.value)} />
-          <FieldDescription>{words.secretHint}</FieldDescription>
-        </Field>
-        <Field>
-          <div className="flex items-center gap-2"><FieldLabel htmlFor="stripe-publishable">{words.publishableLabel}</FieldLabel>{badge("STRIPE_PUBLISHABLE_KEY")}</div>
-          <Input id="stripe-publishable" autoComplete="off" spellCheck={false} className="font-mono" value={publishableKey} onChange={(e) => setPublishable(e.target.value)} />
-          <FieldDescription>{words.publishableHint}</FieldDescription>
-        </Field>
-        <Field>
-          <div className="flex items-center gap-2"><FieldLabel htmlFor="stripe-webhook">{words.webhookLabel}</FieldLabel>{badge("STRIPE_WEBHOOK_SECRET")}</div>
-          <Input id="stripe-webhook" type="password" autoComplete="off" spellCheck={false} className="font-mono" value={webhookSecret} onChange={(e) => setWebhook(e.target.value)} />
-          <FieldDescription>{words.webhookHint}</FieldDescription>
-        </Field>
-        <Field>
-          <div className="flex items-center gap-2"><FieldLabel htmlFor="stripe-agent">{words.agentLabel}</FieldLabel>{badge("STRIPE_AGENT_API_KEY")}</div>
-          <Input id="stripe-agent" type="password" autoComplete="off" spellCheck={false} className="font-mono" value={agentKey} onChange={(e) => setAgent(e.target.value)} />
-          <FieldDescription>{words.agentHint}</FieldDescription>
-        </Field>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" onClick={save} disabled={busy || (!secretKey.trim() && !publishableKey.trim() && !webhookSecret.trim() && !agentKey.trim())} data-stripe-save>
-            {busy ? words.saving : words.save}
-          </Button>
-          {note && <p className={note.ok ? "text-sm text-foreground" : "text-sm text-destructive"} role={note.ok ? "status" : "alert"}>{note.text}</p>}
-        </div>
-        <p className="text-[length:var(--fs-small)] text-muted-foreground">{words.restartNote}</p>
-        <Accordion type="single" collapsible className="rounded-md border border-border px-3">
-          <AccordionItem value="how" className="border-b-0">
-            <AccordionTrigger>{words.howTitle}</AccordionTrigger>
-            <AccordionContent>
-              <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">{words.how.map((x) => <li key={x}>{x}</li>)}</ul>
-            </AccordionContent>
-          </AccordionItem>
+          <Small className="text-destructive" role="alert">{words.loadFailed}</Small>
+        ) : null}
+        <Accordion type="single" collapsible className="rounded-lg border border-border bg-card" data-block="stripe-keys-rows">
+          {NAMES.map((n) => (
+            <StripeKeyRow
+              key={n}
+              name={n}
+              words={words.keys[n]}
+              set={ready && state.set.includes(n)}
+              value={values[n]}
+              onValue={(v) => setValues((x) => ({ ...x, [n]: v }))}
+              onSave={save}
+              busy={busy}
+              canSave={filled}
+              isSet={words.isSet}
+              notSet={words.notSet}
+              open={words.openInStripe}
+              save={words.save}
+              saving={words.saving}
+            />
+          ))}
         </Accordion>
-      </CardContent>
-    </Card>
+        {note ? <Small className={note.ok ? "text-success" : "text-destructive"} role={note.ok ? "status" : "alert"} data-stripe-note={note.ok ? "ok" : "failed"}>{note.text}</Small> : null}
+      </Part>
+      <Part id="how" title={words.howTitle} line={words.howLine}>
+        <Rows id="how" rows={words.how} />
+      </Part>
+    </div>
   )
 }
