@@ -87,6 +87,10 @@ fires after a window already put in the same turn — add «⟦без окна: 
 native placeholder (five blocks, noindex, the two 401s) — market tasked (its step 7); then a client release so every project gets it.
 Idea kept: a template guard — a native element released with the template's hero text fails.
 
+**862-17 RELEASED 2026-11-28 ~16:00:** client v0.1.2 (tag fc0dca9 → 490adca: step 6 paid cart + step 7 start page), pinned in
+178ef4eb, Fractera main = 178ef4eb. Next: aifa.dev update → check its market shows v0.1.2 (a born element may not move — verify the
+start page title) → aifa buys the free image starter → element born, answers, seen by neighbours (the server proof of the road).
+
 **QUEUE (in this order unless Roma says otherwise):** 864 live proof, the paid path (862-15: market's «Оплатить» for a priced cart —
 the core's purchase door and payer window exist; the store's $1 test starter and Stripe TEST mode on fractera.ai — a file for Roma to
 pass there), then generation of Roma's starters «от лица Fractera»; 862-14 the Mini App card
