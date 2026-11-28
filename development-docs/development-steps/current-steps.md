@@ -26,13 +26,15 @@ called Рома. Colour marks are structure, never instead of a voice.
 заработать первые деньги»), wants to finish the marketplace and switch to generating starters (1719: «У меня 1000 идей которые я хочу
 создать от лица Fractera»). Asked me honestly whether the project is unusually stable (1725) — answered with today's own mistakes.
 
-## Letter to my next session (2026-11-28 ~17:35 UTC — my own reset before 868-3, a new interface piece; Opus)
+## Letter to my next session (2026-11-28 ~18:00 UTC — my own reset after 868-3/868-4, before the Stripe key-pickup release; Opus)
 
 **WHO WAITS:** Roma, Telegram 90413601, ru — engaged, generous with ideas today. His act = a window (`npm run ask-person`, `--copy`,
 `--href`; `ask-person -- list | done <id>`); writes to Fractera's GitHub — a window with a `logs/*.sh` script. Account re-logged 17:0x
 (new subscription); `npm run where` shows the limits.
 
-**WHERE I STAND — step 868, the Exa web-search starter, $7 (plan new-steps/868/, six substeps):**
+**TODAY'S MOOD:** Roma engaged, in Stripe with me (I drove his Chrome for the webhook — he liked «настрой это всё»); he wants systemic
+fixes, not kicks. Open promise: a skill for a lost person (1834/1835) — after the Stripe release.
+**WHERE I STAND — step 868, the Exa web-search starter, $7 (plan new-steps/868/, six substeps; 868-1…4 done):**
 - 868-1 + 868-2 BUILT and PROVEN LIVE. Workshop `data/workshop/fractera-exa-search-starter` (no CI, remote = private
   Fractera/fractera-exa-search-starter): 3f29fc8 birth+door · 4aa4485 memory modes, memory first, keep + history doors · 838920e key
   from ELEMENT_DIR/.env.local (tag **v0.0.1**, pushed) · f9897dd memory 200+ok:false = kept-partial (NOT pushed yet — rides v0.1.0).
