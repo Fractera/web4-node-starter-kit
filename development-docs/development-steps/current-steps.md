@@ -11,12 +11,13 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 21:35 UTC — THE MAC'S CORE BUILD STARTS (870 + labels; prebuild RC=0, prove:build-wall --full OK at 413e2c40;
-Roma's order 1913/1915). WHEN BACK: (1) serve:status, builtAt new; (2) RUNTIME of the hidden modules: eyes on the Stripe page and
-/ru/architect, /api/node/elements says native for a7v66, the Telegram reply works, market's agent is back, npm run check:bundle-requires,
-grep logs/svc*/core error log for getBuiltinModule|Cannot find module|is not a function; (3) git push origin main; (4) read server-wall
-§5/§6 + memory walled-bot-regression-gate; write logs/870-fractera.sh (as 869-fractera.sh) → CALL Roma: that window, then ONE server
-update window (fractera.ai first, proven there, then aifa.dev). Build FAILED → read logs/core-build.log, fix, no second build blind.
+**Last change:** 2026-11-28 21:32 UTC — the Mac's core build is GOOD (008c0850, builtAt 21:22:45) and the hidden modules WORK LIVE: every
+turned-on element 200, market's agent is back, check:bundle-requires OK (1970 files), no module errors in the core's logs, eyes on the
+Stripe page clean, /api/node/elements says a7v66 and cck60 native (fc4vk, root custom), the built claude-auth door started `claude auth
+status` and read it (child_process). The fork = 008c0850. Roma is called: windows 1/2 (logs/870-fractera.sh) and 2/2 (fractera.ai: «привет»
+to a walled element's bot → update → «привет» again); a00e8887 (forward the store's file) is open too. AFTER them: Fractera main =
+the core's HEAD; architect.fractera.ai/api/health builtAt newer than 2026-11-28T16:04:36; the Stripe page there (set keys green, «Сейчас:
+тест»); stripe.fractera.ai builtAt (17:50:48 is the old one); the store's report → Roma's yes; then aifa.dev the same way → 868-6.
 Roma 1915, verbatim: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — so
 CALL HIM when his hands are needed, with everything else ready (it replaces the silence I promised in 1914).
 
