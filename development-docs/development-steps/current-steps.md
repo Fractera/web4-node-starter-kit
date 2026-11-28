@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~18:58 UTC — 1st build FAILED (Button asChild, Base UI; fixed cfd5f8f3, tsc 0); 2nd core build for the Stripe page started (Roma 1881 «на скриншоты я конечно согласен»). AFTER IT: serve:status; eyes on <core>/ru/architect/stripe/settings/payments/web2 at 1440 and 390, light+dark, open a key row; curl the door negative (lone pk_live_ with stored test → 400 mode-switch-pair; Stripe is off here — check what is stored first); screenshots to Roma; then a window: push the core to Fractera (memory prebuild-before-fractera-push), then Roma updates fractera.ai.
+**Last change:** 2026-11-28 ~19:10 UTC — 2nd core build GOOD (62260fab); Stripe page seen by eyes 1440 light + 390 dark, console clean, screenshots sent (1889-1891); window 446a839e = logs/869-fractera.sh (core → Fractera main). NEXT after it: Roma updates fractera.ai (memory server-update-exact-buttons); then check there: page green for set keys + «Сейчас: тест»; negative: lone fake pk_live_ → 400 mode-switch-pair, nothing written; webhook live without deploy. Lesson: `timeout` is absent on macOS — a tsc run through it never ran.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
