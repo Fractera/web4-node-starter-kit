@@ -55,13 +55,14 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
    Roma 1803 grew 868-2: memory first (`source: both|memory|web`, memory's `POST /v1/recall`), `seen` marks, the history door.
    Store standard v1.4 (core 5c0b254e): private starters read by Fractera's GitHub App; the file sent to Roma for fractera.ai (1805,
    data/main-agent/outbox/for-fractera-ai-private-starters-v1.4.md).
-   868-2 BUILT (workshop 4aa4485; tests 40/11/12, prebuild + next build green). NOW (started ~18:00): a REHEARSAL element on the Mac
-   from a local kept copy — data/node/starters/exa-search/v0.0.1 (git archive of 4aa4485, order «rehearsal-868», not from the store) →
-   `npm run market -- install rehearsal-868 exa-search --again`; then live: memory digest → `npm run remind`, and Roma's Exa key through
-   the element's own window. If it half-fails: delete the element (`DELETE /api/architect/items/<id>`, confirm = its display name).
+   868-2 BUILT (workshop 4aa4485; tests 40/11/12, prebuild + next build green). REHEARSAL element born on the Mac 2026-11-28 ~18:05:
+   **a7v66 «Веб-поиск Exa», port 24687** (kept copy data/node/starters/fractera-exa-search-starter/v0.0.1, order «rehearsal-868»).
+   Its worker (a7v66--work) got the live-check job: memory-mode digest, own doors, then the Exa key window to Roma, then a real search
+   → reply-core. **Next action:** read its report (`npm run state`), then 868-3.
+6. DEFECT (865 queue): `market install` of a NATIVE starter births it as custom — card «custom element», folder WEB4-ITEMS/user/a7v66.
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
 5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
-6. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
+7. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
 
 **CLUES:** this node fr-bca37113836ff060; core 24680, market 24697, fc4vk 24686. Market's cart page: `/ru/admin/cart`
 (the core door `/api/node/market-link?to=cart|recommendations|purchases`). Element delete: `DELETE /api/architect/items/<id>` with
