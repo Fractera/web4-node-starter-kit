@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~18:35 UTC — Stripe page 175b8a58 committed (not built); card sent 1875, Roma's yes awaited; window 4d5f2352 waits.
+**Last change:** 2026-11-28 ~18:45 UTC — 869 published by Roma (===869_RELEASED===), pinned, core pushed; six natives deploying; Stripe page waits its core build.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -35,8 +35,9 @@ v1.3.48 local; stripe.mjs, webhook, openai-key via liveEnv; 3 tests isolated by 
 live: built stripe standalone on 25600, ELEMENT_DIR tmp: webhook 503 → secret saved by rename → 400 no_signature, removed → 503, no
 restart; log «[env] live without a deploy». Release dry green both; node token 403 → window 4d5f2352 runs logs/869-release.sh (gh key):
 release native v0.1.89 + custom v0.3.251, rollout native → auth,data,storage,cache,memory,market (package.json left out: merge conflict;
-guard wired into their prebuild at their next take), stripe push v1.3.48. AFTER «Готово»: pin native + custom, pin stripe v1.3.48
-(registry one hunk), pull market workshop; offer native v0.1.89 to vectors, config, graph, embeddings (own commits/instrumentation) and
+guard wired into their prebuild at their next take), stripe push v1.3.48. DONE 18:40: Roma ran it (all tags on GitHub = workshop HEADs: native 445934e, custom a901c0c, stripe 3a9d3fc, auth 3a34fec…);
+rollout pins 37a19592, native pin d605e3f, custom 3ce1714, stripe f2e963c8; market workshop pulled to v0.1.3; core pushed; stripe
+installed v1.3.48 (off on the Mac — no keys); deploy of auth,data,storage,cache,memory,market started 18:44. STILL: offer native v0.1.89 to vectors, config, graph, embeddings (own commits/instrumentation) and
 custom to born ones — after Roma's word (wakes agents); one core build with the Stripe page; servers with the next update.
 **Roma's Stripe keys page wishes (1870/1873, screenshot of architect…/stripe/settings/payments/web2), verbatim:** «Нужно более явно
 указать отличия между тестовым и реальным режимом как он происходит переключение. Во вторых нужно использовать соответствующие наш
