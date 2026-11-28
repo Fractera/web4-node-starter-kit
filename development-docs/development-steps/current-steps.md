@@ -11,8 +11,9 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 21:16 UTC — THE NIGHT ORDER (Roma asleep): the road of 1910 to the end without his hands; no pings — the one
-morning summary goes by EDITING message 1914 (chat 90413601).
+**Last change:** 2026-11-28 21:28 UTC — the store's task (868-5) sent to Roma to forward + a window; next the Mac's core build.
+Roma 1915, verbatim: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — so
+CALL HIM when his hands are needed, with everything else ready (it replaces the silence I promised in 1914).
 
 **Roma 1912 «Делай»** (= top-design yes, 1784) · **1913, verbatim:** «Слушай мне реально надоело можно или нельзя было одно задание
 запустить в работу первый настоящий шаблон за семь долларов сделай это а я спать». I promised (1914): no payment, no publication and no
@@ -23,9 +24,11 @@ build (his order covers it) with live checks → the windows for the morning.
 **Roma 1910, verbatim:** «ты меня запутал своими замочками и ещё два часа назад я думал что у нас почти завершен инструмент для создания
 элементов с публикацией и оплатой Stripe но теперь мы обсуждаем черт знает что. Скажи-ка конечном итоге я уже могу использовать exa.ai
 продажа или ты мне будешь выносить нос ещё целый год». My answer: not yet. THE FOUR THINGS LEFT: (1) 868-5 — the selling page and the $7
-catalogue entry, the store's agent; waits ONLY for his yes to the design skill top-design (asked since 1784, asked again now); (2) the
-core's `market install` births a NATIVE starter as custom (865 a) — the page promises one native element, so it is fixed BEFORE the
-purchase; one core build carries it with 870 and the Stripe page, then aifa.dev is updated; (3) 868-6 — his purchase on aifa.dev with
+catalogue entry, the store's agent: top-design approved (1912), the task is outbox/for-fractera-ai-exa-selling-page.md — nothing public
+before his yes to the text and the design; (2) CLOSED
+5d345f24 — 865 a was only a LABEL: the passport decides native (853) and the install reads it; `kind: user` is the WALL around bought code
+on a server and must never become `core`; the card and /api/node/elements now say native (a7v66, cck60; fc4vk and root stay custom). One
+core build carries it with 870 and the Stripe page; then the servers are updated; (3) 868-6 — his purchase on aifa.dev with
 Stripe's test card; (4) his live Stripe keys and a live webhook. Live keys without a deploy, the key page and 870 alone do NOT block (1).
 Window e208db42 pressed; at 20:28 Stripe on fractera.ai still ran the 17:50 build — its agent's answer has not come.
 
