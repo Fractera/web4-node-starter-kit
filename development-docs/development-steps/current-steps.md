@@ -43,7 +43,7 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
   (1783: no junk starters). Test element mpso1 deleted on the Mac 16:27.
 
 **OPEN NOW (in order):**
-1. Window 825585ac — `bash logs/archive-test-starters.sh` (archive the three test repos; reversible).
+1. DONE 2026-11-28: the three test repos archived by Roma (checked: isArchived true).
 2. Files sent to Roma for the agents (1789/1790): fractera.ai — remove the test starters from the catalogue, drop 4-18, keep 4-14…4-17,
    answer «does your archive door read a PRIVATE Fractera repo?»; aifa.dev — delete any element born from a test starter.
 3. **Step 868 — the first real starter, web search through Exa, $7 (plan new-steps/868-the-first-real-starter-exa-web-search.md).**
