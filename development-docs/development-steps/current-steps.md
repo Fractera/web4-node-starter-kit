@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~17:58 UTC — 868-4 published v0.1.0 private; next the Stripe key-pickup release, then the lost-person skill, 868-5.
+**Last change:** 2026-11-28 ~18:15 UTC — 869 live env built and proven; publish window 4d5f2352 waits Roma; next the Stripe keys page (1870/1873).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -27,6 +27,24 @@ called Рома. Colour marks are structure, never instead of a voice.
 создать от лица Fractera»). Asked me honestly whether the project is unusually stable (1725) — answered with today's own mistakes.
 
 ## Letter to my next session (2026-11-28 ~18:00 UTC — my own reset after 868-3/868-4, before the Stripe key-pickup release; Opus)
+
+**869 — THE ELEMENT'S ENVIRONMENT IS LIVE (Roma 1861) — IN FLIGHT 18:15:** lib/live-env.mjs (startLiveEnv in instrumentation: applies
+ELEMENT_DIR/.env.local at start + folder watch; liveEnv(name) one stat; FIXED PORT/HOSTNAME/NODE_ENV/NEXT_*), test lib/live-env.test.mjs
+8/8, guard scripts/check-live-env.mjs (module-scope env reads; *_PATH/_DIR/_FILE allowed) in prebuild. Workshops: stripe 3a9d3fc (tag
+v1.3.48 local; stripe.mjs, webhook, openai-key via liveEnv; 3 tests isolated by ELEMENT_DIR), native 445934e, custom a901c0c. Proof
+live: built stripe standalone on 25600, ELEMENT_DIR tmp: webhook 503 → secret saved by rename → 400 no_signature, removed → 503, no
+restart; log «[env] live without a deploy». Release dry green both; node token 403 → window 4d5f2352 runs logs/869-release.sh (gh key):
+release native v0.1.89 + custom v0.3.251, rollout native → auth,data,storage,cache,memory,market (package.json left out: merge conflict;
+guard wired into their prebuild at their next take), stripe push v1.3.48. AFTER «Готово»: pin native + custom, pin stripe v1.3.48
+(registry one hunk), pull market workshop; offer native v0.1.89 to vectors, config, graph, embeddings (own commits/instrumentation) and
+custom to born ones — after Roma's word (wakes agents); one core build with the Stripe page; servers with the next update.
+**Roma's Stripe keys page wishes (1870/1873, screenshot of architect…/stripe/settings/payments/web2), verbatim:** «Нужно более явно
+указать отличия между тестовым и реальным режимом как он происходит переключение. Во вторых нужно использовать соответствующие наш
+внутренний дизайн систему а именно специально создан для административных элементов. В-третьих те успешно заданные ключи нужно
+посвятить зелёным в том числе бейдж сейчас не видно установил я или не установил ключ. Также обязательно под каждым секретным ключом
+нужно поставить кнопку ссылка которая открывает именно этот репозиторий у Stripe. Также коротко описать как это работает» · «ключ
+агента я так и не установил потому что не понял что это такое и где его искать». Exa v0.1.0 FROZEN by the store (1866): sha256
+366b0b45…3ac7, 6942001 bytes, 422 negative ok, 0 leaks; catalogue entry only after 868-5 + Roma's yes.
 
 **WHO WAITS:** Roma, Telegram 90413601, ru — engaged, generous with ideas today. His act = a window (`npm run ask-person`, `--copy`,
 `--href`; `ask-person -- list | done <id>`); writes to Fractera's GitHub — a window with a `logs/*.sh` script. Account re-logged 17:0x
