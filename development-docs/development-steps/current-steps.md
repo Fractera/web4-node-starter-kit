@@ -18,6 +18,8 @@ status` and read it (child_process). The fork = 008c0850. Roma is called: window
 to a walled element's bot → update → «привет» again); a00e8887 (forward the store's file) is open too. AFTER them: Fractera main =
 the core's HEAD; architect.fractera.ai/api/health builtAt newer than 2026-11-28T16:04:36; the Stripe page there (set keys green, «Сейчас:
 тест»); stripe.fractera.ai builtAt (17:50:48 is the old one); the store's report → Roma's yes; then aifa.dev the same way → 868-6.
+The element market: supervision cycle 9 of 10, spent mostly by core builds (a returned agent repeats its «done»), no new work; its 6-3
+waits for the slug `fractera-exa-search-starter` in the catalogue — give it then, and renew the supervision (npm run supervise) first.
 Roma 1915, verbatim: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — so
 CALL HIM when his hands are needed, with everything else ready (it replaces the silence I promised in 1914).
 
