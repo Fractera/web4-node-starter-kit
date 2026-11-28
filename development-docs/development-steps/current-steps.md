@@ -55,7 +55,10 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
    Roma 1803 grew 868-2: memory first (`source: both|memory|web`, memory's `POST /v1/recall`), `seen` marks, the history door.
    Store standard v1.4 (core 5c0b254e): private starters read by Fractera's GitHub App; the file sent to Roma for fractera.ai (1805,
    data/main-agent/outbox/for-fractera-ai-private-starters-v1.4.md).
-   **Next action:** build 868-2 in the workshop (settings in SERVICE_DATA_DIR, neighbourFetch("memory", …), keep + history doors).
+   868-2 BUILT (workshop 4aa4485; tests 40/11/12, prebuild + next build green). NOW (started ~18:00): a REHEARSAL element on the Mac
+   from a local kept copy — data/node/starters/exa-search/v0.0.1 (git archive of 4aa4485, order «rehearsal-868», not from the store) →
+   `npm run market -- install rehearsal-868 exa-search --again`; then live: memory digest → `npm run remind`, and Roma's Exa key through
+   the element's own window. If it half-fails: delete the element (`DELETE /api/architect/items/<id>`, confirm = its display name).
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
 5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
 6. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
