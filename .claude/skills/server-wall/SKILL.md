@@ -70,6 +70,12 @@ LOGNAME, SHELL, NODE_OPTIONS.
 
 ## 5. Traps already paid for (newest first; add every new one here with its date and fix)
 
+- 2026-11-28 870 (paid: fractera.ai's update, the owner waiting): the core build died on «reading dir data/services/lidt5/keys —
+  Permission denied» — the store's private key folder (0700, fe-lidt5), which is right and stays closed. Turbopack evaluates `path`,
+  `fs`, `fs/promises` and `child_process` calls and walks every element's data; the Mac, where all is readable, builds green.
+  `turbopackIgnore` comments and `resolveAlias` do NOT stop it (measured). Fix: the loader `lib/build/untraced/loader.cjs` hides those four
+  imports from the bundler — by the parser, never by text: programs kept in strings (`node -e` as fe-<id>) must stay as they are. Never
+  chmod an element's private folder for a build, never move `data/` aside. Proof: `npm run prove:build-wall` (§6.8).
 - 2026-11-23 846 (paid: the owner's fifth silent bot, cmdfc «Diana» on aifa.dev): the element's session started 15:44 UTC before its bot
   existed (no `--channels`, the plugin off), the bot was connected 15:53, nothing restarted the session — the bot read Start, sent the
   state, and every word after it went nowhere; the node drew only a banner. A «close + wake» from the server's agent did not restart
@@ -138,6 +144,8 @@ LOGNAME, SHELL, NODE_OPTIONS.
 6. Tests: `scripts/node-key-split.test.mjs` (gate rules, the redirect), `scripts/element-wall.test.mjs` (helper, dry:
    `FRACTERA_ELEMENT_DRY=1`), `scripts/terminal-auth.test.mjs` (shells, the login link) — each new trap gets its negative here.
 7. A rule the core's routes run — read it in the BUILT code (`.next/server`), never only in `lib/`: `npm run check:bundle-requires`.
+8. Before a push to Fractera that adds or changes server code: `npm run prove:build-wall` — the core compiles beside a folder nobody may
+   read (a copy of HEAD in the temporary folder, 1–2 minutes, the node untouched; `--full` — types and pages too).
 8. Look from inside before and after (the owner, 2026-11-22, Telegram 875: «спросить … изнутри»): the server's main agent sees what this
    computer cannot — `getent passwd fe-<id>`, `/etc/fractera/elements`, the built chunk, the door's answer on loopback.
 9. On the server itself only through the owner's hands or the server's agent (read-only): `sudo -n /usr/local/sbin/fractera-element run

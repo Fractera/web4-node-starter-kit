@@ -27,6 +27,17 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   serverExternalPackages: ["better-sqlite3"],
 
+  // 870: the build never walks data/ — a walled element's private folder there (0700) killed every core build of a server. Why, what was
+  // measured and what this loader may never touch: lib/build/untraced/loader.cjs.
+  turbopack: {
+    rules: {
+      "*.{ts,tsx,mjs,cjs,js}": {
+        condition: { all: [{ not: "foreign" }, { not: "browser" }, { not: { path: "lib/build/untraced/*" } }, { content: /["'](?:node:)?(?:path|fs|fs\/promises|child_process)["']/ }] },
+        loaders: ["./lib/build/untraced/loader.cjs"],
+      },
+    },
+  },
+
   // 🔒 261: страница «Архитектура» стала страницей M2M. Старый адрес живёт в
   // чужих закладках и ссылках — он отвечает постоянной переадресацией, а не 404.
   async redirects() {
