@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~18:15 UTC — 869 live env built and proven; publish window 4d5f2352 waits Roma; next the Stripe keys page (1870/1873).
+**Last change:** 2026-11-28 ~18:35 UTC — Stripe page 175b8a58 committed (not built); card sent 1875, Roma's yes awaited; window 4d5f2352 waits.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -43,7 +43,11 @@ custom to born ones — after Roma's word (wakes agents); one core build with th
 внутренний дизайн систему а именно специально создан для административных элементов. В-третьих те успешно заданные ключи нужно
 посвятить зелёным в том числе бейдж сейчас не видно установил я или не установил ключ. Также обязательно под каждым секретным ключом
 нужно поставить кнопку ссылка которая открывает именно этот репозиторий у Stripe. Также коротко описать как это работает» · «ключ
-агента я так и не установил потому что не понял что это такое и где его искать». Exa v0.1.0 FROZEN by the store (1866): sha256
+агента я так и не установил потому что не понял что это такое и где его искать». STRIPE PAGE DONE IN CODE 175b8a58 (not built): decision card sent (1875) before code — no answer yet; three parts (mode with
+test/live/switch rows + «Сейчас» tag, keys rows green when set with «Открыть в Stripe» → dashboard.stripe.com/apikeys|webhooks and
+per-row «Сохранить» sending every filled field, how it works ×4); door refuses a lone other-mode key (mode-switch-pair, before the
+probe — negative control by curl after the build). Guards green (i18n 44 failures pre-existing). Build = after Roma's run + pins, one
+core build; then eyes 1440/390 both themes, screenshot to Roma. Exa v0.1.0 FROZEN by the store (1866): sha256
 366b0b45…3ac7, 6942001 bytes, 422 negative ok, 0 leaks; catalogue entry only after 868-5 + Roma's yes.
 
 **WHO WAITS:** Roma, Telegram 90413601, ru — engaged, generous with ideas today. His act = a window (`npm run ask-person`, `--copy`,
