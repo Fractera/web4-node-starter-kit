@@ -11,7 +11,14 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 20:30 UTC — PRIORITY by Roma 1910: ONLY the road to selling Exa; nothing beside it, short plain answers.
+**Last change:** 2026-11-28 21:16 UTC — THE NIGHT ORDER (Roma asleep): the road of 1910 to the end without his hands; no pings — the one
+morning summary goes by EDITING message 1914 (chat 90413601).
+
+**Roma 1912 «Делай»** (= top-design yes, 1784) · **1913, verbatim:** «Слушай мне реально надоело можно или нельзя было одно задание
+запустить в работу первый настоящий шаблон за семь долларов сделай это а я спать». I promised (1914): no payment, no publication and no
+server update without him. 21:15: fractera.ai answers everywhere; Stripe there has the same pid since 19:25 (the gaps in my watch were
+this Mac's network), still the 17:50 build. Night order: the store's task file → the install defect with its proof → the Mac's core
+build (his order covers it) with live checks → the windows for the morning.
 
 **Roma 1910, verbatim:** «ты меня запутал своими замочками и ещё два часа назад я думал что у нас почти завершен инструмент для создания
 элементов с публикацией и оплатой Stripe но теперь мы обсуждаем черт знает что. Скажи-ка конечном итоге я уже могу использовать exa.ai
