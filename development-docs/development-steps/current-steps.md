@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~20:30 UTC — 870 fixed and proven in a copy (2b5104b2); the Mac's core build waits for Roma's yes (memory ask-before-core-build).
+**Last change:** 2026-11-28 20:20 UTC — Roma 1905 «Вы решили это?»: measured — Stripe on fractera.ai still RUNS its 17:50 build (builtAt; only its code is v1.3.48), so 869 is NOT live there; a window gives him the words for its agent: deploy Stripe alone, the LIVE_ENV_PROBE proof. 870 (2b5104b2) is proven in a copy; the Mac's core build waits for his yes.
 
 **870 — THE CORE BUILD MUST NOT WALK data/ (IN FLIGHT, blocks every core update of a server).** fractera.ai: Fractera 96c71eb6 merged
 (HEAD d9dedb76), elements new (stripe v1.3.48), but the core build died: Turbopack «reading dir data/services/lidt5/keys — Permission
