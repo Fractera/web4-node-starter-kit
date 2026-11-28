@@ -3,7 +3,7 @@
 
 import { Check, ExternalLink } from "lucide-react"
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Small } from "@/components/ui/typography"
 import type { StripeKeyName, StripeKeyWords } from "./payments.i18n"
@@ -41,11 +41,9 @@ export function StripeKeyRow({ name, words, set, value, onValue, onSave, busy, c
       </AccordionTrigger>
       <AccordionContent className="flex flex-col gap-2 px-4" data-block={`stripe-key-${name}-body`}>
         <Small className="text-muted-foreground">{words.where}</Small>
-        <Button asChild variant="outline" size="sm" className="w-fit">
-          <a href={words.href} target="_blank" rel="noopener noreferrer" data-stripe-open={name}>
-            {open} <ExternalLink aria-hidden data-icon="inline-end" />
-          </a>
-        </Button>
+        <a href={words.href} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", size: "sm", className: "w-fit" })} data-stripe-open={name}>
+          {open} <ExternalLink aria-hidden data-icon="inline-end" />
+        </a>
         <Input
           id={id}
           aria-label={words.label}
