@@ -12,7 +12,7 @@ with a real starter, no junk). 864 — 864-1 closed live, 864-2 (the card's butt
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~16:30 UTC — v0.1.2 released and on aifa.dev; test starters cancelled; 868 (Exa, $7) planned.
+**Last change:** 2026-11-28 ~17:10 UTC — 868-1 built (workshop 3f29fc8), 868-2 (deep memory, Roma 1800) planned.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -46,10 +46,13 @@ GitHub (push, archive) are refused to me by the auto-mode classifier — always 
 1. DONE 2026-11-28: the three test repos archived by Roma (checked: isArchived true).
 2. Files sent to Roma for the agents (1789/1790): fractera.ai — remove the test starters from the catalogue, drop 4-18, keep 4-14…4-17,
    answer «does your archive door read a PRIVATE Fractera repo?»; aifa.dev — delete any element born from a test starter.
-3. **Step 868 — the first real starter, web search through Exa, $7 — UNFOLDED into new-steps/868/ (main + 868-1…5), sent to Roma
-   for his yes 2026-11-28 ~16:50.** Next action after the yes: build 868-1 — a new workshop clone
-   `data/workshop/fractera-exa-search-starter` from native v0.1.88, the door `/api/search` with the buyer's `EXA_API_KEY` (Exa facts
-   and prices are in 868-main.md, read from the primary sources). Plane 2 needs an Exa key set by Roma in the element's window.
+3. **Step 868 — the Exa web-search starter, $7 (new-steps/868/, six substeps; Roma's go 1797 «согласен»).**
+   868-1 BUILT in `data/workshop/fractera-exa-search-starter` (native v0.1.88, commit 3f29fc8, no remote yet): `test:search` 25 ok,
+   prebuild RC=0, live on :25603 — 401 without the node key, 412 no_exa_key, real Exa 401 for a fake key → 502 exa_key_rejected, the
+   key read from .env.local with no restart and absent from body and log. UNPROVEN: real results — needs a real Exa key (the element
+   asks it with `ask-person --secret EXA_API_KEY` once it lives on a node; the workshop has no window). Roma 1800 added 868-2: keep
+   searches in the deep memory — off · digest · full · chosen by voice — through memory's `POST /v1/remember` (node key).
+   **Next action:** build 868-2 in the workshop (settings in SERVICE_DATA_DIR, neighbourFetch("memory","/v1/remember"), keep door).
 4. Stripe: keys only on fractera.ai's «Stripe payments», entered by Roma in its window (test, then live); never me, never a chat.
 5. Design skill for the store's selling landing — proposed top-design (Roma's yes pending, 1784).
 6. The 865 defects queue gained: market's `describe:publish` → 404 «not a born element».
