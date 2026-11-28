@@ -11,7 +11,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-28 ~17:35 UTC — 868-1/2 proven live on a7v66; v0.0.1 private; v1.4 App installed; letter before 868-3.
+**Last change:** 2026-11-28 ~17:40 UTC — 868-3 done in the workshop (b445ade); next 868-4 and the lost-person skill.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -47,11 +47,16 @@ called Рома. Colour marks are structure, never instead of a voice.
   publish window carries github.com/settings/installations/186884936 → Select repositories → Save. Asked the store to run §4.5 on v0.0.1
   (file outbox/for-fractera-ai-exa-v0.0.1-proof.md, sent as 1830) — wait its report (sha256 of v0.0.1, 422 negative, no leaks).
 
-**NEXT ACTION — 868-3:** the element's start page (noindex, static, its own sections, ru/en) + a settings screen: the memory mode as four
-choices (shadcn RadioGroup) saved to SERVICE_DATA_DIR (a door for it, session-gated for the element's architect/admin — read the template's
-admin pages first), the key: a button/line that tells the agent to open the key window, + the hint where Exa's key is. FIRST load skills
-interface-design, use-primitives, use-shadcn (the hook refuses .tsx otherwise) and run parts_find; eyes 1440/390 on the standalone build.
-Then 868-4: v0.1.0 tag on the workshop (with f9897dd and 868-3), Roma's window script. 868-5 store landing (top-design pending Roma's yes).
+**868-3 DONE (17:38, workshop b445ade, not pushed — rides v0.1.0):** start page (noindex by a new page-meta flag `noindex` in
+lib/page-tree.ts + lib/branch-page.tsx — a template-wide gain, carry it into the native template's next release), admin page
+_pages/exa-search + widget-dynamic-exa-search-settings, door /<lang>/admin/api/search-settings (architect/admin), settings.mjs
+(test:search-settings 9/9), RadioGroup + card. Proofs: eyes 1440/390 light+dark clean; a click saved «full»; door 401 via cf-ray, 400
+bad mode; with an address /en/privacy index vs /en noindex. The shadcn CLI adds a stray npm `cn` and `import from "cn"` — reverted.
+**NEXT ACTION — 868-4:** v0.1.0 tag on the workshop (f9897dd + b445ade), Roma's window script logs/868-publish.sh. Then 868-5 store
+landing. Promised Roma (1834/1835): a skill for a lost person (signs of confusion → «open the computer, I click via Chrome» + «send a
+screenshot here»), over help-in-browser/act-with-the-person — after 868-3, today. Roma in Stripe sandbox: test keys set on fractera.ai,
+webhook asked (1843: destination <stripe element address>/api/stripe-webhook, checkout.session.completed + charge.refunded, whsec_ to
+fractera.ai's window). Then 868-4: v0.1.0 tag on the workshop (with f9897dd and 868-3), Roma's window script. 868-5 store landing (top-design pending Roma's yes).
 
 **DEFECTS / QUEUE:** (a) `market install` of a NATIVE starter births it as custom (card «custom element», WEB4-ITEMS/user/a7v66) — 865
 queue. (b) next native template release: skill use-marketplace §4 — the author installs the App, never a token (fractera.ai 1815).
