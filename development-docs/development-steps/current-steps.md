@@ -19,11 +19,19 @@ session on Opus max). Until then it is kept for the Exa sale: no new large work 
 **The cut of 2026-11-29 09:32 UTC:** the Mac lost power (`pmset -g log`: «Battery disconnected»; at 10:17 the battery was 3 %, charging).
 The node came back at 09:34; the core still runs the build of 28 November 21:22 — /api/health's `commit` is the checkout, not the build.
 Nothing was lost: HEAD = fork = 42ff4a6e, both workshops clean. Two defects, NOT touched:
-- `npm run owner` said NOT_OWNER four times by 10:17 («GitHub did not answer»), while `gh` is signed in as Fractera with push = true and
-  a keyless Node fetch gets 200. Why its own request fails is NOT known; `ownerState` (system-part.cjs) writes the failure over the last
-  good verdict once that is an hour old. Never edit its record by hand; no change of the core's code until it says OWNER. The limit: 78 %.
+- `npm run owner` said NOT_OWNER at 10:16–10:25 («GitHub did not answer»); at ~10:28 both keys got 200 and it says OWNER again. The cause
+  was not found. A failed request is written over a good verdict older than an hour (`ownerState`, system-part.cjs): a defect, queued.
 - The core's health watcher is stopped (its log's last start is 26 November 10:04; who stopped it is not known): nothing restarts a
   hung core. It is started after Roma's word.
+
+**Roma is awake (2009, 10:24 UTC):** «…хочу обе посмотреть мы должны были подтвердить что можно начать тестирование сервера aifa вместе
+с его реальным элементом для Web поиска за семь долларов … было дано задание создать первоклассный landing Page, проверь. И второй
+задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent (the quiz with its five pictures): do NOT send the letter's
+text again. WAITING: (1) his «да, собирай» to the core build on the Mac (`before-a-build`); (2) the window a4dd22ef — he forwards
+`outbox/for-fractera-ai-exa-page-status.md` and brings the answer. Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
+market.fractera.ai: that is the client) runs the build of 28 November 17:27:55, no Exa in its sitemap, llms.txt, /ru, /en; the signed
+search says «пока нет». aifa.dev is NOT ready for the test. **The order I proposed:** the 871 release AFTER the test purchase — an update
+of aifa.dev takes all of Fractera main, the quiz with it. This replaces the order in the letter and in 871-8.
 
 ## The night of 29 November
 
