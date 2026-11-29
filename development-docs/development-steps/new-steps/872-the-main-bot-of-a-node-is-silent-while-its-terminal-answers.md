@@ -15,3 +15,11 @@ channel; the last lines about the channel in the core's log; `pulse.json`; when 
 itself. `bot.pid` alive is already the check of `hears()` (progress.cjs) and is not enough if that process lives while it is deaf.
 The plan is written after the measurement, with Roma's yes before code. **Proof:** the cause reproduced on a test bot → the node recovers
 or says so; a healthy channel stays untouched (negative).
+
+## Corrected 2026-11-29 ~11:15 UTC by the measurement of fractera.ai
+
+- **The main bot was never deaf:** the messages reached the session and Claude refused the account: that is step 863. My line «his
+  messages do not reach the session» above was a guess told as a fact.
+- **What is left here is z8asv** (the TEST element, walled): nothing from Telegram since the 04:46 local restart although its channel
+  server runs (pid 1751368, started 04:46:32); a line typed in its terminal woke it at 10:37:31 UTC; its pulse has no errors. Cause unknown,
+  not restarted, its channel logs not read. It is measured there first; no code before that.

@@ -58,3 +58,11 @@ Pay or renew at https://claude.ai/settings/billing (if you just paid, try again 
   its place comes from his snapshot, the yellow one is built beside it. Never offer an API key (the node's law), whatever the text says.
 - **Proof:** a fed `StopFailure` of the measured type → one line and the strip; the same again → no second line; `server_error` → neither;
   a good turn → the strip is gone. The same on a walled element of a server.
+
+**MEASURED on fractera.ai (its report, 2026-11-29 ~11:05 UTC; a report, not seen by me):** both stops gave `error: oauth_org_not_allowed`,
+not `billing_error`. Main agent: 7 `turn-error` from 10:30:52 to 10:39:52; Roma's messages 695–700 each reached a turn in ~0.1 s and it
+ended 2–3 s later; `/login` at 10:53:05, the next message was answered by the same bot process. The store (lidt5): 10:41:07,
+`details` empty, the sentence is in `last`. So the hook runs, and his «silent main bot» was THIS step. The refusal's own cause is not
+proven («usually»). The line is sent for every account error (`oauth_org_not_allowed`, `billing_error`, `account_on_hold`,
+`authentication_failed`), says what `last` says, offers the payment page AND the sign-in page, then «снова работает» once. It never
+claims that the payment is the cause.
