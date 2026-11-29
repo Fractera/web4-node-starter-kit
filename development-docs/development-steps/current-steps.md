@@ -112,7 +112,9 @@ out again). His go (2000, an ordinary message): «Начинай и помни �
   design `--muted-foreground` equals the text colour, so the hierarchy is carried by weight and opacity. The last proof — the same checks
   on a PRODUCTION build of a copy (the scratchpad's `core-copy`, port 23990; its `.next/server/instrumentation.js` is a stub: the real
   one would start `load-rule.mjs`, which may put the LIVE node's elements to sleep).
-- **NEXT, in this order:** the production copy's checks → 871-6 (the Mini App) → 871-7 (screens) → 871-8 (every guard, dry releases, the morning script,
+- **871-6 IN WORK** (the custom workshop, the commit «871-6: the Mini App shows the versions … (being proven)»): the code is written, `tsc` is
+  green; left — its prebuild and the look at 390 px in a COPY of the workshop. The limit stopped me 04:32–06:31 UTC, nothing was lost.
+- **NEXT, in this order:** the production copy's checks (core-copy is BUILT from 4915ba18, not served yet) → 871-6's proof → 871-7 (screens) → 871-8 (every guard, dry releases, the morning script,
   summaries, the plan deleted). Before an interface file: the skills `interface-design`, `use-primitives`, `use-shadcn` (the hook
   refuses otherwise); `parts_find` was asked — nothing ready. After any edit of quiz-plan/quiz-edit/quiz-text/check-product: copy to the
   native workshop, run the tests and `logs/871/mutate*.py` (45, 21 and 11, all noticed).
