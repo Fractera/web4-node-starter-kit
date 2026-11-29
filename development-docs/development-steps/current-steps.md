@@ -21,6 +21,9 @@ woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
+- **2198 (21:07): «Макет принято работай»** = yes to the 873-5 banner layout (the mock 2196: calm for available / running / done, yellow
+  only for a failed update that returned whole, red only for a partial return, «Что нового» folded). 873-5 and 873-6 ride one core build.
+- **2193 (20:06): «Какой процент нашей задачи мы выполнили на твой взгляд?»** — answered ~60 % (2195).
 - **2179 (15:07): «Поехали, план обновлён нет?»** = yes to the plan of 2178 (873-2…6, then the servers, then the tests). A minute before it
   he signed this terminal in to another Claude account (the letter, «The Claude account»).
 - **2176 (15:01), the order:** first the safe update, then he updates both servers, and only then the tests (868-6 too); «Обновить сессию я
@@ -69,8 +72,9 @@ the gate at the top of `scripts/node-update.test.mjs` (only GitHub Linux + branc
 (git-identity, steps, case, broken characters, links, node-lines); `node --check` OK. Committed and pushed to `workbench` only — NO CI run
 started (a red first run would sit unread as a letter to Roma). The session ended on the usage limit.
 
-**RUNNING (21:02 UTC):** scenario A, run 46309843860 on `new-step-873-real-a` (commit 2d748291); Roma asked 2193 «Какой процент нашей задачи
-мы выполнили на твой взгляд?» — answered ~60 %. **NEXT ACTION:** when its Linux job ends, read it; watch with
+**RUNNING (21:07 UTC):** scenario A, run 46310320988 on `new-step-873-real-a` (the first, 46309843860, died in 3 min on my unquoted
+git identity; the runner is Ubuntu 26.04, 4 cores, 16 GB, 3 GB swap, 114 GB free after the room step). Meanwhile: 873-5 + 873-6 (plans,
+then code; one core build at the end, ask Roma first). **NEXT ACTION:** when its Linux job ends, read it; watch with
 `gh run list -R aifa-agi/web4-node-starter-kit -b new-step-873-real-a`, read `===REAL===` lines in `gh run view <id> --log` (install times,
 disk, the look, nginx, fe-root). Expect first-run defects in the harness itself; when the install is green, push `-real-b` and `-real-c`.
 Then 873-5, 873-6, the release candidate re-runs A/B/C, Roma's release, his server updates, the tests (868-6).

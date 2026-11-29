@@ -252,9 +252,11 @@ function corePid() {
 function startUpdate() {
   const pid = corePid()
   if (!pid) throw new Error('the core runs no process — the door cannot be pressed')
+  // app/api/node/update/route.ts `childEnv()`: the core's environment without __NEXT*, NEXT_*, AGI_*, PORT, HOSTNAME, NODE_ENV
   const env = rootOut(`tr '\\0' '\\n' < /proc/${pid}/environ`).split('\n').filter((l) => /^[A-Za-z_][A-Za-z0-9_]*=/.test(l))
+    .filter((l) => { const k = l.slice(0, l.indexOf('=')); return !/^(__NEXT|NEXT_|AGI_)/.test(k) && !['PORT', 'HOSTNAME', 'NODE_ENV'].includes(k) })
   const bin = rootOut(`readlink -f /proc/${pid}/exe`)
-  // app/api/node/update/route.ts: spawn-free node-update-run.mjs — from the core's folder, with the core's environment, as its user
+  // the door: spawn-free node-update-run.mjs — from the core's folder, with that environment, as the core's user
   root(`cd ${NODE} && runuser -u ${USER} -- env -i ${env.map(q).join(' ')} ${q(bin)} scripts/spawn-free.mjs scripts/node-update-run.mjs`)
 }
 async function waitUpdate(was, { limitMin = 80, at } = {}) {
