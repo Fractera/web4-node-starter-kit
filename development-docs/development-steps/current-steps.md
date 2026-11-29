@@ -28,7 +28,7 @@ agent is woken without Roma's word (an element's question is still answered).
 - **2125/2128 (13:10), the Pult hangs:** not the code. Vodafone Spain (the Mac's network) blocks 188.114.96.5/97.5 since 12:44/12:51 UTC
   (hayahora.futbol, its data.json); by 104.21.0.1 and by the temporary address the page gives 200. The button is not moved: only on his word
   «переключи» (the own domain comes back after the block; the buttons inside are not tried there).
-- **2121 (13:02), the update:** verbatim in new-steps/873-…: an update must be safe at any moment. 873 is the plan; my warning was stronger
+- **2121 (13:02), the update:** verbatim in new-steps/873/: an update must be safe at any moment. 873 is the plan; my warning was stronger
   than my facts.
 - **2116–2117 (12:59):** why a question on my own screen does not come to Telegram → 866, not built.
 - **2099 (12:19), the rounds** (868-7) · **2095 (12:18), the purchase is on aifa.dev** and I follow it through files (868-6) · **2093 (12:14),
