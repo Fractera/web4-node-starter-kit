@@ -14,7 +14,8 @@ $7 (new-steps/868/): 868-6 (the purchase on aifa.dev) after the servers are upda
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 not built), 58 older
 plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~15:17 UTC — Roma 2179 «Поехали»; 873-2 starts in a clean window; the session runs on another Claude account.
+**Last change:** 2026-11-29 ~16:15 UTC — after the reset: the code of the update read whole, the plan of 873-2 written
+(`new-steps/873/873-2.md`, its order a…f); now **873-2a, the node's look at itself** (`lib/deploy/node-check.cjs`, `npm run node:check`).
 **Limits (15:10, the account Roma signed in at 15:07):** 5 hours 30 % (reset 16:00), 7 days 4 % (reset 6 December 11:00). No agent is
 woken without Roma's word (an element's question is still answered).
 
@@ -64,6 +65,9 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 v0.3.253; `completed-steps/873-1.md`). Since then only state commits, all in `workbench`. Uncommitted: the node's own state only
 (APP-CONFIG, the registry): never commit them. Nothing runs. I reset the window at 52 % on purpose: 873-2 is long.
 
+**DONE after the reset (16:15):** steps 1–3 below — the skills, the code read whole, `new-steps/873/873-2.md` written (read it, not this
+list: the record, the room, the copies, the return, the check, the one word, `keeps` of migrations, the test kit; the work order a…f).
+**NOW:** 873-2a. **Measured:** the core's node_modules 973 MB, APFS clone 20 s and ~14 MB, removal 8.5 s; `.next` 509 MB; 153 GB free.
 **NEXT ACTION — 873-2, the whole node returns by itself** (the plan: new-steps/873/873-main.md, with the updater read to its end at 15:02):
 1. Skills `use-development-steps`, `before-a-build`, `use-testing`, `server-wall`, `core-build-return`.
 2. Read `873-main.md`, then whole: `scripts/node-update.mjs` (399 lines), `node-update-stage0.mjs`, `node-update.test.mjs` (CI's transition
