@@ -15,9 +15,11 @@ Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 8
 answer (1991, its words): top-design is handed to the store (the catalogue's checked copy, no scripts); it leads, deploys the CLOSED
 preview, makes the screenshots, checks noindex, brings all in one message; «most likely by morning» (the store's limit resets at 04:00).
 I promised Roma (1990): I judge the page as a buyer, call a weak one weak and name the fixes; 2–3 friends see it before it is published. MY NIGHT (told him in 1984's answer): (1)
-the live-env fix — DONE: custom 95ee8b9, native 9379da0 (prebuild RC=0); market gets it by the rollout (its workshop commit dropped); (2) one morning script `logs/869-fix-release.sh` (+ 869-fix-pin-stripe.cjs, written, its dry checks run in the background:
-logs/869-dry-*.log, 869-core-prebuild-night.log, 869-wall-night.log; its WINDOW goes only in the morning — it pings Telegram) with every push —
-Stripe v1.3.49, those releases + pins, Fractera main with a89bb29e — after the core's prebuild and prove:build-wall; (3) the run sheet of the
+the live-env fix — DONE: custom 95ee8b9, native 9379da0 (prebuild RC=0); market gets it by the rollout (its workshop commit dropped); (2) the morning script `logs/869-fix-release.sh` (+ 869-fix-pin-stripe.cjs): native v0.1.90, custom v0.3.252, the rollout
+into six natives, Stripe v1.3.49, the pins, the core's prebuild, the fork, Fractera main — READY, all checks green at 2b0aef1b (both dry
+releases, the core's prebuild RC=0, BUILD_WALL_OK); the script itself never ran. FIRST THING IN THE MORNING: its window
+(`--copy "! bash /Users/romanbolshiyanov/web4-node-starter-kit/logs/869-fix-release.sh"`), then `===869_FIX_DONE===` and the remote tags
+checked, the six natives deployed. (3) the run sheet of the
 aifa.dev update and the test purchase — DONE: new-steps/868/868-6.md (f2d5081f). Not without him: a publication, a payment, a server update, a core build. No Telegram at night
 unless he writes. Keys on the fly are proven on fractera.ai; its journal is clean (below).
 
