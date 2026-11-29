@@ -8,7 +8,7 @@ history of this file is git (`git log -p -- development-docs/development-steps/c
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
 **Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…5b done, 5e withdrawn, **868-6 (the purchase on
-aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873 — a safe update at any moment: the plan waits for his «да».** 863 —
+aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the workbench apart from what is released) NOW, his yes 2132; 873-2…5 after 4 December.** 863 —
 863-1 done, the rest queued. 871 — built on the Mac, its release is now part of 873-1. 872 — z8asv gets no Telegram messages, cause
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
@@ -21,8 +21,8 @@ agent is woken without Roma's word (an element's question is still answered).
 
 - **2130 (13:14), the forks:** «Тогда сам подними усилия на максимум и закрой проблему с синхронизацией форков, но прежде скажи! Это сложная
   и опасная работа? Степень важности оцени тоже». Answered (my estimates: 873-1 = 3/2 (its release 5)/7, 873-2…4 = 8/7/9, complexity /
-  danger / importance; my pick: 873-1 now, the rest after 4 December). **His «да» is awaited**; after it: effort max
-  (`npm run session -- model opus --effort max --continue`), a short plan, then 873-1. Nothing is changed yet; no push to the fork's `main`.
+  danger / importance; my pick: 873-1 now, the rest after 4 December). **2132 (13:17): «Давай с первой.» = his yes to 873-1 only.**
+  Effort max is switched on at 13:18 (`npm run session -- model opus --effort max --continue`). Nothing is changed yet; no push to the fork's `main`.
   A clue for 873-1: `template.mjs:94` and `871-release.sh` want the local branch `main`, so keep it and push it to another branch of origin
   (`git push origin main:<branch>`); 56 commits ahead of Fractera e15d95b6 at f9dcd145.
 - **2125/2128 (13:10), the Pult hangs:** not the code. Vodafone Spain (the Mac's network) blocks 188.114.96.5/97.5 since 12:44/12:51 UTC
@@ -66,7 +66,13 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 
 ## Letter to my next session (2026-11-29 ~13:08 UTC — nothing half done, nothing runs; Opus)
 
-**NOW: wait for Roma, build nothing.** The window c08e97ae (the purchase on aifa.dev) is open. He has the steps in Telegram 2120 and the 873
+**NEXT ACTION (Roma 2132, his yes to 873-1 only):** (1) skills use-development-steps, before-a-build, release-template, use-testing; (2) a short
+plan of 873-1 in its own file and 5–8 lines of it to Roma in Telegram, then go on without waiting; (3) the work branch on origin first, so that
+nothing unfinished goes to the fork's `main` again, and the rule written where I read it (memory origin-is-fork-not-fractera, this file);
+(4) the 10 code commits: read, all checks, a trial build on a separate copy (memory core-copy-stub-instrumentation; never the live
+node); (5) `logs/871-release.sh` read again (older than 863-1), fixed, `--check` by me; (6) the release itself = a window for Roma's run. History is
+never rewritten, no server is touched, 873-2…5 are not started. Watch the weekly limit (`npm run where`): stop at a clean edge.
+**Beside it:** the window c08e97ae (the purchase on aifa.dev) is open. He has the steps in Telegram 2120 and the 873
 question. What may come and what to do:
 1. **A photo or a remark from the purchase:** 868-6.md (the real buttons, the stop rules) and 868-7.md (one row for each remark: his words,
    place, cause, fix, proof; one batch for a round). Find the cause first. «Готово» is no proof.

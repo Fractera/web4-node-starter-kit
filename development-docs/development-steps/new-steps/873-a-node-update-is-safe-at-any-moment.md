@@ -5,7 +5,7 @@
 сломают проекты это же недопустимо, как это пофиксить чтобы я в любой момент мог сделать обновление без безопасно». **Related, his earlier
 wish (2026-11-20 09:49):** a server's owner must be able to enter their own GitHub, not get the same repository as the Mac.
 
-**Status: a plan for Roma's «да». No code, no push rule and no release before it.**
+**Status: Roma 2132 (2026-11-29 13:17 UTC): «Давай с первой.» — substep 1 only, at max effort (2130); the release is his run. 2–5 wait.**
 
 ## What was measured (29 November)
 - `node-update.mjs` and its stage 0 fetch `origin` and take `origin/main`. Both servers have `origin` = aifa-agi/web4-node-starter-kit,
