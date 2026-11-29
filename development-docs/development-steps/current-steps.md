@@ -12,7 +12,7 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
 **Last change:** 2026-11-29 ~10:50 UTC — the core is BUILT on the Mac (cf995f79, builtAt 2026-11-29T10:40:16Z); the live quiz page seen.
-**The node's weekly limit: 78 % at 10:25 UTC, the new one starts on 4 December at 11:00**: kept for the Exa sale, no new large work and
+**The node's weekly limit: 82 % at 11:10 UTC, the new one starts on 4 December at 11:00**: kept for the Exa sale, no new large work and
 no agent woken without Roma's word.
 
 **The cut of 2026-11-29 09:32 UTC:** the Mac lost power (`pmset -g log`: «Battery disconnected»; at 10:17 the battery was 3 %, charging).
@@ -25,7 +25,7 @@ Nothing was lost: HEAD = fork = 42ff4a6e, both workshops clean. Two defects, NOT
 
 **Roma is awake (2009, 10:24 UTC):** «…хочу обе посмотреть мы должны были подтвердить что можно начать тестирование сервера aifa вместе
 с его реальным элементом для Web поиска за семь долларов … было дано задание создать первоклассный landing Page, проверь. И второй
-задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent. WAITING: the answer from the TERMINAL of fractera.ai (below). Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
+задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent. Its answer came (2035–2047). Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
 market.fractera.ai: that is the client) runs the build of 28 November 17:27:55, no Exa in its sitemap, llms.txt, /ru, /en; the signed
 search says «пока нет». aifa.dev is NOT ready for the test. **The order I proposed:** the 871 release AFTER the test purchase — an update
 of aifa.dev takes all of Fractera main, the quiz with it. This replaces the order in the letter and in 871-8.
@@ -42,19 +42,18 @@ versions (no quiz here has one), the Pult, a native element's app.
   waits out its 90 s timeout (`app/api/node/product-quiz/pdf/route.ts`): end it once the file is whole. It rides in the next core build.
 - **The release of 871:** after the test purchase, on his separate «да»; it is not asked yet.
 
-**Two problems on fractera.ai (Roma 2026, 10:50 UTC), recorded, no code yet:** its main bot is deaf while its terminal answers — step
-872; an unpaid subscription is not said in the bot, and a yellow strip is wanted — step 863, widened. His words are in both files.
-**The Exa page exists:** the store's terminal on his photo says its chapters are corrected (da73eb6, NOT deployed), the shots after the
-correction are missing, and asks the main agent to shoot 1440 light and dark again; nothing is published before his «да» (a report, not
-checked by me). The forwarded file most likely never arrived: the window a4dd22ef is replaced by one with a text for the TERMINAL of the
-main agent (`outbox/for-fractera-ai-terminal.txt`). The weekly limit: 80 % at 10:51 UTC.
+**Two problems on fractera.ai (Roma 2026, 10:50 UTC) are ONE, by its measurement (2035–2047):** Claude refused the account
+(`oauth_org_not_allowed`) and the node says nothing in Telegram — step 863, now with the measured type. The main bot answers again after
+`/login` (10:53). Left in step 872: z8asv gets no Telegram messages, cause unknown. Both wait for a short plan and Roma's «да».
+**The report asks him «publish or change?»: the answer is NOT published** (2032; its facts are in 868-5 and 868-6).
 
 **🔴 THE FACE OF AN ELEMENT — Roma 2032 (11:04 UTC): his words, my mistake and the new plan are in new-steps/868/868-5.md.** The author
 builds the element's public page, that page is the landing, the store opens it inside a WebView; Fractera never pays for it. This
 REPLACES every older line about a landing built by the store (here, in the letter and in the answer 2031), and the outbox file
 for-fractera-ai-exa-selling-page.md is void. DONE: the private rule in `data/main-agent/CLAUDE.user.md` (outside git); the general one in
 the skills `marketplace` and `use-marketplace` (the core and both workshops, committed, NOT released: it rides with the 871 release);
-the store's landing is to be stopped by the new text for the terminal (the window b2466ccc; not confirmed). **WAITING: his «да» to
+the store's landing is to be stopped by
+`outbox/for-fractera-ai-stop-the-landing.md` (the window 67cb82a2; not confirmed). **WAITING: his «да» to
 868-5a (I build the face) and the server's answer.**
 
 **Roma 2030 (10:57 UTC):** «Я что-то совсем запутался с exa… … ты сказал что его должен строить строитель то есть ты … в какой-то момент
@@ -80,10 +79,8 @@ page, built by its agent (868-main's decision); I had never said the hand-over p
   в работу первый настоящий шаблон за семь долларов сделай это а я спать» · 1915: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — CALL him when his hands are needed, with
   everything else ready. Nothing beside this road until the first sale; short plain answers; no payment, publication or server update
   without him.
-- **THREE THINGS LEFT.** (1) 868-5: the store's agent builds the selling page (top-design, ru + en, in Preview) by
-  `data/main-agent/outbox/for-fractera-ai-exa-selling-page.md`; the main agent of fractera.ai HAS the file (1949). WAITING: its report, the
-  screenshots and both texts → Roma's «publish» → page + catalogue at $7.00; I check the signed search (02:15: not on sale, right). (2)
-  868-6: aifa.dev updated first (the push below BEFORE it), then his purchase with Stripe's test card; market's 6-3 gets the slug
+- **THREE THINGS LEFT.** (1) 868-5 in its new form: the starter's own face, built by me, shown by the store, $7.00 after his «publish».
+  (2) 868-6: aifa.dev updated first (the push below BEFORE it), then his purchase with Stripe's test card; market's 6-3 gets the slug
   `fractera-exa-search-starter` — its supervision is at cycle 9 of 10 (core builds ate it): renew it first (`npm run supervise`). v0.1.0
   has never been bought or installed. (3) his live Stripe keys + a live webhook, after the Stripe question below is closed.
 - The switch fix a89bb29e is in Fractera (the release of 869 carried it): after a server's next update payments stay on. aifa.dev is the
