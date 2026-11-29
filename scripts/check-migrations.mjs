@@ -2,7 +2,8 @@
 // through the ledger (`lib/deploy/migrations.mjs`), which every entry point calls.
 // ✗ 2026-11-14: the place migration hung on `serve.mjs start`, the update runs `rebuild`, the migration was missed and «fixed» with a
 // second hand-placed copy (8f165354). Four rules:
-//   (a) every file in lib/migrations/ keeps the contract: `id` = its name, `why`, `run`, `wraps` (an array of function names);
+//   (a) every file in lib/migrations/ keeps the contract: `id` = its name, `why`, `run`, `wraps` (an array of function names), and since
+//       873-2 `keeps` — why the version before still runs on the node's data after it (a returned update never returns data);
 //   (b) a function a migration wraps is called nowhere but in that migration (its own defining file and tests aside);
 //   (c) nothing but the runner imports a file of lib/migrations/;
 //   (d) the runner is called from every entry point that brings code to life: serve start and rebuild, the computer's installation, the
@@ -35,6 +36,8 @@ for (const p of migrations) {
     if (typeof m.why !== 'string' || !m.why.trim()) bad.push(`${p} — no «why» line`)
     if (typeof m.run !== 'function') bad.push(`${p} — no run(root)`)
     if (!Array.isArray(m.wraps)) bad.push(`${p} — no «wraps» array (the functions only it may call)`)
+    // 873-2: an update that fails returns the whole node but never its data — so a migration says why the version before still runs on it
+    if (typeof m.keeps !== 'string' || !m.keeps.trim()) bad.push(`${p} — no «keeps» line: why the version before still runs on the node's data after it (an update that returns the node never returns data)`)
     else for (const f of m.wraps) wraps.set(f, p)
   } catch (e) { bad.push(`${p} — does not load: ${e.message}`) }
 }

@@ -301,6 +301,9 @@ function filesBack() {
   if (loose.length) spawnSync('tar', ['-xf', join(BACKUP, 'files.tar')], { cwd: ROOT, windowsHide: true })
   if (intentToAdd.length) git(['add', '-N', '--', ...intentToAdd])
   if (oursRegistryRaw !== null) writeFileSync(REGISTRY, oursRegistryRaw)
+  // 873-2: the migrations' ledger goes back with the code and the registry (`node-return.cjs` recordBefore says why); their data does not
+  const ledger = join(ROOT, 'data', 'node', 'migrations.json')
+  if (before) { if (before.ledger === null) rmSync(ledger, { force: true }); else writeFileSync(ledger, before.ledger) }
 }
 
 /** Before the guards passed: the files, the registry and the core's dependencies back; the node never stopped — one short look. */
