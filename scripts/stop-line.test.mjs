@@ -1,0 +1,157 @@
+// Node step 863: a turn Claude refused is said in Telegram once, for the main agent and for every element, and «answers again» once.
+// Part 1 runs the module with a fake Telegram; part 2 runs the REAL hook `pulse.cjs` in a copy of the core's files, its fetch replaced.
+// No live bot is ever called: every token here is made up and every fetch is a stub.
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const line = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'stop-line.cjs'))
+const tmp = mkdtempSync(join(tmpdir(), 'stop-line-'))
+let passed = 0
+const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
+
+const bot = (root, id, { lang = 'ru', chats = ['11'] } = {}) => {
+  const d = join(root, 'data', 'services', id, 'channel', 'telegram')
+  mkdirSync(d, { recursive: true })
+  writeFileSync(join(d, '.env'), `TELEGRAM_BOT_TOKEN=TOKEN-${id}\n`)
+  writeFileSync(join(d, 'access.json'), JSON.stringify({ allowFrom: chats }))
+  writeFileSync(join(d, 'person.json'), JSON.stringify({ lang }))
+}
+let n = 0
+const node = (opts = {}) => { const root = join(tmp, `n${++n}`); mkdirSync(root, { recursive: true }); if (opts.main !== false) bot(root, 'build', opts); return root }
+const telegram = (ok = true) => {
+  const out = []
+  const fetchFn = async (url, init) => { out.push({ bot: /bot(TOKEN-[a-z0-9]+)/.exec(url)?.[1], ...JSON.parse(init.body) }); return { json: async () => ({ ok }) } }
+  return { out, fetchFn }
+}
+const DUE = "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead"
+const stop = (error, last = DUE, login = 'node') => ({ error, last, login })
+
+await t('the measured stop of fractera.ai: one line in the main bot, the second message says nothing', async () => {
+  const root = node(); const tg = telegram()
+  assert.equal(await line.run(root, 'build', 'stop', stop('oauth_org_not_allowed'), tg), 'sent')
+  for (let i = 0; i < 6; i++) assert.equal(await line.run(root, 'build', 'stop', stop('oauth_org_not_allowed'), tg), 'already')
+  assert.equal(tg.out.length, 1)
+  assert.equal(tg.out[0].bot, 'TOKEN-build')
+  assert.match(tg.out[0].text, /Главный агент не может ответить: Claude не принимает подписку/)
+  assert.match(tg.out[0].text, /обычно причина в просроченной оплате/)
+  assert.match(tg.out[0].text, /https:\/\/claude\.ai\/settings\/billing/)
+  assert.match(tg.out[0].text, /\/ru\/build\/subscription \(откроется только на этом компьютере\)/)
+})
+await t('every account error is said; a server error, a long answer and an unknown one are not (negative)', async () => {
+  for (const e of ['oauth_org_not_allowed', 'billing_error', 'account_on_hold', 'authentication_failed', 'rate_limit']) assert.equal(await line.run(node(), 'build', 'stop', stop(e), telegram()), 'sent', e)
+  for (const e of ['server_error', 'max_output_tokens', 'invalid_request', 'model_not_found', 'unknown', undefined]) {
+    const tg = telegram(); assert.equal(await line.run(node(), 'build', 'stop', stop(e), tg), 'not-ours', String(e)); assert.equal(tg.out.length, 0)
+  }
+})
+await t('the cause is said only when Claude names it; nothing of the session is quoted, no API key is offered', async () => {
+  const root = node(); const tg = telegram()
+  await line.run(root, 'build', 'stop', stop('authentication_failed', 'SECRET sk-ant-12345 <b>click</b> https://evil.example API key'), tg)
+  assert.doesNotMatch(tg.out[0].text, /оплат[еы] просроч|просроченной|SECRET|sk-ant|evil|API|<b>/i)
+  const due = telegram(); await line.run(node(), 'build', 'stop', stop('billing_error'), due)
+  assert.doesNotMatch(due.out[0].text, /API|ключ/i)
+})
+await t('a limit: Claude\'s own reset time, and never another account or a payment', async () => {
+  const tg = telegram()
+  await line.run(node(), 'build', 'stop', stop('rate_limit', "You've hit your 5-hour limit · resets 3:10pm (Atlantic/Canary) · out of usage credits"), tg)
+  assert.match(tg.out[0].text, /лимит обновится: 3:10pm \(Atlantic\/Canary\)\./)
+  assert.doesNotMatch(tg.out[0].text, /https?:|аккаунт|credits|войдите/i)
+  const week = telegram(); await line.run(node(), 'build', 'stop', stop('rate_limit', 'limit · resets Dec 4, 11am (Europe/Madrid)'), week)
+  assert.match(week.out[0].text, /обновится: Dec 4, 11am \(Europe\/Madrid\)\./)
+  for (const said of ['API Error: Rate limit reached', 'resets SECRET word at evil.example', 'resets 5 secrets']) {
+    const bare = telegram(); await line.run(node(), 'build', 'stop', stop('rate_limit', said), bare)
+    assert.doesNotMatch(bare.out[0].text, /обновится|SECRET|secrets|evil/, said)
+  }
+})
+await t('an element with its own bot speaks in that bot, named as people see it, in its person\'s language', async () => {
+  const root = node(); bot(root, 'shop1', { lang: 'en', chats: ['22', '33'] })
+  const nameFile = createRequire(import.meta.url)(join(ROOT, 'lib', 'web4-items', 'name-file.cjs')); nameFile.writeName('shop1', 'Ceramics', root)
+  const tg = telegram()
+  assert.equal(await line.run(root, 'shop1', 'stop', stop('billing_error', DUE, 'own'), tg), 'sent')
+  assert.deepEqual(tg.out.map((x) => [x.bot, x.chat_id]), [['TOKEN-shop1', '22'], ['TOKEN-shop1', '33']])
+  assert.match(tg.out[0].text, /The agent «Ceramics» cannot answer/)
+  assert.match(tg.out[0].text, /\/en\/shop1\/subscription/)
+})
+await t('elements with no bot on the node\'s login share one line in the main bot; one on its own login has its own', async () => {
+  const root = node(); const tg = telegram()
+  assert.equal(await line.run(root, 'data', 'stop', stop('oauth_org_not_allowed'), tg), 'sent')
+  assert.equal(await line.run(root, 'auth', 'stop', stop('oauth_org_not_allowed'), tg), 'already')
+  assert.equal(await line.run(root, 'sgnou', 'stop', stop('oauth_org_not_allowed', DUE, 'own'), tg), 'sent')
+  assert.deepEqual(tg.out.map((x) => x.bot), ['TOKEN-build', 'TOKEN-build'])
+})
+await t('the first good turn says «answers again» once; a later stop speaks again; no outage — silence (negative)', async () => {
+  const root = node(); const tg = telegram()
+  assert.equal(line.anyOpen(root), false)
+  assert.equal(await line.run(root, 'build', 'works', { login: 'node' }, tg), 'nothing')
+  await line.run(root, 'build', 'stop', stop('billing_error'), tg)
+  assert.equal(line.anyOpen(root), true)
+  assert.equal(await line.run(root, 'sgnou', 'works', { login: 'own' }, tg), 'nothing')
+  assert.equal(await line.run(root, 'build', 'works', { login: 'node' }, tg), 'sent')
+  assert.equal(await line.run(root, 'build', 'works', { login: 'node' }, tg), 'nothing')
+  assert.equal(await line.run(root, 'build', 'stop', stop('billing_error'), tg), 'sent')
+  assert.deepEqual(tg.out.map((x) => x.text[0] + (x.text[1] ?? '')), ['🟡', '🟢', '🟡'])
+})
+await t('two hooks at the same moment send one line', async () => {
+  const root = node(); const tg = telegram()
+  const r = await Promise.all(Array.from({ length: 8 }, () => line.run(root, 'build', 'stop', stop('billing_error'), tg)))
+  assert.equal(r.filter((x) => x === 'sent').length, 1); assert.equal(tg.out.length, 1)
+})
+await t('a limit after an account stop is another outage; a day later the same one is said again', async () => {
+  const root = node(); const tg = telegram()
+  await line.run(root, 'build', 'stop', stop('billing_error'), tg)
+  assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit'), tg), 'sent')
+  const f = join(root, 'data', 'node', 'stops', 'build-node.json')
+  writeFileSync(f, JSON.stringify({ ...JSON.parse(readFileSync(f, 'utf8')), at: new Date(Date.now() - 25 * 3600_000).toISOString() }))
+  assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit'), tg), 'sent')
+})
+await t('Telegram did not take the line — the next message tries again; no bot — no record (negative)', async () => {
+  const root = node()
+  assert.equal(await line.run(root, 'build', 'stop', stop('billing_error'), telegram(false)), 'not-sent')
+  assert.equal(line.anyOpen(root), false)
+  assert.equal(await line.run(root, 'build', 'stop', stop('billing_error'), telegram()), 'sent')
+  const bare = node({ main: false })
+  assert.equal(await line.run(bare, 'build', 'stop', stop('billing_error'), telegram()), 'no-bot'); assert.equal(line.anyOpen(bare), false)
+})
+await t('no token is ever written into the record or the text', async () => {
+  const root = node(); const tg = telegram()
+  await line.run(root, 'build', 'stop', stop('billing_error'), tg)
+  assert.doesNotMatch(readFileSync(join(root, 'data', 'node', 'stops', 'build-node.json'), 'utf8') + tg.out[0].text, /TOKEN-/)
+})
+
+// Part 2 — the real hook, started the way Claude Code starts it (JSON on stdin), in a copy of the core's files.
+const copy = node()
+cpSync(join(ROOT, 'lib', 'agent-kit'), join(copy, 'lib', 'agent-kit'), { recursive: true, filter: (s) => !/[\\/]agent-kit[\\/](skills|memory)([\\/]|$)/.test(s) })
+for (const d of ['node', 'web4-items', 'auth']) cpSync(join(ROOT, 'lib', d), join(copy, 'lib', d), { recursive: true })
+const sentDir = join(copy, 'sent'); mkdirSync(sentDir)
+const stub = join(copy, 'stub.cjs')
+writeFileSync(stub, `globalThis.fetch = async (url, init) => { require('node:fs').writeFileSync(require('node:path').join(${JSON.stringify(sentDir)}, process.hrtime.bigint() + '.json'), JSON.stringify({ bot: /bot(TOKEN-[a-z0-9]+)/.exec(url)?.[1], ...JSON.parse(init.body) })); return { json: async () => ({ ok: true }) } }\n`)
+const env = { ...process.env, NODE_OPTIONS: `--require ${stub}` }
+delete env.CLAUDE_CONFIG_DIR
+const hook = (id, event, body) => { const r = spawnSync(process.execPath, [join(copy, 'lib', 'agent-kit', 'pulse.cjs'), id, event], { input: JSON.stringify({ session_id: 's', ...body }), env }); assert.equal(r.status, 0) }
+const sent = () => readdirSync(sentDir).sort().map((f) => JSON.parse(readFileSync(join(sentDir, f), 'utf8')))
+const until = async (want) => { for (let i = 0; i < 100 && sent().length < want; i++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 700)); return sent() }
+const fail = (error) => ({ error, last_assistant_message: DUE })
+await t('the real hook: the main agent, a native and a custom element, each in its own bot; a server error — silence', async () => {
+  bot(copy, 'market'); bot(copy, 'fc4vk')
+  for (const id of ['build', 'market', 'fc4vk']) { hook(id, 'turn-error', fail('oauth_org_not_allowed')); hook(id, 'turn-error', fail('server_error')) }
+  const got = await until(3)
+  assert.deepEqual(got.map((x) => x.bot).sort(), ['TOKEN-build', 'TOKEN-fc4vk', 'TOKEN-market'])
+  assert.equal(JSON.parse(readFileSync(join(copy, 'data', 'services', 'market', 'pulse.json'), 'utf8')).history.length, 2)
+})
+await t('the real hook: the same stop again — nothing; a good turn — one «answers again»; a second good turn — nothing', async () => {
+  hook('market', 'turn-start', {}); hook('market', 'turn-error', fail('oauth_org_not_allowed'))
+  assert.equal((await until(4)).length, 3)
+  hook('market', 'turn-end', { last_assistant_message: 'ok' })
+  const got = await until(4)
+  assert.equal(got.length, 4); assert.match(got[3].text, /^🟢 Агент «market» снова отвечает\.$/); assert.equal(got[3].bot, 'TOKEN-market')
+  hook('market', 'turn-end', {}); assert.equal((await until(5)).length, 4)
+  assert.equal(existsSync(join(copy, 'data', 'node', 'stops', 'build-node.json')), true)
+})
+
+rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
+console.log(process.exitCode ? '===STOP_LINE_TEST_FAILED===' : `===STOP_LINE_TEST_OK=== ${passed} passed`)
