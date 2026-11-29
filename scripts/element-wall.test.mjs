@@ -82,6 +82,15 @@ t('811-6: the installer copies the start\'s static and public files AS the eleme
   assert.doesNotMatch(body, /cpSync\(/, 'resolveStart copies only through copyTree')
   assert.equal((body.match(/copyTree\(/g) ?? []).length, 2)
 })
+t('873-2: the update\'s return runs git and the standalone copy inside an element\'s folder AS the element, as the installer does', () => {
+  const src = readFileSync(join(here, '..', 'lib', 'deploy', 'node-return.cjs'), 'utf8')
+  assert.match(src, /function gitAs\(root, dir, args\) \{\n  const w = wall\.asElement\(root, dir, 'git', /)
+  const body = src.slice(src.indexOf('function returnElement('), src.indexOf('async function returnAll('))
+  // every git call of the return goes through gitAs; the node's own read of a HEAD (headOf) stays the node's, as `serve:status` reads it
+  assert.equal((body.match(/spawnSync\('git'/g) ?? []).length, 0, 'no git call as the node inside the return of an element')
+  assert.ok((body.match(/gitAs\(root, dir, \[/g) ?? []).length >= 2, 'its code moves back through gitAs')
+  assert.match(body, /const w = wall\.asElement\(root, dir, 'cp', \['-R', sp\.standalonePrev, to\]\)/)
+})
 t('negative: a repeat add (the user exists) never walks the folder as root — the two top folders only', () => {
   const shim = tmp('wall-shim-'); writeFileSync(join(shim, 'id'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
   const r = helperRun(['add', 'shop', 'WEB4-ITEMS/user/shop'], { PATH: `${shim}:${process.env.PATH}` })
@@ -326,6 +335,12 @@ t('the shim parses; pm2 only ever signals the node\'s own bash', () => {
     assert.equal(w.wrapped, 'shop')
     assert.deepEqual(w.args.slice(0, 5), ['-n', fake, 'run', 'shop', 'NEXT_DIST_DIR=.next-b'])
     assert.ok(!w.args.some((a) => /LD_PRELOAD|PATH=|DATA_SECRET/.test(a)), w.args.join(' '))
+  })
+  t('873-2: the return\'s git call in a walled element\'s folder is wrapped as the element — `run shop -- git …`, nothing of the node\'s', () => {
+    const w = wall.asElement(NODE, shop, 'git', ['-c', `safe.directory=${shop}`, 'checkout', '--quiet', 'abc123'], {}, opts)
+    assert.equal(w.wrapped, 'shop')
+    assert.deepEqual(w.args.slice(0, 5), ['-n', fake, 'run', 'shop', '--'])
+    assert.deepEqual(w.args.slice(-4), [`safe.directory=${shop}`, 'checkout', '--quiet', 'abc123'])
   })
   t('negative: outside a walled element\'s folder the command stays as it was', () => {
     assert.deepEqual(wall.asElement(NODE, join(NODE, 'lib'), 'npm', ['ci'], {}, opts), { cmd: 'npm', args: ['ci'] })
