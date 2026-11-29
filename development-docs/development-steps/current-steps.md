@@ -11,11 +11,11 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
 **Last change:** 2026-11-29 02:53 UTC — Roma 1984, verbatim: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь
-нужно от меня?» → window e0e34eea (the bot of fractera.ai keeps the Exa page going tonight). MY NIGHT (told him in 1984's answer): (1)
+нужно от меня?» → window e0e34eea, «Готово» 02:53 (the bot of fractera.ai is asked to keep the Exa page going tonight; its answer not seen). MY NIGHT (told him in 1984's answer): (1)
 the live-env fix — DONE: custom 95ee8b9, native 9379da0 (prebuild RC=0); market gets it by the rollout (its workshop commit dropped); (2) one morning script `logs/869-fix-release.sh` (+ 869-fix-pin-stripe.cjs, written, its dry checks run in the background:
 logs/869-dry-*.log, 869-core-prebuild-night.log, 869-wall-night.log; its WINDOW goes only in the morning — it pings Telegram) with every push —
-Stripe v1.3.49, those releases + pins, Fractera main with a89bb29e — after the core's prebuild and prove:build-wall; (3) the plan of the
-aifa.dev update and the test purchase. Not without him: a publication, a payment, a server update, a core build. No Telegram at night
+Stripe v1.3.49, those releases + pins, Fractera main with a89bb29e — after the core's prebuild and prove:build-wall; (3) the run sheet of the
+aifa.dev update and the test purchase — DONE: new-steps/868/868-6.md (f2d5081f). Not without him: a publication, a payment, a server update, a core build. No Telegram at night
 unless he writes. Keys on the fly are proven on fractera.ai; its journal is clean (below).
 
 ## The one priority: the first real sale (Roma 1910, 1912, 1913, 1915)
