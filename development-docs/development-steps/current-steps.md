@@ -24,6 +24,11 @@ agent is woken without Roma's word (an element's question is still answered).
   Sheets, Docs, Design can be there (Docs and Sheets need the «Claude Docs» connector, and this node turns claude.ai connectors off:
   `lib/agent-kit/foreign-off.mjs`); as tools for people yes, as the node's base no (one account, no single point of failure, others'
   data); the original always stays in the node. Offered: one trial (a sales report) after 4 December. No answer yet, nothing changed.
+  **2170 (14:49):** «Но я же могу сделать эти инструменты внутри каждого кастомного элемента? Тогда данные останутся внутри?» Answered (2171):
+  yes, our own tool (Claude Sheets itself cannot be put in): the heavy part is ONE native element (his rule of 2026-11-21), the grid is a
+  ready part, each element's data in its own space; what Claude reads goes to Anthropic, formulas need no model. Ready here: the table
+  with search and pages, chart sections; no editable table with formulas, no element for it. Asked: reports, tables for people or the
+  50/50 work with authors first? An idea only, nothing started; by 2144 it would be built on a server by its own agent.
 - **2154–2155 (13:56, photos), the letters; 2156 (13:57, in the middle of my work):** «в почте я всегда вижу бешеное количество уведомлений» ·
   «я в этих репозиториях вообще запутался и … не понимаю почему сервер Fractera должен быть подключён через чужой репозиторий а не
   напрямую. Сделай запрос к нему если это нужно». Answered (2157): the two repositories; a node installs only from a direct fork (his rule
