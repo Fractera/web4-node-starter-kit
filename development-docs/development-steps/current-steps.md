@@ -7,18 +7,21 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…5b done, 5e withdrawn, **868-6 (the purchase on
-aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 is closed; 873-2…5 after 4 December.** 863 —
+**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…5b done, 5e withdrawn, 868-6 (the purchase on
+aifa.dev) after the servers are updated (2176), then 868-7 (the rounds); 868-5c and 868-5d follow. **873-2…6 (an update that returns the whole node) come next, before the tests: the plan waits for his «да».** 863 —
 863-1 done, the rest queued. 871 — released with 873-1 (its step closes when its eighth substep is summed up). 872 — z8asv gets no Telegram messages, cause
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~14:57 UTC — 873-1 is closed; the purchase on aifa.dev (868-6) is next.
+**Last change:** 2026-11-29 ~15:06 UTC — Roma 2176: the safe update before the servers and the tests; its plan waits for his «да».
 **The node's weekly limit: 95 % at 14:47 UTC (5 hours: 89 %, reset 16:30), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
+- **2176 (15:01), the order:** first the safe update, then he updates both servers, and only then the tests (868-6 too); «Обновить сессию я
+  смогу за это не переживай». Whole in new-steps/873/873-main.md with the updater read to its end and the new substeps 2–6. The plan
+  (2178) waits for his «да»; no code before it.
 - **2167–2172 (14:44–14:51), Claude's own tools, our own tables, calls:** ideas only, nothing started; his words and my answers (2169,
   2171, 2173) in `pre-steps/2026-11-29-claude-tools-own-tables-and-calls.md`. Asked: which tables first, and calls with whom?
 - **2154–2156 (13:56), the letters and the repositories:** «я в этих репозиториях вообще запутался … почему сервер Fractera должен быть
@@ -73,7 +76,7 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 native v0.1.91 and custom v0.3.253 are out and pinned. **How it works now:** unfinished work → `workbench` (a plain push goes there), the
 fork's `main` only with a release (`.githooks/pre-push`; the pattern of a release is `logs/873-release.sh`: both dry releases first,
 Fractera before the fork), Linux and Windows before a release through a branch `new-step-<N>` of the fork. A live server has not run this
-code; no update is needed today. 873-2…5 wait for 4 December.
+code. Next are 873-2…6, by 2176.
 
 **Beside it:** the window c08e97ae (the purchase on aifa.dev) is open. He has the steps in Telegram 2120 and the 873
 question. What may come and what to do:
@@ -85,7 +88,7 @@ question. What may come and what to do:
 3. **The report of aifa.dev's agent** (Part 2): compare it with v0.1.1 = 6ba52ca61a859444ca580897bce5c89fe0b956a3, sha256
    53587abde0a30ee472fcc8e0be0fe5ec0ad610cb1f2de3f01a1336909365b072, 6982586 bytes. Not seen by anybody yet: a priced checkout, the 402 for
    an unpaid archive (no test), an install of v0.1.1 behind the wall.
-4. **873-2…5** wait for 4 December unless he says otherwise. Never say «do not press» without a measured reason: the purchase needs no
+4. **873-2…6:** his «да» to the plan → substep 2 with its own plan, then its code. Never say «do not press» without a measured reason: the purchase needs no
    update.
 
 **What is live.** The entry at $7.00 (12:45 UTC, the card and a signed search seen by me, open to every buyer, stays after the test):
@@ -130,6 +133,7 @@ verdict older than an hour (NOT_OWNER at 10:16–10:25; never edit its record by
 element». (f) a walled element's POST /api/agents/person-lang → 401 while the same key passes /api/agents/done. (g) promised (1834/1835): a
 skill for a lost person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28. (i) check:i18n has 44 old failures. (l) GitHub's Windows log says `===BUN_FAILED=== the installer ended with code 0` (line 153 of run 3),
 the check stays green: is bun there for a Windows node's Telegram channel?
+(m) `/api/health` answers the internet with the core's port and pid, against the law that ports are never given out.
 (k) Roma 2116–2117: a question on the main agent's own screen is not sent to Telegram or the panel → added to 866, not built. (j) fractera.ai: with a Telegram start, the first of two tasks 5 s apart was lost after `TASK_OK` (bridge.cjs, not reproduced). The Mac lost power at 09:32 UTC (the battery): everything came back by itself.
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; $10 free every month. Memory doors:
