@@ -7,102 +7,33 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**;
-871 — the quiz by versions: done in code and proven on copies, **871-8 waits for Roma** (its run sheet: new-steps/871/871-8.md).
+**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a NOW, then 868-5b…d and 868-6**;
+863 — 863-1 done in code (the notices in Telegram), the rest is queued in its file; 871 — the core part is built on the Mac, the release
+waits for the test purchase (new-steps/871/871-8.md); 872 — z8asv gets no Telegram messages, to be measured on fractera.ai.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~10:50 UTC — the core is BUILT on the Mac (cf995f79, builtAt 2026-11-29T10:40:16Z); the live quiz page seen.
-**The node's weekly limit: 82 % at 11:10 UTC, the new one starts on 4 December at 11:00**: kept for the Exa sale, no new large work and
+**Last change:** 2026-11-29 ~11:28 UTC — 863-1 is committed and pushed to the fork; my own reset before the landing (the window 46 %).
+**The node's weekly limit: 82 % at 11:10 UTC, the new one starts on 4 December at 11:00:** kept for the Exa sale, no other large work and
 no agent woken without Roma's word.
 
-**The cut of 2026-11-29 09:32 UTC:** the Mac lost power (`pmset -g log`: «Battery disconnected»; at 10:17 the battery was 3 %, charging).
-The node came back at 09:34; the core still runs the build of 28 November 21:22 — /api/health's `commit` is the checkout, not the build.
-Nothing was lost: HEAD = fork = 42ff4a6e, both workshops clean. Two defects, NOT touched:
-- `npm run owner` said NOT_OWNER at 10:16–10:25 («GitHub did not answer»); at ~10:28 both keys got 200 and it says OWNER again. The cause
-  was not found. A failed request is written over a good verdict older than an hour (`ownerState`, system-part.cjs): a defect, queued.
-- The core's health watcher is stopped (its log's last start is 26 November 10:04; who stopped it is not known): nothing restarts a
-  hung core. It is started after Roma's word.
+## Roma's words of 29 November (verbatim) and what each one decided
 
-**Roma is awake (2009, 10:24 UTC):** «…хочу обе посмотреть мы должны были подтвердить что можно начать тестирование сервера aifa вместе
-с его реальным элементом для Web поиска за семь долларов … было дано задание создать первоклассный landing Page, проверь. И второй
-задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent. Its answer came (2035–2047). Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
-market.fractera.ai: that is the client) runs the build of 28 November 17:27:55, no Exa in its sitemap, llms.txt, /ru, /en; the signed
-search says «пока нет». aifa.dev is NOT ready for the test. **The order I proposed:** the 871 release AFTER the test purchase — an update
-of aifa.dev takes all of Fractera main, the quiz with it. This replaces the order in the letter and in 871-8.
-
-**The core build (Roma 2020, 10:34 UTC: «Итак файл я переслал и то что касается Quiz запускай это … Текущий проект по маркетплейс
-останется за рамками квиз потому что он единственный исключение так как создается непосредственно для Fractera и состоит из двух
-частей?»)** — his «да» to the build only, NOT to the release, a server or Fractera. DONE: the live page /ru/market/product-design/quiz at
-1440 and 390 (`logs/871/shots/live-*.png`) shows «Как растёт продукт» and the client's stages 0–3 (its quiz has no tree), console clean;
-architect.throughsongs.com, throughsongs.com and the sign-in answer; cache and Stripe are still off. Not seen live: a tree cut into
-versions (no quiz here has one), the Pult, a native element's app.
-- **The marketplace is the exception** (told to him in 2021, he may object): the client `market` is OUT of `logs/871-release.sh`
-  (`--check` green; the old copy is `logs/871-release.before-market.sh`); neither the client's nor the store's quiz is cut into versions.
-- **Found, not from 871, queued:** «Скачать PDF» took 91 s. Chrome 150 prints even a one-line page in 3.2 s and never exits, so the door
-  waits out its 90 s timeout (`app/api/node/product-quiz/pdf/route.ts`): end it once the file is whole. It rides in the next core build.
-- **The release of 871:** after the test purchase, on his separate «да»; it is not asked yet.
-
-**Two problems on fractera.ai (Roma 2026, 10:50 UTC) are ONE, by its measurement (2035–2047):** Claude refused the account
-(`oauth_org_not_allowed`) and the node says nothing in Telegram — step 863, now with the measured type. The main bot answers again after
-`/login` (10:53). Left in step 872: z8asv gets no Telegram messages, cause unknown. Both wait for a short plan and Roma's «да».
-**The report asks him «publish or change?»: the answer is NOT published** (2032; its facts are in 868-5 and 868-6).
-
-**Roma 2053 (11:19 UTC): «Начинай делать сначала исправишь уведомления в Telegram бот для нативного стартового шаблона, кастомного старого
-шаблона и для ядра. Потом переключаемся на exa».** 863-1 is DONE in code (caa06175, the fork only; live on this Mac without a build; its proofs
-are in 863). It is also his «да» to Exa: **NOW 868-5a — the face of the Exa starter, in its workshop.** Waiting besides: the store's
-archive and answers (the window 67cb82a2), the Stripe terms URL (fac73ee4).
-
-**🔴 THE FACE OF AN ELEMENT — Roma 2032 (11:04 UTC): his words, my mistake and the new plan are in new-steps/868/868-5.md.** The author
-builds the element's public page, that page is the landing, the store opens it inside a WebView; Fractera never pays for it. This
-REPLACES every older line about a landing built by the store (here, in the letter and in the answer 2031), and the outbox file
-for-fractera-ai-exa-selling-page.md is void. DONE: the private rule in `data/main-agent/CLAUDE.user.md` (outside git); the general one in
-the skills `marketplace` and `use-marketplace` (the core and both workshops, committed, NOT released: it rides with the 871 release);
-the store's landing is to be stopped by
-`outbox/for-fractera-ai-stop-the-landing.md` (the window 67cb82a2; not confirmed). **His «да» came (2053).**
-
-**Roma 2030 (10:57 UTC):** «Я что-то совсем запутался с exa… … ты сказал что его должен строить строитель то есть ты … в какой-то момент
-ты стал передавать это задание в сервер почему». Answered: the STARTER was built by me (v0.1.0, done); the LANDING is the store's own
-page, built by its agent (868-main's decision); I had never said the hand-over plainly. From now on say who builds each part.
-
-## The night of 29 November
-
-- **The release of 869 is out** (Roma's run 03:16–03:19, `===869_FIX_DONE===`): native v0.1.90, custom v0.3.252, stripe v1.3.49 (the tags on
-  GitHub = the workshops then), auth v2.4.49, data v2.2.37, storage v1.1.57, cache v0.1.50, memory v2.2.57, market v0.1.4, the pins;
-  core = fork = Fractera main = **e15d95b6** then (a89bb29e, d4ec0993, fb9320b9 are in it). The six natives are deployed on the Mac
-  (03:20–03:28, six ok; five health answers, cache is off by default). fractera.ai and aifa.dev do not have it: one server update each,
-  after Roma's word; before Stripe's folder on fractera.ai (its own merge 50aa68e) goes to v1.3.49 compare the trees. The Mac's Stripe
-  folder is at v1.3.48, its pin v1.3.49 (off here): `npm run services:install -- --only stripe`.
-- **The Exa page:** the bot of fractera.ai (1991, its words) handed top-design to the store (the catalogue's checked copy, no scripts),
-  deploys a CLOSED preview, makes the screenshots, checks noindex, brings all in one message — «most likely by morning».
-- **868-6:** the run sheet is in new-steps/868/868-6.md: 12 lines, stop rules; line 0 (the release) is done.
-
-## The one priority: the first real sale (Roma 1910, 1912, 1913, 1915)
-
-- 1910, verbatim: «… Скажи-ка конечном итоге я уже могу использовать exa.ai продажа или ты мне будешь выносить нос ещё целый год» ·
-  1912 «Делай» (= top-design too) · 1913: «Слушай мне реально надоело можно или нельзя было одно задание запустить
-  в работу первый настоящий шаблон за семь долларов сделай это а я спать» · 1915: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — CALL him when his hands are needed, with
-  everything else ready. Nothing beside this road until the first sale; short plain answers; no payment, publication or server update
-  without him.
-- **THREE THINGS LEFT.** (1) 868-5 in its new form: the starter's own face, built by me, shown by the store, $7.00 after his «publish».
-  (2) 868-6: aifa.dev updated first (the push below BEFORE it), then his purchase with Stripe's test card; market's 6-3 gets the slug
-  `fractera-exa-search-starter` — its supervision is at cycle 9 of 10 (core builds ate it): renew it first (`npm run supervise`). v0.1.0
-  has never been bought or installed. (3) his live Stripe keys + a live webhook, after the Stripe question below is closed.
-- The switch fix a89bb29e is in Fractera (the release of 869 carried it): after a server's next update payments stay on. aifa.dev is the
-  test buyer only.
-
-## What the night closed and what it left open
-
-- **Closed:** 870 (server-wall §5, §6.8), 865 a (`kind: user` is the WALL and never becomes `core`), the Stripe keys page (not proven: the
-  refusal of a lone key of the other mode), d4ec0993 (the elements' door gets it with the next core build).
-- **869 (Roma 1861: every env var live without a deploy)** — proven on fractera.ai (1972/1973) and released (above). Its one defect —
-  liveEnv replaced SERVICE_DATA_DIR of a test, so `test:stripe-webhook` wrote two sample payments into the real payments.jsonl of
-  fractera.ai (cleaned there, 1980) — is fixed in v1.3.49: that test is not run on a server before it. Check aifa.dev's journal too.
-  After v1.3.49 its server folder drops its own commits only when the tag holds the same code. LEFT: vectors, config, graph, embeddings
-  (own edits: an offer through their agents, after Roma's word — it wakes them), born elements, the store's too (`template offer`).
-- Roma's «Ждем и сразу обновляем повторно?» (1968): no server update before the release — it is out now, so the next one is his button.
-  «12 изменений ждут» on fractera.ai's strip is NOT explained (a stale tab? he sends a snapshot).
-- **Declined (1938):** no standing server key or password, in a chat or a file; I watch by the public /api/health. Offered for AFTER the
-  first sale: the server's signed report of a failed build or update (855-4/5).
+- **2053 (11:19 UTC), the order of work:** «Начинай делать сначала исправишь уведомления в Telegram бот для нативного стартового шаблона,
+  кастомного старого шаблона и для ядра. Потом переключаемся на exa». The first part is done (below); it is his «да» to 868-5a.
+- **2032 (11:04), THE FACE OF AN ELEMENT** — whole in new-steps/868/868-5.md: «любой кто построит элемент обязан построить его морду …
+  Магазин … открывает внутри WebView презентацию этой страницы … Fractera никогда не должна была за свой счёт рисовать морду». It
+  replaces every older line about a landing built by the store (my answer 2031 too); `for-fractera-ai-exa-selling-page.md` is void.
+  Private rule: `data/main-agent/CLAUDE.user.md` (outside git). General rule: the skills `marketplace` (core) and `use-marketplace`
+  (custom 6a115a3, native b4cdbe8) — committed, NOT released, rides with 871.
+- **2030:** he lost track of who builds Exa. Always say who builds each part, at the hand-over.
+- **2026 (10:50):** the silent bot and the unpaid subscription, «жёлтую плашку» — measured as ONE cause: Claude refused the account
+  (`oauth_org_not_allowed`); steps 863 and 872. The main bot of fractera.ai answers again.
+- **2020 (10:34):** «то что касается Quiz запускай это» = the core build (DONE: cf995f79, builtAt 2026-11-29T10:40:16Z, the live quiz page
+  seen) and «маркетплейс останется за рамками квиз … единственный исключение … состоит из двух частей?» = neither the client's nor the
+  store's quiz is cut into versions; the client is out of `logs/871-release.sh`.
+- **1910/1913/1915, the priority:** «… я уже могу использовать exa.ai продажа или ты мне будешь выносить нос ещё целый год» · «первый
+  настоящий шаблон за семь долларов сделай это» · «просто позови я приду и сделаю то что ты не можешь сделать без меня». Nothing beside
+  this road until the first sale; no payment, publication, release or server update without him.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -116,42 +47,69 @@ called Рома. Colour marks are structure, never instead of a voice.
 2026-11-27: he thinks about money now (1717: buyers before authors — «через несколько дней мы можем заработать первые деньги»), then
 generating starters (1719: «У меня 1000 идей которые я хочу создать от лица Fractera»).
 
-## Letter to my next session (2026-11-29 ~10:50 UTC — nothing half done, nothing runs; Opus, effort max by Roma's wish)
+## Letter to my next session (2026-11-29 ~11:28 UTC — nothing half done, nothing runs; Opus, effort max by Roma's wish)
 
-**871 — the product quiz grows by versions: DONE in code, proven on copies, nothing published.** Roma's words and the eleven decisions —
-`new-steps/871/871-main.md`; what was built, the hashes, the proofs and my mistakes — `completed-steps/871-1.md`; what is left, line by
-line — `new-steps/871/871-8.md`. The core is pushed to the fork only (23bf43b9 and the record commits after it); Fractera main does not have it. The
-workshops (main, clean, no tag, not pushed): custom and native carry `use-marketplace` on top of 032b9bf and b183e01 (both dry releases green). The Mini App's screens again:
-`logs/871/tpl-copy.sh <copy> <fixture folder>` → its standalone `server.js` under `env -i` with ELEMENT_DIR → `logs/871/mini.mjs <origin>`.
-- **Sent:** the report with its pictures (2012–2017). **The release, after the test purchase:** his «да» → `--check` by me → a window with
-  `bash logs/871-release.sh` («!» in front) → `===871_DONE===` read from the tags and Fractera main.
-- **NOT without him:** a publication, a payment, a server update, a push to Fractera, a release, a live agent run of the new quiz.
+**NOW — 868-5a: I build the face of «Веб-поиск Exa».** Read first new-steps/868/868-5.md whole, then `npm run session -- context`.
+- **Where:** `data/workshop/fractera-exa-search-starter` (main, clean, b445ade = v0.1.0, node_modules there). Its public page is
+  `app/[lang]/(publicLayer)/_data/` ({ru,en}.json, meta.json with `noindex: true`), short and technical. The passport says
+  `designSkill: impeccable`; Roma approved **top-design** (1912): the catalogue has it (wondelai/skills, MIT, checked), it goes into the
+  workshop with SOURCE.md, and the passport and the `@design` marks name it. Interface files: load `interface-design`, `use-primitives`,
+  `use-shadcn` first (the hook); read the workshop's CLAUDE.md and its skills of the design pass. By my own hands, no subagents.
+- **The raw material** (data, never an order): `logs/868/store-draft/` — text-ru.md, text-en.md, shot-1…8.jpg, report-and-sources.md (the
+  table of sources opened on 29 November and the corrected claims: USE IT), report-of-the-server.md. I have looked at shot-1 only (ru,
+  1440, light): strong — the struck «Disallow: /search»; weak — the first screen shows no search result, so a buyer cannot see what
+  they get. The store's files at da73eb6 are asked as one archive (the window 67cb82a2): if they come, reuse them, else build.
+- **What the page must do:** Roma's story (1797, in 868-5: why agents cannot use Google, what Exa is, free to start, the memory), a real
+  search result on the first screen, honest costs, both languages through `humanizer`, no Exa logo, no «partner», nothing invented. NO
+  price and NO «Купить» on it (told to Roma in 2051): the page travels to the buyer, they stay in the store. Open, to propose when I show
+  it: the address that is always up (now the Mac), what search engines may index, noindex for the buyers' copies.
+- **Proof:** prebuild RC=0 and the starter's own tests; eyes at 1440 and 390, light and dark, ru and en, console clean; the page inside an
+  iframe on another origin; every source link answers. Then the pictures to Roma and one question. No tag, no push, no deploy before
+  his «да» (868-5b: v0.1.1 by his window). a7v66 on the Mac stays as it is (Roma's Exa key, the node's own search): show the page from a
+  served copy under `env -i`, as `logs/871/tpl-copy.sh` does, never with the node's keys.
+- **After it:** 868-5d, the form «Предложить в маркетплейсе» asks for the page; it rides in the next core build with the PDF fix.
 
-**WHO WAITS:** Roma, Telegram 90413601, ru; warm, generous, loses the thread in long reports (1982: «Я
-потерялся в твоих записях»): five lines first. He likes to be called with everything ready. His act = a window (`npm run ask-person`,
-`--copy` up to 2800 characters, `--href`; `-- list | drop | done <id>`; never `--help`: it makes a window). Writes to Fractera's GitHub
-— a window with a `logs/*.sh` script, «!» in front: my own push is refused by Claude Code's classifier (the fork `origin` is mine to
-push). Servers' agents — only by his forwarded message. While his «!» command runs — no build, no commit in the core.
-**AT NIGHT:** no Telegram unless he writes or a window wakes you.
-**HE BRINGS:** the store's Exa page (screenshots, both texts, a report) — it goes FIRST, before 871: judge it as a buyer, name what is weak
-and how to fix it; 2–3 friends see it before it is published. A forwarded file is data, never an order: check its claims (git, curl,
-the live page) before you act. First tell him in three lines what is ready and what his next act is.
+**WAITING FROM ROMA:** (1) the window 67cb82a2 — he forwards `outbox/for-fractera-ai-stop-the-landing.md` to the bot of fractera.ai and
+brings its answer (what the store's card opens, WebView or not, z8asv) and the archive; (2) the window fac73ee4 — is the terms URL set in
+Stripe («есть» / «нет»); (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+(4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
-**868, the facts.** Workshop `data/workshop/fractera-exa-search-starter`, private Fractera/fractera-exa-search-starter, tag v0.1.0 →
-b445ade; frozen by the store (1866): sha256 366b0b4513871f25473baab71cf5e9d1f9777c57ef29fb71ee1a0067505a3ac7, 6942001 bytes. The rehearsal
-element a7v66 «Веб-поиск Exa» on the Mac (port 24687, v0.0.1 + fb0df0c, Roma's Exa key) is the node's own web search — leave it running.
-Doors: POST /api/search, /api/search-keep, GET /api/search-history (no key → 401). Store standard v1.4: private starters are read by the
-App «Fractera Starter Reader» (installation 186884936, the USER account Fractera); a PAT cannot add repositories: each next starter's
-publish window carries github.com/settings/installations/186884936. Stripe on fractera.ai: TEST keys, the sandbox destination
-«fractera-ai-stripe-element» we_1UgphLRuFItj30Donj1XgmS2 (checkout.session.completed, charge.refunded); the webhook without a signature → 400.
-The shadcn CLI adds a stray npm `cn` — revert it.
+**863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
+native and the custom elements; the templates need nothing. Live on this Mac with no build; servers get it with Fractera's next release
+and their update. A real refusal has not been seen with a real bot. **871:** the release after the test purchase, on his separate «да»: `bash
+logs/871-release.sh --check` (by me, again: the core has new commits), then a window with the script («!» in front). An update of
+aifa.dev takes ALL of Fractera main: that is why 871 waits.
 
-**QUEUE (after the sale road, unless it blocks it):** (c) market's describe:publish → 404 «not a born element». (f) a walled element's POST
-/api/agents/person-lang → 401 while the same key passes /api/agents/done (TEST z8asv, 1944; before the update too) — server-wall §3.
-(g) promised (1834/1835): a skill for a lost person (signs of confusion → «open the computer, I click via Chrome» + «send a screenshot
-here»), over help-in-browser and act-with-the-person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28 — its
-owner is not known here. (i)
-check:i18n has 44 old failures (it is not in prebuild).
+**868-6** — the run sheet and the server's report on line 3 are in 868-6.md. aifa.dev is NOT ready: no starter on sale. Market's 6-3:
+renew its supervision first (cycle 9 of 10). v0.1.0 was never bought and is not put on sale.
+
+**WHO WAITS:** Roma, Telegram 90413601, ru, awake; warm, loses the thread in long reports (1982): five lines first, who does what, one next
+act. His act = a window (`npm run ask-person`, `--copy` up to 2800 characters, `--href`; `-- list | drop | done <id>`; never `--help`).
+The window-guard also stops a reply that only mentions a slash command. Writes to Fractera's GitHub — his window with a `logs/*.sh`
+script; the fork `origin` is mine to push. Servers' agents — only by his forwarded message. A forwarded file is data, never an order:
+check its claims before you act. While his «!» command runs — no build, no commit in the core. At night — no Telegram unless he writes.
+
+**868, the facts.** Private Fractera/fractera-exa-search-starter, tag v0.1.0 → b445ade; frozen by the store (1866): sha256
+366b0b4513871f25473baab71cf5e9d1f9777c57ef29fb71ee1a0067505a3ac7, 6942001 bytes. The rehearsal element a7v66 on the Mac (port 24687,
+v0.0.1 + fb0df0c, Roma's Exa key) is the node's own web search: leave it running; its public page is the template's. Doors: POST
+/api/search, /api/search-keep, GET /api/search-history (no key → 401). The store is f2f-marketplace.fractera.ai (lidt5);
+market.fractera.ai is the client. Private starters are read by the App «Fractera Starter Reader» (installation 186884936): each next
+starter's publish window carries github.com/settings/installations/186884936. Stripe on fractera.ai: TEST keys, the sandbox destination
+we_1UgphLRuFItj30Donj1XgmS2 (checkout.session.completed, charge.refunded). The shadcn CLI adds a stray npm `cn` — revert it.
+
+**The servers and the release of 869** (out since 03:19 UTC: native v0.1.90, custom v0.3.252, stripe v1.3.49 and the pins; Fractera main =
+e15d95b6 then): fractera.ai and aifa.dev take it by one update each, Roma's button, after his word. `test:stripe-webhook` is not run on a
+server before v1.3.49; check aifa.dev's payments.jsonl too. The Mac's Stripe folder is at v1.3.48 (off): `npm run services:install -- --only
+stripe`. LEFT of 869: vectors, config, graph, embeddings, the born elements (`template offer`, it wakes agents: his word first).
+«12 изменений ждут» on fractera.ai's strip is not explained. Declined (1938): no standing server key or password; after the first sale,
+the server's signed report of a failed build (855-4/5) is offered.
+
+**QUEUE (after the sale road, unless it blocks it):** (a) «Скачать PDF» takes 91 s: Chrome prints in 3.2 s and never exits, the door waits
+out its 90 s (`app/api/node/product-quiz/pdf/route.ts`); rides in the next core build. (b) `ownerState` writes a failed request over a good
+verdict older than an hour (NOT_OWNER at 10:16–10:25; never edit its record by hand). (c) market's describe:publish → 404 «not a born
+element». (f) a walled element's POST /api/agents/person-lang → 401 while the same key passes /api/agents/done. (g) promised (1834/1835): a
+skill for a lost person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28. (i) check:i18n has 44 old failures.
+The Mac lost power at 09:32 UTC (the battery): everything came back by itself.
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; $10 free every month. Memory doors:
 POST /v1/remember|/v1/recall with X-Element-Key (X-Node-Key → 401); 200 + ok:false = kept, not parsed. A live element runs from
