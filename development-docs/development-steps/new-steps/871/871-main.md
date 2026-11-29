@@ -37,3 +37,8 @@
 What that word gives: the plan is approved by me on his behalf (stage 9 of `use-development-steps`), and every decision inside it is mine
 with one line why. What it does not give: a publication, a payment, a server update, a message to anyone else, a push to Fractera — those
 stay his own acts. My promise to him (1999): «Продажа Exa остаётся главной: когда придёт её страница, сначала займусь ею».
+
+**2002 (03:31):** «У тебя есть последний шанс задать мне какой-нибудь вопрос буквально пять или 10 минут ложусь спать». Asked: (1) one
+core build on the Mac tonight, only when everything is green — no answer or «нет» = no build, screenshots instead; (2) «версия ветки
+обновляется» = a branch may be simpler in an early version and grow to its final answer (Оплата: v1 бесплатное → v3 тестовой картой → v5
+настоящей) — no answer = built so.
