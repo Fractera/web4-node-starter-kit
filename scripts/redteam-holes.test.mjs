@@ -42,7 +42,9 @@ t('H1 requireAdmin and requireRole let no label in', () => {
   const ownHome = join(node, 'data', 'services', 'root', 'claude', 'projects', proj(el), 'b.jsonl')
   for (const f of [mine, main, neighbour, ownHome]) put(f)
   const planted = join(home, proj(el), 'planted.jsonl')
-  symlinkSync(main, planted)
+  // 873-1: a link needs a special right on Windows; without it there is no planted link to refuse
+  let linked = true
+  try { symlinkSync(main, planted) } catch (e) { if (process.platform !== 'win32') throw e; linked = false }
   const ask = (p) => transcriptRefusal(el, JSON.stringify({ transcript_path: p }))
   t('H2 record: the element\'s own session is read — in the node\'s Claude home and in its own', () => {
     assert.equal(ask(mine), null)
@@ -52,7 +54,7 @@ t('H1 requireAdmin and requireRole let no label in', () => {
   t('H2 negative: the main agent\'s transcript, a neighbour with a longer name, a link planted in its own folder, a non-transcript', () => {
     assert.match(ask(main), /not this element/)
     assert.match(ask(neighbour), /not this element/)
-    assert.match(ask(planted), /not this element/)
+    if (linked) assert.match(ask(planted), /not this element/)
     assert.ok(ask(join(node, 'nothing.jsonl')))
     put(join(home, proj(el), 'x.txt'))
     assert.match(ask(join(home, proj(el), 'x.txt')), /not a transcript/)
@@ -88,7 +90,7 @@ t('F1 the relay\'s client calls where the core listens (localhost), never a fixe
   const { spawnSync } = createRequire(import.meta.url)('node:child_process')
   const f = join(ROOT, 'scripts/dedicated-server/redteam.sh')
   t('818-6 redteam.sh: bash -n, and an attack line for each hole', () => {
-    assert.equal(spawnSync('bash', ['-n', f]).status, 0)
+    if (process.platform !== 'win32') assert.equal(spawnSync('bash', ['-n', f]).status, 0) // 873-1: a Windows computer may have no bash, and the script runs on Linux
     const src = read('scripts/dedicated-server/redteam.sh')
     for (const w of ['x-agent-identity', 'record refuses', '.pm2/dump.pm2', 'sites-available', 'hook-relay', '127.0.0.1:$p', 'signals fe-$NB', 'ATTACH']) assert.ok(src.includes(w), w)
   })

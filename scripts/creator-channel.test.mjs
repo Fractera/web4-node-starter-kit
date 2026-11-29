@@ -19,7 +19,8 @@ t('the identity is born once, the private key 0600, the ID from the public key',
   const b = cc.identity(root)
   assert.equal(a.id, b.id)
   assert.match(a.id, /^fr-[0-9a-f]{16}$/)
-  assert.equal(statSync(join(root, 'data', 'node', 'identity', 'node.key')).mode & 0o777, 0o600)
+  // 873-1: Windows has no such modes (it answers 0666) — ✗ the line stopped the build's guards there since step 855
+  if (process.platform !== 'win32') assert.equal(statSync(join(root, 'data', 'node', 'identity', 'node.key')).mode & 0o777, 0o600)
   assert.notEqual(cc.identity(other).id, a.id, 'another node — another ID')
 })
 

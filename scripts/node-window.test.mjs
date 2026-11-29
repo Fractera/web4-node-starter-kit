@@ -27,6 +27,7 @@ t('only the named fields of the domain pass — a secret beside them never does 
   assert.ok(!/SECRET/.test(d), 'no secret in the window')
   assert.deepEqual(Object.keys(JSON.parse(d)).sort(), ['architectHostname', 'authHostname', 'authRouted', 'hostname', 'zone'])
   assert.deepEqual(read(join(win.windowDir(r), 'runtime.json')), { port: 24680, hostname: 'localhost' })
+  if (process.platform === 'win32') return // 873-1: no such modes there, and the window is read across the wall, which is Linux only
   for (const f of ['domain.json', 'runtime.json']) assert.equal(statSync(join(win.windowDir(r), f)).mode & 0o777, 0o644)
   assert.equal(statSync(win.windowDir(r)).mode & 0o777, 0o755)
 })
@@ -50,6 +51,7 @@ t('the templates derive the core beside the domain file, and the sign-in formula
 })
 
 t('a link planted at the window folder is refused; a link at a file is replaced, its target untouched', () => {
+  if (process.platform === 'win32') return // 873-1: a link needs a special right on Windows, and the window's readers are Linux only
   const r = node()
   const elsewhere = mkdtempSync(join(tmpdir(), 'node-window-elsewhere-'))
   symlinkSync(elsewhere, join(r, 'data', 'node-window'))

@@ -10,6 +10,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 
+// 873-1: the wall between elements exists only on Linux; Windows cannot make the unreadable file the test needs
+if (process.platform === 'win32') {
+  console.log('===WALLED_CHANNEL_SKIPPED=== the wall is Linux only')
+  process.exit(0)
+}
 const CORE = process.cwd()
 const KIT = join(CORE, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'telegram.cjs')
 const TOKEN = '1234567890:AAHabcdefghijklmnopqrstuvwxyz012345'

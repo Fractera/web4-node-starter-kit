@@ -8,6 +8,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 
+// 873-1: the wall between elements exists only on Linux; the fake helper here is a shell script
+if (process.platform === 'win32') {
+  console.log('===OPEN_CLAUDE_FOLDERS_SKIPPED=== the wall is Linux only')
+  process.exit(0)
+}
 const require = createRequire(import.meta.url)
 const wall = require('../lib/hosting/element-wall.cjs')
 const root = mkdtempSync(join(tmpdir(), 'open-claude-'))
