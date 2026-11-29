@@ -13,8 +13,8 @@ aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~13:37 UTC — 873-1 is built and half proven; the window for Actions is with Roma.
-**The node's weekly limit: 92 % at 13:32 UTC (91 % at 13:04; 5 hours: 69 %), the new one starts on 4 December at 11:00:** small, exact work only. No
+**Last change:** 2026-11-29 ~13:43 UTC — 873-1 is proven here; Linux and Windows wait for Roma's window (Actions in the fork).
+**The node's weekly limit: 93 % at 13:42 UTC (91 % at 13:04; 5 hours: 76 %), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
@@ -78,7 +78,9 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 - **A trap caught at 13:40:** both dry releases were RED (RC=1: the description of `use-marketplace` had 512 characters, the limit is 440),
   while the notification said «exit code 0» (a wrapper) and `--check` was green (it did not run them). Fixed: 424 characters (custom
   54ee50a, native f1569e1, core adf49a46), and the script now runs BOTH dry releases before anything is published.
-- **Next:** (1) the `--check` started at 13:42 → `logs/873-check.log`, its last line is the real RC; (3) the window 52f9891b
+- **13:42, read from the logs:** `===873_CHECK_OK===`, CHECK_RC=0 (core a8ed039b); the dry releases inside it: native 56 of 56 guards, custom
+  62 of 62, no tag on GitHub, both workshops clean (f1569e1, 54ee50a).
+- **Next:** (1) done; (3) the window 52f9891b
   (Roma switches Actions on in the fork) → push HEAD to `new-step-873` of the fork → `gh run list -R aifa-agi/web4-node-starter-kit`:
   Linux and Windows green; red → fix, same branch; (4) the whole prebuild RC=0 on the exact commit; (5) the window with
   `! bash logs/873-release.sh`, no commit in the core while it runs; (6) the proofs of checklist line 9, the summary, the step's close.
