@@ -16,7 +16,8 @@ besides: 864-2, 862 (862-5 not built), 58 older plans — one review with Roma (
 
 **Last change:** 2026-11-29 18:25 UTC — 873-3 closed: the full stand 23 passed, the wire proof both ways, prebuild RC=0, pushed c5d4ca80 to
 `workbench` + `new-step-873`; CI 46294963808 red on Linux (the stand's fake npm did not hang — fef104ec), CI 46296324823 started 18:37 (its line
-goes into `completed-steps/873-3.md` and here). Told Roma 2185, 2187, 2188.
+Linux ✓, Windows ✗ in (u)'s cleanup only (613781aa); CI 46298230972 started 18:58 (its line goes into `completed-steps/873-3.md` and here).
+Told Roma 2185, 2187, 2188.
 **Limits (15:10, the account Roma signed in at 15:07):** 5 hours 30 % (reset 16:00), 7 days 4 % (reset 6 December 11:00). No agent is
 woken without Roma's word (an element's question is still answered).
 
@@ -66,9 +67,10 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 at the core's start (`server.js` asks `lib/deploy/update-cut.cjs` before `require('next')`), by the agents' waiter, or at the next press;
 the target's own updater `--recover` (`// @recover v1`, from a worktree `fractera-recover-…`) decides untouched / return / verify / forward
 (`completed-steps/873-3.md`; the plan with its marked result `new-steps/873/873-3.md`). Commits: 27a07c52 4e064f3a 87c043e2 714a971f f9e35844
-564b1b6f 4152c29d 339a80b2 a16cd9b1 4f877f33 1dcfeac7 c5d4ca80 fef104ec, all in `workbench` and `new-step-873`; the fork's `main` stays
+564b1b6f 4152c29d 339a80b2 a16cd9b1 4f877f33 1dcfeac7 c5d4ca80 fef104ec 613781aa, in `workbench` and `new-step-873`; the fork's `main` stays
 d93112fe. CI 46294963808 (c5d4ca80) failed on Linux in (r): the fake npm's hang did not hang (fixed fef104ec; the Mac had passed by a race).
-**First act: CI run 46296324823 (fef104ec)** — `gh run view 46296324823 -R aifa-agi/web4-node-starter-kit`; green → the CI line into
+CI 46296324823 (fef104ec): Linux ✓; Windows ✓ in every cut case, ✗ (u)'s cleanup — the temp copies matched by folder (fixed 613781aa).
+**First act: CI run 46298230972 (613781aa)** — `gh run view 46298230972 -R aifa-agi/web4-node-starter-kit`; green → the CI line into
 `completed-steps/873-3.md` (replace CI_PLACEHOLDER) and the «Last change» line, commit, push `main:workbench` ONLY (a push to
 `new-step-873` cancels and reruns CI); red → the cause, fixed by a commit, pushed to both, before anything else. Keep `new-step-873` until
 the release. Uncommitted: the node's own state only (APP-CONFIG, the registry) — never commit them. Roma wrote nothing this session.
