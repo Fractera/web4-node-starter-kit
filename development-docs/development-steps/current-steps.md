@@ -77,6 +77,12 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**CORE BUILD OF THIS MAC STARTED 22:43 UTC** (Roma 2209, 22:39: «Я не вижу чтобы ты сообщил мне о том что мы закончили либо ты ждёшь от
+меня какую-то команду?» — answered 2210: no command needed, I go off with the build now, in parallel with the second round). The prebuild
+RC=0 at 22:42 on 3de57414. Started with `npm run serve:rebuild:detached` (log with `===REBUILD_RC=<code>===`). **ON RETURN:** read the log's
+RC; `npm run serve:status`; `curl -s localhost:24680/api/health` → `release: "1.3.0"`; the eye on the banner (`npm run eyes`, the door's
+answer replaced in the browser for the states — the panel's real state is «even» or «nodeBehind»); then the three runs of the second round
+(A 46317127300, B 46317130884, C 46318303986 — the background waiters die with the session: check by hand); then tell Roma in ONE message.
 **C RESULT (run 46311916107, on 9073836f, 22:30): 2 of 3** — install from 948b0f8a 18.5 min (9 of 9 elements, market not born yet);
 C2 core build fails after 9 natives moved and market arrived → as before ✓ (15 min); C3 good update → «The node is updated to Fractera
 1.3.0: 469 changes … 10 elements answer» ✓ (12.7 min); C1 no network from «elements» → returned at «elements», ✗ only by the same
