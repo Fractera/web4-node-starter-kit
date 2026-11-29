@@ -77,6 +77,13 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**B RESULT (run 46311911055, on 9073836f, 22:05):** the server from e15d95b6 installed in 21 min (the look OK: core and 10 of 10
+elements, nginx 200, root ActiveState=active User=fe-root, ufw active, swap 9 GB; the core's node_modules 1162 MB copied in 19 s on ext4,
+.next 298 MB). B2 ✓, B3 ✓ (cut at skills → finished forward, the word «finished it by itself»). B1 ✗ only by the core's git status: after
+the power cut, the boot and the whole return, a bridged session restored the system part from origin/main = the NEXT release (modes.cjs
+soulText → system-part restore). Fixed 1947f4d7 (`releaseRef` = merge-base HEAD origin/main; core-guard.test.mjs with a negative, now in
+the prebuild) — but a START older than it restores by its own code (pre-existing since 661), so the proof names those paths as a note
+(commit after 1947f4d7). B rerun: run 46316819925 (22:16). Roma 2204 (22:11) «Я отвлёкся как дела? Ты закончил уже нет?» — told 2205.
 **RUNNING TOO (21:23, Roma 2202 «Делай» to the plan of 2200: B and C → one core build here → his release → the servers):** B run
 46311911055, C run 46311916107, both on 9073836f (with 873-5/6). **NEXT ACTION:** when run 46311212006's Linux job ends — read its `===REAL===` lines (`gh api repos/aifa-agi/web4-node-starter-kit/actions/
 jobs/<id>/logs`, the job id from `gh run view <run> --json jobs`); the CI of 1ffb28b9 on `new-step-873` (stand + build). Then B and C,
