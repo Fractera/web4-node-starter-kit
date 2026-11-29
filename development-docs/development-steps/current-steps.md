@@ -12,7 +12,8 @@ Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 8
 
 **Last change:** 2026-11-29 02:53 UTC — Roma 1984, verbatim: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь
 нужно от меня?» → window e0e34eea (the bot of fractera.ai keeps the Exa page going tonight). MY NIGHT (told him in 1984's answer): (1)
-the live-env fix of Stripe's 09e6d7a into custom, native and market workshops, prebuild each; (2) one morning script with every push —
+the live-env fix — DONE: custom 95ee8b9, native 9379da0 (prebuild RC=0); market gets it by the rollout (its workshop commit dropped); (2) one morning script `logs/869-fix-release.sh` (+ 869-fix-pin-stripe.cjs, written, its dry checks run in the background:
+logs/869-dry-*.log, 869-core-prebuild-night.log, 869-wall-night.log; its WINDOW goes only in the morning — it pings Telegram) with every push —
 Stripe v1.3.49, those releases + pins, Fractera main with a89bb29e — after the core's prebuild and prove:build-wall; (3) the plan of the
 aifa.dev update and the test purchase. Not without him: a publication, a payment, a server update, a core build. No Telegram at night
 unless he writes. Keys on the fly are proven on fractera.ai; its journal is clean (below).
