@@ -28,7 +28,8 @@ wish (2026-11-20 09:49):** a server's owner must be able to enter their own GitH
    871 waited for the test purchase so that aifa.dev would not take it, and that reason is void: aifa.dev takes the fork.
 2. **The update takes only a release.** A release is a marked commit of Fractera main. The button appears only for a new one and says in
    plain words what it brings. Anything else on `main` is refused before a file changes. How a person's own commits in their fork stay
-   allowed is settled first.
+   allowed is settled first. The same for `lib/agent-kit/system-part.cjs`: at every session start it restores the instruction, the soul
+   and the skills from `origin/main` and calls that «the last release» (found in 873-1, read in the code).
 3. **After the update the node checks itself, with no model:** the core, sign-in, data, each element that was on, its public pages and its
    switch, compared with the record made before. A failure returns the whole node by itself, the core and the elements, and tells the
    person in Telegram and the panel. Data formats only ever change so that the version before can still read them.

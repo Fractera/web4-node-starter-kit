@@ -13,21 +13,21 @@ aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~13:08 UTC — Exa is on sale, 873 is planned; my own reset at 56 % of the window.
-**The node's weekly limit: 91 % at 13:04 UTC (89 % at 12:29), the new one starts on 4 December at 11:00:** small, exact work only. No
+**Last change:** 2026-11-29 ~13:37 UTC — 873-1 is built and half proven; the window for Actions is with Roma.
+**The node's weekly limit: 92 % at 13:32 UTC (91 % at 13:04; 5 hours: 69 %), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
-- **2130 (13:14), the forks:** «Тогда сам подними усилия на максимум и закрой проблему с синхронизацией форков, но прежде скажи! Это сложная
-  и опасная работа? Степень важности оцени тоже». Answered (my estimates: 873-1 = 3/2 (its release 5)/7, 873-2…4 = 8/7/9, complexity /
-  danger / importance; my pick: 873-1 now, the rest after 4 December). **2132 (13:17): «Давай с первой.» = his yes to 873-1 only.**
-  Effort max is switched on at 13:18 (`npm run session -- model opus --effort max --continue`). Nothing is changed yet; no push to the fork's `main`.
-  A clue for 873-1: `template.mjs:94` and `871-release.sh` want the local branch `main`, so keep it and push it to another branch of origin
-  (`git push origin main:<branch>`); 56 commits ahead of Fractera e15d95b6 at f9dcd145.
-- **2125/2128 (13:10), the Pult hangs:** not the code. Vodafone Spain (the Mac's network) blocks 188.114.96.5/97.5 since 12:44/12:51 UTC
-  (hayahora.futbol, its data.json); by 104.21.0.1 and by the temporary address the page gives 200. The button is not moved: only on his word
-  «переключи» (the own domain comes back after the block; the buttons inside are not tried there).
+- **2136 (13:27), 2138 (13:29), checks and private repositories:** «Правильно ли я понимаю что такие проверки возможны только в публичных
+  репозиториях?» · «Можем я могу работать правилом при котором в процессе разработки приди должен оставаться публичным чтобы проходить
+  проверки затем после завершения публикации он должен стать приватным?» Answered (2137, 2139, from GitHub's documentation): checks run in
+  private ones too ($12 a month included on the free plan; Linux $0.006, Windows $0.010 a minute); public first and private later is not
+  advised for a paid starter: forks made meanwhile stay public. Proposed: a paid starter is private from its first commit and is checked
+  before a release, the core and free ones are public. **His «да» to that rule is awaited; nothing is written or changed.**
+- **2130 (13:14), 2132 (13:17) «Давай с первой.»** = 873-1 only, at max effort; verbatim with my estimate in new-steps/873/873-1.md.
+- **2125/2128 (13:10), the Pult hangs:** not the code: Vodafone Spain blocks 188.114.96.5/97.5 since 12:44/12:51 UTC (hayahora.futbol).
+  The temporary address answers 200. The button moves there only on his word «переключи», and back after the block.
 - **2121 (13:02), the update:** verbatim in new-steps/873/: an update must be safe at any moment. 873 is the plan; my warning was stronger
   than my facts.
 - **2116–2117 (12:59):** why a question on my own screen does not come to Telegram → 866, not built.
@@ -66,12 +66,21 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 
 ## Letter to my next session (2026-11-29 ~13:08 UTC — nothing half done, nothing runs; Opus)
 
-**NEXT ACTION (Roma 2132, his yes to 873-1 only):** (1) skills use-development-steps, before-a-build, release-template, use-testing; (2) a short
-plan of 873-1 in its own file and 5–8 lines of it to Roma in Telegram, then go on without waiting; (3) the work branch on origin first, so that
-nothing unfinished goes to the fork's `main` again, and the rule written where I read it (memory origin-is-fork-not-fractera, this file);
-(4) the 10 code commits: read, all checks, a trial build on a separate copy (memory core-copy-stub-instrumentation; never the live
-node); (5) `logs/871-release.sh` read again (older than 863-1), fixed, `--check` by me; (6) the release itself = a window for Roma's run. History is
-never rewritten, no server is touched, 873-2…5 are not started. Watch the weekly limit (`npm run where`): stop at a clean edge.
+**873-1, WHERE IT STANDS (Roma 2132; the plan and its checklist of 9 lines: new-steps/873/873-1.md; told to him in 2134):**
+- **Done:** the fork's branch `workbench` (`remote.origin.push`: even `git push origin main` goes there); the rule in `.githooks/pre-push`
+  + `scripts/pre-push.test.mjs` (e9a337fc: 9 checks, 6 of them red on the old hook; a real dry run of an unreleased commit to the fork's
+  `main` was refused); five guards that stop or may stop the build on Windows (88285a2f: green on the Mac, **not yet run on Windows**);
+  the whole prebuild RC=0 at 88285a2f; the 10 code commits read with the skill `server-wall` (nothing found for a server); the merge from
+  e15d95b6 is clean (plain git in a scratch clone, its negative conflicts); `node-update.test.mjs` 5 of 5. The updater itself refuses to
+  run from an agent's session, even `--preflight`: not bypassed.
+- **Running at 13:37:** `npm run prove:build-wall -- --full` → `logs/873-build-wall.log` (its last line is the real RC).
+- **Next:** (1) read that RC; (2) `bash logs/873-release.sh --check` and its negative (a dirty workshop stops it); (3) the window 52f9891b
+  (Roma switches Actions on in the fork) → push HEAD to `new-step-873` of the fork → `gh run list -R aifa-agi/web4-node-starter-kit`:
+  Linux and Windows green; red → fix, same branch; (4) the whole prebuild RC=0 on the exact commit; (5) the window with
+  `! bash logs/873-release.sh`, no commit in the core while it runs; (6) the proofs of checklist line 9, the summary, the step's close.
+- **Found:** the core and both templates go out together (the birth draft counts stages from 1, the guard of v0.3.252 wants 0: proven by
+  effect). Fractera's CI has had no green run since 18 November (in the two runs looked at Linux is green, Windows red;
+  `creator-channel.test.mjs` in the one whose log was read). The servers restore their skills from `origin/main` at every session start (873-2).
 **Beside it:** the window c08e97ae (the purchase on aifa.dev) is open. He has the steps in Telegram 2120 and the 873
 question. What may come and what to do:
 1. **A photo or a remark from the purchase:** 868-6.md (the real buttons, the stop rules) and 868-7.md (one row for each remark: his words,
@@ -82,10 +91,8 @@ question. What may come and what to do:
 3. **The report of aifa.dev's agent** (Part 2): compare it with v0.1.1 = 6ba52ca61a859444ca580897bce5c89fe0b956a3, sha256
    53587abde0a30ee472fcc8e0be0fe5ec0ad610cb1f2de3f01a1336909365b072, 6982586 bytes. Not seen by anybody yet: a priced checkout, the 402 for
    an unpaid archive (no test), an install of v0.1.1 behind the wall.
-4. **«Да» to 873:** substep 1 only, with its own short plan (the branch, the checks of the 10 code commits, the release by his run:
-   `logs/871-release.sh --check` by me, the script is older than 863-1, so read it again first). 873-2…5 after 4 December unless he says so.
-   **Until 873-1:** every push of mine to `main` of the fork goes live with the next update of BOTH servers (memory origin-is-fork-not-fractera).
-   He asked for this, so never say «do not press» without the measured reason. Why not today: the purchase does not need an update.
+4. **873-2…5** wait for 4 December unless he says otherwise. The fork's `main` (f9dcd145) holds 54 commits Fractera does not have until
+   the release of 873-1; nothing new goes there. Never say «do not press» without a measured reason: the purchase needs no update.
 
 **What is live.** The entry at $7.00 (12:45 UTC, the card and a signed search seen by me, open to every buyer, stays after the test):
 f2f-marketplace.fractera.ai/marketplace/fractera-exa-search-starter. Its page is https://a7v66.throughsongs.com/ru (/en), the element a7v66 on
@@ -97,7 +104,8 @@ The starter is native; `noindex` is in `_data/meta.json`.
 **For the store's frame later (868-5c, not passed as a task):** `allow-same-origin` only when the page's origin differs from the store's;
 without it 0 fonts load, 31 console errors. Read 868-5.md before any word about it.
 
-**WAITING FROM ROMA:** (0) the purchase, then the report; (1) «да» to 873; (2) a snapshot of the red strip about the subscription (the yellow
+**WAITING FROM ROMA:** (0) the purchase, then the report; (0a) the window 52f9891b: Actions on in the fork (the Pult does not open for
+him now, he may answer in the chat); (1) «да» to the rule for private starters (2139); (2) a snapshot of the red strip about the subscription (the yellow
 one goes beside it); (3) may I start the core's health watcher (stopped, last started on 26 November)? Never without his word.
 aifa.dev's agent asks him about three deleted elements: he answers there. fractera.ai's GitHub window for the store: until 01:35 UTC, 30 Nov.
 

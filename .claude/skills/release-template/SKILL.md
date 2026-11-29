@@ -21,7 +21,8 @@ and wait for the owner's «yes» before the first commit.
    snapshot, a map) — regenerate and commit too: a release stops when its own prebuild changes a file.
 3. `npm run template -- release <kind> <vX.Y.Z> --dry` — every prebuild guard one by one; then the same without `--dry` with
    `--message "<what changed>"`: annotated tag, `main` and the tag to GitHub with the node's token.
-4. `npm run template -- pin <kind> <vX.Y.Z>` — the core's pin, one file in one commit through its own index; then `git push origin main`.
+4. `npm run template -- pin <kind> <vX.Y.Z>` — the core's pin, one file in one commit through its own index; then `git push origin
+   main:workbench`. The fork's `main` moves only with a release: Fractera's `main` first, then the same commit (`.githooks/pre-push`).
 5. Existing elements do not change by themselves. To bring files in: `npm run template -- rollout <kind> <vX.Y.Z> <path…> --dry`, read
    the list, then without `--dry`. `--keep-own-rows <previous tag>` keeps an element's own rows of a Markdown table (anti-patterns);
    `--also <path>` adds a file the element itself already changed; `--elements a,b` narrows it. Each element gets one commit of only
