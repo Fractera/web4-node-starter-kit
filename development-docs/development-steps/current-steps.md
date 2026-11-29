@@ -14,11 +14,20 @@ unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
 **Last change:** 2026-11-29 ~13:08 UTC — Exa is on sale, 873 is planned; my own reset at 56 % of the window.
-**The node's weekly limit: 89 % at 12:29 UTC (82 % at 11:10), the new one starts on 4 December at 11:00:** small, exact work only. No
+**The node's weekly limit: 91 % at 13:04 UTC (89 % at 12:29), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
+- **2130 (13:14), the forks:** «Тогда сам подними усилия на максимум и закрой проблему с синхронизацией форков, но прежде скажи! Это сложная
+  и опасная работа? Степень важности оцени тоже». Answered (my estimates: 873-1 = 3/2 (its release 5)/7, 873-2…4 = 8/7/9, complexity /
+  danger / importance; my pick: 873-1 now, the rest after 4 December). **His «да» is awaited**; after it: effort max
+  (`npm run session -- model opus --effort max --continue`), a short plan, then 873-1. Nothing is changed yet; no push to the fork's `main`.
+  A clue for 873-1: `template.mjs:94` and `871-release.sh` want the local branch `main`, so keep it and push it to another branch of origin
+  (`git push origin main:<branch>`); 56 commits ahead of Fractera e15d95b6 at f9dcd145.
+- **2125/2128 (13:10), the Pult hangs:** not the code. Vodafone Spain (the Mac's network) blocks 188.114.96.5/97.5 since 12:44/12:51 UTC
+  (hayahora.futbol, its data.json); by 104.21.0.1 and by the temporary address the page gives 200. The button is not moved: only on his word
+  «переключи» (the own domain comes back after the block; the buttons inside are not tried there).
 - **2121 (13:02), the update:** verbatim in new-steps/873-…: an update must be safe at any moment. 873 is the plan; my warning was stronger
   than my facts.
 - **2116–2117 (12:59):** why a question on my own screen does not come to Telegram → 866, not built.
