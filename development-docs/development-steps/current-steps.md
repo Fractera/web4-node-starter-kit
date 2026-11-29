@@ -86,7 +86,8 @@ stays UNKNOWN (868-6, line 3).
 CI run 46259733836: success on Linux and Windows. `data/main-agent/outbox/for-fractera-ai-exa-v0.1.1.md` (freeze, validation, what the
 card opens, hosting the page, search engines; read-only beside the freeze) goes to Roma with a window to forward it. Its answers
 decide 868-5c and the address; the catalogue entry at $7.00 comes only after his separate «да».
-**WAITING FROM ROMA:** (0) the v0.1.1 file forwarded and its answer; (1) the answer of fractera.ai's bot to the stop of
+**WAITING FROM ROMA:** (0) the answer to the v0.1.1 file (its window 2d9260a9 closed at 12:03 = forwarded by his press; the forwarding cannot be seen
+from here, only the server's answer proves it); (1) the answer of fractera.ai's bot to the stop of
 the landing: the window 67cb82a2 was closed at 11:46, the answer has not come (what the store's card opens, WebView or not, z8asv);
 (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
