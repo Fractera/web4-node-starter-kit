@@ -73,6 +73,17 @@ ok(part.knownOwner(root) === false, 'negative control: «not the owner» stays n
 rmSync(join(root, 'logs', 'core-owner.json'))
 ok(part.knownOwner(root) === false, 'negative control: no verdict — not the owner')
 
+// 873-4 (a real server, scenario B1): after an update that returned, origin/main is the next release while the code stays on the last one
+// — the system part comes from the release the CODE is on (the merge base), never from an origin/main ahead of it
+const SKILL = '.claude/skills/create-element/SKILL.md'
+const head0 = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
+put(SKILL, 'next release skill\n'); g('add', SKILL); g('commit', '-q', '-m', 'next release')
+g('update-ref', 'refs/remotes/origin/main', 'HEAD'); g('reset', '-q', '--hard', head0)
+ok(part.releaseRef(root) === head0, 'the node behind its fork: its release is the merge base, not origin/main')
+ok(part.released(SKILL, root) === 'release skill\n', 'the node behind its fork: a skill comes back from the release its code is on')
+g('merge', '-q', '--ff-only', 'origin/main')
+ok(part.released(SKILL, root) === 'next release skill\n', 'negative control: the node on the new release gets that release\'s skill')
+
 rmSync(join(root, 'logs', 'launch.json'))
 ok(w('components/left-menu.tsx', 'x') && b('sed -i "" "s/1/2/" components/left-menu.tsx'), 'negative control: a development clone is never refused')
 
