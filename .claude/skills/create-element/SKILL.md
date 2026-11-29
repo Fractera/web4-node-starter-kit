@@ -71,9 +71,12 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    продуктового Quiz, есть информация недостаточно агент начинает взаимодействия с главным элементом чтобы тот передал вопросы
    архитектору»). Everything you know about the element, in product words, English, the person's words verbatim in «» — the form of
    the element's skill product-quiz: `{ "vision": { "text", "status": "draft" }, "actors": [{ "id": "A-01", "name", "text" }],
-   "modules": [], "openQuestions": [{ "id": "Q-01", "text", "about": [] }], "notNow": [{ "id": "N-01", "text" }], "stages": [{ "n": 0,
+   "modules": [], "openQuestions": [{ "id": "Q-01", "text", "about": [] }], "notNow": [{ "id": "N-01", "text" }], "stages": [{ "n": 1,
    "name", "works", "ready", "items": [], "status": "draft" }], "decisions": [{ "date", "said": "«…»", "gist" }] }` — what is unclear goes
-   into `openQuestions`, never guessed into the vision. The birth writes it with step 1 «analyse the product quiz» (`current-step.md`,
+   into `openQuestions`, never guessed into the vision. **A stage is a version of the product** (core step 871; Roma, 2026-11-29:
+   «приступать к разработке большого дерева нам нельзя»): counted from 1, the first the smallest slice that works by itself and proves
+   the idea — whole capabilities left out (no payment, no sign-in), never a small piece of one; the element's agent agrees the
+   versions with its person, builds one at a time, and its test corrects the later ones. The birth writes it with step 1 «analyse the product quiz» (`current-step.md`,
    `steps-new/1-…`) and the passport's development fragment, and runs the element's `check:product` and `check:dev-docs` (the line
    `first step:` says green or red). The newborn's agent does step 1: enough → plan step 2 and three confirming lines; not enough → one
    `tell-core` message with the questions — you answer from the person's words or pass them to the person.

@@ -1208,7 +1208,9 @@ if (cmd === 'create') {
     if (typeof q.vision?.text !== 'string' || q.vision.text.trim().length < 40) bad.push('vision.text — what the product is and for whom, in product words (40+ characters)')
     if (q.vision?.status !== 'draft') bad.push('vision.status is «draft» (the architect confirms it, not you)')
     if (!Array.isArray(q.decisions) || !q.decisions.some((d) => /«[^»]+»/.test(String(d?.said ?? '')) && d?.date && d?.gist)) bad.push('decisions — at least one { date, said: «the person\'s words verbatim», gist }')
-    if (!Array.isArray(q.stages) || !q.stages.length || q.stages.some((s, i) => s?.n !== i || !s?.name || !s?.works || !s?.ready)) bad.push('stages — [{ n: 0, 1, … in order, name, works, ready, items: [], status: "draft" }]')
+    // 871: a stage is a version of the product, counted from 1, the first one the smallest; a draft that counts from 0 (the older form) passes.
+    const base = q.stages?.[0]?.n === 0 ? 0 : 1
+    if (!Array.isArray(q.stages) || !q.stages.length || q.stages.some((s, i) => s?.n !== base + i || !s?.name || !s?.works || !s?.ready)) bad.push('stages — the versions of the product: [{ n: 1, 2, … in order, name, works, ready, items: [], status: "draft" }], the first one the smallest slice that works by itself')
     for (const k of ['actors', 'modules', 'openQuestions', 'notNow']) if (!Array.isArray(q[k])) bad.push(`${k} — a list ([] when empty)`)
     if (bad.length) fail(`--quiz-file: ${bad.join('; ')}`)
   }
@@ -1333,9 +1335,9 @@ if (cmd === 'create') {
       '',
       '## Substeps',
       '',
-      '1. Read `development-docs/product/quiz.json` and the request in `development-docs/pre-steps/` — nothing else yet: no code, guards',
-      '   or scripts. Pass: main.',
-      '2. Enough to build its first stage → plan step 2 by the skill `use-development-docs` (the items of the quiz\'s stage 0, its',
+      '1. Read the quiz and the request in `development-docs/pre-steps/` — nothing else yet: no code, guards or scripts. The quiz is',
+      '   a short draft: read it whole this once, then by slices (`npm run quiz:tree -- …`, skill `product-quiz`). Pass: main.',
+      '2. Enough to build its first version → plan step 2 by the skill `use-development-docs` (the items of the first version, its',
       '   `Serves:` and `Stage:` lines) and give whoever leads you the three confirming lines; the plan waits for the «yes». Pass: main.',
       '3. Not enough → every question into the quiz\'s `openQuestions` (`Q-NN`), then ONE message to the core\'s main agent:',
       '   `npm run tell-core -- "<the questions, numbered>"` — it answers with the architect\'s words or passes them to the architect; stop',
