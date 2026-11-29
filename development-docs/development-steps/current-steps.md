@@ -14,7 +14,7 @@ $7 (new-steps/868/): 868-6 (the purchase on aifa.dev) after the servers are upda
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 not built), 58 older
 plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~16:40 UTC — 873-2 closed (`completed-steps/873-2.md`), CI 46284551088 running; 873-3 starts in a clean window.
+**Last change:** 2026-11-29 ~17:12 UTC — 873-2 closed and green in CI (46285991787, Linux + Windows); 873-3 starts in a clean window.
 **Limits (15:10, the account Roma signed in at 15:07):** 5 hours 30 % (reset 16:00), 7 days 4 % (reset 6 December 11:00). No agent is
 woken without Roma's word (an element's question is still answered).
 
@@ -63,7 +63,8 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 **Where I stand.** **873-2 is closed, not released** — the safe update: room → the record `before.json` → copies kept until the check →
 the whole node returns on any failure past the guards → the check after the build → one word (`completed-steps/873-2.md`; the plan with
 its marked result `new-steps/873/873-2.md`). Commits in `workbench`: ee49e862 1c605293 170bd751 df019b0f 258a6ccf 02b6a5de + the closing
-docs commit. CI for 02b6a5de on `new-step-873`: run 46284551088 (its result is in the closing commit; red → its cause first, before 873-3).
+docs commit and aed3e568 (CRLF in two source checks). CI on `new-step-873` for aed3e568, run 46285991787: Linux ✓, Windows ✓ (Linux after a
+rerun: GitHub's rate limit in `check-origin`, not the code).
 Keep the branch `new-step-873` until the release, delete it after. Uncommitted: the node's own state only (APP-CONFIG, the registry) —
 never commit them. Nothing runs. Roma wrote nothing this session; mine: 2181 (back after the reset), 2183 (the plan in five points, «от
 тебя сейчас ничего не нужно — позову на релиз»), and the closing message of 873-2.
