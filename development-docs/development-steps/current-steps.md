@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a accepted (2067), 868-5b published, CI green (the store's freeze is left), then 868-5c, 868-5d and 868-6**;
+**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a accepted (2067), 868-5b done, 868-5e proposed, then 868-5c, 868-5d and 868-6**;
 863 — 863-1 done in code (the notices in Telegram), the rest is queued in its file; 871 — the core part is built on the Mac, the release
 waits for the test purchase (new-steps/871/871-8.md); 872 — z8asv gets no Telegram messages, to be measured on fractera.ai.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
@@ -82,14 +82,11 @@ policies page, read 29 November); the new window asks for a photo of it.
 когда пройдём тестирование я переключусь на другой аккаунт где у меня находится реальные записи где и где реальная работа работа» =
 nothing is filled in the test Stripe, its window is dropped, never asked again before the test purchase. The terms URL of the sandbox
 stays UNKNOWN (868-6, line 3).
-**868-5b: v0.1.1 is PUBLISHED by Roma (~11:57 UTC):** main and v0.1.1^{} = 6ba52ca on GitHub, private, anonymous 404 (checked by me).
-CI run 46259733836: success on Linux and Windows. `data/main-agent/outbox/for-fractera-ai-exa-v0.1.1.md` (freeze, validation, what the
-card opens, hosting the page, search engines; read-only beside the freeze) goes to Roma with a window to forward it. Its answers
-decide 868-5c and the address; the catalogue entry at $7.00 comes only after his separate «да».
-**WAITING FROM ROMA:** (0) the answer to the v0.1.1 file (its window 2d9260a9 closed at 12:03 = forwarded by his press; the forwarding cannot be seen
-from here, only the server's answer proves it); (1) the answer of fractera.ai's bot to the stop of
-the landing: the window 67cb82a2 was closed at 11:46, the answer has not come (what the store's card opens, WebView or not, z8asv);
-(3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+**868-5b is DONE:** v0.1.1 = 6ba52ca, CI green, frozen by the store, its sha256 53587abd… = my own archive of the tag. The store's landing is
+stopped. Everything of its answer, the sandbox finding (no `allow-same-origin` = no fonts) and the risk of the test-mode listing are in
+868-5.md. **868-5e (the publisher's own copy, no order) is proposed to Roma, no code before his «да».** After it one file goes back
+to fractera.ai: the sha256 match, native + meta.json, the frame's flags, who can order in test mode.
+**WAITING FROM ROMA:** (0) «да» to the order with 868-5e; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
@@ -127,7 +124,7 @@ out its 90 s (`app/api/node/product-quiz/pdf/route.ts`); rides in the next core 
 verdict older than an hour (NOT_OWNER at 10:16–10:25; never edit its record by hand). (c) market's describe:publish → 404 «not a born
 element». (f) a walled element's POST /api/agents/person-lang → 401 while the same key passes /api/agents/done. (g) promised (1834/1835): a
 skill for a lost person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28. (i) check:i18n has 44 old failures.
-The Mac lost power at 09:32 UTC (the battery): everything came back by itself.
+(j) fractera.ai: with a Telegram start, the first of two tasks 5 s apart was lost after `TASK_OK` (bridge.cjs, not reproduced). The Mac lost power at 09:32 UTC (the battery): everything came back by itself.
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; $10 free every month. Memory doors:
 POST /v1/remember|/v1/recall with X-Element-Key (X-Node-Key → 401); 200 + ok:false = kept, not parsed. A live element runs from
