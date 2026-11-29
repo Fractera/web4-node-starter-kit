@@ -18,7 +18,14 @@ and the Stripe keys door 401, the webhook 400. Stripe answered 503 for its first
 agent key «не задан». 02:00 UTC: THE BOT GATE IS PASSED (screenshot 1944) — after the update
 TEST (z8asv, walled) came back by itself in the same conversation and answered his second «Привет» (message 50); window 6e27433b closed
 by me. 02:14 UTC: Roma pressed «Готово» on a00e8887 — the store's file is forwarded by his word (its
-arrival shows only in the store's report). NOW WAITING for the store's report (preview, screenshots, both texts); his «publish» only after it. Still not proven on the
+arrival shows only in the store's report). NOW WAITING for the store's report (preview, screenshots, both texts); his «publish» only after it. The screenshot 1949: the main agent of
+fractera.ai HAS the file (it reads it). **869 FAILED ITS PROOF ON THE SERVER:** its Stripe agent waited 90 s, no «[env]» line, and says its
+v1.3.48 source has no such watcher. MEASURED by me: the GitHub tag v1.3.48 = 3a9d3fc HAS it (lib/live-env.mjs, instrumentation.ts,
+stripe.mjs, the webhook) and Fractera's registry pins v1.3.48. HYPOTHESIS, not proven: Stripe's folder there carries its own commits —
+services-install (`ownWork`, ~l.755) then never moves it to the tag, only prints «доступен v1.3.48 — влейте его кнопкой «Обновить»» — so
+«Stripe v1.3.48» in a report may mean the pin, not its code. Its file for-mac-stripe-live-env-probe.md is asked (a window, may wait till
+morning); then by the facts: `git describe`, the own commits, the Update button or its agent's merge, a deploy, the probe again. It does not
+block the sale page; before the LIVE keys (the last step) it must be solved or Stripe deployed after the save. Check the same on aifa.dev. Still not proven on the
 server: live keys (its agent's LIVE_ENV_PROBE answer) and the refusal of a lone key of the other mode. Earlier: 2026-11-29 01:40 UTC — Roma pushed: Fractera main = d3cb7dbf (===870_FRACTERA_DONE===), window 1 closed. Stripe on
 fractera.ai HAS a new build (builtAt 2026-11-28T22:02:00 — not the old 17:50; its agent's LIVE_ENV_PROBE answer has not come). The
 server's core is still the old build (16:04:36, d9dedb76): window fa798d24 (update + «привет» before and after) and a00e8887 (the store's
