@@ -86,7 +86,8 @@ function mirrors() {
   TARGET = out(`git -C ${q(REPO)} rev-parse HEAD`)
   for (const c of [START, 'd93112fe']) sh(`git -C ${q(REPO)} cat-file -e ${c}^{commit}`)
   root(`mkdir -p ${SRV}/github.com && chown -R ${q(out('id -un'))} ${SRV} && chmod 0755 ${SRV}`)
-  sh(`mkdir -p ${q(dirname(MIRROR))} && git init -q --bare ${q(MIRROR)}`)
+  // its HEAD names `main`, as GitHub's does — a bare init names `master`, and a clone of it checks nothing out (run 46310694997)
+  sh(`mkdir -p ${q(dirname(MIRROR))} && git init -q --bare --initial-branch=main ${q(MIRROR)}`)
   sh(`git -C ${q(REPO)} push -q ${q(MIRROR)} ${START}:refs/heads/main`)
   sh(`git clone -q --no-local ${q(REPO)} ${q(WORK)} && git -C ${q(WORK)} remote add mirror ${q(MIRROR)}`)
   if (SCEN === 'a') {
