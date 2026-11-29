@@ -81,10 +81,17 @@ function runner() {
 // ── 1. the fork's and root's mirrors — before /etc/gitconfig sends the real addresses to them ──────────────────────────────────────
 let TARGET = null
 let GITCONFIG = null
+// 873-4 B1 (run 46311911055): a node older than 1947f4d7 restores its system part (CLAUDE.md, the soul, skills, the guards) from
+// `origin/main` at every session the bridge starts — after an update that returned, that is the NEXT release. Its own old code does it, before
+// and after any update; from 1947f4d7 the node takes the release its code is on. For such a START those paths are named, not failed.
+let START_RESTORES_FROM_FORK = false
+const SYSTEM_PART = /^(CLAUDE\.md|lib\/agent-kit\/soul\.md|\.claude\/skills\/|\.claude\/settings\.json|\.claude\/hooks\/|scripts\/system-part\.mjs|lib\/agent-kit\/system-part\.cjs)/
+const caseNotes = []
 function mirrors() {
   sh(`git -C ${q(REPO)} fetch --quiet --unshallow origin || git -C ${q(REPO)} fetch --quiet origin`)
   TARGET = out(`git -C ${q(REPO)} rev-parse HEAD`)
   for (const c of [START, 'd93112fe']) sh(`git -C ${q(REPO)} cat-file -e ${c}^{commit}`)
+  START_RESTORES_FROM_FORK = !sh(`git -C ${q(REPO)} show ${START}:lib/agent-kit/system-part.cjs`, { ok: true }).stdout.includes('releaseRef')
   root(`mkdir -p ${SRV}/github.com && chown -R ${q(out('id -un'))} ${SRV} && chmod 0755 ${SRV}`)
   // its HEAD names `main`, as GitHub's does — a bare init names `master`, and a clone of it checks nothing out (run 46310694997)
   sh(`mkdir -p ${q(dirname(MIRROR))} && git init -q --bare --initial-branch=main ${q(MIRROR)}`)
@@ -334,7 +341,8 @@ async function kase(id, what, fn) {
     failures = r.failures ?? []
   } catch (e) { failures = [`threw: ${e.message.slice(0, 1500)}`] }
   const ok = failures.length === 0
-  report({ case: id, ok, minutes: Math.round((Date.now() - t) / 6000) / 10, state: s?.state ?? null, stage: s?.stage ?? null, returned: s?.returned ?? null, recovered: s?.recovered ?? null, told: s?.told?.text?.slice(0, 200) ?? null, failures: failures.slice(0, 40) })
+  const notes = caseNotes.splice(0)
+  report({ case: id, ok, notes, minutes: Math.round((Date.now() - t) / 6000) / 10, state: s?.state ?? null, stage: s?.stage ?? null, returned: s?.returned ?? null, recovered: s?.recovered ?? null, told: s?.told?.text?.slice(0, 200) ?? null, failures: failures.slice(0, 40) })
   if (!ok) { console.log(tail(`${NODE}/logs/node-update.log`, 160)); console.log(`state: ${JSON.stringify(s)?.slice(0, 3000)}`) }
 }
 /** The update must stop at `stage` and leave the node exactly as `before` was. */
@@ -345,7 +353,18 @@ function asBefore(before, s, stage, { told = true, recovered } = {}) {
   if (s?.returned !== true) f.push(`returned: ${s?.returned}`)
   if (recovered && s?.recovered !== recovered) f.push(`recovered: ${s?.recovered}, expected ${recovered}`)
   if (told && !/^🟠 /.test(s?.told?.text ?? '')) f.push(`the word to the person: ${s?.told?.text ?? 'none'}`)
-  f.push(...differences(before, snapshot()).map((d) => `not as before — ${d}`))
+  const after = snapshot()
+  if (START_RESTORES_FROM_FORK && before.core.status !== after.core.status) {
+    const lines = (x) => new Set((x ?? '').split('\n').filter(Boolean))
+    const was = lines(before.core.status)
+    const extra = [...lines(after.core.status)].filter((l) => !was.has(l))
+    const gone = [...was].filter((l) => !lines(after.core.status).has(l))
+    if (!gone.length && extra.length && extra.every((l) => SYSTEM_PART.test(l.slice(3)))) {
+      caseNotes.push(`the START code's own session restore wrote ${extra.length} system-part paths from origin/main (fixed from 1947f4d7): ${extra.slice(0, 4).map((l) => l.slice(3)).join(', ')}${extra.length > 4 ? ' …' : ''}`)
+      after.core.status = before.core.status
+    }
+  }
+  f.push(...differences(before, after).map((d) => `not as before — ${d}`))
   const l = look()
   if (!l.ok) f.push(`node:check — ${l.line}`)
   const left = copiesLeft()
@@ -506,7 +525,7 @@ try {
 }
 const cases = results.filter((r) => r.case)
 console.log(`\n${'─'.repeat(100)}\nscenario ${SCEN.toUpperCase()} from ${START}:`)
-for (const r of cases) console.log(`  ${r.ok ? '✓' : '✗'} ${r.case} ${r.minutes} min — ${r.state}/${r.stage}${r.recovered ? ` (${r.recovered})` : ''}${r.ok ? '' : ` — ${r.failures[0]}`}`)
+for (const r of cases) console.log(`  ${r.ok ? '✓' : '✗'} ${r.case} ${r.minutes} min — ${r.state}/${r.stage}${r.recovered ? ` (${r.recovered})` : ''}${r.ok ? '' : ` — ${r.failures[0]}`}${r.notes?.length ? ` · note: ${r.notes[0]}` : ''}`)
 if (code === 0 && cases.some((r) => !r.ok)) code = 1
 console.log(`${cases.filter((r) => r.ok).length} of ${cases.length} cases as expected`)
 process.exit(code)
