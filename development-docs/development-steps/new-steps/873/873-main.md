@@ -5,7 +5,8 @@
 сломают проекты это же недопустимо, как это пофиксить чтобы я в любой момент мог сделать обновление без безопасно». **Related, his earlier
 wish (2026-11-20 09:49):** a server's owner must be able to enter their own GitHub, not get the same repository as the Mac.
 
-**Status: Roma 2132 (2026-11-29 13:17 UTC): «Давай с первой.» — substep 1 only (`873-1.md`), at max effort (2130); the release was his run: **substep 1 is closed, released as d93112fe** (`completed-steps/873-1.md`). 2–6 are planned anew, below (2176).**
+**Status: Roma 2132 (2026-11-29 13:17 UTC): «Давай с первой.» — substep 1 only (`873-1.md`), at max effort (2130); the release was his run: **substep 1 is closed, released as d93112fe** (`completed-steps/873-1.md`). 2–6 are planned anew, below (2176). **Substep 2 is closed
+(2026-11-29 ~16:40, not released: `completed-steps/873-2.md`); 3 is next.**
 
 ## What was measured (29 November)
 - `node-update.mjs` and its stage 0 fetch `origin` and take `origin/main`. Both servers have `origin` = aifa-agi/web4-node-starter-kit,
