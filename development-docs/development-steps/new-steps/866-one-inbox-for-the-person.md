@@ -54,3 +54,22 @@ update.
   - a link to a foreign domain → dropped and said so;
   - `GET /api/node/inbox` from a guest → 401.
 - Eyes: screenshots of the panel badge and list (desktop and 390) and of the Pult section; console clean.
+
+## Added 2026-11-29 (Roma 2116–2117, 12:59 UTC, with a photo of the terminal): a question on the main agent's own screen
+
+His words: «А почему ты не выводишь это проблемное окно и другие подобные проблемы в Telegram и в уведомления?» and «я ничего не нажимал
+по прошествии времени просто оно закрылось тогда проблема не острая можно её пропустить?»
+
+**What he saw:** Claude Code's own safety question («Do you want to proceed?») about a read-only command of mine in an awkward zsh form
+(`${(f)F}`). Nobody answered, so Claude Code blocked it by itself after its countdown. I ran the same reading again in plain commands.
+
+**Measured:** an element's question reaches the core (the hook `PermissionRequest` → `scripts/element-boundary-hook.mjs` → me). The core's
+`.claude/settings.json` has no `PermissionRequest` hook, and I found no code that passes on a question of the main agent's own session.
+
+**Substep to plan (866-N, not built):** with no model, when a session of the main agent waits for an answer on its screen, the node writes
+one record of the inbox and one Telegram line: what waits, the tool, its description, how long is left, the link to the terminal. After
+the answer or the block the record says how it ended. Never in it: the whole command (it may hold a secret) or an answer given by the
+node itself. Whether «yes» / «no» may be given from Telegram is Roma's own decision, after a look at what Claude Code offers for it.
+Other questions of the same kind (a trust question, a sign-in, a refused account: 863-1) are looked at in the same plan. Proof: a fake
+question gives one line, its repeat none; an answered one is marked; negative: a tool call with no question gives nothing.
+**Until then, mine:** plain commands with no shell tricks, so that such a question does not appear.
