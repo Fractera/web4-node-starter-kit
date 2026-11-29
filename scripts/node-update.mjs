@@ -56,8 +56,6 @@ const STEPS = 'development-docs/development-steps/'
 const NODE_OWN = [`${STEPS}current-steps.md`, 'development-docs/CANCELLED.md']
 const FORK = 'origin/main'
 const GENERATED = /(^|\/)_list\.generated\.ts$/
-// Поля записи реестра, которые принадлежат форку: закрепление и описание. Всё остальное в записи — состояние узла.
-const FORK_KEYS = new Set(['repo', 'version', 'note', 'provides', 'required', 'kind'])
 const startedAt = new Date().toISOString()
 const BACKUP = join(ROOT, 'logs', 'node-update', startedAt.replace(/[:.]/g, '-'))
 
@@ -146,22 +144,6 @@ function retiredNatives(theirs, ours) {
   const forkIds = new Set((theirs?.services ?? []).map((s) => s.id))
   const { isRetired } = require('../lib/web4-items/retired-natives.cjs')
   return (ours?.services ?? []).filter((o) => o.kind === 'core' && !o.born && (!forkIds.has(o.id) || isRetired(o))).map((o) => o.id)
-}
-
-function mergeRegistry(theirs, ours) {
-  if (!ours) return theirs
-  const mine = new Map((ours.services ?? []).map((s) => [s.id, s]))
-  const services = (theirs.services ?? []).map((t) => {
-    const o = mine.get(t.id)
-    return o ? { ...t, ...Object.fromEntries(Object.entries(o).filter(([k]) => !FORK_KEYS.has(k))) } : t
-  })
-  const known = new Set(services.map((s) => s.id))
-  const retired = new Set(retiredNatives(theirs, ours))
-  for (const o of ours.services ?? []) if (!known.has(o.id) && !retired.has(o.id)) services.push(o)
-  // 804-4: a node not yet migrated keeps its old type until the migration 804-4 (stage 5½, right below) turns it into each born
-  // element's own answer `app`; the fork's registry has no type since 804.
-  const { _: comment, nodeType: _forkType, services: _s, ...rest } = theirs
-  return { ...(comment === undefined ? {} : { _: comment }), ...(ours.nodeType ? { nodeType: ours.nodeType } : {}), ...rest, services }
 }
 
 // 707-3: два неправильных запуска — отказ ДО любой правки и без записи итога. ✗ Узел владельца 2026-11-09: `npm run node:update -- --help`
@@ -349,8 +331,9 @@ if (back.length) say(`свои записи узла вернулись пове
 stage('registry', 'реестр: закрепления форка, состояние узла')
 const theirsRegistry = readJson(REGISTRY)
 if (!theirsRegistry) rollback('чтение реестра после слияния')
-const registry = mergeRegistry(theirsRegistry, oursRegistry)
 const retired = retiredNatives(theirsRegistry, oursRegistry)
+// 868: the fork's pins over this node's state; the switch of an element the node knows is the node's alone (lib/deploy/update-registry.cjs)
+const registry = require('../lib/deploy/update-registry.cjs').mergeRegistry(theirsRegistry, oursRegistry, retired)
 writeFileSync(REGISTRY, JSON.stringify(registry, null, 2) + '\n')
 if (retired.length) say(`нативные элементы, которых больше нет у Fractera: ${retired.join(', ')} — сняты с реестра узла, их процессы и папки уйдут на шаге элементов`)
 
