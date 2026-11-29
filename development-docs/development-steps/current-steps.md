@@ -13,7 +13,7 @@ aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~13:43 UTC — 873-1 is proven here; the first check on Linux and Windows runs in the fork.
+**Last change:** 2026-11-29 ~14:26 UTC — 873-1: the probe names one red guard on Windows, already fixed; the whole check runs again.
 **The node's weekly limit: 94 % at 14:05 UTC (93 % at 13:42; 5 hours: 82 %, reset 16:30), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
@@ -91,9 +91,10 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   two-line search in a CRLF file. Fixed in ac5d338c, reproduced on the Mac in a CRLF copy (scratchpad `crlf`, `run-links.mjs`): from that
   test to the end 51 green, 1 red (this one), 1 not run (seed-media); the spoiled rule still fails it. **Run 2, 46270914565 (ac5d338c):
   Linux green; on Windows all five changed guards pass or are skipped as Linux-only, then `print-browser.test.mjs` (paths of Linux and macOS
-  built with backslashes; fixed and reproduced with `node:path/win32`). **Not to go one by one, a probe: the branch `new-step-873-probe`
-  (4437fd3c, NEVER released: `prebuild` runs the 26 last guards and none stops the others, it always ends red), run 46271735067 →
-  `logs/873-probe.log`; its lines in the Windows job's log start with «PROBE». Delete both check branches when the step closes.** «exit code 0» of a notification is the wrapper's: read the last line of the log.
+  built with backslashes; fixed and reproduced with `node:path/win32`). **The probe** (46271735067, its branch is deleted): the last 26
+  guards, none stops the others: Linux 26 of 26, Windows 25 of 26, the only red one is the old `print-browser.test.mjs` (fixed in
+  09bcab93). **Run 3 = the usual whole check of `new-step-873` at this commit → `logs/873-ci-3.log`; the whole prebuild here →
+  `logs/873-prebuild-2.log` (the last line of each log is the real RC).**
 - **Next:** Linux and Windows green; red → the cause from the job's log, a fix, the same branch again; then the whole prebuild RC=0 on the
   exact commit; then the window with `! bash logs/873-release.sh`, no commit in the core while it runs; then the proofs of checklist
   line 9, the branch `new-step-873` deleted, the summary, the step's close.
