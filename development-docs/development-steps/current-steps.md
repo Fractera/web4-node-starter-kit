@@ -14,7 +14,8 @@ $7 (new-steps/868/): 868-6 (the purchase on aifa.dev) after the servers are upda
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 not built), 58 older
 plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~17:12 UTC — 873-2 closed and green in CI (46285991787, Linux + Windows); 873-3 starts in a clean window.
+**Last change:** 2026-11-29 ~18:15 UTC — 873-3 planned (`new-steps/873/873-3.md`, the code read whole); letter a (the state's fields,
+`run()` by spawn, stage names `verify`/`after`) is next. Told Roma 2185 that I am back.
 **Limits (15:10, the account Roma signed in at 15:07):** 5 hours 30 % (reset 16:00), 7 days 4 % (reset 6 December 11:00). No agent is
 woken without Roma's word (an element's question is still answered).
 
