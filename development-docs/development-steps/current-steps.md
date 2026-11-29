@@ -69,7 +69,8 @@ the gate at the top of `scripts/node-update.test.mjs` (only GitHub Linux + branc
 (git-identity, steps, case, broken characters, links, node-lines); `node --check` OK. Committed and pushed to `workbench` only — NO CI run
 started (a red first run would sit unread as a letter to Roma). The session ended on the usage limit.
 
-**NEXT ACTION:** push the same commit to `new-step-873-real-a` (`git push origin HEAD:new-step-873-real-a`), watch with
+**RUNNING (21:02 UTC):** scenario A, run 46309843860 on `new-step-873-real-a` (commit 2d748291); Roma asked 2193 «Какой процент нашей задачи
+мы выполнили на твой взгляд?» — answered ~60 %. **NEXT ACTION:** when its Linux job ends, read it; watch with
 `gh run list -R aifa-agi/web4-node-starter-kit -b new-step-873-real-a`, read `===REAL===` lines in `gh run view <id> --log` (install times,
 disk, the look, nginx, fe-root). Expect first-run defects in the harness itself; when the install is green, push `-real-b` and `-real-c`.
 Then 873-5, 873-6, the release candidate re-runs A/B/C, Roma's release, his server updates, the tests (868-6).
