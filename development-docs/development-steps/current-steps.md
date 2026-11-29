@@ -74,9 +74,10 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   served copy under `env -i`, as `logs/871/tpl-copy.sh` does, never with the node's keys.
 - **After it:** 868-5d, the form «Предложить в маркетплейсе» asks for the page; it rides in the next core build with the PDF fix.
 
-**WAITING FROM ROMA:** (1) the window 67cb82a2 — he forwards `outbox/for-fractera-ai-stop-the-landing.md` to the bot of fractera.ai and
-brings its answer (what the store's card opens, WebView or not, z8asv) and the archive; (2) the window fac73ee4 — is the terms URL set in
-Stripe («есть» / «нет»); (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+**WAITING FROM ROMA:** (0) his «да» to the face of Exa (868-5a, sent in 2061–2065); (1) the answer of fractera.ai's bot to the stop of
+the landing: the window 67cb82a2 was closed at 11:46, the answer has not come (what the store's card opens, WebView or not, z8asv);
+(2) the terms URL in Stripe: the window fac73ee4 was closed at 11:50 with no «есть» / «нет» here, so it is still UNKNOWN, never taken
+as «есть» (868-6, line 3); asked again in one line; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
