@@ -84,7 +84,7 @@ t('811-6: the installer copies the start\'s static and public files AS the eleme
 })
 t('873-2: the update\'s return runs git and the standalone copy inside an element\'s folder AS the element, as the installer does', () => {
   const src = readFileSync(join(here, '..', 'lib', 'deploy', 'node-return.cjs'), 'utf8')
-  assert.match(src, /function gitAs\(root, dir, args\) \{\n  const w = wall\.asElement\(root, dir, 'git', /)
+  assert.match(src, /function gitAs\(root, dir, args\) \{\r?\n  const w = wall\.asElement\(root, dir, 'git', /)
   const body = src.slice(src.indexOf('function returnElement('), src.indexOf('async function returnAll('))
   // every git call of the return goes through gitAs; the node's own read of a HEAD (headOf) stays the node's, as `serve:status` reads it
   assert.equal((body.match(/spawnSync\('git'/g) ?? []).length, 0, 'no git call as the node inside the return of an element')

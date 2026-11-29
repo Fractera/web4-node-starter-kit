@@ -70,7 +70,7 @@ try {
   })
   await t('serve.mjs: every build of an update spawns the waiter, good or failed, with or without agents (873-2: after a good build the update still checks and may return the node); a failed core build calls the failure wake', async () => {
     const s = readFileSync(join(process.cwd(), 'scripts', 'serve.mjs'), 'utf8')
-    assert.match(s, /if \(buildWhat === "update"\) \{\n\s+spawnSync\(process\.execPath, \[path\.join\(root, "scripts", "spawn-free\.mjs"\), path\.join\(root, "scripts", "agent-return\.mjs"\), "--after-update"/)
+    assert.match(s, /if \(buildWhat === "update"\) \{\r?\n\s+spawnSync\(process\.execPath, \[path\.join\(root, "scripts", "spawn-free\.mjs"\), path\.join\(root, "scripts", "agent-return\.mjs"\), "--after-update"/)
     assert.doesNotMatch(s, /buildWhat === "update" && \(agentBack \|\| failed\)/, 'the waiter is no longer conditional on agents or a failure')
     assert.match(s, /agentReturn\.afterBuildFailed\(root, summary,/)
   })
