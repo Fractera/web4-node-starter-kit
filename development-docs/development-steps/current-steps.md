@@ -33,6 +33,19 @@ market.fractera.ai: that is the client) runs the build of 28 November 17:27:55, 
 search says «пока нет». aifa.dev is NOT ready for the test. **The order I proposed:** the 871 release AFTER the test purchase — an update
 of aifa.dev takes all of Fractera main, the quiz with it. This replaces the order in the letter and in 871-8.
 
+**THE CORE BUILD ON THE MAC — started at ~10:40 UTC by Roma's word (2020, 10:34 UTC, an ordinary message):** «Итак файл я переслал и то
+что касается Quiz запускай это. Поясни пожалуйста новые кастомные и новые нативные элементы получат Quiz? Текущий проект по маркетплейс
+останется за рамками квиз потому что он единственный исключение так как создается непосредственно для Fractera и состоит из двух
+частей?» It is his «да» to the build only: NOT to the release, a server or Fractera. Weighed (`before-a-build`): this Mac only, the panel
+by localhost and by architect.throughsongs.com; riders d4ec0993, a89bb29e, 8bdb9884, 869's parts; on this HEAD prebuild RC=0, tsc RC=0;
+the battery 25 %, charging. Started by `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, its log is logs/core-build.log.
+- **After it:** `serve:status`; builtAt of /api/health is NEW (before: 2026-11-28T21:22:45Z); the LIVE page /ru/market/product-design/quiz
+  by `npm run eyes` at 1440 and 390: «Как растёт продукт» and its four stages 0–3 (no versions in its branches), console clean; the
+  sign-in and the panel answer; switched-off elements are still off. Then one report to Roma with the screenshot.
+- **The marketplace (answered to him; he may object):** its two parts are the exception: the client `market` keeps its stages 0–3, the
+  store its tree of 201 branches, nobody cuts them into versions. TO DO after the build: take part 2 (both `market` rollouts) out of
+  `logs/871-release.sh`, run `--check`, note it in 871-8. The core's page has no exception by an id (§3): it shows the old stages.
+
 ## The night of 29 November
 
 - **The release of 869 is out** (Roma's run 03:16–03:19, `===869_FIX_DONE===`): native v0.1.90, custom v0.3.252, stripe v1.3.49 (the tags on
