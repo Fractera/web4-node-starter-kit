@@ -9,6 +9,11 @@
 
 const { createServer } = require('node:http')
 const { execFileSync } = require('node:child_process')
+// 873-3 (Roma 2026-11-29, Telegram 2121: «чтобы я в любой момент мог сделать обновление без безопасно»): a node update cut in the middle —
+// a power cut, a kill — is taken over at the core's start, BEFORE Next reads a build that update may have left half written (after a cut
+// `next build` the core would never reach instrumentation.ts). Its recovery runs outside this process — the target's own updater returns
+// the node whole, or finishes it when its check had passed (lib/deploy/update-cut.cjs). Never throws, never waits.
+try { require('./lib/deploy/update-cut.cjs').atCoreStart(__dirname) } catch (e) { console.error(`[update-cut] ${e instanceof Error ? e.message : e}`) }
 const next = require('next')
 const { pickPort, writeRuntime } = require('./lib/server-port.cjs')
 const { mountAgentKits } = require('./lib/agent-kit/mount.cjs')
