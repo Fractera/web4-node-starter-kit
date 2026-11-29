@@ -66,3 +66,25 @@ ended 2–3 s later; `/login` at 10:53:05, the next message was answered by the 
 proven («usually»). The line is sent for every account error (`oauth_org_not_allowed`, `billing_error`, `account_on_hold`,
 `authentication_failed`), says what `last` says, offers the payment page AND the sign-in page, then «снова работает» once. It never
 claims that the payment is the cause.
+
+## 863-1 — the line in the bot: DONE in code (caa06175, the fork only), 2026-11-29, by Roma's word 2053
+
+Roma, 2053 (11:19 UTC), verbatim: «Начинай делать сначала исправишь уведомления в Telegram бот для нативного стартового шаблона, кастомного
+старого шаблона и для ядра. Потом переключаемся на exa».
+
+- **One place for all three:** the pulse hook is put by the core into every session (on a walled server it runs through the relay), so
+  `lib/agent-kit/stop-line.cjs` serves the main agent, the native and the custom elements. Neither template has code of its own here.
+- **What it does:** an account stop (`oauth_org_not_allowed`, `billing_error`, `account_on_hold`, `authentication_failed`) or a used-up
+  limit → one line in that agent's own bot (no bot: the main one), once per outage (again after 24 hours); then «answers again» once.
+  Fixed words only: the payment page, the agent's page «Подписка Claude Code», Claude's reset time. A line nobody got is tried again.
+- **Changed from the plan:** no «sign in with another subscription» at a limit (it would be a way around the provider's limits), no API
+  key; it does not say «messages wait»: each one was spent on a refused turn, so the person writes again.
+- **Proofs.** 1) `scripts/stop-line.test.mjs` (in the prebuild), 13 passed, two of them through the REAL `pulse.cjs` with JSON on stdin in
+  a copy of the core, the network replaced: three agents, three bots. 2) The whole prebuild RC=0; `element-wall.test.mjs` 66 passed.
+  Negative: 11 of 11 rules broken on purpose turned the test red; `server_error` and the like stay silent.
+- **Not proven:** a real refusal with a real bot; a walled element on a live server. **Delivery:** hooks are read from the disk, so this
+  Mac has it with no build (the next session event runs it). Servers get it with Fractera's next release and their update.
+- **Mistake:** the first reset pattern lost the time zone and let any words after «resets» into the chat; the test found the first,
+  reading it the second.
+- **Left in 863:** the yellow strip (needs the red one's snapshot), the reaction to a message during a stop, the resume of `build` (intake
+  point 3), the sign of life (1582). **Parts born here:** none (no interface).

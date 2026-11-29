@@ -47,14 +47,18 @@ versions (no quiz here has one), the Pult, a native element's app.
 `/login` (10:53). Left in step 872: z8asv gets no Telegram messages, cause unknown. Both wait for a short plan and Roma's «да».
 **The report asks him «publish or change?»: the answer is NOT published** (2032; its facts are in 868-5 and 868-6).
 
+**Roma 2053 (11:19 UTC): «Начинай делать сначала исправишь уведомления в Telegram бот для нативного стартового шаблона, кастомного старого
+шаблона и для ядра. Потом переключаемся на exa».** 863-1 is DONE in code (caa06175, the fork only; live on this Mac without a build; its proofs
+are in 863). It is also his «да» to Exa: **NOW 868-5a — the face of the Exa starter, in its workshop.** Waiting besides: the store's
+archive and answers (the window 67cb82a2), the Stripe terms URL (fac73ee4).
+
 **🔴 THE FACE OF AN ELEMENT — Roma 2032 (11:04 UTC): his words, my mistake and the new plan are in new-steps/868/868-5.md.** The author
 builds the element's public page, that page is the landing, the store opens it inside a WebView; Fractera never pays for it. This
 REPLACES every older line about a landing built by the store (here, in the letter and in the answer 2031), and the outbox file
 for-fractera-ai-exa-selling-page.md is void. DONE: the private rule in `data/main-agent/CLAUDE.user.md` (outside git); the general one in
 the skills `marketplace` and `use-marketplace` (the core and both workshops, committed, NOT released: it rides with the 871 release);
 the store's landing is to be stopped by
-`outbox/for-fractera-ai-stop-the-landing.md` (the window 67cb82a2; not confirmed). **WAITING: his «да» to
-868-5a (I build the face) and the server's answer.**
+`outbox/for-fractera-ai-stop-the-landing.md` (the window 67cb82a2; not confirmed). **His «да» came (2053).**
 
 **Roma 2030 (10:57 UTC):** «Я что-то совсем запутался с exa… … ты сказал что его должен строить строитель то есть ты … в какой-то момент
 ты стал передавать это задание в сервер почему». Answered: the STARTER was built by me (v0.1.0, done); the LANDING is the store's own
