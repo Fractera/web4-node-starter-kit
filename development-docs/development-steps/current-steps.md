@@ -103,8 +103,10 @@ the one console 401 is `/api/me` for a guest), doors 401 with no key, history an
 search after the update. **The entry at $7.00:** `data/main-agent/outbox/for-fractera-ai-exa-list-it.md`, page
 `https://a7v66.throughsongs.com/ru` (temporary), the window db623d3a; Roma's forwarding is the word for it.
 **The weekly limit: 89 % at 12:29 UTC** (82 % at 11:10), the new one on 4 December at 11:00: no large work.
-**WAITING FROM ROMA:** `for-mac-exa-listed.md` (the list-it window closed at 12:40; then the public card
-f2f-marketplace.fractera.ai/marketplace/fractera-exa-search-starter was 404: not listed yet; check it first, it costs nothing); (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+**LISTED at $7.00 since 12:45 UTC, seen by me (the card, a signed search).** Next: Roma buys on aifa.dev (868-6, the real buttons are
+there). A refusal by Stripe is a possible, accepted outcome: its exact words are in the sandbox's logs. No server update: both take my fork.
+**WAITING FROM ROMA:** (0) the purchase on aifa.dev (its window), then one report of aifa.dev's agent (Part 2);
+(3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
