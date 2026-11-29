@@ -1,5 +1,5 @@
 "use client"
-// @local — the version history of one element's product quiz on its quiz page (852-5); nothing else lists quiz tags
+// @local — the revisions (approved copies) of one element's product quiz on its quiz page (852-5); nothing else lists quiz tags
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -7,13 +7,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Small } from "@/components/ui/typography"
 import type { QuizVersion } from "@/lib/web4-items/product-quiz-pdf"
 
-// ВЕРСИИ КВИЗА (шаг 852-5; Рома 2026-11-24: «история версий … и откат: вернуться к версии N — новая версия, а не переписывание истории»).
-// Версия — тег элемента `quiz-v<N>`, его ставит агент элемента после «да» человека (навык product-quiz). «Вернуться» спрашивает дверь
+// РЕДАКЦИИ КВИЗА (шаг 852-5; «версия» с шага 871 — версия самого продукта; Рома 2026-11-24: «история версий … и откат: вернуться к версии N — новая версия, а не переписывание истории»).
+// Редакция — тег элемента `quiz-v<N>`, его ставит агент элемента после «да» человека (навык product-quiz). «Вернуться» спрашивает дверь
 // `/api/node/product-quiz/version`: она будит главного агента, тот ставит задачу агенту элемента.
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
-export type QuizVersionsWords = { title: string; lead: string; empty: string; current: string; back: string; sent: string; failed: string }
+export type QuizVersionsWords = { title: string; lead: string; empty: string; name: string; current: string; back: string; sent: string; failed: string }
 
 const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""))
 
@@ -46,8 +46,8 @@ export function QuizVersions({ item, versions, words, lang }: { item: string; ve
           <ul className="flex flex-col divide-y divide-border">
             {versions.map((v, i) => (
               <li key={v.tag} className="flex flex-wrap items-center justify-between gap-2 py-2" data-quiz-version={v.n}>
-                <div className="flex min-w-0 flex-col">
-                  <span className="font-medium tabular-nums">v{v.n} <Small className="text-muted-foreground">· {when(v.date)} · {v.commit}</Small></span>
+                <div className="flex min-w-0 flex-col" data-block="quiz-revision">
+                  <span className="font-medium tabular-nums">{fill(words.name, { n: v.n })} <Small className="text-muted-foreground">· {when(v.date)} · {v.commit}</Small></span>
                   {v.subject && <Small className="truncate text-muted-foreground">{v.subject}</Small>}
                 </div>
                 {i === 0

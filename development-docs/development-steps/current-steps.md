@@ -107,7 +107,10 @@ out again). His go (2000, an ordinary message): «Начинай и помни �
   guard `scripts/quiz-skill.test.mjs` runs every example of the texts; `.claude/modes/build.md` told agents to read the WHOLE quiz.json at
   every wake — now only `quiz:tree -- plan`. New in quiz:edit: the references (`put`/`take` products · areas · scenarios · unknowns),
   `quiz.modules`, `done.openObligations`, `done` closes a version at once, a product being built joins. Mutations: 45/45, 21/21, 11/11.
-- **NEXT, in this order:** 871-4 (the core's page) →
+- **871-4 IN WORK:** the page is written and committed (band, version's tree, card, branch popover; the 611-line island split into
+  parts ≤ 250; «Редакции квиза»; the restore door uses `quiz:version -- restore`); types and interface guards green. Being proven on a
+  COPY (a git worktree in the scratchpad, `next build`, port 23990, Playwright answers the door) — the live core is NOT built.
+- **NEXT, in this order:** 871-4's proof →
   871-5 (PDF, the Pult, the native app) → 871-6 (the Mini App) → 871-7 (screens) → 871-8 (every guard, dry releases, the morning script,
   summaries, the plan deleted). Before an interface file: the skills `interface-design`, `use-primitives`, `use-shadcn` (the hook
   refuses otherwise); `parts_find` was asked — nothing ready. After any edit of quiz-plan/quiz-edit/quiz-text/check-product: copy to the

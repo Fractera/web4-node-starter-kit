@@ -98,7 +98,7 @@
         "en": "Product quiz",
         "ru": "Опрос продукта"
       },
-      "version": "1.4.2",
+      "version": "1.5.0",
       "parts": [
         {
           "id": "tool-block-task",
@@ -113,8 +113,8 @@
       "path": "components/element-docs/product-quiz.client.tsx",
       "export": "ProductQuizIsland",
       "what": {
-        "en": "The product quiz of an element: its stages and questions asked from the core, with the way to go on in the terminal or Telegram.",
-        "ru": "Продуктовый квиз элемента: этапы и вопросы, спрошенные у ядра, и путь продолжить в терминале или Telegram."
+        "en": "The product quiz of an element: how the product grows by versions (the band, the tree of a version, what it must prove), its items and questions, with the way to go on in the chat.",
+        "ru": "Продуктовый квиз элемента: как продукт растёт по версиям (лента, дерево версии, что она должна доказать), пункты и вопросы и путь продолжить в чате."
       },
       "how": "<ProductQuizIsland id lang />.",
       "words": {

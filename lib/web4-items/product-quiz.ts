@@ -2,6 +2,7 @@ import "server-only"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { elementDir } from "@/lib/web4-items/element-github"
+import { currentVersion, isPlanned, planProblems, versions, type PlanQuiz } from "@/lib/web4-items/quiz-plan.mjs"
 
 // PRODUCT QUIZ OF ONE ELEMENT (node step 536). The person, 2026-10-18: «я считаю что проект должен быть описан на продуктовом
 // языке» — what the element is, in product words, before code. The element's agent writes it with the person
@@ -16,8 +17,12 @@ export type QuizStatus = "draft" | "confirmed"
 export type QuizStepState = "planned" | "in-progress" | "done"
 /** 590-4: `stage` — the stage the step builds, from its «Stage:» line. */
 export type QuizStep = { number: string; title: string; state: QuizStepState; commit?: string; stage?: number }
-/** 590-4: done — the person called it working; current — the first stage not done; later — after the current one. */
-export type QuizStageState = "done" | "current" | "later"
+/** 590-4: done — the person called it working; current — the first stage not done; later — after the current one. 871: testing — the
+ *  current one whose steps are all done: the person tries it now. */
+export type QuizStageState = "done" | "testing" | "current" | "later"
+/** 871: what a version of the product must prove, and what its test showed in the person's words; `about` — keys of branches. */
+export type QuizProof = { id: string; text: string; about: string[]; result?: "confirmed" | "refuted"; date?: string; said?: string; effect?: string }
+/** 871: a stage IS a version of the product (its tree is computed by `quiz-plan.mjs`, never kept). */
 export type QuizStage = {
   n: number
   name: string
@@ -32,6 +37,7 @@ export type QuizStage = {
   state: QuizStageState
   /** 590-4: derived on reading — the steps whose «Stage:» line names this stage. */
   steps: QuizStep[]
+  proofs: QuizProof[]
 }
 /** The work on an item, summed over its steps: in progress → orange; else planned → blue; else done (or built before) → green. */
 export type QuizWork = QuizStepState | "none"
@@ -55,7 +61,13 @@ export type QuizModule = { slug: string; title: string; text: string; items: Qui
 /** 852-2: the quiz as a tree walked in breadth (the element's skill product-quiz, its `scripts/quiz-tree.mjs`): numbered by place,
  *  2–4 words each, marked by who filled it. */
 export type QuizTreeMark = "answered" | "agent" | "open"
-export type QuizTreeNode = { n: string; title: string; q: string; a: string; mark: QuizTreeMark; children: QuizTreeNode[] }
+/** 871: the plan of a branch, only where it has one — the version it appears in (`v`) or the forms it grows through (`grows`), when it
+ *  leaves (`gone`), what it cannot work without (`needs`, by `key`) and the proofs that changed it (`why`): see `quiz-plan.mjs`. */
+export type QuizGrowth = { v: number; a?: string; needs?: string[] }
+export type QuizTreeNode = {
+  n: string; title: string; q: string; a: string; mark: QuizTreeMark; children: QuizTreeNode[]
+  key?: string; v?: number; grows?: QuizGrowth[]; gone?: number; needs?: string[]; why?: string[]
+}
 export type ProductQuiz = {
   language: string
   /** 852-2: level 1 = the modules; depth 1–5 (default 3), freedom F 0–100 % (default 75), the version of the quiz. */
@@ -117,6 +129,32 @@ function readReferences(v: unknown): QuizReferences | null {
     })),
     unknowns: list(r.unknowns).map((u) => ({ id: str(u.id), text: str(u.text), question: str(u.question), decision: str(u.decision) })),
   }
+}
+
+// 871: a branch as the plan reads it. A field the quiz does not have stays absent: for the plan an empty key is a wrong key.
+function treeOf(v: unknown): QuizTreeNode[] {
+  return list(v).map((t): QuizTreeNode => {
+    const grows = list(t.grows).filter((g) => Number.isInteger(g.v))
+      .map((g): QuizGrowth => ({ v: g.v as number, ...(str(g.a) ? { a: str(g.a) } : {}), ...(strs(g.needs).length ? { needs: strs(g.needs) } : {}) }))
+    return {
+      n: str(t.n), title: str(t.title), q: str(t.q), a: str(t.a),
+      mark: t.mark === "answered" || t.mark === "agent" ? t.mark : "open",
+      ...(str(t.key) ? { key: str(t.key) } : {}),
+      ...(Number.isInteger(t.v) ? { v: t.v as number } : {}),
+      ...(grows.length ? { grows } : {}),
+      ...(Number.isInteger(t.gone) ? { gone: t.gone as number } : {}),
+      ...(strs(t.needs).length ? { needs: strs(t.needs) } : {}),
+      ...(strs(t.why).length ? { why: strs(t.why) } : {}),
+      children: treeOf(t.children),
+    }
+  })
+}
+
+function proofsOf(v: unknown): QuizProof[] {
+  return list(v).map((p): QuizProof => ({
+    id: str(p.id), text: str(p.text), about: strs(p.about),
+    ...(p.result === "confirmed" || p.result === "refuted" ? { result: p.result, date: str(p.date), said: str(p.said), effect: str(p.effect) } : {}),
+  }))
 }
 
 // 594-6: REA's ledgers of the element's studies, read as the element's guard `check:product` reads them (594-4): `study/<folder>/
@@ -303,11 +341,6 @@ export function readProductQuiz(id: string): QuizRead {
   }
 
   const vision = q.vision && typeof q.vision === "object" ? (q.vision as Record<string, unknown>) : {}
-  const treeOf = (v: unknown): QuizTreeNode[] => list(v).map((t) => ({
-    n: str(t.n), title: str(t.title), q: str(t.q), a: str(t.a),
-    mark: t.mark === "answered" || t.mark === "agent" ? t.mark : "open",
-    children: treeOf(t.children),
-  }))
   const whole = (v: unknown, lo: number, hi: number, dflt: number) => (Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? (v as number) : dflt)
   const ver = q.version && typeof q.version === "object" ? (q.version as Record<string, unknown>) : null
   const quiz: ProductQuiz = {
@@ -336,11 +369,15 @@ export function readProductQuiz(id: string): QuizRead {
         done: d ? { date: str(d.date), said: str(d.said), openObligations: strs(d.openObligations) } : undefined,
         state: "later",
         steps: [],
+        proofs: proofsOf(s.proofs),
       }
     }),
     references: readReferences(q.references),
     decisions: list(q.decisions).map((d) => ({ date: str(d.date), said: str(d.said), gist: str(d.gist) })),
   }
+
+  // 871: a plan that cannot work is named, never drawn as if it could — the same words the element's own guard says.
+  problems.push(...planProblems(q as PlanQuiz))
 
   const seen = new Set<string>()
   const items = modules.flatMap((m) => m.items)
@@ -362,7 +399,7 @@ export function readProductQuiz(id: string): QuizRead {
   }
   for (const it of items) it.work = workOf(it)
   // 590-4: the current stage is the first one the person has not called done; the steps of a stage come from their «Stage:» lines.
-  const currentN = quiz.stages.find((s) => !s.done)?.n
+  const currentN = currentVersion(quiz)
   for (const s of quiz.stages) s.state = s.done ? "done" : s.n === currentN ? "current" : "later"
   for (const { step } of steps) {
     if (step.stage === undefined) continue
@@ -370,17 +407,29 @@ export function readProductQuiz(id: string): QuizRead {
     if (stage) addStep(stage.steps, step)
     else problems.push(`step ${step.number}: Stage ${step.stage}, which is not in the quiz`)
   }
+  for (const s of quiz.stages) if (s.state === "current" && s.steps.length && s.steps.every((x) => x.state === "done")) s.state = "testing"
   return { quiz, problems, ledgers: readLedgers(dir, problems) }
 }
 
+/** 871: the version being built, or the last one when every one works: its number, its name, how many there are. */
+export type QuizProductVersion = { n: number; of: number; name: string; state: QuizStageState }
 /** 852-8: one element's quiz in a line for the Pult — only when its tree has started: nodes, filled (answered or by the agent), the
- *  deepest level reached, the chosen depth and the share filled. */
-export type QuizGlance = { nodes: number; filled: number; level: number; depth: number; percent: number }
+ *  deepest level reached, the chosen depth and the share filled. 871: the version of the product, once the tree is cut into versions. */
+export type QuizGlance = { nodes: number; filled: number; level: number; depth: number; percent: number; product: QuizProductVersion | null }
+
+export function productVersion(quiz: ProductQuiz): QuizProductVersion | null {
+  const list = versions(quiz)
+  if (!list.length || !isPlanned(quiz)) return null
+  const n = currentVersion(quiz) ?? list[list.length - 1].n
+  const s = quiz.stages.find((x) => x.n === n)
+  return s ? { n, of: list.length, name: s.name, state: s.state } : null
+}
+
 export function quizGlance(id: string): QuizGlance | null {
   const { quiz } = readProductQuiz(id)
   if (!quiz || quiz.tree.length === 0) return null
   let nodes = 0, filled = 0, level = 0
   const walk = (list: QuizTreeNode[], l: number) => { for (const n of list) { nodes += 1; if (n.mark !== "open") filled += 1; level = Math.max(level, l); walk(n.children, l + 1) } }
   walk(quiz.tree, 1)
-  return { nodes, filled, level, depth: quiz.depth, percent: Math.round((filled / nodes) * 100) }
+  return { nodes, filled, level, depth: quiz.depth, percent: Math.round((filled / nodes) * 100), product: productVersion(quiz) }
 }

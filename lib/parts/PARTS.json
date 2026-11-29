@@ -675,7 +675,7 @@
         "en": "Product quiz",
         "ru": "Опрос продукта"
       },
-      "version": "1.4.2",
+      "version": "1.5.0",
       "parts": [
         {
           "id": "tool-block-task",
@@ -690,8 +690,8 @@
       "path": "components/element-docs/product-quiz.client.tsx",
       "export": "ProductQuizIsland",
       "what": {
-        "en": "The product quiz of an element: its stages and questions asked from the core, with the way to go on in the terminal or Telegram.",
-        "ru": "Продуктовый квиз элемента: этапы и вопросы, спрошенные у ядра, и путь продолжить в терминале или Telegram."
+        "en": "The product quiz of an element: how the product grows by versions (the band, the tree of a version, what it must prove), its items and questions, with the way to go on in the chat.",
+        "ru": "Продуктовый квиз элемента: как продукт растёт по версиям (лента, дерево версии, что она должна доказать), пункты и вопросы и путь продолжить в чате."
       },
       "how": "<ProductQuizIsland id lang />.",
       "words": {
@@ -705,13 +705,19 @@
         ]
       },
       "usedBy": [
-        "app/[lang]/(architectLayer)/_i18n/product-quiz.i18n.ts",
         "app/[lang]/(architectLayer)/architect/[item]/[[...page]]/page.tsx"
       ],
       "body": [
         "components/element-docs/product-quiz.client.tsx",
+        "components/element-docs/product-quiz.words.ts",
+        "components/element-docs/quiz-branch.client.tsx",
         "components/element-docs/quiz-feedback.client.tsx",
-        "components/element-docs/quiz-tree.tsx",
+        "components/element-docs/quiz-growth.client.tsx",
+        "components/element-docs/quiz-growth.words.ts",
+        "components/element-docs/quiz-items.client.tsx",
+        "components/element-docs/quiz-notes.tsx",
+        "components/element-docs/quiz-version-card.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/element-docs/quiz-versions.client.tsx",
         "components/element-docs/quiz-wish-notice.client.tsx"
       ],
@@ -721,16 +727,22 @@
         "components/ui/badge",
         "components/ui/button",
         "components/ui/card",
+        "components/ui/collapsible",
         "components/ui/field",
         "components/ui/input",
+        "components/ui/label",
         "components/ui/popover",
+        "components/ui/switch",
+        "components/ui/tabs",
         "components/ui/textarea",
         "components/ui/tooltip",
         "components/ui/typography",
+        "lib/utils",
         "lib/web4-items/product-quiz",
-        "lib/web4-items/product-quiz-pdf"
+        "lib/web4-items/product-quiz-pdf",
+        "lib/web4-items/quiz-plan"
       ],
-      "bodyHash": "38f030122b6acf9f"
+      "bodyHash": "f169caf6240d0cd1"
     },
     {
       "id": "remote-settings",
@@ -1453,6 +1465,7 @@
       ],
       "usedBy": [
         "components/element-docs/product-quiz.client.tsx",
+        "components/element-docs/product-quiz.words.ts",
         "components/element-docs/reverse-engineering.client.tsx",
         "components/preview/element-preview.client.tsx",
         "components/tools-tab/props.server.ts",
@@ -3112,7 +3125,8 @@
         "components/deploy/deploy-board.client.tsx",
         "components/element-design/design-status.tsx",
         "components/element-docs/product-quiz.client.tsx",
-        "components/element-docs/quiz-tree.tsx",
+        "components/element-docs/quiz-items.client.tsx",
+        "components/element-docs/quiz-version-card.tsx",
         "components/element-docs/reverse-engineering.client.tsx",
         "components/hosting/dns-records.tsx",
         "components/hosting/server-certificates.client.tsx",
@@ -3377,7 +3391,10 @@
         "components/element-design/step-parts.tsx",
         "components/element-docs/passport-door.client.tsx",
         "components/element-docs/product-quiz.client.tsx",
+        "components/element-docs/quiz-branch.client.tsx",
         "components/element-docs/quiz-feedback.client.tsx",
+        "components/element-docs/quiz-version-card.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/element-docs/quiz-versions.client.tsx",
         "components/element-docs/quiz-wish-notice.client.tsx",
         "components/element-docs/reverse-engineering.client.tsx",
@@ -3518,7 +3535,7 @@
         "components/dashboard/node-passport.client.tsx",
         "components/element-docs/lagrix-rating.tsx",
         "components/element-docs/product-quiz.client.tsx",
-        "components/element-docs/quiz-tree.tsx",
+        "components/element-docs/quiz-version-card.tsx",
         "components/element-docs/quiz-versions.client.tsx",
         "components/node-state/node-state.client.tsx",
         "components/official/official-account.client.tsx",
@@ -3667,6 +3684,7 @@
         "app/[lang]/(architectLayer)/architect/vectors/_agent-kit/client/agent-terminal.client.tsx",
         "app/[lang]/(architectLayer)/architect/vectors/_agent-kit/client/claude-subscription.client.tsx",
         "components/ai-elements/web-preview.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/hosting/server-domain-certs.client.tsx",
         "components/shell/shell-account.client.tsx",
         "components/tools-tab/tool-card.client.tsx"
@@ -4062,6 +4080,7 @@
         "components/domain/domain-cards.client.tsx",
         "components/domain/domain-key.client.tsx",
         "components/domain/domain-pipeline.client.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/element-settings/site/config/field-row.client.tsx",
         "components/element-settings/site/config/socials-field.client.tsx",
         "components/element-settings/site/editors/feature-switches.client.tsx",
@@ -4177,7 +4196,9 @@
         "components/architect/menu-search.client.tsx",
         "components/architect/person-ask.client.tsx",
         "components/dashboard/subscriptions-today.client.tsx",
-        "components/element-docs/product-quiz.client.tsx",
+        "components/element-docs/quiz-branch.client.tsx",
+        "components/element-docs/quiz-items.client.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/element-docs/reverse-engineering.client.tsx",
         "components/preview/element-preview.client.tsx"
       ]
@@ -4509,6 +4530,7 @@
         "app/[lang]/(architectLayer)/_components/element-messenger-settings.client.tsx",
         "app/[lang]/(architectLayer)/_components/menu-mode-switch.client.tsx",
         "app/[lang]/(architectLayer)/_components/payment-elements.client.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/element-settings/site/config/field-row.client.tsx",
         "components/element-settings/site/editors/feature-switches.client.tsx",
         "components/element-settings/site/editors/features-editor.client.tsx",
@@ -4570,6 +4592,7 @@
       },
       "usedBy": [
         "app/[lang]/(architectLayer)/_components/payment-elements.client.tsx",
+        "components/element-docs/quiz-growth.client.tsx",
         "components/element-settings/design-fine.client.tsx",
         "components/panel-design/panel-design.client.tsx"
       ]
@@ -4772,7 +4795,12 @@
         "components/element-docs/lagrix-rating.tsx",
         "components/element-docs/passport-door.client.tsx",
         "components/element-docs/product-quiz.client.tsx",
-        "components/element-docs/quiz-tree.tsx",
+        "components/element-docs/quiz-branch.client.tsx",
+        "components/element-docs/quiz-growth.client.tsx",
+        "components/element-docs/quiz-items.client.tsx",
+        "components/element-docs/quiz-notes.tsx",
+        "components/element-docs/quiz-version-card.tsx",
+        "components/element-docs/quiz-version-tree.client.tsx",
         "components/element-docs/quiz-versions.client.tsx",
         "components/element-docs/quiz-wish-notice.client.tsx",
         "components/element-docs/reverse-engineering.client.tsx",
