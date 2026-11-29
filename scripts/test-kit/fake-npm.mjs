@@ -8,7 +8,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [cmd, script] = process.argv.slice(2)
-if (cmd === 'run' && script && script === process.env.FAKE_NPM_HANG) { writeFileSync(process.env.FAKE_HANG_MARK, String(process.pid)); setInterval(() => {}, 1 << 30) }
+// the interval keeps the process alive; the await stops the module right here — without it the lines below ran and npm answered 0
+// (✗ CI 46294963808: on Linux the update went on to its end before the test could cut it; on the Mac the cut won that race)
+if (cmd === 'run' && script && script === process.env.FAKE_NPM_HANG) { writeFileSync(process.env.FAKE_HANG_MARK, String(process.pid)); setInterval(() => {}, 1 << 30); await new Promise(() => {}) }
 if (cmd === 'ci' || cmd === 'install') {
   // the marker names what was installed: package.json and its lock (the core's update changes its dependencies in package.json)
   const h = createHash('sha256')
