@@ -87,7 +87,7 @@ stopped. Everything of its answer, the sandbox finding (no `allow-same-origin` =
 868-5.md. **Roma 2089/2090 (verbatim in 868-5.md): the chain is not acceptable for the future; after Exa, a skill so that a person
 creates an element on their own server and publishes it softly and fast; the creator agent takes no part in creating elements: he asks
 for my agreement.** 868-5e is WITHDRAWN. **Roma 2093 (verbatim in 868-5.md): the most lifelike test, the real element paid with test money, anyone may
-buy:** no limit of buyers and no gate on it. The road (a7v66 takes v0.1.1 → the entry at $7.00 → aifa.dev buys → his real Stripe) waits
+buy:** no limit of buyers and no gate on it. The road (a7v66 takes v0.1.1 → the entry at $7.00 → aifa.dev buys with no update → his real Stripe) waits
 for his one «да»; the rule of 2090 goes into `CLAUDE.user.md` on it too. The author's application (862-5) is NOT built (I told him it was,
 corrected): it is the base of the skill after Exa.
 After it one file goes back
@@ -97,8 +97,9 @@ file (its state before the update, read only) is sent with a window. It is not t
 **Roma 2099 (verbatim in 868-7.md):** once the updates are ready he walks many cases of purchase and activation, sends what he dislikes, I
 redo it, round after round, until the road from the idea to the use is ideal. 868-7 = the rounds and 15 draft cases; fixes go in one
 batch for each round.
-**WAITING FROM ROMA:** the answer of aifa.dev (`for-mac-aifa-before-update.md`; the window 2a112b21 closed at 12:20,
-only that answer proves the file arrived); (0) the one «да»: the rule of 2090, the wake of a7v66, the entry at $7.00; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+**aifa.dev answered (12:21, all in 868-6.md): it is ready to buy WITHOUT an update** (Fractera main is still e15d95b6, its own updater; the
+purchase code has not changed since). Its update must NOT be pressed now: its origin is my fork, so it would take 48 unreleased commits.
+**WAITING FROM ROMA:** (0) the one «да»: the rule of 2090, the wake of a7v66, the entry at $7.00; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
