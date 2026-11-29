@@ -58,7 +58,10 @@ sent by Roma cut in half; the rest sent 02:34 (69119bf3); its answer is awaited 
   (`ownWork`) never moves such an element to the tag; `serve:status` prints the registry's PIN. 5584685 is in no tag and not in the
   GitHub repository — it must not be lost. The window silently cut my text at 600 characters (also e208db42 and 027f9be8: check what they lost):
   the bot got only point 1 and `git merge` (1963: it merges, on a conflict «v1.3.48's mechanics + its own consent and expiry» — its own
-  rule); points 2–6 (both sides or abort, tests + prebuild, Stripe only, the probe, the way back) were sent whole in window 69119bf3 («Готово» 02:34; the bot's receipt not seen yet). Fixed:
+  rule); points 2–6 (both sides or abort, tests + prebuild, Stripe only, the probe, the way back) were sent whole in window 69119bf3 («Готово» 02:34) — TOO LATE for the first deploy: Stripe's new build is 02:33:43 (health 200,
+  webhook 400 at 02:36); whether its tests and prebuild ran before it, only the report says. Roma asked (1968, his snapshot: «12 изменений
+  ждут», «идёт развёртывание элемента») «Ждем и сразу обновляем повторно?» — told NO (1968's answer): no server update before a89bb29e is
+  in Fractera; Fractera main has not moved since 01:38, so the «12» is NOT explained (a stale tab? he reloads and sends a snapshot). Fixed:
   lib/node/person-asks.cjs refuses over 2800, never cuts; element agents' door gets it with the next core build. Sent by Roma 02:31 (NOT seen done — baseline from outside 02:31:
   stripe.fractera.ai/api/health builtAt 2026-11-28T22:02:00, started 01:57:39: an unchanged pair = not deployed, a changed one is no proof of
   the code, only its LIVE_ENV_PROBE output + the patch are). The message says YES with conditions: a branch `before-v1.3.48`, `git format-patch -1
