@@ -353,13 +353,13 @@ try {
   const until = async (fn, ms, what) => { const end = Date.now() + ms; while (Date.now() < end) { try { if (await fn()) return } catch { /* not yet */ } await sleep(200) } throw new Error(`timed out waiting for ${what}`) }
   const kill = (pid) => { if (Number.isInteger(pid) && pid > 0 && alive(pid)) try { process.kill(pid, 'SIGKILL') } catch { /* gone */ } }
   const readJsonFile = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')) } catch { return null } }
-  /** The update started as the door starts it, but by this test — its output in a file, its process ours to kill. */
+  /** The update started as the door starts it (node-update-run.mjs: its output and FRACTERA_BUILD_LOG are logs/node-update.log — so the core
+   * build runs in the update's own child, never re-spawned, and a cut kills the real build), by this test — its process ours to kill. */
   function startUpdate(n, extra) {
-    const log = join(base, `update-${n.dir.split(/[\\/]/).pop()}-${Date.now()}.log`)
+    const log = join(n.dir, 'logs', 'node-update.log')
     const fd = openSync(log, 'w')
-    const child = spawn(process.execPath, [join(n.dir, 'scripts', 'node-update-stage0.mjs')], { cwd: n.dir, env: { ...n.env, ...extra }, stdio: ['ignore', fd, fd], windowsHide: true })
-    const nodeLog = () => { try { return readFileSync(join(n.dir, 'logs', 'node-update.log'), 'utf8') } catch { return '' } }
-    return { child, out: () => `${readFileSync(log, 'utf8')}\n── logs/node-update.log ──\n${nodeLog()}` }
+    const child = spawn(process.execPath, [join(n.dir, 'scripts', 'node-update-stage0.mjs')], { cwd: n.dir, env: { ...n.env, FRACTERA_BUILD_LOG: log, ...extra }, stdio: ['ignore', fd, fd], windowsHide: true })
+    return { child, out: () => { try { return readFileSync(log, 'utf8') } catch { return '' } } }
   }
   /** The update's processes die where the hang point holds them: the hanging stand-in, the child the updater waits for, the updater, stage 0. */
   function cut(n, u, mark, { reader = false } = {}) {
