@@ -59,6 +59,13 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   table of sources opened on 29 November and the corrected claims: USE IT), report-of-the-server.md. I have looked at shot-1 only (ru,
   1440, light): strong — the struck «Disallow: /search»; weak — the first screen shows no search result, so a buyer cannot see what
   they get. The store's files at da73eb6 are asked as one archive (the window 67cb82a2): if they come, reuse them, else build.
+- **STARTED 11:35 UTC, after the reset.** The first screen's real result = the real rehearsal search in a7v66's report (`npm run state -- a7v66`,
+  2026-11-28 17:12 UTC, my own test query, nothing of Roma's): «espresso machines under 500 euro» → 3 pages (computerbild.de,
+  koffiemachinetest.be, galaxus.nl), $0.007, kept as a digest, then answered from the memory. No new search, no agent woken (its door is
+  never called by me: no i2i of my own). Shown with no links: koffiemachinetest.be did not answer my check and galaxus.nl gave 403. Every
+  source of the page was opened again at ~11:40 and holds. The skill: the catalogue's checked copy, sha256 cf5ae409…, not sent to a7v66.
+  The look: cool paper and ink with one highlighter yellow (the mark on the excerpt), Manrope + Noto Sans + IBM Plex Mono; not the
+  cream, serif and orange of the store's draft.
 - **What the page must do:** Roma's story (1797, in 868-5: why agents cannot use Google, what Exa is, free to start, the memory), a real
   search result on the first screen, honest costs, both languages through `humanizer`, no Exa logo, no «partner», nothing invented. NO
   price and NO «Купить» on it (told to Roma in 2051): the page travels to the buyer, they stay in the store. Open, to propose when I show
