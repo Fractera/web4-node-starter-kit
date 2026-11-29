@@ -25,6 +25,11 @@ the core's HEAD; architect.fractera.ai/api/health builtAt newer than 2026-11-28T
 тест»); stripe.fractera.ai builtAt (17:50:48 is the old one); the store's report → Roma's yes; then aifa.dev the same way → 868-6.
 The element market: supervision cycle 9 of 10, spent mostly by core builds (a returned agent repeats its «done»), no new work; its 6-3
 waits for the slug `fractera-exa-search-starter` in the catalogue — give it then, and renew the supervision (npm run supervise) first.
+**Roma 1938 (2026-11-29 01:48), verbatim:** «Я бы рекомендовал тебе в порядке исключения и только для нужд строителей сохранить два
+доступа к нашим тестовом серверам. Если ты гарантируешь то они не утекут в публичное пространство я могу тебе их дать в переменное
+окружение?» — DECLINED: no guarantee is possible, fractera.ai is live, his own 744-3 removed standing keys, an agent's session gets no
+node secrets. Offered instead, AFTER the first Exa sale: the server's signed report of a failed build or update (855-4/5) — whether it
+is on at the servers and its receiving door answers is not checked. Never take a server key or password in a chat or a file.
 Roma 1915, verbatim: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — so
 CALL HIM when his hands are needed, with everything else ready (it replaces the silence I promised in 1914).
 
