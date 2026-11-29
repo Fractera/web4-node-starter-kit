@@ -16,6 +16,15 @@ wrong line of the Mini App corrected and shot again (custom 032b9bf). Nothing ru
 **The node's weekly limit: 77 % used at 07:03 UTC, the new one starts on 4 December at 11:00** (5 hours: 23 → 28 % in six minutes of one
 session on Opus max). Until then it is kept for the Exa sale: no new large work and no agent woken without Roma's word.
 
+**The cut of 2026-11-29 09:32 UTC:** the Mac lost power (`pmset -g log`: «Battery disconnected»; at 10:17 the battery was 3 %, charging).
+The node came back at 09:34; the core still runs the build of 28 November 21:22 — /api/health's `commit` is the checkout, not the build.
+Nothing was lost: HEAD = fork = 42ff4a6e, both workshops clean. Two defects, NOT touched:
+- `npm run owner` said NOT_OWNER four times by 10:17 («GitHub did not answer»), while `gh` is signed in as Fractera with push = true and
+  a keyless Node fetch gets 200. Why its own request fails is NOT known; `ownerState` (system-part.cjs) writes the failure over the last
+  good verdict once that is an hour old. Never edit its record by hand; no change of the core's code until it says OWNER. The limit: 78 %.
+- The core's health watcher is stopped (its log's last start is 26 November 10:04; who stopped it is not known): nothing restarts a
+  hung core. It is started after Roma's word.
+
 ## The night of 29 November
 
 - **The release of 869 is out** (Roma's run 03:16–03:19, `===869_FIX_DONE===`): native v0.1.90, custom v0.3.252, stripe v1.3.49 (the tags on
