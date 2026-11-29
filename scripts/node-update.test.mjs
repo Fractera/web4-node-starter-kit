@@ -471,6 +471,9 @@ try {
     assert.equal(s.state, 'running', 'nobody took the update over'); assert.equal(s.stage, 'core')
     assert.notEqual(git(n.dir, 'rev-parse', 'HEAD'), was.head, 'the code stays new')
     assert.ok(existsSync(`${n.dir}-WEB4-ITEMS-aside`), 'the elements stay aside'); assert.equal(existsSync(join(n.dir, '.next', 'BUILD_ID')), false, 'the core has no build')
+    // and the cut run's stage-0 copy stays in the temporary folder — a recovery removes it (update-cut.cjs dropTemp); here the test does
+    const left = createRequire(import.meta.url)('../lib/deploy/update-cut.cjs').dropTemp(n.dir)
+    assert.equal(left.length, 1, `the cut run's own copy was left: ${left.join(', ')}`); assert.match(left[0], /^fractera-update-[0-9a-f]{8}-\d+$/)
     killAll(n.env.PM2_STUB_STATE)
   })
   await t('(v) the decision of a recovery, the liveness of a state and the stale git locks', () => {
