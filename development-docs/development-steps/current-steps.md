@@ -49,6 +49,10 @@ correction are missing, and asks the main agent to shoot 1440 light and dark aga
 checked by me). The forwarded file most likely never arrived: the window a4dd22ef is replaced by one with a text for the TERMINAL of the
 main agent (`outbox/for-fractera-ai-terminal.txt`). The weekly limit: 80 % at 10:51 UTC.
 
+**Roma 2030 (10:57 UTC):** «Я что-то совсем запутался с exa… … ты сказал что его должен строить строитель то есть ты … в какой-то момент
+ты стал передавать это задание в сервер почему». Answered: the STARTER was built by me (v0.1.0, done); the LANDING is the store's own
+page, built by its agent (868-main's decision); I had never said the hand-over plainly. From now on say who builds each part.
+
 ## The night of 29 November
 
 - **The release of 869 is out** (Roma's run 03:16–03:19, `===869_FIX_DONE===`): native v0.1.90, custom v0.3.252, stripe v1.3.49 (the tags on
