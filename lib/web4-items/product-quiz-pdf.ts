@@ -108,6 +108,9 @@ export type QuizPdfWords = {
   notSaved: string
   dirty: string
   restore: string
+  /** 871: with a revision — the safe way back («{n}») and the way to find the printed state. */
+  restoreRevision: string
+  find: string
   vision: string
   actors: string
   modules: string
@@ -147,7 +150,7 @@ const WORDS: Record<"en" | "ru", QuizPdfWords> = {
   en: {
     title: "Product quiz", element: "Element", exported: "Exported", changed: "Quiz last changed", commit: "Git commit of the quiz",
     onGithub: "on GitHub", notPushed: "not on GitHub yet: send the element to GitHub to keep this state", notSaved: "not saved in git",
-    dirty: "There are unsaved edits after this commit", restore: "Return to this state", vision: "Vision", actors: "Who uses it",
+    dirty: "There are unsaved edits after this commit", restore: "Return to this state", restoreRevision: "Go back to revision {n}", find: "Find this state again", vision: "Vision", actors: "Who uses it",
     modules: "Modules", stages: "Versions of the product", stage: "Version",
     states: { done: "works", testing: "being tried", current: "being built", later: "later" },
     branches: "Branches", fresh: "New", grown: "Grown", proves: "Must prove",
@@ -163,7 +166,7 @@ const WORDS: Record<"en" | "ru", QuizPdfWords> = {
   ru: {
     title: "Продуктовый квиз", element: "Элемент", exported: "Выгружено", changed: "Квиз последний раз менялся", commit: "Git-коммит квиза",
     onGithub: "есть на GitHub", notPushed: "ещё не на GitHub: отправьте элемент в GitHub, чтобы сохранить это состояние", notSaved: "не сохранено в git",
-    dirty: "После этого коммита есть несохранённые правки", restore: "Вернуться к этому состоянию", vision: "Замысел", actors: "Кто пользуется",
+    dirty: "После этого коммита есть несохранённые правки", restore: "Вернуться к этому состоянию", restoreRevision: "Вернуться к редакции {n}", find: "Найти это состояние снова", vision: "Замысел", actors: "Кто пользуется",
     modules: "Модули", stages: "Версии продукта", stage: "Версия",
     states: { done: "работает", testing: "проверяется", current: "строится", later: "позже" },
     branches: "Веток", fresh: "Новых", grown: "Выросло", proves: "Что должна доказать",
@@ -199,7 +202,13 @@ export function quizPdfHtml(args: { item: string; name: string; lang: string; qu
     ? `<p><b>${esc(w.commit)}:</b> <code>${esc(g.commit)}</code> · ${g.pushed && g.remote
         ? `${esc(w.onGithub)}: <a href="${esc(`${g.remote}/tree/${g.commit}/development-docs/product`)}">${esc(`${g.remote}/tree/${g.commit.slice(0, 12)}/development-docs/product`)}</a>`
         : `<span class="warn">${esc(w.notPushed)}</span>`}</p>
-       <p><b>${esc(w.restore)}:</b> <code>git checkout ${esc(g.commit)} -- development-docs/product</code></p>
+       ${quiz.version
+        // 871: a checkout by hand would erase what the tests of the product's versions showed; the element's command refuses that.
+        ? `<p><b>${esc(w.restoreRevision.replace("{n}", String(quiz.version.n)))}:</b> <code>npm run quiz:version -- restore ${quiz.version.n}</code></p>
+       <p><b>${esc(w.find)}:</b> <code>git show ${esc(g.commit)}:development-docs/product/quiz.json</code></p>`
+        : quiz.stages.some((s) => s.done)
+          ? `<p><b>${esc(w.find)}:</b> <code>git show ${esc(g.commit)}:development-docs/product/quiz.json</code></p>`
+          : `<p><b>${esc(w.restore)}:</b> <code>git checkout ${esc(g.commit)} -- development-docs/product</code></p>`}
        ${g.dirty ? `<p class="warn">${esc(w.dirty)}</p>` : ""}`
     : `<p class="bad"><b>${esc(w.commit)}:</b> ${esc(w.notSaved)}</p>`
   const modules = quiz.modules.map((m) => `<h3>${esc(m.title)}</h3>${m.text ? `<p>${esc(m.text)}</p>` : ""}<ul>${m.items
