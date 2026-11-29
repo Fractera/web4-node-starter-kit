@@ -6,6 +6,8 @@ import type { QuizStageState, QuizTreeMark } from "@/lib/web4-items/product-quiz
 export type QuizGrowthWords = {
   title: string
   lead: string
+  /** Added to the lead once the tree is cut. */
+  widths: string
   /** What the tones of the band mean. */
   legend: Record<QuizStageState, string>
   whole: string

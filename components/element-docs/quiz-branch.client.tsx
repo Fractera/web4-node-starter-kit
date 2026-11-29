@@ -28,7 +28,7 @@ function Links({ title, list, words, onGo }: { title: string; list: Entry[]; wor
   if (!list.length) return null
   return (
     <div className="flex flex-col items-start gap-0.5" data-block="quiz-branch-links">
-      <Small className="text-muted-foreground">{title}</Small>
+      <Small className="font-medium text-foreground">{title}</Small>
       {list.map((e) => (
         <Button key={e.node.n} type="button" variant="link" size="bare" className="h-auto min-h-6 justify-start p-0 text-left font-normal whitespace-normal" onClick={() => onGo(e.node.n ?? "")} data-quiz-go={e.node.n}>
           {e.node.n} {e.node.title} · {way(e.forms.map((f) => f.v)) || words.noVersion}
@@ -58,7 +58,7 @@ export function QuizBranch({ entry, all, quiz, words, onGo, onAsk, moving }: Pro
         <Small className="font-medium text-foreground"><span className="font-mono text-muted-foreground">{node.n}</span> {node.title}</Small>
         <Small className="text-muted-foreground tabular-nums">{path || words.noVersion}{gone === null ? "" : ` · ${fill(words.gone, { v: gone })}`}</Small>
       </div>
-      {node.q && <Small className="text-muted-foreground">{node.q}</Small>}
+      {node.q && <Small className="text-foreground opacity-70">{node.q}</Small>}
       {forms.length > 1 ? (
         <ul className="flex flex-col gap-1" data-block="quiz-branch-forms">
           {forms.map((f) => <li key={f.v}><Small><span className="font-mono text-muted-foreground">v{f.v}</span> {f.a}</Small></li>)}
@@ -68,7 +68,7 @@ export function QuizBranch({ entry, all, quiz, words, onGo, onAsk, moving }: Pro
       <Links title={words.neededBy} list={users} words={words} onGo={onGo} />
       {proofs.length > 0 && (
         <div className="flex flex-col gap-1" data-block="quiz-branch-proofs">
-          <Small className="text-muted-foreground">{words.proofs}</Small>
+          <Small className="font-medium text-foreground">{words.proofs}</Small>
           {proofs.map((p) => (
             <Small key={p.id}><span className="font-mono text-muted-foreground">v{p.v}</span> {p.text} — {words.results[p.result === "confirmed" || p.result === "refuted" ? p.result : "none"]}</Small>
           ))}

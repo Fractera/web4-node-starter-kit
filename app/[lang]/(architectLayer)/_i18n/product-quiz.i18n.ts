@@ -53,7 +53,8 @@ const DICT: Record<"en" | "ru", ProductQuizWords> = {
     },
     growth: {
       title: "How the product grows",
-      lead: "One tree, many versions. The first is the smallest one that proves the idea. The test of every version corrects all the later ones, until the whole plan is there. A bar is as wide as the branches its version adds.",
+      lead: "One tree, many versions. The first is the smallest one that proves the idea. The test of every version corrects all the later ones, until the whole plan is there.",
+      widths: "A bar is as wide as the branches its version adds.",
       legend: { done: "works", testing: "being tried", current: "being built", later: "later" },
       whole: "The whole plan",
       version: "Version {n}",
@@ -203,7 +204,8 @@ const DICT: Record<"en" | "ru", ProductQuizWords> = {
     },
     growth: {
       title: "Как растёт продукт",
-      lead: "Дерево одно, версий много. Первая — самая маленькая, которая докажет идею. Проверка каждой версии исправляет все следующие, пока не получится весь план. Чем шире полоса, тем больше веток добавляет версия.",
+      lead: "Дерево одно, версий много. Первая — самая маленькая, которая докажет идею. Проверка каждой версии исправляет все следующие, пока не получится весь план.",
+      widths: "Чем шире полоса, тем больше веток добавляет версия.",
       legend: { done: "работает", testing: "проверяется", current: "строится", later: "позже" },
       whole: "Весь план",
       version: "Версия {n}",

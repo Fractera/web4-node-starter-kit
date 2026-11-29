@@ -12,7 +12,8 @@ import { readdir, readFile, stat } from "node:fs/promises"
 import { join } from "node:path"
 import { promisify } from "node:util"
 
-import type { ProductQuiz, QuizTreeMark, QuizTreeNode } from "@/lib/web4-items/product-quiz"
+import type { ProductQuiz, QuizStageState, QuizTreeMark, QuizTreeNode } from "@/lib/web4-items/product-quiz"
+import { entries, isPlanned, versionCounts } from "@/lib/web4-items/quiz-plan.mjs"
 
 const run = promisify(execFile)
 const FOLDER = /^[0-9A-Za-z][0-9A-Za-z._-]{0,120}$/
@@ -111,6 +112,16 @@ export type QuizPdfWords = {
   actors: string
   modules: string
   stages: string
+  /** 871: one version of the product, its states, its numbers, what it proves; a branch with no version and one that leaves («{v}»). */
+  stage: string
+  states: Record<QuizStageState, string>
+  branches: string
+  fresh: string
+  grown: string
+  proves: string
+  results: Record<"confirmed" | "refuted" | "none", string>
+  noVersion: string
+  gone: string
   references: string
   openQuestions: string
   notNow: string
@@ -135,25 +146,33 @@ export type QuizPdfWords = {
 const WORDS: Record<"en" | "ru", QuizPdfWords> = {
   en: {
     title: "Product quiz", element: "Element", exported: "Exported", changed: "Quiz last changed", commit: "Git commit of the quiz",
-    onGithub: "on GitHub", notPushed: "not on GitHub yet: send the element to GitHub to keep this version", notSaved: "not saved in git",
-    dirty: "There are unsaved edits after this commit", restore: "Return to this version", vision: "Vision", actors: "Who uses it",
-    modules: "Modules", stages: "Stages", references: "Products like this one", openQuestions: "Open questions", notNow: "Not now",
+    onGithub: "on GitHub", notPushed: "not on GitHub yet: send the element to GitHub to keep this state", notSaved: "not saved in git",
+    dirty: "There are unsaved edits after this commit", restore: "Return to this state", vision: "Vision", actors: "Who uses it",
+    modules: "Modules", stages: "Versions of the product", stage: "Version",
+    states: { done: "works", testing: "being tried", current: "being built", later: "later" },
+    branches: "Branches", fresh: "New", grown: "Grown", proves: "Must prove",
+    results: { confirmed: "confirmed", refuted: "refuted", none: "not tried yet" }, noVersion: "no version", gone: "gone from v{v}",
+    references: "Products like this one", openQuestions: "Open questions", notNow: "Not now",
     decisions: "Decisions", screens: "Screens of the studied products",
     screensNote: "Screens of a studied product, only to understand how it works. Not for copying its design.",
     draft: "draft", confirmed: "confirmed",
-    tree: "The quiz tree", language: "Language of the quiz", depth: "depth {d} · freedom {f}%", version: "version {n} · {date}",
+    tree: "The quiz tree", language: "Language of the quiz", depth: "depth {d} · freedom {f}%", version: "revision {n} · {date}",
     level: "Level", total: "Items", answered: "decided by the person", agent: "filled by the agent", open: "open",
     question: "Question", answer: "Answer",
   },
   ru: {
     title: "Продуктовый квиз", element: "Элемент", exported: "Выгружено", changed: "Квиз последний раз менялся", commit: "Git-коммит квиза",
-    onGithub: "есть на GitHub", notPushed: "ещё не на GitHub: отправьте элемент в GitHub, чтобы сохранить эту версию", notSaved: "не сохранено в git",
-    dirty: "После этого коммита есть несохранённые правки", restore: "Вернуться к этой версии", vision: "Замысел", actors: "Кто пользуется",
-    modules: "Модули", stages: "Этапы", references: "Похожие продукты", openQuestions: "Открытые вопросы", notNow: "Не сейчас",
+    onGithub: "есть на GitHub", notPushed: "ещё не на GitHub: отправьте элемент в GitHub, чтобы сохранить это состояние", notSaved: "не сохранено в git",
+    dirty: "После этого коммита есть несохранённые правки", restore: "Вернуться к этому состоянию", vision: "Замысел", actors: "Кто пользуется",
+    modules: "Модули", stages: "Версии продукта", stage: "Версия",
+    states: { done: "работает", testing: "проверяется", current: "строится", later: "позже" },
+    branches: "Веток", fresh: "Новых", grown: "Выросло", proves: "Что должна доказать",
+    results: { confirmed: "подтвердилось", refuted: "не подтвердилось", none: "ещё не проверено" }, noVersion: "без версии", gone: "нет с v{v}",
+    references: "Похожие продукты", openQuestions: "Открытые вопросы", notNow: "Не сейчас",
     decisions: "Решения", screens: "Экраны разобранных продуктов",
     screensNote: "Экран образца, только для понимания устройства — не для копирования оформления.",
     draft: "черновик", confirmed: "подтверждено",
-    tree: "Дерево квиза", language: "Язык квиза", depth: "глубина {d} · свобода {f}%", version: "версия {n} · {date}",
+    tree: "Дерево квиза", language: "Язык квиза", depth: "глубина {d} · свобода {f}%", version: "редакция {n} · {date}",
     level: "Уровень", total: "Пунктов", answered: "решено человеком", agent: "заполнено агентом", open: "открыто",
     question: "Вопрос", answer: "Ответ",
   },
@@ -185,7 +204,7 @@ export function quizPdfHtml(args: { item: string; name: string; lang: string; qu
     : `<p class="bad"><b>${esc(w.commit)}:</b> ${esc(w.notSaved)}</p>`
   const modules = quiz.modules.map((m) => `<h3>${esc(m.title)}</h3>${m.text ? `<p>${esc(m.text)}</p>` : ""}<ul>${m.items
     .map((i) => `<li><b>${esc(i.id)}</b> ${esc(i.title)} ${badge(i.status)}${i.text ? `<br><span class="muted">${esc(i.text)}</span>` : ""}</li>`).join("")}</ul>`).join("")
-  const stages = quiz.stages.map((s) => `<li><b>${esc(w.stages.slice(0, -1) || "Stage")} ${s.n}. ${esc(s.name)}</b> ${badge(s.status)}<br>${esc(s.works)}${s.ready ? `<br><span class="muted">${esc(s.ready)}</span>` : ""}</li>`)
+  const stages = quiz.stages.map((s) => `<li><b>${esc(w.stage)} ${s.n}. ${esc(s.name)}</b> ${badge(s.status)}<br>${esc(s.works)}${s.ready ? `<br><span class="muted">${esc(s.ready)}</span>` : ""}</li>`)
   const refs = (quiz.references?.products ?? []).map((p) => `<li><b>${esc(p.name)}</b> ${esc(p.url)}${p.study ? ` · <code>study/${esc(p.study)}</code>` : ""}</li>`)
   const shotsBlock = shots.length
     ? `<h2 class="page">${esc(w.screens)}</h2><p class="muted">${esc(w.screensNote)}</p>${shots.map((s) =>
@@ -199,9 +218,22 @@ export function quizPdfHtml(args: { item: string; name: string; lang: string; qu
   const levels: Record<QuizTreeMark, number>[] = []
   const count = (list: QuizTreeNode[], l: number) => { for (const t of list) { (levels[l] ??= { answered: 0, agent: 0, open: 0 })[t.mark] += 1; count(t.children, l + 1) } }
   count(quiz.tree, 0)
+  // 871: the product grows by versions — a table of them, and beside every branch its way («v1–v3»). Words and an en dash, no arrows: a
+  // server's fonts may lack them.
+  const planned = isPlanned(quiz)
+  const grows = versionCounts(quiz)
+  const at871 = new Map<unknown, string>(planned ? entries(quiz).map((e) => [e.node,
+    `${e.forms.map((f) => `v${f.v}`).join("–") || w.noVersion}${e.gone === null ? "" : `, ${w.gone.replace("{v}", String(e.gone))}`}`]) : [])
+  const versionsBlock = planned
+    ? `<h3>${esc(w.stages)}</h3><table class="vs"><tr><th>${esc(w.stage)}</th><th>${esc(w.branches)}</th><th>${esc(w.fresh)}</th><th>${esc(w.grown)}</th><th>${esc(w.proves)}</th></tr>${quiz.stages.map((s) => {
+        const c = grows.versions.find((x) => x.n === s.n)
+        const proofs = s.proofs.map((p) => `<div>${esc(p.text)} — <b>${esc(w.results[p.result ?? "none"])}</b>${p.said ? ` ${esc(p.said)}` : ""}${p.effect ? `<br><span class="muted">${esc(p.effect)}</span>` : ""}</div>`)
+        return `<tr><td><b>${s.n}. ${esc(s.name)}</b><br><span class="muted">${esc(w.states[s.state])}</span></td><td>${c?.alive ?? 0} / ${grows.total}</td><td>${c?.added ?? 0}</td><td>${c?.grown ?? 0}</td><td class="pr">${proofs.join("") || "—"}</td></tr>`
+      }).join("")}</table>`
+    : ""
   const nodeHtml = (t: QuizTreeNode): string => {
     const body = t.mark === "open" ? (t.q ? `<div class="qa"><b>${esc(w.question)}:</b> ${esc(t.q)}</div>` : "") : (t.a ? `<div class="qa"><b>${esc(w.answer)}:</b> ${esc(t.a)}</div>` : "")
-    return `<li class="node">${mk(t.mark)}<b>${esc(t.n)}</b> ${esc(t.title)}${body}${t.children.length ? `<ul class="tree">${t.children.map(nodeHtml).join("")}</ul>` : ""}</li>`
+    return `<li class="node">${mk(t.mark)}<b>${esc(t.n)}</b> ${esc(t.title)}${at871.has(t) ? ` <span class="way">${esc(at871.get(t))}</span>` : ""}${body}${t.children.length ? `<ul class="tree">${t.children.map(nodeHtml).join("")}</ul>` : ""}</li>`
   }
   const treeBlock = quiz.tree.length
     ? `<h2>${esc(w.tree)}</h2>
@@ -209,7 +241,7 @@ export function quizPdfHtml(args: { item: string; name: string; lang: string; qu
 <p class="legend">${(["answered", "agent", "open"] as QuizTreeMark[]).map((m) => `${mk(m)}${esc(w[m])}`).join(" &nbsp; ")}</p>
 <table class="lv"><tr><th>${esc(w.level)}</th><th>${esc(w.total)}</th><th>${mk("answered")}</th><th>${mk("agent")}</th><th>${mk("open")}</th></tr>${levels.map((c, i) =>
   `<tr><td>L${i + 1}</td><td>${c.answered + c.agent + c.open}</td><td>${c.answered}</td><td>${c.agent}</td><td>${c.open}</td></tr>`).join("")}</table>
-<ul class="tree root">${quiz.tree.map(nodeHtml).join("")}</ul>`
+${versionsBlock}<ul class="tree root">${quiz.tree.map(nodeHtml).join("")}</ul>`
     : ""
   return `<!doctype html><html lang="${esc(args.lang)}"><head><meta charset="utf-8"><title>${esc(`${name} · ${w.title}`)}</title><style>
   @page { size: A4; margin: 16mm 14mm; }
@@ -225,6 +257,8 @@ export function quizPdfHtml(args: { item: string; name: string; lang: string; qu
   .mk.answered { background: #2e7d32; } .mk.agent { background: #d98e04; border-radius: 1pt; transform: rotate(45deg) scale(.85); } .mk.open { border: 1.5pt solid #888; }
   .legend { margin: 4pt 0 6pt; } table.lv { border-collapse: collapse; margin: 4pt 0 10pt; font-variant-numeric: tabular-nums; }
   table.lv th, table.lv td { border: 1px solid #ddd; padding: 2pt 8pt; text-align: center; } table.lv th .mk { margin: 0; }
+  table.vs { border-collapse: collapse; margin: 4pt 0 12pt; width: 100%; font-variant-numeric: tabular-nums; font-size: 10pt; } .way { font-size: 9pt; color: #555; white-space: nowrap; }
+  table.vs th, table.vs td { border: 1px solid #ddd; padding: 3pt 6pt; text-align: left; vertical-align: top; } table.vs tr { break-inside: avoid; } .pr div + div { margin-top: 3pt; }
   ul.tree { list-style: none; padding-left: 14pt; } ul.tree.root { padding-left: 0; } li.node { margin: 3pt 0; break-inside: avoid; }
   .qa { color: #444; font-size: 10pt; margin: 1pt 0 0 13pt; }
 </style></head><body>

@@ -26,8 +26,8 @@ function Proof({ proof, words }: { proof: QuizProof; words: QuizGrowthWords }) {
       <Icon className={`mt-0.5 size-4 shrink-0 ${tone}`} role="img" aria-label={words.results[result]} />
       <div className="flex min-w-0 flex-col gap-0.5" data-block="quiz-proof-text">
         <Small className="text-foreground">{proof.text}</Small>
-        {proof.said && <Small className="text-muted-foreground">{proof.said}</Small>}
-        {proof.effect && <Small className="text-muted-foreground">{words.effect}: {proof.effect}</Small>}
+        {proof.said && <Small className="border-l-2 border-border pl-2 text-muted-foreground">{proof.said}</Small>}
+        {proof.effect && <Small className="text-muted-foreground"><span className="font-medium text-foreground">{words.effect}:</span> {proof.effect}</Small>}
       </div>
     </li>
   )
@@ -36,7 +36,7 @@ function Proof({ proof, words }: { proof: QuizProof; words: QuizGrowthWords }) {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1" data-block="quiz-version-part">
-      <Small className="text-muted-foreground">{title}</Small>
+      <Small className="font-medium text-foreground">{title}</Small>
       {children}
     </div>
   )
@@ -76,7 +76,8 @@ export function QuizVersionCard({ stage, count, total, notes, words, stepState, 
       <CardContent className="flex flex-col gap-4">
         {stage.works && <Part title={words.works}><Small className="text-foreground">{stage.works}</Small></Part>}
         {stage.ready && <Part title={words.ready}><Small className="text-foreground">{stage.ready}</Small></Part>}
-        {(stage.proofs.length > 0 || stage.state !== "done") && (
+        {/* A quiz from before the versions is built as it was: only a cut tree owes its proofs. */}
+        {(stage.proofs.length > 0 || (count && stage.state !== "done")) && (
           <Part title={words.proves}>
             {stage.proofs.length > 0
               ? <ul className="flex flex-col gap-2" data-block="quiz-proofs">{stage.proofs.map((p) => <Proof key={p.id} proof={p} words={words} />)}</ul>
@@ -131,9 +132,10 @@ export function QuizPlanCard({ quiz, words, meta, level, onAsk }: {
   onAsk: (line: string) => void
 }) {
   const per = levels(quiz.tree)
-  const nodes = Object.values(per).reduce((sum, c) => sum + c.nodes, 0)
   const planned = isPlanned(quiz)
-  const { unplanned } = versionCounts(quiz)
+  const { total, unplanned } = versionCounts(quiz)
+  // What the last version holds; a branch a test took away is in the tree for history only.
+  const nodes = planned ? total + unplanned : Object.values(per).reduce((sum, c) => sum + c.nodes, 0)
   const silent = quiz.stages.filter((s) => !s.done && !s.proofs.length).map((s) => s.n)
   return (
     <Card data-block="quiz-plan-card" data-quiz-planned={planned}>

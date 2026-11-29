@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { Switch } from "@/components/ui/switch"
 import { H3, Small } from "@/components/ui/typography"
-import { aliveIn, entries, versionTree, versions, without, type Entry, type VersionNode } from "@/lib/web4-items/quiz-plan.mjs"
+import { aliveIn, entries, isPlanned, versionTree, versions, without, type Entry, type VersionNode } from "@/lib/web4-items/quiz-plan.mjs"
 import type { ProductQuiz, QuizTreeMark } from "@/lib/web4-items/product-quiz"
 import { cn } from "@/lib/utils"
 import { QuizBranch } from "./quiz-branch.client"
@@ -25,6 +25,8 @@ const SMALL = 40
 type Ctx = {
   quiz: ProductQuiz
   version: number | null
+  /** The tree is cut into versions: only then a branch shows its way through them. */
+  planned: boolean
   words: QuizGrowthWords
   all: Entry[]
   byNumber: Map<string, Entry>
@@ -41,7 +43,7 @@ const count = (node: VersionNode): { added: number; grown: number; dropped: numb
     { added: node.change === "new" ? 1 : 0, grown: node.change === "grown" ? 1 : 0, dropped: 0, all: 1 })
 const fresh = (node: VersionNode) => { const c = count(node); return c.added + c.grown > 0 }
 
-function Row({ node, ctx }: { node: VersionNode; ctx: Ctx }) {
+function Row({ node, ctx, module = false }: { node: VersionNode; ctx: Ctx; module?: boolean }) {
   const { version, words, focus } = ctx
   const entry = ctx.byNumber.get(node.n)
   const open = focus === node.n
@@ -57,15 +59,15 @@ function Row({ node, ctx }: { node: VersionNode; ctx: Ctx }) {
           size="bare"
           id={`quiz-branch-${node.n}`}
           aria-label={`${label}${words.marks[node.mark as QuizTreeMark] ?? ""}, ${node.n} ${node.title}`}
-          className={cn("h-auto min-h-8 min-w-0 flex-1 scroll-mt-24 items-baseline justify-start gap-2 rounded-md px-1.5 py-1 text-left font-normal whitespace-normal", version !== null && !news && "text-muted-foreground", news && "font-medium")}
+          className={cn("h-auto min-h-8 min-w-0 flex-1 scroll-mt-24 items-baseline justify-start gap-2 rounded-md px-1.5 py-1 text-left font-normal whitespace-normal", (module || news) && "font-medium", version !== null && !news && !module && "opacity-60 hover:opacity-100 aria-expanded:opacity-100")}
         >
           {version !== null && <span className={cn("w-3 shrink-0 text-center", node.change === "new" ? "text-success" : "text-primary")} aria-hidden>{CHANGE[node.change]}</span>}
           <span className="w-4 shrink-0 text-center text-muted-foreground" aria-hidden>{SIGN[node.mark as QuizTreeMark] ?? "?"}</span>
-          <span className="shrink-0 font-mono text-[length:var(--fs-small)] text-muted-foreground tabular-nums">{node.n}</span>
+          <span className="shrink-0 font-mono text-muted-foreground tabular-nums">{node.n}</span>
           <span className="min-w-0 flex-1">{node.title}</span>
-          <span className="shrink-0 font-mono text-[length:var(--fs-small)] font-normal text-muted-foreground tabular-nums">
-            {version === null || node.path.length > 1 || gone !== null ? `${way(node.path) || words.noVersion}${gone === null ? "" : ` ✕v${gone}`}` : ""}
-          </span>
+          {ctx.planned && (version === null || node.path.length > 1 || gone !== null) && (
+            <span className="shrink-0 font-mono text-xs font-normal text-muted-foreground tabular-nums">{way(node.path) || words.noVersion}{gone === null ? "" : ` ✕v${gone}`}</span>
+          )}
         </Button>
       </PopoverTrigger>
       {open && entry && <QuizBranch entry={entry} all={ctx.all} quiz={ctx.quiz} words={words} onGo={ctx.go} onAsk={ctx.onAsk} moving={ctx.moving} />}
@@ -77,10 +79,11 @@ function Row({ node, ctx }: { node: VersionNode; ctx: Ctx }) {
 function Text({ node, ctx }: { node: VersionNode; ctx: Ctx }) {
   const news = ctx.version !== null && node.change !== "same"
   if ((ctx.version !== null && !news) || !node.text) return null
+  // Under the number of its row: the signs stand in a column of their own.
   return (
-    <div className="flex flex-col gap-0.5 pb-1.5 pl-7" data-block="quiz-tree-text">
-      <Small className={news ? "text-foreground" : "text-muted-foreground"}>{node.whole ? "" : `${ctx.words.simpler}: `}{node.text}</Small>
-      {node.before && <Small className="text-muted-foreground">{ctx.words.was}: {node.before}</Small>}
+    <div className={cn("flex flex-col gap-0.5 pb-1.5", ctx.version === null ? "pl-7.5" : "pl-12.5")} data-block="quiz-tree-text">
+      <Small className={news ? "text-foreground" : "text-foreground opacity-70"}>{node.whole ? "" : `${ctx.words.simpler}: `}{node.text}</Small>
+      {node.before && <Small className="text-foreground opacity-60">{ctx.words.was}: {node.before}</Small>}
     </div>
   )
 }
@@ -111,7 +114,9 @@ export function QuizVersionTree({ quiz, version, words, focus, onFocus, onAway, 
 }) {
   const [folds, setFolds] = useState<Record<string, boolean>>({})
   const [onlyNew, setOnlyNew] = useState(false)
-  const moving = useRef(false)
+  // ✗ 871-4, found by logs/871/keys.mjs: the window of the first branch gave the keyboard focus back to its row AFTER the second one had
+  // opened, and that closed the second. The give-back is skipped for a moment after a link — the flag must outlive the render.
+  const movedAt = useRef(0)
   const all = useMemo(() => entries(quiz), [quiz])
   const byNumber = useMemo(() => new Map(all.map((e) => [e.node.n ?? "", e])), [all])
   const nodes = useMemo(() => versionTree(quiz, version), [quiz, version])
@@ -121,17 +126,16 @@ export function QuizVersionTree({ quiz, version, words, focus, onFocus, onAway, 
   // The asked branch is brought into view once its module is open.
   useEffect(() => {
     if (focus) document.getElementById(`quiz-branch-${focus}`)?.scrollIntoView({ block: "nearest" })
-    moving.current = false
   }, [focus])
 
   const go = (n: string) => {
-    moving.current = true
+    movedAt.current = Date.now()
     const e = byNumber.get(n)
     if (version !== null && e && !aliveIn(e, version)) return onAway(n)
     setFolds((f) => ({ ...f, [n.split(".")[0]]: true }))
     onFocus(n)
   }
-  const ctx: Ctx = { quiz, version, words, all, byNumber, focus, onFocus, go, onAsk: (line) => { onFocus(null); onAsk(line) }, onlyNew: onlyNew && !first, moving: () => moving.current }
+  const ctx: Ctx = { quiz, version, planned: isPlanned(quiz), words, all, byNumber, focus, onFocus, go, onAsk: (line) => { onFocus(null); onAsk(line) }, onlyNew: onlyNew && !first, moving: () => Date.now() - movedAt.current < 400 }
   const shown = nodes.filter((n) => !ctx.onlyNew || fresh(n))
   const leaves = version === null ? [] : all.filter((e) => e.node.gone === version)
   const lacks = version === null ? [] : without(quiz, version)
@@ -158,11 +162,11 @@ export function QuizVersionTree({ quiz, version, words, focus, onFocus, onAway, 
               <Collapsible open={open} onOpenChange={(o) => setFolds((f) => ({ ...f, [n.n]: o }))}>
                 <div className="flex items-center gap-1" data-block="quiz-tree-module">
                   <CollapsibleTrigger asChild disabled={!n.children.length}>
-                    <Button type="button" variant="ghost" size="icon" className="group/fold disabled:opacity-0" aria-label={fill(words.fold, { n: n.n, title: n.title })}>
+                    <Button type="button" variant="ghost" size="icon" className="group/fold aria-expanded:bg-transparent disabled:opacity-0 dark:aria-expanded:bg-transparent" aria-label={fill(words.fold, { n: n.n, title: n.title })}>
                       <ChevronRight className="transition-transform group-data-[state=open]/fold:rotate-90" aria-hidden />
                     </Button>
                   </CollapsibleTrigger>
-                  <Row node={n} ctx={ctx} />
+                  <Row node={n} ctx={ctx} module />
                   <Small className="shrink-0 pr-1 font-mono text-muted-foreground tabular-nums" data-quiz-module-count={n.n}>{numbers}</Small>
                 </div>
                 <div className="pl-9" data-block="quiz-tree-module-text"><Text node={n} ctx={ctx} /></div>

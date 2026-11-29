@@ -107,9 +107,11 @@ out again). His go (2000, an ordinary message): «Начинай и помни �
   guard `scripts/quiz-skill.test.mjs` runs every example of the texts; `.claude/modes/build.md` told agents to read the WHOLE quiz.json at
   every wake — now only `quiz:tree -- plan`. New in quiz:edit: the references (`put`/`take` products · areas · scenarios · unknowns),
   `quiz.modules`, `done.openObligations`, `done` closes a version at once, a product being built joins. Mutations: 45/45, 21/21, 11/11.
-- **871-4 IN WORK:** the page is written and committed (band, version's tree, card, branch popover; the 611-line island split into
-  parts ≤ 250; «Редакции квиза»; the restore door uses `quiz:version -- restore`); types and interface guards green. Being proven on a
-  COPY (a git worktree in the scratchpad, `next build`, port 23990, Playwright answers the door) — the live core is NOT built.
+- **871-4 DONE in code, 871-5 DONE:** the page (seen on a copy in dev mode, 7 quizzes, 1440/390, light/dark, 12 keyboard checks green:
+  `logs/871/see.mjs`, `keys.mjs`), the PDF, the Pult, the native app (`pdf-check.mjs`, `tg-check.mjs`). Found on the way: in this node's
+  design `--muted-foreground` equals the text colour, so the hierarchy is carried by weight and opacity. The last proof — the same checks
+  on a PRODUCTION build of a copy (the scratchpad's `core-copy`, port 23990; its `.next/server/instrumentation.js` is a stub: the real
+  one would start `load-rule.mjs`, which may put the LIVE node's elements to sleep).
 - **NEXT, in this order:** 871-4's proof →
   871-5 (PDF, the Pult, the native app) → 871-6 (the Mini App) → 871-7 (screens) → 871-8 (every guard, dry releases, the morning script,
   summaries, the plan deleted). Before an interface file: the skills `interface-design`, `use-primitives`, `use-shadcn` (the hook
