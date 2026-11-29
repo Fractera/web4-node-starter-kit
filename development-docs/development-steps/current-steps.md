@@ -25,7 +25,9 @@ Not without him: a publication, a payment, a server update, a core build. No Tel
   the skill, they do not carry it — live-env only), Stripe v1.3.49 (3a6df89 + 09e6d7a), the pins, the core's prebuild, the fork, Fractera
   main (a89bb29e, d4ec0993, fb9320b9 ride in it). ALL GREEN at 4a0bae10 (only this file changed after it): both dry releases,
   the core's prebuild RC=0, BUILD_WALL_OK, the workshops clean, the Stripe pin's dry run right.
-- **FIRST THING IN THE MORNING:** its window (`--copy "! bash /Users/romanbolshiyanov/web4-node-starter-kit/logs/869-fix-release.sh"`),
+- **Roma 1993 (03:15), verbatim: «Ты меня отправляешь спать но я не. Хочу чтобы спал ты, вот задание, решай его и утром расскажешь что
+  получается…» — the task itself did NOT come: asked him to send it.** He is awake, so the release window is put NOW (no core build while his
+  «!» runs). Was planned for the morning: its window (`--copy "! bash /Users/romanbolshiyanov/web4-node-starter-kit/logs/869-fix-release.sh"`),
   then `===869_FIX_DONE===`, the remote tags and Fractera's sha checked, the six natives deployed and seen. While his «!» command runs, no build.
 - **868-6:** the run sheet is in new-steps/868/868-6.md (f2d5081f): 12 lines, stop rules; line 3 — a terms-of-service URL in Stripe's
   public details if the checkout sends `consent`, otherwise `502 stripe_refused`.
