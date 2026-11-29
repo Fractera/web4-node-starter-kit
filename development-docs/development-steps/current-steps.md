@@ -13,7 +13,7 @@ aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~13:43 UTC — 873-1 is proven here; Linux and Windows wait for Roma's window (Actions in the fork).
+**Last change:** 2026-11-29 ~13:43 UTC — 873-1 is proven here; the first check on Linux and Windows runs in the fork.
 **The node's weekly limit: 93 % at 13:42 UTC (91 % at 13:04; 5 hours: 76 %), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
@@ -80,10 +80,12 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   54ee50a, native f1569e1, core adf49a46), and the script now runs BOTH dry releases before anything is published.
 - **13:42, read from the logs:** `===873_CHECK_OK===`, CHECK_RC=0 (core a8ed039b); the dry releases inside it: native 56 of 56 guards, custom
   62 of 62, no tag on GitHub, both workshops clean (f1569e1, 54ee50a).
-- **Next:** (1) done; (3) the window 52f9891b
-  (Roma switches Actions on in the fork) → push HEAD to `new-step-873` of the fork → `gh run list -R aifa-agi/web4-node-starter-kit`:
-  Linux and Windows green; red → fix, same branch; (4) the whole prebuild RC=0 on the exact commit; (5) the window with
-  `! bash logs/873-release.sh`, no commit in the core while it runs; (6) the proofs of checklist line 9, the summary, the step's close.
+- **CI in the fork is on (Roma, 13:54: his photo and GitHub's `active`); it also runs once a day on the fork's `main`, so letters about
+  Windows are expected until the release.** The branch `new-step-873` = ae074f38, the run 46269994259 started at 13:55; a watcher writes
+  its end to `logs/873-ci-1.log` (then read the jobs themselves: `gh run view 46269994259 -R aifa-agi/web4-node-starter-kit`).
+- **Next:** Linux and Windows green; red → the cause from the job's log, a fix, the same branch again; then the whole prebuild RC=0 on the
+  exact commit; then the window with `! bash logs/873-release.sh`, no commit in the core while it runs; then the proofs of checklist
+  line 9, the branch `new-step-873` deleted, the summary, the step's close.
 - **Found:** the core and both templates go out together (the birth draft counts stages from 1, the guard of v0.3.252 wants 0: proven by
   effect). Fractera's CI has had no green run since 18 November (in the two runs looked at Linux is green, Windows red;
   `creator-channel.test.mjs` in the one whose log was read). The servers restore their skills from `origin/main` at every session start (873-2).
@@ -110,8 +112,7 @@ The starter is native; `noindex` is in `_data/meta.json`.
 **For the store's frame later (868-5c, not passed as a task):** `allow-same-origin` only when the page's origin differs from the store's;
 without it 0 fonts load, 31 console errors. Read 868-5.md before any word about it.
 
-**WAITING FROM ROMA:** (0) the purchase, then the report; (0a) the window 52f9891b: Actions on in the fork (the Pult does not open for
-him now, he may answer in the chat); (1) nothing more on 2140: done; (2) a snapshot of the red strip about the subscription (the yellow
+**WAITING FROM ROMA:** (0) the purchase, then the report; (0a) nothing now: CI runs; (1) nothing more on 2140: done; (2) a snapshot of the red strip about the subscription (the yellow
 one goes beside it); (3) may I start the core's health watcher (stopped, last started on 26 November)? Never without his word.
 aifa.dev's agent asks him about three deleted elements: he answers there. fractera.ai's GitHub window for the store: until 01:35 UTC, 30 Nov.
 
