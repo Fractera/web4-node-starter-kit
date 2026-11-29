@@ -3,13 +3,35 @@
 # node's registry with its born element hrutb into Fractera/web4-node-starter-kit, and every fresh fork's install stopped on it
 # («папки рождённого элемента нет») until fb233968. This hook refuses a push to Fractera's original when the pushed commit's registry
 # holds any born element. Only the owner's node turns it on (`git config core.hooksPath .githooks`); other nodes push to their own forks.
+#
+# 873-1 (the owner, 2026-11-29, Telegram 2121, 2130, 2132): «как это пофиксить чтобы я в любой момент мог сделать обновление». Both servers
+# take their updates, and at a session start their instruction and skills, from `main` of this fork — and unfinished work was pushed
+# there. So `main` of the fork takes only a commit that Fractera's `main` already has, asked live; no answer is a refusal. Unfinished
+# work goes to the branch `workbench` (`remote.origin.push` sends a plain `git push` there). Test: `scripts/pre-push.test.mjs`.
 remote_url="$2"
+FRACTERA=https://github.com/Fractera/web4-node-starter-kit.git
+ZERO=0000000000000000000000000000000000000000
 case "$remote_url" in
-  *[Ff]ractera/web4-node-starter-kit*) ;;
+  *[Ff]ractera/web4-node-starter-kit*) target=fractera ;;
+  *web4-node-starter-kit*) target=fork ;;
   *) exit 0 ;;
 esac
+refuse_fork() {
+  echo "===FORK_MAIN_REFUSED=== $1 Servers update from this fork's main, so it takes only what Fractera released (873-1). Unfinished work: git push origin main:workbench" >&2
+  exit 1
+}
 while read -r local_ref local_sha remote_ref remote_sha; do
-  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  if [ "$target" = fork ]; then
+    [ "$remote_ref" = refs/heads/main ] || continue
+    [ "$local_sha" = "$ZERO" ] && refuse_fork "main of the fork is never deleted."
+    # </dev/null: the list of refs is on stdin, git must not read it
+    GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch -q --no-tags --no-write-fetch-head "$FRACTERA" +refs/heads/main:refs/fractera/main </dev/null 2>/dev/null \
+      || refuse_fork "Fractera did not answer, so nothing proves that ${local_sha:0:8} is released."
+    git merge-base --is-ancestor "$local_sha" refs/fractera/main </dev/null 2>/dev/null \
+      || refuse_fork "${local_sha:0:8} is not in Fractera's main ($(git rev-parse --short=8 refs/fractera/main </dev/null))."
+    continue
+  fi
+  [ "$local_sha" = "$ZERO" ] && continue
   born="$(git show "$local_sha:WEB4-ITEMS-REGISTRY/web4-items.json" 2>/dev/null | node -e 'let t="";process.stdin.on("data",(c)=>t+=c).on("end",()=>{try{const r=JSON.parse(t);console.log((r.services||[]).filter((s)=>s&&s.born).map((s)=>s.id).join(" "))}catch{console.log("")}})')"
   if [ -n "$born" ]; then
     echo "===FRACTERA_PUSH_REFUSED=== the registry of ${local_sha:0:8} holds elements born on this node: $born — they never go to Fractera's original (784). Remove them from the committed registry first." >&2
