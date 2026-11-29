@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a NOW, then 868-5b…d and 868-6**;
+**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a built, waits for Roma's «да»; then 868-5b…d and 868-6**;
 863 — 863-1 done in code (the notices in Telegram), the rest is queued in its file; 871 — the core part is built on the Mac, the release
 waits for the test purchase (new-steps/871/871-8.md); 872 — z8asv gets no Telegram messages, to be measured on fractera.ai.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
@@ -59,13 +59,11 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   table of sources opened on 29 November and the corrected claims: USE IT), report-of-the-server.md. I have looked at shot-1 only (ru,
   1440, light): strong — the struck «Disallow: /search»; weak — the first screen shows no search result, so a buyer cannot see what
   they get. The store's files at da73eb6 are asked as one archive (the window 67cb82a2): if they come, reuse them, else build.
-- **STARTED 11:35 UTC, after the reset.** The first screen's real result = the real rehearsal search in a7v66's report (`npm run state -- a7v66`,
-  2026-11-28 17:12 UTC, my own test query, nothing of Roma's): «espresso machines under 500 euro» → 3 pages (computerbild.de,
-  koffiemachinetest.be, galaxus.nl), $0.007, kept as a digest, then answered from the memory. No new search, no agent woken (its door is
-  never called by me: no i2i of my own). Shown with no links: koffiemachinetest.be did not answer my check and galaxus.nl gave 403. Every
-  source of the page was opened again at ~11:40 and holds. The skill: the catalogue's checked copy, sha256 cf5ae409…, not sent to a7v66.
-  The look: cool paper and ink with one highlighter yellow (the mark on the excerpt), Manrope + Noto Sans + IBM Plex Mono; not the
-  cream, serif and orange of the store's draft.
+- **BUILT 11:50 UTC, the pictures go to Roma, his «да» is awaited** (workshop 0178f76; the proofs and mistakes are in 868-5.md). The
+  first screen is the real search in a7v66's report (`npm run state -- a7v66`, 28 November, my own test query): 3 pages, $0.007,
+  a digest, then the memory's answer. I never call its door and did not wake it. The shots: `logs/868/shots/`. A «да» → 868-5b (v0.1.1
+  by his window); a correction → the same workshop. The window 67cb82a2 was closed by «Готово» at 11:46: no answer of the store and no
+  archive reached this session by 11:50, so the store's stop is NOT proven; the archive is no longer needed for the face.
 - **What the page must do:** Roma's story (1797, in 868-5: why agents cannot use Google, what Exa is, free to start, the memory), a real
   search result on the first screen, honest costs, both languages through `humanizer`, no Exa logo, no «partner», nothing invented. NO
   price and NO «Купить» on it (told to Roma in 2051): the page travels to the buyer, they stay in the store. Open, to propose when I show
