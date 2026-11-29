@@ -77,6 +77,11 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**23:36 UTC — THIRD ROUND on 6a329f20** (A 46324196965, B 46324200375, C 46324204319). The second round (ed6c3e00/a76c0a12): A 3/7, B 1/3,
+C 2/3 — every failure only system-part paths in the core's status (my note logic: trim() ate the first status line's space, and it did
+not accept «present before, gone after»); every return whole. The Mac's core build of 22:43: RC=0, /api/health release 1.3.0 (380f21bf);
+the eye on the built banner (scratchpad banner-eye.mjs, the door's answer replaced): tones right in 5 states × 2 themes, 0 console errors;
+its fixes bf286ce8 (icon/buttons top, log not mono, min-w-64 text, no «Повторить» for alarm) wait for ONE more core build. Told Roma 2212.
 **CORE BUILD OF THIS MAC STARTED 22:43 UTC** (Roma 2209, 22:39: «Я не вижу чтобы ты сообщил мне о том что мы закончили либо ты ждёшь от
 меня какую-то команду?» — answered 2210: no command needed, I go off with the build now, in parallel with the second round). The prebuild
 RC=0 at 22:42 on 3de57414. Started with `npm run serve:rebuild:detached` (log with `===REBUILD_RC=<code>===`). **ON RETURN:** read the log's
