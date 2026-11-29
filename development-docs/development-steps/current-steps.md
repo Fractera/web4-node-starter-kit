@@ -87,8 +87,7 @@ stopped. Everything of its answer, the sandbox finding (no `allow-same-origin` =
 868-5.md. **Roma 2089/2090 (verbatim in 868-5.md): the chain is not acceptable for the future; after Exa, a skill so that a person
 creates an element on their own server and publishes it softly and fast; the creator agent takes no part in creating elements: he asks
 for my agreement.** 868-5e is WITHDRAWN. **Roma 2093 (verbatim in 868-5.md): the most lifelike test, the real element paid with test money, anyone may
-buy:** no limit of buyers and no gate on it. The road (a7v66 takes v0.1.1 → the entry at $7.00 → aifa.dev buys with no update → his real Stripe) waits
-for his one «да»; the rule of 2090 goes into `CLAUDE.user.md` on it too. The author's application (862-5) is NOT built (I told him it was,
+buy:** no limit of buyers and no gate on it. The road (a7v66 takes v0.1.1 → the entry at $7.00 → aifa.dev buys with no update → his real Stripe) has his «да» (2105). The author's application (862-5) is NOT built (I told him it was,
 corrected): it is the base of the skill after Exa.
 After it one file goes back
 to fractera.ai: the entry, the sha256 match, native + meta.json, the frame's flags.
@@ -99,7 +98,10 @@ redo it, round after round, until the road from the idea to the use is ideal. 86
 batch for each round.
 **aifa.dev answered (12:21, all in 868-6.md): it is ready to buy WITHOUT an update** (Fractera main is still e15d95b6, its own updater; the
 purchase code has not changed since). Its update must NOT be pressed now: its origin is my fork, so it would take 48 unreleased commits.
-**WAITING FROM ROMA:** (0) the one «да»: the rule of 2090, the wake of a7v66, the entry at $7.00; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+**Roma 2105 (12:24 UTC): «Да,»** = the three acts of 2104. The rule of 2090 is in `data/main-agent/CLAUDE.user.md`. **RUNNING since 12:26: a7v66's
+agent takes v0.1.1** (supervised by me, up to 4 cycles; the frozen archive 53587abd… lies in `data/main-agent/handout/exa-v0.1.1/`). Then my
+deploy (`POST /api/node/deploy {"ids":["a7v66"]}`) and look, then the file with the entry at $7.00 for fractera.ai to Roma.
+**WAITING FROM ROMA:** (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
