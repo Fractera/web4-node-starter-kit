@@ -77,6 +77,11 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**23:45 UTC — Roma 2214 (23:37): «Я не сплю я хочу сегодня все закончить».** The release script is ready: `logs/873-release-2.sh` (no
+templates; checks → prebuild → workbench → Fractera → the fork's main; `--check` passed at 23:44). Going off with the Mac's core build
+(banner fixes bf286ce8) now; ON RETURN: the eye again (scratchpad banner-eye.mjs), the third round, then Roma runs the release script
+(a window, `npm run ask-person -- --copy`), then his update of ONE server, my check by curl /api/health (release 1.3.0) and node:check
+through that server's agent, then the other.
 **23:36 UTC — THIRD ROUND on 6a329f20** (A 46324196965, B 46324200375, C 46324204319). The second round (ed6c3e00/a76c0a12): A 3/7, B 1/3,
 C 2/3 — every failure only system-part paths in the core's status (my note logic: trim() ate the first status line's space, and it did
 not accept «present before, gone after»); every return whole. The Mac's core build of 22:43: RC=0, /api/health release 1.3.0 (380f21bf);
