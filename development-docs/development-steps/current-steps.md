@@ -10,7 +10,10 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 **Active step:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 03:10 UTC — the night's work is below; the morning release script is ready and re-checked at its last commits.
+**Last change:** 2026-11-29 03:20 UTC — THE RELEASE IS OUT (Roma's run, `===869_FIX_DONE===`): native v0.1.90 5c98e6d, custom v0.3.252
+10669e7, stripe v1.3.49 09e6d7a (the tags on GitHub = the workshops), auth v2.4.49, data v2.2.37, storage v1.1.57, cache v0.1.50, memory
+v2.2.57, market v0.1.4; the pins in the core; core = fork = Fractera main = **e15d95b6** (a89bb29e, d4ec0993, fb9320b9 are in it). The six
+natives are being deployed on the Mac (the deploy door, 03:20).
 
 ## The night of 29 November — Roma 1984: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь нужно от меня?»
 
@@ -19,16 +22,13 @@ Not without him: a publication, a payment, a server update, a core build. No Tel
   copy, no scripts), deploys a CLOSED preview, makes the screenshots, checks noindex, brings all in one message — «most likely by
   morning» (the store's limit resets at 04:00). I promised (1990): I judge the page as a buyer, name what is weak and how to fix it; 2–3
   friends see it before it is published.
-- **The release, one run — `logs/869-fix-release.sh`** (+ 869-fix-pin-stripe.cjs, both outside git; never run yet; idempotent, stops at the
-  first failure): native v0.1.90 (5c98e6d: live-env + noindex by page meta + use-marketplace with the GitHub App), custom v0.3.252
-  (10669e7: live-env + that skill), the rollout of live-env into auth, data, storage, cache, memory, market (their own prebuild fails on
-  the skill, they do not carry it — live-env only), Stripe v1.3.49 (3a6df89 + 09e6d7a), the pins, the core's prebuild, the fork, Fractera
-  main (a89bb29e, d4ec0993, fb9320b9 ride in it). ALL GREEN at 4a0bae10 (only this file changed after it): both dry releases,
-  the core's prebuild RC=0, BUILD_WALL_OK, the workshops clean, the Stripe pin's dry run right.
-- **Roma 1993 (03:15), verbatim: «Ты меня отправляешь спать но я не. Хочу чтобы спал ты, вот задание, решай его и утром расскажешь что
-  получается…» — the task itself did NOT come: asked him to send it.** He is awake, so the release window is put NOW (no core build while his
-  «!» runs). Was planned for the morning: its window (`--copy "! bash /Users/romanbolshiyanov/web4-node-starter-kit/logs/869-fix-release.sh"`),
-  then `===869_FIX_DONE===`, the remote tags and Fractera's sha checked, the six natives deployed and seen. While his «!» command runs, no build.
+- **The release is DONE** (above; `logs/869-fix-release.sh`). fractera.ai and aifa.dev do not have it yet: one server update each, after
+  Roma's word. Stripe's folder on fractera.ai stands on its own merge 50aa68e: before it goes to v1.3.49 compare the trees.
+- **Roma 1997 (03:17), his next wish — the product quiz grows by versions** (verbatim in Telegram 1997, kept in new-steps once he
+  confirms): after the final tree, a second phase makes earlier trees — the smallest working version first, then the intermediate ones;
+  each is launched and tested, and its lessons correct every later tree; every branch carries its number AND the version it appears in;
+  the dialogue also decides the first versions; a big tree is costly to hand to a model — «возможно поэтому дерево должно быть … граф?»;
+  «сложно или справишься без меня?» NOTHING started; my answer asks for his «начинай».
 - **868-6:** the run sheet is in new-steps/868/868-6.md (f2d5081f): 12 lines, stop rules; line 3 — a terms-of-service URL in Stripe's
   public details if the checkout sends `consent`, otherwise `502 stripe_refused`.
 - **Small:** fb9320b9 — `serve:status` prints the folder's version, the pin only where they differ (promised in 1956); on the Mac vectors,
