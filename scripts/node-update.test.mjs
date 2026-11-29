@@ -38,6 +38,13 @@ const env = {}
 for (const [k, v] of Object.entries(process.env)) if (!/^(GIT_|CLAUDECODE|NEXT_|__NEXT|FRACTERA_)/.test(k)) env[k] = v
 Object.assign(env, { HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: home, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(home, '.gitconfig-empty'), FRACTERA_NO_WAKE: '1', PATH: `${bin}${delimiter}${process.env.PATH}` })
 
+// 873-2: the update decides by the node's look at itself whether to stay new or return whole — its own test runs first, from here,
+// because CI runs this file (a workflow file is not changed for it: the node's GitHub key may not push workflows).
+{
+  const look = spawnSync(process.execPath, [join(REPO, 'scripts', 'node-check.test.mjs')], { stdio: 'inherit', windowsHide: true })
+  assert.equal(look.status, 0, 'scripts/node-check.test.mjs failed')
+}
+
 try {
   // the fork: this commit's files as one commit (independent of the checkout's depth)
   const work = join(base, 'forkwork'); mkdirSync(work)
