@@ -77,6 +77,11 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**A RESULT (run 46311212006, on e37b7801, 22:18): 6 of 7** — install 18.1 min; A2 core build ✓, A3 second press ✓, A4 root health 503 →
+«verify» ✓ (15.1 min), A5 walled element's build ✓, A6 good update → new, root at v3.0.73 behind the wall ✓, A7 negative (d93112fe's
+updater leaves the node new-and-broken) ✓; A1 ✗ only by the same system-part restore (the update-stopped wake started a bridged session).
+**Reruns on ed6c3e00 (all fixes + the note logic + 873-5/6), 22:19:** A run 46317127300, B run 46317130884; C (46311916107, on 9073836f)
+is left to finish, then rerun on the same commit.
 **B RESULT (run 46311911055, on 9073836f, 22:05):** the server from e15d95b6 installed in 21 min (the look OK: core and 10 of 10
 elements, nginx 200, root ActiveState=active User=fe-root, ufw active, swap 9 GB; the core's node_modules 1162 MB copied in 19 s on ext4,
 .next 298 MB). B2 ✓, B3 ✓ (cut at skills → finished forward, the word «finished it by itself»). B1 ✗ only by the core's git status: after
