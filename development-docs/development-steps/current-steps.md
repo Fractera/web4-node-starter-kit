@@ -11,10 +11,11 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 released; the paid road waits the store (4-14…4-17) and Roma's Stripe test keys. 58 older plans wait in new-steps/ — one review with
 Roma decides each (his word, 1732).
 
-**Last change:** 2026-11-29 02:00 UTC — **870 IS PROVEN ON THE SERVER: fractera.ai's update passed** — the core's builtAt 2026-11-29T01:52:30
+**Last change:** 2026-11-29 02:35 UTC — the switch defect fixed (below), the server's Stripe code waits for its agent's answer; windows:
+027f9be8 only. Roma was told to sleep; his morning: the server agent's answer, the store's report. Before that, 02:00 UTC — **870 IS PROVEN ON THE SERVER: fractera.ai's update passed** — the core's builtAt 2026-11-29T01:52:30
 (61daa1d4, up at 01:57:39) beside the store's closed key folder. From outside: fractera.ai, the store and the panel 200, /api/node/elements
-and the Stripe keys door 401, the webhook 400. Stripe answered 503 for its first minute only (started last, 200 from 01:58:48, its build is
-22:02:00): defect (e) «every core build turns Stripe off» did NOT happen this time. 02:02 UTC: the Stripe keys page is PROVEN on the server by his screenshot (1942): «Сейчас: тест», the three keys green with ✓, the
+and the Stripe keys door 401, the webhook 400. Stripe answered 503 until 01:58:48 because the update HAD TURNED IT OFF (defect (e)); the
+server's agent turned it on (its report, 1952) — my «started last» was a guess and wrong. 02:02 UTC: the Stripe keys page is PROVEN on the server by his screenshot (1942): «Сейчас: тест», the three keys green with ✓, the
 agent key «не задан». 02:00 UTC: THE BOT GATE IS PASSED (screenshot 1944) — after the update
 TEST (z8asv, walled) came back by itself in the same conversation and answered his second «Привет» (message 50); window 6e27433b closed
 by me. 02:14 UTC: Roma pressed «Готово» on a00e8887 — the store's file is forwarded by his word (its
@@ -23,8 +24,10 @@ fractera.ai HAS the file (it reads it). **869 FAILED ITS PROOF ON THE SERVER:** 
 v1.3.48 source has no such watcher. MEASURED by me: the GitHub tag v1.3.48 = 3a9d3fc HAS it (lib/live-env.mjs, instrumentation.ts,
 stripe.mjs, the webhook) and Fractera's registry pins v1.3.48. HYPOTHESIS, not proven: Stripe's folder there carries its own commits —
 services-install (`ownWork`, ~l.755) then never moves it to the tag, only prints «доступен v1.3.48 — влейте его кнопкой «Обновить»» — so
-«Stripe v1.3.48» in a report may mean the pin, not its code. Its file for-mac-stripe-live-env-probe.md is asked (a window, may wait till
-morning); then by the facts: `git describe`, the own commits, the Update button or its agent's merge, a deploy, the probe again. It does not
+«Stripe v1.3.48» in a report may mean the pin, not its code. Its file (1952): deployed alone at 22:02, 90 s after adding and removing LIVE_ENV_PROBE=1,
+0 «[env]» lines, the grep of its sources for «live without a deploy» is EMPTY — no git facts in it. Window 027f9be8 gives Roma the words
+for its agent: read-only git facts first (is 3a9d3fc in HEAD?); if not, its Stripe agent merges the tag keeping its work (a conflict — stop
+and report), prebuild, Stripe alone deployed, the probe again, Stripe left on. It does not
 block the sale page; before the LIVE keys (the last step) it must be solved or Stripe deployed after the save. Check the same on aifa.dev. Still not proven on the
 server: live keys (its agent's LIVE_ENV_PROBE answer) and the refusal of a lone key of the other mode. Earlier: 2026-11-29 01:40 UTC — Roma pushed: Fractera main = d3cb7dbf (===870_FRACTERA_DONE===), window 1 closed. Stripe on
 fractera.ai HAS a new build (builtAt 2026-11-28T22:02:00 — not the old 17:50; its agent's LIVE_ENV_PROBE answer has not come). The
@@ -38,6 +41,10 @@ status` and read it (child_process). The fork = 008c0850. Roma is called: window
 to a walled element's bot → update → «привет» again); a00e8887 (forward the store's file) is open too. AFTER them: Fractera main =
 the core's HEAD; architect.fractera.ai/api/health builtAt newer than 2026-11-28T16:04:36; the Stripe page there (set keys green, «Сейчас:
 тест»); stripe.fractera.ai builtAt (17:50:48 is the old one); the store's report → Roma's yes; then aifa.dev the same way → 868-6.
+**868 — THE UPDATE TURNED PAYMENTS OFF: FIXED in the core's commit «868: a node update never moves the switch…»** (lib/deploy/
+update-registry.cjs + its test in prebuild; node-update.test 5, prebuild RC=0; negative: the old merge fails the test). Scripts only — no
+core build is needed on the Mac; the target's updater runs an update, so the push to Fractera must come BEFORE the next server update
+(aifa.dev): a window with a push script, then the update.
 The element market: supervision cycle 9 of 10, spent mostly by core builds (a returned agent repeats its «done»), no new work; its 6-3
 waits for the slug `fractera-exa-search-starter` in the catalogue — give it then, and renew the supervision (npm run supervise) first.
 **Roma 1938 (2026-11-29 01:48), verbatim:** «Я бы рекомендовал тебе в порядке исключения и только для нужд строителей сохранить два
@@ -169,8 +176,9 @@ queue. (b) next native template release: skill use-marketplace §4 — the autho
 (c) market's describe:publish → 404 «not a born element». (d) SYSTEMIC (Roma 1733 «системное решение»): a key a screen writes
 into an element's .env.local is not seen until a deploy (Stripe on fractera.ai 1852; OpenAI key of the store 27.11). Fix in the native
 template: read keys from ELEMENT_DIR/.env.local at request time (the Exa starter's keyFiles pattern, 838920e), and/or saveStripe
-redeploys; proof: save → within a minute, no hands, webhook 400. (e) the Stripe element is turned OFF by every core build (fractera.ai). Not seen at the update of 2026-11-29
-01:52. (f) a walled element's POST /api/agents/person-lang → 401 Unauthorized while the same key passes /api/agents/done (TEST z8asv,
+redeploys; proof: save → within a minute, no hands, webhook 400. (e) the Stripe element is turned OFF by every core build (fractera.ai). FIXED, 8 tests
++ the real registry, see «868» below: the merge kept the fork's `off`; NOT yet in Fractera — until it is, Stripe must be checked and
+turned on after every server update. (f) a walled element's POST /api/agents/person-lang → 401 Unauthorized while the same key passes /api/agents/done (TEST z8asv,
 1944; before the update too) — its person's language is never saved; look at the door's key rule (server-wall §3). Not on the sale road.
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; free $10 every month. Memory doors:
