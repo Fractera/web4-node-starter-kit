@@ -36,7 +36,7 @@
 // постоянными аргументами. `windowsHide: true` — каждому порождённому процессу,
 // иначе на экране человека мигают чёрные окна консоли.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, cpSync, renameSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, cpSync, renameSync, statSync, appendFileSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { spawnSync, spawn } from 'node:child_process'
 import { randomBytes, createHash } from 'node:crypto'
@@ -592,6 +592,15 @@ const REBUILD = process.argv.includes('--rebuild')
 // обновления узла — `--keep-undeployed`: элемент со своей работой (версия `<тег>+<коммит>`), чей HEAD ушёл дальше последней сборки, НЕ
 // пересобирается — его новые коммиты разворачивает он сам (Предпросмотр и развёртывание → `deploy-elements`, `--only <id> --rebuild`).
 const KEEP_UNDEPLOYED = process.argv.includes('--keep-undeployed')
+// 873-2 (Roma, 2026-11-29: «чтобы я в любой момент мог сделать обновление … безопасно»): under the node's update `--keep-previous <file>` —
+// what this pass would delete of an element's previous life (its moved-aside `node_modules`, its previous build folder) stays on the
+// disk, and each is named in that file (one JSON line: `{ id, nodeModules | dist | standalonePrev }`). The update returns the element
+// from them when it must return the whole node, and deletes them itself after its check (`lib/deploy/node-return.cjs`).
+const KEEP_FILE = (() => { const i = process.argv.indexOf('--keep-previous'); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : null })()
+function kept(entry) {
+  if (!KEEP_FILE) return
+  try { mkdirSync(dirname(KEEP_FILE), { recursive: true }); appendFileSync(KEEP_FILE, JSON.stringify({ at: new Date().toISOString(), ...entry }) + '\n') } catch (e) { say(`  ⚠ запись сохранённого для возврата не удалась: ${e.message}`) }
+}
 // 576-1: начало установки — копии, снятые с прогрева после него, проход «все адреса» в конце второй раз не снимает.
 const INSTALL_STARTED_AT = new Date().toISOString()
 // 818-8: окно узла для элементов за стеной — до того, как их окружение назовёт его (смена домена приходит сюда же переустановкой).
@@ -894,16 +903,20 @@ for (const entry of registry.services) {
     // (EPERM), и `npm ci` падал, оставляя полуудалённую папку. Замер той же минуты: удалить файл — EPERM, ПЕРЕИМЕНОВАТЬ
     // ПАПКУ — можно. Поэтому `node_modules` уезжает в `node_modules.old-<время>`, `npm ci` ставит свежую, старая
     // удаляется, когда её отпустят (сейчас или при следующей установке).
-    for (const n of readdirSync(dir)) {
-      if (n.startsWith('node_modules.old-')) try { rmSync(join(dir, n), { recursive: true, force: true }) } catch { /* ещё держат — в следующий раз */ }
+    // 873-2: under the update the folders moved aside by its own passes are its copies — only the update deletes them
+    if (!KEEP_FILE) {
+      for (const n of readdirSync(dir)) {
+        if (n.startsWith('node_modules.old-')) try { rmSync(join(dir, n), { recursive: true, force: true }) } catch { /* ещё держат — в следующий раз */ }
+      }
     }
     let movedAside = null
     if (existsSync(join(dir, 'node_modules'))) {
       const aside = join(dir, `node_modules.old-${Date.now()}`)
-      try { renameSync(join(dir, 'node_modules'), aside); movedAside = aside } catch { /* не вышло — npm ci попробует сам */ }
+      // 873-2: named before npm ci starts — a pass cut in the middle still leaves the way back on record
+      try { renameSync(join(dir, 'node_modules'), aside); movedAside = aside; kept({ id: entry.id, nodeModules: relative(dir, aside) }) } catch { /* не вышло — npm ci попробует сам */ }
     }
     let ci = run('npm', ['ci', '--no-audit', '--no-fund'], dir)
-    if (movedAside) try { rmSync(movedAside, { recursive: true, force: true }) } catch { say('  прежняя папка библиотек занята другой программой — удалится при следующей установке') }
+    if (movedAside && !KEEP_FILE) try { rmSync(movedAside, { recursive: true, force: true }) } catch { say('  прежняя папка библиотек занята другой программой — удалится при следующей установке') }
     // 287: на Windows файл native-модуля бывает занят процессом прошлой сборки (EPERM/EBUSY unlink) — через секунды
     // он свободен. ✗ Измерено: возврат auth после отката упал здесь, повтор минутой позже прошёл. Один повтор.
     if (ci.rc !== 0 && /EPERM|EBUSY/.test(ci.out)) {
@@ -1109,7 +1122,7 @@ for (const entry of registry.services) {
           continue
         }
         builtDist = target
-        if (current && current !== target && current.startsWith('.next')) retiredDists.push(join(dir, current))
+        if (current && current !== target && current.startsWith('.next')) retiredDists.push({ id: entry.id, dir: join(dir, current), name: current })
         say(`  собран в ${target} без остановки службы`)
       } else {
       // 🔒 ЖИВУЮ СЛУЖБУ ОСТАНАВЛИВАЕМ И ДО ПЕРЕСБОРКИ (265-6), тем же приёмом, что до замены
@@ -1135,6 +1148,7 @@ for (const entry of registry.services) {
       if (backup && built && existsSync(standaloneRoot)) {
         rmSync(backup, { recursive: true, force: true })
         cpSync(standaloneRoot, backup, { recursive: true })
+        kept({ id: entry.id, standalonePrev: backup })
       }
       let b = run('npm', ['run', 'build'], dir)
       if (b.rc !== 0) {
@@ -1304,11 +1318,13 @@ if (running.length > 0) {
 // (✗ измерено 2026-09-24: rmSync сразу после pm2 delete уронил установщик до pm2 save) — несколько
 // попыток с паузой; не вышло — папка неактивна и будет удалена перед следующей сборкой в неё.
 for (const old of retiredDists) {
+  // 873-2: under the update the previous build stays until its check — the element returns to it if the node must return whole
+  if (KEEP_FILE) { kept({ id: old.id, dist: old.name }); continue }
   let gone = false
   for (let i = 0; i < 6 && !gone; i += 1) {
-    try { rmSync(old, { recursive: true, force: true }); gone = true } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2000) }
+    try { rmSync(old.dir, { recursive: true, force: true }); gone = true } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2000) }
   }
-  if (!gone) say(`  прежняя сборка ${old} пока занята системой — удалится перед следующей сборкой`)
+  if (!gone) say(`  прежняя сборка ${old.dir} пока занята системой — удалится перед следующей сборкой`)
 }
 if (refreshed.length) {
   run(pm2cmd, ['save'], ROOT, { quiet: true })

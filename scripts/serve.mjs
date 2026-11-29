@@ -881,7 +881,9 @@ async function rebuild() {
   // Ядро в списке остановленных — `pm2 start` поднимает его уже на новой сборке; узел без «крышки» — прежний перезапуск.
   stopReader(root)
   if (!openLid(root).includes("fractera-web4")) pm2run(["restart", "fractera-web4"], { quiet: true })
-  dropBackup(root)
+  // 873-2: the node's update keeps the copy of the previous build until its own check — it returns the whole node from it, then drops it
+  if (process.env.FRACTERA_KEEP_NEXT_BACKUP !== "1") dropBackup(root)
+  else console.log("Копия прежней сборки остаётся до проверки узла обновлением.")
   // 557: страницы собраны без элементов (они были вынесены) — перерисовать их, когда ядро поднялось и элементы на месте.
   await redrawCore(root)
   await agentsBackAfter(root, { agentBack, buildWhat, buildSince, summary: "the core is built and running" })
@@ -893,8 +895,11 @@ async function rebuild() {
 async function agentsBackAfter(root, { agentBack, buildWhat, buildSince, summary }) {
   // 864: the one end of every build, good or not — the node runs again here; a name an update gave birth to gets its certificate
   await healServerNames()
-  // 771: the same Telegram message gets the result, the menu button is «Пульт» again.
-  try { await buildNotice.end(root, !/FAILED|NOT deployed/.test(summary)) } catch { /* never holds the return of the agents */ }
+  // 873-2: a run that must reach no person and no agent (the update's tests) ends here — the node itself runs again above
+  if (process.env.FRACTERA_NO_WAKE === "1") return
+  // 771: the same Telegram message gets the result, the menu button is «Пульт» again. 873-2: inside a node update the build is not the
+  // last word — the message is held, and the update writes its end into it after its own check (lib/node/tg-build-notice.cjs updateEnd).
+  try { await buildNotice.end(root, !/FAILED|NOT deployed/.test(summary), { hold: buildWhat === "update" }) } catch { /* never holds the return of the agents */ }
   const failed = /FAILED|NOT deployed/.test(summary)
   // 855-5: a failed build or update is a systemic report for Fractera's developer — queued, signed, cleaned (lib/node/creator-channel.cjs)
   if (failed) {
