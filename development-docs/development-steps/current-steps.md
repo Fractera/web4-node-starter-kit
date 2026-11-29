@@ -67,7 +67,21 @@ v0.3.253; `completed-steps/873-1.md`). Since then only state commits, all in `wo
 
 **DONE after the reset (16:15):** steps 1–3 below — the skills, the code read whole, `new-steps/873/873-2.md` written (read it, not this
 list: the record, the room, the copies, the return, the check, the one word, `keeps` of migrations, the test kit; the work order a…f).
-**NOW:** 873-2a. **Measured:** the core's node_modules 973 MB, APFS clone 20 s and ~14 MB, removal 8.5 s; `.next` 509 MB; 153 GB free.
+**873-2a DONE — ee49e862** (workbench): `lib/deploy/node-check.cjs`, `npm run node:check` (live Mac: core cf995f79, 40 assets 200, 13 of
+13 on answer, 2 off; `--expect deadbeef` → FAILED, RC=1), `scripts/node-check.test.mjs` 7/7, run from inside `node-update.test.mjs`
+(5/5): ✗ a push touching `.github/workflows/` is refused — gh's token has no `workflow` scope (memory `no-workflow-push`).
+**873-2b — 1c605293:** installer `--keep-previous <kept.jsonl>`, `serve.mjs` keeps `-next-backup` (`FRACTERA_KEEP_NEXT_BACKUP=1`), holds the
+Telegram message during an update, always spawns the update's waiter, `FRACTERA_NO_WAKE=1` ends its tail; `tg-build-notice.updateEnd`.
+**873-2c — 170bd751:** `lib/deploy/node-return.cjs` + the updater: room → record → copies → `returnWhole` on any failure past the guards
+(and a thrown one) → the check after the build → retire, skills, `dropCopies`, one word. Old 5 cases of `node-update.test.mjs` green.
+**873-2d — df019b0f:** `keeps` in the five migrations + `check:migrations`; ✗ found: a migration that rewrites the registry (804-4) was
+undone by the return while its ledger said «done» → the record keeps `data/node/migrations.json`, `filesBack` returns it (idempotent).
+**873-2e — 258a6ccf:** `scripts/test-kit/` + `node-update.test.mjs` (a)–(m) + 2 wall cases (68/68). Green by parts on this Mac: (e) element
+build, (f) core build, (g) check → `returned`, the node byte for byte; (h) second press; (i) done, copies dropped; (j) d93112fe leaves it NEW;
+(k) keeps guard; (l) room; (m) words. ✗ The stand takes the node's code from `git archive HEAD` — commit before a run. One full run now.
+**NEXT:** the full run's verbatim → prebuild RC=0 → `git push origin HEAD:refs/heads/new-step-873` (CI Linux + Windows) → summary
+`completed-steps/873-2.md`, the result in `873-2.md`, one Telegram message to Roma; then 873-3.
+**Measured:** the core's node_modules 973 MB, APFS clone 20 s and ~14 MB, removal 8.5 s; `.next` 509 MB; 153 GB free.
 **NEXT ACTION — 873-2, the whole node returns by itself** (the plan: new-steps/873/873-main.md, with the updater read to its end at 15:02):
 1. Skills `use-development-steps`, `before-a-build`, `use-testing`, `server-wall`, `core-build-return`.
 2. Read `873-main.md`, then whole: `scripts/node-update.mjs` (399 lines), `node-update-stage0.mjs`, `node-update.test.mjs` (CI's transition
