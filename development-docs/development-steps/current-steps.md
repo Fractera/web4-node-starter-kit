@@ -64,20 +64,21 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 
 ## Letter to my next session (2026-11-29 19:23 UTC; Opus, effort max)
 
-**Where I stand (20:10 UTC).** 873-4 is BUILT, NOT RUN: the plan `new-steps/873/873-4.md` (road (b), decisions 1–9, scenarios A/B/C),
-`scripts/node-update-real.test.mjs` (a real server on GitHub's runner: the START version's prepare/launch/install/start, the fork's git
-through a mirror by `/etc/gitconfig` insteadOf, root's mirror with tags v3.0.71 build fails / v3.0.72 health 503 / v3.0.73 harmless, the
-door's start with the core's env from /proc, power cut = SIGKILL of fractera + fe-* + units, /tmp wiped, `systemctl start pm2-fractera`),
-the gate at the top of `scripts/node-update.test.mjs` (only GitHub Linux + branch `new-step-<N>-real-<a|b|c>`). Local guards green
-(git-identity, steps, case, broken characters, links, node-lines); `node --check` OK. Committed and pushed to `workbench` only — NO CI run
-started (a red first run would sit unread as a letter to Roma). The session ended on the usage limit.
+**Where I stand (21:25 UTC).** 873-4 runs: scenario A, run **46311212006** on `new-step-873-real-a` (third try; the first two died in my
+harness: an unquoted git identity, then the mirror's HEAD named `master`). Measured there: Ubuntu **26.04**, 4 cores, 16 GB, 3 GB swap,
+114 GB free after the room step; `prepare.sh` of e15d95b6 passed WHOLE in 1.3 min (apt, NodeSource 22, pm2, user, wall helpers, nginx,
+ufw, resolver, pm2-startup); the image's `/etc/gitconfig` holds `safe.directory = *` (set aside for the run). The door's children get
+`childEnv()` (no NEXT_*, PORT, HOSTNAME, NODE_ENV) — the proof does the same since 21:10.
+**873-5 + 873-6 built, committed 1ffb28b9** (workbench + `new-step-873` for CI): `RELEASE.json` 1.3.0 with plain words en/ru,
+`check:release` + `release-record.test.mjs` (negative: 3 spoiled copies refused), `NEXT_PUBLIC_RELEASE` → `/api/health.release`, node:check
+prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) asserts it), the door returns `release {now, next}`; the banner by tone
+(calm / warn / alarm, test with a spoiled-rule negative), version headline, «Что нового» and «Журнал» folded by `Collapsible`, button
+«Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
+prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
-**RUNNING (21:07 UTC):** scenario A, run 46310320988 on `new-step-873-real-a` (the first, 46309843860, died in 3 min on my unquoted
-git identity; the runner is Ubuntu 26.04, 4 cores, 16 GB, 3 GB swap, 114 GB free after the room step). Meanwhile: 873-5 + 873-6 (plans,
-then code; one core build at the end, ask Roma first). **NEXT ACTION:** when its Linux job ends, read it; watch with
-`gh run list -R aifa-agi/web4-node-starter-kit -b new-step-873-real-a`, read `===REAL===` lines in `gh run view <id> --log` (install times,
-disk, the look, nginx, fe-root). Expect first-run defects in the harness itself; when the install is green, push `-real-b` and `-real-c`.
-Then 873-5, 873-6, the release candidate re-runs A/B/C, Roma's release, his server updates, the tests (868-6).
+**NEXT ACTION:** when run 46311212006's Linux job ends — read its `===REAL===` lines (`gh api repos/aifa-agi/web4-node-starter-kit/actions/
+jobs/<id>/logs`, the job id from `gh run view <run> --json jobs`); the CI of 1ffb28b9 on `new-step-873` (stand + build). Then B and C,
+then ask Roma for ONE core build of the Mac (the eye check of the banner), the release candidate re-runs A/B/C, his release.
 
 **Clues (873-2, 873-3):** the stand takes the node's code from `git archive HEAD` — commit before a run; `NODE_UPDATE_ONLY=o,p` runs chosen
 cases; the full run 12:44 here (23 cases). A cut on the stand must start the update as the door does (`FRACTERA_BUILD_LOG` set): without it
