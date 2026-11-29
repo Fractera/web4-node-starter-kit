@@ -2,9 +2,11 @@
 // and REALLY starts what the node asks for: an element from the node's own `ecosystem.config.cjs` (the build its stamp names, with its
 // port), the core as `fake-core.mjs` (what the update's check asks of a core); the other apps (watchers, tunnels) are only listed. So the
 // update, the installer and `serve.mjs rebuild` run their real pm2 calls, and the node's look at itself meets real sockets.
-// Commands: jlist · start <ecosystem file> --only <name> · start|stop|restart|delete <name> · anything else answers 0.
+// Commands: jlist · start <ecosystem file> --only <name> · start|stop|restart|delete <name> · resurrect · anything else answers 0.
+// 873-3: `resurrect` — the boot after a power cut: every app of the table starts again, as pm2 brings back its saved list (an app whose
+// folder is gone — a cut core build had moved the elements aside — is listed errored, as pm2 would show it).
 import { spawn } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +32,7 @@ function runOf(app, root) {
 
 function launch(rec) {
   if (!rec.run) return { ...rec, pid: null, stopped: false }
+  if (!existsSync(rec.run.cwd)) return { ...rec, pid: null, stopped: false }
   const child = spawn(process.execPath, rec.run.args, { cwd: rec.run.cwd, env: { ...process.env, ...rec.run.env }, detached: true, stdio: 'ignore', windowsHide: true })
   child.unref()
   return { ...rec, pid: child.pid, stopped: false }
@@ -52,6 +55,11 @@ if (cmd === 'start' && /\.(c?js|json)$/.test(name ?? '')) {
   if (!app) { console.error(`pm2 stub: no app ${only} in ${name}`); process.exit(1) }
   kill(s.apps[only]?.pid)
   s.apps[only] = launch({ run: runOf(app, root), cwd: app.cwd ?? root, at: Date.now() })
+  save(s)
+  process.exit(0)
+}
+if (cmd === 'resurrect') {
+  for (const [k, a] of Object.entries(s.apps)) { kill(a.pid); s.apps[k] = launch({ ...a, at: Date.now() }) }
   save(s)
   process.exit(0)
 }

@@ -17,9 +17,16 @@
 //   (h) a second press after (f) runs again to the same break, never «nothing to update» · (i) a good update ends new, checked, every copy
 //   dropped · (j) negative control: the released updater before 873-2 (d93112fe, when this checkout has it) leaves the node NEW at (f) ·
 //   (k) `check:migrations` refuses a migration without «keeps»; (l) the room: a margin above the free disk → refused, nothing touched.
+// 873-3 (the same words of Roma) — an update CUT in the middle, its processes killed at a hang point of the stand-ins (the core build, an
+// element's build, the skills): (o) a power cut (the reader and every app dead too) → the stub's resurrect → the core's start takes it over
+// → the node exactly as before · (p) only the update's processes killed → the build reader opens the lid → the core starts → as before ·
+// (q) cut in the elements' stage, the core never down → the next press returns the node first, then its own update returns to that same
+// node · (r) a power cut past the check → resurrect → finished forward · (s) the agents' waiter meets the dead updater → launches the
+// recovery · (t) a dead update cut before its record → untouched · (u) negative control: a target without `// @recover v1` → after the
+// same power cut the node is NOT as before · (v) the decision table, the liveness of a state, the stale locks.
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { spawn, spawnSync } from 'node:child_process'
+import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -62,8 +69,10 @@ Object.assign(env, {
   FRACTERA_NO_WAKE: '1', FRACTERA_CHECK_WAIT_MS: '15000', FRACTERA_CHECK_GAP_MS: '300', PM2_STUB_STATE: join(base, 'pm2-plain.json'),
   PATH: `${bin}${delimiter}${process.env.PATH}`,
 })
-// this process asks pm2 too (the look) — through the same stand-in, never the machine's own pm2
+// this process asks pm2 too (the look) — through the same stand-in, never the machine's own pm2; 873-3: and a recovery it launches (the
+// waiter's case) runs with the stand's short waits, waking nobody
 process.env.PATH = env.PATH
+Object.assign(process.env, { FRACTERA_NO_WAKE: '1', FRACTERA_CHECK_WAIT_MS: env.FRACTERA_CHECK_WAIT_MS, FRACTERA_CHECK_GAP_MS: env.FRACTERA_CHECK_GAP_MS })
 
 // 873-2: the update decides by the node's look at itself whether to stay new or return whole — its own test runs first, from here,
 // because CI runs this file (a workflow file is not changed for it: the node's GitHub key may not push workflows).
@@ -97,11 +106,13 @@ try {
     const server = `const h = require('http'); h.createServer((q, r) => { if (q.url === '/api/health') { r.writeHead(${door}); return r.end('{"version":"${version}"}') } r.writeHead(200); r.end('${id} ${version}') }).listen(Number(process.env.PORT), process.env.HOSTNAME || '127.0.0.1')\n`
     writeFileSync(join(dir, 'build.mjs'), how === 'nobuild'
       ? "console.error('test: the element build fails'); process.exit(1)\n"
+      // 873-3: a build that never ends — it names its pid where the test waits for it, and the test cuts the update right there
+      : how === 'hang' ? "import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.FAKE_HANG_MARK, String(process.pid))\nsetInterval(() => {}, 1 << 30)\n"
       : `import { mkdirSync, writeFileSync } from 'node:fs'\nconst d = process.env.NEXT_DIST_DIR || '.next'\nmkdirSync(d + '/standalone', { recursive: true })\nwriteFileSync(d + '/standalone/server.js', ${JSON.stringify(server)})\nwriteFileSync(d + '/BUILD_ID', '${id}-${version}-' + Date.now())\n`)
   }
   const alphaWork = join(base, 'alpha-work'); mkdirSync(alphaWork)
   git(alphaWork, 'init', '-q', '-b', 'main')
-  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404']]) {
+  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang']]) {
     elementFiles(alphaWork, 'alpha', ALPHA, v, how)
     git(alphaWork, 'add', '-A'); git(alphaWork, ...T('commit', '-q', '-m', v)); git(alphaWork, 'tag', v)
   }
@@ -145,7 +156,7 @@ try {
   const run = (dir, script, ...args) => spawnSync(process.execPath, [join(dir, 'scripts', script), ...args], { cwd: dir, env, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
   const state = (dir) => JSON.parse(readFileSync(join(dir, 'data', 'node', 'node-update.json'), 'utf8'))
   const worktrees = (dir) => git(dir, 'worktree', 'list').split('\n').filter(Boolean).length
-  const copies = () => new Set(readdirSync(realpathSync(tmpdir())).filter((f) => /^fractera-(update|dry)-/.test(f)))
+  const copies = () => new Set(readdirSync(realpathSync(tmpdir())).filter((f) => /^fractera-(update|dry|recover)-/.test(f)))
   const before = copies()
   const ours = () => [...copies()].filter((f) => !before.has(f)).length
 
@@ -336,6 +347,159 @@ try {
     assert.equal(s.modules, 'copied', '873-3: the state says the copy was whole before npm install')
     assert.equal(readFileSync(join(dir, 'node_modules', '.lock-marker'), 'utf8'), 'before', 'the node_modules the old code runs with')
     assert.equal(existsSync(`${dir}-node_modules-before`), false, 'no copy is left')
+  })
+  // ── 873-3: an update cut in the middle ───────────────────────────────────────────────────────────────────────────────────────
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+  const until = async (fn, ms, what) => { const end = Date.now() + ms; while (Date.now() < end) { try { if (await fn()) return } catch { /* not yet */ } await sleep(200) } throw new Error(`timed out waiting for ${what}`) }
+  const kill = (pid) => { if (Number.isInteger(pid) && pid > 0 && alive(pid)) try { process.kill(pid, 'SIGKILL') } catch { /* gone */ } }
+  const readJsonFile = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')) } catch { return null } }
+  /** The update started as the door starts it, but by this test — its output in a file, its process ours to kill. */
+  function startUpdate(n, extra) {
+    const log = join(base, `update-${n.dir.split(/[\\/]/).pop()}-${Date.now()}.log`)
+    const fd = openSync(log, 'w')
+    const child = spawn(process.execPath, [join(n.dir, 'scripts', 'node-update-stage0.mjs')], { cwd: n.dir, env: { ...n.env, ...extra }, stdio: ['ignore', fd, fd], windowsHide: true })
+    const nodeLog = () => { try { return readFileSync(join(n.dir, 'logs', 'node-update.log'), 'utf8') } catch { return '' } }
+    return { child, out: () => `${readFileSync(log, 'utf8')}\n── logs/node-update.log ──\n${nodeLog()}` }
+  }
+  /** The update's processes die where the hang point holds them: the hanging stand-in, the child the updater waits for, the updater, stage 0. */
+  function cut(n, u, mark, { reader = false } = {}) {
+    if (reader) kill(readJsonFile(join(n.dir, 'data', 'node', 'build-reader.json'))?.pid) // a power cut: the reader dies first, with everything
+    const s = state(n.dir)
+    for (const pid of [Number(readFileSync(mark, 'utf8')), s.child, s.pid, u.child.pid]) kill(pid)
+    return s
+  }
+  const boot = (n) => spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'resurrect'], { cwd: n.dir, env: n.env, windowsHide: true })
+  const ended = (n) => state(n.dir).state !== 'running'
+  const coreAnswers = async () => (await fetch(`http://127.0.0.1:${CORE}/api/health`, { signal: AbortSignal.timeout(1000) })).ok
+  const cutCase = async (name, extra, at) => {
+    const n = await prepare(name); const was = snapshot(n)
+    const mark = join(base, `hang-${name}`)
+    const u = startUpdate(n, { ...extra, FAKE_HANG_MARK: mark })
+    await until(() => existsSync(mark) && readFileSync(mark, 'utf8').length > 0, 180_000, `the hang point of (${name})${u.out().slice(-1500)}`)
+    assert.equal(state(n.dir).stage, at, u.out().slice(-1500))
+    return { n, was, u, mark }
+  }
+
+  target('alpha v0.0.2 — a good tag, cut at the core build', pin('v0.0.2'))
+  await t('(o) a power cut in the middle of the core build → the boot → the core\'s start takes it over → the node exactly as before', async () => {
+    const { n, was, u, mark } = await cutCase('o', { FAKE_CORE_BUILD: 'hang' }, 'core')
+    assert.ok(existsSync(`${n.dir}-WEB4-ITEMS-aside`), 'the cut build had moved the elements aside')
+    assert.equal(existsSync(join(n.dir, '.next', 'BUILD_ID')), false, 'and wiped the core\'s build')
+    cut(n, u, mark, { reader: true }); killAll(n.env.PM2_STUB_STATE)
+    boot(n)
+    await until(() => ended(n), 240_000, `the recovery's end${u.out().slice(-2500)}`)
+    const s = state(n.dir)
+    assert.equal(s.recovered, 'return', u.out().slice(-2500)); assert.equal(s.cut?.stage, 'core'); assert.equal(s.from, 'core-start')
+    assert.match(s.told?.text ?? '', /оборвалось посередине/, 'the word says the update was cut')
+    asBefore(n, was, { stdout: u.out() }, 'core')
+    assert.equal(existsSync(`${n.dir}-WEB4-ITEMS-aside`), false)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(p) only the update\'s processes killed in the core build → the build reader opens the lid → the core starts → as before', async () => {
+    const { n, was, u, mark } = await cutCase('p', { FAKE_CORE_BUILD: 'hang' }, 'core')
+    cut(n, u, mark)
+    await until(() => ended(n), 240_000, `the recovery's end${u.out().slice(-2500)}`)
+    const s = state(n.dir)
+    assert.equal(s.recovered, 'return', u.out().slice(-2500)); assert.equal(s.from, 'core-start', 'the core the reader started took it over')
+    asBefore(n, was, { stdout: u.out() }, 'core')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.5 — its build never ends', pin('v0.0.5'))
+  await t('(q) cut in the elements\' stage, the core up → the next press returns the node first; its own update then returns to that node', async () => {
+    const q = await cutCase('q', {}, 'elements')
+    cut(q.n, q.u, q.mark)
+    await sleep(500)
+    assert.equal(state(q.n.dir).state, 'running', 'nobody took it over: the core never restarted')
+    target('alpha v0.0.2 — the next release', pin('v0.0.2'))
+    const r = update(q.n, { FAKE_CORE_BUILD: 'fail' })
+    assert.match(r.stdout, /возврат после обрыва: обновление .* оборвалось на шаге «элементы»/, tail(r))
+    assert.match(r.stdout, /предыдущее обновление оборвалось — узел вернулся как был; это обновление идёт дальше/, tail(r))
+    assert.match(r.stdout, /сливаю форк: 1 изменений/, tail(r))
+    asBefore(q.n, q.was, r, 'core')
+    killAll(q.n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.2 — a good update, cut at the skills', pin('v0.0.2'))
+  await t('(r) a power cut past the check (the skills) → the boot → finished forward: new, checked, every copy dropped', async () => {
+    const { n, was, u, mark } = await cutCase('r', { FAKE_NPM_HANG: 'skills-base' }, 'skills')
+    cut(n, u, mark); killAll(n.env.PM2_STUB_STATE)
+    boot(n)
+    await until(() => ended(n), 240_000, `the recovery's end${u.out().slice(-2500)}`)
+    const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${u.out().slice(-2500)}`); assert.equal(s.recovered, 'forward'); assert.equal(s.cut?.stage, 'skills')
+    const now = snapshot(n)
+    assert.notEqual(now.head, was.head); assert.equal(now.alpha.head, tagCommit('v0.0.2')); assert.match(now.beta.server, /v1\.0\.1/)
+    assert.equal(existsSync(`${n.dir}-next-backup`), false); assert.equal(existsSync(join(n.dir, 'data', 'services', 'alpha', 'update-before')), false)
+    assert.deepEqual(readdirSync(join(n.dir, 'WEB4-ITEMS', 'core', 'alpha')).filter((x) => /^node_modules\.old-|^\.next-[ab]$/.test(x)), [now.alpha.live], 'only the live build is left')
+    assert.match(s.told?.text ?? '', /^🟢 .*оборвалось на шаге «база навыков», и узел довёл его сам/)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(s) the agents\' waiter meets an updater that died past its build → launches the recovery and leaves the agents to it', async () => {
+    const { n, u, mark } = await cutCase('s', { FAKE_NPM_HANG: 'skills-base' }, 'skills')
+    const since = Date.parse(state(n.dir).startedAt) + 1
+    cut(n, u, mark)
+    const agentReturn = createRequire(import.meta.url)('../lib/deploy/agent-return.cjs')
+    const cutMod = createRequire(import.meta.url)('../lib/deploy/update-cut.cjs')
+    const lines = []
+    const r = await agentReturn.afterUpdate(n.dir, since, { every: 200, limitMs: 20_000, say: (l) => lines.push(l), onDead: (st) => cutMod.launch(n.dir, st, { from: 'waiter', say: (l) => lines.push(l) }) })
+    assert.equal(r.reason, 'recovering', lines.join('\n'))
+    await until(() => ended(n), 240_000, `the recovery's end${u.out().slice(-2500)}`)
+    const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${u.out().slice(-2500)}`); assert.equal(s.recovered, 'forward'); assert.equal(s.from, 'waiter')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(t) an update cut before its record (no backup) → the core\'s start → untouched: nothing of the node changed, said so', async () => {
+    const n = await prepare('t'); const was = snapshot(n)
+    const gone = spawnSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], { encoding: 'utf8' }).stdout
+    writeFileSync(join(n.dir, 'data', 'node', 'node-update.json'), JSON.stringify({ pid: Number(gone), startedAt: new Date(Date.now() - 60_000).toISOString(), stage: 'fetch', state: 'running' }))
+    spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'restart', 'fractera-web4'], { cwd: n.dir, env: n.env, windowsHide: true })
+    await until(() => ended(n), 120_000, 'the recovery\'s end')
+    const s = state(n.dir)
+    assert.equal(s.state, 'failed'); assert.equal(s.returned, true); assert.equal(s.recovered, 'untouched'); assert.equal(s.stage, 'fetch')
+    assert.match(s.told?.text ?? '', /^🟠 Обновление оборвалось на шаге «забираю форк» .* ещё до первой правки: узел не тронут/)
+    const now = snapshot(n)
+    assert.equal(now.head, was.head); assert.equal(now.status, was.status); assert.equal(now.registry, was.registry)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.2 — a target without the recovery mark', (w) => { pin('v0.0.2')(w); edit(w, 'scripts/node-update.mjs', '// @recover v1', '// (the recovery mark removed)') })
+  await t('(u) negative control: the same power cut with a target that cannot recover → after the boot the node is NOT as before', async () => {
+    const { n, was, u, mark } = await cutCase('u', { FAKE_CORE_BUILD: 'hang' }, 'core')
+    cut(n, u, mark, { reader: true }); killAll(n.env.PM2_STUB_STATE)
+    boot(n)
+    await until(coreAnswers, 20_000, 'the core after the boot')
+    await sleep(3000)
+    const s = state(n.dir)
+    assert.equal(s.state, 'running', 'nobody took the update over'); assert.equal(s.stage, 'core')
+    assert.notEqual(git(n.dir, 'rev-parse', 'HEAD'), was.head, 'the code stays new')
+    assert.ok(existsSync(`${n.dir}-WEB4-ITEMS-aside`), 'the elements stay aside'); assert.equal(existsSync(join(n.dir, '.next', 'BUILD_ID')), false, 'the core has no build')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(v) the decision of a recovery, the liveness of a state and the stale git locks', () => {
+    const c = createRequire(import.meta.url)('../lib/deploy/update-cut.cjs')
+    const now = Date.now(); const iso = (ms) => new Date(now - ms).toISOString()
+    const dead = Number(spawnSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], { encoding: 'utf8' }).stdout)
+    assert.equal(c.lives({ state: 'running', pid: process.pid, startedAt: iso(1000) }, now), true, 'its process lives')
+    assert.equal(c.lives({ state: 'running', pid: dead, child: process.pid, startedAt: iso(1000) }, now), true, 'its child lives: a recovery waits')
+    assert.equal(c.lives({ state: 'running', pid: dead, startedAt: iso(1000) }, now), false, 'nobody lives: cut')
+    assert.equal(c.lives({ state: 'running', pid: null, claimedAt: iso(30_000), startedAt: iso(30_000) }, now), true, 'a fresh claim lives')
+    assert.equal(c.lives({ state: 'running', pid: null, claimedAt: iso(c.CLAIM_MS + 1000), startedAt: iso(c.CLAIM_MS + 1000) }, now), false, 'a claim nobody took is dead')
+    assert.equal(c.lives({ state: 'running', pid: process.pid, startedAt: iso(c.DEAD_AFTER_MS + 1000) }, now), false, '6 hours: dead whatever the pid says')
+    assert.equal(c.lives({ state: 'done', pid: process.pid, startedAt: iso(1000) }, now), false)
+    const d = (stage, x = {}) => c.decide(stage, { record: true, lidClosed: false, itemsAside: false, newBuild: false, ...x })
+    assert.equal(c.decide('merge', { record: false }), 'untouched')
+    for (const st of ['local', 'merge', 'registry', 'migrate', 'deps', 'guards', 'elements']) assert.equal(d(st), 'return', st)
+    assert.equal(d('core', { lidClosed: true, newBuild: true }), 'return', 'the lid still closed: the build never ended')
+    assert.equal(d('core', { itemsAside: true, newBuild: true }), 'return', 'the elements still aside')
+    assert.equal(d('core'), 'return', 'the core runs the build of before')
+    assert.equal(d('core', { newBuild: true }), 'verify', 'a build that finished on its own is looked at')
+    assert.equal(d('verify'), 'verify'); assert.equal(d('check'), 'verify', 'a run of 873-2 named its post-build check «check»')
+    for (const st of ['after', 'skills', 'cleanup']) assert.equal(d(st), 'forward', st)
+    assert.deepEqual(c.cutOf({ cut: { startedAt: 'x', stage: 'core', backup: 'b' }, stage: 'recover' }), { startedAt: 'x', stage: 'core', backup: 'b' }, 'a recovery that was cut keeps the original run')
+    assert.equal(c.cutOf({ startedAt: '2026-11-29T18:00:00.000Z', stage: 'merge' }).backup.replace(/\\/g, '/'), 'logs/node-update/2026-11-29T18-00-00-000Z')
+    const repo = join(base, 'locks'); mkdirSync(repo); git(repo, 'init', '-q')
+    writeFileSync(join(repo, '.git', 'index.lock'), ''); utimesSync(join(repo, '.git', 'index.lock'), new Date(now - 120_000), new Date(now - 120_000))
+    mkdirSync(join(repo, '.git', 'refs', 'heads'), { recursive: true }); writeFileSync(join(repo, '.git', 'refs', 'heads', 'main.lock'), '')
+    assert.deepEqual(c.staleLocks(repo).map((p) => p.replace(/\\/g, '/')), ['.git/index.lock'], 'an old lock goes, a fresh one stays')
+    assert.equal(existsSync(join(repo, '.git', 'refs', 'heads', 'main.lock')), true)
   })
   await t('(m) the one word: done, returned and not fully returned in the person\'s language; a held build message is taken by it', async () => {
     const notice = createRequire(import.meta.url)('../lib/node/tg-build-notice.cjs')

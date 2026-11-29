@@ -1,13 +1,14 @@
 // npm STAND-IN OF THE UPDATE'S TESTS (node step 873-2). `npm ci` / `npm install` lay a marker of the folder's package-lock.json (so a test
 // sees which dependencies an element runs with); `npm run build` runs the folder's own `build.mjs` — a fixture element's break lives in
 // its own tag, never here; `npm run prebuild` passes only with FAKE_NPM_PREBUILD=pass (the older cases stop the update at its guards);
-// anything else passes.
+// anything else passes. 873-3: FAKE_NPM_HANG=<script> — `npm run <script>` names its pid in FAKE_HANG_MARK and waits forever (a cut there).
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [cmd, script] = process.argv.slice(2)
+if (cmd === 'run' && script && script === process.env.FAKE_NPM_HANG) { writeFileSync(process.env.FAKE_HANG_MARK, String(process.pid)); setInterval(() => {}, 1 << 30) }
 if (cmd === 'ci' || cmd === 'install') {
   // the marker names what was installed: package.json and its lock (the core's update changes its dependencies in package.json)
   const h = createHash('sha256')

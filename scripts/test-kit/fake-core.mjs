@@ -1,12 +1,15 @@
 // THE CORE STAND-IN OF THE UPDATE'S TESTS (node step 873-2) — what the update's check asks of a real core: `/api/health` with the commit
 // the process started on (as `server.js` reads it) and the time its build was made, a page naming the build's `/_next/static` files, and
 // those files. Started by `pm2-stub.mjs` for the app `fractera-web4`, on the port of the node's `logs/runtime.json`.
+// 873-3: it starts as `server.js` does — first the node's own hook for an update cut in the middle (lib/deploy/update-cut.cjs).
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
 const root = process.env.FAKE_CORE_ROOT || process.cwd()
+try { createRequire(join(root, 'package.json'))('./lib/deploy/update-cut.cjs').atCoreStart(root) } catch (e) { console.error(`[update-cut] ${e instanceof Error ? e.message : e}`) }
 const rt = JSON.parse(readFileSync(join(root, 'logs', 'runtime.json'), 'utf8'))
 const commit = spawnSync('git', ['-C', root, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8', windowsHide: true }).stdout.trim()
 let builtAt = null
