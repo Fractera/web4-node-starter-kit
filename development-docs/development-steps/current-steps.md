@@ -11,7 +11,10 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 871 — the quiz by versions: done in code and proven on copies, **871-8 waits for Roma** (its run sheet: new-steps/871/871-8.md).
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~07:00 UTC — 871 is ready for the morning; my own reset at 64 %. **Go on from the letter below.**
+**Last change:** 2026-11-29 ~07:08 UTC — after the reset: the morning report reread against its five pictures (every number agrees), one
+wrong line of the Mini App corrected and shot again (custom 032b9bf). Nothing runs; **everything waits for Roma — the letter below.**
+**The node's weekly limit: 77 % used at 07:03 UTC, the new one starts on 4 December at 11:00** (5 hours: 23 → 28 % in six minutes of one
+session on Opus max). Until then it is kept for the Exa sale: no new large work and no agent woken without Roma's word.
 
 ## The night of 29 November
 
@@ -27,11 +30,9 @@ Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 8
 
 ## The one priority: the first real sale (Roma 1910, 1912, 1913, 1915)
 
-- 1910, verbatim: «ты меня запутал своими замочками и ещё два часа назад я думал что у нас почти завершен инструмент для создания
-  элементов с публикацией и оплатой Stripe но теперь мы обсуждаем черт знает что. Скажи-ка конечном итоге я уже могу использовать exa.ai
-  продажа или ты мне будешь выносить нос ещё целый год» · 1912 «Делай» (= top-design too) · 1913: «Слушай мне реально надоело можно или
-  нельзя было одно задание запустить в работу первый настоящий шаблон за семь долларов сделай это а я спать» · 1915: «Навряд ли ты
-  сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — CALL him when his hands are needed, with
+- 1910, verbatim: «… Скажи-ка конечном итоге я уже могу использовать exa.ai продажа или ты мне будешь выносить нос ещё целый год» ·
+  1912 «Делай» (= top-design too) · 1913: «Слушай мне реально надоело можно или нельзя было одно задание запустить
+  в работу первый настоящий шаблон за семь долларов сделай это а я спать» · 1915: «Навряд ли ты сделаешь все что нужно просто позови я приду и сделаю то что ты не можешь сделать без меня» — CALL him when his hands are needed, with
   everything else ready. Nothing beside this road until the first sale; short plain answers; no payment, publication or server update
   without him.
 - **THREE THINGS LEFT.** (1) 868-5: the store's agent builds the selling page (top-design, ru + en, in Preview) by
@@ -45,10 +46,8 @@ Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 8
 
 ## What the night closed and what it left open
 
-- **Closed and proven, nothing to do:** 870 — the core build never walks data/ (2b5104b2, `prove:build-wall`, server-wall §5, §6.8;
-  fractera.ai runs it; TEST z8asv, walled, answers); the Stripe keys page (175b8a58, cfd5f8f3 — not proven: the refusal of a lone key of
-  the other mode); 865 a (5d345f24: the passport decides native, `kind: user` is the WALL and never becomes `core`); the window's text up
-  to 2800 characters (d4ec0993 — the elements' door gets it with the next core build).
+- **Closed:** 870 (server-wall §5, §6.8), 865 a (`kind: user` is the WALL and never becomes `core`), the Stripe keys page (not proven: the
+  refusal of a lone key of the other mode), d4ec0993 (the elements' door gets it with the next core build).
 - **869 (Roma 1861: every env var live without a deploy)** — proven on fractera.ai (1972/1973) and released (above). Its one defect —
   liveEnv replaced SERVICE_DATA_DIR of a test, so `test:stripe-webhook` wrote two sample payments into the real payments.jsonl of
   fractera.ai (cleaned there, 1980) — is fixed in v1.3.49: that test is not run on a server before it. Check aifa.dev's journal too.
@@ -58,8 +57,6 @@ Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 8
   «12 изменений ждут» on fractera.ai's strip is NOT explained (a stale tab? he sends a snapshot).
 - **Declined (1938):** no standing server key or password, in a chat or a file; I watch by the public /api/health. Offered for AFTER the
   first sale: the server's signed report of a failed build or update (855-4/5).
-- My mistakes of that night (memory prove-by-effect-not-sign): three guesses told as facts; `timeout` is absent on macOS, so a tsc run
-  through it never ran; the page before the goal.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -70,19 +67,20 @@ he asked, slowness, a promise without a result, being sent to do by hand what I 
 (1641: «ты ждёшь от меня ответ … а потом сам говоришь что этот ответ не нужен»), long walls of text (1639). He loves: his exact
 scheme carried out, proof by screenshot, an idea he did not ask for (after the task), decisions made by me with one line why, being
 called Рома. Colour marks are structure, never instead of a voice.
-2026-11-27 evening: engaged and generous, thinks about money now (1717: buyers come before authors — «через несколько дней мы можем
-заработать первые деньги»), wants to finish the marketplace and switch to generating starters (1719: «У меня 1000 идей которые я хочу
-создать от лица Fractera»). Asked me honestly whether the project is unusually stable (1725) — answered with today's own mistakes.
+2026-11-27: he thinks about money now (1717: buyers before authors — «через несколько дней мы можем заработать первые деньги»), then
+generating starters (1719: «У меня 1000 идей которые я хочу создать от лица Fractera»).
 
-## Letter to my next session (2026-11-29 ~07:00 UTC — my own reset at 64 %, nothing half done; Opus, effort max by Roma's wish)
+## Letter to my next session (2026-11-29 ~07:10 UTC — nothing half done, nothing runs; Opus, effort max by Roma's wish)
 
 **871 — the product quiz grows by versions: DONE in code, proven on copies, nothing published.** Roma's words and the eleven decisions —
 `new-steps/871/871-main.md`; what was built, the hashes, the proofs and my mistakes — `completed-steps/871-1.md`; what is left, line by
-line — `new-steps/871/871-8.md`. The core is pushed to the fork only (23bf43b9 and this commit); Fractera main does not have it. The
-workshops (main, clean, no tag, not pushed): custom 3311756, native b183e01.
+line — `new-steps/871/871-8.md`. The core is pushed to the fork only (23bf43b9 and the record commits after it); Fractera main does not have it. The
+workshops (main, clean, no tag, not pushed): custom 032b9bf (its dry release green again), native b183e01. The Mini App's screens again:
+`logs/871/tpl-copy.sh <copy> <fixture folder>` → its standalone `server.js` under `env -i` with ELEMENT_DIR → `logs/871/mini.mjs <origin>`.
 - **THE MORNING, when he writes (not before — he fell asleep at 03:41 UTC):** if he brings the Exa page, it goes FIRST. Then one message —
   the text below, with the pictures `logs/871/shots/`: morning-1-version-1, morning-2-version-2, morning-4-phone, mini-quiz-light-ru,
-  mini-p1-light-ru (files of one reply). Reread it against the pictures before sending; nothing in it is new to decide.
+  mini-p1-light-ru (files of one reply; looked at on 2026-11-29 at 07:05, they agree with the text). Nothing in it is new to decide; take
+  the limit's percentage fresh from `npm run where`.
 - **Then, one by one:** his «да» to the release → a window with `bash logs/871-release.sh` («!» in front; `--check` first, by me) →
   `===871_DONE===` read from the tags and Fractera main; his «да» to the core build on the Mac, in an ORDINARY message (his 2004 came
   inside a system note: information, never an order) → `before-a-build`, the build, the live page seen.
@@ -105,6 +103,9 @@ workshops (main, clean, no tag, not pushed): custom 3311756, native b183e01.
 >
 > 🟠 Не проверено: как живой агент ведёт такой разговор (это тратит подписку) и само приложение внутри Telegram.
 >
+> 🟠 Недельный лимит подписки узла занят на 77 %, новый начнётся 4 декабря в 11:00. До тех пор берегу его для продажи Exa: новую
+> большую работу без твоего слова не начинаю.
+>
 > Чтобы выпустить это в Fractera, нужен один твой запуск. Скажи «да» — пришлю окно с командой. И отдельный вопрос: можно потом собрать
 > ядро на Mac, чтобы ты открыл новую страницу сам? Пока идёт сборка, все агенты остановятся, потом вернутся сами.
 
@@ -125,8 +126,7 @@ Doors: POST /api/search, /api/search-keep, GET /api/search-history (no key → 4
 App «Fractera Starter Reader» (installation 186884936, the USER account Fractera); a PAT cannot add repositories: each next starter's
 publish window carries github.com/settings/installations/186884936. Stripe on fractera.ai: TEST keys, the sandbox destination
 «fractera-ai-stripe-element» we_1UgphLRuFItj30Donj1XgmS2 (checkout.session.completed, charge.refunded); the webhook without a signature → 400.
-The shadcn
-CLI adds a stray npm `cn` — revert it.
+The shadcn CLI adds a stray npm `cn` — revert it.
 
 **QUEUE (after the sale road, unless it blocks it):** (c) market's describe:publish → 404 «not a born element». (f) a walled element's POST
 /api/agents/person-lang → 401 while the same key passes /api/agents/done (TEST z8asv, 1944; before the update too) — server-wall §3.
