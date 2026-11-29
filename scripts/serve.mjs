@@ -480,6 +480,22 @@ async function status() {
 // сеть говорит, КАК ЕСТЬ, и расхождение между ними и есть отказ. Поэтому у
 // каждого элемента спрашивается его собственная дверь здоровья — та, которую он
 // назвал в паспорте, — и ответ печатается рядом с состоянием процесса.
+// ✗ 2026-11-29 (fractera.ai): the status printed the registry's pin v1.3.48 while Stripe's folder stood at v1.3.47 plus its own commits —
+// the agents looked for code that was not there. The version comes from the folder; the pin is named only where the two differ.
+// `.git` first: without it git would answer with the core's own tags. `safe.directory`: behind the wall the folder has another owner.
+function folderVersion(dir) {
+  if (!existsSync(path.join(dir, '.git'))) return null
+  const r = spawnSync('git', ['-c', `safe.directory=${dir}`, '-C', dir, 'describe', '--tags', '--always'], { encoding: 'utf8', windowsHide: true, timeout: 10_000 })
+  return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : null
+}
+const versionWords = (s) => {
+  const at = folderVersion(paths.entryDir(s))
+  if (!at) return `⚠ версию папки не прочитать (в реестре ${s.version})`
+  if (at === s.version) return at
+  // a born element lives on its own commits by design: the difference is its normal state, not a warning
+  return s.born ? `${at} (свой код, в реестре ${s.version})` : `⚠ в папке ${at}, в реестре ${s.version}`
+}
+
 async function reportServices(apps) {
   let registry
   try {
@@ -508,7 +524,7 @@ async function reportServices(apps) {
       continue
     }
 
-    const parts = [`${s.id} — ${s.version} — порт ${s.port ?? 'не назначен'}`]
+    const parts = [`${s.id} — ${versionWords(s)} — порт ${s.port ?? 'не назначен'}`]
     parts.push(`процесс: ${proc ? proc.pm2_env.status : 'не запущен'}`)
     parts.push(`сторож: ${watch ? watch.pm2_env.status : 'не запущен'}`)
 

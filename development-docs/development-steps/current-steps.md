@@ -127,8 +127,7 @@ installs the App, never a token (1815). (c) market's describe:publish → 404 «
 /api/agents/person-lang → 401 while the same key passes /api/agents/done (TEST z8asv, 1944; before the update too) — server-wall §3.
 (g) promised (1834/1835): a skill for a lost person (signs of confusion → «open the computer, I click via Chrome» + «send a screenshot
 here»), over help-in-browser and act-with-the-person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28 — its
-owner is not known here. (j) `serve:status` must show the version of the folder
-(`git describe`), not the registry's pin, and say it when they differ — promised to Roma and to fractera.ai's agent (1956). (i)
+owner is not known here. (j) DONE — `serve:status` prints the folder's version, the pin only where they differ (no build needed; root, vectors, config, graph differ on the Mac). (i)
 check:i18n has 44 old failures (it is not in prebuild).
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; $10 free every month. Memory doors:
