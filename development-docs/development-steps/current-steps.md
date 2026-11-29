@@ -59,7 +59,9 @@ sent by Roma cut in half; the rest sent 02:34 (69119bf3); its answer is awaited 
   GitHub repository — it must not be lost. The window silently cut my text at 600 characters (also e208db42 and 027f9be8: check what they lost):
   the bot got only point 1 and `git merge` (1963: it merges, on a conflict «v1.3.48's mechanics + its own consent and expiry» — its own
   rule); points 2–6 (both sides or abort, tests + prebuild, Stripe only, the probe, the way back) were sent whole in window 69119bf3 («Готово» 02:34) — TOO LATE for the first deploy: Stripe's new build is 02:33:43 (health 200,
-  webhook 400 at 02:36); whether its tests and prebuild ran before it, only the report says. Roma asked (1968, his snapshot: «12 изменений
+  webhook 400 at 02:36); the bot (1969, its words, unchecked): the second half is received; merge 50aa68e without conflicts, three
+  mechanics files = the tag's bytes, 5584685 inside, the build and 9 tests green, the patch checked for keys (14 KB, 6 files); now it does
+  points 3, 5, 6 (the probe is NOT done yet); the total and the patch come in the morning. Roma asked (1968, his snapshot: «12 изменений
   ждут», «идёт развёртывание элемента») «Ждем и сразу обновляем повторно?» — told NO (1968's answer): no server update before a89bb29e is
   in Fractera; Fractera main has not moved since 01:38, so the «12» is NOT explained (a stale tab? he reloads and sends a snapshot). Fixed:
   lib/node/person-asks.cjs refuses over 2800, never cuts; element agents' door gets it with the next core build. Sent by Roma 02:31 (NOT seen done — baseline from outside 02:31:
