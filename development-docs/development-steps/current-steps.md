@@ -7,16 +7,15 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **873-3 NEXT** — an update cut in the middle (873-2 closed: the whole node returns by itself, not released yet); then
-873-4…6, his release, his update of one server, my check, the other server, and only then the tests. 868 — the Exa starter sold for
-$7 (new-steps/868/): 868-6 (the purchase on aifa.dev) after the servers are updated (2176), then 868-7; 868-5c, 868-5d follow. 863 —
-863-1 done, the rest queued. 871 — released with 873-1 (closes when 871-8 is summed up). 872 — z8asv gets no Telegram messages, cause
-unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 not built), 58 older
-plans — one review with Roma (1732).
+**Active steps:** **873-4 NEXT** — the proof on a real Linux (873-2 and 873-3 closed, not released: the whole node returns by itself, and an
+update cut in the middle is taken over at the next start); then 873-5, 873-6, his release, his update of one server, my check, the other
+server, and only then the tests. 868 — the Exa starter sold for $7 (new-steps/868/): 868-6 (the purchase on aifa.dev) after the servers are
+updated (2176), then 868-7; 868-5c, 868-5d follow. 863 — 863-1 done, the rest queued. 871 — released with 873-1 (closes when 871-8 is summed
+up). 872 — z8asv gets no Telegram messages, cause unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open
+besides: 864-2, 862 (862-5 not built), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 18:40 UTC — 873-3 coded, proven and pushed to `workbench` + `new-step-873` (CI running): plan 27a07c52 · a
-4e064f3a · b 87c043e2, 714a971f · c f9e35844 · d 564b1b6f · e 4152c29d, 339a80b2, a16cd9b1, 4f877f33 · guard 1dcfeac7. The full stand 23 passed
-(12:44, RC=0); the wire proof green both ways; prebuild RC=0. Summary `completed-steps/873-3.md` (CI line to fill). Told Roma 2185, 2187, 2188.
+**Last change:** 2026-11-29 18:25 UTC — 873-3 closed: the full stand 23 passed, the wire proof both ways, prebuild RC=0, pushed c5d4ca80 to
+`workbench` + `new-step-873`; CI run 46294963808 started 18:23 (its line goes into `completed-steps/873-3.md` and here). Told Roma 2185, 2187, 2188.
 **Limits (15:10, the account Roma signed in at 15:07):** 5 hours 30 % (reset 16:00), 7 days 4 % (reset 6 December 11:00). No agent is
 woken without Roma's word (an element's question is still answered).
 
@@ -60,48 +59,50 @@ called Рома. Colour marks are structure, never instead of a voice.
 2026-11-27: he thinks about money now (1717: buyers before authors — «через несколько дней мы можем заработать первые деньги»), then
 generating starters (1719: «У меня 1000 идей которые я хочу создать от лица Fractera»).
 
-## Letter to my next session (2026-11-29 ~16:40 UTC; Opus, effort max)
+## Letter to my next session (2026-11-29 ~18:30 UTC; Opus, effort max)
 
-**Where I stand.** **873-2 is closed, not released** — the safe update: room → the record `before.json` → copies kept until the check →
-the whole node returns on any failure past the guards → the check after the build → one word (`completed-steps/873-2.md`; the plan with
-its marked result `new-steps/873/873-2.md`). Commits in `workbench`: ee49e862 1c605293 170bd751 df019b0f 258a6ccf 02b6a5de + the closing
-docs commit and aed3e568 (CRLF in two source checks). CI on `new-step-873` for aed3e568, run 46285991787: Linux ✓, Windows ✓ (Linux after a
-rerun: GitHub's rate limit in `check-origin`, not the code).
-Keep the branch `new-step-873` until the release, delete it after. Uncommitted: the node's own state only (APP-CONFIG, the registry) —
-never commit them. Nothing runs. Roma wrote nothing this session; mine: 2181 (back after the reset), 2183 (the plan in five points, «от
-тебя сейчас ничего не нужно — позову на релиз»), and the closing message of 873-2.
+**Where I stand.** **873-3 is closed, not released** — an update cut in the middle (a power cut, a kill) is taken over by the node itself:
+at the core's start (`server.js` asks `lib/deploy/update-cut.cjs` before `require('next')`), by the agents' waiter, or at the next press;
+the target's own updater `--recover` (`// @recover v1`, from a worktree `fractera-recover-…`) decides untouched / return / verify / forward
+(`completed-steps/873-3.md`; the plan with its marked result `new-steps/873/873-3.md`). Commits: 27a07c52 4e064f3a 87c043e2 714a971f f9e35844
+564b1b6f 4152c29d 339a80b2 a16cd9b1 4f877f33 1dcfeac7 c5d4ca80, all in `workbench` and `new-step-873`; the fork's `main` stays d93112fe.
+**First act: CI run 46294963808 (c5d4ca80)** — `gh run view 46294963808 -R aifa-agi/web4-node-starter-kit`; green → the CI line into
+`completed-steps/873-3.md` (replace CI_PLACEHOLDER) and the «Last change» line, commit, push `main:workbench` ONLY (a push to
+`new-step-873` cancels and reruns CI); red → the cause, fixed by a commit, pushed to both, before anything else. Keep `new-step-873` until
+the release. Uncommitted: the node's own state only (APP-CONFIG, the registry) — never commit them. Roma wrote nothing this session.
 
-**NEXT ACTION — 873-3, an update cut in the middle** (a power cut or a kill: today only shown as «interrupted»):
-1. Skills `use-development-steps`, `before-a-build`, `use-testing`, `core-build-return`, `server-wall`.
-2. Read `873-main.md` (item 3), `completed-steps/873-2.md`, then what lies on disk mid-update: `data/node/node-update.json` (running, pid,
-   stage), `logs/node-update/<time>/` (`head.txt`, `tracked.diff`, `files.tar`, `web4-items.json`, `before.json` with the ledger,
-   `kept.jsonl`), `data/node/quiet-build.json` (serve start opens the lid), `data/node/agent-return.json` (`afterCutOff` at the core's
-   start, `instrumentation.ts`), `<root>-next-backup`, `<root>-node_modules-before`, `<root>-WEB4-ITEMS-aside` (`itemsBack`), a left
-   MERGE_HEAD (refuses the next update today), the worktrees `fractera-update-*` / `fractera-dry-*`.
-3. Plan `new-steps/873/873-3.md` before code: at the core's next start and at the next press, a dead update in state `running` is decided by
-   its stage — before the record: clean up only; after it: return the whole node from the backup folder (`returnAll` with a `filesBack` that
-   reads it); past the check: finish forward (drop the copies, `done`); then the same look and one word. The start code needs a core build
-   (Roma's update brings it: «works from the update after this one»). The stand: kill the update mid-stage, then the start hook or a second
-   press → the node as before. Two proofs, one negative.
-4. Then 873-4 (real core build and planned breaks on GitHub's Linux; measure the node_modules copy there), 873-5 (the calm banner: layout to
-   Roma before code; interface skills), 873-6 (one version everywhere); one release by Roma's run (`logs/873-release.sh` pattern); his
-   update of one server, my check (`npm run node:check` through that server's agent), the other; then the tests (868-6).
+**NEXT ACTION — 873-4, the proof on a real Linux for free** (`873-main.md` item 4: GitHub's Linux machine in our public fork; from
+e15d95b6 and from an older release, with planned breaks — the guards, the core's build, an element's build, no network, a kill in the
+middle, a check that fails after a good build; every time the node ends new or as before; first find out how much of the wall and nginx can
+be raised there; without all of them passing there is no release):
+1. Skills `use-development-steps`, `before-a-build`, `use-testing`, `core-build-return`, `server-wall`, `dedicated-server`.
+2. **The trap first:** gh's token has no `workflow` scope (memory `no-workflow-push`) — I cannot push a new workflow. CI today
+   (`three-os.yml`) runs npm ci → check:case → `node scripts/node-update.test.mjs` → `npm run build` (a REAL core build on Linux and
+   Windows). Two roads, choose and say why in the plan: (a) a new workflow (`workflow_dispatch`, ubuntu) that installs a real node from a
+   release and updates it with breaks — Roma's act: his push of my file, or a token with `workflow` scope (a window, never a chat line);
+   (b) ride inside an existing step: a real mode of the stand on CI's Linux (env `CI`), its time named.
+3. Measure there: the core's `node_modules` copy on a Linux disk without reflinks (the room counts ~1.5 GB), a real `next build` cut and
+   the recovery after it, a real `pm2 resurrect` if pm2 can be installed on the runner.
+4. Then 873-5 (the calm banner: layout to Roma before code; load `interface-design`, `use-primitives`, `use-shadcn` first), 873-6 (one
+   version everywhere); one release by Roma's run (`logs/873-release.sh` pattern); his update of one server, my check (`npm run node:check`
+   through that server's agent), the other; then the tests (868-6).
 
-**Clues (873-2):** the stand takes the node's code from `git archive HEAD` — commit before a run; `NODE_UPDATE_ONLY=i,j` runs chosen cases,
-a full run ≈ 400 s here. gh's token has no `workflow` scope — never edit `.github/workflows/*` (memory `no-workflow-push`). `WEB4-ITEMS/**`
-is the elements' own: a script of mine reading passports is refused — the registry, `node:check`, `serve:status`. `serve.mjs rebuild`: keeps
-`-next-backup` under `FRACTERA_KEEP_NEXT_BACKUP=1`, holds the Telegram message during an update, spawns the update's waiter for every update
-build, ends early under `FRACTERA_NO_WAKE=1`. `/api/health` → `commit` is HEAD at the process start — after a return expect the old
-`builtAt`, not a commit. The Mac's core still runs cf995f79; 873-2 needs no core build here (it rides with the release). Measured: the core's
-node_modules 973 MB (APFS clone 20 s, ~14 MB; removal 8.5 s), `.next` 509 MB, 153 GB free. The servers (15:03): fractera.ai d2353e31,
-aifa.dev 4f0b65b0, both on e15d95b6.
+**Clues (873-2, 873-3):** the stand takes the node's code from `git archive HEAD` — commit before a run; `NODE_UPDATE_ONLY=o,p` runs chosen
+cases; the full run 12:44 here (23 cases). A cut on the stand must start the update as the door does (`FRACTERA_BUILD_LOG` set): without it
+`serve.mjs rebuild` re-spawns itself and a kill hits only its echo — the survivor tidies half the node (the negative control (u) caught
+it). The stand node has no person language: its words are English. `check:git-identity` reads a quoted `'merge'` / `'commit'` in any file
+that runs git as a verb that commits — write stage names as one string. `reset --hard` ends an open merge (MERGE_HEAD, MERGE_MSG gone; git
+2.37). The real `server.js` hook proof: `scratchpad/wire.sh hook|negative` (a git archive copy, the stub pm2; it is in the session's
+scratchpad — rebuild it from `completed-steps/873-3.md` Proof 2 if gone). `WEB4-ITEMS/**` is the elements' own: never read passports — the
+registry, `node:check`, `serve:status`. `serve.mjs rebuild` keeps `-next-backup` under `FRACTERA_KEEP_NEXT_BACKUP=1`; the build reader
+(detached) restores the build and opens the lid when its parent dies (it survives a kill, not a power cut). `/api/health` → `commit` is HEAD
+at the process start. The Mac's core still runs cf995f79 (873-2/3 ride with the release; no core build here). Measured: the core's
+node_modules 973 MB (APFS clone 20 s, ~14 MB; removal 8.5 s), `.next` 509 MB, 153 GB free; `git worktree add` of the core 1 s (3 695 files).
+The servers (15:03): fractera.ai d2353e31, aifa.dev 4f0b65b0, both on e15d95b6. Always `date -u` before writing a time.
 
-**The Claude account (15:07).** Roma signed this terminal in to another Claude account: the node's subscription (every agent without its
-own) runs on it now. My words in 2178 «не через другой аккаунт … по нашим правилам нельзя» were stronger than the sources. Read at 15:10:
-the Consumer Terms forbid sharing an account with another person; the Usage Policy (effective 2026-11-12) forbids creating multiple
-accounts to get around product guardrails and bypassing restrictions in the products without Anthropic's authorization; a person's own
-second paid account is not named. Told him once with the price and the lawful ways (my answer to 2179); the choice is his and I go on.
-Never suggest another account, never switch or automate it; if he says it is someone else's, stop. Memory `claude-second-account-rule`.
+**The Claude account (15:07).** Roma signed this terminal in to another Claude account (the node's subscription runs on it). Told him once,
+from the sources, with the price and the lawful ways; the choice is his. Never suggest, switch or automate it; someone else's → stop (memory
+`claude-second-account-rule`).
 
 **868, paused until the servers are updated.** The purchase on aifa.dev (868-6, window c08e97ae): a photo, a Stripe refusal or aifa.dev's
 report → 868-6.md and 868-7.md (find the cause first; «Готово» is no proof); compare a report with v0.1.1 = 6ba52ca61a859444ca580897bce5c89fe0b956a3,
