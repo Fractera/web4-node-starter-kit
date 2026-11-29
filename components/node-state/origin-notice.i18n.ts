@@ -75,7 +75,7 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
     preflightStop: "A trial merge stops on files changed both here and in Fractera: {files}. The update would be refused; the node is untouched.",
     preflightRefused: "The update check is put off: {reason}. The node is untouched.",
     preflightUnknown: "Could not check in advance whether the update will pass.",
-    stages: { check: "check", fetch: "taking the fork", preflight: "trial merge", backup: "backup", local: "local changes", merge: "merge", registry: "registry", deps: "dependencies", guards: "build guards", elements: "elements", core: "core build", skills: "skills base" },
+    stages: { check: "check", fetch: "taking the fork", preflight: "trial merge", room: "room on the disk", backup: "backup", local: "local changes", merge: "merge", registry: "registry", migrate: "migrations", deps: "dependencies", guards: "build guards", elements: "elements", core: "core build", verify: "check after the build", after: "after the check", skills: "skills base", cleanup: "removing the copies", recover: "the return after a cut" },
   },
   ru: {
     forkBehind: "В оригинале Fractera {n} новых изменений, которых пока нет в вашем форке. Нажмите «Синхронизировать форк», на GitHub — «Sync fork», затем здесь «Проверить снова». Всё продолжает работать как есть.",
@@ -106,7 +106,7 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
     preflightStop: "Пробное слияние останавливается на файлах, изменённых и здесь, и в Fractera: {files}. Обновление было бы отклонено; узел не тронут.",
     preflightRefused: "Проверка обновления отложена: {reason}. Узел не тронут.",
     preflightUnknown: "Заранее проверить, пройдёт ли обновление, не удалось.",
-    stages: { check: "проверка", fetch: "забираю форк", preflight: "пробное слияние", backup: "копия несохранённого", local: "разбор несохранённого", merge: "слияние", registry: "реестр", deps: "зависимости", guards: "сторожа сборки", elements: "элементы", core: "сборка ядра", skills: "база навыков" },
+    stages: { check: "проверка", fetch: "забираю форк", preflight: "пробное слияние", room: "место на диске", backup: "копия несохранённого", local: "разбор несохранённого", merge: "слияние", registry: "реестр", migrate: "переходы версии", deps: "зависимости", guards: "сторожа сборки", elements: "элементы", core: "сборка ядра", verify: "проверка после сборки", after: "после проверки", skills: "база навыков", cleanup: "уборка копий", recover: "возврат после обрыва" },
   },
 }
 
