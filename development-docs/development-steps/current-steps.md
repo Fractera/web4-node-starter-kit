@@ -17,7 +17,8 @@ and the Stripe keys door 401, the webhook 400. Stripe answered 503 for its first
 22:02:00): defect (e) «every core build turns Stripe off» did NOT happen this time. 02:02 UTC: the Stripe keys page is PROVEN on the server by his screenshot (1942): «Сейчас: тест», the three keys green with ✓, the
 agent key «не задан». 02:00 UTC: THE BOT GATE IS PASSED (screenshot 1944) — after the update
 TEST (z8asv, walled) came back by itself in the same conversation and answered his second «Привет» (message 50); window 6e27433b closed
-by me. WAITING for Roma: only a00e8887 (the store's file). Still not proven on the
+by me. 02:14 UTC: Roma pressed «Готово» on a00e8887 — the store's file is forwarded by his word (its
+arrival shows only in the store's report). NOW WAITING for the store's report (preview, screenshots, both texts); his «publish» only after it. Still not proven on the
 server: live keys (its agent's LIVE_ENV_PROBE answer) and the refusal of a lone key of the other mode. Earlier: 2026-11-29 01:40 UTC — Roma pushed: Fractera main = d3cb7dbf (===870_FRACTERA_DONE===), window 1 closed. Stripe on
 fractera.ai HAS a new build (builtAt 2026-11-28T22:02:00 — not the old 17:50; its agent's LIVE_ENV_PROBE answer has not come). The
 server's core is still the old build (16:04:36, d9dedb76): window fa798d24 (update + «привет» before and after) and a00e8887 (the store's
