@@ -43,6 +43,12 @@ core build on the Mac tonight, only when everything is green — no answer or «
 обновляется» = a branch may be simpler in an early version and grow to its final answer (Оплата: v1 бесплатное → v3 тестовой картой → v5
 настоящей) — no answer = built so.
 
+**2004 (03:40), came in the middle of a turn through the channel — taken as information about what he wants, not as an order** (the
+system's rule for such messages): «Во первому вопросу да по второму нужно искать более широкие решения. Правильный возможно не нужно
+разбирать на более маленькие кусочки. Может быть на первом варианте вообще платить не надо, то есть бесплатно. А может быть и в другом
+срезе это просто может работать для создания статических страниц в поисковом трафике». What it changes: D4 and D11 below. What it does NOT
+start: the core build — the live core waits for his word in an ordinary message; the page is proven on a separate build.
+
 ## 2. The request as understood
 
 The quiz today plans the FINAL product (the tree) and, apart from it, a list of stages. Roma's second phase: the final tree is cut into
@@ -74,8 +80,10 @@ what each must prove. A huge tree must not be handed to the model whole. The pan
   commands and `quiz.json` → `version` stay: no migration.
 - **D3. One tree; a version's tree is COMPUTED, never copied.** A correction made once is in every later tree at the same moment —
   exactly Roma's «внести корректировки во все следующие деревья».
-- **D4. A branch may be simpler in an early version and grow** (`grows`: Оплата — v1 бесплатное → v3 тестовой картой → v5 настоящей). An
-  early tree is not only a part of the big one. Asked of Roma (2003).
+- **D4. A version is a WIDE SLICE of the product with a use of its own** — not small pieces of one branch (2004). A branch is in a
+  version whole or not at all: «no payment, everything is free», never «payment, part one». A simpler first form (`grows`) exists for
+  the rare case when a version cannot work without the branch; many of them are named as a sign of a narrow cut. What a version does
+  without — its absent modules — is computed and shown: «Пока без: …».
 - **D5. The graph lives in the same file:** a stable `key` on a branch something points at (place numbers shift, keys do not) and the edges
   `needs`. No graph database: the quiz stays in git, offline, with its history, nothing to keep in sync; what was missing is the rule
   «a branch never appears before what it needs», and that is code, not a search.
@@ -89,8 +97,10 @@ what each must prove. A huge tree must not be handed to the model whole. The pan
   the Mini App always show the whole tree.
 - **D10. Nothing old turns red:** a quiz without a tree, without versions or already being built stays green; the new refusal («cut the
   tree into versions before the first step») works only for a tree of 10+ branches with no version done yet.
-- **D11. Which first version?** The one that proves the riskiest assumption end to end. The owner's order of 2026-10-22 (static pages →
-  sign-in → a small editing interface → one ability at a time) stays the default for a product whose first proof is being found and read.
+- **D11. The second phase opens with two or three slices of DIFFERENT kinds**, never with one ladder (2004: «более широкие решения»):
+  for a store — static pages people find in search · a free hand-out with no money at all · an adviser in a chat. Each says whom it
+  serves by itself, what it proves, what it does without and how big it is; the person picks the first, the others become later
+  versions or «не сейчас». The static-pages-first order of 2026-10-22 is one of these slices — the first when being found is the risk.
 
 ## 5. Known limits — what must not break
 
