@@ -94,7 +94,7 @@ function mirrors() {
     const tag = (name, change) => {
       sh(`git -C ${q(ROOT_WORK)} checkout -q --detach v3.0.70`)
       change(ROOT_WORK)
-      sh(`git -C ${q(ROOT_WORK)} add -A && git ${ID.join(' ')} -C ${q(ROOT_WORK)} commit -qm ${q(`proof 873-4: ${name}`)} && git -C ${q(ROOT_WORK)} tag ${name}`)
+      sh(`git -C ${q(ROOT_WORK)} add -A && git ${ID.map(q).join(' ')} -C ${q(ROOT_WORK)} commit -qm ${q(`proof 873-4: ${name}`)} && git -C ${q(ROOT_WORK)} tag ${name}`)
     }
     tag('v3.0.71', (w) => { mkdirSync(join(w, 'app', 'api', 'proof-873'), { recursive: true }); writeFileSync(join(w, 'app', 'api', 'proof-873', 'route.ts'), DOOR_BROKEN) })
     tag('v3.0.72', (w) => writeFileSync(join(w, 'app', 'api', 'health', 'route.ts'), HEALTH_503))
@@ -310,7 +310,7 @@ async function settled(limitMin = 30) {
 const edit = (file, from, to) => { const p = join(WORK, file); const s = readFileSync(p, 'utf8'); if (s.split(from).length !== 2) throw new Error(`${file}: «${from}» must occur once`); writeFileSync(p, s.replace(from, to)) }
 function target(name, change, from = TARGET) {
   sh(`git -C ${q(WORK)} checkout -q --detach ${from} && git -C ${q(WORK)} clean -qfdx`)
-  if (change) { change(); sh(`git -C ${q(WORK)} add -A && git ${ID.join(' ')} -C ${q(WORK)} commit -qm ${q(`proof 873-4: ${name}`)}`) }
+  if (change) { change(); sh(`git -C ${q(WORK)} add -A && git ${ID.map(q).join(' ')} -C ${q(WORK)} commit -qm ${q(`proof 873-4: ${name}`)}`) }
   const c = out(`git -C ${q(WORK)} rev-parse HEAD`)
   sh(`git -C ${q(WORK)} push -qf mirror HEAD:refs/heads/main`)
   say(`  target ${c.slice(0, 8)} — ${name}`)
