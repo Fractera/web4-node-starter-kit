@@ -11,10 +11,9 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 871 — the quiz by versions: done in code and proven on copies, **871-8 waits for Roma** (its run sheet: new-steps/871/871-8.md).
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~07:08 UTC — after the reset: the morning report reread against its five pictures (every number agrees), one
-wrong line of the Mini App corrected and shot again (custom 032b9bf). Nothing runs; **everything waits for Roma — the letter below.**
-**The node's weekly limit: 77 % used at 07:03 UTC, the new one starts on 4 December at 11:00** (5 hours: 23 → 28 % in six minutes of one
-session on Opus max). Until then it is kept for the Exa sale: no new large work and no agent woken without Roma's word.
+**Last change:** 2026-11-29 ~10:50 UTC — the core is BUILT on the Mac (cf995f79, builtAt 2026-11-29T10:40:16Z); the live quiz page seen.
+**The node's weekly limit: 78 % at 10:25 UTC, the new one starts on 4 December at 11:00**: kept for the Exa sale, no new large work and
+no agent woken without Roma's word.
 
 **The cut of 2026-11-29 09:32 UTC:** the Mac lost power (`pmset -g log`: «Battery disconnected»; at 10:17 the battery was 3 %, charging).
 The node came back at 09:34; the core still runs the build of 28 November 21:22 — /api/health's `commit` is the checkout, not the build.
@@ -26,25 +25,23 @@ Nothing was lost: HEAD = fork = 42ff4a6e, both workshops clean. Two defects, NOT
 
 **Roma is awake (2009, 10:24 UTC):** «…хочу обе посмотреть мы должны были подтвердить что можно начать тестирование сервера aifa вместе
 с его реальным элементом для Web поиска за семь долларов … было дано задание создать первоклассный landing Page, проверь. И второй
-задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent (the quiz with its five pictures): do NOT send the letter's
-text again. WAITING: (1) his «да, собирай» to the core build on the Mac (`before-a-build`); (2) the window a4dd22ef — he forwards
-`outbox/for-fractera-ai-exa-page-status.md` and brings the answer. Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
+задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent. WAITING: the answer of the bot of fractera.ai — he
+forwarded `outbox/for-fractera-ai-exa-page-status.md` (2020); the window a4dd22ef stays open until he brings it. Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
 market.fractera.ai: that is the client) runs the build of 28 November 17:27:55, no Exa in its sitemap, llms.txt, /ru, /en; the signed
 search says «пока нет». aifa.dev is NOT ready for the test. **The order I proposed:** the 871 release AFTER the test purchase — an update
 of aifa.dev takes all of Fractera main, the quiz with it. This replaces the order in the letter and in 871-8.
 
-**THE CORE BUILD ON THE MAC — started at ~10:40 UTC by Roma's word (2020, 10:34 UTC, an ordinary message):** «Итак файл я переслал и то
-что касается Quiz запускай это. Поясни пожалуйста новые кастомные и новые нативные элементы получат Quiz? Текущий проект по маркетплейс
+**The core build (Roma 2020, 10:34 UTC: «Итак файл я переслал и то что касается Quiz запускай это … Текущий проект по маркетплейс
 останется за рамками квиз потому что он единственный исключение так как создается непосредственно для Fractera и состоит из двух
-частей?» It is his «да» to the build only: NOT to the release, a server or Fractera. Weighed (`before-a-build`): this Mac only, the panel
-by localhost and by architect.throughsongs.com; riders d4ec0993, a89bb29e, 8bdb9884, 869's parts; on this HEAD prebuild RC=0, tsc RC=0;
-the battery 25 %, charging. Started by `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, its log is logs/core-build.log.
-- **After it:** `serve:status`; builtAt of /api/health is NEW (before: 2026-11-28T21:22:45Z); the LIVE page /ru/market/product-design/quiz
-  by `npm run eyes` at 1440 and 390: «Как растёт продукт» and its four stages 0–3 (no versions in its branches), console clean; the
-  sign-in and the panel answer; switched-off elements are still off. Then one report to Roma with the screenshot.
-- **The marketplace (answered to him; he may object):** its two parts are the exception: the client `market` keeps its stages 0–3, the
-  store its tree of 201 branches, nobody cuts them into versions. TO DO after the build: take part 2 (both `market` rollouts) out of
-  `logs/871-release.sh`, run `--check`, note it in 871-8. The core's page has no exception by an id (§3): it shows the old stages.
+частей?»)** — his «да» to the build only, NOT to the release, a server or Fractera. DONE: the live page /ru/market/product-design/quiz at
+1440 and 390 (`logs/871/shots/live-*.png`) shows «Как растёт продукт» and the client's stages 0–3 (its quiz has no tree), console clean;
+architect.throughsongs.com, throughsongs.com and the sign-in answer; cache and Stripe are still off. Not seen live: a tree cut into
+versions (no quiz here has one), the Pult, a native element's app.
+- **The marketplace is the exception** (told to him in 2021, he may object): the client `market` is OUT of `logs/871-release.sh`
+  (`--check` green; the old copy is `logs/871-release.before-market.sh`); neither the client's nor the store's quiz is cut into versions.
+- **Found, not from 871, queued:** «Скачать PDF» took 91 s. Chrome 150 prints even a one-line page in 3.2 s and never exits, so the door
+  waits out its 90 s timeout (`app/api/node/product-quiz/pdf/route.ts`): end it once the file is whole. It rides in the next core build.
+- **The release of 871:** after the test purchase, on his separate «да»; it is not asked yet.
 
 ## The night of 29 November
 
@@ -100,46 +97,18 @@ called Рома. Colour marks are structure, never instead of a voice.
 2026-11-27: he thinks about money now (1717: buyers before authors — «через несколько дней мы можем заработать первые деньги»), then
 generating starters (1719: «У меня 1000 идей которые я хочу создать от лица Fractera»).
 
-## Letter to my next session (2026-11-29 ~07:10 UTC — nothing half done, nothing runs; Opus, effort max by Roma's wish)
+## Letter to my next session (2026-11-29 ~10:50 UTC — nothing half done, nothing runs; Opus, effort max by Roma's wish)
 
 **871 — the product quiz grows by versions: DONE in code, proven on copies, nothing published.** Roma's words and the eleven decisions —
 `new-steps/871/871-main.md`; what was built, the hashes, the proofs and my mistakes — `completed-steps/871-1.md`; what is left, line by
 line — `new-steps/871/871-8.md`. The core is pushed to the fork only (23bf43b9 and the record commits after it); Fractera main does not have it. The
 workshops (main, clean, no tag, not pushed): custom 032b9bf (its dry release green again), native b183e01. The Mini App's screens again:
 `logs/871/tpl-copy.sh <copy> <fixture folder>` → its standalone `server.js` under `env -i` with ELEMENT_DIR → `logs/871/mini.mjs <origin>`.
-- **THE MORNING, when he writes (not before — he fell asleep at 03:41 UTC):** if he brings the Exa page, it goes FIRST. Then one message —
-  the text below, with the pictures `logs/871/shots/`: morning-1-version-1, morning-2-version-2, morning-4-phone, mini-quiz-light-ru,
-  mini-p1-light-ru (files of one reply; looked at on 2026-11-29 at 07:05, they agree with the text). Nothing in it is new to decide; take
-  the limit's percentage fresh from `npm run where`.
-- **Then, one by one:** his «да» to the release → a window with `bash logs/871-release.sh` («!» in front; `--check` first, by me) →
-  `===871_DONE===` read from the tags and Fractera main; his «да» to the core build on the Mac, in an ORDINARY message (his 2004 came
-  inside a system note: information, never an order) → `before-a-build`, the build, the live page seen.
+- **Sent:** the report with its pictures (2012–2017). **The release, after the test purchase:** his «да» → `--check` by me → a window with
+  `bash logs/871-release.sh` («!» in front) → `===871_DONE===` read from the tags and Fractera main.
 - **NOT without him:** a publication, a payment, a server update, a push to Fractera, a release, a live agent run of the new quiz.
 
-> Рома, доброе утро ☕️ Квиз по версиям готов. Живой узел, серверы и Fractera я не трогал: проверял на отдельных копиях.
->
-> 🟢 Как это работает. Дерево одно, а версий много. Агент предлагает две-три маленькие первые версии разного вида, например страницы для
-> поиска или бесплатно до конца без денег, и ты выбираешь одну. У каждой ветки есть номер и версия. Ты пробуешь готовую версию, и твои
-> ответы исправляют все следующие, до окончательного плана. Дерево работающей версии больше не меняется.
->
-> 🟢 Пример на дереве твоего магазина (201 ветка). Это пример, решать тебе: v1 «Витрина для поиска» — 19 веток, v2 «Бесплатно до
-> конца» — 50, v3 «Советчик» — 99, первая оплата только в v4, весь план — v6. Ответы «проверки» в примере придуманы мной.
->
-> 🟢 Граф. Ветка помнит, без чего не работает, и поставить её раньше нельзя. Отдельная база для этого не нужна. Файл целиком агент больше
-> не читает: на одну версию у него уходит в 7–38 раз меньше текста. Это оценка: ответов твоего магазина на этом компьютере нет, вместо
-> них я взял среднюю длину.
->
-> 🟢 Где это видно: страница квиза, приложение в Telegram, PDF и Пульт. Снимки ниже.
->
-> 🟠 Не проверено: как живой агент ведёт такой разговор (это тратит подписку) и само приложение внутри Telegram.
->
-> 🟠 Недельный лимит подписки узла занят на 77 %, новый начнётся 4 декабря в 11:00. До тех пор берегу его для продажи Exa: новую
-> большую работу без твоего слова не начинаю.
->
-> Чтобы выпустить это в Fractera, нужен один твой запуск. Скажи «да» — пришлю окно с командой. И отдельный вопрос: можно потом собрать
-> ядро на Mac, чтобы ты открыл новую страницу сам? Пока идёт сборка, все агенты остановятся, потом вернутся сами.
-
-**WHO WAITS:** Roma, Telegram 90413601, ru — asleep since 03:41 UTC («Чао»); warm, generous, loses the thread in long reports (1982: «Я
+**WHO WAITS:** Roma, Telegram 90413601, ru; warm, generous, loses the thread in long reports (1982: «Я
 потерялся в твоих записях»): five lines first. He likes to be called with everything ready. His act = a window (`npm run ask-person`,
 `--copy` up to 2800 characters, `--href`; `-- list | drop | done <id>`; never `--help`: it makes a window). Writes to Fractera's GitHub
 — a window with a `logs/*.sh` script, «!» in front: my own push is refused by Claude Code's classifier (the fork `origin` is mine to
