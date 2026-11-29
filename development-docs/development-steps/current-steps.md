@@ -78,16 +78,17 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 куда нажимать» = the face is accepted (868-5a done), the window of 868-5b is prepared, its press is his own act; his snapshot shows the
 Stripe SANDBOX dashboard (the right place). The field is on dashboard.stripe.com/settings/public (Stripe's API reference and its Checkout
 policies page, read 29 November); the new window asks for a photo of it.
-His second photo (2070): the sandbox page settings/business-details, «Your business information is incomplete», no terms field on it.
-Stripe's «Sandbox settings» page: a sandbox has its own Public details. «Add business information» is never pressed for this check. The
-new window opens the same sandbox address with /settings/public at its end (the address is my inference, not documented).
+**Roma 2080 (11:59), verbatim:** «Это тесто аккаунт и я не думаю что мне понадобится эти данные пока не буду их заполнять потому что
+когда пройдём тестирование я переключусь на другой аккаунт где у меня находится реальные записи где и где реальная работа работа» =
+nothing is filled in the test Stripe, its window is dropped, never asked again before the test purchase. The terms URL of the sandbox
+stays UNKNOWN (868-6, line 3).
 **868-5b: v0.1.1 is PUBLISHED by Roma (~11:57 UTC):** main and v0.1.1^{} = 6ba52ca on GitHub, private, anonymous 404 (checked by me).
 CI run 46259733836: success on Linux and Windows. `data/main-agent/outbox/for-fractera-ai-exa-v0.1.1.md` (freeze, validation, what the
 card opens, hosting the page, search engines; read-only beside the freeze) goes to Roma with a window to forward it. Its answers
 decide 868-5c and the address; the catalogue entry at $7.00 comes only after his separate «да».
 **WAITING FROM ROMA:** (0) the v0.1.1 file forwarded and its answer; (1) the answer of fractera.ai's bot to the stop of
 the landing: the window 67cb82a2 was closed at 11:46, the answer has not come (what the store's card opens, WebView or not, z8asv);
-(2) a photo of the terms URL in Stripe (868-6, line 3), still UNKNOWN, never taken as «есть»; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+(3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
