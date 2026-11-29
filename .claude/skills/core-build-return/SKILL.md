@@ -17,6 +17,12 @@ back, who did not (memory) and which work sessions were stopped. The end is any 
 again and the line names the cause; a build CUT OFF (its process died, the lid stayed shut) — the core's next start sees the dead builder
 and returns everyone with «the build was cut off». An agent that was asleep stays asleep.
 
+A NODE UPDATE cut in the middle (a power cut, a kill — step 873-3) is taken over by the node itself, never by you: at the core's next start
+(`server.js`, before Next reads its build), by the agents' waiter, or at the next press, the update's own version returns the whole node
+to its record — or finishes it when its check had passed — and says so in one message; its waiter brings the agents back. You wake with
+the update's last word like after any update: read `logs/node-update.log` (the recovery's lines follow the cut run's), never start a
+second recovery by hand while the state says `recover`.
+
 An element that says «done» while the build runs does not wake you — the closed lid would kill that session, and it is not on the
 return list. Its words wait in `data/node/held-for-main.json` and come to you after the build, good or failed, together with the
 work sessions it cut — even if you were asleep before it (step 696): the node wakes you with them; do what each line asks, then
