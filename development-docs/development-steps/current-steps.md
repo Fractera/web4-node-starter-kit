@@ -77,6 +77,11 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**C RESULT (run 46311916107, on 9073836f, 22:30): 2 of 3** — install from 948b0f8a 18.5 min (9 of 9 elements, market not born yet);
+C2 core build fails after 9 natives moved and market arrived → as before ✓ (15 min); C3 good update → «The node is updated to Fractera
+1.3.0: 469 changes … 10 elements answer» ✓ (12.7 min); C1 no network from «elements» → returned at «elements», ✗ only by the same
+system-part restore. **C rerun run 46318303986 on a76c0a12** (= ed6c3e00 + one state document). Told Roma 2208 (he asked 2207 «Процесс
+идёт или нет?», also in the terminal).
 **A RESULT (run 46311212006, on e37b7801, 22:18): 6 of 7** — install 18.1 min; A2 core build ✓, A3 second press ✓, A4 root health 503 →
 «verify» ✓ (15.1 min), A5 walled element's build ✓, A6 good update → new, root at v3.0.73 behind the wall ✓, A7 negative (d93112fe's
 updater leaves the node new-and-broken) ✓; A1 ✗ only by the same system-part restore (the update-stopped wake started a bridged session).
