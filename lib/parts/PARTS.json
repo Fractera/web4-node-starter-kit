@@ -675,7 +675,7 @@
         "en": "Product quiz",
         "ru": "Опрос продукта"
       },
-      "version": "1.5.0",
+      "version": "1.5.1",
       "parts": [
         {
           "id": "tool-block-task",
@@ -742,7 +742,7 @@
         "lib/web4-items/product-quiz-pdf",
         "lib/web4-items/quiz-plan"
       ],
-      "bodyHash": "f169caf6240d0cd1"
+      "bodyHash": "826673ab6c004a55"
     },
     {
       "id": "remote-settings",
