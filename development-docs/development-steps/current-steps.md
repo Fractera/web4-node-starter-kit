@@ -10,12 +10,17 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 **Active steps:** 871 (the quiz by versions, tonight) and 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 03:45 UTC — **STEP 871: the quiz grows by versions** — the plan (eight substeps, eleven decisions) is in
-new-steps/871/871-main.md (6fc585dd), approved by me on Roma's behalf (2000: «Начинай и помни что меня ты не найдешь , действий от моего
-лица …»). NOW: 871-1 (lib/web4-items/quiz-plan.mjs). Two questions asked before his sleep (my 2003): one core build on the Mac tonight —
-**only on his «да»**; a branch may be simpler in early versions (no answer = built so). Not without him: a publication, a payment, a
-server update, a push to Fractera. The Exa page, when it comes, goes first. The release of 869 is out (Fractera e15d95b6); the six natives
-run it on the Mac (deployed 03:20–03:28).
+**Last change:** 2026-11-29 04:20 UTC — **STEP 871: the quiz grows by versions** — plan and decisions: new-steps/871/871-main.md (6fc585dd,
+6d064dba), approved by me on Roma's behalf (2000: «Начинай и помни что меня ты не найдешь , действий от моего лица …»). DONE: 871-1 (core
+10a2da8f: lib/web4-items/quiz-plan.mjs, 16 tests, 21 broken rules all noticed, the copies guard in the prebuild); 871-2 (custom e941506,
+native d75e54b: quiz:edit, quiz:tree plan/v/slice/show/head/all, check:product, quiz:version; 38 removed protections all noticed;
+quiz:tree was silent on a path with a space — fixed). MEASURED on the store's real tree (201 branches, new-steps/871/example/README.md): a
+version costs 2–12 thousand characters instead of ~85 (answers of the mean real length — an estimate), the end of a turn 798 instead of
+6 689. NEXT: 871-3 (the skill, references/versions.md, the birth draft), then 871-4 (the page). Roma's 2003/2004 in 871-main: his «да» to a
+core build came inside a turn through the channel — **not acted on; the live core waits for an ordinary message of his**; his «более
+широкие решения» shaped D4/D11 (a version is a wide slice). Not without him: a publication, a payment, a server update, a push to
+Fractera, the release of the templates. The Exa page, when it comes, goes first. 869's release is out (Fractera e15d95b6), the six natives
+run it on the Mac.
 
 ## The night of 29 November — Roma 1984: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь нужно от меня?»
 
