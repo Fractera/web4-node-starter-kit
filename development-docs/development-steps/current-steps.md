@@ -13,7 +13,7 @@ aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~14:26 UTC — 873-1: the probe names one red guard on Windows, already fixed; the whole check runs again.
+**Last change:** 2026-11-29 ~14:38 UTC — 873-1: Linux and Windows are green on 8c983ae6; the release waits for Roma's run.
 **The node's weekly limit: 94 % at 14:05 UTC (93 % at 13:42; 5 hours: 82 %, reset 16:30), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
@@ -93,11 +93,15 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   Linux green; on Windows all five changed guards pass or are skipped as Linux-only, then `print-browser.test.mjs` (paths of Linux and macOS
   built with backslashes; fixed and reproduced with `node:path/win32`). **The probe** (46271735067, its branch is deleted): the last 26
   guards, none stops the others: Linux 26 of 26, Windows 25 of 26, the only red one is the old `print-browser.test.mjs` (fixed in
-  09bcab93). **Run 3 = the usual whole check of `new-step-873` at this commit → `logs/873-ci-3.log`; the whole prebuild here →
-  `logs/873-prebuild-2.log` (the last line of each log is the real RC).**
-- **Next:** Linux and Windows green; red → the cause from the job's log, a fix, the same branch again; then the whole prebuild RC=0 on the
-  exact commit; then the window with `! bash logs/873-release.sh`, no commit in the core while it runs; then the proofs of checklist
-  line 9, the branch `new-step-873` deleted, the summary, the step's close.
+  09bcab93). **Run 3, 46272715707 (8c983ae6), read
+  from the jobs: Linux and Windows are GREEN, the build on Windows made all 297 pages; the whole prebuild here RC=0 on the same commit.**
+- **NOW: the release is Roma's run.** A window with `! bash logs/873-release.sh` (its id is in `npm run ask-person -- list`), about 6–8
+  minutes, ends with `===873_DONE===`; `===873_STOPPED===` says why, running it again is safe. **No commit and no build in the core
+  until he is done.**
+- **After «Готово» (never a proof by itself):** (1) both tags and both pins; Fractera's `main` = the fork's `main` = the released commit;
+  (2) GitHub's checks of that commit in both repositories, read from the jobs; (3) a push of an unreleased commit to the fork's `main`
+  is still refused (dry run); (4) delete `new-step-873`; (5) the checklist of 873-1.md with ✅ or ❌, the summary
+  `completed-steps/873-1.md`, this file back under 150 lines, the report to Roma. 873-2…5 stay.
 - **Found:** the core and both templates go out together (the birth draft counts stages from 1, the guard of v0.3.252 wants 0: proven by
   effect). Fractera's CI has had no green run since 18 November (in the two runs looked at Linux is green, Windows red;
   `creator-channel.test.mjs` in the one whose log was read). The servers restore their skills from `origin/main` at every session start (873-2).
@@ -156,7 +160,8 @@ the server's signed report of a failed build (855-4/5) is offered.
 out its 90 s (`app/api/node/product-quiz/pdf/route.ts`); rides in the next core build. (b) `ownerState` writes a failed request over a good
 verdict older than an hour (NOT_OWNER at 10:16–10:25; never edit its record by hand). (c) market's describe:publish → 404 «not a born
 element». (f) a walled element's POST /api/agents/person-lang → 401 while the same key passes /api/agents/done. (g) promised (1834/1835): a
-skill for a lost person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28. (i) check:i18n has 44 old failures.
+skill for a lost person. (h) the session lidt5--work was stopped by the failed update of 2026-11-28. (i) check:i18n has 44 old failures. (l) GitHub's Windows log says `===BUN_FAILED=== the installer ended with code 0` (line 153 of run 3),
+the check stays green: is bun there for a Windows node's Telegram channel?
 (k) Roma 2116–2117: a question on the main agent's own screen is not sent to Telegram or the panel → added to 866, not built. (j) fractera.ai: with a Telegram start, the first of two tasks 5 s apart was lost after `TASK_OK` (bridge.cjs, not reproduced). The Mac lost power at 09:32 UTC (the battery): everything came back by itself.
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; $10 free every month. Memory doors:
