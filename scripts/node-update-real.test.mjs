@@ -355,12 +355,13 @@ function asBefore(before, s, stage, { told = true, recovered } = {}) {
   if (told && !/^🟠 /.test(s?.told?.text ?? '')) f.push(`the word to the person: ${s?.told?.text ?? 'none'}`)
   const after = snapshot()
   if (START_RESTORES_FROM_FORK && before.core.status !== after.core.status) {
-    const lines = (x) => new Set((x ?? '').split('\n').filter(Boolean))
-    const was = lines(before.core.status)
-    const extra = [...lines(after.core.status)].filter((l) => !was.has(l))
-    const gone = [...was].filter((l) => !lines(after.core.status).has(l))
-    if (!gone.length && extra.length && extra.every((l) => SYSTEM_PART.test(l.slice(3)))) {
-      caseNotes.push(`the START code's own session restore wrote ${extra.length} system-part paths from origin/main (fixed from 1947f4d7): ${extra.slice(0, 4).map((l) => l.slice(3)).join(', ')}${extra.length > 4 ? ' …' : ''}`)
+    // a status line is «XY path»; the first one lost its leading space to trim() — the path is what follows the code (second round, 22:19)
+    const paths = (x) => new Set((x ?? '').split('\n').filter(Boolean).map((l) => l.replace(/^\s*\S+\s+/, '')))
+    const was = paths(before.core.status)
+    const now = paths(after.core.status)
+    const differ = [...now].filter((p) => !was.has(p)).concat([...was].filter((p) => !now.has(p)))
+    if (differ.length && differ.every((p) => SYSTEM_PART.test(p))) {
+      caseNotes.push(`only system-part paths differ (${differ.length}) — the START code's own session restore writes them from origin/main, a return drops them (fixed from 1947f4d7): ${differ.slice(0, 3).join(', ')}${differ.length > 3 ? ' …' : ''}`)
       after.core.status = before.core.status
     }
   }
