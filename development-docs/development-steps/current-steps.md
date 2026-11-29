@@ -14,7 +14,8 @@ Roma decides each (his word, 1732).
 **Last change:** 2026-11-29 01:40 UTC — Roma pushed: Fractera main = d3cb7dbf (===870_FRACTERA_DONE===), window 1 closed. Stripe on
 fractera.ai HAS a new build (builtAt 2026-11-28T22:02:00 — not the old 17:50; its agent's LIVE_ENV_PROBE answer has not come). The
 server's core is still the old build (16:04:36, d9dedb76): window fa798d24 (update + «привет» before and after) and a00e8887 (the store's
-file) wait for him. Before that, 2026-11-28 21:32 UTC — the Mac's core build is GOOD (008c0850, builtAt 21:22:45) and the hidden modules WORK LIVE: every
+file) wait for him. 01:41 UTC: the bot gate BEFORE the update is passed (Roma's screenshot 1927) — the walled element
+TEST (z8asv, fe-z8asv) answered his «Привет» in Telegram; he was told to update now, AFTER it the same bot must answer again. Before that, 2026-11-28 21:32 UTC — the Mac's core build is GOOD (008c0850, builtAt 21:22:45) and the hidden modules WORK LIVE: every
 turned-on element 200, market's agent is back, check:bundle-requires OK (1970 files), no module errors in the core's logs, eyes on the
 Stripe page clean, /api/node/elements says a7v66 and cck60 native (fc4vk, root custom), the built claude-auth door started `claude auth
 status` and read it (child_process). The fork = 008c0850. Roma is called: windows 1/2 (logs/870-fractera.sh) and 2/2 (fractera.ai: «привет»
