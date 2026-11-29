@@ -13,12 +13,17 @@ aifa.dev) NOW**, then 868-7 (the rounds); 868-5c and 868-5d follow. **873-1 (the
 unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open besides: 864-2, 862 (862-5 is not built: the
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~14:38 UTC — 873-1: Linux and Windows are green on 8c983ae6; the release waits for Roma's run.
+**Last change:** 2026-11-29 ~14:48 UTC — 873-1 is released (d93112fe everywhere); GitHub's checks of the released commit still run.
 **The node's weekly limit: 94 % at 14:05 UTC (93 % at 13:42; 5 hours: 82 %, reset 16:30), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
+- **2167–2168 (14:44), Claude's own tools:** «Claude активного развивается и у него появляется мощные нативные инструменты такие как
+  таблицы, и другие можем ли мы их использовать для того чтобы строить архитектуру?» Answered (2169), from code.claude.com/docs/en/artifacts:
+  Sheets, Docs, Design can be there (Docs and Sheets need the «Claude Docs» connector, and this node turns claude.ai connectors off:
+  `lib/agent-kit/foreign-off.mjs`); as tools for people yes, as the node's base no (one account, no single point of failure, others'
+  data); the original always stays in the node. Offered: one trial (a sales report) after 4 December. No answer yet, nothing changed.
 - **2154–2155 (13:56, photos), the letters; 2156 (13:57, in the middle of my work):** «в почте я всегда вижу бешеное количество уведомлений» ·
   «я в этих репозиториях вообще запутался и … не понимаю почему сервер Fractera должен быть подключён через чужой репозиторий а не
   напрямую. Сделай запрос к нему если это нужно». Answered (2157): the two repositories; a node installs only from a direct fork (his rule
@@ -95,13 +100,13 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   guards, none stops the others: Linux 26 of 26, Windows 25 of 26, the only red one is the old `print-browser.test.mjs` (fixed in
   09bcab93). **Run 3, 46272715707 (8c983ae6), read
   from the jobs: Linux and Windows are GREEN, the build on Windows made all 297 pages; the whole prebuild here RC=0 on the same commit.**
-- **NOW: the release is Roma's run.** A window with `! bash logs/873-release.sh` (its id is in `npm run ask-person -- list`), about 6–8
-  minutes, ends with `===873_DONE===`; `===873_STOPPED===` says why, running it again is safe. **No commit and no build in the core
-  until he is done.**
-- **After «Готово» (never a proof by itself):** (1) both tags and both pins; Fractera's `main` = the fork's `main` = the released commit;
-  (2) GitHub's checks of that commit in both repositories, read from the jobs; (3) a push of an unreleased commit to the fork's `main`
-  is still refused (dry run); (4) delete `new-step-873`; (5) the checklist of 873-1.md with ✅ or ❌, the summary
-  `completed-steps/873-1.md`, this file back under 150 lines, the report to Roma. 873-2…5 stay.
+- **RELEASED by Roma's run (14:40–14:45 UTC, `===873_DONE===`), read from GitHub:** Fractera's `main` = the fork's `main` = `workbench` =
+  **d93112fe** (both older mains are its ancestors); tags native v0.1.91 = f1569e1 and custom v0.3.253 = 54ee50a, both pinned (f461f961,
+  d93112fe), their GitHub checks green; no born element in the released registry; the hook on the real fork (dry runs): an unreleased
+  commit → `main` RC=1 `===FORK_MAIN_REFUSED===`, → `workbench` RC=0. Both check branches are deleted.
+- **Still running at 14:47:** GitHub's checks of d93112fe: Fractera 46274546796, the fork 46274550640 → `logs/873-ci-fractera.log` and
+  `logs/873-ci-fork.log` (then read the jobs). **Then:** the checklist of 873-1.md with ✅ or ❌, `completed-steps/873-1.md`, this file back
+  under 150 lines, the report to Roma. 873-2…5 stay. A live server has not run this code: no update is needed today.
 - **Found:** the core and both templates go out together (the birth draft counts stages from 1, the guard of v0.3.252 wants 0: proven by
   effect). Fractera's CI has had no green run since 18 November (in the two runs looked at Linux is green, Windows red;
   `creator-channel.test.mjs` in the one whose log was read). The servers restore their skills from `origin/main` at every session start (873-2).
