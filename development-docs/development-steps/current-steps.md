@@ -19,13 +19,15 @@ agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
-- **2140 (13:34), it came in the middle of my work, so it is NOT acted on until his own new message confirms it (asked in 2141: «пиши»):**
-  «Я с тобой не согласен по крайней мере на раннем этапе я не собираюсь платить ничего потому что я ничто не зарабатываю. Сейчас мне нужен
-  режим максимально экономии … Пиши процедуру при которой платной элементы разрабатывается в публичном репозитории, затем после завершения
-  тестирования переносится в приватной и … пользователю … рассказать в тот момент когда он начинает задумываться о продаже элемента … навыки
-  связанные с продажей и именно там нужно описать процедуру именно так как я тебе сказал». I told him that $12 is GitHub's free monthly
-  allowance, not a price. If he confirms: the skill `marketplace` (core) and `use-marketplace` (both templates: workshop commits, dry
-  releases, the checks again), his four points, plus one line to the author that forks made while it was public stay public.
+- **2140 (13:34), confirmed by 2142 (13:36): «Убираю сначала публичный потом закрытый – пиши»** (read as «Выбираю»: «пиши» was the word I
+  had asked for in 2141): «Я с тобой не согласен по крайней мере на раннем этапе я не собираюсь платить ничего потому что я ничто не
+  зарабатываю. Сейчас мне нужен режим максимально экономии … Пиши процедуру при которой платной элементы разрабатывается в публичном
+  репозитории, затем после завершения тестирования переносится в приватной … рассказать в тот момент когда он начинает задумываться о
+  продаже элемента … навыки связанные с продажей и именно там нужно описать процедуру именно так как я тебе сказал».
+  **Done:** one text, written in `lib/instructions/element/skills/use-marketplace/SKILL.md` and copied into both workshops, and a paragraph
+  in the skill `marketplace` §3.4. Mine beside his four points: the copies and the forks stay public (told in 2141), the history is read for
+  keys and personal data before it goes public, and once private it stays private. The node's button makes an element's repository private
+  (`element-github.ts:370`), so each switch is the person's act on GitHub. It rides with the release of 873-1.
 - **2136 (13:27), 2138 (13:29), checks and private repositories:** «Правильно ли я понимаю что такие проверки возможны только в публичных
   репозиториях?» · «Можем я могу работать правилом при котором в процессе разработки приди должен оставаться публичным чтобы проходить
   проверки затем после завершения публикации он должен стать приватным?» Answered (2137, 2139, from GitHub's documentation): checks run in
@@ -80,8 +82,9 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   the whole prebuild RC=0 at 88285a2f; the 10 code commits read with the skill `server-wall` (nothing found for a server); the merge from
   e15d95b6 is clean (plain git in a scratch clone, its negative conflicts); `node-update.test.mjs` 5 of 5. The updater itself refuses to
   run from an agent's session, even `--preflight`: not bypassed.
-- **Running at 13:37:** `npm run prove:build-wall -- --full` → `logs/873-build-wall.log` (its last line is the real RC).
-- **Next:** (1) read that RC; (2) `bash logs/873-release.sh --check` and its negative (a dirty workshop stops it); (3) the window 52f9891b
+- **The trial build:** `===BUILD_WALL_OK===`, RC=0, 207 s, made from 88285a2f (the line prints HEAD at its end); `--check` of the release
+  script green, its two negatives stop it.
+- **Next:** (1) both dry releases again (the workshops got one more commit each), (2) `bash logs/873-release.sh --check` again; (3) the window 52f9891b
   (Roma switches Actions on in the fork) → push HEAD to `new-step-873` of the fork → `gh run list -R aifa-agi/web4-node-starter-kit`:
   Linux and Windows green; red → fix, same branch; (4) the whole prebuild RC=0 on the exact commit; (5) the window with
   `! bash logs/873-release.sh`, no commit in the core while it runs; (6) the proofs of checklist line 9, the summary, the step's close.
@@ -112,7 +115,7 @@ The starter is native; `noindex` is in `_data/meta.json`.
 without it 0 fonts load, 31 console errors. Read 868-5.md before any word about it.
 
 **WAITING FROM ROMA:** (0) the purchase, then the report; (0a) the window 52f9891b: Actions on in the fork (the Pult does not open for
-him now, he may answer in the chat); (1) «пиши» to 2140/2141; (2) a snapshot of the red strip about the subscription (the yellow
+him now, he may answer in the chat); (1) nothing more on 2140: done; (2) a snapshot of the red strip about the subscription (the yellow
 one goes beside it); (3) may I start the core's health watcher (stopped, last started on 26 November)? Never without his word.
 aifa.dev's agent asks him about three deleted elements: he answers there. fractera.ai's GitHub window for the store: until 01:35 UTC, 30 Nov.
 

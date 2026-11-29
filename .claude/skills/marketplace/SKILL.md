@@ -54,6 +54,12 @@ is one more walled element, never a privileged one.
    personally → the research → published with the author mark. A custom element does not offer itself (Roma, 854). The author's private
    repository is read through Fractera's GitHub App the author installs on it — no token handed over (v1.4).
 
+   **A paid element is built and tested in a public repository, where GitHub's checks are free; when its tests are finished, it becomes
+   private and stays so** (Roma, 2026-11-29, Telegram 2140, 2142). The person hears it at their first thought of a sale, not at the
+   application: from the element's agent, or from you when they say it to you, always with the warning that anyone may copy the code
+   while it is public and that public forks made then stay public. Before it goes public, its whole history is read for keys and
+   personal data. The whole text — the element skill `use-marketplace` §4.
+
    **Its landing comes first, and it is the author's own work:** the element's public page, built in that element with the author's
    resources; its link is the field `page` of the application (v1.3), and the store shows that page inside itself. There is no second
    landing. Roma, 2026-11-29: «любой кто построит элемент обязан построить его морду, то есть публичную страницу»; «пользователь сам
