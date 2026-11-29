@@ -10,12 +10,12 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 **Active steps:** 871 (the quiz by versions, tonight) and 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 03:30 UTC — **STEP 871 STARTED: the quiz grows by versions** (Roma 2000, his go, verbatim in
-new-steps/871/871-main.md: «Начинай и помни что меня ты не найдешь , действий от моего лица и моих интересах … Поп дип о необходимости
-изменения пользовательского интерфейса у квиз в том числе в приложении»). I decide on his behalf; a publication, a payment, a server
-update, a message to others and a push to Fractera stay his. The Exa page, when it comes, goes first. The release of 869 is out (core =
-fork = Fractera e15d95b6 then); the six natives run it on the Mac (deployed 03:20–03:28, all ok, five health answers, cache is off by
-default).
+**Last change:** 2026-11-29 03:45 UTC — **STEP 871: the quiz grows by versions** — the plan (eight substeps, eleven decisions) is in
+new-steps/871/871-main.md (6fc585dd), approved by me on Roma's behalf (2000: «Начинай и помни что меня ты не найдешь , действий от моего
+лица …»). NOW: 871-1 (lib/web4-items/quiz-plan.mjs). Two questions asked before his sleep (my 2003): one core build on the Mac tonight —
+**only on his «да»**; a branch may be simpler in early versions (no answer = built so). Not without him: a publication, a payment, a
+server update, a push to Fractera. The Exa page, when it comes, goes first. The release of 869 is out (Fractera e15d95b6); the six natives
+run it on the Mac (deployed 03:20–03:28).
 
 ## The night of 29 November — Roma 1984: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь нужно от меня?»
 
