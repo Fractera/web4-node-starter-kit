@@ -151,17 +151,17 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
   const tone = even ? "border-border bg-muted/40 text-muted-foreground" : view.tone === "alarm" ? "border-destructive/50 bg-destructive/10 text-foreground" : view.tone === "warn" ? "border-warning/50 bg-warning/10 text-foreground" : "border-border bg-muted/40 text-foreground"
 
   return (
-    <Collapsible open={foldOpen} onOpenChange={setFoldOpen} className={`mx-4 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border px-3 py-2 text-sm ${tone}`} role="status" data-block="origin-notice" data-origin-outdated={d.behindBy} data-node-behind={d.nodeBehind} data-node-update={u?.state ?? "none"} data-node-update-tone={view.tone} data-origin-even={even ? "true" : undefined}>
-      {running ? <Spinner className="size-4 shrink-0 text-primary" aria-hidden />
-        : view.tone === "calm" ? (view.kind === "done" || even ? <CircleCheck className="size-4 shrink-0 text-primary" aria-hidden /> : <CircleArrowUp className="size-4 shrink-0 text-primary" aria-hidden />)
-        : <TriangleAlert className={view.tone === "alarm" ? "size-4 shrink-0 text-destructive" : "size-4 shrink-0 text-warning"} aria-hidden />}
-      <span className="flex-1">
+    <Collapsible open={foldOpen} onOpenChange={setFoldOpen} className={`mx-4 mt-2 flex flex-wrap items-start gap-x-3 gap-y-2 rounded-md border px-3 py-2 text-sm ${tone}`} role="status" data-block="origin-notice" data-origin-outdated={d.behindBy} data-node-behind={d.nodeBehind} data-node-update={u?.state ?? "none"} data-node-update-tone={view.tone} data-origin-even={even ? "true" : undefined}>
+      {running ? <Spinner className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+        : view.tone === "calm" ? (view.kind === "done" || even ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden /> : <CircleArrowUp className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />)
+        : <TriangleAlert className={view.tone === "alarm" ? "mt-0.5 size-4 shrink-0 text-destructive" : "mt-0.5 size-4 shrink-0 text-warning"} aria-hidden />}
+      <span className="min-w-64 flex-1">
         {text}
         {sub ? <span className="block text-muted-foreground" data-node-update-sub>{sub}</span> : null}
         {fold ? (
           <CollapsibleContent data-node-update-fold={fold.mono ? "log" : "notes"}>
             {fold.mono
-              ? <span className="mt-2 block whitespace-pre-wrap rounded-sm bg-background/60 p-2 font-mono text-xs text-muted-foreground">{fold.lines.join("\n")}</span>
+              ? <span className="mt-2 block whitespace-pre-wrap rounded-sm bg-background/60 p-2 text-xs text-muted-foreground">{fold.lines.join("\n")}</span>
               : <ul className="mt-2 list-disc pl-5">{fold.lines.map((l) => <li key={l}>{l}</li>)}</ul>}
           </CollapsibleContent>
         ) : null}
@@ -180,7 +180,8 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
           <ExternalLink className="size-3" aria-hidden />
         </a>
       )}
-      {view.rebuild !== "none" && (view.rebuild !== "off" ? (
+      {/* 873-5: after a return that was not whole nobody presses again before looking — the log and the main agent first */}
+      {view.rebuild !== "none" && view.tone !== "alarm" && (view.rebuild !== "off" ? (
         <Button type="button" size="sm" onClick={() => void start()} disabled={starting || preflight === "checking"} data-node-update-rebuild={starting ? "starting" : "on"}>
           {starting || preflight === "checking" ? <Spinner data-icon="inline-start" aria-hidden /> : null}
           {starting ? words.starting : view.kind === "failed" ? words.retry : words.rebuild}
