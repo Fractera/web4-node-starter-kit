@@ -59,7 +59,7 @@ called Рома. Colour marks are structure, never instead of a voice.
 2026-11-27: he thinks about money now (1717: buyers before authors — «через несколько дней мы можем заработать первые деньги»), then
 generating starters (1719: «У меня 1000 идей которые я хочу создать от лица Fractera»).
 
-## Letter to my next session (2026-11-29 ~18:30 UTC; Opus, effort max)
+## Letter to my next session (2026-11-29 19:23 UTC; Opus, effort max)
 
 **Where I stand.** **873-3 is closed, not released** — an update cut in the middle (a power cut, a kill) is taken over by the node itself:
 at the core's start (`server.js` asks `lib/deploy/update-cut.cjs` before `require('next')`), by the agents' waiter, or at the next press;
@@ -96,7 +96,9 @@ registry, `node:check`, `serve:status`. `serve.mjs rebuild` keeps `-next-backup`
 (detached) restores the build and opens the lid when its parent dies (it survives a kill, not a power cut). `/api/health` → `commit` is HEAD
 at the process start. The Mac's core still runs cf995f79 (873-2/3 ride with the release; no core build here). Measured: the core's
 node_modules 973 MB (APFS clone 20 s, ~14 MB; removal 8.5 s), `.next` 509 MB, 153 GB free; `git worktree add` of the core 1 s (3 695 files).
-The servers (15:03): fractera.ai d2353e31, aifa.dev 4f0b65b0, both on e15d95b6. Always `date -u` before writing a time.
+The servers (15:03): fractera.ai d2353e31, aifa.dev 4f0b65b0, both on e15d95b6. Always `date -u` before writing a time. CI now: Linux
+≈10 min, Windows ≈23 min; a green local stand can be a won race (a stand-in's hang must stop its module: `await new Promise(() => {})`), and
+on Windows git lists the temporary folder in another form — know the update's copies by their own names.
 
 **The Claude account (15:07).** Roma signed this terminal in to another Claude account (the node's subscription runs on it). Told him once,
 from the sources, with the price and the lawful ways; the choice is his. Never suggest, switch or automate it; someone else's → stop (memory
