@@ -22,6 +22,18 @@ t('1 synced fork, node behind → one action «update», no «sync»', () => {
   const v = bannerView(body({ nodeBehind: 16 }))
   assert.deepEqual([v.kind, v.rebuild, v.sync], ['nodeBehind', 'on', false])
 })
+t('873-5 the tone: waiting, running, done and even are calm; a failure the node returned whole from is yellow; red only for a partial return', () => {
+  assert.equal(bannerView(body({ nodeBehind: 16 })).tone, 'calm')
+  assert.equal(bannerView(body({ behindBy: 3 })).tone, 'calm')
+  assert.equal(bannerView(body({ nodeBehind: 16, update: { state: 'running', stage: 'core' } })).tone, 'calm')
+  assert.equal(bannerView(body({ update: { state: 'done', changes: 4, finishedAt: '2026-11-29T20:00:00Z' } })).tone, 'calm')
+  assert.equal(bannerView(body()).tone, 'calm')
+  // the negative control of the colour: returned decides it, never the word «failed» alone
+  assert.equal(bannerView(body({ update: { state: 'failed', stage: 'core', returned: true, finishedAt: '2026-11-29T20:00:00Z' } })).tone, 'warn')
+  assert.equal(bannerView(body({ update: { state: 'failed', stage: 'guards', finishedAt: '2026-11-29T20:00:00Z' } })).tone, 'warn')
+  assert.equal(bannerView(body({ update: { state: 'failed', stage: 'core', returned: false, finishedAt: '2026-11-29T20:00:00Z' } })).tone, 'alarm')
+  assert.equal(bannerView(body({ update: { state: 'refused', stage: 'preflight', finishedAt: '2026-11-29T20:00:00Z' } })).tone, 'warn')
+})
 t('2 the press → «starting» until the node says running; running → no update button, no sync, no check', () => {
   assert.equal(bannerView(body({ nodeBehind: 16 }), { starting: true }).rebuild, 'starting')
   const v = bannerView(body({ nodeBehind: 16, update: { state: 'running', stage: 'guards' } }), { starting: true })

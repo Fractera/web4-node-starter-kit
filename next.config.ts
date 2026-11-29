@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// 873-6: the Fractera release this build is (`RELEASE.json`, checked by `check:release`) — baked like the build time below, so
+// `/api/health` answers the release the RUNNING build was made from, never a newer file merged but not built yet.
+const RELEASE = (() => { try { return String(JSON.parse(readFileSync(join(process.cwd(), "RELEASE.json"), "utf8")).version ?? ""); } catch { return ""; } })();
 
 // 🪦 `siteRedirects()` (280-3: non-architect paths → the site) removed by 285-6 — the core serves only architect
 // pages at its root, and the project shell links to the site by absolute addresses.
@@ -95,6 +101,7 @@ const nextConfig: NextConfig = {
   // значение обновится, соврав, что сборка новая.
   env: {
     NEXT_PUBLIC_BUILT_AT: new Date().toISOString(),
+    NEXT_PUBLIC_RELEASE: RELEASE,
   },
 };
 

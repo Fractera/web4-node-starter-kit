@@ -718,7 +718,7 @@ try {
   await endWith('done', {
     summary: `${forkCommits.length} изменений форка, ядро ${newHead}, проверено${warnings.length ? `; ${warnings.join('; ')}` : ''}`,
     changes: forkCommits.length, head: newHead, warnings, check: { failures: [], notes: look.notes },
-  }, { kind: 'done', changes: forkCommits.length, head: newHead, n: answering(look.after) })
+  }, { kind: 'done', changes: forkCommits.length, head: newHead, n: answering(look.after), release: readJson(join(ROOT, 'RELEASE.json'))?.version ?? null })
 } catch (e) {
   // 873-2: an exception past the record is a failure like any other — the node returns, then the look; one thrown by a return itself
   // ends the update with what it says, never a second return over the first

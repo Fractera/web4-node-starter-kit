@@ -46,6 +46,8 @@ export async function GET(req: NextRequest) {
     ts: Date.now(),
     commit: process.env.WEB4_COMMIT || process.env.NEXT_PUBLIC_GIT_COMMIT || null,
     builtAt: process.env.NEXT_PUBLIC_BUILT_AT ?? null,
+    // 873-6: the Fractera release of this build — this computer and the servers compared by one number
+    release: process.env.NEXT_PUBLIC_RELEASE || null,
     startedAt: process.env.WEB4_STARTED_AT ?? null,
     // Порт и pid нужны не человеку, а разбору: по ним видно, ТОТ ли процесс
     // отвечает, который считает себя сервером, — и на том ли порту он стоит,

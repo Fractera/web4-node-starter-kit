@@ -34,6 +34,26 @@ export type OriginNoticeWords = {
   /** 651-1: the fork was never compared with the original. */
   evenNever: string
   hide: string
+  /** 873-5 (Roma 2198: «Макет принято работай»): the calm banner. `{version}` — the release the update brings (873-6). */
+  available: string
+  /** one muted line under a waiting or running update */
+  returnsByItself: string
+  whatsNew: string
+  collapse: string
+  /** the fold's last line: how long it takes and that the pages wait while the core builds */
+  howItRuns: string
+  /** `{version}`, `{stage}` */
+  runningTo: string
+  /** `{version}` — the release the node is on now */
+  doneTo: string
+  /** `{stage}`, `{reason}` — the node returned whole (yellow) */
+  failedReturned: string
+  returnedWhole: string
+  /** `{reason}` — the node did not return fully (red) */
+  failedPartial: string
+  partialHelp: string
+  retry: string
+  log: string
   /** 743-4: the dry merge of the update, asked once when the node is behind — before anyone presses. */
   preflightChecking: string
   preflightOk: string
@@ -49,8 +69,8 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
   en: {
     forkBehind: "The original Fractera has {n} new changes that your fork does not have yet. Press «Sync the fork», on GitHub press «Sync fork», then «Check again» here. Everything keeps working as it is.",
     sync: "Sync the fork",
-    nodeBehind: "Your fork is synced: {n} changes are waiting for this node. «Update the core build» takes them from the fork, puts the elements on their new versions and rebuilds the core — about 10–15 minutes; the pages do not answer while the core builds.",
-    rebuild: "Update the core build",
+    nodeBehind: "Your fork is synced: {n} changes are waiting for this node. «Update» takes them from the fork, puts the elements on their new versions and rebuilds the core — about 10–15 minutes; the pages do not answer while the core builds.",
+    rebuild: "Update",
     rebuildWaitSync: "Sync the fork first, then «Check again»",
     rebuildNothing: "Nothing to take: this node is on its fork's version",
     check: "Check again",
@@ -70,6 +90,19 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
     even: "The node matches the original Fractera as of {date}. The node does not ask GitHub by itself: press «Check again» to see whether there are new changes.",
     evenNever: "The fork has not been compared with the original Fractera yet: press «Check again».",
     hide: "Hide",
+    available: "A new Fractera version {version} is available.",
+    returnsByItself: "If the update does not go through, the node returns as it was by itself.",
+    whatsNew: "What’s new",
+    collapse: "Collapse",
+    howItRuns: "The update takes about 10–15 minutes; while the core builds, these pages do not answer.",
+    runningTo: "Updating to {version}: stage «{stage}»",
+    doneTo: "The node is updated to Fractera {version} and checked itself.",
+    failedReturned: "The update did not go through at stage «{stage}»: {reason}",
+    returnedWhole: "The node returned as it was by itself and checked itself. You can try again at any moment.",
+    failedPartial: "The update did not go through, and the node did not return fully: {reason}",
+    partialHelp: "Open the update log or write to the main agent in Telegram.",
+    retry: "Try again",
+    log: "Update log",
     preflightChecking: "Checking whether the update will pass…",
     preflightOk: "A trial merge passed: the update will go through.",
     preflightStop: "A trial merge stops on files changed both here and in Fractera: {files}. The update would be refused; the node is untouched.",
@@ -80,8 +113,8 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
   ru: {
     forkBehind: "В оригинале Fractera {n} новых изменений, которых пока нет в вашем форке. Нажмите «Синхронизировать форк», на GitHub — «Sync fork», затем здесь «Проверить снова». Всё продолжает работать как есть.",
     sync: "Синхронизировать форк",
-    nodeBehind: "Форк синхронизирован: {n} изменений ждут этот узел. «Обновить сборку ядра» заберёт их из форка, поставит элементы на новые версии и пересоберёт ядро — около 10–15 минут; пока собирается ядро, страницы не отвечают.",
-    rebuild: "Обновить сборку ядра",
+    nodeBehind: "Форк синхронизирован: {n} изменений ждут этот узел. «Обновить» заберёт их из форка, поставит элементы на новые версии и пересоберёт ядро — около 10–15 минут; пока собирается ядро, страницы не отвечают.",
+    rebuild: "Обновить",
     rebuildWaitSync: "Сначала синхронизируйте форк, затем «Проверить снова»",
     rebuildNothing: "Забирать нечего: узел на версии своего форка",
     check: "Проверить снова",
@@ -101,6 +134,19 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
     even: "Узел совпадает с оригиналом Fractera на {date}. Сам узел GitHub не спрашивает: нажмите «Проверить снова», чтобы узнать, есть ли новые изменения.",
     evenNever: "Форк ещё не сравнивался с оригиналом Fractera: нажмите «Проверить снова».",
     hide: "Скрыть",
+    available: "Доступна новая версия Fractera {version}.",
+    returnsByItself: "Если обновление не пройдёт, узел сам вернётся как был.",
+    whatsNew: "Что нового",
+    collapse: "Свернуть",
+    howItRuns: "Обновление идёт около 10–15 минут; пока собирается ядро, эти страницы не отвечают.",
+    runningTo: "Обновляюсь до {version}: этап «{stage}»",
+    doneTo: "Узел обновлён до Fractera {version} и проверил себя.",
+    failedReturned: "Обновление не прошло на шаге «{stage}»: {reason}",
+    returnedWhole: "Узел сам вернулся как был и проверил себя. Повторить можно в любой момент.",
+    failedPartial: "Обновление не прошло, и узел вернулся не полностью: {reason}",
+    partialHelp: "Откройте журнал обновления или напишите главному агенту в Telegram.",
+    retry: "Повторить",
+    log: "Журнал",
     preflightChecking: "Проверяю, пройдёт ли обновление…",
     preflightOk: "Пробное слияние прошло: обновление пройдёт.",
     preflightStop: "Пробное слияние останавливается на файлах, изменённых и здесь, и в Fractera: {files}. Обновление было бы отклонено; узел не тронут.",

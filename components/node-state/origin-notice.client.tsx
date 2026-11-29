@@ -1,13 +1,14 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { CircleCheck, ExternalLink, RefreshCw, TriangleAlert } from "lucide-react"
+import { ChevronDown, CircleArrowUp, CircleCheck, ExternalLink, RefreshCw, TriangleAlert } from "lucide-react"
 import type { OriginNoticeWords } from "./origin-notice.i18n"
 import { useSnooze } from "./snooze"
 import { bannerView } from "@/lib/deploy/update-banner.mjs"
 import { OpenOnThisComputerButton } from "./open-on-this-computer.client"
 import { isTemporaryHostname } from "@/components/shell/temporary-host"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
@@ -37,8 +38,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
-type Update = { state: string; stage?: string; summary?: string; reason?: string; changes?: number; startedAt?: string; finishedAt?: string }
-type Body = { fork: boolean; behindBy: number; nodeBehind: number; repo: string | null; update: Update | null; checkedAt?: string | null }
+type Update = { state: string; stage?: string; summary?: string; reason?: string; changes?: number; startedAt?: string; finishedAt?: string; returned?: boolean }
+// 873-6: the release this node is and the one its fork brings, with its plain words per language
+type Release = { now: string | null; next: { version: string; notes?: Record<string, string[]> } | null }
+type Body = { fork: boolean; behindBy: number; nodeBehind: number; repo: string | null; update: Update | null; checkedAt?: string | null; release?: Release; log?: string[] }
 // 743-4: the trial merge of the update — asked once, when the node is behind its synced fork, before anyone presses.
 type Preflight = { ok: boolean; conflicts?: string[]; reason?: string } | "checking" | "unknown" | null
 
@@ -50,6 +53,7 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
   const [refused, setRefused] = useState<string | null>(null)
   const [onTemporary, setOnTemporary] = useState(false)
   const [preflight, setPreflight] = useState<Preflight>(null)
+  const [foldOpen, setFoldOpen] = useState(false)
   const done = d?.update?.state === "done" && (d.update.changes ?? 0) > 0 ? d.update : null
   const { hidden, snooze } = useSnooze(`node-update-done-${done?.finishedAt ?? ""}`)
   const evenSnooze = useSnooze(`node-even-${d?.checkedAt ?? ""}`)
@@ -122,19 +126,45 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
   const forkBehind = d.behindBy > 0
   const canCheck = view.check
   const min = running && u?.startedAt ? Math.max(0, Math.round((Date.now() - new Date(u.startedAt).getTime()) / 60000)) : null
+  // 873-5/873-6 (Roma 2198: «Макет принято работай»): the release the update brings, its plain words, the version the node is on after it
+  const next = d.release?.next ?? null
+  const notes = next?.notes?.[lang] ?? next?.notes?.en ?? []
+  const now = d.release?.now ?? null
+  const partial = view.tone === "alarm"
   const text =
-    running ? fill(words.running, { stage }) + (min !== null ? ` · ${fill(words.minutes, { min })}` : "")
-    : view.kind === "failed" || view.kind === "refused" || view.kind === "interrupted" ? fill(words[view.kind], { stage, reason: u?.reason ?? "" })
+    running ? (next ? fill(words.runningTo, { version: next.version, stage }) : fill(words.running, { stage })) + (min !== null ? ` · ${fill(words.minutes, { min })}` : "")
+    : view.kind === "failed" ? fill(partial ? words.failedPartial : words.failedReturned, { stage, reason: u?.reason ?? "" })
+    : view.kind === "refused" || view.kind === "interrupted" ? fill(words[view.kind], { stage, reason: u?.reason ?? "" })
     : view.kind === "forkBehind" ? fill(words.forkBehind, { n: d.behindBy })
-    : view.kind === "nodeBehind" ? fill(words.nodeBehind, { n: d.nodeBehind })
-    : view.kind === "done" ? fill(words.done, { summary: done?.summary ?? "" })
+    : view.kind === "nodeBehind" ? (next ? fill(words.available, { version: next.version }) : fill(words.nodeBehind, { n: d.nodeBehind }))
+    : view.kind === "done" ? (now ? fill(words.doneTo, { version: now }) : fill(words.done, { summary: done?.summary ?? "" }))
     : d.checkedAt ? fill(words.even, { date: new Date(d.checkedAt).toLocaleString(lang) }) : words.evenNever
+  // one muted line under the headline: the promise of a return while an update waits or runs, what the return did after a failure
+  const sub = (view.kind === "nodeBehind" && next) || running ? words.returnsByItself
+    : view.kind === "failed" ? (partial ? words.partialHelp : u?.returned === true ? words.returnedWhole : null)
+    : view.kind === "done" && now ? done?.summary ?? null
+    : null
+  // folded until asked: the release's lines and how the update runs; after a failure — the last lines of the update's log
+  const fold = view.kind === "nodeBehind" && next ? { label: words.whatsNew, lines: [...notes, words.howItRuns], mono: false }
+    : view.kind === "failed" && d.log?.length ? { label: words.log, lines: d.log, mono: true }
+    : null
+  const tone = even ? "border-border bg-muted/40 text-muted-foreground" : view.tone === "alarm" ? "border-destructive/50 bg-destructive/10 text-foreground" : view.tone === "warn" ? "border-warning/50 bg-warning/10 text-foreground" : "border-border bg-muted/40 text-foreground"
 
   return (
-    <div className={even ? "mx-4 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground" : "mx-4 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-warning/50 bg-warning/10 px-3 py-2 text-sm text-foreground"} role="status" data-origin-outdated={d.behindBy} data-node-behind={d.nodeBehind} data-node-update={u?.state ?? "none"} data-origin-even={even ? "true" : undefined}>
-      {even ? <CircleCheck className="size-4 shrink-0 text-primary" aria-hidden /> : <TriangleAlert className="size-4 shrink-0 text-warning" aria-hidden />}
+    <Collapsible open={foldOpen} onOpenChange={setFoldOpen} className={`mx-4 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border px-3 py-2 text-sm ${tone}`} role="status" data-block="origin-notice" data-origin-outdated={d.behindBy} data-node-behind={d.nodeBehind} data-node-update={u?.state ?? "none"} data-node-update-tone={view.tone} data-origin-even={even ? "true" : undefined}>
+      {running ? <Spinner className="size-4 shrink-0 text-primary" aria-hidden />
+        : view.tone === "calm" ? (view.kind === "done" || even ? <CircleCheck className="size-4 shrink-0 text-primary" aria-hidden /> : <CircleArrowUp className="size-4 shrink-0 text-primary" aria-hidden />)
+        : <TriangleAlert className={view.tone === "alarm" ? "size-4 shrink-0 text-destructive" : "size-4 shrink-0 text-warning"} aria-hidden />}
       <span className="flex-1">
         {text}
+        {sub ? <span className="block text-muted-foreground" data-node-update-sub>{sub}</span> : null}
+        {fold ? (
+          <CollapsibleContent data-node-update-fold={fold.mono ? "log" : "notes"}>
+            {fold.mono
+              ? <span className="mt-2 block whitespace-pre-wrap rounded-sm bg-background/60 p-2 font-mono text-xs text-muted-foreground">{fold.lines.join("\n")}</span>
+              : <ul className="mt-2 list-disc pl-5">{fold.lines.map((l) => <li key={l}>{l}</li>)}</ul>}
+          </CollapsibleContent>
+        ) : null}
         {askPreflight && preflight !== null ? (
           <span className={typeof preflight === "object" && !preflight.ok ? "block text-destructive" : "block text-muted-foreground"} data-node-update-preflight={typeof preflight === "object" ? (preflight.ok ? "ok" : "stop") : preflight}>
             {preflight === "checking" ? words.preflightChecking : preflight === "unknown" ? words.preflightUnknown : preflight.ok ? words.preflightOk : (preflight.conflicts?.length ? fill(words.preflightStop, { files: preflight.conflicts.join(", ") }) : fill(words.preflightRefused, { reason: preflight.reason ?? words.preflightUnknown }))}
@@ -153,7 +183,7 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
       {view.rebuild !== "none" && (view.rebuild !== "off" ? (
         <Button type="button" size="sm" onClick={() => void start()} disabled={starting || preflight === "checking"} data-node-update-rebuild={starting ? "starting" : "on"}>
           {starting || preflight === "checking" ? <Spinner data-icon="inline-start" aria-hidden /> : null}
-          {starting ? words.starting : words.rebuild}
+          {starting ? words.starting : view.kind === "failed" ? words.retry : words.rebuild}
         </Button>
       ) : (
         // A disabled button fires no pointer events — the hint hangs on a focusable wrapper.
@@ -163,6 +193,12 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
           </Button>
         </span></TooltipTrigger><TooltipContent className="max-w-xs">{forkBehind ? words.rebuildWaitSync : words.rebuildNothing}</TooltipContent></Tooltip></TooltipProvider>
       ))}
+      {fold ? (
+        <CollapsibleTrigger className={buttonVariants({ variant: "link", size: "sm", className: "h-auto px-0 text-foreground underline" })} data-node-update-fold-trigger={foldOpen ? "open" : "closed"}>
+          {foldOpen ? words.collapse : fold.label}
+          <ChevronDown data-icon="inline-end" className={foldOpen ? "rotate-180" : undefined} aria-hidden />
+        </CollapsibleTrigger>
+      ) : null}
       {onTemporary && <OpenOnThisComputerButton open={words.openHere} />}
       {canCheck && !onTemporary && (
         <Button type="button" variant="link" size="sm" onClick={() => void check()} disabled={busy !== null} className="h-auto px-0 text-foreground underline" data-node-update-check>
@@ -175,6 +211,6 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
           {words.hide}
         </Button>
       )}
-    </div>
+    </Collapsible>
   )
 }

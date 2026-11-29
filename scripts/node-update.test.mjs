@@ -515,6 +515,8 @@ try {
     const notice = createRequire(import.meta.url)('../lib/node/tg-build-notice.cjs')
     assert.match(notice.updateWords('ru', { kind: 'returned', stage: 'core', cause: 'next build упал', n: 13 }), /^🟠 Обновление не прошло на шаге «сборка ядра»: next build упал\. Узел сам вернулся .* 13 элементов .* Повторить можно в любой момент\.$/)
     assert.match(notice.updateWords('en', { kind: 'done', changes: 4, head: 'abc12345', n: 2 }), /^🟢 The node is updated: 4 changes from Fractera, the core abc12345\./)
+    // 873-6: a done word with the release names it; the same word without one stays as before (the line above)
+    assert.match(notice.updateWords('ru', { kind: 'done', changes: 4, head: 'abc12345', n: 12, release: '1.3.0' }), /^🟢 Узел обновлён до Fractera 1\.3\.0: 4 изменений, ядро abc12345\./)
     assert.match(notice.updateWords('ru', { kind: 'partial', stage: 'verify', what: 'alpha: дверь /api/health не отвечает (404)' }), /^🔴 .*«проверка после сборки»: причина в журнале обновления — и узел вернулся не полностью: alpha: дверь/)
     const r = join(base, 'notice'); mkdirSync(join(r, 'data', 'node'), { recursive: true })
     const held = join(r, 'data', 'node', 'tg-build.json')

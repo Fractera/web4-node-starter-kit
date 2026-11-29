@@ -71,6 +71,14 @@ async function runPreflight(): Promise<{ preflight: Verdict | null; detail: stri
   return { preflight, detail: r.out.slice(-400) }
 }
 
+type Release = { version: string; notes?: Record<string, string[]> }
+/** 873-6: a release record (`RELEASE.json`) at a revision — read from git, no network; an older release without the file — null. */
+async function releaseAt(rev: string): Promise<Release | null> {
+  const r = await sh("git", ["show", `${rev}:RELEASE.json`], 10_000)
+  if (r.code !== 0) return null
+  try { const j = JSON.parse(r.out) as Release; return typeof j?.version === "string" ? { version: j.version, notes: j.notes } : null } catch { return null }
+}
+
 function update(): UpdateState | null {
   const s = readJson<UpdateState>(STATE)
   if (s?.state === "running" && s.pid) { try { process.kill(s.pid, 0) } catch { return { ...s, state: "interrupted" } } }
@@ -91,6 +99,8 @@ async function body(lines = 8) {
     checkedAt: rec?.version?.checkedAt ?? null,
     repo: typeof rec?.url === "string" ? rec.url.replace(/\.git$/, "") : null,
     update: update(),
+    // 873-6: the release this node's code is, and — when the node is behind its fork — the one the update brings, with its plain words
+    release: { now: (await releaseAt("HEAD"))?.version ?? null, next: nodeBehind > 0 ? await releaseAt("origin/main") : null },
     // 839-4: the running core's build time — a failure older than it is history (a later rebuild by hand succeeded), never «not passed»
     builtAt: process.env.NEXT_PUBLIC_BUILT_AT ?? null,
     log,
