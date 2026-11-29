@@ -17,9 +17,8 @@
   core 5c0b254e; the store's question came in Roma's file 1802).
 - **Price $7.00 USD, once**, in the store's catalogue only (Stripe needs nothing per starter: the store's stripe door takes amount and
   description per order).
-- **The selling landing** lives on the store's page of this starter on fractera.ai (the one indexed storefront), built by the store
-  with a design skill after Roma's yes (proposed: top-design — 2.5k★, no outside service; hallmark's «hard floor» idea in our words).
-  Inside projects the starter's own start page is short and noindex.
+- **The selling landing is the starter's OWN public page**, built by its author — here by me, in the starter's workshop; the store opens
+  that page inside a WebView (Roma 2032, 2026-11-29). 🪦 «Built by the store on its page» was my mistake: 868-5.
 
 ## Exa API (primary sources read 2026-11-28: https://exa.ai/docs/reference/search, https://exa.ai/pricing)
 `POST https://api.exa.ai/search`, header `x-api-key` (or `Authorization: Bearer`), body `{ query, type: "auto", numResults (1–100,
@@ -52,7 +51,7 @@ to 10 results with highlights; each result above 10 +$1 / 1k; AI summaries +$1 /
 2. 868-2 searches kept in the deep memory by the person's choice: off · digest · full · chosen by voice (Roma 1800); memory first, then the web, and the chronology of searches for dynamic analysis (Roma 1803).
 3. 868-3 its short start page (noindex), the settings screen (memory mode) and where the key goes; eyes 1440/390.
 4. 868-4 publication: the private repository + tag (Roma's window), the report file for fractera.ai.
-5. 868-5 the store: catalogue entry + the selling landing (story by Roma 1797 + the memory, 1800).
+5. 868-5 the starter's own face (story by Roma 1797 + the memory, 1800), built by me; the store shows it and sells it.
 6. 868-6 the road live on aifa.dev with Stripe's test card.
 
 **Not in it:** Fractera's own Exa key in any starter; payouts to authors; the authors' offer wire (deferred, Roma 1717).

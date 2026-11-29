@@ -49,6 +49,14 @@ correction are missing, and asks the main agent to shoot 1440 light and dark aga
 checked by me). The forwarded file most likely never arrived: the window a4dd22ef is replaced by one with a text for the TERMINAL of the
 main agent (`outbox/for-fractera-ai-terminal.txt`). The weekly limit: 80 % at 10:51 UTC.
 
+**🔴 THE FACE OF AN ELEMENT — Roma 2032 (11:04 UTC): his words, my mistake and the new plan are in new-steps/868/868-5.md.** The author
+builds the element's public page, that page is the landing, the store opens it inside a WebView; Fractera never pays for it. This
+REPLACES every older line about a landing built by the store (here, in the letter and in the answer 2031), and the outbox file
+for-fractera-ai-exa-selling-page.md is void. DONE: the private rule in `data/main-agent/CLAUDE.user.md` (outside git); the general one in
+the skills `marketplace` and `use-marketplace` (the core and both workshops, committed, NOT released: it rides with the 871 release);
+the store's landing is to be stopped by the new text for the terminal (the window b2466ccc; not confirmed). **WAITING: his «да» to
+868-5a (I build the face) and the server's answer.**
+
 **Roma 2030 (10:57 UTC):** «Я что-то совсем запутался с exa… … ты сказал что его должен строить строитель то есть ты … в какой-то момент
 ты стал передавать это задание в сервер почему». Answered: the STARTER was built by me (v0.1.0, done); the LANDING is the store's own
 page, built by its agent (868-main's decision); I had never said the hand-over plainly. From now on say who builds each part.
@@ -112,7 +120,7 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 **871 — the product quiz grows by versions: DONE in code, proven on copies, nothing published.** Roma's words and the eleven decisions —
 `new-steps/871/871-main.md`; what was built, the hashes, the proofs and my mistakes — `completed-steps/871-1.md`; what is left, line by
 line — `new-steps/871/871-8.md`. The core is pushed to the fork only (23bf43b9 and the record commits after it); Fractera main does not have it. The
-workshops (main, clean, no tag, not pushed): custom 032b9bf (its dry release green again), native b183e01. The Mini App's screens again:
+workshops (main, clean, no tag, not pushed): custom and native carry `use-marketplace` on top of 032b9bf and b183e01 (both dry releases green). The Mini App's screens again:
 `logs/871/tpl-copy.sh <copy> <fixture folder>` → its standalone `server.js` under `env -i` with ELEMENT_DIR → `logs/871/mini.mjs <origin>`.
 - **Sent:** the report with its pictures (2012–2017). **The release, after the test purchase:** his «да» → `--check` by me → a window with
   `bash logs/871-release.sh` («!» in front) → `===871_DONE===` read from the tags and Fractera main.

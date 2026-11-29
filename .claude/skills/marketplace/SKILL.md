@@ -54,6 +54,13 @@ is one more walled element, never a privileged one.
    personally → the research → published with the author mark. A custom element does not offer itself (Roma, 854). The author's private
    repository is read through Fractera's GitHub App the author installs on it — no token handed over (v1.4).
 
+   **Its landing comes first, and it is the author's own work:** the element's public page, built in that element with the author's
+   resources; its link is the field `page` of the application (v1.3), and the store shows that page inside itself. There is no second
+   landing. Roma, 2026-11-29: «любой кто построит элемент обязан построить его морду, то есть публичную страницу»; «пользователь сам
+   создает landing и от того насколько он качественный и привлекательный в первую очередь зависит продажа». Tell every author so together
+   with the 50/50 shares, before they apply. What makes the page ready — the element skill `use-marketplace` §4. Never hand a starter's
+   landing to the store or to another node as a task.
+
 ## 4. Money — Roma's rules
 
 One-time price set by the author, no subscription; free starters exist and take the same road without paying; one payment per cart;
