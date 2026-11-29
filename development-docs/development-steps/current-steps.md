@@ -19,12 +19,19 @@ agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
+- **2140 (13:34), it came in the middle of my work, so it is NOT acted on until his own new message confirms it (asked in 2141: «пиши»):**
+  «Я с тобой не согласен по крайней мере на раннем этапе я не собираюсь платить ничего потому что я ничто не зарабатываю. Сейчас мне нужен
+  режим максимально экономии … Пиши процедуру при которой платной элементы разрабатывается в публичном репозитории, затем после завершения
+  тестирования переносится в приватной и … пользователю … рассказать в тот момент когда он начинает задумываться о продаже элемента … навыки
+  связанные с продажей и именно там нужно описать процедуру именно так как я тебе сказал». I told him that $12 is GitHub's free monthly
+  allowance, not a price. If he confirms: the skill `marketplace` (core) and `use-marketplace` (both templates: workshop commits, dry
+  releases, the checks again), his four points, plus one line to the author that forks made while it was public stay public.
 - **2136 (13:27), 2138 (13:29), checks and private repositories:** «Правильно ли я понимаю что такие проверки возможны только в публичных
   репозиториях?» · «Можем я могу работать правилом при котором в процессе разработки приди должен оставаться публичным чтобы проходить
   проверки затем после завершения публикации он должен стать приватным?» Answered (2137, 2139, from GitHub's documentation): checks run in
   private ones too ($12 a month included on the free plan; Linux $0.006, Windows $0.010 a minute); public first and private later is not
   advised for a paid starter: forks made meanwhile stay public. Proposed: a paid starter is private from its first commit and is checked
-  before a release, the core and free ones are public. **His «да» to that rule is awaited; nothing is written or changed.**
+  before a release, the core and free ones are public. He disagreed (2140).
 - **2130 (13:14), 2132 (13:17) «Давай с первой.»** = 873-1 only, at max effort; verbatim with my estimate in new-steps/873/873-1.md.
 - **2125/2128 (13:10), the Pult hangs:** not the code: Vodafone Spain blocks 188.114.96.5/97.5 since 12:44/12:51 UTC (hayahora.futbol).
   The temporary address answers 200. The button moves there only on his word «переключи», and back after the block.
@@ -105,7 +112,7 @@ The starter is native; `noindex` is in `_data/meta.json`.
 without it 0 fonts load, 31 console errors. Read 868-5.md before any word about it.
 
 **WAITING FROM ROMA:** (0) the purchase, then the report; (0a) the window 52f9891b: Actions on in the fork (the Pult does not open for
-him now, he may answer in the chat); (1) «да» to the rule for private starters (2139); (2) a snapshot of the red strip about the subscription (the yellow
+him now, he may answer in the chat); (1) «пиши» to 2140/2141; (2) a snapshot of the red strip about the subscription (the yellow
 one goes beside it); (3) may I start the core's health watcher (stopped, last started on 26 November)? Never without his word.
 aifa.dev's agent asks him about three deleted elements: he answers there. fractera.ai's GitHub window for the store: until 01:35 UTC, 30 Nov.
 
