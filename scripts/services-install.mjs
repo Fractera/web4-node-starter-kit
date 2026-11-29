@@ -912,8 +912,10 @@ for (const entry of registry.services) {
     let movedAside = null
     if (existsSync(join(dir, 'node_modules'))) {
       const aside = join(dir, `node_modules.old-${Date.now()}`)
-      // 873-2: named before npm ci starts — a pass cut in the middle still leaves the way back on record
-      try { renameSync(join(dir, 'node_modules'), aside); movedAside = aside; kept({ id: entry.id, nodeModules: relative(dir, aside) }) } catch { /* не вышло — npm ci попробует сам */ }
+      // 873-2: named before npm ci starts — a pass cut in the middle still leaves the way back on record. 873-3: named BEFORE the rename —
+      // a power cut between the two would leave the element with no node_modules and no name of the old ones; a name whose folder never
+      // came is skipped by the return
+      try { kept({ id: entry.id, nodeModules: relative(dir, aside) }); renameSync(join(dir, 'node_modules'), aside); movedAside = aside } catch { /* не вышло — npm ci попробует сам */ }
     }
     let ci = run('npm', ['ci', '--no-audit', '--no-fund'], dir)
     if (movedAside && !KEEP_FILE) try { rmSync(movedAside, { recursive: true, force: true }) } catch { say('  прежняя папка библиотек занята другой программой — удалится при следующей установке') }

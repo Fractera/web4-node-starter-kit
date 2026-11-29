@@ -29,11 +29,11 @@
 // 743-2: the update is done by the version it updates to — `scripts/node-update-stage0.mjs` (frozen) fetches the fork and runs THIS file
 // of the target from a throwaway worktree with `--root <node>`; the mark below tells stage 0 that this file knows that contract.
 // @handoff v1
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, rmdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { machineEnv } from '../lib/deploy/git-identity.mjs'
 
@@ -79,10 +79,14 @@ Object.assign(env, machineEnv())
 
 let current = 'check'
 const say = (s) => console.log(s)
+// 873-3: what a recovery of this run must know if it is cut (power, a kill) stays in every write of the state — `backup` (its folder),
+// `modules` (`copied` once the copy of the core's node_modules is whole, before npm install; `none`), `child` (the pid of the child it
+// waits for: while that child lives, nobody takes the update over — lib/deploy/update-cut.cjs)
+const progress = {}
 const write = (s) => {
   if (PREFLIGHT) return
   mkdirSync(dirname(STATE), { recursive: true })
-  writeFileSync(STATE, JSON.stringify({ pid: process.pid, startedAt, stage: current, updater: UPDATER, ...s }, null, 2) + '\n')
+  writeFileSync(STATE, JSON.stringify({ pid: process.pid, startedAt, stage: current, updater: UPDATER, ...progress, ...s }, null, 2) + '\n')
 }
 const stage = (name, words) => { current = name; write({ state: 'running' }); say(`\n── ${words}`) }
 // 719: обновление, кончившееся до сборки ядра, будит главного агента само (`agent-return.mjs --update-stopped`, вне дерева ядра);
@@ -130,10 +134,18 @@ async function endWith(state, extra, word) {
   finish(state, { ...extra, told })
 }
 const answering = (l) => (l?.elements ?? []).filter((e) => check.answered(e)).length
+// 873-3: a child by `spawn`, its pid in the state while it runs — an updater killed alone leaves its child working, and a recovery must
+// wait for it instead of returning the node under it. `OUT` — the update's own output (the door's log); a recovery's — its log file.
+let OUT = 'inherit'
 function run(cmd, args, label) {
   say(`$ ${label}`)
-  const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', env, windowsHide: true, shell: IS_WIN && cmd.endsWith('.cmd') })
-  return r.status === 0
+  return new Promise((done) => {
+    let child
+    try { child = spawn(cmd, args, { cwd: ROOT, stdio: OUT, env, windowsHide: true, shell: IS_WIN && cmd.endsWith('.cmd') }) } catch { done(false); return }
+    if (child.pid) { progress.child = child.pid; write({ state: 'running' }) }
+    child.on('error', () => { delete progress.child; done(false) })
+    child.on('close', (code) => { delete progress.child; write({ state: 'running' }); done(code === 0) })
+  })
 }
 const npm = IS_WIN ? 'npm.cmd' : 'npm'
 const node = (script, ...args) => [process.execPath, [join(ROOT, 'scripts', script), ...args]]
@@ -262,6 +274,7 @@ stage('room', 'место на диске для копий обновления
 }
 
 // ── 2. копия несохранённого ─────────────────────────────────────────────────────────────────────────────────────────────────
+progress.backup = relative(ROOT, BACKUP)
 stage('backup', `копия несохранённого — ${BACKUP.slice(ROOT.length + 1)}`)
 mkdirSync(BACKUP, { recursive: true })
 const entries = statusEntries()
@@ -435,7 +448,7 @@ try {
   // 873-2: data is never returned — a migration only adds, so the version before still runs on it (its contract's `keeps`).
   const warnings = []
   stage('migrate', 'переходы новой версии — журнал миграций')
-  if (!run(process.execPath, [join(ROOT, 'scripts', 'migrate.mjs'), '--by', 'update', '--root', ROOT], 'npm run migrate')) warnings.push('журнал миграций не запустился: npm run migrate')
+  if (!(await run(process.execPath, [join(ROOT, 'scripts', 'migrate.mjs'), '--by', 'update', '--root', ROOT], 'npm run migrate'))) warnings.push('журнал миграций не запустился: npm run migrate')
 
   // ── 6. зависимости и сторожа — до остановки узла ──────────────────────────────────────────────────────────────────────────
   if (depsOf(oldHead) !== depsOf('HEAD')) {
@@ -445,10 +458,13 @@ try {
     if (!copy.ok) await rollback('копия зависимостей ядра')
     // a node without node_modules before (never in life, but said): the return removes what the install made
     modulesCopied = copy.none ? 'none' : true
-    if (!run(npm, ['install', '--no-audit', '--no-fund'], 'npm install')) await rollback('npm install')
+    // 873-3: on disk before npm install starts — a recovery returns the copy only when it is whole
+    progress.modules = copy.none ? 'none' : 'copied'
+    write({ state: 'running' })
+    if (!(await run(npm, ['install', '--no-audit', '--no-fund'], 'npm install'))) await rollback('npm install')
   }
   stage('guards', 'сторожа сборки ядра — отдельно, пока узел работает')
-  if (!run(npm, ['run', 'prebuild'], 'npm run prebuild')) await rollback('сторожа сборки (npm run prebuild)')
+  if (!(await run(npm, ['run', 'prebuild'], 'npm run prebuild'))) await rollback('сторожа сборки (npm run prebuild)')
   pastGuards = true
 
   // ── 7. элементы ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -457,14 +473,14 @@ try {
   // 873-2: what the installer would delete of an element's previous life is kept and named in KEPT; an element that does not move is
   // no warning any more — the node cannot be «new» without it, so it returns whole.
   const install = node('services-install.mjs', '--keep-undeployed', '--keep-previous', KEPT)
-  if (!run(install[0], install[1], 'npm run services:install') && !run(install[0], install[1], 'npm run services:install (второй проход — сбой сети бывает)')) {
+  if (!(await run(install[0], install[1], 'npm run services:install')) && !(await run(install[0], install[1], 'npm run services:install (второй проход — сбой сети бывает)'))) {
     await returnWhole('элементы не встали на новые версии (журнал установки выше)')
   }
   const power = require('../lib/web4-items/element-power.cjs')
   for (const s of readJson(REGISTRY)?.services ?? []) {
     if (known.has(s.id) || power.isOff(s)) continue
     const on = node('element-power.mjs', s.id, 'on')
-    if (!run(on[0], on[1], `npm run power -- ${s.id} on`)) await returnWhole(`новый элемент ${s.id} не включился`)
+    if (!(await run(on[0], on[1], `npm run power -- ${s.id} on`))) await returnWhole(`новый элемент ${s.id} не включился`)
   }
 
   // ── 8. ядро ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -473,16 +489,18 @@ try {
   building = true
   // 873-2: the copy of the previous build stays until the check below (scripts/serve.mjs drops it otherwise)
   env.FRACTERA_KEEP_NEXT_BACKUP = '1'
-  if (!run(rebuild[0], rebuild[1], 'npm run serve:rebuild')) await returnWhole('сборка ядра не удалась', { coreStartedNew: true })
+  if (!(await run(rebuild[0], rebuild[1], 'npm run serve:rebuild'))) await returnWhole('сборка ядра не удалась', { coreStartedNew: true })
   coreBuilt = true
 
   // ── 8½. проверка — узел смотрит на себя без модели (873-2) ───────────────────────────────────────────────────────────────
-  stage('check', 'проверка узла после сборки: ядро, вход, данные, каждый элемент, перезапуски')
+  // 873-3: `verify`, not a second `check` — a recovery tells the post-build check from the first stage by its name
+  stage('verify', 'проверка узла после сборки: ядро, вход, данные, каждый элемент, перезапуски')
   const look = await check.settle(ROOT, before.look, { commit: newHead, builtAfter: startedAt, allowGone: retired, ...SETTLE })
   for (const line of check.words(look.after)) say(`  ${line}`)
   for (const n of look.notes) say(`  · ${n}`)
   if (!look.ok) await returnWhole(`проверка после сборки: ${look.failures.slice(0, 4).join('; ')}${look.failures.length > 4 ? ` и ещё ${look.failures.length - 4}` : ''}`)
   say(`проверка прошла: ядро ${newHead} и ${answering(look.after)} элементов отвечают`)
+  stage('after', 'после проверки: каталог «Все проекты», снятые элементы')
 
   // ── 9. после проверки — необратимое: каталог, снятые элементы, база навыков, уборка копий ──────────────────────────────────
   // 662-1: каталог «Все проекты» — от НОВОГО ядра. ✗ Замерено на узле владельца 2026-11-06: каталог шага 7 (`services-install`) отправлял
@@ -491,7 +509,7 @@ try {
   // 716: the retired natives — 873-2: only now, after the check, so a return never meets a moved folder.
   if (retired.length) {
     const r = node('element-retire.mjs', ...retired)
-    if (!run(r[0], r[1], `npm run element:retire -- ${retired.join(' ')}`)) warnings.push(`снятые элементы ${retired.join(', ')} убраны не полностью — npm run element:retire -- ${retired.join(' ')}`)
+    if (!(await run(r[0], r[1], `npm run element:retire -- ${retired.join(' ')}`))) warnings.push(`снятые элементы ${retired.join(', ')} убраны не полностью — npm run element:retire -- ${retired.join(' ')}`)
   }
   stage('skills', 'база навыков узла — в граф')
   // ✗ Замерено на узле владельца 2026-11-03: сразу после сборки ядра граф ещё поднимался (крышка открывает все процессы разом), и
@@ -503,9 +521,9 @@ try {
       await new Promise((r) => setTimeout(r, 2000))
     }
   }
-  if (!run(npm, ['run', 'skills-base'], 'npm run skills-base')) warnings.push('база навыков не загрузилась: npm run skills-base')
+  if (!(await run(npm, ['run', 'skills-base'], 'npm run skills-base'))) warnings.push('база навыков не загрузилась: npm run skills-base')
   // 627-3: каталог навыков — готовым файлом из релиза ядра (release.json); те же векторы на месте — ничего не скачивается.
-  if (!run(npm, ['run', 'skills-catalog'], 'npm run skills-catalog')) warnings.push('каталог навыков не загрузился: npm run skills-catalog')
+  if (!(await run(npm, ['run', 'skills-catalog'], 'npm run skills-catalog'))) warnings.push('каталог навыков не загрузился: npm run skills-catalog')
   stage('cleanup', 'копии обновления больше не нужны — удаляю')
   try { ret.dropCopies(ROOT, { before, keptFile: KEPT, say }) } catch (e) { warnings.push(`копии обновления удалены не все: ${e.message}`) }
 

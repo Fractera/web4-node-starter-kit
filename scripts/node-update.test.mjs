@@ -245,6 +245,7 @@ try {
     assert.deepEqual(snapshot(n), was, tail(r))
     assert.match(s.told?.text ?? '', /^🟠 /, 'the one word to the person says it returned')
     assert.equal(existsSync(`${n.dir}-next-backup`), false, 'no copy of the core build is left after a whole return')
+    assert.equal(existsSync(`${n.dir}-next-backup.partial`), false, '873-3: nor a copy in the making')
   }
 
   target('alpha v0.0.3 — its build fails', pin('v0.0.3'))
@@ -269,7 +270,7 @@ try {
   target('alpha v0.0.4 — its door answers 404', pin('v0.0.4'))
   await t('(g) a good build whose element stops answering its door → the check fails → the whole node back, checked', async () => {
     const n = await prepare('g'); const was = snapshot(n)
-    asBefore(n, was, update(n), 'check')
+    asBefore(n, was, update(n), 'verify')
     killAll(n.env.PM2_STUB_STATE)
   })
   target('alpha v0.0.2 — a good update', pin('v0.0.2'))
@@ -278,6 +279,8 @@ try {
     const r = update(n)
     const s = state(n.dir)
     assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    // 873-3: what a recovery would need stays in the state — its backup folder; no child is left named once the update ended
+    assert.match(s.backup ?? '', /^logs[\\/]node-update[\\/]\d{4}-/); assert.equal(s.child, undefined)
     const now = snapshot(n)
     assert.notEqual(now.head, was.head); assert.equal(git(n.dir, 'log', '-1', '--format=%s', 'HEAD^2'), 'alpha v0.0.2 — a good update')
     assert.equal(now.alpha.head, tagCommit('v0.0.2')); assert.notEqual(now.alpha.live, was.alpha.live); assert.notEqual(now.core, was.core)
@@ -330,6 +333,7 @@ try {
     const s = state(dir)
     assert.equal(s.stage, 'guards', `${s.reason}${tail(r)}`); assert.equal(s.returned, true, tail(r))
     assert.match(r.stdout, /копия зависимостей ядра: /, 'the copy was made before npm install')
+    assert.equal(s.modules, 'copied', '873-3: the state says the copy was whole before npm install')
     assert.equal(readFileSync(join(dir, 'node_modules', '.lock-marker'), 'utf8'), 'before', 'the node_modules the old code runs with')
     assert.equal(existsSync(`${dir}-node_modules-before`), false, 'no copy is left')
   })
@@ -337,7 +341,7 @@ try {
     const notice = createRequire(import.meta.url)('../lib/node/tg-build-notice.cjs')
     assert.match(notice.updateWords('ru', { kind: 'returned', stage: 'core', cause: 'next build упал', n: 13 }), /^🟠 Обновление не прошло на шаге «сборка ядра»: next build упал\. Узел сам вернулся .* 13 элементов .* Повторить можно в любой момент\.$/)
     assert.match(notice.updateWords('en', { kind: 'done', changes: 4, head: 'abc12345', n: 2 }), /^🟢 The node is updated: 4 changes from Fractera, the core abc12345\./)
-    assert.match(notice.updateWords('ru', { kind: 'partial', stage: 'check', what: 'alpha: дверь /api/health не отвечает (404)' }), /^🔴 .*«проверка после сборки»: причина в журнале обновления — и узел вернулся не полностью: alpha: дверь/)
+    assert.match(notice.updateWords('ru', { kind: 'partial', stage: 'verify', what: 'alpha: дверь /api/health не отвечает (404)' }), /^🔴 .*«проверка после сборки»: причина в журнале обновления — и узел вернулся не полностью: alpha: дверь/)
     const r = join(base, 'notice'); mkdirSync(join(r, 'data', 'node'), { recursive: true })
     const held = join(r, 'data', 'node', 'tg-build.json')
     writeFileSync(held, JSON.stringify({ at: new Date().toISOString(), sent: [{ chat: 1, id: 2 }], held: new Date().toISOString() }))
