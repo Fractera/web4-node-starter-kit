@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a built, waits for Roma's «да»; then 868-5b…d and 868-6**;
+**Active steps:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5a accepted (2067), 868-5b NOW, then 868-5c, 868-5d and 868-6**;
 863 — 863-1 done in code (the notices in Telegram), the rest is queued in its file; 871 — the core part is built on the Mac, the release
 waits for the test purchase (new-steps/871/871-8.md); 872 — z8asv gets no Telegram messages, to be measured on fractera.ai.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
@@ -74,10 +74,13 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   served copy under `env -i`, as `logs/871/tpl-copy.sh` does, never with the node's keys.
 - **After it:** 868-5d, the form «Предложить в маркетплейсе» asks for the page; it rides in the next core build with the PDF fix.
 
-**WAITING FROM ROMA:** (0) his «да» to the face of Exa (868-5a, sent in 2061–2065); (1) the answer of fractera.ai's bot to the stop of
+**Roma 2067 (11:53 UTC), verbatim:** «Посадочные страницы мне нравится а вот по Stripe я по ошибке закрыл повторение что нужно делать
+куда нажимать» = the face is accepted (868-5a done), the window of 868-5b is prepared, its press is his own act; his snapshot shows the
+Stripe SANDBOX dashboard (the right place). The field is on dashboard.stripe.com/settings/public (Stripe's API reference and its Checkout
+policies page, read 29 November); the new window asks for a photo of it.
+**WAITING FROM ROMA:** (1) the answer of fractera.ai's bot to the stop of
 the landing: the window 67cb82a2 was closed at 11:46, the answer has not come (what the store's card opens, WebView or not, z8asv);
-(2) the terms URL in Stripe: the window fac73ee4 was closed at 11:50 with no «есть» / «нет» here, so it is still UNKNOWN, never taken
-as «есть» (868-6, line 3); asked again in one line; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
+(2) a photo of the terms URL in Stripe (868-6, line 3), still UNKNOWN, never taken as «есть»; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 
 **863-1, done** (the proofs, the mistake and what is left are in its file): `lib/agent-kit/stop-line.cjs`, called by `pulse.cjs`, serves the main agent, the
