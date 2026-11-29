@@ -94,6 +94,9 @@ After it one file goes back
 to fractera.ai: the entry, the sha256 match, native + meta.json, the frame's flags.
 **Roma 2095 (verbatim in 868-6.md):** the purchase is on aifa.dev, and I follow it through files to its agent, as with fractera.ai. The first
 file (its state before the update, read only) is sent with a window. It is not the «да» to the three acts below.
+**Roma 2099 (verbatim in 868-7.md):** once the updates are ready he walks many cases of purchase and activation, sends what he dislikes, I
+redo it, round after round, until the road from the idea to the use is ideal. 868-7 = the rounds and 15 draft cases; fixes go in one
+batch for each round.
 **WAITING FROM ROMA:** the answer of aifa.dev (`for-mac-aifa-before-update.md`); (0) the one «да»: the rule of 2090, the wake of a7v66, the entry at $7.00; (3) a snapshot of the red strip about the subscription: no code of it was found, the yellow one goes beside it;
 (4) may I start the core's health watcher (stopped, last started on 26 November)? Never started without his word.
 

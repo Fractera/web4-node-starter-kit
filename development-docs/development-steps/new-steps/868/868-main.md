@@ -53,5 +53,6 @@ to 10 results with highlights; each result above 10 +$1 / 1k; AI summaries +$1 /
 4. 868-4 publication: the private repository + tag (Roma's window), the report file for fractera.ai.
 5. 868-5 the starter's own face (story by Roma 1797 + the memory, 1800), built by me; the store shows it and sells it.
 6. 868-6 the road live on aifa.dev with Stripe's test card.
+7. 868-7 the rounds: Roma walks the cases of purchase and activation, I fix, until the road is ideal (2099).
 
 **Not in it:** Fractera's own Exa key in any starter; payouts to authors; the authors' offer wire (deferred, Roma 1717).
