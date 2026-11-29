@@ -69,14 +69,16 @@ harness: an unquoted git identity, then the mirror's HEAD named `master`). Measu
 114 GB free after the room step; `prepare.sh` of e15d95b6 passed WHOLE in 1.3 min (apt, NodeSource 22, pm2, user, wall helpers, nginx,
 ufw, resolver, pm2-startup); the image's `/etc/gitconfig` holds `safe.directory = *` (set aside for the run). The door's children get
 `childEnv()` (no NEXT_*, PORT, HOSTNAME, NODE_ENV) — the proof does the same since 21:10.
-**873-5 + 873-6 built, committed 1ffb28b9** (workbench + `new-step-873` for CI): `RELEASE.json` 1.3.0 with plain words en/ru,
+**873-5 + 873-6 built, committed 1ffb28b9, CI 46311505537 GREEN on Linux and Windows (21:41: the stand with the release word, the real
+core build with the new banner, check:release in the prebuild)** (workbench + `new-step-873`): `RELEASE.json` 1.3.0 with plain words en/ru,
 `check:release` + `release-record.test.mjs` (negative: 3 spoiled copies refused), `NEXT_PUBLIC_RELEASE` → `/api/health.release`, node:check
 prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) asserts it), the door returns `release {now, next}`; the banner by tone
 (calm / warn / alarm, test with a spoiled-rule negative), version headline, «Что нового» and «Журнал» folded by `Collapsible`, button
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
-**NEXT ACTION:** when run 46311212006's Linux job ends — read its `===REAL===` lines (`gh api repos/aifa-agi/web4-node-starter-kit/actions/
+**RUNNING TOO (21:23, Roma 2202 «Делай» to the plan of 2200: B and C → one core build here → his release → the servers):** B run
+46311911055, C run 46311916107, both on 9073836f (with 873-5/6). **NEXT ACTION:** when run 46311212006's Linux job ends — read its `===REAL===` lines (`gh api repos/aifa-agi/web4-node-starter-kit/actions/
 jobs/<id>/logs`, the job id from `gh run view <run> --json jobs`); the CI of 1ffb28b9 on `new-step-873` (stand + build). Then B and C,
 then ask Roma for ONE core build of the Mac (the eye check of the banner), the release candidate re-runs A/B/C, his release.
 
