@@ -19,6 +19,12 @@ agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
+- **2154–2155 (13:56, photos), the letters; 2156 (13:57, in the middle of my work):** «в почте я всегда вижу бешеное количество уведомлений» ·
+  «я в этих репозиториях вообще запутался и … не понимаю почему сервер Fractera должен быть подключён через чужой репозиторий а не
+  напрямую. Сделай запрос к нему если это нужно». Answered (2157): the two repositories; a node installs only from a direct fork (his rule
+  of 2026-10-01, `check-origin.mjs`), so a direct connection would need that rule changed; no request was sent (its agent read the
+  remote at 12:40). The letters: 108 failed runs of the original since 18 November (98 pushes, 10 daily), where Windows was red in
+  both runs looked at. Idea, not asked and not built: the daily run only in the original, not in forks.
 - **2144 (13:40), the next work, it came in the middle of mine, so nothing is changed by it until he says it in a message of its own:**
   «Почти что все последующие разработки Клементом в тч на продажу будут идти на сервере локально делать это больше не будем. Локально будем
   делать только следующую часть маркетплейса а именно: коллаборация 50 на 50». It agrees with 2089/2090 (I build no elements). To ask:
