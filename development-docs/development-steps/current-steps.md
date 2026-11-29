@@ -7,13 +7,15 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active step:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
+**Active steps:** 871 (the quiz by versions, tonight) and 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 03:20 UTC — THE RELEASE IS OUT (Roma's run, `===869_FIX_DONE===`): native v0.1.90 5c98e6d, custom v0.3.252
-10669e7, stripe v1.3.49 09e6d7a (the tags on GitHub = the workshops), auth v2.4.49, data v2.2.37, storage v1.1.57, cache v0.1.50, memory
-v2.2.57, market v0.1.4; the pins in the core; core = fork = Fractera main = **e15d95b6** (a89bb29e, d4ec0993, fb9320b9 are in it). The six
-natives are being deployed on the Mac (the deploy door, 03:20).
+**Last change:** 2026-11-29 03:30 UTC — **STEP 871 STARTED: the quiz grows by versions** (Roma 2000, his go, verbatim in
+new-steps/871/871-main.md: «Начинай и помни что меня ты не найдешь , действий от моего лица и моих интересах … Поп дип о необходимости
+изменения пользовательского интерфейса у квиз в том числе в приложении»). I decide on his behalf; a publication, a payment, a server
+update, a message to others and a push to Fractera stay his. The Exa page, when it comes, goes first. The release of 869 is out (core =
+fork = Fractera e15d95b6 then); the six natives run it on the Mac (deployed 03:20–03:28, all ok, five health answers, cache is off by
+default).
 
 ## The night of 29 November — Roma 1984: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь нужно от меня?»
 
@@ -24,11 +26,6 @@ Not without him: a publication, a payment, a server update, a core build. No Tel
   friends see it before it is published.
 - **The release is DONE** (above; `logs/869-fix-release.sh`). fractera.ai and aifa.dev do not have it yet: one server update each, after
   Roma's word. Stripe's folder on fractera.ai stands on its own merge 50aa68e: before it goes to v1.3.49 compare the trees.
-- **Roma 1997 (03:17), his next wish — the product quiz grows by versions** (verbatim in Telegram 1997, kept in new-steps once he
-  confirms): after the final tree, a second phase makes earlier trees — the smallest working version first, then the intermediate ones;
-  each is launched and tested, and its lessons correct every later tree; every branch carries its number AND the version it appears in;
-  the dialogue also decides the first versions; a big tree is costly to hand to a model — «возможно поэтому дерево должно быть … граф?»;
-  «сложно или справишься без меня?» NOTHING started; my answer asks for his «начинай».
 - **868-6:** the run sheet is in new-steps/868/868-6.md (f2d5081f): 12 lines, stop rules; line 3 — a terms-of-service URL in Stripe's
   public details if the checkout sends `consent`, otherwise `502 stripe_refused`.
 - **Small:** fb9320b9 — `serve:status` prints the folder's version, the pin only where they differ (promised in 1956); on the Mac vectors,
