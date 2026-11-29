@@ -19,21 +19,12 @@ agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
 
-- **2140 (13:34), confirmed by 2142 (13:36): «Убираю сначала публичный потом закрытый – пиши»** (read as «Выбираю»: «пиши» was the word I
-  had asked for in 2141): «Я с тобой не согласен по крайней мере на раннем этапе я не собираюсь платить ничего потому что я ничто не
-  зарабатываю. Сейчас мне нужен режим максимально экономии … Пиши процедуру при которой платной элементы разрабатывается в публичном
-  репозитории, затем после завершения тестирования переносится в приватной … рассказать в тот момент когда он начинает задумываться о
-  продаже элемента … навыки связанные с продажей и именно там нужно описать процедуру именно так как я тебе сказал».
-  **Done:** one text, written in `lib/instructions/element/skills/use-marketplace/SKILL.md` and copied into both workshops, and a paragraph
-  in the skill `marketplace` §3.4. Mine beside his four points: the copies and the forks stay public (told in 2141), the history is read for
-  keys and personal data before it goes public, and once private it stays private. The node's button makes an element's repository private
-  (`element-github.ts:370`), so each switch is the person's act on GitHub. It rides with the release of 873-1.
-- **2136 (13:27), 2138 (13:29), checks and private repositories:** «Правильно ли я понимаю что такие проверки возможны только в публичных
-  репозиториях?» · «Можем я могу работать правилом при котором в процессе разработки приди должен оставаться публичным чтобы проходить
-  проверки затем после завершения публикации он должен стать приватным?» Answered (2137, 2139, from GitHub's documentation): checks run in
-  private ones too ($12 a month included on the free plan; Linux $0.006, Windows $0.010 a minute); public first and private later is not
-  advised for a paid starter: forks made meanwhile stay public. Proposed: a paid starter is private from its first commit and is checked
-  before a release, the core and free ones are public. He disagreed (2140).
+- **2144 (13:40), the next work, it came in the middle of mine, so nothing is changed by it until he says it in a message of its own:**
+  «Почти что все последующие разработки Клементом в тч на продажу будут идти на сервере локально делать это больше не будем. Локально будем
+  делать только следующую часть маркетплейса а именно: коллаборация 50 на 50». It agrees with 2089/2090 (I build no elements). To ask:
+  what the 50/50 collaboration is for him (the authors' shares are in 862-5, not built), and when it goes before the queue.
+- **2136, 2138, 2140, confirmed by 2142 (13:27–13:36): a paid element is public while it is built and tested, private for the sale;** the
+  author hears it at the first thought of selling. Verbatim, what is done and what I added: new-steps/868/868-8.md. It rides with 873-1.
 - **2130 (13:14), 2132 (13:17) «Давай с первой.»** = 873-1 only, at max effort; verbatim with my estimate in new-steps/873/873-1.md.
 - **2125/2128 (13:10), the Pult hangs:** not the code: Vodafone Spain blocks 188.114.96.5/97.5 since 12:44/12:51 UTC (hayahora.futbol).
   The temporary address answers 200. The button moves there only on his word «переключи», and back after the block.
@@ -84,7 +75,10 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   run from an agent's session, even `--preflight`: not bypassed.
 - **The trial build:** `===BUILD_WALL_OK===`, RC=0, 207 s, made from 88285a2f (the line prints HEAD at its end); `--check` of the release
   script green, its two negatives stop it.
-- **Next:** (1) both dry releases again (the workshops got one more commit each), (2) `bash logs/873-release.sh --check` again; (3) the window 52f9891b
+- **A trap caught at 13:40:** both dry releases were RED (RC=1: the description of `use-marketplace` had 512 characters, the limit is 440),
+  while the notification said «exit code 0» (a wrapper) and `--check` was green (it did not run them). Fixed: 424 characters (custom
+  54ee50a, native f1569e1, core adf49a46), and the script now runs BOTH dry releases before anything is published.
+- **Next:** (1) the `--check` started at 13:42 → `logs/873-check.log`, its last line is the real RC; (3) the window 52f9891b
   (Roma switches Actions on in the fork) → push HEAD to `new-step-873` of the fork → `gh run list -R aifa-agi/web4-node-starter-kit`:
   Linux and Windows green; red → fix, same branch; (4) the whole prebuild RC=0 on the exact commit; (5) the window with
   `! bash logs/873-release.sh`, no commit in the core while it runs; (6) the proofs of checklist line 9, the summary, the step's close.
