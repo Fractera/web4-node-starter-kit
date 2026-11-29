@@ -226,7 +226,8 @@ t('847 every core door the custom template calls with its own key passes the gat
   assert.deepEqual(lost, [])
 })
 t('the gate: the element\'s rule stands after the owner at the machine and before the session cookie, and refuses the internet', () => {
-  const src = readFileSync(join(ROOT, 'proxy', 'common.ts'), 'utf8')
+  // 873-1: a Windows checkout has CRLF, and the next line looks for two lines of the file
+  const src = readFileSync(join(ROOT, 'proxy', 'common.ts'), 'utf8').replace(/\r\n/g, '\n')
   const owner = src.indexOf('if (isOwnerAtMachine(request)) {\n      return NextResponse.next();')
   const rule = src.indexOf('if (isElementDoor(pathname) && request.headers.get("x-node-key") && !fromInternet(request.headers)) {')
   const cookie = src.indexOf('const sessionToken =')
