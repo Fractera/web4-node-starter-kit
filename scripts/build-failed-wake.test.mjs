@@ -58,9 +58,20 @@ try {
     assert.equal(r.woke, true); assert.equal(r.reason, 'woke-by-failure')
     assert.match(woke[0].text, /the node update ended WITHOUT success/)
   })
-  await t('serve.mjs: a failed build of an update spawns the waiter even with nobody working; a failed core build calls the failure wake', async () => {
+  await t('873-2: a returned update — the agent hears the node returned whole and that the person already has the word; it is not asked to tell it again', async () => {
+    woke.length = 0; answer = { ok: true }
+    const since = Date.now() - 1000
+    writeFileSync(join(root, 'data', 'node', 'node-update.json'), JSON.stringify({ state: 'failed', reason: 'сборка ядра не удалась — узел вернулся как был', returned: true, told: { text: '🟠 Обновление не прошло на шаге «сборка ядра»', count: 1 }, finishedAt: new Date().toISOString() }))
+    const r = await ret.afterUpdate(root, since, { every: 50, limitMs: 2000, say: () => {} })
+    assert.equal(r.woke, true)
+    assert.match(woke[0].text, /the node returned whole to the version before and checked itself/)
+    assert.match(woke[0].text, /The node already told the person in Telegram: «🟠 Обновление не прошло на шаге «сборка ядра»»\. Never repeat it/)
+    assert.doesNotMatch(woke[0].text, /Tell the person in Telegram, in their language: what broke/)
+  })
+  await t('serve.mjs: every build of an update spawns the waiter, good or failed, with or without agents (873-2: after a good build the update still checks and may return the node); a failed core build calls the failure wake', async () => {
     const s = readFileSync(join(process.cwd(), 'scripts', 'serve.mjs'), 'utf8')
-    assert.match(s, /buildWhat === "update" && \(agentBack \|\| failed\)/)
+    assert.match(s, /if \(buildWhat === "update"\) \{\n\s+spawnSync\(process\.execPath, \[path\.join\(root, "scripts", "spawn-free\.mjs"\), path\.join\(root, "scripts", "agent-return\.mjs"\), "--after-update"/)
+    assert.doesNotMatch(s, /buildWhat === "update" && \(agentBack \|\| failed\)/, 'the waiter is no longer conditional on agents or a failure')
     assert.match(s, /agentReturn\.afterBuildFailed\(root, summary,/)
   })
 } finally {

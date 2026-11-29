@@ -59,7 +59,7 @@ const env = {}
 for (const [k, v] of Object.entries(process.env)) if (!/^(GIT_|CLAUDECODE|NEXT_|__NEXT|FRACTERA_|PM2_STUB|FAKE_)/.test(k)) env[k] = v
 Object.assign(env, {
   HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: home, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(home, '.gitconfig-empty'),
-  FRACTERA_NO_WAKE: '1', FRACTERA_CHECK_WAIT_MS: '4000', FRACTERA_CHECK_GAP_MS: '300', PM2_STUB_STATE: join(base, 'pm2-plain.json'),
+  FRACTERA_NO_WAKE: '1', FRACTERA_CHECK_WAIT_MS: '15000', FRACTERA_CHECK_GAP_MS: '300', PM2_STUB_STATE: join(base, 'pm2-plain.json'),
   PATH: `${bin}${delimiter}${process.env.PATH}`,
 })
 // this process asks pm2 too (the look) — through the same stand-in, never the machine's own pm2
@@ -80,15 +80,16 @@ const killAll = (file) => { for (const a of Object.values(stub(file))) if (alive
 const stubs = []
 
 try {
-  const [CORE, ALPHA, SOLO] = await freePorts(3, 25400)
+  const [CORE, ALPHA, SOLO, BETA] = await freePorts(4, 25400)
   const work = join(base, 'forkwork'); mkdirSync(work)
   const tar = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', 'HEAD'], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
   assert.equal(tar.status, 0, String(tar.stderr))
   assert.equal(spawnSync('tar', ['-xf', '-'], { cwd: work, input: tar.stdout }).status, 0)
 
   // an element's own repository: a passport, an env example, a lock, and a build.mjs that makes a standalone server — or breaks
-  const elementFiles = (dir, id, port, version, how) => {
-    writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port } }, null, 2) + '\n')
+  const elementFiles = (dir, id, port, version, how, { one = false } = {}) => {
+    // `one` — an element with ONE build folder (no distDirEnv): the installer copies its standalone aside before the build (standalone-prev)
+    writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port } }, null, 2) + '\n')
     writeFileSync(join(dir, '.env.example'), '# kind: derived\nPORT=\n# kind: own\nGREETING=hello\n')
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: id, version: version.slice(1), private: true, scripts: { build: 'node build.mjs' } }, null, 2) + '\n')
     writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({ name: id, lockfileVersion: 3, packages: { '': { name: id }, ...(version === 'v0.0.1' ? {} : { 'node_modules/left-pad': { version: version.slice(1) } }) } }, null, 2) + '\n')
@@ -107,11 +108,20 @@ try {
   const ALPHA_GIT = join(base, 'alpha.git')
   git(base, 'clone', '-q', '--bare', alphaWork, ALPHA_GIT)
   const tagCommit = (v) => git(alphaWork, 'rev-parse', `${v}^{commit}`)
+  const betaWork = join(base, 'beta-work'); mkdirSync(betaWork)
+  git(betaWork, 'init', '-q', '-b', 'main')
+  for (const v of ['v1.0.0', 'v1.0.1']) {
+    elementFiles(betaWork, 'beta', BETA, v, 'good', { one: true })
+    git(betaWork, 'add', '-A'); git(betaWork, ...T('commit', '-q', '-m', v)); git(betaWork, 'tag', v)
+  }
+  const BETA_GIT = join(base, 'beta.git')
+  git(base, 'clone', '-q', '--bare', betaWork, BETA_GIT)
 
   // the fork's registry: one pinned native element (the base of every node)
   const REG = 'WEB4-ITEMS-REGISTRY/web4-items.json'
   const alphaEntry = { id: 'alpha', repo: ALPHA_GIT, version: 'v0.0.1', port: ALPHA, kind: 'core' }
-  writeFileSync(join(work, REG), JSON.stringify({ _: 'the update test fixture', services: [alphaEntry] }, null, 2) + '\n')
+  const betaEntry = { id: 'beta', repo: BETA_GIT, version: 'v1.0.0', port: BETA, kind: 'core' }
+  writeFileSync(join(work, REG), JSON.stringify({ _: 'the update test fixture', services: [alphaEntry, betaEntry] }, null, 2) + '\n')
   git(work, 'init', '-q', '-b', 'main'); git(work, 'add', '-A'); git(work, ...T('commit', '-q', '-m', 'base'))
   const BASE = git(work, 'rev-parse', 'HEAD')
   const bare = join(base, 'fork.git')
@@ -122,7 +132,8 @@ try {
     return git(work, 'rev-parse', '--short=8', 'HEAD')
   }
   const edit = (dir, file, from, to) => { const p = join(dir, file); const s = readFileSync(p, 'utf8'); assert.ok(s.includes(from), `${file} has «${from}»`); writeFileSync(p, s.replace(from, to)) }
-  const pin = (v) => (w) => edit(w, REG, '"version": "v0.0.1"', `"version": "${v}"`)
+  // a target moves alpha to `v` and beta (one build folder) to v1.0.1 — so every break meets both kinds of element build
+  const pin = (v) => (w) => { edit(w, REG, '"version": "v0.0.1"', `"version": "${v}"`); edit(w, REG, '"version": "v1.0.0"', '"version": "v1.0.1"') }
   const node = (name, own) => {
     const dir = join(base, name)
     git(base, 'clone', '-q', bare, dir); git(dir, 'reset', '-q', '--hard', BASE); git(dir, 'config', 'user.useConfigOnly', 'true')
@@ -202,7 +213,7 @@ try {
     assert.equal(inst.status, 0, `the first install: ${inst.stdout.slice(-2500)}${inst.stderr.slice(-800)}`)
     assert.equal(spawnSync(process.execPath, [join(KIT, 'fake-npx.mjs'), 'next', 'build'], { cwd: dir, windowsHide: true }).status, 0)
     // as on a real node: the elements, the core, and the two watchers the installer would otherwise start during the update
-    for (const app of ['fractera-svc-alpha', 'fractera-svc-solo', 'fractera-web4', 'fractera-elements-watch', 'fractera-gatekeeper']) {
+    for (const app of ['fractera-svc-alpha', 'fractera-svc-beta', 'fractera-svc-solo', 'fractera-web4', 'fractera-elements-watch', 'fractera-gatekeeper']) {
       assert.equal(spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'start', 'ecosystem.config.cjs', '--only', app], { cwd: dir, env: e, windowsHide: true }).status, 0, app)
     }
     process.env.PM2_STUB_STATE = e.PM2_STUB_STATE
@@ -221,10 +232,11 @@ try {
       const stamp = read(join(e, '.install-stamp.json'))
       let live = null
       try { const s = JSON.parse(stamp); live = s.dist ?? String(s.start.args[0]).split('/')[0] } catch { /* no stamp */ }
-      return { head: git(join(d, e), 'rev-parse', 'HEAD'), stamp, env: read(join(e, '.env')), live, build: live ? read(join(e, live, 'BUILD_ID')) : null, modules: read(join(e, 'node_modules', '.lock-marker')) }
+      // what runs: the live build's standalone server (an element with one build folder gets exactly that back from standalone-prev)
+      return { head: git(join(d, e), 'rev-parse', 'HEAD'), stamp, env: read(join(e, '.env')), live, server: live ? read(join(e, live, 'standalone', 'server.js')) : null, modules: read(join(e, 'node_modules', '.lock-marker')) }
     }
     const procs = Object.fromEntries(Object.entries(stub(n.env.PM2_STUB_STATE)).map(([k, a]) => [k, { up: !a.stopped && (!a.run || alive(a.pid)), script: a.run?.args?.[0] ?? null }]))
-    return { head: git(d, 'rev-parse', 'HEAD'), status: git(d, 'status', '--porcelain'), registry: read(REG), ledger: read('data/node/migrations.json'), core: read('.next/BUILD_ID'), alpha: el('core', 'alpha'), solo: el('user', 'solo'), procs }
+    return { head: git(d, 'rev-parse', 'HEAD'), status: git(d, 'status', '--porcelain'), registry: read(REG), ledger: read('data/node/migrations.json'), core: read('.next/BUILD_ID'), alpha: el('core', 'alpha'), beta: el('core', 'beta'), solo: el('user', 'solo'), procs }
   }
   const asBefore = (n, was, r, stage) => {
     const s = state(n.dir)
@@ -269,12 +281,13 @@ try {
     const now = snapshot(n)
     assert.notEqual(now.head, was.head); assert.equal(git(n.dir, 'log', '-1', '--format=%s', 'HEAD^2'), 'alpha v0.0.2 — a good update')
     assert.equal(now.alpha.head, tagCommit('v0.0.2')); assert.notEqual(now.alpha.live, was.alpha.live); assert.notEqual(now.core, was.core)
+    assert.equal(now.beta.head, git(betaWork, 'rev-parse', 'v1.0.1^{commit}')); assert.match(now.beta.server, /v1\.0\.1/)
     // the installer's pass rewrites only its own time marks there (the env file's «порождён», the stamp's «at»); the element is the same
     const same = (x) => ({ ...x, env: (x.env ?? '').replace(/^# порождён: .*$/m, ''), stamp: (x.stamp ?? '').replace(/^ {2}"at": .*$/m, '') })
     assert.deepEqual(same(now.solo), same(was.solo), 'a born element is never moved by an update')
     assert.equal(existsSync(`${n.dir}-next-backup`), false); assert.equal(existsSync(join(n.dir, 'data', 'services', 'alpha', 'update-before')), false)
     assert.deepEqual(readdirSync(join(n.dir, 'WEB4-ITEMS', 'core', 'alpha')).filter((x) => /^node_modules\.old-|^\.next-[ab]$/.test(x)), [now.alpha.live], 'only the live build is left')
-    assert.match(s.told?.text ?? '', new RegExp(`^🟢 .*${git(n.dir, 'rev-parse', '--short', 'HEAD')}.* 2 `), 'the word names the node\'s new core and both elements')
+    assert.match(s.told?.text ?? '', new RegExp(`^🟢 .*${git(n.dir, 'rev-parse', '--short', 'HEAD')}.* 3 `), 'the word names the node\'s new core and its three elements')
     killAll(n.env.PM2_STUB_STATE)
   })
   await t('(j) negative control: the released updater before 873-2 (d93112fe) at the same core-build break leaves the node NEW', async () => {
@@ -308,6 +321,17 @@ try {
     const s = state(dir)
     assert.equal(s.state, 'refused'); assert.equal(s.stage, 'room'); assert.match(s.reason, /^мало места на диске: свободно \d+ МБ, обновлению нужно \d+ МБ/)
     assert.equal(existsSync(join(dir, 'logs', 'node-update')), false, 'no backup was made'); assert.equal(git(dir, 'rev-parse', 'HEAD'), head)
+  })
+  target('the core changes its dependencies', (w) => edit(w, 'package.json', '"dependencies": {', '"dependencies": {\n    "left-pad-test-fixture": "1.0.0",'))
+  await t('(n) the core\'s dependencies change and the guards stop the update → its node_modules come back from the copy, the copy is gone', () => {
+    const dir = node('n')
+    mkdirSync(join(dir, 'node_modules'), { recursive: true }); writeFileSync(join(dir, 'node_modules', '.lock-marker'), 'before')
+    const r = run(dir, 'node-update-stage0.mjs')
+    const s = state(dir)
+    assert.equal(s.stage, 'guards', `${s.reason}${tail(r)}`); assert.equal(s.returned, true, tail(r))
+    assert.match(r.stdout, /копия зависимостей ядра: /, 'the copy was made before npm install')
+    assert.equal(readFileSync(join(dir, 'node_modules', '.lock-marker'), 'utf8'), 'before', 'the node_modules the old code runs with')
+    assert.equal(existsSync(`${dir}-node_modules-before`), false, 'no copy is left')
   })
   await t('(m) the one word: done, returned and not fully returned in the person\'s language; a held build message is taken by it', async () => {
     const notice = createRequire(import.meta.url)('../lib/node/tg-build-notice.cjs')

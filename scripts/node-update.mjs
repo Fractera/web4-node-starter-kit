@@ -311,7 +311,8 @@ async function rollback(what) {
   say(`\n── откат: «${what}» не прошёл — узел возвращается в точности как был`)
   returning = true
   try { filesBack() } catch (e) { finish('failed', { reason: `${what} не прошёл, и откат не прошёл: ${e.message} — копия ${BACKUP.slice(ROOT.length + 1)}` }) }
-  if (modulesCopied) ret.modulesBack(ROOT, say)
+  if (modulesCopied === 'none') rmSync(join(ROOT, 'node_modules'), { recursive: true, force: true })
+  else if (modulesCopied) ret.modulesBack(ROOT, say)
   const s = await check.settle(ROOT, before.look, { builtAt: before.look.core.health.builtAt ?? null, waitMs: Math.min(SETTLE.waitMs, 60_000), gapMs: Math.min(SETTLE.gapMs, 5_000) })
   for (const l of s.failures) say(`  ✗ ${l}`)
   await endWith('failed', {
@@ -324,7 +325,7 @@ async function rollback(what) {
 async function returnWhole(what, { coreStartedNew = false } = {}) {
   returning = true
   say(`\n── возврат всего узла: «${what}» не прошёл — код, зависимости и сборка ядра, элементы и реестр возвращаются к записи до обновления`)
-  const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, newIds, coreBuilt, coreStartedNew, say, settle: SETTLE })
+  const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, newIds, coreBuilt, coreStartedNew, modules: modulesCopied, say, settle: SETTLE })
   for (const l of r.failures) say(`  ✗ ${l}`)
   for (const l of r.notes) say(`  · ${l}`)
   say(r.returned ? `узел вернулся как был и проверил себя: ядро и ${answering(r.look)} элементов отвечают как до обновления` : '🔴 узел вернулся НЕ полностью — строки выше')
@@ -440,8 +441,10 @@ try {
   if (depsOf(oldHead) !== depsOf('HEAD')) {
     stage('deps', 'зависимости ядра изменились — копия прежних, затем npm install')
     // 873-2: the copy first (a clone on macOS) — any failure from here returns the dependencies the old code runs with
-    if (!ret.copyModules(ROOT, say).ok) await rollback('копия зависимостей ядра')
-    modulesCopied = true
+    const copy = ret.copyModules(ROOT, say)
+    if (!copy.ok) await rollback('копия зависимостей ядра')
+    // a node without node_modules before (never in life, but said): the return removes what the install made
+    modulesCopied = copy.none ? 'none' : true
     if (!run(npm, ['install', '--no-audit', '--no-fund'], 'npm install')) await rollback('npm install')
   }
   stage('guards', 'сторожа сборки ядра — отдельно, пока узел работает')

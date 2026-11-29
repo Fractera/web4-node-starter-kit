@@ -9,9 +9,11 @@ import { join } from 'node:path'
 
 const [cmd, script] = process.argv.slice(2)
 if (cmd === 'ci' || cmd === 'install') {
-  const lock = existsSync('package-lock.json') ? readFileSync('package-lock.json') : Buffer.from('')
+  // the marker names what was installed: package.json and its lock (the core's update changes its dependencies in package.json)
+  const h = createHash('sha256')
+  for (const f of ['package.json', 'package-lock.json']) if (existsSync(f)) h.update(readFileSync(f))
   mkdirSync('node_modules', { recursive: true })
-  writeFileSync(join('node_modules', '.lock-marker'), createHash('sha256').update(lock).digest('hex').slice(0, 16))
+  writeFileSync(join('node_modules', '.lock-marker'), h.digest('hex').slice(0, 16))
   process.exit(0)
 }
 if (cmd === 'run' && script === 'prebuild') {
