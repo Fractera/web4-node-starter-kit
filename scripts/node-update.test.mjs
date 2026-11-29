@@ -35,6 +35,13 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const KIT = join(REPO, 'scripts', 'test-kit')
+// 873-4: on GitHub's Linux, a branch `new-step-<N>-real-<a|b|c>` makes the runner a REAL server and updates it with planned breaks instead
+// of this stand (scripts/node-update-real.test.mjs, plan new-steps/873/873-4.md) — the workflow file is not ours to change (no `workflow`
+// scope), so the branch's name is the switch; every other push runs the stand below.
+if (process.env.GITHUB_ACTIONS === 'true' && process.platform === 'linux' && /^new-step-\d+-real-[a-z]$/.test(process.env.GITHUB_REF_NAME ?? '')) {
+  const real = spawnSync(process.execPath, [join(REPO, 'scripts', 'node-update-real.test.mjs')], { stdio: 'inherit' })
+  process.exit(real.status ?? 1)
+}
 const check = createRequire(import.meta.url)('../lib/deploy/node-check.cjs')
 const base = realpathSync(mkdtempSync(join(tmpdir(), 'node-update-test-')))
 const T = (...a) => ['-c', 'user.name=Test', '-c', 'user.email=test@test.invalid', ...a]

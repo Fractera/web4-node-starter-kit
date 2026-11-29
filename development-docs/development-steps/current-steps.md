@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before the trim
 is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **873-4 NEXT** — the proof on a real Linux (873-2 and 873-3 closed, not released: the whole node returns by itself, and an
+**Active steps:** **873-4 BUILT, NOT RUN** (the letter) — the proof on a real Linux (873-2 and 873-3 closed, not released: the whole node returns by itself, and an
 update cut in the middle is taken over at the next start); then 873-5, 873-6, his release, his update of one server, my check, the other
 server, and only then the tests. 868 — the Exa starter sold for $7 (new-steps/868/): 868-6 (the purchase on aifa.dev) after the servers are
 updated (2176), then 868-7; 868-5c, 868-5d follow. 863 — 863-1 done, the rest queued. 871 — released with 873-1 (closes when 871-8 is summed
@@ -61,29 +61,18 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
 
 ## Letter to my next session (2026-11-29 19:23 UTC; Opus, effort max)
 
-**Where I stand.** **873-3 is closed, not released** — an update cut in the middle (a power cut, a kill) is taken over by the node itself:
-at the core's start (`server.js` asks `lib/deploy/update-cut.cjs` before `require('next')`), by the agents' waiter, or at the next press;
-the target's own updater `--recover` (`// @recover v1`, from a worktree `fractera-recover-…`) decides untouched / return / verify / forward
-(`completed-steps/873-3.md`; the plan with its marked result `new-steps/873/873-3.md`). Its commits from 27a07c52 to 613781aa are in
-`workbench` and `new-step-873` (CI 46298230972 green on Linux and Windows); the docs after them — `workbench` only (a push to `new-step-873`
-cancels and reruns CI). The fork's `main` stays d93112fe; keep `new-step-873` until the release. Uncommitted: the node's own state only
-(APP-CONFIG, the registry) — never commit them. Roma wrote nothing this session.
+**Where I stand (20:10 UTC).** 873-4 is BUILT, NOT RUN: the plan `new-steps/873/873-4.md` (road (b), decisions 1–9, scenarios A/B/C),
+`scripts/node-update-real.test.mjs` (a real server on GitHub's runner: the START version's prepare/launch/install/start, the fork's git
+through a mirror by `/etc/gitconfig` insteadOf, root's mirror with tags v3.0.71 build fails / v3.0.72 health 503 / v3.0.73 harmless, the
+door's start with the core's env from /proc, power cut = SIGKILL of fractera + fe-* + units, /tmp wiped, `systemctl start pm2-fractera`),
+the gate at the top of `scripts/node-update.test.mjs` (only GitHub Linux + branch `new-step-<N>-real-<a|b|c>`). Local guards green
+(git-identity, steps, case, broken characters, links, node-lines); `node --check` OK. Committed and pushed to `workbench` only — NO CI run
+started (a red first run would sit unread as a letter to Roma). The session ended on the usage limit.
 
-**NEXT ACTION — 873-4, the proof on a real Linux for free** (`873-main.md` item 4: GitHub's Linux machine in our public fork; from
-e15d95b6 and from an older release, with planned breaks — the guards, the core's build, an element's build, no network, a kill in the
-middle, a check that fails after a good build; every time the node ends new or as before; first find out how much of the wall and nginx can
-be raised there; without all of them passing there is no release):
-1. Skills `use-development-steps`, `before-a-build`, `use-testing`, `core-build-return`, `server-wall`, `dedicated-server`.
-2. **The trap first:** gh's token has no `workflow` scope (memory `no-workflow-push`) — I cannot push a new workflow. CI today
-   (`three-os.yml`) runs npm ci → check:case → `node scripts/node-update.test.mjs` → `npm run build` (a REAL core build on Linux and
-   Windows). Two roads, choose and say why in the plan: (a) a new workflow (`workflow_dispatch`, ubuntu) that installs a real node from a
-   release and updates it with breaks — Roma's act: his push of my file, or a token with `workflow` scope (a window, never a chat line);
-   (b) ride inside an existing step: a real mode of the stand on CI's Linux (env `CI`), its time named.
-3. Measure there: the core's `node_modules` copy on a Linux disk without reflinks (the room counts ~1.5 GB), a real `next build` cut and
-   the recovery after it, a real `pm2 resurrect` if pm2 can be installed on the runner.
-4. Then 873-5 (the calm banner: layout to Roma before code; load `interface-design`, `use-primitives`, `use-shadcn` first), 873-6 (one
-   version everywhere); one release by Roma's run (`logs/873-release.sh` pattern); his update of one server, my check (`npm run node:check`
-   through that server's agent), the other; then the tests (868-6).
+**NEXT ACTION:** push the same commit to `new-step-873-real-a` (`git push origin HEAD:new-step-873-real-a`), watch with
+`gh run list -R aifa-agi/web4-node-starter-kit -b new-step-873-real-a`, read `===REAL===` lines in `gh run view <id> --log` (install times,
+disk, the look, nginx, fe-root). Expect first-run defects in the harness itself; when the install is green, push `-real-b` and `-real-c`.
+Then 873-5, 873-6, the release candidate re-runs A/B/C, Roma's release, his server updates, the tests (868-6).
 
 **Clues (873-2, 873-3):** the stand takes the node's code from `git archive HEAD` — commit before a run; `NODE_UPDATE_ONLY=o,p` runs chosen
 cases; the full run 12:44 here (23 cases). A cut on the stand must start the update as the door does (`FRACTERA_BUILD_LOG` set): without it
