@@ -25,8 +25,7 @@ Nothing was lost: HEAD = fork = 42ff4a6e, both workshops clean. Two defects, NOT
 
 **Roma is awake (2009, 10:24 UTC):** «…хочу обе посмотреть мы должны были подтвердить что можно начать тестирование сервера aifa вместе
 с его реальным элементом для Web поиска за семь долларов … было дано задание создать первоклассный landing Page, проверь. И второй
-задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent. WAITING: the answer of the bot of fractera.ai — he
-forwarded `outbox/for-fractera-ai-exa-page-status.md` (2020); the window a4dd22ef stays open until he brings it. Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
+задание я хочу конечно начать с твоего отчёта по Quiz». BOTH reports are sent. WAITING: the answer from the TERMINAL of fractera.ai (below). Seen at ~10:26: the store (f2f-marketplace.fractera.ai, NOT
 market.fractera.ai: that is the client) runs the build of 28 November 17:27:55, no Exa in its sitemap, llms.txt, /ru, /en; the signed
 search says «пока нет». aifa.dev is NOT ready for the test. **The order I proposed:** the 871 release AFTER the test purchase — an update
 of aifa.dev takes all of Fractera main, the quiz with it. This replaces the order in the letter and in 871-8.
@@ -42,6 +41,13 @@ versions (no quiz here has one), the Pult, a native element's app.
 - **Found, not from 871, queued:** «Скачать PDF» took 91 s. Chrome 150 prints even a one-line page in 3.2 s and never exits, so the door
   waits out its 90 s timeout (`app/api/node/product-quiz/pdf/route.ts`): end it once the file is whole. It rides in the next core build.
 - **The release of 871:** after the test purchase, on his separate «да»; it is not asked yet.
+
+**Two problems on fractera.ai (Roma 2026, 10:50 UTC), recorded, no code yet:** its main bot is deaf while its terminal answers — step
+872; an unpaid subscription is not said in the bot, and a yellow strip is wanted — step 863, widened. His words are in both files.
+**The Exa page exists:** the store's terminal on his photo says its chapters are corrected (da73eb6, NOT deployed), the shots after the
+correction are missing, and asks the main agent to shoot 1440 light and dark again; nothing is published before his «да» (a report, not
+checked by me). The forwarded file most likely never arrived: the window a4dd22ef is replaced by one with a text for the TERMINAL of the
+main agent (`outbox/for-fractera-ai-terminal.txt`). The weekly limit: 80 % at 10:51 UTC.
 
 ## The night of 29 November
 

@@ -38,3 +38,23 @@ element's — never by a model:
    a static ⏰ unless an honest cheap way exists.
 **Proof:** a 20-minute task core → element and one element → core: the ⏰ line at once, its repeat at 15 minutes, the result at the end
 with the waiting lines gone; an element stopped by a limit → «остановился: лимит» within 15 minutes; zero model calls (the ledger).
+
+## Widened 2026-11-29 10:50 UTC — an unpaid subscription is said too: a line in the bot and a YELLOW strip (Roma 2026)
+
+Roma, Telegram 2026, verbatim: «элемент работал на подписке у которой не сработало автоматическая продление в итоге точно также в
+терминале я вижу уведомления и свое сообщение но бот не получает никакого уведомления. А между тем у нас есть красная плашка которая
+уже уведомляет о прерывании и подписки очевидно нужно сделать жёлтую плашку которая будет говорить о необходимости сделать оплату».
+His photo (the store's terminal on fractera.ai): «Claude Code can't use your Claude subscription, usually because a payment is past due ·
+Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead». There
+`/login` → «Login successful», his next «Привет» came through and was answered (11:47 AM on that screen).
+
+- **Read in the code:** `pulse.cjs` records every `turn-error` with its type and acts only on `rate_limit`; nothing tells the person.
+  **The documentation** (code.claude.com/docs/en/hooks, read 2026-11-29): `StopFailure.error` is also `billing_error`, `account_on_hold`,
+  `authentication_failed`, `oauth_org_not_allowed` …; `last_assistant_message` is the text shown. WHICH type this stop gave, and whether
+  the hook ran at all, is NOT known: the store's pulse.json on fractera.ai must be read before any code (asked in step 872's text).
+- **Wanted:** (1) one model-free line in that agent's OWN bot, once per stop (no bot: the main bot): its subscription waits for a payment,
+  messages wait, where to pay, where to sign in with another account; (2) a yellow strip in the panel naming the agent, gone after the
+  first turn that ends well; (3) the red strip he speaks of is NOT found yet (a search for «подписк» in the panel and the agent pages):
+  its place comes from his snapshot, the yellow one is built beside it. Never offer an API key (the node's law), whatever the text says.
+- **Proof:** a fed `StopFailure` of the measured type → one line and the strip; the same again → no second line; `server_error` → neither;
+  a good turn → the strip is gone. The same on a walled element of a server.
