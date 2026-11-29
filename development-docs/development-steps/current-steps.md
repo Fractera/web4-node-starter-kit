@@ -15,7 +15,9 @@ Roma decides each (his word, 1732).
 (61daa1d4, up at 01:57:39) beside the store's closed key folder. From outside: fractera.ai, the store and the panel 200, /api/node/elements
 and the Stripe keys door 401, the webhook 400. Stripe answered 503 for its first minute only (started last, 200 from 01:58:48, its build is
 22:02:00): defect (e) «every core build turns Stripe off» did NOT happen this time. 02:02 UTC: the Stripe keys page is PROVEN on the server by his screenshot (1942): «Сейчас: тест», the three keys green with ✓, the
-agent key «не задан». WAITING for Roma: the window 6e27433b «Проверка после обновления» (the second «привет» to TEST + a screenshot of the Stripe keys page) and a00e8887 (the store's file). Still not proven on the
+agent key «не задан». 02:00 UTC: THE BOT GATE IS PASSED (screenshot 1944) — after the update
+TEST (z8asv, walled) came back by itself in the same conversation and answered his second «Привет» (message 50); window 6e27433b closed
+by me. WAITING for Roma: only a00e8887 (the store's file). Still not proven on the
 server: live keys (its agent's LIVE_ENV_PROBE answer) and the refusal of a lone key of the other mode. Earlier: 2026-11-29 01:40 UTC — Roma pushed: Fractera main = d3cb7dbf (===870_FRACTERA_DONE===), window 1 closed. Stripe on
 fractera.ai HAS a new build (builtAt 2026-11-28T22:02:00 — not the old 17:50; its agent's LIVE_ENV_PROBE answer has not come). The
 server's core is still the old build (16:04:36, d9dedb76): window fa798d24 (update + «привет» before and after) and a00e8887 (the store's
@@ -159,7 +161,9 @@ queue. (b) next native template release: skill use-marketplace §4 — the autho
 (c) market's describe:publish → 404 «not a born element». (d) SYSTEMIC (Roma 1733 «системное решение»): a key a screen writes
 into an element's .env.local is not seen until a deploy (Stripe on fractera.ai 1852; OpenAI key of the store 27.11). Fix in the native
 template: read keys from ELEMENT_DIR/.env.local at request time (the Exa starter's keyFiles pattern, 838920e), and/or saveStripe
-redeploys; proof: save → within a minute, no hands, webhook 400. (e) the Stripe element is turned OFF by every core build (fractera.ai).
+redeploys; proof: save → within a minute, no hands, webhook 400. (e) the Stripe element is turned OFF by every core build (fractera.ai). Not seen at the update of 2026-11-29
+01:52. (f) a walled element's POST /api/agents/person-lang → 401 Unauthorized while the same key passes /api/agents/done (TEST z8asv,
+1944; before the update too) — its person's language is never saved; look at the door's key rule (server-wall §3). Not on the sale road.
 
 **CLUES:** Exa: POST https://api.exa.ai/search, x-api-key, $7/1k requests incl. up to 10 results; free $10 every month. Memory doors:
 POST /v1/remember|/v1/recall with X-Element-Key (own space; X-Node-Key → 401); 200 + ok:false = kept, not parsed. A live element runs
