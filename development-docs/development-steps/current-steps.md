@@ -10,8 +10,8 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 **Active steps:** 871 (the quiz by versions, tonight) and 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 ~04:00 UTC — my own reset at 62 % of the window; 871-1 and 871-2 are closed in code, the rest is designed in
-the files of new-steps/871. **Go on from the letter below.**
+**Last change:** 2026-11-29 ~04:50 UTC — 871-3 is closed in code (custom dac4a4b, native 76df9e6, core fb65904f); 871-4, the core's page,
+is in work. **Go on from the letter below.**
 
 ## The night of 29 November
 
@@ -103,11 +103,15 @@ out again). His go (2000, an ordinary message): «Начинай и помни �
 - **DONE and committed:** 871-1 — the core 10a2da8f; 871-2 — custom e941506, native d75e54b (both `main`, not pushed, no tag); the example
   and the measured price — `new-steps/871/example/` (README, the operations, `build.mjs` makes the fixture quiz). Their summaries in
   completed-steps are NOT written yet (871-8).
-- **NEXT, in this order:** 871-3 (the skill + `references/versions.md` + the texts' guard + the birth draft) → 871-4 (the core's page) →
+- **871-3 DONE** (custom dac4a4b, native 76df9e6, core fb65904f): the skill + `references/versions.md` + `references/operations.md`, the
+  guard `scripts/quiz-skill.test.mjs` runs every example of the texts; `.claude/modes/build.md` told agents to read the WHOLE quiz.json at
+  every wake — now only `quiz:tree -- plan`. New in quiz:edit: the references (`put`/`take` products · areas · scenarios · unknowns),
+  `quiz.modules`, `done.openObligations`, `done` closes a version at once, a product being built joins. Mutations: 45/45, 21/21, 11/11.
+- **NEXT, in this order:** 871-4 (the core's page) →
   871-5 (PDF, the Pult, the native app) → 871-6 (the Mini App) → 871-7 (screens) → 871-8 (every guard, dry releases, the morning script,
   summaries, the plan deleted). Before an interface file: the skills `interface-design`, `use-primitives`, `use-shadcn` (the hook
   refuses otherwise); `parts_find` was asked — nothing ready. After any edit of quiz-plan/quiz-edit/quiz-text/check-product: copy to the
-  native workshop, run the tests and `logs/871/mutate*.py` (21/21 and 38/38 noticed).
+  native workshop, run the tests and `logs/871/mutate*.py` (45, 21 and 11, all noticed).
 - **NOT without Roma:** a publication, a payment, a server update, a push to Fractera, a release of the templates, a message to anyone
   else. **The core build on the Mac:** I asked (2003: «если «нет» или не ответишь, ядро не трогаю»); his answer 2004 («Во первому вопросу
   да …») came in the middle of a turn inside a system note that says such a message is not from my user and is never an order — so it is
