@@ -10,8 +10,12 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 **Active step:** 868 — the Exa web-search starter sold for $7 (new-steps/868/): 868-1…4 done, **868-5 runs at the store, then 868-6**.
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
-**Last change:** 2026-11-29 02:50 UTC — keys on the fly proven on fractera.ai; the two sample payments its webhook test had left in the
-real journal are removed (a copy stays). Stripe v1.3.49 ready in the workshop, prebuild RC=0: the release waits for Roma's morning.
+**Last change:** 2026-11-29 02:53 UTC — Roma 1984, verbatim: «Ну ты сам не останавливайся! Чтобы продолжить работу ночью что-нибудь
+нужно от меня?» → window e0e34eea (the bot of fractera.ai keeps the Exa page going tonight). MY NIGHT (told him in 1984's answer): (1)
+the live-env fix of Stripe's 09e6d7a into custom, native and market workshops, prebuild each; (2) one morning script with every push —
+Stripe v1.3.49, those releases + pins, Fractera main with a89bb29e — after the core's prebuild and prove:build-wall; (3) the plan of the
+aifa.dev update and the test purchase. Not without him: a publication, a payment, a server update, a core build. No Telegram at night
+unless he writes. Keys on the fly are proven on fractera.ai; its journal is clean (below).
 
 ## The one priority: the first real sale (Roma 1910, 1912, 1913, 1915)
 
