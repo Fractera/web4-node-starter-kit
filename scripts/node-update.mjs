@@ -17,8 +17,14 @@
 //   6. зависимости, если `package.json` их сменил; сторожа сборки — ОТДЕЛЬНО, до остановки узла: упали — откат, узел как был;
 //   7. элементы на закрепления (`services-install`; второй проход — на случай сбоя сети), новые элементы включаются;
 //   8. сборка ядра с закрытой крышкой (упала — прежняя сборка возвращается сама); база навыков — в граф (повтор безопасен).
+// 873-2 (Roma 2026-11-29, Telegram 2121: «чтобы я в любой момент мог сделать обновление без безопасно»): место на диске — до любой правки;
+// запись узла до первой правки (`before.json`: взгляд на ядро и элементы, их версии, сборки, окружение); копии, из которых он вернётся
+// (сборка и зависимости ядра, прежние сборки и зависимости элементов), живут до проверки; после сборки узел проверяет себя без модели
+// (`lib/deploy/node-check.cjs`). Любой сбой после сторожей — элемент, сборка ядра, проверка, исключение — возвращает ВЕСЬ узел к записи
+// (`lib/deploy/node-return.cjs`), и тот же взгляд решает, вернулся ли он; данные не возвращаются никогда. Необратимое (снятые
+// элементы, удаление копий) — только после проверки. Итог человеку — одно слово в Telegram без модели и тот же текст в панели.
 // Ход — в стандартный вывод (дверь пишет его в `logs/node-update.log`), итог — `data/node/node-update.json`:
-// state running → done | refused | failed, stage, summary | reason.
+// state running → done | refused | failed, stage, summary | reason; 873-2: returned, check { failures, notes }, told { text, count }.
 // 🛑 Только в форке (`logs/origin.json` verdict `fork`): у оригинала и у машины автора история своя.
 // 743-2: the update is done by the version it updates to — `scripts/node-update-stage0.mjs` (frozen) fetches the fork and runs THIS file
 // of the target from a throwaway worktree with `--root <node>`; the mark below tells stage 0 that this file knows that contract.
@@ -36,6 +42,11 @@ const require = createRequire(import.meta.url)
 const { causeOf } = require('../lib/deploy/build-failure.cjs')
 // 720-2: the node's records inside the core's git tree (the site settings, section 9 entries, its own steps) survive the merge.
 const records = require('../lib/deploy/node-records.cjs')
+// 873-2 (Roma 2026-11-29, Telegram 2121: «чтобы я в любой момент мог сделать обновление … безопасно»): the record before, the node's look at
+// itself, the return of the whole node and the person's one word — loaded NOW, before a `git reset` could put older files under this run.
+const check = require('../lib/deploy/node-check.cjs')
+const ret = require('../lib/deploy/node-return.cjs')
+const notice = require('../lib/node/tg-build-notice.cjs')
 // 743-2: `--root <node>` — the node this run updates (stage 0 runs the target's copy of this file from outside the node); without it,
 // the node this file stands in. The modules loaded above come from this file's own tree — the target's — which is the point.
 const ARGV = process.argv.slice(2)
@@ -101,7 +112,24 @@ function git(args, { raw = false } = {}) {
   // возвращал изменённые файлы. Разница берётся как есть (`raw`).
   return { ok: r.status === 0, out: raw ? (r.stdout ?? '') : (r.stdout ?? '').replace(/\s+$/, ''), err: (r.stderr ?? '').trim() }
 }
-const must = (r, what) => (r.ok ? r.out : finish('failed', { reason: `${what}: ${r.err.slice(0, 300)}` }))
+// 873-2: past the record a failed git step returns the node (the stages below catch it) instead of ending with the node half changed
+let before = null
+const must = (r, what) => {
+  if (r.ok) return r.out
+  if (before) throw new Error(`${what}: ${r.err.slice(0, 300)}`)
+  return finish('failed', { reason: `${what}: ${r.err.slice(0, 300)}` })
+}
+// 873-2: the waits of the look after a change (cold starts; the second look for crash loops) — named knobs, shortened only by tests
+const SETTLE = { waitMs: Number(process.env.FRACTERA_CHECK_WAIT_MS) || 240_000, gapMs: Number(process.env.FRACTERA_CHECK_GAP_MS) || 30_000 }
+/** The end with the person's one word (lib/node/tg-build-notice.cjs updateEnd): said first — the waiter of the agents reads it from the state. */
+async function endWith(state, extra, word) {
+  let cause = null
+  if (state !== 'done' && process.env.FRACTERA_BUILD_LOG) { try { cause = causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } catch { /* no log */ } }
+  let told = null
+  try { const t = await notice.updateEnd(ROOT, { ...word, cause: [word.cause, cause?.detail].filter(Boolean).join(' — ') }); told = { text: t.text, count: t.told } } catch { /* the panel still has the reason */ }
+  finish(state, { ...extra, told })
+}
+const answering = (l) => (l?.elements ?? []).filter((e) => check.answered(e)).length
 function run(cmd, args, label) {
   say(`$ ${label}`)
   const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', env, windowsHide: true, shell: IS_WIN && cmd.endsWith('.cmd') })
@@ -219,6 +247,20 @@ if (dry.error) finish('refused', { reason: `пробное слияние не �
 if (PREFLIGHT) finish('done', { summary: `обновление пройдёт: ${forkCommits.length} изменений форка`, conflicts: [], behind: forkCommits.length })
 say('пробное слияние прошло — обновляю')
 
+// ── 1¾. место на диске — для копий, которые обновление держит до своей проверки (873-2), до любой правки ─────────────────────────
+const depsOf = (rev) => { const j = JSON.parse(git(['show', `${rev}:package.json`]).out || '{}'); return JSON.stringify([j.dependencies, j.devDependencies, j.optionalDependencies]) }
+stage('room', 'место на диске для копий обновления')
+{
+  let theirs = null
+  try { theirs = JSON.parse(git(['show', `${FORK}:${REGISTRY_REL}`]).out) } catch { /* no registry in the fork — nothing moves */ }
+  const pins = new Map((theirs?.services ?? []).map((s) => [s.id, s.version]))
+  const moving = (readJson(REGISTRY)?.services ?? []).filter((s) => !s.born && pins.has(s.id) && pins.get(s.id) !== s.version)
+  const space = ret.room(ROOT, { moving, depsChange: depsOf('HEAD') !== depsOf(FORK) })
+  const words = space.parts.map(([w, mb]) => `${w} ${mb} МБ`).join(', ')
+  if (!space.ok) finish('refused', { reason: `мало места на диске: свободно ${space.freeMb} МБ, обновлению нужно ${space.needMb} МБ (${words}) — узел не тронут`, room: space })
+  say(space.freeMb === null ? 'свободное место не измерено — проверка места пропущена' : `свободно ${space.freeMb} МБ, нужно ${space.needMb} МБ (${words})`)
+}
+
 // ── 2. копия несохранённого ─────────────────────────────────────────────────────────────────────────────────────────────────
 stage('backup', `копия несохранённого — ${BACKUP.slice(ROOT.length + 1)}`)
 mkdirSync(BACKUP, { recursive: true })
@@ -240,10 +282,18 @@ if (loose.length) {
 }
 const intentToAdd = entries.filter((e) => e.code === ' A').map((e) => e.path)
 
-function rollback(what) {
-  say(`\n── откат: «${what}» не прошёл — узел возвращается в точности как был`)
+const KEPT = join(BACKUP, 'kept.jsonl')
+let modulesCopied = false
+let pastGuards = false
+let coreBuilt = false
+let returning = false
+let newIds = []
+
+/** The code, the working tree and the registry as they were (the early rollback's part; `returnAll` calls it too). */
+function filesBack() {
   git(['merge', '--abort'])
-  must(git(['reset', '-q', '--hard', oldHead]), 'git reset')
+  const r = git(['reset', '-q', '--hard', oldHead])
+  if (!r.ok) throw new Error(`git reset: ${r.err.slice(0, 200)}`)
   if (tracked.length) {
     const a = git(['apply', '--binary', '--whitespace=nowarn', join(BACKUP, 'tracked.diff')])
     if (!a.ok) say(`🛑 изменённые файлы не вернулись сами (${a.err.slice(0, 200)}) — они в ${BACKUP.slice(ROOT.length + 1)}/tracked.diff`)
@@ -251,7 +301,34 @@ function rollback(what) {
   if (loose.length) spawnSync('tar', ['-xf', join(BACKUP, 'files.tar')], { cwd: ROOT, windowsHide: true })
   if (intentToAdd.length) git(['add', '-N', '--', ...intentToAdd])
   if (oursRegistryRaw !== null) writeFileSync(REGISTRY, oursRegistryRaw)
-  finish('failed', { reason: `${what} не прошёл — узел возвращён как был; копия — ${BACKUP.slice(ROOT.length + 1)}, причина — в журнале выше` })
+}
+
+/** Before the guards passed: the files, the registry and the core's dependencies back; the node never stopped — one short look. */
+async function rollback(what) {
+  say(`\n── откат: «${what}» не прошёл — узел возвращается в точности как был`)
+  returning = true
+  try { filesBack() } catch (e) { finish('failed', { reason: `${what} не прошёл, и откат не прошёл: ${e.message} — копия ${BACKUP.slice(ROOT.length + 1)}` }) }
+  if (modulesCopied) ret.modulesBack(ROOT, say)
+  const s = await check.settle(ROOT, before.look, { builtAt: before.look.core.health.builtAt ?? null, waitMs: Math.min(SETTLE.waitMs, 60_000), gapMs: Math.min(SETTLE.gapMs, 5_000) })
+  for (const l of s.failures) say(`  ✗ ${l}`)
+  await endWith('failed', {
+    reason: `${what} не прошёл — узел возвращён как был${s.ok ? ' и проверил себя' : `, но проверка нашла: ${s.failures.join('; ')}`}; копия — ${BACKUP.slice(ROOT.length + 1)}, причина — в журнале выше`,
+    returned: s.ok, check: { failures: s.failures, notes: s.notes },
+  }, { kind: s.ok ? 'returned' : 'partial', stage: current, cause: what, what: s.failures.join('; '), n: answering(s.after) })
+}
+
+/** After the guards: the whole node back to the record (`lib/deploy/node-return.cjs` returnAll), then the same look decides. */
+async function returnWhole(what, { coreStartedNew = false } = {}) {
+  returning = true
+  say(`\n── возврат всего узла: «${what}» не прошёл — код, зависимости и сборка ядра, элементы и реестр возвращаются к записи до обновления`)
+  const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, newIds, coreBuilt, coreStartedNew, say, settle: SETTLE })
+  for (const l of r.failures) say(`  ✗ ${l}`)
+  for (const l of r.notes) say(`  · ${l}`)
+  say(r.returned ? `узел вернулся как был и проверил себя: ядро и ${answering(r.look)} элементов отвечают как до обновления` : '🔴 узел вернулся НЕ полностью — строки выше')
+  await endWith('failed', {
+    reason: `${what} — ${r.returned ? 'узел вернулся как был и проверил себя (ядро, вход, данные, элементы); повторить можно в любой момент' : `узел вернулся не полностью: ${r.failures.join('; ')}`}; журнал — logs/node-update.log`,
+    returned: r.returned, check: { failures: r.failures, notes: r.notes }, moved: r.moved,
+  }, { kind: r.returned ? 'returned' : 'partial', stage: current, cause: what, what: r.failures.join('; '), n: answering(r.look) })
 }
 
 // ── 3. разбор несохранённого — до любой правки ───────────────────────────────────────────────────────────────────────────────
@@ -273,127 +350,168 @@ if (own.length) {
     own,
   })
 }
-for (const e of drop) {
-  if (inHead(e.path)) {
-    git(['reset', '-q', '--', e.path])
-    git(['checkout', '-q', '--', e.path])
-  } else {
-    git(['rm', '-q', '--cached', '--ignore-unmatch', '--', e.path])
-    rmSync(join(ROOT, e.path), { force: true })
+
+// 873-2: the record before the first change — the node's look (the core, its page, every element, who was already restarting) and per
+// element its HEAD, stamp, live build and env copy (`lib/deploy/node-return.cjs`). What answers here must answer after; a return is
+// judged by it. From here on any failure, a thrown one too, returns the node — never leaves it half changed.
+say('запись узла до обновления: ядро, вход, данные и элементы — как они отвечают сейчас')
+before = ret.recordBefore(ROOT, BACKUP, await check.record(ROOT, { gapMs: Math.min(SETTLE.gapMs, 10_000) }), oldHead)
+for (const line of check.words(before.look)) say(`  ${line}`)
+
+try {
+  for (const e of drop) {
+    if (inHead(e.path)) {
+      git(['reset', '-q', '--', e.path])
+      git(['checkout', '-q', '--', e.path])
+    } else {
+      git(['rm', '-q', '--cached', '--ignore-unmatch', '--', e.path])
+      rmSync(join(ROOT, e.path), { force: true })
+    }
   }
-}
-if (entries.some((e) => e.path === REGISTRY_REL)) git(['checkout', '-q', '--', REGISTRY_REL])
-say(`убрано копий файлов форка и порождённого: ${drop.length}; состояние реестра узла сохранено`)
-const kept = records.take(ROOT, git)
-if (kept.length) say(`свои записи узла отложены на время слияния: ${kept.map((k) => k.p).join(', ')}`)
+  if (entries.some((e) => e.path === REGISTRY_REL)) git(['checkout', '-q', '--', REGISTRY_REL])
+  say(`убрано копий файлов форка и порождённого: ${drop.length}; состояние реестра узла сохранено`)
+  const kept = records.take(ROOT, git)
+  if (kept.length) say(`свои записи узла отложены на время слияния: ${kept.map((k) => k.p).join(', ')}`)
 
-// ── 4. слияние, шаги разработки — узла ──────────────────────────────────────────────────────────────────────────────────────
-stage('merge', `сливаю форк: ${forkCommits.length} изменений`)
-const merged = git(['merge', '--no-edit', FORK])
-if (!merged.ok) {
-  const conflicts = git(['diff', '--name-only', '--diff-filter=U']).out.split('\n').filter(Boolean)
-  const foreign = conflicts.filter((p) => !p.startsWith(STEPS) && p !== REGISTRY_REL && !NODE_OWN.includes(p))
-  if (!conflicts.length || foreign.length) rollback(`слияние (${foreign.slice(0, 6).join(', ') || merged.err.slice(0, 200)})`)
-  for (const p of conflicts) {
-    if (p === REGISTRY_REL) git(['checkout', '-q', '--theirs', '--', p])
-    else if (git(['cat-file', '-e', `HEAD:${p}`]).ok) git(['checkout', '-q', '--ours', '--', p])
-    else git(['rm', '-q', '--', p])
-    if (existsSync(join(ROOT, p))) git(['add', '--', p])
+  // ── 4. слияние, шаги разработки — узла ────────────────────────────────────────────────────────────────────────────────────
+  stage('merge', `сливаю форк: ${forkCommits.length} изменений`)
+  const merged = git(['merge', '--no-edit', FORK])
+  if (!merged.ok) {
+    const conflicts = git(['diff', '--name-only', '--diff-filter=U']).out.split('\n').filter(Boolean)
+    const foreign = conflicts.filter((p) => !p.startsWith(STEPS) && p !== REGISTRY_REL && !NODE_OWN.includes(p))
+    if (!conflicts.length || foreign.length) await rollback(`слияние (${foreign.slice(0, 6).join(', ') || merged.err.slice(0, 200)})`)
+    for (const p of conflicts) {
+      if (p === REGISTRY_REL) git(['checkout', '-q', '--theirs', '--', p])
+      else if (git(['cat-file', '-e', `HEAD:${p}`]).ok) git(['checkout', '-q', '--ours', '--', p])
+      else git(['rm', '-q', '--', p])
+      if (existsSync(join(ROOT, p))) git(['add', '--', p])
+    }
   }
-}
-// Планы и итоги стартера в узел не возвращаются (свежий проект, `scripts/fresh-project.mjs`); README папок шагов — от форка.
-const added = git(['diff', '--cached', '--name-only', '--diff-filter=A', oldHead, '--', STEPS]).out.split('\n').filter(Boolean)
-for (const p of added.filter((x) => !/(^|\/)(README\.md|\.gitkeep)$/.test(x))) {
-  git(['rm', '-q', '--cached', '--', p])
-  rmSync(join(ROOT, p), { force: true })
-  // 666: и папка плана, которая от этого опустела (✗ 2026-11-06: на узле владельца осталась пустая `new-steps/666/`); папки первого
-  // уровня (`new-steps/`, `completed-steps/` …) остаются всегда.
-  for (let d = dirname(join(ROOT, p)); dirname(d).startsWith(join(ROOT, STEPS)) && dirname(d) !== join(ROOT, STEPS).replace(/[\\/]$/, ''); d = dirname(d)) {
-    try { if (readdirSync(d).length) break; rmdirSync(d) } catch { break }
+  // Планы и итоги стартера в узел не возвращаются (свежий проект, `scripts/fresh-project.mjs`); README папок шагов — от форка.
+  const added = git(['diff', '--cached', '--name-only', '--diff-filter=A', oldHead, '--', STEPS]).out.split('\n').filter(Boolean)
+  for (const p of added.filter((x) => !/(^|\/)(README\.md|\.gitkeep)$/.test(x))) {
+    git(['rm', '-q', '--cached', '--', p])
+    rmSync(join(ROOT, p), { force: true })
+    // 666: и папка плана, которая от этого опустела (✗ 2026-11-06: на узле владельца осталась пустая `new-steps/666/`); папки первого
+    // уровня (`new-steps/`, `completed-steps/` …) остаются всегда.
+    for (let d = dirname(join(ROOT, p)); dirname(d).startsWith(join(ROOT, STEPS)) && dirname(d) !== join(ROOT, STEPS).replace(/[\\/]$/, ''); d = dirname(d)) {
+      try { if (readdirSync(d).length) break; rmdirSync(d) } catch { break }
+    }
   }
-}
-// Свои файлы узла — как были до слияния (их в узле нет у оригинала — значит, и брать нечего).
-for (const p of NODE_OWN) {
-  if (git(['cat-file', '-e', `${oldHead}:${p}`]).ok && git(['diff', '--cached', '--quiet', oldHead, '--', p]).ok === false) git(['checkout', '-q', oldHead, '--', p])
-}
-if (git(['rev-parse', '-q', '--verify', 'MERGE_HEAD']).ok) {
-  must(git(['commit', '-q', '--no-edit', '-m', `Update from the original Fractera (${forkCommits.length} changes of the synced fork); the node keeps its own development steps`]), 'git commit')
-} else if (git(['diff', '--cached', '--quiet']).ok === false) {
-  // 666: и перемотка без слияния (у узла нет своих коммитов) — возврат своих файлов узла тоже записывается, а не остаётся в индексе.
-  must(git(['commit', '-q', '-m', 'The node keeps its own development steps after the update']), 'git commit')
-}
-const newHead = must(git(['rev-parse', '--short', 'HEAD']), 'git rev-parse')
-say(`узел на ${newHead}`)
-const back = records.put(ROOT, kept)
-if (back.length) say(`свои записи узла вернулись поверх форка: ${back.join(', ')}`)
-
-// ── 5. реестр: закрепления — форка, состояние — узла ────────────────────────────────────────────────────────────────────────
-stage('registry', 'реестр: закрепления форка, состояние узла')
-const theirsRegistry = readJson(REGISTRY)
-if (!theirsRegistry) rollback('чтение реестра после слияния')
-const retired = retiredNatives(theirsRegistry, oursRegistry)
-// 868: the fork's pins over this node's state; the switch of an element the node knows is the node's alone (lib/deploy/update-registry.cjs)
-const registry = require('../lib/deploy/update-registry.cjs').mergeRegistry(theirsRegistry, oursRegistry, retired)
-writeFileSync(REGISTRY, JSON.stringify(registry, null, 2) + '\n')
-if (retired.length) say(`нативные элементы, которых больше нет у Fractera: ${retired.join(', ')} — сняты с реестра узла, их процессы и папки уйдут на шаге элементов`)
-
-// ── 5½. переходы новой версии — один журнал (743-3, `lib/migrations/`) ─────────────────────────────────────────────────────────
-// Файл исполнителя — уже новой версии (дерево узла после слияния); упавшая миграция записана и будет повторена, обновление идёт дальше.
-const warnings = []
-stage('migrate', 'переходы новой версии — журнал миграций')
-if (!run(process.execPath, [join(ROOT, 'scripts', 'migrate.mjs'), '--by', 'update', '--root', ROOT], 'npm run migrate')) warnings.push('журнал миграций не запустился: npm run migrate')
-
-// ── 6. зависимости и сторожа — до остановки узла ────────────────────────────────────────────────────────────────────────────
-const depsOf = (rev) => { const j = JSON.parse(git(['show', `${rev}:package.json`]).out || '{}'); return JSON.stringify([j.dependencies, j.devDependencies, j.optionalDependencies]) }
-if (depsOf(oldHead) !== depsOf('HEAD')) {
-  stage('deps', 'зависимости ядра изменились — npm install')
-  if (!run(npm, ['install', '--no-audit', '--no-fund'], 'npm install')) rollback('npm install')
-}
-stage('guards', 'сторожа сборки ядра — отдельно, пока узел работает')
-if (!run(npm, ['run', 'prebuild'], 'npm run prebuild')) rollback('сторожа сборки (npm run prebuild)')
-
-// ── 7. элементы ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-stage('elements', 'элементы на закрепления — без остановки служб')
-// 716: the retired natives first — past the last rollback (the guards), so a moved folder never meets a restored registry.
-if (retired.length) {
-  const r = node('element-retire.mjs', ...retired)
-  if (!run(r[0], r[1], `npm run element:retire -- ${retired.join(' ')}`)) warnings.push(`снятые элементы ${retired.join(', ')} убраны не полностью — npm run element:retire -- ${retired.join(' ')}`)
-}
-// 692-4: обновление узла не разворачивает чужую работу — элемент со своими неразвёрнутыми коммитами остаётся на своей сборке.
-const install = node('services-install.mjs', '--keep-undeployed')
-if (!run(install[0], install[1], 'npm run services:install') && !run(install[0], install[1], 'npm run services:install (второй проход — сбой сети бывает)')) {
-  warnings.push('часть элементов не встала на новые версии — они работают на прежних; журнал выше')
-}
-const power = require('../lib/web4-items/element-power.cjs')
-const before = new Set((oursRegistry?.services ?? []).map((s) => s.id))
-for (const s of readJson(REGISTRY)?.services ?? []) {
-  if (before.has(s.id) || power.isOff(s)) continue
-  const on = node('element-power.mjs', s.id, 'on')
-  if (!run(on[0], on[1], `npm run power -- ${s.id} on`)) warnings.push(`новый элемент ${s.id} не включился`)
-}
-
-// ── 8. ядро и база навыков ──────────────────────────────────────────────────────────────────────────────────────────────────
-stage('core', 'сборка ядра с закрытой крышкой — на время сборки узел остановлен')
-const rebuild = node('serve.mjs', 'rebuild')
-building = true
-if (!run(rebuild[0], rebuild[1], 'npm run serve:rebuild')) {
-  finish('failed', { reason: 'сборка ядра не удалась — прежняя сборка возвращена и запущена; код и элементы уже новые, причина — в журнале', warnings })
-}
-// 662-1: каталог «Все проекты» — от НОВОГО ядра. ✗ Замерено на узле владельца 2026-11-06: каталог шага 7 (`services-install`) отправлял
-// ещё прежний сервер ядра — элементы получали каталог по старым правилам до следующего действия человека.
-await require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('update', ROOT, { waitAll: true })
-stage('skills', 'база навыков узла — в граф')
-// ✗ Замерено на узле владельца 2026-11-03: сразу после сборки ядра граф ещё поднимался (крышка открывает все процессы разом), и
-// `base-load` получил тайм-аут, хотя база была на месте. Ждём, пока граф ответит (холодный старт — до 90 с), и только тогда грузим.
-const graph = (readJson(REGISTRY)?.services ?? []).find((s) => s.id === 'graph')
-if (graph?.port && !power.isOff(graph)) {
-  for (let i = 0; i < 45; i++) {
-    try { if ((await fetch(`http://127.0.0.1:${graph.port}/api/health`, { signal: AbortSignal.timeout(2000) })).ok) break } catch { /* ещё поднимается */ }
-    await new Promise((r) => setTimeout(r, 2000))
+  // Свои файлы узла — как были до слияния (их в узле нет у оригинала — значит, и брать нечего).
+  for (const p of NODE_OWN) {
+    if (git(['cat-file', '-e', `${oldHead}:${p}`]).ok && git(['diff', '--cached', '--quiet', oldHead, '--', p]).ok === false) git(['checkout', '-q', oldHead, '--', p])
   }
-}
-if (!run(npm, ['run', 'skills-base'], 'npm run skills-base')) warnings.push('база навыков не загрузилась: npm run skills-base')
-// 627-3: каталог навыков — готовым файлом из релиза ядра (release.json); те же векторы на месте — ничего не скачивается.
-if (!run(npm, ['run', 'skills-catalog'], 'npm run skills-catalog')) warnings.push('каталог навыков не загрузился: npm run skills-catalog')
+  if (git(['rev-parse', '-q', '--verify', 'MERGE_HEAD']).ok) {
+    must(git(['commit', '-q', '--no-edit', '-m', `Update from the original Fractera (${forkCommits.length} changes of the synced fork); the node keeps its own development steps`]), 'git commit')
+  } else if (git(['diff', '--cached', '--quiet']).ok === false) {
+    // 666: и перемотка без слияния (у узла нет своих коммитов) — возврат своих файлов узла тоже записывается, а не остаётся в индексе.
+    must(git(['commit', '-q', '-m', 'The node keeps its own development steps after the update']), 'git commit')
+  }
+  const newHead = must(git(['rev-parse', '--short', 'HEAD']), 'git rev-parse')
+  say(`узел на ${newHead}`)
+  const back = records.put(ROOT, kept)
+  if (back.length) say(`свои записи узла вернулись поверх форка: ${back.join(', ')}`)
 
-finish('done', { summary: `${forkCommits.length} изменений форка, ядро ${newHead}${warnings.length ? `; ${warnings.join('; ')}` : ''}`, changes: forkCommits.length, head: newHead, warnings })
+  // ── 5. реестр: закрепления — форка, состояние — узла ──────────────────────────────────────────────────────────────────────
+  stage('registry', 'реестр: закрепления форка, состояние узла')
+  const theirsRegistry = readJson(REGISTRY)
+  if (!theirsRegistry) await rollback('чтение реестра после слияния')
+  const retired = retiredNatives(theirsRegistry, oursRegistry)
+  // 868: the fork's pins over this node's state; the switch of an element the node knows is the node's alone (lib/deploy/update-registry.cjs)
+  const registry = require('../lib/deploy/update-registry.cjs').mergeRegistry(theirsRegistry, oursRegistry, retired)
+  writeFileSync(REGISTRY, JSON.stringify(registry, null, 2) + '\n')
+  // 873-2: retired natives leave the node only after the check — until then a return finds them where they were
+  if (retired.length) say(`нативные элементы, которых больше нет у Fractera: ${retired.join(', ')} — сняты с реестра узла, их процессы и папки уйдут после проверки`)
+  const known = new Set((oursRegistry?.services ?? []).map((s) => s.id))
+  newIds = registry.services.map((s) => s.id).filter((id) => !known.has(id))
+
+  // ── 5½. переходы новой версии — один журнал (743-3, `lib/migrations/`) ───────────────────────────────────────────────────────
+  // Файл исполнителя — уже новой версии (дерево узла после слияния); упавшая миграция записана и будет повторена, обновление идёт дальше.
+  // 873-2: data is never returned — a migration only adds, so the version before still runs on it (its contract's `keeps`).
+  const warnings = []
+  stage('migrate', 'переходы новой версии — журнал миграций')
+  if (!run(process.execPath, [join(ROOT, 'scripts', 'migrate.mjs'), '--by', 'update', '--root', ROOT], 'npm run migrate')) warnings.push('журнал миграций не запустился: npm run migrate')
+
+  // ── 6. зависимости и сторожа — до остановки узла ──────────────────────────────────────────────────────────────────────────
+  if (depsOf(oldHead) !== depsOf('HEAD')) {
+    stage('deps', 'зависимости ядра изменились — копия прежних, затем npm install')
+    // 873-2: the copy first (a clone on macOS) — any failure from here returns the dependencies the old code runs with
+    if (!ret.copyModules(ROOT, say).ok) await rollback('копия зависимостей ядра')
+    modulesCopied = true
+    if (!run(npm, ['install', '--no-audit', '--no-fund'], 'npm install')) await rollback('npm install')
+  }
+  stage('guards', 'сторожа сборки ядра — отдельно, пока узел работает')
+  if (!run(npm, ['run', 'prebuild'], 'npm run prebuild')) await rollback('сторожа сборки (npm run prebuild)')
+  pastGuards = true
+
+  // ── 7. элементы ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  stage('elements', 'элементы на закрепления — без остановки служб; их прежнее остаётся до проверки')
+  // 692-4: обновление узла не разворачивает чужую работу — элемент со своими неразвёрнутыми коммитами остаётся на своей сборке.
+  // 873-2: what the installer would delete of an element's previous life is kept and named in KEPT; an element that does not move is
+  // no warning any more — the node cannot be «new» without it, so it returns whole.
+  const install = node('services-install.mjs', '--keep-undeployed', '--keep-previous', KEPT)
+  if (!run(install[0], install[1], 'npm run services:install') && !run(install[0], install[1], 'npm run services:install (второй проход — сбой сети бывает)')) {
+    await returnWhole('элементы не встали на новые версии (журнал установки выше)')
+  }
+  const power = require('../lib/web4-items/element-power.cjs')
+  for (const s of readJson(REGISTRY)?.services ?? []) {
+    if (known.has(s.id) || power.isOff(s)) continue
+    const on = node('element-power.mjs', s.id, 'on')
+    if (!run(on[0], on[1], `npm run power -- ${s.id} on`)) await returnWhole(`новый элемент ${s.id} не включился`)
+  }
+
+  // ── 8. ядро ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  stage('core', 'сборка ядра с закрытой крышкой — на время сборки узел остановлен')
+  const rebuild = node('serve.mjs', 'rebuild')
+  building = true
+  // 873-2: the copy of the previous build stays until the check below (scripts/serve.mjs drops it otherwise)
+  env.FRACTERA_KEEP_NEXT_BACKUP = '1'
+  if (!run(rebuild[0], rebuild[1], 'npm run serve:rebuild')) await returnWhole('сборка ядра не удалась', { coreStartedNew: true })
+  coreBuilt = true
+
+  // ── 8½. проверка — узел смотрит на себя без модели (873-2) ───────────────────────────────────────────────────────────────
+  stage('check', 'проверка узла после сборки: ядро, вход, данные, каждый элемент, перезапуски')
+  const look = await check.settle(ROOT, before.look, { commit: newHead, builtAfter: startedAt, allowGone: retired, ...SETTLE })
+  for (const line of check.words(look.after)) say(`  ${line}`)
+  for (const n of look.notes) say(`  · ${n}`)
+  if (!look.ok) await returnWhole(`проверка после сборки: ${look.failures.slice(0, 4).join('; ')}${look.failures.length > 4 ? ` и ещё ${look.failures.length - 4}` : ''}`)
+  say(`проверка прошла: ядро ${newHead} и ${answering(look.after)} элементов отвечают`)
+
+  // ── 9. после проверки — необратимое: каталог, снятые элементы, база навыков, уборка копий ──────────────────────────────────
+  // 662-1: каталог «Все проекты» — от НОВОГО ядра. ✗ Замерено на узле владельца 2026-11-06: каталог шага 7 (`services-install`) отправлял
+  // ещё прежний сервер ядра — элементы получали каталог по старым правилам до следующего действия человека.
+  await require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('update', ROOT, { waitAll: true })
+  // 716: the retired natives — 873-2: only now, after the check, so a return never meets a moved folder.
+  if (retired.length) {
+    const r = node('element-retire.mjs', ...retired)
+    if (!run(r[0], r[1], `npm run element:retire -- ${retired.join(' ')}`)) warnings.push(`снятые элементы ${retired.join(', ')} убраны не полностью — npm run element:retire -- ${retired.join(' ')}`)
+  }
+  stage('skills', 'база навыков узла — в граф')
+  // ✗ Замерено на узле владельца 2026-11-03: сразу после сборки ядра граф ещё поднимался (крышка открывает все процессы разом), и
+  // `base-load` получил тайм-аут, хотя база была на месте. Ждём, пока граф ответит (холодный старт — до 90 с), и только тогда грузим.
+  const graph = (readJson(REGISTRY)?.services ?? []).find((s) => s.id === 'graph')
+  if (graph?.port && !power.isOff(graph)) {
+    for (let i = 0; i < 45; i++) {
+      try { if ((await fetch(`http://127.0.0.1:${graph.port}/api/health`, { signal: AbortSignal.timeout(2000) })).ok) break } catch { /* ещё поднимается */ }
+      await new Promise((r) => setTimeout(r, 2000))
+    }
+  }
+  if (!run(npm, ['run', 'skills-base'], 'npm run skills-base')) warnings.push('база навыков не загрузилась: npm run skills-base')
+  // 627-3: каталог навыков — готовым файлом из релиза ядра (release.json); те же векторы на месте — ничего не скачивается.
+  if (!run(npm, ['run', 'skills-catalog'], 'npm run skills-catalog')) warnings.push('каталог навыков не загрузился: npm run skills-catalog')
+  stage('cleanup', 'копии обновления больше не нужны — удаляю')
+  try { ret.dropCopies(ROOT, { before, keptFile: KEPT, say }) } catch (e) { warnings.push(`копии обновления удалены не все: ${e.message}`) }
+
+  await endWith('done', {
+    summary: `${forkCommits.length} изменений форка, ядро ${newHead}, проверено${warnings.length ? `; ${warnings.join('; ')}` : ''}`,
+    changes: forkCommits.length, head: newHead, warnings, check: { failures: [], notes: look.notes },
+  }, { kind: 'done', changes: forkCommits.length, head: newHead, n: answering(look.after) })
+} catch (e) {
+  // 873-2: an exception past the record is a failure like any other — the node returns, then the look; one thrown by a return itself
+  // ends the update with what it says, never a second return over the first
+  say(`\n🛑 непредвиденная ошибка обновления: ${e?.stack ?? e}`)
+  if (returning) finish('failed', { reason: `возврат узла прервался ошибкой: ${e?.message ?? e} — журнал logs/node-update.log`, returned: false })
+  if (pastGuards) await returnWhole(`непредвиденная ошибка: ${e?.message ?? e}`)
+  else await rollback(`непредвиденная ошибка: ${e?.message ?? e}`)
+}

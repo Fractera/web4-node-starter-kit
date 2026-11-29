@@ -920,8 +920,10 @@ async function agentsBackAfter(root, { agentBack, buildWhat, buildSince, summary
       }
     } catch { /* never holds the return of the agents */ }
   }
-  // 839-5: a failed build of an update is waited for even when nobody was working — the waiter wakes the main agent with the cause
-  if (buildWhat === "update" && (agentBack || failed)) {
+  // 839-5: a failed build of an update is waited for even when nobody was working — the waiter wakes the main agent with the cause.
+  // 873-2: and a good one too — the update still checks the node after its build and may return it whole; that end, too, must reach the
+  // main agent when nobody was working (the waiter reads the update's final state, whatever it is).
+  if (buildWhat === "update") {
     spawnSync(process.execPath, [path.join(root, "scripts", "spawn-free.mjs"), path.join(root, "scripts", "agent-return.mjs"), "--after-update", String(buildSince)], { cwd: root, stdio: "ignore", windowsHide: true })
     console.log("Агенты, которых остановила сборка, вернутся, когда обновление узла запишет свой итог, удачный или нет (журнал: logs/agent-return.log).")
   } else if (failed) {
