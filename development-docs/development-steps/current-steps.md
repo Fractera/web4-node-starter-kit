@@ -11,7 +11,8 @@ is commit `dc95a10c`). How steps are planned, proven and closed — skill `use-d
 Open besides: 864-2 (the card's button seen), 862 (the paid road — proven by 868-6), 58 older plans — one review with Roma (1732).
 
 **Last change:** 2026-11-29 02:50 UTC — keys on the fly proven on fractera.ai; Stripe's webhook test may have written two sample
-payments into the real journal there: window 5fc9d0fb asks its agent (Roma is awake, forwards). Stripe v1.3.49 ready in the workshop.
+payments into the real journal there: window 5fc9d0fb («Готово» 02:46 = Roma's yes to remove
+exactly these two rows) asks its agent; its answer is awaited, the journal cannot be seen from outside. Stripe v1.3.49 ready in the workshop.
 
 ## The one priority: the first real sale (Roma 1910, 1912, 1913, 1915)
 
