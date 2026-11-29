@@ -14,7 +14,7 @@ unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117
 base of the authors' skill), 58 older plans — one review with Roma (1732).
 
 **Last change:** 2026-11-29 ~13:43 UTC — 873-1 is proven here; the first check on Linux and Windows runs in the fork.
-**The node's weekly limit: 93 % at 13:42 UTC (91 % at 13:04; 5 hours: 76 %), the new one starts on 4 December at 11:00:** small, exact work only. No
+**The node's weekly limit: 94 % at 14:05 UTC (93 % at 13:42; 5 hours: 82 %, reset 16:30), the new one starts on 4 December at 11:00:** small, exact work only. No
 agent is woken without Roma's word (an element's question is still answered).
 
 ## Roma's words of 29 November (verbatim) and what each one decided
@@ -86,9 +86,11 @@ generating starters (1719: «У меня 1000 идей которые я хоч�
   54ee50a, native f1569e1, core adf49a46), and the script now runs BOTH dry releases before anything is published.
 - **13:42, read from the logs:** `===873_CHECK_OK===`, CHECK_RC=0 (core a8ed039b); the dry releases inside it: native 56 of 56 guards, custom
   62 of 62, no tag on GitHub, both workshops clean (f1569e1, 54ee50a).
-- **CI in the fork is on (Roma, 13:54: his photo and GitHub's `active`); it also runs once a day on the fork's `main`, so letters about
-  Windows are expected until the release.** The branch `new-step-873` = ae074f38, the run 46269994259 started at 13:55; a watcher writes
-  its end to `logs/873-ci-1.log` (then read the jobs themselves: `gh run view 46269994259 -R aifa-agi/web4-node-starter-kit`).
+- **CI in the fork is on (Roma, 13:54); it also runs daily on the fork's `main`.** Run 1, 46269994259 (ae074f38): Linux green; Windows
+  passed three of the five changed guards (not all five, as the message of ac5d338c says) and stopped at `node-key-split.test.mjs`: a
+  two-line search in a CRLF file. Fixed in ac5d338c, reproduced on the Mac in a CRLF copy (scratchpad `crlf`, `run-links.mjs`): from that
+  test to the end 51 green, 1 red (this one), 1 not run (seed-media); the spoiled rule still fails it. **Run 2, 46270914565 (ac5d338c),
+  started 14:06 → `logs/873-ci-2.log`, then the jobs themselves.** «exit code 0» of a notification is the wrapper's: read the last line of the log.
 - **Next:** Linux and Windows green; red → the cause from the job's log, a fix, the same branch again; then the whole prebuild RC=0 on the
   exact commit; then the window with `! bash logs/873-release.sh`, no commit in the core while it runs; then the proofs of checklist
   line 9, the branch `new-step-873` deleted, the summary, the step's close.
