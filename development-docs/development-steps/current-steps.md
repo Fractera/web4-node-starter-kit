@@ -29,6 +29,11 @@ agent is woken without Roma's word (an element's question is still answered).
   ready part, each element's data in its own space; what Claude reads goes to Anthropic, formulas need no model. Ready here: the table
   with search and pages, chart sections; no editable table with formulas, no element for it. Asked: reports, tables for people or the
   50/50 work with authors first? An idea only, nothing started; by 2144 it would be built on a server by its own agent.
+  **2172 (14:51):** «… у Claude появился инструмент для созвон я думал что можно было бы переиспользовать их целиком … Может только
+  построить копию на основе риверс инжиниринг». Answered (2173): probably Claude Meetings (beta since 12 November, Team and Enterprise, joins
+  a Google Meet call): no way to embed it found. Anthropic's Consumer Terms (8 October 2025) forbid reverse engineering their services,
+  using them to build competing products, reselling them: never a copy; our own task on open libraries or official APIs instead
+  (licences not checked), and Anthropic or a lawyer asked first if it comes close. Team's terms not read. Asked: calls with whom?
 - **2154–2155 (13:56, photos), the letters; 2156 (13:57, in the middle of my work):** «в почте я всегда вижу бешеное количество уведомлений» ·
   «я в этих репозиториях вообще запутался и … не понимаю почему сервер Fractera должен быть подключён через чужой репозиторий а не
   напрямую. Сделай запрос к нему если это нужно». Answered (2157): the two repositories; a node installs only from a direct fork (his rule
