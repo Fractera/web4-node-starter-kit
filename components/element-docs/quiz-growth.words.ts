@@ -1,6 +1,6 @@
 import type { QuizStageState, QuizTreeMark } from "@/lib/web4-items/product-quiz"
 
-// Words and small shared pieces of the block «How the product grows» of the quiz page (core step 871). Types only and pure functions: the
+// Words and small shared pieces of the part «How the product grows» of the quiz page (core step 871). Types only and pure functions: the
 // dictionary picks the words on the server (`_i18n/product-quiz.i18n.ts`).
 
 export type QuizGrowthWords = {
