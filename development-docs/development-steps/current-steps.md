@@ -60,7 +60,7 @@ exactly these two rows) asks its agent; its answer is awaited, the journal canno
   → liveEnv replaces the test's temporary folder → run 1 green, writing evt_paid_1 and evt_refund_1 into the REAL
   <SERVICE_DATA_DIR>/stripe/payments.jsonl, run 2 fails. On the server NOT proven: window 5fc9d0fb (Roma's «Готово» = his yes) asks its
   agent to look, and only if exactly these two lines are there — a copy, then remove them. Stripe workshop: 5584685 as 3a6df89 (git am) +
-  the fix (its next commit: live-env KEPT = SERVICE_DATA_DIR, the test's ELEMENT_DIR; controls done) = v1.3.49 — not tagged, not pushed;
+  the fix (its next commit: live-env KEPT = SERVICE_DATA_DIR, the test's ELEMENT_DIR; controls done) (09e6d7a, the whole prebuild RC=0) = v1.3.49 — not tagged, not pushed (skill release-template first);
   Roma's push, then the pin. THE SAME live-env.mjs (ce5166c2) is in the templates custom v0.3.251, native v0.1.89 and market v0.1.3 and in
   every element that took 869: the fix goes there too. The server's folder leaves its own commits only when the tag holds the same code
   (compare the trees first). Check aifa.dev's journal too. The patch: channel/telegram/inbox/1795920247700-….patch (read: no keys; 6
