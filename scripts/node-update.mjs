@@ -514,6 +514,8 @@ async function rollback(what) {
   try { filesBack() } catch (e) { finish('failed', { reason: `${what} не прошёл, и откат не прошёл: ${e.message} — копия ${BACKUP.slice(ROOT.length + 1)}` }) }
   if (modulesCopied === 'none') rmSync(join(ROOT, 'node_modules'), { recursive: true, force: true })
   else if (modulesCopied) ret.modulesBack(ROOT, say)
+  // 873-4 (a real server, scenario A1): no element moved before the guards — the record's env copies in their data folders only go
+  dropEnvCopies()
   const s = await check.settle(ROOT, before.look, { builtAt: before.look.core.health.builtAt ?? null, waitMs: Math.min(SETTLE.waitMs, 60_000), gapMs: Math.min(SETTLE.gapMs, 5_000) })
   for (const l of s.failures) say(`  ✗ ${l}`)
   await endWith('failed', {
