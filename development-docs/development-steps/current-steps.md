@@ -8,8 +8,10 @@ history of this file is git (`git log -p -- development-docs/development-steps/c
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
 **Active steps:** **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
-skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 NEXT** (the element
-instruction line + the skill in `own-service-props-skills`, `build.mjs` learns group folders) → 879-3 (releases; Fractera by Roma's run). **880 — NEW (23:27): the element agent against the
+skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 CLOSED** (the element line + the skill in
+`own-service-props-skills`; workshops committed locally: custom e207d38, native e287c9d, root b18b38c — root also holds 848's unpushed
+6800226) → **879-3 NEXT** (release custom + native + root, pins — root's pin is ONE line of the tracked registry: commit it through the
+index only, never the Mac's registry changes; the node's elements; Fractera by Roma's run). **880 — NEW (23:27): the element agent against the
 main agent, a research group** — his voice message verbatim, my comparison, the question on law 822: `new-steps/880-the-element-agent-against-the-main-agent.md`.
 878 CLOSED (`completed-steps/878.md`). 876 — planned and accepted (2285): a starter's type, «Что нужно для работы», updates of bought
 starters (`new-steps/876/876-main.md`). 868 — the Exa purchase on aifa.dev (window c08e97ae). 863, 871, 872, 866, 864-2, 862 — open.
