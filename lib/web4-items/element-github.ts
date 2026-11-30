@@ -105,9 +105,15 @@ export function elementDir(id: string): string | null {
 export type TokenSource = "element" | "node" | null
 export function tokenFor(id: string): { token: string | null; source: TokenSource } {
   const own = readToken(id)
-  if (own) return { token: own, source: "element" }
+  // 874 (fractera.ai's agent, 2026-11-30: «tokenFor takes the element's own token whenever one is stored, even if its date has passed»):
+  // an own token past its end date (the date of THIS token since 874) gives way to the node's shared one; with no shared token it is
+  // still tried — GitHub's refusal then names the cause
+  const end = Date.parse(readStored(id).expires ?? "")
+  const expired = Number.isFinite(end) && end < Date.now()
+  if (own && !expired) return { token: own, source: "element" }
   const node = storedToken() || null
-  return node ? { token: node, source: "node" } : { token: null, source: null }
+  if (node) return { token: node, source: "node" }
+  return own ? { token: own, source: "element" } : { token: null, source: null }
 }
 
 /** `owner/name` из `owner/name`, `https://github.com/owner/name` или `…/name.git`; иначе null. */
