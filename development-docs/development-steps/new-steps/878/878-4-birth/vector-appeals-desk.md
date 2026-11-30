@@ -1,0 +1,9 @@
+- The whole goal: Roma, the creator of Fractera, 2026-11-30: «возможно должен быть нативной элемент который решает только эту задачу, альтернативный элемент не уходит другие серверы. Именно он получает обращение ставит их в очередь». Fractera nodes send appeals (reports of systemic defects) to Fractera's mailbox on fractera.ai; this element is the creator's desk for them on his own computer.
+- Role: keeps the queue of appeals of Fractera nodes, pulled from Fractera's mailbox through the core, and hands one to the core's main agent when the creator presses «В работу».
+- Field: the creator's desk for appeals of Fractera nodes. It may grow into: grouping repeats by fingerprint; counts by component and error class; the fixes of each release.
+- Neighbours: the core — its door POST /api/node/creator-inbox (the node key) pulls and acks the mailbox and signs as the creator; the core's notice door and the panel's orange window (ask-person); the core's main agent takes an appeal into work (tell-core). Your tables live in the data element. A first contact with anyone goes through the core.
+- Face: none. It lives only on the creator's computer; never published, sold or copied to another node.
+- Inner pages (the architect only, behind sign-in): one list page — each appeal with its status, the sending node (ID, site), component and error class, when received, its text unfolded on demand; the buttons «В работу», «Исправлено в релизе …», «Отклонить».
+- Loads and data: no model anywhere. A clock every 10 minutes (and once at start) pulls; the appeals and their statuses are kept, nothing is deleted.
+- First step: stage 1 of the product quiz — pull, queue, list, statuses, one orange window and one quiet line, «В работу».
+- Not its: fixing the defects (the core's main agent does it in the core), the sending side (every node's core), the mailbox (fractera.ai's core).
