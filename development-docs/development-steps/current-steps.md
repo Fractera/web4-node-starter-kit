@@ -82,6 +82,10 @@ skill in `lib/instructions/element/skills/` for both template variants — root 
 instruction, the method only on demand) · the rollout (`instruction:element -- templates`, two template releases by `release-template`,
 a core release) · my pick and one question. Plan with substeps only after his yes. Before the analysis: one more `skills_find` with other
 words, then the answer to Roma. Also ask him the end of «И ещё мы забыли рассказать о…» (2414).
+**ALSO RUNNING (16:15):** k9u76 woke with Roma's table fix (2437, verbatim in its task: the column «Компонент · класс ошибки» ≤400 px, two
+lines, an accordion opens the full description, the technical facts out of the row, buttons never off screen) — supervise main is ON.
+Its «done» wakes me: check its eyes at 1440/390, deploy it (`POST /api/node/deploy {"ids":["k9u76"]}`), look myself, show Roma, then
+`npm run supervise -- k9u76 off` and `npm run close -- k9u76`. Roma 2436: the drill appeal → he presses «Отклонить» himself.
 
 **Clues (today):** the stand takes code from `git archive HEAD` — commit before a run; NEVER two stand runs at once (same ports — the
 false (i) failure); `NODE_UPDATE_ONLY=x,y`. Stage 0 (`scripts/node-update-stage0.mjs`) is frozen and sealed (D43): pass new things by the
@@ -106,7 +110,7 @@ element's POST /api/agents/person-lang → 401. (g) a skill for a lost person (1
 lost the first of two Telegram tasks 5 s apart. (k) 866. (l) `===BUN_FAILED===` on Windows CI while green. (m) `/api/health` gives the
 internet the core's port and pid. (o) Roma's presses 15:15–15:21 left no check on aifa.dev (2400; fractera.ai's agent never answered window c97712b4 — drop it); the
 boundary guard flags writes inside an element's own folder (lowercased path); a node line delivered twice (k9u76 15:19); the desk's
-action buttons clipped at the table's right edge (a task for k9u76 — its agent is off). (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
+action buttons clipped at the table's right edge (handed to k9u76 16:15 with Roma's 2437). (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
 **WAITING FROM ROMA:** which tables first, calls with whom (2167–2173); «закрепи» for 2144; the core's health watcher — never without him.
 
 ## Measured — do not measure again (evergreen only)
