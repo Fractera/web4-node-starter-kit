@@ -55,6 +55,12 @@ and «Close» (only «Close» after a failure).
   `npm run task -- <id> --work`.
 - **You come back after a failure** with «the core build FAILED» or «WITHOUT success»: the previous build runs; read the cause
   (`logs/node-update.log` or the terminal page), tell the person in one line, fix it or start again — detached.
+- **Every failed update leaves a report for Fractera's developer waiting** (step 877; Roma 2316): the node queued its bare facts and put the
+  person's window «Открыть отчёт» → «Отправить» / «Не отправлять». Add the human part the person reads first, in their language, before
+  you fix anything: `npm run creator -- report --component node-update --class update-failed --summary "<the cause>" --why "<why this is
+  fixed in Fractera's core, not on this node>" --result "<what the fix gives every node>" --fix "<how you would fix it>"` — it enriches
+  the waiting report (`===CREATOR_ENRICHED===`). Not a defect of the core (the node's own edit, its disk, its network) — say so in `--why`;
+  the person decides. Never send it yourself.
 - **You come back with «the node update ended before the core build»** (`⟦node · update-stopped⟧`, step 719): a refusal, a
   merge or the build's guards stopped it and the node runs as it was — nobody else will tell the person. Read `logs/node-update.log`,
   fix the cause, start the update again detached, and say it to the person in one line; never wait to be asked.
