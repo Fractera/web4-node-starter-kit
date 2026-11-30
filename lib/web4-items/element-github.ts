@@ -197,6 +197,9 @@ export async function saveElementToken(id: string, raw: string) {
   mkdirSync(dataDir(id), { recursive: true })
   writeFileSync(tokenFile(id), `${KEY}${token}\n`, { mode: 0o600 })
   try { chmodSync(tokenFile(id), 0o600) } catch { /* Windows: права файла задаёт профиль пользователя */ }
+  // 874 (fractera.ai's agent, 2026-11-30: a new token kept the old one's `expires` 01:35 UTC — the node cried «expired» over a live
+  // token): the saved token's own login and end date replace the old ones; GitHub gives no end date — none is kept
+  writeStored(id, { ...readStored(id), login: a.login ?? null, expires: a.expires ?? null })
   return { ok: true as const, access: accessOf(a) }
 }
 
@@ -206,6 +209,7 @@ export async function checkElementToken(id: string) {
   if (!token) return { ok: false as const, error: "no-own-token" }
   const where = parseRepo(readStored(id).repo ?? "")
   const a = (await checkAccess(token, where?.owner, where?.repo)) as AccessAnswer
+  if (a.ok) writeStored(id, { ...readStored(id), login: a.login ?? null, expires: a.expires ?? null })
   return a.ok ? { ok: true as const, access: accessOf(a) } : { ok: false as const, error: a.error ?? "github-refused" }
 }
 
