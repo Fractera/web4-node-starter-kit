@@ -84,7 +84,8 @@ f8dede72 (fork public, anon ls-remote OK) → window 980e90b1: a read-only diagn
 origin/main, git locks, logs/origin.json). aifa.dev's agent (Roma 2400): origin = the fork; the last REAL check 15:10:54 (before the 15:14 release), origin/main stayed b64f7298
 until the agent's own fetch → Roma's presses after 15:15 never reached POST check (checkedAt did not move) — DEFECT to find (queue o).
 Asked: ⌘R, «Проверить снова», «Обновить» on aifa.dev, then fractera.ai. k9u76 step 2 CLOSED (73aabf7, 549e4b7; drill on a stub); it found the door's 401 to its
-OWN key → fixed 3b3e1591 (any keyed caller; node-key-split ±). k9u76 deploy started 15:2x. Prebuild-3 → then a Mac build for the door. k9u76 builds step 2 — PROOF 15:19: its stub drill «В работу» woke me with the appeal's text (drill1 · deploy · build-timeout) (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
+OWN key → fixed 3b3e1591 (any keyed caller; node-key-split ±). k9u76 DEPLOYED (549e4b7, site 200). Mac built 15:31 (fd7315a0): PROOF the door live with the element's own key — 502 «the mailbox
+answered 401» (fractera.ai still 1.3.2: its gate refuses /api/creator/inbox) = expected. NEXT: Roma updates both servers → the drill. k9u76 builds step 2 — PROOF 15:19: its stub drill «В работу» woke me with the appeal's text (drill1 · deploy · build-timeout) (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
 defect to queue). After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
 продолжай … побыстрей» 2374 + 2382 «после этого продолжим»), eyes on the glossary, then birth 878-4, then the release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
 
