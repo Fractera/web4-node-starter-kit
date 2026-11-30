@@ -79,7 +79,7 @@ Roma 2381/2382: the glossary lacked «два режима», evolution = feedbac
 ELEMENT BORN: k9u76 «Обращения узлов» (native, supervise main, boundary control with Roma's words; check:product red — its step 1 fixes
 the quiz form), its agent started 15:04. **FRACTERA 1.3.3 RELEASED** (===RELEASE_DONE=== f8dede72 = Fractera main = fork main = workbench, 15:14 UTC; CI three-os in
 progress; a scheduled CI run 46432368947 on b64f7298 FAILED 13:49 — cause not read yet). SERVERS WINDOW ae661d22 (aifa.dev, then
-fractera.ai). k9u76 builds step 2 (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
+fractera.ai). k9u76 builds step 2 — PROOF 15:19: its stub drill «В работу» woke me with the appeal's text (drill1 · deploy · build-timeout) (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
 defect to queue). After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
 продолжай … побыстрей» 2374 + 2382 «после этого продолжим»), eyes on the glossary, then birth 878-4, then the release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
 
