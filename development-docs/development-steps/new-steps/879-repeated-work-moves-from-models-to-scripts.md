@@ -39,7 +39,30 @@
 - `skills_find` (15:53): nothing close — only unrelated automation skills (reddit, twitter, ci-cd, excel, changelog, billing). One more
   call with other words («workflow mechanization», «agent token cost») before saying the catalog has none.
 
-## Next (in the clean window)
+- 2026-11-30 23:20: `skills_find` with other words found only `token-budget-advisor` (reply length — not this); the open skills.sh
+  («codify repeated agent work» 0; «reduce token usage», «deterministic scripts agent», «automate repetitive tasks» — token savers,
+  context compressors, browser agents, nothing that codifies repeated work). The method is ours.
 
-The analysis Roma asked for — understood in his words, where each piece goes, the price, the fork with my pick — then his yes, then the
-plan with substeps (skill use-development-steps §4).
+## The analysis sent to Roma (Telegram 2460, 2026-11-30 ~23:40 UTC) — waits his «да»
+
+- **Understood:** notice where a work task repeats and burns a model each time though it could be a pipeline (a script, a door, a form, a
+  clock); offer it once, in his words, with the price (how often, a run's cost, the build's cost); the person decides; rare stays as is;
+  the model stays at the key points (analysis, further optimisation).
+- **Already there:** model-free pieces in 15+ places (i2i, the diary, the notice door, `where`, `money`); a free repeat detector — the
+  associations by meaning before every message show the same request from the past.
+- **Where:** (1) the core — not a new line: the §6 line «The model by kind of work» gets a first item «none — a script, when the work
+  repeats» + the link to a new core skill `repeated-work-to-scripts`; (2) that skill — notice, weigh, what stays with the model, how to say
+  it (his paragraph as the pattern), who builds (the element of the field; a shared tool — a native element; the core on another node — an
+  appeal to the creator by 878's road); (3) `fractera-vs-anthropic` — his paragraph «чем ты отличаешься» (in a chat every run is a model's
+  turn again; a node turns a repeated dialogue into a mechanical process and offers it itself — no claim about what Claude.ai cannot do);
+  (4) `element-instruction.src.md` §7 — one `@T` line + a skill of the same name in `lib/instructions/element/skills/` (custom, native;
+  root takes the custom one); the element builds its pipeline itself after its person's yes.
+- **Price:** +~70 words per session (the line + the skill's description in the list), under 1 % of an instruction.
+- **Rollout:** Fractera 1.3.5 + custom and native template releases + the rollout to the node's elements; servers — his «Обновить». The
+  map fix of 880 (cases 1–2) rides the same template release — one seal of the element instruction instead of two.
+- **My pick:** proposal only, nothing automatic, no new timer (CLAUDE.md §6 «Behaviour nobody ordered is never built»); a script that
+  counts repeats in the diary — after a week of the law, if the associations are not enough.
+
+## Next
+
+His «да» → the plan with substeps (skill use-development-steps §4), then 880's plan.

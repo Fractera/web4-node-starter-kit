@@ -7,8 +7,9 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **879 — NEXT, in a clean window (Roma 2427)**: the law «repeated work moves from a model to scripts» in the core, both
-templates and root — his words verbatim and what was already found: `new-steps/879-repeated-work-moves-from-models-to-scripts.md`.
+**Active steps:** **879 — the analysis SENT (2460, 23:40), waits Roma's «да»** → then the plan with substeps
+(`new-steps/879-repeated-work-moves-from-models-to-scripts.md`, the analysis inside). **880 — NEW (23:27): the element agent against the
+main agent, a research group** — his voice message verbatim, my comparison, the question on law 822: `new-steps/880-the-element-agent-against-the-main-agent.md`.
 878 CLOSED (`completed-steps/878.md`). 876 — planned and accepted (2285): a starter's type, «Что нужно для работы», updates of bought
 starters (`new-steps/876/876-main.md`). 868 — the Exa purchase on aifa.dev (window c08e97ae). 863, 871, 872, 866, 864-2, 862 — open.
 
@@ -33,6 +34,12 @@ starters (`new-steps/876/876-main.md`). 868 — the Exa purchase on aifa.dev (wi
 
 ## Roma's words of 30 November (verbatim) and what each decided
 
+- **2454–2456 (23:26–23:27):** «Скажи а ты вообще понял проблему?»; «Хочу тебе показать: это сообщение я передал голосом сравни с тем что
+  я получил ты» + his voice message to aifa.dev's agent (verbatim in 880's file): four problems — a dialogue without the app's tag needs
+  analysis, a dialogue from a tab carries a hard link that must land in that tab, the element agent lacks the main agent's soul, the
+  element has no Marketplace; «приложение созданы для работы с главным агентом работа с элементами представляется сухой и скучный … целая
+  группа исследований … об этом должен размышлять главное агент строитель» → 880. My answers 2457 (understood), 2458–2459 (two of four
+  reached me; the question on 822), 2460 (879's analysis).
 - **2426/2427 (15:52):** the law «repeated work from a model to scripts» in every instruction and skill — «подумать об этом после сброса
   контекста» → 879 (verbatim in its file). **2424:** «Прости рано сорвался действительно все работает». **2414 (angry):** the glossary must
   carry HIS text about the Telegram bot (done bb2b6f40); his message ends «И ещё мы забыли рассказать о» — the rest never came, ask him.
@@ -75,17 +82,17 @@ scheduled run 46432368947 was GitHub's (no macOS runner). The Mac's core built a
 the node's own state (APP-CONFIG, the registry — NEVER commit the registry on the Mac: it keeps k9u76 and the other Mac-born elements off
 every server).
 
-**NEXT ACTION — 879, Roma's law (read `new-steps/879-…md` first; he wants the whole window on it):** the analysis he asked for, in his
-words: how I understood · where each piece goes (one line in the core's CLAUDE.md §6 with a link to a new core skill; the skill
-`fractera-vs-anthropic` — his paragraph «чем ты отличаешься»; one line in `lib/instructions/element/element-instruction.src.md` §7 with a
-skill in `lib/instructions/element/skills/` for both template variants — root takes the custom one) · the price (one line per
-instruction, the method only on demand) · the rollout (`instruction:element -- templates`, two template releases by `release-template`,
-a core release) · my pick and one question. Plan with substeps only after his yes. Before the analysis: one more `skills_find` with other
-words, then the answer to Roma. Also ask him the end of «И ещё мы забыли рассказать о…» (2414).
-**ALSO RUNNING (16:15):** k9u76 woke with Roma's table fix (2437, verbatim in its task: the column «Компонент · класс ошибки» ≤400 px, two
-lines, an accordion opens the full description, the technical facts out of the row, buttons never off screen) — supervise main is ON.
-Its «done» wakes me: check its eyes at 1440/390, deploy it (`POST /api/node/deploy {"ids":["k9u76"]}`), look myself, show Roma, then
-`npm run supervise -- k9u76 off` and `npm run close -- k9u76`. Roma 2436: the drill appeal → he presses «Отклонить» himself.
+**NEXT ACTION — wait Roma's two answers:** (1) «да» on 879's analysis (2460) → its plan with substeps (use-development-steps §4, the
+choice window); (2) law 822 (2459): the element searches and chooses in the Marketplace through a core door and proposes to its person,
+the person pays in their window, the core installs for every brother → then 880's plan (the comparison as a repeatable script; the map
+fix — a tag sets `project` with no question, no tag → the agent matches the tree itself, creates a missing item, one line to the person —
+riding 879's template release; the soul; the marketplace). Still to ask him, later: the end of «И ещё мы забыли рассказать о…» (2414).
+**DONE (23:21–23:30):** k9u76's table fix (2437; its commits c349938, ff7099f) deployed by me (builtAt 23:21:45), seen at 1440/390
+(`logs/eyes/879-k9u76-desk-*.png`, the desk is `localhost:24688/ru/admin/appeals`), shown to Roma (2451–2453); supervise off, agent off.
+**NEW (23:21): Roma pressed «В работу»** on aifa.dev's appeal (fr-b8370e6153f55974, custom-template · behaviour-gap, template v0.3.253):
+the element agent never tags results into «Карта проектов» (rule 825 says HOW, not WHEN; no line to the person; auto-memory instead of
+`memory --project`; current-step.md untouched). A second aifa.dev appeal waits «новое»: the element agent speaks «суше» than the main one.
+Both touch the element instruction → ride ONE template release with 879. The analysis of both goes in the same message as 879's.
 
 **Clues (today):** the stand takes code from `git archive HEAD` — commit before a run; NEVER two stand runs at once (same ports — the
 false (i) failure); `NODE_UPDATE_ONLY=x,y`. Stage 0 (`scripts/node-update-stage0.mjs`) is frozen and sealed (D43): pass new things by the
