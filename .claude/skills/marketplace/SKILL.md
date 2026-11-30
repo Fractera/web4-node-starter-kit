@@ -34,6 +34,8 @@ is one more walled element, never a privileged one.
 - Every starter is researched before publication and at every update, at the author's expense, on the strongest model through an API;
   the report is open before purchase, and Fractera's guarantee reaches no further than it.
 - An empty answer is the honest «nothing yet» — never a look-alike in its place.
+- **root is an ordinary custom element** — never a type of starter and never a privilege (Roma, 2026-11-30, Telegram 2285–2287).
+  Whoever wants their own site or app buys (or creates) a custom starter and chooses themselves the internet address it answers at.
 
 ## 3. The roads
 
