@@ -11,6 +11,8 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
+import { TakeFractera } from "./take-fractera.client"
 
 // ПОЛОСА «ВЕРСИЯ УСТАРЕЛА» НАД СЛОЕМ АРХИТЕКТОРА (шаги 368, 632-4). Слово владельца 2026-10-01: «никакой запрет представить не будем,
 // но … будем выводить уведомления что … ваша версия уже устарела … или продолжите». Владелец 2026-11-03: «синхронизацию я уже
@@ -38,7 +40,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
-type Update = { state: string; stage?: string; summary?: string; reason?: string; changes?: number; startedAt?: string; finishedAt?: string; returned?: boolean }
+type Update = { state: string; stage?: string; summary?: string; reason?: string; changes?: number; startedAt?: string; finishedAt?: string; returned?: boolean; conflicts?: string[] }
 // 873-6: the release this node is and the one its fork brings, with its plain words per language
 type Release = { now: string | null; next: { version: string; notes?: Record<string, string[]> } | null }
 type Body = { fork: boolean; behindBy: number; nodeBehind: number; repo: string | null; update: Update | null; checkedAt?: string | null; release?: Release; log?: string[] }
@@ -47,7 +49,7 @@ type Preflight = { ok: boolean; conflicts?: string[]; reason?: string } | "check
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""))
 
-export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: string }) {
+export function OriginNotice({ words, lang, dialogUi }: { words: OriginNoticeWords; lang: string; dialogUi: AppDialogUi }) {
   const [d, setD] = useState<Body | null>(null)
   const [busy, setBusy] = useState<"check" | null>(null)
   const [refused, setRefused] = useState<string | null>(null)
@@ -84,10 +86,11 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
     const t = setTimeout(() => { setStarting(false); setStartRefused(words.startSilent) }, 45_000)
     return () => clearTimeout(t)
   }, [starting, runningNow, words.startSilent])
-  const start = async () => {
+  // 875: `take` — «Взять версию Fractera» for the files changed here and in Fractera
+  const start = async (take = false) => {
     setStarting(true)
     setStartRefused(null)
-    const r = await fetch(`${BASE}/api/node/update`, { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "update" }) }).catch(() => null)
+    const r = await fetch(`${BASE}/api/node/update`, { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "update", ...(take ? { take: true } : {}) }) }).catch(() => null)
     const b = r ? ((await r.json().catch(() => null)) as { error?: string; reason?: string } | null) : null
     if (r?.ok) { void load(true); return }
     setStarting(false)
@@ -130,6 +133,9 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
   const next = d.release?.next ?? null
   const notes = next?.notes?.[lang] ?? next?.notes?.en ?? []
   const now = d.release?.now ?? null
+  // 875: the files a merge stops on — the trial merge's verdict, or a refused update's record
+  const collided = typeof preflight === "object" && preflight && !preflight.ok && preflight.conflicts?.length ? preflight.conflicts
+    : view.kind === "refused" && u?.conflicts?.length ? u.conflicts : []
   const partial = view.tone === "alarm"
   const text =
     running ? (next ? fill(words.runningTo, { version: next.version, stage }) : fill(words.running, { stage })) + (min !== null ? ` · ${fill(words.minutes, { min })}` : "")
@@ -183,7 +189,7 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
         </a>
       )}
       {/* 873-5: after a return that was not whole nobody presses again before looking — the log and the main agent first */}
-      {view.rebuild !== "none" && view.tone !== "alarm" && (view.rebuild !== "off" ? (
+      {view.rebuild !== "none" && view.tone !== "alarm" && collided.length === 0 && (view.rebuild !== "off" ? (
         <Button type="button" size="sm" onClick={() => void start()} disabled={starting || preflight === "checking"} data-node-update-rebuild={starting ? "starting" : "on"}>
           {starting || preflight === "checking" ? <Spinner data-icon="inline-start" aria-hidden /> : null}
           {starting ? words.starting : view.kind === "failed" ? words.retry : words.rebuild}
@@ -196,6 +202,9 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
           </Button>
         </span></TooltipTrigger><TooltipContent className="max-w-xs">{forkBehind ? words.rebuildWaitSync : words.rebuildNothing}</TooltipContent></Tooltip></TooltipProvider>
       ))}
+      {collided.length > 0 && !running ? (
+        <TakeFractera files={collided} words={words.take} dialogUi={dialogUi} disabled={starting} onConfirm={() => void start(true)} />
+      ) : null}
       {fold ? (
         <CollapsibleTrigger className={buttonVariants({ variant: "link", size: "sm", className: "h-auto px-0 text-foreground underline" })} data-node-update-fold-trigger={foldOpen ? "open" : "closed"}>
           {foldOpen ? words.collapse : fold.label}

@@ -59,6 +59,8 @@ export type OriginNoticeWords = {
   preflightOk: string
   /** `{files}` — the files where the merge would stop. */
   preflightStop: string
+  /** 875 (Roma 2248, the mock 2288, his «Да» 2292): «Взять версию Fractera» for the files changed here and in Fractera */
+  take: { button: string; title: string; keep: string; put: string; back: string; cancel: string; confirm: string }
   /** 814-5: the check refused for a reason that is no file (an element deploying, the network) — the reason itself, never an empty list */
   preflightRefused: string
   preflightUnknown: string
@@ -106,6 +108,15 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
     preflightChecking: "Checking whether the update will pass…",
     preflightOk: "A trial merge passed: the update will go through.",
     preflightStop: "A trial merge stops on files changed both here and in Fractera: {files}. The update would be refused; the node is untouched.",
+    take: {
+      button: "Take Fractera's version",
+      title: "Take Fractera's version of {n} file(s)?",
+      keep: "Your edits in them are kept as a separate package in the node's data (data/node/own-edits) — they can be brought back later, as a file or through the main agent.",
+      put: "These files get Fractera's version, and the usual safe update starts at once.",
+      back: "If the update does not go through, the node returns as it was — with your edits.",
+      cancel: "Cancel",
+      confirm: "Take and update",
+    },
     preflightRefused: "The update check is put off: {reason}. The node is untouched.",
     preflightUnknown: "Could not check in advance whether the update will pass.",
     stages: { check: "check", fetch: "taking the fork", preflight: "trial merge", room: "room on the disk", backup: "backup", local: "local changes", merge: "merge", registry: "registry", migrate: "migrations", deps: "dependencies", guards: "build guards", elements: "elements", core: "core build", verify: "check after the build", after: "after the check", skills: "skills base", cleanup: "removing the copies", recover: "the return after a cut" },
@@ -150,6 +161,15 @@ const DICT: Record<"en" | "ru", OriginNoticeWords> = {
     preflightChecking: "Проверяю, пройдёт ли обновление…",
     preflightOk: "Пробное слияние прошло: обновление пройдёт.",
     preflightStop: "Пробное слияние останавливается на файлах, изменённых и здесь, и в Fractera: {files}. Обновление было бы отклонено; узел не тронут.",
+    take: {
+      button: "Взять версию Fractera",
+      title: "Взять версию Fractera для {n} файл(ов)?",
+      keep: "Ваши правки в них сохранятся отдельным пакетом в данных узла (data/node/own-edits) — их можно вернуть позже, файлом или через главного агента.",
+      put: "В этих файлах встанет версия Fractera, и сразу начнётся обычное безопасное обновление.",
+      back: "Если обновление не пройдёт, узел вернётся как был — вместе с вашими правками.",
+      cancel: "Отмена",
+      confirm: "Взять и обновить",
+    },
     preflightRefused: "Проверка обновления отложена: {reason}. Узел не тронут.",
     preflightUnknown: "Заранее проверить, пройдёт ли обновление, не удалось.",
     stages: { check: "проверка", fetch: "забираю форк", preflight: "пробное слияние", room: "место на диске", backup: "копия несохранённого", local: "разбор несохранённого", merge: "слияние", registry: "реестр", migrate: "переходы версии", deps: "зависимости", guards: "сторожа сборки", elements: "элементы", core: "сборка ядра", verify: "проверка после сборки", after: "после проверки", skills: "база навыков", cleanup: "уборка копий", recover: "возврат после обрыва" },
