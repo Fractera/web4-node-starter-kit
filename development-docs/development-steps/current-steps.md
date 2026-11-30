@@ -68,7 +68,9 @@ door: architect+admin, `{closed}`/`{retry}`); 878-2/878-3 code 7743ad51 (the mai
 the Mac's door `/api/node/creator-inbox`, `creator -- inbox status|whoami`); tests green (creator-channel, node-key-split), tsc of the
 touched files RC=0, check:api/shadcn/dialogs/typography RC=0. **My decision:** the creator's public key SHIPS in the release
 (`lib/node/creator-key.pem` = the Mac's node.pub, fr-bca37113836ff060) — no pin through Roma on fractera.ai. 878-4 birth files committed
-(1f56683e, `new-steps/878/878-4-birth/`). Prebuild running → `logs/878-prebuild.log` (RC line at the end).
+(1f56683e, `new-steps/878/878-4-birth/`). Prebuild on 669e00b4: RC=0 (`logs/878-prebuild.log`). The stand runs ALONE →
+`logs/node-update-stand-878.log` (RC line + end time). Asked Roma (Telegram 2370) «собрать ядро на Mac?» — no build before his yes
+and never while the stand runs (a core build kills this terminal). The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
 
 **NEXT:** prebuild green → `npm run create` of «Обращения узлов» (878-4.md has the command; supervise main) → ask Roma «собрать ядро на
 Mac?» (the pull door and the modal go live) → eyes on the modal's phases (page.route 202/502/409) + the Mac door live (401 without the
