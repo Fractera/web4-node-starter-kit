@@ -63,31 +63,18 @@ and commands.json of 877-5, no build needed). `workbench` = Fractera main = the 
 workbench only. Uncommitted: only the node's own state (APP-CONFIG, the registry) — NEVER commit `WEB4-ITEMS-REGISTRY/web4-items.json`
 on the Mac: that is what keeps the Mac's born elements (and 878's element) off every other server.
 
-**NEXT ACTION — build 878 in ONE update (1.3.3), in this order, telling Roma at each green step:**
-1. **878-1 the sender's modal** — `components/architect/person-ask-report.client.tsx`: «Отправить» → the modal shows a spinner «Отправляю…»
-   → on 202 «✓ Сервер создателя получил ваше обращение. Спасибо за обращение!» and closes itself in ~3 s; a failure stays in the modal with
-   its reason + «Повторить» (the report stays queued). Words in `person-ask.i18n.ts` (`report`). The door
-   `app/api/node/creator-report/route.ts` → roles `["architect", "admin"]`. Eyes: the three states with the door stubbed (Playwright scratch
-   like `report-eyes.mjs`: `page.route` the POST to 202 / 502).
-2. **878-2 fractera.ai = the mailbox** — `lib/node/creator-inbox.cjs` + `app/api/creator/report/route.ts`: an accepted report (202 from
-   `accept`) is KEPT in `data/node/creator-inbox/queue/<time>-<fp>.json` (no Telegram forward any more; `config` may stay valid without a bot
-   — the inbox needs only `{ on: true, creator: { id, publicKey } }`). The creator is pinned once: `npm run creator -- inbox creator
-   <path or text of the creator's public key>` (the Mac prints its own with a new `npm run creator -- whoami`: id + PEM, public).
-   New doors on the same core: `GET /api/creator/inbox` and `POST /api/creator/inbox/ack {names}` — each request a signed envelope
-   `{ body: { at, nonce, action }, publicKey, signature }` by the pinned creator key only (reuse `sign`/`verify` of creator-channel.cjs;
-   reject an old `at` > 5 min and a seen nonce); anyone else → 401. Public in the proxy like `/api/creator/report` (`proxy/common.ts:91`,
-   `proxy/computer.ts:14`). Tests in `scripts/creator-channel.test.mjs`: forged/other key → 401, pull returns new once, ack removes.
-3. **878-3 the Mac core's pull door** — `POST /api/node/creator-inbox/pull` (only on the creator's node: `knownOwner`; caller = the
-   element with the node key, add it to the element doors the gate lets through): signs with `data/node/identity`, pulls, acks, returns
-   the appeals. Test on two scratch roots.
-4. **878-4 the element «Обращения узлов»** — `npm run create -- --native --app project` (skill `create-element`: find first; its step 1 is
-   my task with the spec from 878-main.md §3): its clock → the core's pull door → its queue (новое / в работе / исправлено в релизе N /
-   отклонено) → its list page → a new appeal = an orange window in the core panel (its own `ask-person`, it shows in the core beacon) + one
-   quiet line through the core's notice door → «В работу» → a task to the main agent. Minimal, no model. Its agent builds it; I supervise
-   (`supervise-element`), deploy (`POST /api/node/deploy {ids}`) and look (eyes).
-5. **878-5** full stand ALONE, prebuild, Roma's yes to the Mac build, release 1.3.3 (`logs/878-release-133.sh` = copy of
-   `logs/877-release-132.sh` with the names changed, `--check` first), both servers, fractera.ai pins the creator key (one line through
-   Roma), the drill: aifa.dev report → the sender sees «получил» → the Mac's element lists it + the orange window.
+**878 PROGRESS (session of 2026-11-30 ~14:05 UTC):** 878-1 code e8ea6d88 (the modal's phases + the hold in person-ask.client.tsx; the
+door: architect+admin, `{closed}`/`{retry}`); 878-2/878-3 code 7743ad51 (the mailbox keeps, `serve` pull/ack for the creator's key only,
+the Mac's door `/api/node/creator-inbox`, `creator -- inbox status|whoami`); tests green (creator-channel, node-key-split), tsc of the
+touched files RC=0, check:api/shadcn/dialogs/typography RC=0. **My decision:** the creator's public key SHIPS in the release
+(`lib/node/creator-key.pem` = the Mac's node.pub, fr-bca37113836ff060) — no pin through Roma on fractera.ai. 878-4 birth files committed
+(1f56683e, `new-steps/878/878-4-birth/`). Prebuild running → `logs/878-prebuild.log` (RC line at the end).
+
+**NEXT:** prebuild green → `npm run create` of «Обращения узлов» (878-4.md has the command; supervise main) → ask Roma «собрать ядро на
+Mac?» (the pull door and the modal go live) → eyes on the modal's phases (page.route 202/502/409) + the Mac door live (401 without the
+key; 502 «mailbox answered 404» before the release) → the full stand ALONE → `logs/878-release-133.sh` (copy of 877's, `--check`
+first) → Roma runs it → both servers (his presses) → the drill: aifa.dev «Отправить» → «получил» → the Mac's element lists it + the
+orange window → summaries 878-1…5, the plan deleted.
 
 **Clues (today):** the stand takes code from `git archive HEAD` — commit before a run; NEVER two stand runs at once (same ports — the
 false (i) failure); `NODE_UPDATE_ONLY=x,y`. Stage 0 (`scripts/node-update-stage0.mjs`) is frozen and sealed (D43): pass new things by the
