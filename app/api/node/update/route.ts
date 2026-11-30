@@ -12,7 +12,8 @@ import { requireRoles } from "@/lib/auth/require-roles"
 // по последней выборке), итог обновления (`data/node/node-update.json`, `running` без живого процесса — прервано).
 // POST { action: "check" } — «Проверить снова»: `check-origin` и `git fetch origin` (сеть — только по кнопке человека).
 // POST { action: "update" } — «Обновить узел»: stage 0 (`scripts/node-update-stage0.mjs`, 743-2: обновляет версия, до которой
-// обновляемся) через `spawn-free` (сборка ядра остановит само ядро).
+// обновляемся) через `spawn-free` (сборка ядра остановит само ядро). `take: true` (875) — «Взять версию Fractera» для файлов, изменённых
+// и здесь, и в Fractera; правки узла сохраняются в `data/node/own-edits/`.
 // POST { action: "preflight" } — 743-4: пробное слияние во временной копии, только вердикт (`--preflight`): ничего не пишет, никого не
 // будит; отказ, пока идёт обновление. Спрашивает полоса один раз при открытии, когда узел отстаёт; таймеров нет.
 // 815-2 (владелец 2026-11-20, Telegram 239: «Первые три раза кнопка не нажалась спустя 1 минуту»): ✗ полоса спрашивала пробное слияние на
@@ -118,7 +119,8 @@ export async function POST(req: NextRequest) {
   const denied = await requireRoles(req, ROLES)
   if (denied) return denied
   let action = ""
-  try { action = String(((await req.json()) as { action?: unknown })?.action ?? "") } catch { /* тела нет */ }
+  let take = false
+  try { const b = (await req.json()) as { action?: unknown; take?: unknown }; action = String(b?.action ?? ""); take = b?.take === true } catch { /* тела нет */ }
   if (action === "check") {
     await sh(process.execPath, [join(ROOT, "scripts", "check-origin.mjs")], 60_000)
     await sh("git", ["fetch", "--quiet", "origin"], 120_000)
@@ -128,7 +130,8 @@ export async function POST(req: NextRequest) {
     if (update()?.state === "running") return NextResponse.json({ ok: false, error: "running" }, { status: 409 })
     // a trial merge in flight fetches the same fork: the start waits for it rather than racing its git locks
     if (verdict.pending) await verdict.pending.catch(() => null)
-    await sh(process.execPath, [join(ROOT, "scripts", "spawn-free.mjs"), join(ROOT, "scripts", "node-update-run.mjs")], 10_000)
+    // 875: `take: true` — «Взять версию Fractera»: the files changed here and in Fractera take Fractera's version, the node's edits kept apart
+    await sh(process.execPath, [join(ROOT, "scripts", "spawn-free.mjs"), join(ROOT, "scripts", "node-update-run.mjs"), ...(take ? ["--take-fractera"] : [])], 10_000)
     verdict.last = null
     return NextResponse.json({ ok: true, started: true })
   }

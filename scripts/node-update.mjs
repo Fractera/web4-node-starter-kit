@@ -59,6 +59,11 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = ROOT_AT >= 0 && ARGV[ROOT_AT + 1] ? resolve(ARGV[ROOT_AT + 1]) : join(HERE, '..')
 // 743-4: `--preflight` — only the verdict «will the merge pass?», nothing written, nothing touched, nobody woken.
 const PREFLIGHT = ARGV.includes('--preflight')
+// 875 (Roma 2248: «да по фигу на мой привет космос давай будем последняя версия Fractera»; the mock 2288, his «Да» 2292): `--take-fractera`
+// — the core's files changed both here and in Fractera take Fractera's version: the node's edits of them are kept first as a patch in
+// `data/node/own-edits/<time>/` (outside git, it survives), then one commit puts those files back to the merge base, and the update runs
+// as always. A return resets the node to its HEAD before the update — the edits come back with it.
+const TAKE = ARGV.includes('--take-fractera')
 // 873-3: `--recover` — take over an update cut in the middle (its record, its stage) instead of updating; launched outside the core by
 // lib/deploy/update-cut.cjs from a throwaway worktree of this version. The mark below tells the launcher this file knows that contract.
 // @recover v1
@@ -454,7 +459,9 @@ function dryMerge() {
 }
 stage('preflight', 'пробное слияние во временной копии — до любой правки')
 const dry = dryMerge()
-if (dry.foreign.length) finish('refused', { reason: `слияние остановится на файлах: ${dry.foreign.slice(0, 10).join(', ')}${dry.foreign.length > 10 ? ` и ещё ${dry.foreign.length - 10}` : ''} — узел не тронут`, conflicts: dry.foreign, behind: forkCommits.length })
+const takeFiles = TAKE && !PREFLIGHT ? dry.foreign : []
+if (takeFiles.length) say(`беру версию Fractera для файлов, изменённых и здесь, и в Fractera: ${takeFiles.join(', ')} — правки узла сохраню отдельно`)
+else if (dry.foreign.length) finish('refused', { reason: `слияние остановится на файлах: ${dry.foreign.slice(0, 10).join(', ')}${dry.foreign.length > 10 ? ` и ещё ${dry.foreign.length - 10}` : ''} — узел не тронут`, conflicts: dry.foreign, behind: forkCommits.length })
 if (dry.error) finish('refused', { reason: `пробное слияние не прошло: ${dry.error} — узел не тронут`, conflicts: [], behind: forkCommits.length })
 if (PREFLIGHT) finish('done', { summary: `обновление пройдёт: ${forkCommits.length} изменений форка`, conflicts: [], behind: forkCommits.length })
 say('пробное слияние прошло — обновляю')
@@ -582,6 +589,22 @@ try {
 
   // ── 4. слияние, шаги разработки — узла ────────────────────────────────────────────────────────────────────────────────────
   stage('merge', `сливаю форк: ${forkCommits.length} изменений`)
+  if (takeFiles.length) {
+    const base = git(['merge-base', 'HEAD', FORK]).out
+    if (!base) await rollback('взять версию Fractera (нет общей точки с форком)')
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    const kept = join(ROOT, 'data', 'node', 'own-edits', stamp)
+    mkdirSync(kept, { recursive: true })
+    writeFileSync(join(kept, 'edits.patch'), git(['diff', base, 'HEAD', '--', ...takeFiles], { raw: true }).out)
+    writeFileSync(join(kept, 'README.md'), `# The node's own edits, kept before Fractera's version was taken\n\n${new Date().toISOString()} · the node at ${oldHead.slice(0, 8)} · Fractera's fork at ${git(['rev-parse', '--short=8', FORK]).out}\n\nFiles:\n${takeFiles.map((f) => `- ${f}`).join('\n')}\n\nThe patch is \`git diff <merge base> <the node before the update>\`: \`git apply --3way edits.patch\` in the node brings them back (the main agent does it on your word).\n`)
+    for (const p of takeFiles) {
+      if (git(['cat-file', '-e', `${base}:${p}`]).ok) git(['checkout', '-q', base, '--', p])
+      else git(['rm', '-q', '--', p])
+    }
+    const took = git(['commit', '-q', '--no-verify', '-m', `Take Fractera's version of ${takeFiles.length} file(s) changed here and in Fractera; the node's edits are kept in data/node/own-edits/${stamp}/edits.patch`])
+    if (!took.ok) await rollback(`взять версию Fractera (${took.err.slice(0, 200)})`)
+    say(`правки узла в ${takeFiles.length} файл(ах) сохранены: data/node/own-edits/${stamp}/edits.patch; в них теперь версия Fractera`)
+  }
   const merged = git(['merge', '--no-edit', FORK])
   if (!merged.ok) {
     const conflicts = git(['diff', '--name-only', '--diff-filter=U']).out.split('\n').filter(Boolean)

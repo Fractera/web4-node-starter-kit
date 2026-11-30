@@ -205,6 +205,22 @@ try {
     assert.equal(existsSync(join(dir, 'logs', 'node-update')), false, 'no backup was made')
     assert.equal(git(dir, 'rev-parse', 'HEAD'), head); assert.equal(git(dir, 'status', '--porcelain'), '')
   })
+  // 875 (Roma 2248, his «Да» 2292): the same collision with «Взять версию Fractera» — the node's edit is kept as a patch outside git, the
+  // file takes Fractera's version, the update goes on past the merge (here the stand's plain node has no elements running: it may stop
+  // later — what matters is the merge and the kept edit)
+  await t('(x) a collision with --take-fractera: the node\'s edit kept as a patch in data/node/own-edits, the file is Fractera\'s, the merge passes', () => {
+    const dir = node('x', (d) => edit(d, 'scripts/serve.mjs', 'Собираю сайт заново', 'Собираю сайт заново (the node own words)'))
+    const r = run(dir, 'node-update-stage0.mjs', '--take-fractera')
+    const out = `${r.stdout}${r.stderr}`
+    assert.match(out, /беру версию Fractera для файлов, изменённых и здесь, и в Fractera: scripts\/serve\.mjs/, out.slice(-3000))
+    assert.match(out, /сливаю форк/, 'the update went past the preflight')
+    const kept = readdirSync(join(dir, 'data', 'node', 'own-edits'))
+    assert.equal(kept.length, 1)
+    assert.match(readFileSync(join(dir, 'data', 'node', 'own-edits', kept[0], 'edits.patch'), 'utf8'), /\+.*the node own words/, 'the node\'s edit is in the patch')
+    assert.doesNotMatch(git(dir, 'log', '--format=%s', '-5'), /^$/)
+    assert.match(git(dir, 'log', '--format=%s', '-8'), /Take Fractera's version of 1 file/)
+    assert.equal(readFileSync(join(dir, 'scripts', 'serve.mjs'), 'utf8').includes('the node own words'), false, 'the file is Fractera\'s now')
+  })
 
   target('a target without the handoff mark', (w) => edit(w, 'scripts/node-update.mjs', '// @handoff v1', '// (the handoff mark removed)'))
   await t('(d) a target without «// @handoff v1»: the node\'s own updater runs, said in one line', () => {
