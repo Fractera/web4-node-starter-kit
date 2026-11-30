@@ -68,6 +68,22 @@ if (h) {
   own({ owner: true, hash: 'ffffffffffffffff', at: new Date().toISOString() })
   ok(part.knownOwner(root) === false, 'negative control: a verdict for other keys is not the owner')
 }
+// 874 (queue b, seen live 2026-11-30 08:47 UTC after a power cut): GitHub silent — the owner's verdict older than an hour stands and is
+// not overwritten with «unknown»; negative control: a silent GitHub never makes a node without an owner's verdict the owner's
+if (h) {
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async () => { throw new Error('offline') }
+  try {
+    own({ owner: true, hash: h, at: '2020-01-01T00:00:00.000Z' })
+    const s = await part.ownerState(root)
+    ok(s.owner === true, 'GitHub silent: the owner\'s verdict of long ago stands')
+    ok(part.knownOwner(root) === true, 'GitHub silent: «unknown» is not written over the owner\'s verdict')
+    own({ owner: false, hash: h, at: '2020-01-01T00:00:00.000Z' })
+    ok((await part.ownerState(root)).owner === false, 'negative control: GitHub silent never makes «not the owner» the owner')
+    rmSync(join(root, 'logs', 'core-owner.json'))
+    ok((await part.ownerState(root)).owner === false, 'negative control: GitHub silent and no verdict — not the owner')
+  } finally { globalThis.fetch = realFetch }
+}
 own({ owner: false, hash: h ?? 'x', at: new Date().toISOString() })
 ok(part.knownOwner(root) === false, 'negative control: «not the owner» stays not the owner')
 rmSync(join(root, 'logs', 'core-owner.json'))
