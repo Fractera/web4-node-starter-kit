@@ -7,8 +7,9 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **879 — the analysis SENT (2460, 23:40), waits Roma's «да»** → then the plan with substeps
-(`new-steps/879-repeated-work-moves-from-models-to-scripts.md`, the analysis inside). **880 — NEW (23:27): the element agent against the
+**Active steps:** **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
+skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 NEXT** (the element
+instruction line + the skill in `own-service-props-skills`, `build.mjs` learns group folders) → 879-3 (releases; Fractera by Roma's run). **880 — NEW (23:27): the element agent against the
 main agent, a research group** — his voice message verbatim, my comparison, the question on law 822: `new-steps/880-the-element-agent-against-the-main-agent.md`.
 878 CLOSED (`completed-steps/878.md`). 876 — planned and accepted (2285): a starter's type, «Что нужно для работы», updates of bought
 starters (`new-steps/876/876-main.md`). 868 — the Exa purchase on aifa.dev (window c08e97ae). 863, 871, 872, 866, 864-2, 862 — open.
@@ -82,8 +83,9 @@ scheduled run 46432368947 was GitHub's (no macOS runner). The Mac's core built a
 the node's own state (APP-CONFIG, the registry — NEVER commit the registry on the Mac: it keeps k9u76 and the other Mac-born elements off
 every server).
 
-**NEXT ACTION — wait Roma's two answers:** (1) «да» on 879's analysis (2460) → its plan with substeps (use-development-steps §4, the
-choice window); (2) law 822 (2459): the element searches and chooses in the Marketplace through a core door and proposes to its person,
+**NEXT ACTION — 879-2** (`new-steps/879/879-2.md`). The behaviour harness (879-1): a scratchpad CLAUDE.md is never loaded by Claude
+Code — deliver the soul and the instruction in the prompt (`scratchpad/879-mkprompt.py`, `879-run.sh`; for an element — its CLAUDE.md, no
+soul hook unless it has one). **Waiting from Roma:** law 822 (2459): the element searches and chooses in the Marketplace through a core door and proposes to its person,
 the person pays in their window, the core installs for every brother → then 880's plan (the comparison as a repeatable script; the map
 fix — a tag sets `project` with no question, no tag → the agent matches the tree itself, creates a missing item, one line to the person —
 riding 879's template release; the soul; the marketplace). Still to ask him, later: the end of «И ещё мы забыли рассказать о…» (2414).

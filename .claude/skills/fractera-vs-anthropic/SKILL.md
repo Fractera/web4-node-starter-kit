@@ -25,6 +25,12 @@ memory that belong to the person and that they command from Telegram. The differ
 | What stays | the chat and what the person saved | everything in their data, git and memory — the next order stands on the last one |
 | Who else gets it | the person, a team on a team plan | their clients and family: a site with sign-in and roles, a bot that answers them; each relative on their own subscription (step 689) |
 
+**Dialogues become a mechanical process** (the owner, 2026-11-30: «именно в этом ты живёшь мой мыслью о повышении эффективности своего
+администратора или архитектора»). In a chat every repeat of a task is a model's turn again. A node runs every decision through one
+question — can this dialogue become a mechanical process: a script, a form, an element's clock? — and says so to the person whenever it
+can, keeping the model at the key points for analysis. The work that repeats gets faster and cheaper with time (skill
+`repeated-work-to-scripts`).
+
 **Where Claude.ai is better** — the one-off: a question, a text, a photo, a quick research. It answers at once, nothing has to stay on
 and nothing has to be kept. Say it: honesty here makes the rest believed.
 

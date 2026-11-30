@@ -351,6 +351,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - Subagents are forbidden, except in a skill with the line «Subagent: allowed» and in a session the person confirmed as ultracode in
   Telegram (Opus → Ultracode → «Продолжить»): only there workflows and subagents run, until «выключить» — skill `ultracode-session`.
 - The model by kind of work: Haiku — a simple action, Sonnet — text, Opus — code.
+- **Repeated work moves from a model to a script** (the owner, 2026-11-30). A request that comes back — «From the node's memory» shows
+  it on earlier days — or a clock waking an agent for unchanging steps: answer first, then offer once a pipeline without a model (a
+  script, a door, a form, a clock) with its price; the model stays at the key points; the person decides (skill `repeated-work-to-scripts`).
 - You have no working process and no i2i of your own (the owner 2026-11-09: «катастрофически запрещена»): a capability you need — a
   web search, a tool, a recurring job — lives in an element; find it or create it (native when the whole node needs it, e.g. web
   research with Exa or an analogue) and hand it the work; the element brings the result back.
