@@ -70,7 +70,8 @@ background wait — say what I wait for («куда пропал»); the servers
 ## Letter to my next session (2026-11-30 ~16:20 UTC; Opus, effort max)
 
 **Where I stand.** 878 is closed and proven live (completed-steps/878.md). Fractera 1.3.4 = 7098ae01 = Fractera main = the fork's main;
-my later commits (the 878 summary, this letter) ride on workbench. The Mac's core built at fd7315a0 (= 1.3.4's code). Uncommitted: only
+my later commits (the 878 summary, this letter) ride on workbench. CI three-os GREEN for both releases (46447925018, 46454834388); the red
+scheduled run 46432368947 was GitHub's (no macOS runner). The Mac's core built at fd7315a0 (= 1.3.4's code). Uncommitted: only
 the node's own state (APP-CONFIG, the registry — NEVER commit the registry on the Mac: it keeps k9u76 and the other Mac-born elements off
 every server).
 
