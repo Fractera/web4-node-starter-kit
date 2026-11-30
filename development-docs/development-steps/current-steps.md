@@ -75,7 +75,10 @@ touched files RC=0, check:api/shadcn/dialogs/typography RC=0. **My decision:** t
 received → closed itself (logs/eyes/878-*.png; console only the stubbed 502); drill reports dropped, windows closed. The Mac door live:
 401 without a key, the mailbox doors 404 here (a keyed pull = the element's own proof; never read .env.local — the classifier refused it).
 Roma 2381/2382: the glossary lacked «два режима», evolution = feedback of any node to the builder, «строитель» → added 64398aa1
-(builder, two-modes, evolution; term-hints OK). Second prebuild → logs/878-prebuild-2.log, then a second Mac build (his «Делай
+(builder, two-modes, evolution; term-hints OK). Second prebuild RC=0, second Mac build 14:59 (9639d9f4), glossary SEEN (logs/eyes/878-glossary.png).
+ELEMENT BORN: k9u76 «Обращения узлов» (native, supervise main, boundary control with Roma's words; check:product red — its step 1 fixes
+the quiz form), its agent started 15:04. RELEASE WINDOW 02686460: `bash logs/878-release-133.sh` (check OK on 41229f95). NO core build
+while it runs. After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
 продолжай … побыстрей» 2374 + 2382 «после этого продолжим»), eyes on the glossary, then birth 878-4, then the release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
 
 **NEXT:** prebuild green → `npm run create` of «Обращения узлов» (878-4.md has the command; supervise main) → ask Roma «собрать ядро на
