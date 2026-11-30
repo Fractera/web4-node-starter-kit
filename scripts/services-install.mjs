@@ -772,6 +772,17 @@ for (const entry of registry.services) {
     if (existsSync(join(dir, '.git'))) {
       run('git', ['fetch', '--quiet', '--tags', fractera], dir)
       ownWork = Number(run('git', ['rev-list', '--count', 'HEAD', '--not', '--tags'], dir).out.trim() || '0') > 0
+      // 874 (Roma 2276: «если всё-таки пользователь исправил какой-то один из своих нативных элементов»): edits not committed yet are
+      // work too — a checkout under them either refuses (a file the new tag changes: «ОШИБКА перехода», and a node update returned whole
+      // for one element) or carries them into a version nobody chose. The build's own traces (tsconfig.json, next-env.d.ts) are not work.
+      if (!ownWork) {
+        const edited = run('git', ['diff', '--name-only', 'HEAD'], dir, { quiet: true }).out.split('\n').map((l) => l.trim()).filter(Boolean)
+          .filter((f) => !/(^|\/)(tsconfig\.json|next-env\.d\.ts)$/.test(f))
+        if (edited.length) {
+          ownWork = true
+          say(`  несохранённые правки (${edited.slice(0, 3).join(', ')}${edited.length > 3 ? ` и ещё ${edited.length - 3}` : ''}) — на тег не перевожу, их сохраняет или убирает агент элемента`)
+        }
+      }
     }
     if (ownWork) {
       const commit = run('git', ['rev-parse', '--short', 'HEAD'], dir).out.trim()

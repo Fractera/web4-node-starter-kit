@@ -311,6 +311,22 @@ try {
     assert.match(s.told?.text ?? '', new RegExp(`^🟢 .*${git(n.dir, 'rev-parse', '--short', 'HEAD')}.* 3 `), 'the word names the node\'s new core and its three elements')
     killAll(n.env.PM2_STUB_STATE)
   })
+  // 874 (Roma 2276): a native element with an edit not committed yet on a file its new tag changes — the element stays on its version with
+  // the edit, the core and the other elements update (before 874 its checkout refused, and the whole node returned for one element)
+  await t('(w) an uncommitted edit in a native element → that element stays with its edit, the node updates around it', async () => {
+    const n = await prepare('w'); const was = snapshot(n)
+    const lock = join(n.dir, 'WEB4-ITEMS', 'core', 'alpha', 'package-lock.json')
+    writeFileSync(lock, readFileSync(lock, 'utf8').replace('"name": "alpha"', '"name": "alpha-edited-here"'))
+    const r = update(n)
+    const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    const now = snapshot(n)
+    assert.notEqual(now.head, was.head, 'the core is new'); assert.notEqual(now.core, was.core)
+    assert.equal(now.alpha.head, was.alpha.head, 'alpha is not moved to its new tag'); assert.match(readFileSync(lock, 'utf8'), /alpha-edited-here/, 'and its edit is there')
+    assert.equal(now.beta.head, git(betaWork, 'rev-parse', 'v1.0.1^{commit}'), 'the other native element moved')
+    assert.match(r.stdout, /несохранённые правки \(package-lock\.json\) — на тег не перевожу/, tail(r))
+    killAll(n.env.PM2_STUB_STATE)
+  })
   await t('(j) negative control: the released updater before 873-2 (d93112fe) at the same core-build break leaves the node NEW', async () => {
     const old = spawnSync('git', ['show', 'd93112fe:scripts/node-update.mjs'], { cwd: REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
     if (old.status !== 0) { console.log('    (skipped: d93112fe is not in this checkout — a shallow CI clone; run it where the history is)'); return }
