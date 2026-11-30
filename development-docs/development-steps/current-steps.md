@@ -14,6 +14,10 @@ updated (2176), then 868-7; 868-5c, 868-5d follow. 863 — 863-1 done, the rest 
 up). 872 — z8asv gets no Telegram messages, cause unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open
 besides: 864-2, 862 (862-5 not built), 58 older plans — one review with Roma (1732).
 
+**2026-11-30 08:47 UTC, the cut:** the Mac went down at night; at the start GitHub did not answer, the owner cache (older than an hour)
+was overwritten with «unknown» = not the owner (queue (b), SEEN LIVE), and `restore` put the release's `core-build-return/SKILL.md` and
+`system-part.cjs` over my unreleased 873 work. Fixed by `npm run owner -- --fresh` (OWNER) and `git checkout --` of the two from HEAD.
+(b) is the first fix after the release. Told Roma 2229 (he asked 2227 «Ты спишь?»); the window 46d7078b still waits.
 **Last change:** 2026-11-29 19:22 UTC — 873-3 closed: the full stand 23 passed, the wire proof both ways, prebuild RC=0, CI 46298230972 on
 613781aa green (Linux 9m44s, Windows 22m46s). Told Roma 2185, 2187, 2188 and the closing message.
 **Limits (15:10, the account Roma signed in at 15:07):** 5 hours 30 % (reset 16:00), 7 days 4 % (reset 6 December 11:00). No agent is
