@@ -77,6 +77,10 @@ prints it, the done word «обновлён до Fractera 1.3.0» (stand (m) ass
 «Обновить» (was «Обновить сборку ядра» — the memory `server-update-exact-buttons` changes after the release). tsc 0 errors, the whole
 prebuild RC=0. NOT seen by the eye yet: the Mac's core still runs cf995f79 — the eye check comes with the one core build after scenario A.
 
+**00:43 UTC (30 Nov) — THIRD ROUND on 6a329f20: B 3/3, C 3/3, A 6/7** — A1 found a real leftover: a return before the guards left the
+record's env copies `data/services/*/update-before`; fixed a0d287c7 (`dropEnvCopies()` in `rollback`), stand a,e,f,h,n green. A rerun
+46330563383 on a0d287c7 (~55 min), CI 46330559416 on new-step-873. Mac core built twice (RC=0; 1.3.0, cc778d8b), the banner's fixes seen.
+Asked Roma (🔴🔴🔴): wait for A (recommended) or release now. Release = `bash logs/873-release-2.sh` through a window.
 **23:45 UTC — Roma 2214 (23:37): «Я не сплю я хочу сегодня все закончить».** The release script is ready: `logs/873-release-2.sh` (no
 templates; checks → prebuild → workbench → Fractera → the fork's main; `--check` passed at 23:44). Going off with the Mac's core build
 (banner fixes bf286ce8) now; ON RETURN: the eye again (scratchpad banner-eye.mjs), the third round, then Roma runs the release script
