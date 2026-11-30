@@ -29,7 +29,11 @@ Before a word to the person, look — model-free where you can:
   excess-cost, wrong-answer…> --summary "<what happened, one line>" --expected "<…>" --got "<…>" --why "<why this is fixed in
   Fractera's core, not on this node>" --result "<what the fix gives every node>" --fix "<how you would fix it>" [--element <id>]`
 - The node shows it to the person: the bot's 📮 message and the window «Открыть отчёт» → «Отправить» / «Не отправлять». Tell them in
-  one line that the window waits. You never send it, never press for them, never call the door.
+  one line that the window waits. You never send it, never press for them, never call the door. The architect or the node's
+  administrator may press it.
+- After «Отправить» the window itself answers (step 878): «Сервер создателя получил ваше обращение» — Fractera's mailbox kept it, and
+  the creator's own element takes it into his queue when his computer is on; it is not yet a promise of a fix. «Не ответил» — the
+  report waits on this node and «Повторить» sends it again. A fix comes in a Fractera release; after «Обновить» the node shows it closed.
 - An element's agent tells you of a defect of the core (`tell-core`) — the same: check §1, offer, write with `--element <its id>`.
 
 ## 3. Never in a report

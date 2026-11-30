@@ -2,7 +2,7 @@
 // switch. Every check has its negative: a tampered report or a foreign key fails, a second report of the same fault folds, the switch off
 // queues nothing, a secret never reaches the queue.
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -86,31 +86,31 @@ const fractera = mkdtempSync(join(tmpdir(), 'creator-inbox-'))
 t('855-4: the door is inert without the inbox settings (every node but Fractera\'s)', () => {
   assert.equal(inbox.config(fractera), null)
 })
-t('877-1: «inbox on» uses the node\'s own main bot and its architect\'s chat; no bot — still inert; «off» — inert (negatives)', () => {
+t('878-2: «inbox on» needs no bot; the 877-1 setting still means on; «off» — inert (negative)', () => {
   const box = mkdtempSync(join(tmpdir(), 'creator-own-'))
-  assert.equal(inbox.setInbox(box, true), false, 'switched on with no main bot: the door stays inert')
-  assert.equal(inbox.config(box), null)
-  const tg = join(box, 'data', 'services', 'build', 'channel', 'telegram')
-  mkdirSync(tg, { recursive: true })
-  writeFileSync(join(tg, '.env'), 'TELEGRAM_BOT_TOKEN=123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n')
-  writeFileSync(join(tg, 'access.json'), JSON.stringify({ allowFrom: ['90413601'] }))
-  const c = inbox.config(box)
-  assert.equal(c?.chat, '90413601'); assert.equal(c?.own, true)
-  assert.equal(readFileSync(join(box, 'data', 'node', 'creator-inbox.json'), 'utf8').includes('AAAA'), false, 'no token is written into the inbox settings')
+  assert.equal(inbox.setInbox(box, true), true, 'on with no bot at all: the mailbox keeps reports, nothing is forwarded')
+  assert.deepEqual(inbox.config(box), { on: true })
+  writeFileSync(join(box, 'data', 'node', 'creator-inbox.json'), JSON.stringify({ own: true }))
+  assert.deepEqual(inbox.config(box), { on: true }, 'fractera.ai switched on by 877-1 stays on')
   assert.equal(inbox.setInbox(box, false), false); assert.equal(inbox.config(box), null)
   assert.equal(cc.DOOR, 'https://architect.fractera.ai/api/creator/report', 'the door is Fractera\'s core, never the bare domain (root)')
+  assert.equal(inbox.MAILBOX, 'https://architect.fractera.ai/api/creator/inbox')
+  rmSync(box, { recursive: true, force: true })
 })
 t('855-4: the door — accepts a signed report once, folds the repeat, refuses a forgery and a changed key (negatives)', () => {
   const e = JSON.parse(readFileSync(join(other, 'data', 'node', 'creator-reports', cc.waiting(other)[0]), 'utf8'))
   const ok = inbox.accept(fractera, e)
   assert.equal(ok.status, 202)
-  assert.match(ok.forward, /^Я Fractera с ID: fr-/)
+  assert.deepEqual(inbox.waiting(fractera), [ok.name], '878-2: an accepted report is KEPT in the mailbox\'s queue')
+  assert.match(ok.name, inbox.NAME)
   assert.equal(inbox.accept(fractera, e).status, 200, 'the same fingerprint folds')
   assert.equal(inbox.accept(fractera, { ...e, report: { ...e.report, summary: 'forged' } }).status, 401)
   const stranger = cc.identity(root)
   const forgedKey = { report: { ...e.report, fingerprint: 'ffffffffffffffff' }, publicKey: stranger.publicKey, signature: cc.sign(root, { ...e.report, fingerprint: 'ffffffffffffffff' }) }
   assert.equal(inbox.accept(fractera, forgedKey).status, 401, 'another key cannot speak for this node ID')
   assert.equal(inbox.accept(fractera, { nope: 1 }).status, 400)
+  const sly = { ...e.report, fingerprint: '../../../x' }
+  assert.equal(inbox.accept(fractera, { report: sly, publicKey: e.publicKey, signature: cc.sign(other, sly) }).status, 400, '878-2: a fingerprint is never a path')
 })
 await (async () => {
   const before = cc.waiting(other).length
@@ -140,6 +140,37 @@ t('the way back: a sent report whose fingerprint Fractera\'s core lists as fixed
   assert.equal(c.length, 1)
   assert.equal(c[0].commit, 'f00dcafe')
 })
+// 878-2/878-3 (Roma 2363): the mailbox gives its queue ONLY to the creator's signed, fresh, never-replayed request; ack removes for good
+await (async () => {
+  const creator = mkdtempSync(join(tmpdir(), 'creator-mac-'))
+  const { mkdirSync: mk } = createRequire(import.meta.url)('node:fs')
+  mk(join(fractera, 'lib', 'node'), { recursive: true })
+  writeFileSync(join(fractera, 'lib', 'node', 'creator-key.pem'), cc.identity(creator).publicKey)
+  mk(join(creator, 'lib', 'node'), { recursive: true })
+  writeFileSync(join(creator, 'lib', 'node', 'creator-key.pem'), cc.identity(creator).publicKey)
+  assert.equal(inbox.isCreatorKey(creator), true); assert.equal(inbox.isCreatorKey(fractera), false, 'the mailbox\'s own node is not the creator')
+  let last = null
+  const box = async (_url, opts) => { last = JSON.parse(opts.body); const out = inbox.serve(fractera, last); return { status: out.status, json: async () => out.body } }
+  const pulled = await inbox.ask(creator, 'pull', { fetchImpl: box })
+  assert.equal(pulled.status, 200, JSON.stringify(pulled.body))
+  assert.equal(pulled.body.appeals.length, 1); assert.equal(pulled.body.appeals[0].report.node.id, cc.identity(other).id)
+  assert.equal(inbox.serve(fractera, last).status, 401, 'negative: the same request again is a replay')
+  assert.equal(inbox.serve(fractera, last).body.reason, 'replayed')
+  assert.equal((await inbox.ask(other, 'pull', { fetchImpl: box })).status, 401, 'negative: another node\'s key — not the creator')
+  const stale = await inbox.ask(creator, 'pull', { fetchImpl: box, now: new Date(Date.now() - 6 * 60_000) })
+  assert.equal(stale.status, 401); assert.equal(stale.body.reason, 'stale')
+  await inbox.ask(creator, 'pull', { fetchImpl: async (_u, o) => { last = JSON.parse(o.body); return { status: 0, json: async () => null } } })
+  const forged = { ...last, body: { ...last.body, action: 'ack', names: [pulled.body.appeals[0].name] } }
+  assert.equal(inbox.serve(fractera, forged).body.reason, 'forged', 'negative: a body changed after signing does not fit its signature')
+  assert.equal((await inbox.ask(creator, 'ack', { names: ['../../identity/node.key'], fetchImpl: box })).status, 400, 'negative: an ack names only appeals')
+  assert.equal(inbox.waiting(fractera).length, 1, 'nothing left the queue before a good ack')
+  const acked = await inbox.ask(creator, 'ack', { names: [pulled.body.appeals[0].name], fetchImpl: box })
+  assert.equal(acked.body.acked, 1)
+  assert.equal((await inbox.ask(creator, 'pull', { fetchImpl: box })).body.appeals.length, 0, 'an acked appeal never comes again')
+  assert.equal(readdirSync(join(fractera, 'data', 'node', 'creator-inbox', 'delivered')).length, 1, 'kept in delivered/, never deleted')
+  rmSync(creator, { recursive: true, force: true })
+  console.log('  ✓ 878-2/878-3: the creator pulls once, acks for good; a replay, a stranger, a stale or changed request and a path are refused')
+})().catch((e) => { failed += 1; console.log(`  ✗ 878-2/878-3: ${e.message}`) })
 rmSync(fractera, { recursive: true, force: true })
 
 // 877-2/877-3 (Roma 2316): the main agent ENRICHES a waiting trigger report; one report — one decision: «Отправить» or «Не отправлять»

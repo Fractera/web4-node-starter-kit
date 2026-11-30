@@ -9,7 +9,9 @@
 //                                            on a fingerprint the node already queued and not sent, it ENRICHES that report (877-2)
 //   npm run creator -- show                  the text of every waiting report, as the creator's chat will read it
 //   npm run creator -- send                  one attempt to post the waiting reports to Fractera's door (855-4)
-//   npm run creator -- inbox on | off        Fractera's node only: the door takes reports, its own main bot passes them on (877-1)
+//   npm run creator -- inbox on | off        Fractera's node only: the mailbox keeps signed reports until the creator's node pulls them (878-2)
+//   npm run creator -- inbox status          the mailbox: on or off, the appeals waiting for the creator
+//   npm run creator -- whoami                this node's ID and public key; on the creator's node it is `lib/node/creator-key.pem` (878-2)
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -44,10 +46,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     cc.allow(ROOT)
     console.log('===CREATOR_ALLOWED=== the architect allowed sending; the queue goes at the next trigger or `npm run creator -- send`')
   } else if (cmd === 'inbox') {
-    // 877-1: Fractera's node only, on the owner's word — the door takes reports and its own main bot passes them to its architect
-    const on = rest[0] !== 'off'
-    const ready = createRequire(import.meta.url)('../lib/node/creator-inbox.cjs').setInbox(ROOT, on)
-    console.log(on ? (ready ? '===CREATOR_INBOX_ON=== the door /api/creator/report takes signed reports; they go through this node\'s main bot to its architect' : '===CREATOR_INBOX_NO_BOT=== switched on, but this node has no main Telegram bot with a chat — the door stays inert (404) until it has one') : '===CREATOR_INBOX_OFF=== the door is inert (404)')
+    // 878-2: Fractera's node only, on the owner's word — the mailbox keeps every accepted report until the creator's node pulls it
+    const inbox = createRequire(import.meta.url)('../lib/node/creator-inbox.cjs')
+    if (rest[0] === 'status') {
+      console.log(`===CREATOR_INBOX=== ${inbox.config(ROOT) ? 'on' : 'off (both doors answer 404)'} · waiting for the creator ${inbox.waiting(ROOT).length} · this node is ${inbox.isCreatorKey(ROOT) ? '' : 'not '}the creator`)
+    } else {
+      const on = rest[0] !== 'off'
+      inbox.setInbox(ROOT, on)
+      console.log(on ? '===CREATOR_INBOX_ON=== /api/creator/report keeps signed reports in the mailbox (202 = «received»); /api/creator/inbox gives them only to the creator\'s signed requests' : '===CREATOR_INBOX_OFF=== both doors are inert (404)')
+    }
+  } else if (cmd === 'whoami') {
+    const id = cc.identity(ROOT)
+    console.log(`===CREATOR_WHOAMI=== ${id.id}\n${id.publicKey.trim()}`)
   } else if (cmd === 'on' || cmd === 'off') {
     cc.setOn(ROOT, cmd === 'on')
     console.log(`===CREATOR_${cmd.toUpperCase()}===`)
@@ -63,7 +73,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (cmd === 'show') {
     for (const f of cc.waiting(ROOT)) console.log(`── ${f}\n${cc.text(JSON.parse(readFileSync(join(ROOT, 'data', 'node', 'creator-reports', f), 'utf8')).report)}\n`)
   } else {
-    console.log('===CREATOR_USAGE=== status | on | off | allow | report --component … --class … --summary … | show | send')
+    console.log('===CREATOR_USAGE=== status | on | off | allow | report --component … --class … --summary … | show | send | inbox on|off|status | whoami')
     process.exit(1)
   }
 }

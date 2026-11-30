@@ -89,6 +89,8 @@ const PUBLIC_API_PREFIXES = [
   "/api/node/tg-app",
   // 855-4: the creator channel's receiving door — nodes everywhere post signed reports; inert (404) except on Fractera's own node.
   "/api/creator/report",
+  // 878-2: the mailbox's own door — only the creator's signed requests; inert (404) except on Fractera's own node.
+  "/api/creator/inbox",
 ];
 
 // Non-content root pages that live at the ROOT and never take a language prefix
