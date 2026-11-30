@@ -168,7 +168,7 @@ const RULES = {
   'app/api/node/study/route.ts': ['isNode(callerOf(req.headers))'],
   'app/api/settings/changed/route.ts': ['isNode(callerOf(req.headers, { header: "x-settings-key" }))'],
   'app/api/node/pair-key/route.ts': ['const caller = callerOf(req.headers)', 'keyToCall(caller, to)'],
-  'app/api/node/creator-inbox/route.ts': ['inbox.isCreatorKey(ROOT)', 'isNode(callerOf(req.headers))'],
+  'app/api/node/creator-inbox/route.ts': ['inbox.isCreatorKey(ROOT)', 'if (!callerOf(req.headers))'],
 }
 const routes = (dir) => {
   const out = []
