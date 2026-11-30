@@ -16,7 +16,21 @@ besides: 864-2, 862 (862-5 not built), 58 older plans — one review with Roma (
 
 **2026-11-30 08:52 UTC — FRACTERA 1.3.0 RELEASED:** `===RELEASE_DONE===`, Fractera main = the fork's main = workbench = 049d579d. Servers
 before: architect.aifa.dev 4f0b65b0, architect.fractera.ai d2353e31 (/api/health of `architect.<domain>`; the bare domain is root's).
-Window 41f40520: Roma updates aifa.dev first («Проверить снова» → «Обновить»); then my check (`release: "1.3.0"`), then fractera.ai.
+**aifa.dev UPDATED 09:05 UTC:** release 1.3.0, commit 06726d24 (built 09:03), root 200. Roma's screenshot 2258 (after ⌘R; 2253 was a
+stale tab with the old bundle): the calm banner «Узел обновлён до Fractera 1.3.0 и проверил себя» — 873-5/873-6 SEEN on a real server.
+**fractera.ai FAILED 09:12 UTC** (Roma 2262 screenshot): «сторожа сборки (npm run prebuild) не прошёл — узел возвращён как был и
+проверил себя; копия logs/node-update/2026-11-30T09-12-22-838Z» = the safe return WORKED live; cause unknown (green on the Mac and
+aifa.dev → something of fractera.ai's own). CAUSE (its agent's file 2268): `===QUIZ_PLAN_COPIES_FAIL===` — fractera.ai's own
+`data/workshop/fractera-native-item-starter` at v0.1.82 (no scripts/quiz-plan*). Its agent ff'd it to v0.1.91 (= the core's copies) before
+my read-only request and retried once (stopped by it). Fixed in the core 59d96cf0: check-quiz-plan-copies and node-key-split 847 compare
+workshops only on the creator's node (knownOwner); proven both ways on the Mac. **fractera.ai UPDATED 09:31 UTC:** release 1.3.0, commit 2b7ea54f (built 09:27); fractera.ai, the store and the Exa entry 200. BOTH SERVERS ON 1.3.0. Next: Roma's question on elements (2262), then 868-6 (the purchase) and 1.3.1 (874, 875, queue b). Also: its
+f2f-marketplace GitHub token expired 2026-11-30 01:35 UTC (its window open) — after the updates. Do not press «Обновить» again before the cause. Its Telegram notice (2265) says «сторожа сборки: сторожа сборки (npm run prebuild)» — the cause repeats the stage name; the failing guard's own line should be the cause (fix in 1.3.1). Roma's question 2262 (answer AFTER): elements on servers with old versions
+(Stripe on one server older than the one he updated) — how elements update.
+His defect 2257 (the actions a staircase) fixed in 8c703aa5, not yet seen: eyes on the Mac after the 1.3.1 build, screenshot to Roma.
+Window b8fef300: fractera.ai next (was d2353e31); a watcher runs. Then 868-6 (the purchase, window c08e97ae) and 873-7.
+**875 proposed (Roma 2248, 09:04: «да по фигу на мой привет космос давай будем последняя версия Fractera»):** a button «Взять версию
+Fractera» in the refusal banner of a conflicted update — the person's edits of the conflicting files saved as a patch in `data/`, Fractera's
+version taken, then the normal safe update (a return brings their edits back). Promised (2249): mock + plan before code, ships in 1.3.1.
 **874 closed (42de3405, on workbench, not released):** a window's one-line command is copied as `! <command>` (Roma 2234); live on the
 Mac at once (check window 80430cf9); servers and elements' windows get it with the next release + core build — ride it with the fix of
 queue (b), so the servers update once more, not twice.
