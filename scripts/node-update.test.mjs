@@ -269,6 +269,13 @@ try {
   await t('(e) an element\'s new tag fails to build → the whole node exactly as before, checked, one word', async () => {
     const n = await prepare('e'); const was = snapshot(n)
     asBefore(n, was, update(n), 'elements')
+    // 877-2: a failed update is a report for Fractera's developer — queued, and the person's window with it; nothing sent alone
+    const q = join(n.dir, 'data', 'node', 'creator-reports')
+    const waiting = readdirSync(q).filter((f) => /^\d{4}-.+\.json$/.test(f))
+    assert.equal(waiting.length, 1, 'one report waits')
+    assert.match(readFileSync(join(q, waiting[0]), 'utf8'), /"component": "node-update"/)
+    const asks = JSON.parse(readFileSync(join(n.dir, 'data', 'node', 'person-asks.json'), 'utf8'))
+    assert.ok(asks.some((a) => a.report === waiting[0] && !a.doneAt), 'the window waits for «Отправить» / «Не отправлять»')
     killAll(n.env.PM2_STUB_STATE)
   })
   target('alpha v0.0.2 — a good tag', pin('v0.0.2'))
@@ -308,6 +315,7 @@ try {
     assert.equal(existsSync(`${n.dir}-next-backup`), false); assert.equal(existsSync(join(n.dir, 'data', 'services', 'alpha', 'update-before')), false)
     assert.deepEqual(readdirSync(join(n.dir, 'WEB4-ITEMS', 'core', 'alpha')).filter((x) => /^node_modules\.old-|^\.next-[ab]$/.test(x)), [now.alpha.live], 'only the live build is left')
     assert.match(s.told?.text ?? '', new RegExp(`^🟢 .*${git(n.dir, 'rev-parse', '--short', 'HEAD')}.* 3 `), 'the word names the node\'s new core and its three elements')
+    assert.equal(existsSync(join(n.dir, 'data', 'node', 'creator-reports')), false, '877-2 negative: a good update reports nothing')
     killAll(n.env.PM2_STUB_STATE)
   })
   // 874 (Roma 2276): a native element with an edit not committed yet on a file its new tag changes — the element stays on its version with

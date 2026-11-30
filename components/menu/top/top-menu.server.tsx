@@ -24,7 +24,7 @@ export function TopMenu({ lang }: { lang: string }) {
     <>
     {/* 761-16: the main agent's action request — at the bottom of every architect page (the owner: the top is full). */}
     {/* 781-4: and the red band on top while the main agent's Telegram does not hear — the same poll, the band's own door. */}
-    <PersonAsk url={`/api/node/person-asks?lang=${lang}`} ui={personAskUi(lang)} band={{ ui: mainChannelBandUi(lang), url: "/api/node/main-channel" }} />
+    <PersonAsk url={`/api/node/person-asks?lang=${lang}`} ui={personAskUi(lang)} lang={lang} dialogUi={appDialogUi(lang)} band={{ ui: mainChannelBandUi(lang), url: "/api/node/main-channel" }} />
     <ProjectHeader
       data={data}
       // 356-1: только ядро знает, что ждёт архитектора, — открытые терминалы и готовые предпросмотры.

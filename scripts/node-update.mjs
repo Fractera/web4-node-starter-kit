@@ -155,6 +155,25 @@ async function endWith(state, extra, word) {
   if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER) { try { cause = causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } catch { /* no log */ } }
   let told = null
   try { const t = await notice.updateEnd(ROOT, { ...word, cause: [word.cause, cause?.detail].filter(Boolean).join(' — ') }); told = { text: t.text, count: t.told } } catch { /* the panel still has the reason */ }
+  // 877-2 (Roma 2316; measured 2026-11-30: fractera.ai's update stopped on a guard and no report was made — only a failed core BUILD
+  // reported): every failed update is a report for Fractera's developer — queued, signed, cleaned, and shown to the person, who sends
+  // it or not (877-3). Never on the creator's node; a refusal (the node's own edit, a deploy running) is no defect of the core.
+  if (state === 'failed' && !RECOVER) {
+    try {
+      const cc = require('../lib/node/creator-channel.cjs')
+      if (!require('../lib/agent-kit/system-part.cjs').knownOwner(ROOT)) {
+        const { nodeFacts } = await import('./creator.mjs')
+        const release = (() => { try { return JSON.parse(git(['show', `${FORK}:RELEASE.json`]).out).version } catch { return null } })()
+        const out = cc.report(ROOT, {
+          component: 'node-update', errorClass: 'update-failed', by: 'trigger',
+          summary: `${notice.stageWord('en', word.stage)}: ${[word.cause, cause?.detail].filter(Boolean).join(' — ')}`.slice(0, 400),
+          expected: release ? `the node updated to Fractera ${release} and checked` : 'the node updated and checked',
+          got: String(extra.reason ?? '').slice(0, 600),
+        }, nodeFacts(ROOT))
+        if (out.queued) await cc.toPerson(ROOT, out.queued)
+      }
+    } catch { /* the update's end never waits for the report */ }
+  }
   finish(state, { ...extra, told })
 }
 const answering = (l) => (l?.elements ?? []).filter((e) => check.answered(e)).length

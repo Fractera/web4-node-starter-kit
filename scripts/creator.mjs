@@ -5,7 +5,8 @@
 //   npm run creator -- on | off              the architect's switch
 //   npm run creator -- allow                 the architect allowed sending (the first report's window: «Готово» = allow)
 //   npm run creator -- report --component <c> --class <error class> --summary "<short>" [--timeline …] [--expected …] [--got …]
-//                                            [--why …] [--fix …] [--element <id>]      the main agent's report (by: main-agent)
+//                                            [--why …] [--result …] [--fix …] [--element <id>]  the main agent's report (by: main-agent);
+//                                            on a fingerprint the node already queued and not sent, it ENRICHES that report (877-2)
 //   npm run creator -- show                  the text of every waiting report, as the creator's chat will read it
 //   npm run creator -- send                  one attempt to post the waiting reports to Fractera's door (855-4)
 //   npm run creator -- inbox on | off        Fractera's node only: the door takes reports, its own main bot passes them on (877-1)
@@ -51,8 +52,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     cc.setOn(ROOT, cmd === 'on')
     console.log(`===CREATOR_${cmd.toUpperCase()}===`)
   } else if (cmd === 'report') {
-    const r = cc.report(ROOT, { component: arg('component'), errorClass: arg('class'), summary: arg('summary'), timeline: arg('timeline'), expected: arg('expected'), got: arg('got'), why: arg('why'), fix: arg('fix'), element: arg('element'), by: 'main-agent' }, nodeFacts())
-    console.log(r.queued ? `===CREATOR_QUEUED=== ${r.fingerprint}` : r.folded ? `===CREATOR_FOLDED=== ${r.folded} (×${r.count} today)` : r.off ? '===CREATOR_OFF=== the architect switched the channel off — nothing queued' : `===CREATOR_REFUSED=== ${r.refused}`)
+    const r = cc.report(ROOT, { component: arg('component'), errorClass: arg('class'), summary: arg('summary'), timeline: arg('timeline'), expected: arg('expected'), got: arg('got'), why: arg('why'), result: arg('result'), fix: arg('fix'), element: arg('element'), by: 'main-agent' }, nodeFacts())
+    // 877-3: a report the main agent queued itself waits for the person the same way (the window and the bot); an enriched one is already shown
+    if (r.queued) await cc.toPerson(ROOT, r.queued)
+    console.log(r.enriched ? `===CREATOR_ENRICHED=== ${r.fingerprint} — the waiting report now carries your words; the person decides in its window` : r.queued ? `===CREATOR_QUEUED=== ${r.fingerprint} — waits for the person's «Отправить» in the panel` : r.folded ? `===CREATOR_FOLDED=== ${r.folded} (×${r.count} today)` : r.off ? '===CREATOR_OFF=== the architect switched the channel off — nothing queued' : `===CREATOR_REFUSED=== ${r.refused}`)
     if (r.refused) process.exit(1)
   } else if (cmd === 'send') {
     const r = await cc.flush(ROOT)

@@ -10,6 +10,7 @@ import { PersonAskCard, type Ask } from "./person-ask-card.client"
 import type { PersonAskUi } from "./person-ask.i18n"
 import { MainChannelBand, type MainChannel } from "./main-channel-band.client"
 import type { MainChannelBandUi } from "./main-channel-band.i18n"
+import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА — МАЯЧОК ВНИЗУ СПРАВА НА КАЖДОЙ СТРАНИЦЕ ПУЛЬТА (узел, шаг 761-16, вид 761-16c). Владелец 2026-11-16:
 // «уведомление на экране которое невозможно пропустить … и подтвердить о его завершении»; «need create speciao design and auto hidden
@@ -21,7 +22,7 @@ const POLL_MS = 15_000
 const COLLAPSE_MS = 30_000
 
 // 781-4: the same poll carries the main agent's channel — the red band on top shows while its Telegram does not hear (no new timer).
-export function PersonAsk({ url, ui, band }: { url: string; ui: PersonAskUi; band?: { ui: MainChannelBandUi; url: string } }) {
+export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: PersonAskUi; lang: string; dialogUi: AppDialogUi; band?: { ui: MainChannelBandUi; url: string } }) {
   const [asks, setAsks] = useState<Ask[]>([])
   const [channel, setChannel] = useState<MainChannel | null>(null)
   const [index, setIndex] = useState(0)
@@ -120,7 +121,7 @@ export function PersonAsk({ url, ui, band }: { url: string; ui: PersonAskUi; ban
           className="w-[min(28rem,calc(100vw-2rem))] border-l-4 border-l-warning p-4 shadow-xl"
           onOpenAutoFocus={(e) => e.preventDefault()}
           onPointerEnter={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
-          <PersonAskCard ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} busy={busy} url={url} onSaved={saved}
+          <PersonAskCard ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved}
             onStep={(d) => { setTouched(true); setIndex((i) => (i + d + asks.length) % asks.length) }}
             onCollapse={() => setOpen(false)} onDone={(a) => { void done(a) }} />
         </PopoverContent>

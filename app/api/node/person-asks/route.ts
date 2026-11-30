@@ -28,10 +28,12 @@ export async function GET(req: NextRequest) {
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
   const lang = lang2(req)
-  const list = (asks.open(ROOT) as (Ask & { action?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, at }) => ({
+  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at }) => ({
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
     id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
     secret: secret ?? null,
+    // 877-3: a creator report waiting for «Отправить» / «Не отправлять» — its file name; the text comes from /api/node/creator-report
+    report: by === "build" && report ? report : null,
     // 777: a sign-in request — the window builds its link with the node's one builder
     signin: signin === "architect" ? "architect" : null,
     // 781-5: a request whose button does the act (the autostart)

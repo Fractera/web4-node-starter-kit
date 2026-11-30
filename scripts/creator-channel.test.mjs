@@ -142,6 +142,40 @@ t('the way back: a sent report whose fingerprint Fractera\'s core lists as fixed
 })
 rmSync(fractera, { recursive: true, force: true })
 
+// 877-2/877-3 (Roma 2316): the main agent ENRICHES a waiting trigger report; one report — one decision: «Отправить» or «Не отправлять»
+await (async () => {
+  const rd = createRequire(import.meta.url)('node:fs').readdirSync
+  const n = mkdtempSync(join(tmpdir(), 'creator-877-'))
+  const facts = { commit: 'abc12345', site: 'https://example.test' }
+  const q = cc.report(n, { component: 'node-update', errorClass: 'update-failed', summary: 'guards: quiz-plan-copies', by: 'trigger' }, facts)
+  assert.ok(q.queued, JSON.stringify(q))
+  const name = q.queued.split(/[\\/]/).pop()
+  const e = cc.report(n, { component: 'node-update', errorClass: 'update-failed', summary: 'guards: quiz-plan-copies', why: 'a stale workshop of the server stops every update', result: 'no node stops on an old template copy', fix: 'compare workshops on the creator node only', by: 'main-agent' }, facts)
+  assert.ok(e.enriched, `877-2: the agent's words enrich the waiting report, never fold: ${JSON.stringify(e)}`)
+  assert.equal(cc.waiting(n).length, 1, 'still one report')
+  const one = cc.readOne(n, name, 'ru')
+  assert.ok(cc.verify(JSON.parse(readFileSync(join(n, 'data', 'node', 'creator-reports', name), 'utf8'))), 'the enriched report is signed again')
+  assert.ok(one.text.indexOf('Почему это чинится в ядре') < one.text.indexOf('Описание коротко'), '877-3: the human part leads the text')
+  assert.match(one.text, /Что это даст всем узлам: no node stops/); assert.match(one.text, /Как это применится: исправление выходит релизом Fractera/)
+  assert.equal(cc.readOne(n, '../../data/node/identity/node.key'), null, 'negative: never a path, only a name of the queue')
+  // «Не отправлять» — nothing posted, the report in dropped/
+  let posted = 0
+  const fake = async () => { posted += 1; return { status: 202 } }
+  assert.equal(cc.dropOne(n, name), true); assert.equal(posted, 0); assert.equal(cc.waiting(n).length, 0)
+  assert.equal(rd(join(n, 'data', 'node', 'creator-reports', 'dropped')).length, 1)
+  // «Отправить» — this one report is posted once, without the old blanket «allow»
+  const q2 = cc.report(n, { component: 'core-build', errorClass: 'build-failed', summary: 'next build failed', by: 'trigger' }, facts)
+  const name2 = q2.queued.split(/[\\/]/).pop()
+  assert.equal(cc.allowed(n), false, 'no blanket allow was given')
+  const s = await cc.sendOne(n, name2, { fetchImpl: fake })
+  assert.equal(s.to, 'sent'); assert.equal(posted, 1)
+  assert.equal((await cc.sendOne(n, name2, { fetchImpl: fake })).status, 404, 'negative: a sent report cannot be sent twice'); assert.equal(posted, 1)
+  // after it was sent, a repeat only folds
+  assert.ok(cc.report(n, { component: 'core-build', errorClass: 'build-failed', summary: 'again', why: 'x', by: 'main-agent' }, facts).folded, 'a sent report is never enriched — it folds')
+  rmSync(n, { recursive: true, force: true })
+  console.log('  ✓ 877-2/877-3: enrich a waiting report, the human part first, «Не отправлять» posts nothing, «Отправить» posts once')
+})().catch((e) => { failed += 1; console.log(`  ✗ 877-2/877-3: ${e.message}`) })
+
 rmSync(root, { recursive: true, force: true }); rmSync(other, { recursive: true, force: true })
 if (failed) { console.log(`===TEST_CREATOR_CHANNEL_FAILED=== ${failed}`); process.exit(1) }
 console.log('===TEST_CREATOR_CHANNEL_OK===')

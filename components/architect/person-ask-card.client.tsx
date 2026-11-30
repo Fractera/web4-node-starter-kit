@@ -9,17 +9,21 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import type { PersonAskUi } from "./person-ask.i18n"
 import { PersonAskSecret } from "./person-ask-secret.client"
 import { PersonAskAdmin } from "./person-ask-admin.client"
+import { PersonAskReport } from "./person-ask-report.client"
+import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
 export type AskSecret = { kind: "env" | "openai" | "server-root" | "element-admin"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
-export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null }
+export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null }
 
 type Props = {
   ask: Ask
   index: number
   total: number
   ui: PersonAskUi
+  lang: string
+  dialogUi: AppDialogUi
   busy: boolean
   url: string
   onStep: (delta: number) => void
@@ -30,7 +34,7 @@ type Props = {
 
 // The card is the one thing the person came for: the request's words lead (medium, foreground), the by-line and the reason are muted,
 // the hint carries the warning stripe — the only orange inside the card besides the «!», so the colour keeps its meaning.
-export function PersonAskCard({ ask, index, total, ui, busy, url, onStep, onCollapse, onDone, onSaved }: Props) {
+export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onSaved }: Props) {
   // 781-5: a request whose button does the act — the core turns the autostart on, and only then the request closes (it wakes the agent)
   const [acting, setActing] = useState(false)
   const act = async () => {
@@ -97,7 +101,9 @@ export function PersonAskCard({ ask, index, total, ui, busy, url, onStep, onColl
             : <a href={href} target={ask.signin ? undefined : "_blank"} rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })} data-person-ask-open={ask.signin ? "signin" : undefined}>{ui.open}</a>
         )}
         {ask.action === "autostart" && <Button type="button" size="sm" disabled={busy || acting} onClick={() => { void act() }} data-person-ask-action="autostart">{acting ? ui.secretChecking : ui.autostart}</Button>}
-        {!ask.secret && !ask.action && <Button type="button" size="sm" disabled={busy} onClick={() => onDone(ask)} data-person-ask-done>{ui.done}</Button>}
+        {/* 877-3: a creator report closes by «Отправить» / «Не отправлять» in its modal — no «Готово» */}
+        {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} />}
+        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy} onClick={() => onDone(ask)} data-person-ask-done>{ui.done}</Button>}
       </div>
     </div>
   )
