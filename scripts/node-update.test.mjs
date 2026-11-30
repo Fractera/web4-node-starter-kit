@@ -332,7 +332,7 @@ try {
   const theirs = (d) => edit(d, 'scripts/serve.mjs', 'Собираю сайт заново', 'Собираю сайт заново (the node own words)')
   await t('(x) a collision with --take-fractera: the edit kept in data/node/own-edits, the file Fractera\'s, the update ends new', async () => {
     const n = await prepare('x', theirs)
-    const r = update(n, {}, ['--take-fractera'])
+    const r = update(n, { FRACTERA_TAKE_FRACTERA: '1' })
     const s = state(n.dir)
     assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
     assert.match(r.stdout, /беру версию Fractera для файлов, изменённых и здесь, и в Fractera: scripts\/serve\.mjs/, tail(r))
@@ -345,7 +345,7 @@ try {
   })
   await t('(y) the same with the core build failing: the node returns as it was — its edit in the file again, the patch kept', async () => {
     const n = await prepare('y', theirs); const was = snapshot(n)
-    const r = update(n, { FAKE_CORE_BUILD: 'fail' }, ['--take-fractera'])
+    const r = update(n, { FAKE_CORE_BUILD: 'fail', FRACTERA_TAKE_FRACTERA: '1' })
     asBefore(n, was, r, 'core')
     assert.equal(readFileSync(join(n.dir, 'scripts', 'serve.mjs'), 'utf8').includes('the node own words'), true, 'the edit is back')
     assert.equal(readdirSync(join(n.dir, 'data', 'node', 'own-edits')).length, 1, 'and the patch stays')

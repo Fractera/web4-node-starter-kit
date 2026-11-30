@@ -63,7 +63,9 @@ const PREFLIGHT = ARGV.includes('--preflight')
 // — the core's files changed both here and in Fractera take Fractera's version: the node's edits of them are kept first as a patch in
 // `data/node/own-edits/<time>/` (outside git, it survives), then one commit puts those files back to the merge base, and the update runs
 // as always. A return resets the node to its HEAD before the update — the edits come back with it.
-const TAKE = ARGV.includes('--take-fractera')
+// It travels as `FRACTERA_TAKE_FRACTERA=1` (stage 0 is frozen, D43, and hands its whole environment to the target's updater); the flag
+// itself is kept for a run by hand. Never with --preflight or --recover: those runs ignore it.
+const TAKE = ARGV.includes('--take-fractera') || (process.env.FRACTERA_TAKE_FRACTERA === '1' && !ARGV.includes('--preflight') && !ARGV.includes('--recover'))
 // 873-3: `--recover` — take over an update cut in the middle (its record, its stage) instead of updating; launched outside the core by
 // lib/deploy/update-cut.cjs from a throwaway worktree of this version. The mark below tells the launcher this file knows that contract.
 // @recover v1
@@ -355,7 +357,7 @@ async function endCut(kind, c, x) {
 // сборки убила ядро, агента и само обновление посреди сборки, и никто не записал конец. Агент Claude Code несёт `CLAUDECODE=1`; правильный
 // запуск (`scripts/node-update-run.mjs` через `spawn-free`, кнопка узла) ставит `FRACTERA_BUILD_LOG`.
 const UNKNOWN = ARGV.filter((a, i) => a !== '--root' && a !== '--preflight' && a !== '--recover' && a !== '--take-fractera' && (ROOT_AT < 0 || i !== ROOT_AT + 1))
-if (UNKNOWN.length || (ROOT_AT >= 0 && !/^[^-]/.test(ARGV[ROOT_AT + 1] ?? '')) || [RECOVER, PREFLIGHT, TAKE].filter(Boolean).length > 1) {
+if (UNKNOWN.length || (ROOT_AT >= 0 && !/^[^-]/.test(ARGV[ROOT_AT + 1] ?? '')) || [RECOVER, PREFLIGHT, ARGV.includes('--take-fractera')].filter(Boolean).length > 1) {
   console.error(`===NODE_UPDATE_REFUSED=== неизвестные аргументы: ${ARGV.join(' ')} — у обновления узла есть только --root <папка узла>, --preflight, --recover и --take-fractera (по одному); ничего не тронуто`)
   process.exit(2)
 }
