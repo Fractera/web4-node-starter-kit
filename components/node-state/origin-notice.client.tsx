@@ -171,7 +171,8 @@ export function OriginNotice({ words, lang, dialogUi }: { words: OriginNoticeWor
               : <ul className="mt-2 list-disc pl-5">{fold.lines.map((l) => <li key={l}>{l}</li>)}</ul>}
           </CollapsibleContent>
         ) : null}
-        {askPreflight && preflight !== null ? (
+        {/* 877 (seen 2026-11-30 on 875's screenshot): a refused update already names its files — the trial merge's line would repeat it */}
+        {askPreflight && preflight !== null && !(view.kind === "refused" && collided.length > 0) ? (
           <span className={typeof preflight === "object" && !preflight.ok ? "block text-destructive" : "block text-muted-foreground"} data-node-update-preflight={typeof preflight === "object" ? (preflight.ok ? "ok" : "stop") : preflight}>
             {preflight === "checking" ? words.preflightChecking : preflight === "unknown" ? words.preflightUnknown : preflight.ok ? words.preflightOk : (preflight.conflicts?.length ? fill(words.preflightStop, { files: preflight.conflicts.join(", ") }) : fill(words.preflightRefused, { reason: preflight.reason ?? words.preflightUnknown }))}
           </span>
