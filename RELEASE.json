@@ -1,18 +1,16 @@
 {
-  "version": "1.3.3",
+  "version": "1.3.4",
   "date": "2026-11-30",
   "notes": {
     "en": [
-      "After «Send» the report window shows the answer of Fractera's server: «The creator's server received your appeal» — and closes by itself.",
-      "If Fractera's server does not answer, the window says so, the report waits on your node, and «Try again» sends it once more.",
-      "The node's administrator may send a report too, not only the architect.",
-      "The glossary has new words: the builder, two modes (building and working process), evolution of the architecture."
+      "The glossary describes the Telegram bot — the main tool for managing agents — the Remote of the main agent and the app of every element.",
+      "The glossary separates the building process and the working process.",
+      "The creator's node can take the appeals of the nodes into its own queue."
     ],
     "ru": [
-      "После «Отправить» окно отчёта показывает ответ сервера Fractera: «Сервер создателя получил ваше обращение» — и закрывается само.",
-      "Если сервер Fractera не ответил, окно так и скажет, отчёт подождёт на вашем узле, а «Повторить» отправит его ещё раз.",
-      "Отправить отчёт может и администратор узла, не только архитектор.",
-      "В глоссарии новые слова: строитель, два режима (строительство и рабочий процесс), эволюция архитектуры."
+      "Глоссарий рассказывает о Telegram-боте — главном инструменте управления агентами, — о Пульте главного агента и приложении каждого элемента.",
+      "В глоссарии раздельно описаны строительный и рабочий процессы.",
+      "Узел создателя забирает обращения узлов в свою очередь."
     ]
   }
 }
