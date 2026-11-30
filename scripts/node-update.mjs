@@ -354,9 +354,9 @@ async function endCut(kind, c, x) {
 // начал настоящее обновление (аргументов скрипт не читал), а минуту спустя главный агент запустил его своим фоновым ребёнком — крышка
 // сборки убила ядро, агента и само обновление посреди сборки, и никто не записал конец. Агент Claude Code несёт `CLAUDECODE=1`; правильный
 // запуск (`scripts/node-update-run.mjs` через `spawn-free`, кнопка узла) ставит `FRACTERA_BUILD_LOG`.
-const UNKNOWN = ARGV.filter((a, i) => a !== '--root' && a !== '--preflight' && a !== '--recover' && (ROOT_AT < 0 || i !== ROOT_AT + 1))
-if (UNKNOWN.length || (ROOT_AT >= 0 && !/^[^-]/.test(ARGV[ROOT_AT + 1] ?? '')) || (RECOVER && PREFLIGHT)) {
-  console.error(`===NODE_UPDATE_REFUSED=== неизвестные аргументы: ${ARGV.join(' ')} — у обновления узла есть только --root <папка узла>, --preflight и --recover (не вместе); ничего не тронуто`)
+const UNKNOWN = ARGV.filter((a, i) => a !== '--root' && a !== '--preflight' && a !== '--recover' && a !== '--take-fractera' && (ROOT_AT < 0 || i !== ROOT_AT + 1))
+if (UNKNOWN.length || (ROOT_AT >= 0 && !/^[^-]/.test(ARGV[ROOT_AT + 1] ?? '')) || [RECOVER, PREFLIGHT, TAKE].filter(Boolean).length > 1) {
+  console.error(`===NODE_UPDATE_REFUSED=== неизвестные аргументы: ${ARGV.join(' ')} — у обновления узла есть только --root <папка узла>, --preflight, --recover и --take-fractera (по одному); ничего не тронуто`)
   process.exit(2)
 }
 if (process.env.CLAUDECODE && !process.env.FRACTERA_BUILD_LOG) {

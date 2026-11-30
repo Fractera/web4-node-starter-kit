@@ -14,8 +14,9 @@ const args = process.argv.slice(2)
 const at = args.indexOf('--root')
 const ROOT = resolve(at >= 0 && args[at + 1] ? args[at + 1] : join(dirname(fileURLToPath(import.meta.url)), '..'))
 const extra = args.filter((a, i) => a !== '--root' && (at < 0 || i !== at + 1))
-if (extra.some((a) => a !== '--preflight') || (at >= 0 && !/^[^-]/.test(args[at + 1] ?? ''))) {
-  console.error(`===NODE_UPDATE_REFUSED=== неизвестные аргументы: ${args.join(' ')} — есть только --root <папка узла> и --preflight; ничего не тронуто`)
+// 875: `--take-fractera` («Взять версию Fractera») travels to the updater; never together with --preflight
+if (extra.some((a) => a !== '--preflight' && a !== '--take-fractera') || (extra.includes('--preflight') && extra.includes('--take-fractera')) || (at >= 0 && !/^[^-]/.test(args[at + 1] ?? ''))) {
+  console.error(`===NODE_UPDATE_REFUSED=== неизвестные аргументы: ${args.join(' ')} — есть только --root <папка узла>, --preflight и --take-fractera (не вместе); ничего не тронуто`)
   process.exit(2)
 }
 if (process.env.CLAUDECODE && !process.env.FRACTERA_BUILD_LOG) {
