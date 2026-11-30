@@ -1,16 +1,18 @@
 {
-  "version": "1.3.0",
-  "date": "2026-11-29",
+  "version": "1.3.1",
+  "date": "2026-11-30",
   "notes": {
     "en": [
-      "Updating is safe now: if any step fails, the node returns exactly as it was and checks itself.",
-      "A power cut in the middle of an update no longer breaks the node: at its next start it finishes or returns the update by itself.",
-      "Every node names its Fractera version, so this computer and the servers can be compared at a glance."
+      "«Take Fractera's version»: if the core was edited both here and in Fractera, one button keeps your edits apart and updates the node.",
+      "A command in a request window is copied with «!» in front — paste it into Claude Code as it is.",
+      "An edit in a built-in element, or an old template copy, no longer stops the update: that element stays as it is, the rest updates.",
+      "A failed update names its cause; the update banner's buttons sit in one row; an element's GitHub token shows its real end date."
     ],
     "ru": [
-      "Обновление стало безопасным: если любой шаг не пройдёт, узел сам вернётся как был и проверит себя.",
-      "Обрыв питания посреди обновления больше не ломает узел — при следующем запуске он сам доведёт или откатит обновление.",
-      "У каждого узла есть номер версии Fractera: видно, одинаковые ли версии на этом компьютере и на серверах."
+      "«Взять версию Fractera»: если ядро правили и здесь, и в Fractera, одна кнопка сохраняет ваши правки отдельно и обновляет узел.",
+      "Команда в окне просьбы копируется сразу с «!» впереди — вставляйте её в Claude Code как есть.",
+      "Правка во встроенном элементе или старая копия шаблона больше не останавливают обновление: этот элемент остаётся как есть, остальное обновляется.",
+      "Неудачное обновление называет причину; кнопки полосы обновления стоят в один ряд; у токена GitHub элемента верный срок."
     ]
   }
 }
