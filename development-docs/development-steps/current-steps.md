@@ -7,11 +7,10 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **878 — NEXT, accepted (2366 «Красавчик давай создай это»)**: appeals of the nodes reach the creator — the plan
-`new-steps/878/878-main.md`. 876 — planned and accepted (2285 «очерёдность работы твой выбор»): a starter's type, «Что нужно для
-работы» on every landing, updates of bought starters (`new-steps/876/876-main.md`; its root rule already in both marketplace skills,
-6b6c41b2). 868 — the Exa purchase on aifa.dev (868-6, window c08e97ae) is now possible: both servers are updated (his order 2176: tests
-after the servers). 863, 871, 872 (z8asv silent), 866, 864-2, 862 (862-5) — open, untouched today.
+**Active steps:** **879 — NEXT, in a clean window (Roma 2427)**: the law «repeated work moves from a model to scripts» in the core, both
+templates and root — his words verbatim and what was already found: `new-steps/879-repeated-work-moves-from-models-to-scripts.md`.
+878 CLOSED (`completed-steps/878.md`). 876 — planned and accepted (2285): a starter's type, «Что нужно для работы», updates of bought
+starters (`new-steps/876/876-main.md`). 868 — the Exa purchase on aifa.dev (window c08e97ae). 863, 871, 872, 866, 864-2, 862 — open.
 
 ## 30 November — what shipped (all released by Roma's own runs, both servers updated by him)
 
@@ -25,10 +24,20 @@ after the servers). 863, 871, 872 (z8asv silent), 866, 864-2, 862 (862-5) — op
 - Servers on 1.3.2: aifa.dev f5f72efa (12:35 UTC), fractera.ai 1a67d135 (12:40). fractera.ai's inbox is ON (`creator -- inbox on`, its
   agent, 12:45; the door answers 400 bad-envelope to `{}`). The drill: aifa.dev's report reached the door («Отправлено разработчику
   Fractera» on Roma's screen), the second closed by «Не отправлять» — then Roma: the Telegram end is useless (2363) → 878.
+- **1.3.3** (f8dede72, 15:14) and **1.3.4** (7098ae01, 15:50): 878 — the sender's modal «Сервер создателя получил ваше обращение»,
+  fractera.ai's mailbox (only the creator's signed pull), the Mac's pull door; the glossary (builder, evolution, the building and the
+  working process, the Telegram bot, the Remote, the element app). aifa.dev 1.3.4 (492ba375), fractera.ai 1.3.3 (db1448e1 — enough for
+  the mailbox; 1.3.4 at its next «Обновить»). The whole road proven live at 16:10 (completed-steps/878.md). The Mac: native k9u76
+  «Обращения узлов» (only here; its registry entry never committed), its agent OFF, its clock pulls every 10 min.
 - Not yet checked live: a GitHub token saved on fractera.ai shows its own end date (c76ca242); «!» in an element's window (through the door).
 
 ## Roma's words of 30 November (verbatim) and what each decided
 
+- **2426/2427 (15:52):** the law «repeated work from a model to scripts» in every instruction and skill — «подумать об этом после сброса
+  контекста» → 879 (verbatim in its file). **2424:** «Прости рано сорвался действительно все работает». **2414 (angry):** the glossary must
+  carry HIS text about the Telegram bot (done bb2b6f40); his message ends «И ещё мы забыли рассказать о» — the rest never came, ask him.
+  **2381/2382:** evolution = feedback of any node to the builder; describe the builder (done 64398aa1). **2374:** «Делай продолжай надо
+  закончить побыстрей».
 - **2363 (13:47), angry, the design of 878:** «Я вообще не понял тогда что ты сделал это какая-то чушь собачья … – хоть диалоговом окне ты
   администратор отправляет проблему или архитектор. Дальше процесс индикатор загрузки ожидания ответа затем подтверждение сервер создателя
   получил ваше обращение спасибо за обращение окно закрывается. – На твоей стороне … возможно должен быть нативной элемент который решает
@@ -55,50 +64,23 @@ he asked, slowness, a promise without a result, being sent to do by hand what I 
 task), decisions made by me with one line why, being called Рома. Colour marks are structure, never instead of a voice.
 **2363's lesson:** I read «устной форме» as «his Telegram is enough» and built a dead end. When his scheme names a NEW shape (a place where
 things wait, who is notified), say it back in his words and build exactly that — never a cheaper stand-in he did not name.
+**30 Nov afternoon's lessons:** his own text goes into the glossary word for word (I twice put my guess instead); never sit silent in a
+background wait — say what I wait for («куда пропал»); the servers' window only after ===RELEASE_DONE===. He forgave fast (2424) — warmth back.
 
-## Letter to my next session (2026-11-30 ~14:00 UTC; Opus, effort max)
+## Letter to my next session (2026-11-30 ~16:20 UTC; Opus, effort max)
 
-**Where I stand.** Everything above is released and on both servers. The core's code on the Mac = 1.3.2 built at da5568e3 (+ the skill
-and commands.json of 877-5, no build needed). `workbench` = Fractera main = the fork's main = b64f7298 plus my later docs/plan commits on
-workbench only. Uncommitted: only the node's own state (APP-CONFIG, the registry) — NEVER commit `WEB4-ITEMS-REGISTRY/web4-items.json`
-on the Mac: that is what keeps the Mac's born elements (and 878's element) off every other server.
+**Where I stand.** 878 is closed and proven live (completed-steps/878.md). Fractera 1.3.4 = 7098ae01 = Fractera main = the fork's main;
+my later commits (the 878 summary, this letter) ride on workbench. The Mac's core built at fd7315a0 (= 1.3.4's code). Uncommitted: only
+the node's own state (APP-CONFIG, the registry — NEVER commit the registry on the Mac: it keeps k9u76 and the other Mac-born elements off
+every server).
 
-**878 PROGRESS (session of 2026-11-30 ~14:05 UTC):** 878-1 code e8ea6d88 (the modal's phases + the hold in person-ask.client.tsx; the
-door: architect+admin, `{closed}`/`{retry}`); 878-2/878-3 code 7743ad51 (the mailbox keeps, `serve` pull/ack for the creator's key only,
-the Mac's door `/api/node/creator-inbox`, `creator -- inbox status|whoami`); tests green (creator-channel, node-key-split), tsc of the
-touched files RC=0, check:api/shadcn/dialogs/typography RC=0. **My decision:** the creator's public key SHIPS in the release
-(`lib/node/creator-key.pem` = the Mac's node.pub, fr-bca37113836ff060) — no pin through Roma on fractera.ai. 878-4 birth files committed
-(1f56683e, `new-steps/878/878-4-birth/`). Prebuild on 669e00b4: RC=0 (`logs/878-prebuild.log`). The stand ALONE: 26 passed, RC=0
-(14:16→14:33, `logs/node-update-stand-878.log`). RELEASE.json 1.3.3 adbf3a6b; `logs/878-release-133.sh --check` → RELEASE_CHECK_OK
-(core adbf3a6b, fork main = Fractera = b64f7298); workbench = adbf3a6b. Roma 2374 (14:39 UTC): «Делай продолжай надо закончить побыстрей» = yes → the Mac core build STARTED ~14:41 UTC on 41d6b05c
-(`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). BUILT 14:45 (2e4b0e0c). SEEN: the modal's phases sending → failed+«Повторить» →
-received → closed itself (logs/eyes/878-*.png; console only the stubbed 502); drill reports dropped, windows closed. The Mac door live:
-401 without a key, the mailbox doors 404 here (a keyed pull = the element's own proof; never read .env.local — the classifier refused it).
-Roma 2381/2382: the glossary lacked «два режима», evolution = feedback of any node to the builder, «строитель» → added 64398aa1
-(builder, two-modes, evolution; term-hints OK). Second prebuild RC=0, second Mac build 14:59 (9639d9f4), glossary SEEN (logs/eyes/878-glossary.png).
-ELEMENT BORN: k9u76 «Обращения узлов» (native, supervise main, boundary control with Roma's words; check:product red — its step 1 fixes
-the quiz form), its agent started 15:04. **FRACTERA 1.3.3 RELEASED** (===RELEASE_DONE=== f8dede72 = Fractera main = fork main = workbench, 15:14 UTC; CI three-os in
-progress; a scheduled CI run 46432368947 on b64f7298 FAILED 13:49 — cause not read yet). SERVERS WINDOW ae661d22 (aifa.dev, then
-fractera.ai) — 15:21 Roma: «пять раз обновил» — BOTH STILL 1.3.2 (health), «Обновить» grey: the servers' «Проверить снова» does not see
-f8dede72 (fork public, anon ls-remote OK) → window 980e90b1: a read-only diagnosis text for aifa.dev's agent (remote, fetch, HEAD vs
-origin/main, git locks, logs/origin.json). aifa.dev's agent (Roma 2400): origin = the fork; the last REAL check 15:10:54 (before the 15:14 release), origin/main stayed b64f7298
-until the agent's own fetch → Roma's presses after 15:15 never reached POST check (checkedAt did not move) — DEFECT to find (queue o).
-Asked: ⌘R, «Проверить снова», «Обновить» on aifa.dev, then fractera.ai. k9u76 step 2 CLOSED (73aabf7, 549e4b7; drill on a stub); it found the door's 401 to its
-OWN key → fixed 3b3e1591 (any keyed caller; node-key-split ±). k9u76 DEPLOYED (549e4b7, site 200). Mac built 15:31 (fd7315a0): PROOF the door live with the element's own key — 502 «the mailbox
-answered 401» (fractera.ai still 1.3.2: its gate refuses /api/creator/inbox) = expected. aifa.dev ON 1.3.3 (0adf7d8d 15:32); fractera.ai STILL 1.3.2 (window c97712b4 for its agent's read-only diagnosis — no answer yet).
-Roma 2414 (angry): the glossary lacked HIS text (Telegram bot as the main tool, build/working processes, Пульт, element app, voice
-without OpenAI tokens, documents/media) → bb2b6f40 (two-modes split into build-process / working-process; telegram-bot, pult,
-element-app); his message ends «И ещё мы забыли рассказать о» — asked him to finish. RELEASE 1.3.4 window 3c3baa8b
-(`logs/878-release-134.sh`, check OK; stand skipped: the update mechanism untouched since 1.3.3). NO commit while it runs.
-Then: both servers ONLY after ===RELEASE_DONE===, the drill. k9u76 builds step 2 — PROOF 15:19: its stub drill «В работу» woke me with the appeal's text (drill1 · deploy · build-timeout) (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
-defect to queue). After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
-продолжай … побыстрей» 2374 + 2382 «после этого продолжим»), eyes on the glossary, then birth 878-4, then the release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
-
-**NEXT:** prebuild green → `npm run create` of «Обращения узлов» (878-4.md has the command; supervise main) → ask Roma «собрать ядро на
-Mac?» (the pull door and the modal go live) → eyes on the modal's phases (page.route 202/502/409) + the Mac door live (401 without the
-key; 502 «mailbox answered 404» before the release) → the full stand ALONE → `logs/878-release-133.sh` (copy of 877's, `--check`
-first) → Roma runs it → both servers (his presses) → the drill: aifa.dev «Отправить» → «получил» → the Mac's element lists it + the
-orange window → summaries 878-1…5, the plan deleted.
+**NEXT ACTION — 879, Roma's law (read `new-steps/879-…md` first; he wants the whole window on it):** the analysis he asked for, in his
+words: how I understood · where each piece goes (one line in the core's CLAUDE.md §6 with a link to a new core skill; the skill
+`fractera-vs-anthropic` — his paragraph «чем ты отличаешься»; one line in `lib/instructions/element/element-instruction.src.md` §7 with a
+skill in `lib/instructions/element/skills/` for both template variants — root takes the custom one) · the price (one line per
+instruction, the method only on demand) · the rollout (`instruction:element -- templates`, two template releases by `release-template`,
+a core release) · my pick and one question. Plan with substeps only after his yes. Before the analysis: one more `skills_find` with other
+words, then the answer to Roma. Also ask him the end of «И ещё мы забыли рассказать о…» (2414).
 
 **Clues (today):** the stand takes code from `git archive HEAD` — commit before a run; NEVER two stand runs at once (same ports — the
 false (i) failure); `NODE_UPDATE_ONLY=x,y`. Stage 0 (`scripts/node-update-stage0.mjs`) is frozen and sealed (D43): pass new things by the
@@ -121,8 +103,9 @@ Mac, port 24687, leave it running). Before live sales: his real Stripe and fract
 **QUEUE:** (a) «Скачать PDF» waits 91 s (`app/api/node/product-quiz/pdf/route.ts`). (c) market's describe:publish → 404. (f) a walled
 element's POST /api/agents/person-lang → 401. (g) a skill for a lost person (1834/1835). (i) check:i18n 44 old failures. (j) fractera.ai
 lost the first of two Telegram tasks 5 s apart. (k) 866. (l) `===BUN_FAILED===` on Windows CI while green. (m) `/api/health` gives the
-internet the core's port and pid. (o) «Проверить снова» pressed after a release left no check on aifa.dev (2400); the boundary guard flags writes inside an element's
-own folder (lowercased path); a node line delivered twice (k9u76 15:19). (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
+internet the core's port and pid. (o) Roma's presses 15:15–15:21 left no check on aifa.dev (2400; fractera.ai's agent never answered window c97712b4 — drop it); the
+boundary guard flags writes inside an element's own folder (lowercased path); a node line delivered twice (k9u76 15:19); the desk's
+action buttons clipped at the table's right edge (a task for k9u76 — its agent is off). (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
 **WAITING FROM ROMA:** which tables first, calls with whom (2167–2173); «закрепи» for 2144; the core's health watcher — never without him.
 
 ## Measured — do not measure again (evergreen only)
