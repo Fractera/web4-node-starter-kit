@@ -81,7 +81,9 @@ the quiz form), its agent started 15:04. **FRACTERA 1.3.3 RELEASED** (===RELEASE
 progress; a scheduled CI run 46432368947 on b64f7298 FAILED 13:49 — cause not read yet). SERVERS WINDOW ae661d22 (aifa.dev, then
 fractera.ai) — 15:21 Roma: «пять раз обновил» — BOTH STILL 1.3.2 (health), «Обновить» grey: the servers' «Проверить снова» does not see
 f8dede72 (fork public, anon ls-remote OK) → window 980e90b1: a read-only diagnosis text for aifa.dev's agent (remote, fetch, HEAD vs
-origin/main, git locks, logs/origin.json). k9u76 step 2 CLOSED (73aabf7, 549e4b7; drill on a stub); it found the door's 401 to its
+origin/main, git locks, logs/origin.json). aifa.dev's agent (Roma 2400): origin = the fork; the last REAL check 15:10:54 (before the 15:14 release), origin/main stayed b64f7298
+until the agent's own fetch → Roma's presses after 15:15 never reached POST check (checkedAt did not move) — DEFECT to find (queue o).
+Asked: ⌘R, «Проверить снова», «Обновить» on aifa.dev, then fractera.ai. k9u76 step 2 CLOSED (73aabf7, 549e4b7; drill on a stub); it found the door's 401 to its
 OWN key → fixed 3b3e1591 (any keyed caller; node-key-split ±). k9u76 deploy started 15:2x. Prebuild-3 → then a Mac build for the door. k9u76 builds step 2 — PROOF 15:19: its stub drill «В работу» woke me with the appeal's text (drill1 · deploy · build-timeout) (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
 defect to queue). After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
 продолжай … побыстрей» 2374 + 2382 «после этого продолжим»), eyes on the glossary, then birth 878-4, then the release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
@@ -113,7 +115,8 @@ Mac, port 24687, leave it running). Before live sales: his real Stripe and fract
 **QUEUE:** (a) «Скачать PDF» waits 91 s (`app/api/node/product-quiz/pdf/route.ts`). (c) market's describe:publish → 404. (f) a walled
 element's POST /api/agents/person-lang → 401. (g) a skill for a lost person (1834/1835). (i) check:i18n 44 old failures. (j) fractera.ai
 lost the first of two Telegram tasks 5 s apart. (k) 866. (l) `===BUN_FAILED===` on Windows CI while green. (m) `/api/health` gives the
-internet the core's port and pid. (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
+internet the core's port and pid. (o) «Проверить снова» pressed after a release left no check on aifa.dev (2400); the boundary guard flags writes inside an element's
+own folder (lowercased path); a node line delivered twice (k9u76 15:19). (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
 **WAITING FROM ROMA:** which tables first, calls with whom (2167–2173); «закрепи» for 2144; the core's health watcher — never without him.
 
 ## Measured — do not measure again (evergreen only)
