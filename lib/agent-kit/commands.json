@@ -157,6 +157,17 @@
       "run": "npm run openai-key — the request with the form; a key sent in the chat anyway: npm run openai-key -- <the key> --chat <chat_id> --message <message_id> (checked, kept, the message deleted)"
     },
     {
+      "id": "report",
+      "slash": "report",
+      "words": { "ru": ["сообщи разработчику Fractera", "это баг Fractera", "отправь отчёт разработчику", "сообщи об ошибке в Fractera"], "en": ["tell Fractera's developer", "this is a Fractera bug", "send a report to the developer", "report a bug to Fractera"] },
+      "what": {
+        "ru": "Сообщить разработчику — отчёт разработчику Fractera о сбое ядра или нативного элемента; вы читаете его в окне пульта и сами нажимаете «Отправить» или «Не отправлять»",
+        "en": "Tell the developer — a report to Fractera's developer about a defect of the core or a native element; you read it in the panel's window and press «Send» or «Do not send» yourself"
+      },
+      "by": "main",
+      "run": "skill report-to-fractera: check it is Fractera's, then npm run creator -- report --component <part> --class <class> --summary \"…\" --why \"…\" --result \"…\" --fix \"…\" — the person decides in its window, never you"
+    },
+    {
       "id": "commands",
       "slash": "commands",
       "words": { "ru": ["команды"], "en": ["commands"] },
