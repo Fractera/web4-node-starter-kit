@@ -14,6 +14,12 @@ updated (2176), then 868-7; 868-5c, 868-5d follow. 863 — 863-1 done, the rest 
 up). 872 — z8asv gets no Telegram messages, cause unknown. 866 — the one inbox, plus the questions on my own screen (2116–2117). Open
 besides: 864-2, 862 (862-5 not built), 58 older plans — one review with Roma (1732).
 
+**2026-11-30 08:52 UTC — FRACTERA 1.3.0 RELEASED:** `===RELEASE_DONE===`, Fractera main = the fork's main = workbench = 049d579d. Servers
+before: architect.aifa.dev 4f0b65b0, architect.fractera.ai d2353e31 (/api/health of `architect.<domain>`; the bare domain is root's).
+Window 41f40520: Roma updates aifa.dev first («Проверить снова» → «Обновить»); then my check (`release: "1.3.0"`), then fractera.ai.
+**874 closed (42de3405, on workbench, not released):** a window's one-line command is copied as `! <command>` (Roma 2234); live on the
+Mac at once (check window 80430cf9); servers and elements' windows get it with the next release + core build — ride it with the fix of
+queue (b), so the servers update once more, not twice.
 **2026-11-30 08:47 UTC, the cut:** the Mac went down at night; at the start GitHub did not answer, the owner cache (older than an hour)
 was overwritten with «unknown» = not the owner (queue (b), SEEN LIVE), and `restore` put the release's `core-build-return/SKILL.md` and
 `system-part.cjs` over my unreleased 873 work. Fixed by `npm run owner -- --fresh` (OWNER) and `git checkout --` of the two from HEAD.
