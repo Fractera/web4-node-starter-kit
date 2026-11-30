@@ -5,12 +5,14 @@
     "en": [
       "After «Send» the report window shows the answer of Fractera's server: «The creator's server received your appeal» — and closes by itself.",
       "If Fractera's server does not answer, the window says so, the report waits on your node, and «Try again» sends it once more.",
-      "The node's administrator may send a report too, not only the architect."
+      "The node's administrator may send a report too, not only the architect.",
+      "The glossary has new words: the builder, two modes (building and working process), evolution of the architecture."
     ],
     "ru": [
       "После «Отправить» окно отчёта показывает ответ сервера Fractera: «Сервер создателя получил ваше обращение» — и закрывается само.",
       "Если сервер Fractera не ответил, окно так и скажет, отчёт подождёт на вашем узле, а «Повторить» отправит его ещё раз.",
-      "Отправить отчёт может и администратор узла, не только архитектор."
+      "Отправить отчёт может и администратор узла, не только архитектор.",
+      "В глоссарии новые слова: строитель, два режима (строительство и рабочий процесс), эволюция архитектуры."
     ]
   }
 }
