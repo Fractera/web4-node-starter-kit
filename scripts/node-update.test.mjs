@@ -205,23 +205,6 @@ try {
     assert.equal(existsSync(join(dir, 'logs', 'node-update')), false, 'no backup was made')
     assert.equal(git(dir, 'rev-parse', 'HEAD'), head); assert.equal(git(dir, 'status', '--porcelain'), '')
   })
-  // 875 (Roma 2248, his «Да» 2292): the same collision with «Взять версию Fractera» — the node's edit is kept as a patch outside git, the
-  // file takes Fractera's version, the update goes on past the merge (here the stand's plain node has no elements running: it may stop
-  // later — what matters is the merge and the kept edit)
-  await t('(x) a collision with --take-fractera: the node\'s edit kept as a patch in data/node/own-edits, the file is Fractera\'s, the merge passes', () => {
-    const dir = node('x', (d) => edit(d, 'scripts/serve.mjs', 'Собираю сайт заново', 'Собираю сайт заново (the node own words)'))
-    const r = run(dir, 'node-update-stage0.mjs', '--take-fractera')
-    const out = `${r.stdout}${r.stderr}`
-    assert.match(out, /беру версию Fractera для файлов, изменённых и здесь, и в Fractera: scripts\/serve\.mjs/, out.slice(-3000))
-    assert.match(out, /сливаю форк/, 'the update went past the preflight')
-    const kept = readdirSync(join(dir, 'data', 'node', 'own-edits'))
-    assert.equal(kept.length, 1)
-    assert.match(readFileSync(join(dir, 'data', 'node', 'own-edits', kept[0], 'edits.patch'), 'utf8'), /\+.*the node own words/, 'the node\'s edit is in the patch')
-    assert.doesNotMatch(git(dir, 'log', '--format=%s', '-5'), /^$/)
-    assert.match(git(dir, 'log', '--format=%s', '-8'), /Take Fractera's version of 1 file/)
-    assert.equal(readFileSync(join(dir, 'scripts', 'serve.mjs'), 'utf8').includes('the node own words'), false, 'the file is Fractera\'s now')
-  })
-
   target('a target without the handoff mark', (w) => edit(w, 'scripts/node-update.mjs', '// @handoff v1', '// (the handoff mark removed)'))
   await t('(d) a target without «// @handoff v1»: the node\'s own updater runs, said in one line', () => {
     const r = run(node('d'), 'node-update-stage0.mjs')
@@ -230,8 +213,8 @@ try {
 
   // ── 873-2: a node that runs — installed elements, a built core, processes up ───────────────────────────────────────────────────
   const vectorsSha = JSON.parse(readFileSync(join(REPO, 'lib', 'agent-kit', 'skills', 'catalog', 'release.json'), 'utf8')).vectorsSha
-  async function prepare(name) {
-    const dir = node(name)
+  async function prepare(name, own) {
+    const dir = node(name, own)
     const e = { ...env, PM2_STUB_STATE: join(base, `pm2-${name}.json`), FAKE_NPM_PREBUILD: 'pass' }
     stubs.push(e.PM2_STUB_STATE)
     copyFileSync(join(dir, '.env.local.example'), join(dir, '.env.local'))
@@ -256,7 +239,7 @@ try {
     assert.ok(v.ok, `the node runs before the update: ${v.failures.join('; ')}`)
     return { dir, env: e }
   }
-  const update = (n, extra = {}) => spawnSync(process.execPath, [join(n.dir, 'scripts', 'node-update-stage0.mjs')], { cwd: n.dir, env: { ...n.env, ...extra }, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
+  const update = (n, extra = {}, args = []) => spawnSync(process.execPath, [join(n.dir, 'scripts', 'node-update-stage0.mjs'), ...args], { cwd: n.dir, env: { ...n.env, ...extra }, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
   const tail = (r) => `\n${(r.stdout ?? '').slice(-3000)}${(r.stderr ?? '').slice(-600)}`
   const snapshot = (n) => {
     const d = n.dir
@@ -343,6 +326,32 @@ try {
     assert.match(r.stdout, /несохранённые правки \(package-lock\.json\) — на тег не перевожу/, tail(r))
     killAll(n.env.PM2_STUB_STATE)
   })
+  // 875 (Roma 2248, his «Да» 2292): the same collision with «Взять версию Fractera» on a node that runs — the node's edit is kept as a
+  // patch outside git, the file takes Fractera's version and the update ends new; a failure later returns the node WITH its edit
+  target('the target changes a serve.mjs line (875)', (w) => edit(w, 'scripts/serve.mjs', 'Собираю сайт заново', 'Собираю сайт заново (the target words)'))
+  const theirs = (d) => edit(d, 'scripts/serve.mjs', 'Собираю сайт заново', 'Собираю сайт заново (the node own words)')
+  await t('(x) a collision with --take-fractera: the edit kept in data/node/own-edits, the file Fractera\'s, the update ends new', async () => {
+    const n = await prepare('x', theirs)
+    const r = update(n, {}, ['--take-fractera'])
+    const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    assert.match(r.stdout, /беру версию Fractera для файлов, изменённых и здесь, и в Fractera: scripts\/serve\.mjs/, tail(r))
+    const kept = readdirSync(join(n.dir, 'data', 'node', 'own-edits'))
+    assert.equal(kept.length, 1)
+    assert.match(readFileSync(join(n.dir, 'data', 'node', 'own-edits', kept[0], 'edits.patch'), 'utf8'), /\+.*the node own words/, 'the node\'s edit is in the patch')
+    assert.match(git(n.dir, 'log', '--format=%s', '-8'), /Take Fractera's version of 1 file/)
+    assert.equal(readFileSync(join(n.dir, 'scripts', 'serve.mjs'), 'utf8').includes('the node own words'), false, 'the file is Fractera\'s now')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(y) the same with the core build failing: the node returns as it was — its edit in the file again, the patch kept', async () => {
+    const n = await prepare('y', theirs); const was = snapshot(n)
+    const r = update(n, { FAKE_CORE_BUILD: 'fail' }, ['--take-fractera'])
+    asBefore(n, was, r, 'core')
+    assert.equal(readFileSync(join(n.dir, 'scripts', 'serve.mjs'), 'utf8').includes('the node own words'), true, 'the edit is back')
+    assert.equal(readdirSync(join(n.dir, 'data', 'node', 'own-edits')).length, 1, 'and the patch stays')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+
   await t('(j) negative control: the released updater before 873-2 (d93112fe) at the same core-build break leaves the node NEW', async () => {
     const old = spawnSync('git', ['show', 'd93112fe:scripts/node-update.mjs'], { cwd: REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
     if (old.status !== 0) { console.log('    (skipped: d93112fe is not in this checkout — a shallow CI clone; run it where the history is)'); return }
