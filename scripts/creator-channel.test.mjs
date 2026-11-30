@@ -2,7 +2,7 @@
 // switch. Every check has its negative: a tampered report or a foreign key fails, a second report of the same fault folds, the switch off
 // queues nothing, a secret never reaches the queue.
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -85,6 +85,20 @@ const inbox = createRequire(import.meta.url)(join(dirname(fileURLToPath(import.m
 const fractera = mkdtempSync(join(tmpdir(), 'creator-inbox-'))
 t('855-4: the door is inert without the inbox settings (every node but Fractera\'s)', () => {
   assert.equal(inbox.config(fractera), null)
+})
+t('877-1: «inbox on» uses the node\'s own main bot and its architect\'s chat; no bot — still inert; «off» — inert (negatives)', () => {
+  const box = mkdtempSync(join(tmpdir(), 'creator-own-'))
+  assert.equal(inbox.setInbox(box, true), false, 'switched on with no main bot: the door stays inert')
+  assert.equal(inbox.config(box), null)
+  const tg = join(box, 'data', 'services', 'build', 'channel', 'telegram')
+  mkdirSync(tg, { recursive: true })
+  writeFileSync(join(tg, '.env'), 'TELEGRAM_BOT_TOKEN=123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n')
+  writeFileSync(join(tg, 'access.json'), JSON.stringify({ allowFrom: ['90413601'] }))
+  const c = inbox.config(box)
+  assert.equal(c?.chat, '90413601'); assert.equal(c?.own, true)
+  assert.equal(readFileSync(join(box, 'data', 'node', 'creator-inbox.json'), 'utf8').includes('AAAA'), false, 'no token is written into the inbox settings')
+  assert.equal(inbox.setInbox(box, false), false); assert.equal(inbox.config(box), null)
+  assert.equal(cc.DOOR, 'https://architect.fractera.ai/api/creator/report', 'the door is Fractera\'s core, never the bare domain (root)')
 })
 t('855-4: the door — accepts a signed report once, folds the repeat, refuses a forgery and a changed key (negatives)', () => {
   const e = JSON.parse(readFileSync(join(other, 'data', 'node', 'creator-reports', cc.waiting(other)[0]), 'utf8'))
