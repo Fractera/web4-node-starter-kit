@@ -30,11 +30,12 @@ type Props = {
   onCollapse: () => void
   onDone: (a: Ask) => void
   onSaved: (a: Ask) => void
+  onHold: (id: string | null) => void
 }
 
 // The card is the one thing the person came for: the request's words lead (medium, foreground), the by-line and the reason are muted,
 // the hint carries the warning stripe — the only orange inside the card besides the «!», so the colour keeps its meaning.
-export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onSaved }: Props) {
+export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onSaved, onHold }: Props) {
   // 781-5: a request whose button does the act — the core turns the autostart on, and only then the request closes (it wakes the agent)
   const [acting, setActing] = useState(false)
   const act = async () => {
@@ -102,7 +103,7 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         )}
         {ask.action === "autostart" && <Button type="button" size="sm" disabled={busy || acting} onClick={() => { void act() }} data-person-ask-action="autostart">{acting ? ui.secretChecking : ui.autostart}</Button>}
         {/* 877-3: a creator report closes by «Отправить» / «Не отправлять» in its modal — no «Готово» */}
-        {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} />}
+        {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} onHold={onHold} />}
         {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy} onClick={() => onDone(ask)} data-person-ask-done>{ui.done}</Button>}
       </div>
     </div>

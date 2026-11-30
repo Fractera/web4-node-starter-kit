@@ -4477,6 +4477,7 @@
         "components/ai-elements/prompt-input.tsx",
         "components/architect/menu-ai.client.tsx",
         "components/architect/person-ask-admin.client.tsx",
+        "components/architect/person-ask-report.client.tsx",
         "components/architect/person-ask-secret.client.tsx",
         "components/dashboard/a2a-feed.client.tsx",
         "components/deploy/core-deploy.client.tsx",

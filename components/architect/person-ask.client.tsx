@@ -30,6 +30,9 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
   const [busy, setBusy] = useState(false)
   const [touched, setTouched] = useState(false)
   const known = useRef(new Set<string>())
+  // 878-1: the request whose report modal is open — the list stands still until it closes (a refresh or a fresh request never unmounts it)
+  const held = useRef<string | null>(null)
+  const hold = useCallback((id: string | null) => { held.current = id }, [])
 
   // a guest or a signed-in non-architect gets 401/403 once — then this page asks no more (no refusal every 15 s in the console)
   const refused = useRef(false)
@@ -40,6 +43,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
       .then((d: { ok?: boolean; asks?: Ask[]; channel?: MainChannel | null } | null) => {
         if (!d?.ok) return
         setChannel(d.channel ?? null)
+        if (held.current) return
         const list = d.asks ?? []
         const fresh = list.findIndex((a) => !known.current.has(a.id))
         known.current = new Set(list.map((a) => a.id))
@@ -89,6 +93,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
 
   // 768: a secret saved by its own field — the door already closed the request; the card only lets it go
   const saved = useCallback((a: Ask) => {
+    if (held.current === a.id) held.current = null
     const rest = asks.filter((x) => x.id !== a.id)
     known.current.delete(a.id)
     setAsks(rest)
@@ -121,7 +126,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
           className="w-[min(28rem,calc(100vw-2rem))] border-l-4 border-l-warning p-4 shadow-xl"
           onOpenAutoFocus={(e) => e.preventDefault()}
           onPointerEnter={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
-          <PersonAskCard ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved}
+          <PersonAskCard ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved} onHold={hold}
             onStep={(d) => { setTouched(true); setIndex((i) => (i + d + asks.length) % asks.length) }}
             onCollapse={() => setOpen(false)} onDone={(a) => { void done(a) }} />
         </PopoverContent>
