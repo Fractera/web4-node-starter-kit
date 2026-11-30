@@ -212,7 +212,8 @@ t('every door of the gate\'s list names its caller (the gate judges no key)', ()
 // at the machine) the gate wanted a session. Every core door the custom template calls with its key must pass the gate by name.
 t('847 every core door the custom template calls with its own key passes the gate (element doors or public by name)', () => {
   const W = join(ROOT, 'data', 'workshop', 'fractera-custom-item-starter')
-  if (!existsSync(W)) return
+  // 874: a workshop is the creator's work; a server's own stale clone never stops its update (fractera.ai, 2026-11-30 09:12 UTC)
+  if (!existsSync(W) || !createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'system-part.cjs')).knownOwner(ROOT)) return
   const src = readFileSync(join(ROOT, 'proxy', 'common.ts'), 'utf8')
   const pub = [...src.slice(src.indexOf('const PUBLIC_API_PREFIXES = ['), src.indexOf(']', src.indexOf('const PUBLIC_API_PREFIXES = ['))).matchAll(/"(\/api\/[^"]+)"/g)].map((m) => m[1])
   const passes = (p) => isElementDoor(p) || pub.some((q) => p === q || p.startsWith(q + '/'))
