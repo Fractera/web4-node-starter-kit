@@ -173,6 +173,8 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
         {startRefused ? <span className="block text-destructive" data-node-update-refused>{fill(words.startRefused, { reason: startRefused })}</span> : null}
         {onTemporary ? <span className="block text-muted-foreground">{words.checkHere}</span> : refused ? <span className="block text-destructive">{fill(words.checkRefused, { reason: refused })}</span> : null}
       </span>
+      {/* 874 (Roma 2257: «три правой кнопки выравнивается по верхнему краю … выглядит как лесенка»): the actions are one row on one centre line */}
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 self-center" data-block="origin-notice-actions">
       {/* 815-5: the fork is synced — nothing to sync; the button stays only while the fork is behind, or at rest («even») */}
       {d.repo && view.sync && (
         <a href={d.repo} target="_blank" rel="noopener noreferrer" className={forkBehind ? "inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 font-medium text-primary-foreground" : "inline-flex items-center gap-1 underline"} data-node-update-sync>
@@ -189,7 +191,7 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
       ) : (
         // A disabled button fires no pointer events — the hint hangs on a focusable wrapper.
         <TooltipProvider><Tooltip><TooltipTrigger asChild><span className="inline-flex" tabIndex={0}>
-          <Button type="button" variant="outline" disabled data-node-update-rebuild="off">
+          <Button type="button" variant="outline" size="sm" disabled data-node-update-rebuild="off">
             {words.rebuild}
           </Button>
         </span></TooltipTrigger><TooltipContent className="max-w-xs">{forkBehind ? words.rebuildWaitSync : words.rebuildNothing}</TooltipContent></Tooltip></TooltipProvider>
@@ -212,6 +214,7 @@ export function OriginNotice({ words, lang }: { words: OriginNoticeWords; lang: 
           {words.hide}
         </Button>
       )}
+      </div>
     </Collapsible>
   )
 }
