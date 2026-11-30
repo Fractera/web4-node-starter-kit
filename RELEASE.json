@@ -1,16 +1,16 @@
 {
-  "version": "1.3.2",
+  "version": "1.3.3",
   "date": "2026-11-30",
   "notes": {
     "en": [
-      "A failed update prepares a short report for Fractera's developer: you read it in the panel and press «Send» or «Do not send».",
-      "The report says first, in plain words, why the fix belongs to Fractera's core and what it gives every node.",
-      "The glossary of the panel has new words: element administrator, the wall between elements, own computer and dedicated server, product quiz."
+      "After «Send» the report window shows the answer of Fractera's server: «The creator's server received your appeal» — and closes by itself.",
+      "If Fractera's server does not answer, the window says so, the report waits on your node, and «Try again» sends it once more.",
+      "The node's administrator may send a report too, not only the architect."
     ],
     "ru": [
-      "Неудачное обновление готовит короткий отчёт для разработчика Fractera: вы читаете его в пульте и нажимаете «Отправить» или «Не отправлять».",
-      "Отчёт сначала объясняет простыми словами, почему исправление нужно в ядре Fractera и что оно даст всем узлам.",
-      "В глоссарии пульта новые слова: администратор элемента, стена между элементами, собственный компьютер и выделенный сервер, продуктовый квиз."
+      "После «Отправить» окно отчёта показывает ответ сервера Fractera: «Сервер создателя получил ваше обращение» — и закрывается само.",
+      "Если сервер Fractera не ответил, окно так и скажет, отчёт подождёт на вашем узле, а «Повторить» отправит его ещё раз.",
+      "Отправить отчёт может и администратор узла, не только архитектор."
     ]
   }
 }
