@@ -517,6 +517,10 @@ try {
     assert.match(notice.updateWords('en', { kind: 'done', changes: 4, head: 'abc12345', n: 2 }), /^🟢 The node is updated: 4 changes from Fractera, the core abc12345\./)
     // 873-6: a done word with the release names it; the same word without one stays as before (the line above)
     assert.match(notice.updateWords('ru', { kind: 'done', changes: 4, head: 'abc12345', n: 12, release: '1.3.0' }), /^🟢 Узел обновлён до Fractera 1\.3\.0: 4 изменений, ядро abc12345\./)
+    // 874 (fractera.ai 2265): the cause never repeats its stage — the failed guard's name stays; nothing else — the log is named
+    assert.match(notice.updateWords('ru', { kind: 'returned', stage: 'guards', cause: 'сторожа сборки (npm run prebuild) — quiz-plan-copies', n: 13 }), /^🟠 Обновление не прошло на шаге «сторожа сборки»: quiz-plan-copies\. Узел/)
+    assert.match(notice.updateWords('ru', { kind: 'returned', stage: 'guards', cause: 'сторожа сборки (npm run prebuild)', n: 13 }), /на шаге «сторожа сборки»: причина в журнале обновления\./)
+    assert.match(notice.updateWords('ru', { kind: 'returned', stage: 'deps', cause: 'копия зависимостей ядра', n: 13 }), /на шаге «зависимости»: копия зависимостей ядра\./, 'negative control: a cause that is not the stage stays whole')
     assert.match(notice.updateWords('ru', { kind: 'partial', stage: 'verify', what: 'alpha: дверь /api/health не отвечает (404)' }), /^🔴 .*«проверка после сборки»: причина в журнале обновления — и узел вернулся не полностью: alpha: дверь/)
     const r = join(base, 'notice'); mkdirSync(join(r, 'data', 'node'), { recursive: true })
     const held = join(r, 'data', 'node', 'tg-build.json')
