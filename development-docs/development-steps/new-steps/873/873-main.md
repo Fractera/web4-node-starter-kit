@@ -7,7 +7,9 @@ wish (2026-11-20 09:49):** a server's owner must be able to enter their own GitH
 
 **Status: Roma 2132 (2026-11-29 13:17 UTC): «Давай с первой.» — substep 1 only (`873-1.md`), at max effort (2130); the release was his run: **substep 1 is closed, released as d93112fe** (`completed-steps/873-1.md`). 2–6 are planned anew, below (2176). **Substep 2 is closed
 (2026-11-29 ~16:40, not released: `completed-steps/873-2.md`); substep 3 is closed (2026-11-29 19:21, not released, CI 46298230972 green:
-`completed-steps/873-3.md`); 4 is next.**
+`completed-steps/873-3.md`); 4, 5, 6 are closed (2026-11-30 01:45, not released: `completed-steps/873-4.md`, `873-5.md`, `873-6.md`) —
+A 7/7, B 3/3, C 3/3 on GitHub's Linux as real servers. Next: Roma's release 1.3.0 (`logs/873-release-2.sh`), his update of one server, my check,
+the other server; then the tests (868-6); 7 after them.**
 
 ## What was measured (29 November)
 - `node-update.mjs` and its stage 0 fetch `origin` and take `origin/main`. Both servers have `origin` = aifa-agi/web4-node-starter-kit,
