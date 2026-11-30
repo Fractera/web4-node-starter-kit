@@ -70,8 +70,8 @@ touched files RC=0, check:api/shadcn/dialogs/typography RC=0. **My decision:** t
 (`lib/node/creator-key.pem` = the Mac's node.pub, fr-bca37113836ff060) — no pin through Roma on fractera.ai. 878-4 birth files committed
 (1f56683e, `new-steps/878/878-4-birth/`). Prebuild on 669e00b4: RC=0 (`logs/878-prebuild.log`). The stand ALONE: 26 passed, RC=0
 (14:16→14:33, `logs/node-update-stand-878.log`). RELEASE.json 1.3.3 adbf3a6b; `logs/878-release-133.sh --check` → RELEASE_CHECK_OK
-(core adbf3a6b, fork main = Fractera = b64f7298); workbench = adbf3a6b. Asked Roma (Telegram 2370) «собрать ядро на Mac?» — no build before his yes
-and never while the stand runs (a core build kills this terminal). The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
+(core adbf3a6b, fork main = Fractera = b64f7298); workbench = adbf3a6b. Roma 2374 (14:39 UTC): «Делай продолжай надо закончить побыстрей» = yes → the Mac core build STARTED ~14:41 UTC on 41d6b05c
+(`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). After it: eyes (scratchpad 878-eyes.mjs), the Mac door live, birth 878-4, release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
 
 **NEXT:** prebuild green → `npm run create` of «Обращения узлов» (878-4.md has the command; supervise main) → ask Roma «собрать ядро на
 Mac?» (the pull door and the modal go live) → eyes on the modal's phases (page.route 202/502/409) + the Mac door live (401 without the
