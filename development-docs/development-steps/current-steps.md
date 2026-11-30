@@ -77,8 +77,10 @@ received → closed itself (logs/eyes/878-*.png; console only the stubbed 502); 
 Roma 2381/2382: the glossary lacked «два режима», evolution = feedback of any node to the builder, «строитель» → added 64398aa1
 (builder, two-modes, evolution; term-hints OK). Second prebuild RC=0, second Mac build 14:59 (9639d9f4), glossary SEEN (logs/eyes/878-glossary.png).
 ELEMENT BORN: k9u76 «Обращения узлов» (native, supervise main, boundary control with Roma's words; check:product red — its step 1 fixes
-the quiz form), its agent started 15:04. RELEASE WINDOW 02686460: `bash logs/878-release-133.sh` (check OK on 41229f95). NO core build
-while it runs. After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
+the quiz form), its agent started 15:04. **FRACTERA 1.3.3 RELEASED** (===RELEASE_DONE=== f8dede72 = Fractera main = fork main = workbench, 15:14 UTC; CI three-os in
+progress; a scheduled CI run 46432368947 on b64f7298 FAILED 13:49 — cause not read yet). SERVERS WINDOW ae661d22 (aifa.dev, then
+fractera.ai). k9u76 builds step 2 (plan accepted by me; the boundary guard flags writes inside its own folder — lowercased path, a
+defect to queue). After ===RELEASE_DONE===: aifa.dev + fractera.ai updates (his presses), then the drill. (Was: then a second Mac build (his «Делай
 продолжай … побыстрей» 2374 + 2382 «после этого продолжим»), eyes on the glossary, then birth 878-4, then the release window. The eyes script: scratchpad `878-eyes.mjs <out> <reportA> <reportB>`.
 
 **NEXT:** prebuild green → `npm run create` of «Обращения узлов» (878-4.md has the command; supervise main) → ask Roma «собрать ядро на
