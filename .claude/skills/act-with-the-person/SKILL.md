@@ -32,10 +32,13 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   sharper (the exact command, the exact button).
 - **The hint is where foresight goes.** Everything that can pop up on their way is named in `--hint` with the button to press:
   Chrome's «Открыть приложение "Telegram"?» → «Отмена»; a cookie banner → «Только необходимые»; a two-factor prompt → «код с
-  телефона, вводите сами»; a command for the terminal → «с „!“ в начале». The owner, with a screenshot of such a dialog: «чтобы ты в
+  телефона, вводите сами». The owner, with a screenshot of such a dialog: «чтобы ты в
   своих инструкции понимал что такие сообщения могут всплывать … и прямо в … списке справа показывать подсказку».
 - **A command for them travels apart** — `--copy "<the command>"`: the window shows it with «Скопировать команду» (the owner,
   2026-11-16: «я не смог выделить … тот текст … лучше выпал кнопка скопировать команду»); never a command inside the text.
+  A one-line command is copied as `! <command>`, ready for Claude Code's prompt (step 874; the owner, 2026-11-30: «я должен понимать
+  базовый синтаксис … а другой клиент нет») — never write the «!» yourself and never tell them to add it. Plain text they paste elsewhere
+  (a DNS value, a name) goes with `--copy-text`, copied as written.
 - One request per act. A request that no longer fits — `npm run ask-person -- drop <id>`; open ones — `npm run ask-person -- list`.
 - An element's agent has the same command from its template (761-16d): its window names the element, its «Готово» wakes that agent.
 - **A guard holds this, not your memory** (step 781-7; the owner, 2026-11-18: «есть ли у тебя сторож … Который ловит! В чате»): the

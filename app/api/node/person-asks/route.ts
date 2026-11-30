@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
 
 /** An element agent's own requests: put, drop or list — with the node key and its id (761-16d). */
 async function fromElement(req: NextRequest, caller: Caller) {
-  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; secret?: unknown; drop?: unknown; done?: unknown; list?: unknown }
+  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; list?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const from = typeof body.from === "string" ? body.from.trim() : ""
   if (from === "build" || !known(from)) return NextResponse.json({ ok: false, reason: "from must be an element of this node" }, { status: 400, ...noStore })
@@ -69,7 +69,7 @@ async function fromElement(req: NextRequest, caller: Caller) {
   try {
     // 768: `secret: { name, where? }` — a key of this element's own account, typed by the person in the window; refused names say why
     const secret = body.secret && typeof body.secret === "object" ? { ...(body.secret as Record<string, unknown>), kind: "env" } : null
-    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copy), by: from, secret }) as Ask
+    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret }) as Ask
     const t = await asksTg.announce(ROOT, a, elementName(from, "ru"))
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     console.log(`[node/person-asks] ${from} put ${a.id}; telegram: ${t.detail}`)

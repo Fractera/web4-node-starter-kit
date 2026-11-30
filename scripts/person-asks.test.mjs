@@ -203,5 +203,19 @@ t('778-3 the admin\'s e-mail and password are checked before the sign-in sees th
   assert.equal(sec.adminRefusal(null), 'email-empty')
 })
 
+t('874 a one-line command is copied as «! <command>»; «!», a slash command, several lines and --copy-text stay as written', () => {
+  const a = asks.add(tmp, { text: 'Выпустите релиз', copy: 'bash logs/873-release-2.sh' })
+  assert.equal(asks.open(tmp).find((x) => x.id === a.id).copy, '! bash logs/873-release-2.sh')
+  assert.equal(asks.asCommand('! npm run x'), '! npm run x', 'never «! ! …»')
+  assert.equal(asks.asCommand('!npm run x'), '!npm run x')
+  assert.equal(asks.asCommand('/mcp'), '/mcp', 'a slash command of Claude Code gets no «!»')
+  assert.equal(asks.asCommand('cd a\nnpm run b'), 'cd a\nnpm run b', 'several lines stay as written')
+  // negative control: plain text the person pastes elsewhere (a DNS value) must not get «!»
+  const d = asks.add(tmp, { text: 'Вставьте запись TXT', copy: 'v=spf1 include:_spf.resend.com ~all', literal: true })
+  assert.equal(asks.open(tmp).find((x) => x.id === d.id).copy, 'v=spf1 include:_spf.resend.com ~all')
+  assert.match(tg.message(asks.open(tmp).find((x) => x.id === a.id), 'ru').text, /<pre>! bash logs\/873-release-2\.sh<\/pre>/)
+  asks.drop(tmp, a.id); asks.drop(tmp, d.id)
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===PERSON_ASKS_FAILED=== ${passed} passed` : `===PERSON_ASKS_OK=== ${passed} passed`)
