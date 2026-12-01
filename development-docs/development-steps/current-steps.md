@@ -103,12 +103,13 @@ file sent (2630/2631), Roma forwards it; the Mac's expired OpenAI key told. Next
 Core built 13:45 (e857bc20); market deployed on 1059e5c, then 2e4cebf (K10: «Его элемент удалён», no id). Eyes proof of the AI search
 (scratchpad ai-search-proof.mjs): no header name call, «веб search» → Exa only, «данные» → Data, no-key → window + key line; ✅4–6 sent
 2637. ✅1–2 rest on the agent's sandbox eyes (my eyes cannot fill a cart). RELEASE.json 1.3.8 97a62213; `logs/888-release-138.sh --check`
-OK (client 2e4cebf → v0.1.7). **Fractera 1.3.8 RELEASED (cff1358e) but ROLLED BACK on aifa.dev (14:10): the client v0.1.7 (2e4cebf) did not build — its own words
-guard (steps-done/10.md); the Mac's deploy of 2e4cebf had failed at 14:00 too and I did not read builtAt (my mistake, told Roma 2650).
-Fix: the market agent 86409a0 (migrate:sections --apply, whole prebuild RC=0); deploying it on the Mac now; then `logs/888-release-139.sh`
-(TAG v0.1.8, pin v0.1.7→v0.1.8, NEW guard: the client's HEAD must be the build running here), RELEASE.json 1.3.9 850ced7f, Roma's run,
-the aifa.dev window again. The creator report of the rollback: Roma «Не отправлять» (not a core defect). Open, not in 888: the installed
-starter's row «Элемент <id>» shows an id — queue for 885. Write 881 + 888 summaries at closing.
+OK (client 2e4cebf → v0.1.7). **888 SHIPPED: Fractera 1.3.9 (bc33e866, both mains, read from GitHub), client v0.1.8 (86409a0). aifa.dev on 1.3.9: core 1b953ec4 built
+14:32:44, market built 14:29:17 (port 24697) — read from their /api/health. ✅1–9 sent.** (1.3.8 cff1358e rolled back on aifa.dev: the
+client v0.1.7 did not build — its words guard; my miss: I did not read the Mac's builtAt after the 2e4cebf deploy. The 1.3.9 script got
+the guard «the client's HEAD must be the build running here».) Next: Roma's round 2 on the element side (report §7 of
+`development-docs/reports/test-buying-road-rounds-1-2.md`); write 881 + 888 summaries and delete their plans when he closes it. Open,
+not in 888: the installed starter's row «Элемент <id>» shows an id — queue for 885; the store's door reset-test-order waits Roma's
+forward of `new-steps/888/888-4-letter-to-the-store.md`; the Mac's OpenAI key expired.
 
 **NEXT ACTION, in this order:**
 1. Items 1–2 to the market agent at once (`npm run task -- market "Build process: core step 888-1 …" --lang ru`): the badge copies the
