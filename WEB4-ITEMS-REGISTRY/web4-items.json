@@ -200,7 +200,7 @@
     {
       "id": "root",
       "repo": "https://github.com/Fractera/fractera-root-starter.git",
-      "version": "v3.0.70",
+      "version": "v3.0.71",
       "port": 24683,
       "provides": [
         "site"
