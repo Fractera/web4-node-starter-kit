@@ -62,6 +62,12 @@ started); worker diary PROVEN (session 36e558f4 under zkya7; only the task row �
 defect (/tg gate: a session without the role never tries /api/tg/open) — fixed ON THE BENCH 8309734 (`lib/auth/admin-pages-gate.mjs` +
 test:admin-pages-gate; for the template later), deployed 17:46:32; waits Roma's Mini App press. Roma runs the memory test (seed → clear →
 ask; my 2747). Recorded defect: the diary writes the node's core-back paste (<pasted_content>) as the person's words.
+**17:58:** Roma 2757 «как зачем и почему интересы элемента попали в ядро?» — my design error, owned (2760). MOVED: an element's list is its
+own `data/interests.json` (+ `interests-vectors.json` beside it), the main agent's `data/main-agent/interests.json`; the door
+`/api/node/interests` deleted, the core's lists and their 10 vectors dropped (zkya7's two items kept in scratchpad); workshop ced55b2
+(local script), core prebuild RC=0. Roma 2764: «Дневник в работу не берём» (the diary in the core = a known debt, his future task).
+Roma 2763: update, fix the problems, FIRST the Mini App inside «Рома». Rebuild #3 → task zkya7: local interests script + re-add its two
+items + prove the Mini App launch end-to-end (self-signed initData, a session without the role).
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
