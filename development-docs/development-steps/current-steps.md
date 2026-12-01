@@ -48,13 +48,14 @@ Its browser works on the Mac after Roma accepted «Understand the risks» (apple
 --dry GREEN, the real push refused `===TEMPLATE_NO_RIGHT===` (403) → template pushes go ONLY through Roma's script (pattern
 `logs/879-release-135.sh`: templates release + pins + core prebuild + workbench → Fractera main → fork main).
 
-**Progress 2026-12-01 ~17:40 (high):** items 1–5 WRITTEN. Core: 761f4e24 (soul voice sealed, worker diary hooks, `instruction:element
--- templates --only <name>`); uncommitted: newborn step 1 substep 0 «Readiness» (main-agent-cli.mjs), `lib/agent-kit/memory/interests.cjs`
-+ `interests-sets.json` + `scripts/interests.mjs` (+ `.test.mjs` in prebuild) + recall hook line + door `app/api/node/interests` + skill
-`proactivity` (core + travelling `lib/instructions/element/skills/own-service-props-skills/proactivity`) + know-the-architect. Custom
-workshop (uncommitted): voice/WHEN in work.md, build.md records-committed, CLAUDE.md regenerated, `scripts/interests.mjs`, know-the-owner.
-Threshold MEASURED (do not redo): 0.48 — check 20/20 hits, 1/20 false; proof 16/20, 1/20 false (below the planned 18: brand, a place,
-indirect wishes — say it to Roma). Next: workshop prebuild → commit; core prebuild → commit; then item 6.
+**Progress 2026-12-01 ~17:55 (high):** items 1–5 DONE and committed — core 761f4e24 + 86aa4e5e (core prebuild RC=0; the interests door
+added to `lib/node/element-doors.mjs` — node-key-split 847 caught it), custom workshop 3319148 (its whole prebuild RC=0; my unpushed local
+tag v0.3.255 deleted). Threshold MEASURED (do not redo): 0.48 — check 20/20 hits, 1/20 false; proof 16/20, 1/20 false (below the planned
+18: a brand, a place, indirect wishes — say it to Roma). Roma's script `logs/890-custom-tag.sh` (custom v0.3.255 tag + pin ONLY; --check
+green). **Next action:** core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
+(`curl localhost:24680/api/node/interests` with the node key? — an element call: `npm run task -- zkya7` later) → the window
+`npm run ask-person --copy "bash logs/890-custom-tag.sh"` → his «Готово» → `npm run template -- offer custom zkya7` → its merge → `taken`
+→ deploy → live proofs on zkya7 (891: worker diary rows, interests add/footnote/forget, the voice) → one summary to Roma.
 
 **Build, in this order (one release at the end):**
 1. **One voice** (891-1a; Roma 2714 «про душу согласен», 2721–2722): the main agent's CLAUDE.md §1 «How you speak» has no counterpart for
