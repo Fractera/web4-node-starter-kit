@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active steps:** **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
 skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 CLOSED** (the element line + the skill in
 `own-service-props-skills`; workshops committed locally: custom e207d38, native e287c9d, root b18b38c — root also holds 848's unpushed
-6800226) → **879-3 NEXT** (release custom + native + root, pins — root's pin is ONE line of the tracked registry: commit it through the
+6800226) → **879-3 RUNNING (00:2x UTC 12-01): releasing custom v0.3.254 and native v0.1.92 (dry runs green; workshops custom 8503de9, native a768fdb, root 626dc63)** (then root v3.0.71, pins — root's pin is ONE line of the tracked registry: commit it through the
 index only, never the Mac's registry changes; the node's elements; Fractera by Roma's run). **880 — NEW (23:27): the element agent against the
 main agent, a research group** — his voice message verbatim, my comparison, the question on law 822: `new-steps/880-the-element-agent-against-the-main-agent.md`.
 878 CLOSED (`completed-steps/878.md`). 876 — planned and accepted (2285): a starter's type, «Что нужно для работы», updates of bought
