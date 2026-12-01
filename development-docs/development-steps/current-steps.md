@@ -57,6 +57,11 @@ green). **18:0x:** core rebuilt (8bda39c7 live; door 401 without a key); Roma ra
 (4 test phrases sent). **17:30:** DEFECT found live (Roma 2739–2740 «кнопки бутафорные»): a `--work` job while the element's own session reads its bot asked a
 question nobody could answer (the live channel drops buttons) — fixed a10a4984 (kit master + 13 copies, prebuild RC=0), dead pending of
 zkya7 set aside; core rebuild #2 started ~17:31. On return: `task zkya7 --work` again → log «исполнитель стартует без вопроса» + diary rows.
+**17:47:** rebuild #2 live (aff7a5e8); dead-button fix PROVEN (log 17:30:42 «исполнитель стартует без вопроса»; before — asked, never
+started); worker diary PROVEN (session 36e558f4 under zkya7; only the task row — the worker reports by reply-core). zkya7 found a template
+defect (/tg gate: a session without the role never tries /api/tg/open) — fixed ON THE BENCH 8309734 (`lib/auth/admin-pages-gate.mjs` +
+test:admin-pages-gate; for the template later), deployed 17:46:32; waits Roma's Mini App press. Roma runs the memory test (seed → clear →
+ask; my 2747). Recorded defect: the diary writes the node's core-back paste (<pasted_content>) as the person's words.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
