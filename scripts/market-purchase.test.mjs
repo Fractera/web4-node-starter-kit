@@ -57,11 +57,14 @@ const base = `http://127.0.0.1:${server.address().port}`
 const root = mkdtempSync(join(tmpdir(), 'market-purchase-'))
 const windows = []
 const closedTg = []
+const announced = []
 const io = {
   add: (_root, w) => { const a = { id: `w${windows.length + 1}`, ...w }; windows.push(a); return a },
   open: () => windows.filter((w) => !w.dropped),
   drop: (_root, wid) => { const w = windows.find((x) => x.id === wid && !x.dropped); if (w) w.dropped = true; return w ?? null },
   closed: async (_root, a, kind) => { closedTg.push(`${a.id}:${kind}`) },
+  announce: async (_root, a) => { announced.push(a); return { sent: 1, via: 'build' } },
+  setTg: () => null,
 }
 const consent = { immediateDelivery: true, noRefund: true }
 const journal = () => (existsSync(journalFile(root)) ? readFileSync(journalFile(root), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [])
@@ -88,6 +91,7 @@ try {
   check('a priced cart → awaiting-payer with the payer\'s window', r.ok && r.state === 'awaiting-payer' && r.window === 'w1' && /внизу панели проекта/.test(r.say), JSON.stringify(r))
   check('the window: the Checkout link, by the client, the total, «для всего проекта», the consent line', w?.href === state.link && w?.by === 'market' && /9\.00 USD/.test(w.text) && /для всего проекта/.test(w.text) && /возврата нет, кроме случаев, когда этого требует закон/.test(w.text))
   check('unpaid until the store says paid', readOrders(root).find((o) => o.order === PRICED)?.paid === false)
+  check('881-3: the window carries its order and went to Telegram with the Checkout link', w?.market === PRICED && announced[0]?.id === 'w1' && announced[0]?.href === state.link)
   r = await buy('priced-one')
   check('the same order again → the SAME window, never a second one', r.ok && r.window === 'w1' && windows.length === 1, JSON.stringify(r))
   let s = await orderStatus(root, PRICED, { base })

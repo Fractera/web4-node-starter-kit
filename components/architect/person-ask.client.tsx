@@ -74,16 +74,18 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
     setBusy(true)
     try {
       const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id }) })
-      const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string } | null
+      const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; paid?: boolean } | null
       // 833-6: a sign-in window stays until the element's own Claude account is signed in — said in words, the card stays
       if (d?.reason === "not-signed-in") { toast.error(ui.notSignedIn); return }
+      // 881-3: a payer's window stays until the store says paid — the core asked it, nobody was woken
+      if (d?.reason === "not-paid") { toast.error(ui.notPaid); return }
       if (!r.ok || !d?.ok) throw new Error(String(r.status))
       const rest = asks.filter((x) => x.id !== a.id)
       known.current.delete(a.id)
       setAsks(rest)
       setIndex((i) => Math.min(i, Math.max(0, rest.length - 1)))
       if (rest.length === 0) setOpen(false)
-      toast.success(ui.sent)
+      toast.success(d?.paid ? ui.paid : ui.sent)
     } catch {
       toast.error(ui.failed)
     } finally {

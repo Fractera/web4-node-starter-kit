@@ -11,6 +11,7 @@ import { writeElementSecret, writeVar } from "@/lib/env-file"
 import { restartService } from "@/lib/domain/resident"
 import { OPENAI_KEY, probeOpenAiKey } from "@/lib/openai-probe"
 import { grantElementAdmin } from "@/lib/auth/element-admin"
+import { payerDone } from "@/lib/web4-items/market-purchase.mjs"
 
 const ROOT = process.cwd()
 
@@ -87,6 +88,21 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
   if (claudeOf && !claudeAccount.ownSignedIn(ROOT, claudeOf)) {
     console.log(`[node/person-asks] ${id} «Готово» (${via}) refused — ${claudeOf} is not signed in to its own Claude account yet`)
     return { notYet: "not-signed-in" as const }
+  }
+  // 881-3: a payer's window of a marketplace order — the core asks the store itself and nobody is woken (law 879): not paid → the window
+  // stays, said in words; paid → it closes, the install of each starter starts, Telegram hears «Оплата получена»
+  const order = typeof (waiting as (Ask & { market?: string }) | undefined)?.market === "string" ? (waiting as Ask & { market: string }).market : null
+  if (order) {
+    const paid = await payerDone(ROOT, { market: order })
+    if (!paid.paid) {
+      console.log(`[node/person-asks] ${id} «Готово» (${via}) refused — order ${order}: ${paid.reason}`)
+      return { notYet: "not-paid" as const }
+    }
+    const done = asks.done(ROOT, id) as Ask | null
+    if (!done) return null
+    const tg = await asksTg.closed(ROOT, done, "paid").catch((e: unknown) => String(e))
+    console.log(`[node/person-asks] ${id} done (${via}) → order ${order} paid, installing ${paid.started.join(", ") || "nothing"} · no agent woken · telegram: ${tg}`)
+    return { woke: "not-needed", who: done.by ?? "build", tg, paid: true as const }
   }
   const a = asks.done(ROOT, id) as Ask | null
   if (!a) return null
