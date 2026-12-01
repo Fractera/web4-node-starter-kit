@@ -122,6 +122,9 @@ key is not switched to Claude (memory says «by design»; the soul says Claude w
 **23:52:** Roma ran logs/891-templates.sh → custom v0.3.256 + native v0.1.93 pinned (81efdd9d, 959e4aa5), Exa v0.1.2. NEW BENCH «Рома 2» =
 dqtfc born from v0.3.256 (https://dqtfc.throughsongs.com 200, step 1 with the readiness substep 0, check:product/dev-docs green), its agent
 started, led by the architect. Watch: its four readiness lines; then Roma's research cycle on it (memory, interests, voice, Mini App, Exa).
+**23:53:** 890 PROVEN on a fresh birth: dqtfc's step 1 closed with four green readiness lines (skills, memory, browser, marketplace; the
+node's skills base not in the graph — `npm run skills-base` once). Its Q-01 (which option first: Exa search, a research page, a reminder,
+the Mini App, the deep memory, the browser) passed to Roma 2813 — waits his choice.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
