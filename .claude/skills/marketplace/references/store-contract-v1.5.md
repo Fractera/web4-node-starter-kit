@@ -53,3 +53,16 @@ paid → the install starts. Nothing waits for a push from you.
 5. The stuck order `ord-d9ec4cf068641b6388ecc779`: its §3 after the next purchase from aifa.dev → `replaced`.
 
 No keys or personal data in this file.
+
+## 8. v1.5.1 — the way back to the project (2026-12-01, round 2 on aifa.dev; core step 881-6)
+- `/purchase` takes an optional **`returnUrl`** in the signed body: https, at most 500 characters, no user or password in it. The core
+  sends the address of the buying project's own client page («Купленные»), checked on its side against its own hosts; the signature proves
+  the node sent it. The store never fetches it and never redirects to it by itself.
+- **The success and cancel pages are pages of the store's own design** (its header, the order, its starters, the status in words), never
+  bare text on a white screen. With a `returnUrl` — the button «Вернуться в проект» to `returnUrl` with `order=<id>` added to its query
+  (the project asks §3 on arrival — that is how it learns of the payment without a timer); without one — «Закройте эту вкладку и
+  вернитесь в проект». Cancel: the same button, the order stays `open` until it expires or is replaced.
+- **Every signed door writes the store's journal** — purchase, order, orders, archive, search: one line each with the door, the status, the
+  order and the node's first 8 characters (no keys, no payer's data).
+- The Checkout page shows the consent to immediate delivery and no refund with a terms URL — check it on a TEST session and say what the
+  payer sees.
