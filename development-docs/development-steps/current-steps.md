@@ -92,7 +92,14 @@ background wait — say what I wait for («куда пропал»); the servers
 `new-steps/888/888-main.md`. **The checklist sent to Roma (2626) — send «✅ N. <words>» to Telegram as each item is DONE (proven):**
 1 the client's badge = the panel's beacon · 2 «Перейти в Купленные» after paying · 3 «установлен» only while the element lives ·
 4 no early «ничего не найдено» · 5 only fitting elements in the AI search · 6 no OpenAI key → the node's vectors · 7 the store's letter: a
-signed TEST-order reset · 8 the core's reset command · 9 release 1.3.8 + aifa.dev update. Nothing of 888 is built yet (last commit 3c62e4f0).
+signed TEST-order reset · 8 the core's reset command · 9 release 1.3.8 + aifa.dev update. **Progress (session after the 13:22 reset):** ✅3 sent (2629) — 888-2 69f27547 (unit + the Mac's real
+log: deleted mpso1 was «installed», now none). 888-3 code 3e1f4e98 (submit bubbling through the portal — reproduced headless; leader cut
+LEAD 0.03 — bench 16 jobs; prompt ≤3; no key → vectors + key line; `model` in the answer) — ✅4–6 wait the eyes proof after the core
+build. The market agent: the first task never reached its stuck session → closed and woken with the task 13:33 (K7 badge, K8 «Перейти в
+Купленные», K9 install state). 888-4 db6271b7: `npm run market -- reset-test <order>` + standard v1.5.2 §9 door `reset-test-order`
+(the store's own `forget` erases a node's messages/bookmarks — measured, erased 0/0 — never reuse that name); ✅3 ✅7 ✅8 + the letter
+file sent (2630/2631), Roma forwards it; the Mac's expired OpenAI key told. Next: the market agent's report → ask Roma for ONE core build
+→ deploy market → eyes (badge, «Перейти в Купленные», AI search: no header list, key line) → ✅1 ✅2 ✅4–6 → release 1.3.8 (item 9).
 
 **NEXT ACTION, in this order:**
 1. Items 1–2 to the market agent at once (`npm run task -- market "Build process: core step 888-1 …" --lang ru`): the badge copies the
