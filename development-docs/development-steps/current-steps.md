@@ -89,6 +89,11 @@ passport native); fixed + test (negative: old rule fails), prebuild RC=0, commit
 /api/search. Roma 2789 verbatim: «давай закончим тест с тестированием маркетплейса и показы фиксируем что глубинная память в элементах не
 работает» — RECORDED (not to fix now): an element's `npm run memory -- recall` → 401 no-access; «запомни/напомни» go only through the main
 agent; zkya7's proposal (engine one native element, ownership per element by ELEMENT_KEY) waits Roma's decision (2784).
+**20:40:** my key «fix» e72a8aae was WRONG (zkya7: still 401) — reverted 91111b1d with a test pinning the rule (a born native, kind user,
+holds only its own key → it is called with the PAIR key). The real defect: the native template's `lib/node-key.ts` nodeCaller reads only
+the node key and element keys (needs DATA_SECRET a born native never gets) — never a pair key. Fix: nodeCaller also accepts
+`pairCallerOf(given, SETTINGS_SECRET)` → {kind:'element', id}. Rebuild #5 → task a7v66 (its own lib/node-key.ts) → deploy a7v66 →
+zkya7 retries. Later the same fix into the native template (and the Exa starter repo — mine, 868).
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
