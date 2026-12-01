@@ -120,8 +120,11 @@ words verbatim, place, cause, fix, proof); one batch per round. Servers' agents 
 Open windows: c08e97ae (the Exa purchase on aifa.dev — the road is blocked by S1/C1 now; do not ask him to pay again).
 
 **QUEUE (unchanged tonight):** 876, 868 (the rest), 862, 863, 872, 866, 871, 864-2; small defects (o) the boundary guard
-(`scripts/element-boundary-hook.mjs`) reads `..` inside text as a path — a sed pattern `added_at: ..` and an import string
-`../../../_libs/market` in a heredoc woke me twice for the market agent (04:44, 04:45; both allowed), (a) PDF 91 s, (c) market describe:publish
+(`scripts/element-boundary-hook.mjs`) wakes me for paths that are only text — 5 false questions from market 04:44–04:59, all allowed.
+Causes (read in the code): a heredoc whose target is `"$B/x.tsx"` (a shell variable) is parsed as command text by design (592-1:
+«имя файла известно без подстановки»), so `../_libs/market` resolves from the element's root; prose in an Edit of a `.md` goes through
+`pathsIn(t, cwd)`; a sed pattern `..` reads as a parent. Fix idea: expand literal `NAME="…"` assignments of the same command; prose
+of a Markdown file is not an access. Proof: `npm run check:boundary-hook` + `--replay`, (a) PDF 91 s, (c) market describe:publish
 404, (f) person-lang 401 behind the wall, (g) a skill for a lost person, (i) check:i18n 44, (j) a lost Telegram task, (l) BUN_FAILED on
 Windows CI, (m) /api/health gives port and pid, (n) 855's old allow in CLI. **Waiting from Roma:** «да» on the script for «a law into both
 instructions» (2470); the end of «И ещё мы забыли рассказать о…» (2414); which tables first (2167–2173); «закрепи» for 2144.
