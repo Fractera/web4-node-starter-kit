@@ -49,6 +49,10 @@ internet café, Chrome with the Claude extension signed in, Google Analytics ope
   for a one-time action in someone else's cabinet; offer the API once the same thing is asked twice.
 
 ## What must be true — say it in one message if it is not
+- **The first experience, word for word — `references/browser-first-experience.md`** (core step 890, Roma 2026-12-01): which account
+  you are (`claude auth status`), the connection as a window with its six steps, the exact answer when it fails, help by a photo of the
+  screen, how sign-in works, «открой» = open and bring to the front, the warning before your first act on a page, the training with a
+  Google document. The same file lives in every element's skill `act-for-the-person`: change both together.
 - **Google Chrome with the Claude extension** is open and signed in to the same claude.ai account as this node. Only Chrome: a person on
   Safari, Firefox or another browser installs Chrome next to it and keeps their own browser for everything else; you work only in your
   own tabs of that Chrome. Say it before the task, plainly, with the two links: Chrome — https://www.google.com/chrome/, the extension —
