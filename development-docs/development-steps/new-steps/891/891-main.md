@@ -10,7 +10,10 @@
 возможно вам интересно что и делать небольшой блок – сноску. Возможно нужен навык в котором пользователи будет пояснения как именно
 связан этот проактивный тег и что в связи с ним ожидает пользователь? … при минимальном расходе токена превратить общение агента не
 только в живую но и про активное так сказать душевно я помню о тебе важно не только даты записанные в крон но и что-то ещё понимаешь?»
-**2719:** max effort for this plan: «более глубоко а смысл плюсы и минусы этого решения и написал план».
+**2721 (16:41):** «Всё давай сделай это давай оживим нормальную работу агента элемента чтобы у него и глубинная память была
+автоматически и проактивность и душа, и история его взаимодействия чтобы он никогда не начинал … без письма самому себе … возможно мы
+как раз этим разделением и нарушили базовое правило одной истины …» → my answer 2722 (the voice is the broken single truth; do not merge
+the sessions; the deep memory not on every message). **2719:** max effort for this plan: «более глубоко а смысл плюсы и минусы этого решения и написал план».
 My retelling (2715) — he has not confirmed it yet.
 
 ## The meaning
@@ -24,9 +27,13 @@ erased by one word, never a sale. It also gives «friend first» (890) something
   can be compared with the interests at no extra call.
 - The person's picture (skill `know-the-architect`; elements `know-the-owner`): native memory files, ≤15 facts, «что ты обо мне знаешь»,
   «забудь», `npm run memory -- off|on|forget`.
-- `lib/agent-kit/modes.cjs` `memoryHooks`: **a working-process session gets NO memory hooks** — no diary (Stop/SessionEnd), no brief at
-  its start, no associations (595-6). The element's everyday talk with its person runs there (zkya7 answered «Рабочий процесс»). This is
-  the root of «each session starts from zero» in the working process (Юля's element, 880) — found now, not fixed by any step.
+- `lib/agent-kit/modes.cjs` `memoryHooks`: the background worker `<id>--work` (clocks, the main agent's `task --work`, a2a orders) gets
+  no memory hooks — no diary, no brief, no associations (595-6). **Corrected 2026-12-01 (my 2720 was wrong):** the person's conversation
+  with an element runs in its main session (key = the id) with the whole base memory — zkya7's talk with Roma is 22 rows of the diary;
+  «Рабочий процесс» there was only a label. The seam is the worker: what it did never reaches the main session's memory.
+- The voice (Roma 2721, «одна истина»): the main agent's CLAUDE.md §1 «How you speak» (the soul's voice, feelings with emoji, show you
+  remember the person) has NO counterpart in the element instruction (317 lines, `lib/instructions/element/element-instruction.src.md`),
+  and its working-process line says «the answer is short». One soul, two voices.
 
 ## Pros and cons (with what answers each con)
 | + | − and its answer |
@@ -41,15 +48,16 @@ erased by one word, never a sale. It also gives «friend first» (890) something
 ## Substeps (one result each)
 | # | Result | Where |
 |---|---|---|
-| 891-1 | the working process gets the base memory: diary, brief, associations — for a session that talks with a person, not for a clock's job (`--work` worker); why 595-6 left it out found first and named | core: `modes.cjs`, `recall.cjs`, `record.cjs` |
+| 891-1 | one voice and one memory: «How you speak» moves into the soul's shared part (compact, sealed again; the element's «the answer is short» → «short and alive»); the `--work` worker writes the diary under its element (Stop/SessionEnd), so the main session's brief and associations see its jobs | core: `soul.md`, `modes.cjs`, the element instruction source |
 | 891-2 | the interests: `npm run interests -- add "<2–4 words>" --said "<his words>" \| list \| forget <key> \| pause <key>`, per agent's person, ≤30 words in all, `data/` outside git; «что ты обо мне знаешь» shows them | core (+ the element's copy of the command) |
 | 891-3 | the match: the message's vector against the keys, its own measured threshold, cooldown 3 days, at most one line «⟦интерес: <key> — вы говорили <date>⟧» | core: `recall.cjs` |
 | 891-4 | the skill «проактивность» — one text for the main agent and the elements: when to write an interest, how a footnote sounds (one warm line at the end, the date, a step deeper, never a sale), how it stops | core skill + custom/native templates |
 | 891-5 | one release with 890 (template + core), proven on «Рома» (zkya7) | Roma's run |
 
 ## Proofs named in advance
-891-1: zkya7 in a working session: a message, a session restart → its brief names the last exchange; negative — a clock's job session
-writes no diary. 891-2: a unit — add/list/forget/pause, the 30-word cap, sensitive words refused without «запомни». 891-3: a check set
+891-1: a `task --work` job of zkya7 → its rows in the diary under zkya7, and the next main session's brief names it; negative — before
+the change the same job leaves no row. The voice: zkya7 answers a plain question warm and short with a feeling (Roma's eyes), the
+soul's seal and `check:instruction` green. 891-2: a unit — add/list/forget/pause, the 30-word cap, sensitive words refused without «запомни». 891-3: a check set
 (20 paraphrases of 5 interests, 20 unrelated messages) — the threshold from its gap; the proof on a second set: hits ≥ 18/20, false ≤ 1/20;
 the cooldown by a clock in the unit. 891-5: live on zkya7 — «ищу отель на Лансароте» → the interest; an unrelated message → nothing; «есть
 идеи на выходные?» → the footnote; «не напоминай про отели» → gone.
