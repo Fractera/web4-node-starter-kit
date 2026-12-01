@@ -127,12 +127,17 @@ Measured 2026-11-27 ~19:30 UTC; the history lives in git and in the core's state
     `market-client`. The payer's window for a priced cart is proven only against a stub.
 - **The client «Маркетплейс»** (`Fractera/fractera-market-client-starter`, pinned in the registry as a required element; every node
   update moves it to the pin):
-  - stage 0 doors: recommend, recommendations, choice, cart, history;
-  - its search is still a stub. Its pages, and the switch to the core's doors, are its next stage.
+  - doors: recommend, recommendations, choice, cart, history, summary; its search goes through the core's signed doors
+    (`lib/market/store.mjs` → `/api/node/market/*`);
+  - pages since v0.1.2 (2026-11-27): «Рекомендованные элементы» (search; keep · delete · «В корзину»), «Корзина» (one button —
+    «Получить» for a free cart, «Оплатить» for a priced one → the core's payer window), «Купленные»; a public start page since its step 7;
+  - before you say a part of it is not built, open its page or read its version (`npm run card -- market`, its `/api/health`): a skill
+    text can be older than the code (✗ 2026-12-01: aifa.dev's agent said «only doors, no «Оплатить»» from this list, stale since 27 Nov).
 - **Not built yet, say so plainly:**
-  - the client's pages and «Получить бесплатно»;
   - applications sent from a native element (862-5): the 854 form still keeps them on the node;
-  - paid starters end to end.
+  - paid starters end to end: the payer's window is proven only against a stub; the live test is core step 868-6;
+  - the store's card as the author's page in a WebView (868-5c, Roma 2500): today the store draws its own technical card;
+  - an element as the buyer: Roma's 2484 changed law 822 — built in core step 880, until then the element asks by `need`.
 - Lagrix: simulated (`npm run lagrix`).
 
 ## 9. Never
