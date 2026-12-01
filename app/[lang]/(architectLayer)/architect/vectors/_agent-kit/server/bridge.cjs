@@ -1174,7 +1174,12 @@ async function wake(element, { text, from, about, declineUrl, confirmed, taskUrl
   }
   // 409-3: бот элемента подключён — сначала вопрос человеку в Telegram; сессия родится по кнопке «Запустить» (`confirmed`).
   // 552-4: бот и вопрос — элемента, а не ключа сессии; кнопка «Запустить» вернётся сюда с тем же текстом и тем же режимом.
-  if (!confirmed && telegram.connected(element)) return telegram.askToStart(element, { text, from, about, declineUrl })
+  // 891 (✗ 2026-12-01 17:20, Roma: «кнопку включить нажал много раз но ничего не происходит … эти кнопки Бутафорны»): a job for the
+  // worker (`<id>--work`) while the element's own session is live — that session's channel reads the bot and drops every button, so the
+  // question could never be answered. The element is already on by its person: the worker starts without the dead question.
+  const botReadByLive = service !== element && telegram.running(element)
+  if (botReadByLive) console.log(`[agents/wake] ${service}: бота читает живая сессия ${element} — исполнитель стартует без вопроса`)
+  if (!confirmed && !botReadByLive && telegram.connected(element)) return telegram.askToStart(element, { text, from, about, declineUrl })
   const freeMb = availableMb()
   const per = perSessionMb()
   // 624-2: `top` — кто занимает память, чтобы совет человеку называл программы этого компьютера.
