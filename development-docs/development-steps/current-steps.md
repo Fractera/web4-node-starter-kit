@@ -110,6 +110,10 @@ interests, Mini App, marketplace — the research cycle.
 (pair key at every door + /api/a2a nodeKeyOk, test 8 checks, negative: the old code fails 2, prebuilds RC=0). Roma's script
 `logs/891-templates.sh` (custom v0.3.256, native v0.1.93 pinned; Exa v0.1.2 tag) --check green. WAITING: the memory element's report (an
 element's own key → 401 no-access; I denied its read of zkya7's folder, gave the call shape). Then the window with the script.
+**23:37:** the memory fix 03c87d5 deployed 22:14:58 (cause: its door read an element key only from X-Element-Key; the template sends
+X-Node-Key). Live on zkya7: recall FOUND «Лансароте» (presumed); remember answered HTTP 200 ok:false «no reason» although the phrase was
+kept → task to memory: a truthful answer (likely the parse fallback, the Mac's OpenAI key expired). My miss: zkya7's report at 22:25 did not
+wake me and I sat silent until Roma 2805 (23:35) — after a task always check `npm run state` before going quiet.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
