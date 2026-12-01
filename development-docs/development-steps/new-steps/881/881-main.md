@@ -73,4 +73,5 @@ R6 Roma pays $7 with Stripe's test card on aifa.dev and the Exa element is insta
 ## 7. Each substep — its file. 8. Checked by §4: every substep has a result to show, two planes named in advance, a negative control.
 
 ## 9. Roma's approval
-(waits — the substeps and D1–D7 sent for «да»)
+Sent 2026-12-01 ~01:55 UTC (Telegram 2533: the five substeps, D1/D4/D6/D7 in one line each, what is not included). **Roma 2534 (01:56:35
+UTC), verbatim: «Да»** — the plan is accepted as written.

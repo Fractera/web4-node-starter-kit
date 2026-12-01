@@ -1,0 +1,55 @@
+# The Fractera store standard, v1.5 — a priced order is always payable, an unpaid one never blocks, `page` is the author's (2026-12-01)
+
+v1 + v1.1 + v1.2 + v1.3 + v1.4 stand except where this file says otherwise. Written by the creator after round 1 of the buying test on
+aifa.dev (core step 868-7, remarks 2–4; plan 881, Roma's «Да» 2534): the order `ord-d9ec4cf068641b6388ecc779` ($7, Exa v0.1.1, 01:31:36Z)
+came with no Checkout link, and the next purchase got 409 `already-ordered` for that UNPAID order — the buyer could neither pay nor buy
+again. The field names stay those of v1.2 (`cart`, `items`, `paid`, `paidBy`).
+
+## 1. Purchase (§2) — a priced order is payable, or it is not an order
+- A priced cart → **200 only with** an https `checkoutUrl` of Stripe (a TEST session while the store is in test mode) and `expiresAt`
+  (the session's own `expires_at`, ISO). `paid: false`, `paidBy: "stripe"`.
+- No session could be made (no keys, Stripe refused, a timeout) → **502 `checkout-unavailable`** with `reason`: Stripe's own message or
+  the store's words, never a key. No order is kept for it.
+- A free cart: as v1.2 (paid at once, `checkoutUrl` absent or null).
+
+## 2. An unpaid order never blocks
+- A cart that meets an OPEN (unpaid) order of the same node: the store expires that order's Checkout Session (Stripe: `POST
+  /v1/checkout/sessions/{id}/expire` — «A Checkout Session can be expired when it is in one of these statuses: open»), marks the order
+  `replaced`, and answers a NEW order for the whole new cart with **`replaces: "<old order>"`**.
+- The expire call fails because the session is already `complete` → the old order is paid: mark it paid and treat its starters as bought
+  (the next point). The store's webhook may not have arrived yet — read the session on your side, never trust a redirect.
+- **409 `already-ordered` only for a PAID starter** (R-05): `items: [{ slug, order, paid: true }]`. An unpaid order is never a reason for 409.
+- Sessions live 30 min – 24 h (Stripe's default 24 h); an order whose session expired by itself is `expired` and blocks nothing.
+
+## 3. Order status (§3)
+`200 { v: 2, order, paid, paidBy, at, element, total, items, status: "open" | "paid" | "replaced" | "expired", checkoutUrl?, expiresAt?,
+replacedBy? }`:
+- `open` → its live `checkoutUrl` and `expiresAt`; a session that expired while the order is still wanted → open a fresh session for the
+  same order and return its link (the node re-raises the payer's window from it).
+- `replaced` → `replacedBy`; `paid` stays false. Another node's or an unknown order → 404 as before.
+
+## 4. `page` is the author's on every path
+Search v2 — signed (what every project's client sends) and unsigned — and the store's own card give the field `page` of the application
+(v1.3): the author's public page, e.g. `https://a7v66.throughsongs.com/ru` for `fractera-exa-search-starter`. The store's own address is
+never `page`; it may travel separately as `storeUrl`.
+
+## 5. The store's card is the author's page in a frame
+`/marketplace/<slug>` shows the author's `page` in a frame (an iframe on the web; a WebView in an app) with the price and «Купить»
+around it — one general function for every starter. A page that refuses framing (`X-Frame-Options`, CSP `frame-ancestors`) → the card
+shows the button «Открыть страницу автора» instead. The store never draws, corrects, shoots or translates an author's face (Roma 2032).
+
+## 6. What the project does (so you know the other side; core step 881)
+The core records only a payable or a paid order; every failed store call is one line of its journal with your status, `error` and
+`reason`. On 200 with `replaces` it closes the old order's payer window. On a 409 it asks §3 of each held order: paid → the install
+again, free; open with a link → the payer's window again. The payer's «Готово» → the core asks §3 itself: not paid → the window stays;
+paid → the install starts. Nothing waits for a push from you.
+
+## 7. Proofs the store gives back (verbatim answers, no keys)
+1. A signed priced purchase of `fractera-exa-search-starter` → 200 with a `checkout.stripe.com` link; the same purchase again → 200,
+   `replaces` = the first order; §3 of the first → `replaced`. **Negative:** an unknown slug → 404 `unknown-starter`, nothing kept.
+2. With Stripe's keys taken away for a minute (or a forced failure) → 502 `checkout-unavailable` with the reason, no order kept.
+3. A signed v2 search for «веб-поиск для агентов» → the Exa row with `page` = `https://a7v66.throughsongs.com/ru`.
+4. The card `/marketplace/fractera-exa-search-starter` → the author's page in the frame, $7.00 and «Купить» around it (a screenshot).
+5. The stuck order `ord-d9ec4cf068641b6388ecc779`: its §3 after the next purchase from aifa.dev → `replaced`.
+
+No keys or personal data in this file.

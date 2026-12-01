@@ -45,7 +45,8 @@ is one more walled element, never a privileged one.
    человека», with the links — never «куплено».
 2. **The person asks** — «найди в маркетплейсе …» to the main bot, or in the client's own bot: the same search; cards with the name, what
    it does, the price, the usefulness for this context and the link to the starter's page; the same rows go into the list. Nothing is
-   bought from a chat line.
+   bought from a chat line. **Asked to show an element's or a starter's site — give its `page`, the author's own public page; never a
+   page of the store** (Roma 2500: «никогда не показывать внутри маркетплейса какие ты собственные страницы»).
 3. **The person buys.** The cart → «Оплатить» → the core asks the store for an order, signed → the payer's window (`npm run ask-person
    --href <checkout>`): the starters, the total, «вы покупаете для всего проекта», «стартер передаётся сразу; возврата нет, кроме
    случаев, когда этого требует закон» → their «Готово» → the core pulls the order status, signed → paid → the archive of the validated
@@ -83,7 +84,10 @@ application, the limits; `references/store-contract-v1.1.md` — v1 plus one ref
 proposal, accepted 2026-11-27); `references/store-contract-v1.2.md` — the free path as the store built it (`cart: [{ slug }]`,
 `items`, `paid`, `already-ordered`, the archive by `slug`) and the new list of a node's orders; `references/store-contract-v1.3.md` — moderation in five statuses waiting for Roma;
 `references/store-contract-v1.4.md` — private starter repositories read through Fractera's GitHub App (manifest flow, one-hour
-installation tokens; authors install the App instead of handing over a token). Every call to the store is made by the core and signed with the node's identity; the store never calls a
+installation tokens; authors install the App instead of handing over a token); `references/store-contract-v1.5.md` — a priced order
+always comes with a Stripe Checkout link, an unpaid order never blocks (a new purchase replaces it, `replaces`; 409 only for a paid
+starter), the order status carries the live link, `page` is the author's on every path, the store's card frames the author's page (step
+881). Every call to the store is made by the core and signed with the node's identity; the store never calls a
 project — the project pulls.
 
 ## 5a. Who builds what
@@ -117,7 +121,8 @@ Measured 2026-11-27 ~19:30 UTC; the history lives in git and in the core's state
   - purchase (a free cart is paid at once; 409 `already-ordered` on a repeat), order status, archive (the top folder is `<slug>-<tag>`);
   - `apply` and `orders`.
   - Moderation of applications in five statuses (standard v1.3) is being built by the store.
-  - Priced starters: 402 until Stripe is on.
+  - Priced starters (measured 2026-12-01 on aifa.dev): the $7 order came without a Checkout link and its repeat got 409 for the unpaid
+    order — the buyer was stuck; v1.5 (step 881) is the store's fix, built by its agent. Until its answer, say a paid purchase is not proven live.
 - **The core:**
   - `npm run market -- "<task>"`: signed search.
   - `npm run market -- --for <element> "<task>"`: the rung through the client.
