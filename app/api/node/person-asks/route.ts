@@ -59,7 +59,8 @@ async function fromElement(req: NextRequest, caller: Caller) {
   if (body.list === true) return NextResponse.json({ ok: true, asks: (asks.open(ROOT) as Ask[]).filter((a) => a.by === from) }, noStore)
   // 761-16b: the person answered «Готово · <id>» in Telegram and the element's running agent got it — it closes its own request, no wake
   if (typeof body.done === "string") {
-    const mine = (asks.open(ROOT) as Ask[]).some((a) => a.id === body.done && a.by === from && a.secret?.kind !== "env" && a.secret?.kind !== "openai")
+    // 881-3: a payer's window (`market`) closes only through the core's check of the payment (`closeAsk`), never by its asker's word
+    const mine = (asks.open(ROOT) as (Ask & { market?: string })[]).some((a) => a.id === body.done && a.by === from && a.secret?.kind !== "env" && a.secret?.kind !== "openai" && !a.market)
     const out = mine ? (asks.done(ROOT, body.done) as Ask | null) : null
     return NextResponse.json({ ok: true, done: !!out, ...(out ? {} : { already: true }) }, noStore)
   }
