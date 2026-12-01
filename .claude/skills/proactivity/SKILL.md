@@ -5,7 +5,8 @@ description: "Both natures. Proactive care (the owner, 2026-12-01): the agent re
 
 # Proactivity — «I remember what matters to you»
 
-**Process: work** — data only (`data/node/memory/interests/`, outside git), no commit. The owner, 2026-12-01 (Telegram 2714): «при
+**Process: work** — data only (`data/main-agent/interests.json`, outside git), no commit. Every agent keeps its own person's list in
+its own place — an element in its own folder, never the core (Roma 2757). The owner, 2026-12-01 (Telegram 2714): «при
 минимальном расходе токена превратить общение агента не только в живую но и про активное так сказать душевно я помню о тебе». Not the
 ad-driven kind: the person's own interests, visible to them, erased by one word, never a sale.
 
