@@ -119,6 +119,9 @@ wake me and I sat silent until Roma 2805 (23:35) — after a task always check `
 английский…». The memory element's own repo carries 03c87d5 + fba5f63 (not in the native template — its own code). Tail: an expired OpenAI
 key is not switched to Claude (memory says «by design»; the soul says Claude when no key/no money — look later). Now: the window
 `bash logs/891-templates.sh` → his «Готово» → a NEW custom element from v0.3.256, the research cycle.
+**23:52:** Roma ran logs/891-templates.sh → custom v0.3.256 + native v0.1.93 pinned (81efdd9d, 959e4aa5), Exa v0.1.2. NEW BENCH «Рома 2» =
+dqtfc born from v0.3.256 (https://dqtfc.throughsongs.com 200, step 1 with the readiness substep 0, check:product/dev-docs green), its agent
+started, led by the architect. Watch: its four readiness lines; then Roma's research cycle on it (memory, interests, voice, Mini App, Exa).
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
