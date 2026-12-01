@@ -94,14 +94,14 @@ fractera.ai 01:18). 879-1, 879-2 closed; **879 waits ONE thing: the walled bot's
 `completed-steps/879-3.md` + the step summary, `new-steps/879/` deleted in the same commit. My later commits ride on workbench (last ~01:50).
 Uncommitted: only the node's own state (APP-CONFIG, the registry — never commit the registry on the Mac).
 
-**NEXT ACTION — 881-5: Fractera 1.3.6 RELEASED (Roma's run, ===RELEASE_DONE=== ~10:40 UTC): Fractera main = the fork's main = 059b2e97**
-(read from GitHub), the client «Маркетплейс» v0.1.6 tag ab1a478f (= 241f509), pinned. CI three-os on Fractera: run 46628799319 — check it.
-The Mac's core built at 10:05 (a54d1315), the market element deployed 241f509. Servers' window e5785f1d (10:42): the walled bot «привет»
-on aifa.dev before/after, «Проверить снова» → «Обновить сборку ядра» on aifa.dev then fractera.ai. After both: `/api/health` release
-1.3.6 on both, then Roma's round on aifa.dev — the Exa purchase with a TEST card through «Оплатить в Stripe», «Вернуться в проект»,
-Telegram «Я оплатил — проверить», the install line; every remark → a row in 868-7. Then the summaries 881-1…6 and the step closed
-(plan deleted in the same commit). Queue after 881: 883 (the architect's name from CONFIG, Roma 2573), 882 (Telegram flows, 2548),
-(o) the boundary guard's false questions.
+**NEXT ACTION — 881, round 2 on aifa.dev continues.** Released today: 1.3.6 (059b2e97, the client v0.1.6) and 1.3.7 (653da16c: the node's
+settings of an element ride over its new tag — `lib/deploy/element-settings-carry.mjs`, 3ee370f3; CONFIG's platform-config had kept
+aifa.dev's client on v0.1.5). Servers: fractera.ai 1.3.6 (10:55), aifa.dev 1.3.7 (12:5x; its market rebuilt 12:53 with v0.1.6 — proven
+live). Roma walks the purchase again on the new client and sends remarks — COLLECT them in 868-7 «Round 2» (rows R2-1…R2-14 so far), answer
+only when he asks; then one analysis. Steps born from round 2, recorded, not planned: 882 (Telegram flows), 883 (architect name from
+CONFIG), 884 (automations into skills, not the instruction — research at effort max), 885 (the marketplace start page functional; a
+link for the person's act also in the window), 886 (every marketplace text in English), 887 (a starter's face: no own sign-in, «Купить»
+explains the way). Then 881's summaries and close.
 
 **Tonight's lessons (keep):** a scratchpad CLAUDE.md is never loaded by Claude Code (deliver the soul and the instruction in the prompt —
 `scratchpad/879-mkprompt.py`, `879-run.sh`); a law is its own bold line with a trigger (the folded one failed on Sonnet); read the
