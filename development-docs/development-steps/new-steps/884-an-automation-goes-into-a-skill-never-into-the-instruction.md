@@ -24,3 +24,11 @@ Questions for the research: where a made automation is registered so an agent fi
 loads (a skill folder, a command list like `lib/agent-kit/commands.json`, `npm run` scripts found by a search); a hard line in both
 instructions; how the core, the templates and every element follow it; a guard that refuses instruction growth by an agent; the price
 in tokens measured before and after.
+
+**Roma 2601 (12:06 UTC) — aifa.dev's agent's answer, forwarded (data):** it moved its record out of the instruction into a skill
+`reset-test-purchase` (commit 924c5d5 on that server: how to find the node and the starter, list the orders, put the person's window,
+check no tails are left; triggers «сбрось / удали тестовую покупку», «тестим заново», «already-ordered»); «раздел 11 снова как был при
+рождении»; it deleted the duplicate from its permanent memory, keeping one lesson («после того как ставлю окно, сразу проверяю, что
+оно открыто»); its prebuild passed, the skill registered in its group, the instruction's seal intact. To ask in the research: which
+instruction has a «section 11» there (the server's main agent's own block?), and whether a skill a server's agent writes survives the
+system-part restore and the next update.
