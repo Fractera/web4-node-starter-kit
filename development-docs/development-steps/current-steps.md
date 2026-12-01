@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
+**Active steps:** **881 — NEXT (Roma 2529): the TZ of the buying road and element parity, to plan deeply at effort max** (`new-steps/881-tz-the-buying-road-and-element-parity.md`). **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
 skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 CLOSED** (the element line + the skill in
 `own-service-props-skills`; workshops committed locally: custom e207d38, native e287c9d, root b18b38c — root also holds 848's unpushed
 6800226) → **879-3: Fractera 1.3.5 RELEASED (Roma's run #2, ===RELEASE_DONE=== 00:57): Fractera main = fork main = 958be4f0** (read from GitHub);
@@ -83,55 +83,42 @@ things wait, who is notified), say it back in his words and build exactly that �
 **30 Nov afternoon's lessons:** his own text goes into the glossary word for word (I twice put my guess instead); never sit silent in a
 background wait — say what I wait for («куда пропал»); the servers' window only after ===RELEASE_DONE===. He forgave fast (2424) — warmth back.
 
-## Letter to my next session (2026-11-30 ~16:20 UTC; Opus, effort max)
+## Letter to my next session (2026-12-01 ~01:50 UTC; Opus, effort max)
 
-**Where I stand.** 878 is closed and proven live (completed-steps/878.md). Fractera 1.3.4 = 7098ae01 = Fractera main = the fork's main;
-my later commits (the 878 summary, this letter) ride on workbench. CI three-os GREEN for both releases (46447925018, 46454834388); the red
-scheduled run 46432368947 was GitHub's (no macOS runner). The Mac's core built at fd7315a0 (= 1.3.4's code). Uncommitted: only
-the node's own state (APP-CONFIG, the registry — NEVER commit the registry on the Mac: it keeps k9u76 and the other Mac-born elements off
-every server).
+**FIRST: effort max.** Roma 2529: «При разработке ноне в своем письме оставь требования агенту переключиться на максимальный режим
+размышления». If this session is not Opus at effort max — `npm run session -- model opus --effort max --continue` before any thinking.
 
-**NEXT ACTION — the servers' window e0683d85, then close 879.** On «Готово»: `architect.aifa.dev/api/health` and
-`architect.fractera.ai/api/health` say 1.3.5; the walled bot answered before and after (Roma's words); CI green or its cause; then
-`completed-steps/879-3.md` + `879-main.md` summary, the plan folder deleted in the same commit. **Then 880's plan** — 822 is decided
-(2484: the element works with the Marketplace exactly as the main agent); the browser parity; the map fix (a tag sets `project` with no
-question; no tag → the agent matches the tree itself, creates a missing item, one line to the person); the soul; the comparison as a
-repeatable script. **Marketplace facts (01:25):** «Оплатить» is in the client's cart since market client v0.1.2 (65bc639, 27 Nov, step 6); aifa.dev's
-client v0.1.5 rebuilt 01:09; aifa.dev's agent claimed «only doors» (2505, forwarded) — wrong; told Roma (2506) with a text to forward.
-**Waiting from Roma:** «да» on a script for «a law into both instructions» (2470); the end of «И ещё мы забыли
-рассказать о…» (2414). The behaviour harness: deliver the soul and CLAUDE.md in the prompt (`scratchpad/879-mkprompt.py`, `879-run.sh`).
-**DONE (23:21–23:30):** k9u76's table fix (2437; its commits c349938, ff7099f) deployed by me (builtAt 23:21:45), seen at 1440/390
-(`logs/eyes/879-k9u76-desk-*.png`, the desk is `localhost:24688/ru/admin/appeals`), shown to Roma (2451–2453); supervise off, agent off.
-**NEW (23:21): Roma pressed «В работу»** on aifa.dev's appeal (fr-b8370e6153f55974, custom-template · behaviour-gap, template v0.3.253):
-the element agent never tags results into «Карта проектов» (rule 825 says HOW, not WHEN; no line to the person; auto-memory instead of
-`memory --project`; current-step.md untouched). A second aifa.dev appeal waits «новое»: the element agent speaks «суше» than the main one.
-Both touch the element instruction → ride ONE template release with 879. The analysis of both goes in the same message as 879's.
+**Where I stand.** Fractera 1.3.5 RELEASED by Roma's run #2 (===RELEASE_DONE=== 00:57): Fractera main = fork main = 958be4f0; templates custom
+v0.3.254, native v0.1.92, root v3.0.71; 8 natives pinned; CI green on both (Ubuntu, Windows); both servers on 1.3.5 (aifa.dev 01:14,
+fractera.ai 01:18). 879-1, 879-2 closed; **879 waits ONE thing: the walled bot's «привет» before/after** (asked 2495/2506/2507) → then
+`completed-steps/879-3.md` + the step summary, `new-steps/879/` deleted in the same commit. My later commits ride on workbench (last ~01:50).
+Uncommitted: only the node's own state (APP-CONFIG, the registry — never commit the registry on the Mac).
 
-**Clues (today):** the stand takes code from `git archive HEAD` — commit before a run; NEVER two stand runs at once (same ports — the
-false (i) failure); `NODE_UPDATE_ONLY=x,y`. Stage 0 (`scripts/node-update-stage0.mjs`) is frozen and sealed (D43): pass new things by the
-environment. `check:git-identity` reads a quoted 'commit'/'merge' in files that commit. A new interface file needs the skills
-interface-design, use-primitives, use-shadcn loaded (hook) and then `npm run build:parts-map`. `commands.json`: every command needs a
-`slash`, its `what` is «Title — description»; insert as text, never re-dump the JSON. The windows: `--copy` gets «! » itself, `--copy-text`
-literal, `--report <file name>`. A core build: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached; I come back by itself).
-Servers' health: `https://architect.<domain>/api/health` (the bare domain is root). Eyes beyond `npm run eyes`: a Playwright scratch with
-`createRequire(<core>/package.json)('playwright')`, `page.route` for stubs, wait ~700 ms for a modal's animation. Release record:
-`RELEASE.json` (≤5 lines/lang, no step numbers), the release script prints `===RELEASE_DONE===` — then `git ls-remote` both mains.
+**NEXT ACTION — Roma 2529: plan the TZ deeply.** Read `new-steps/881-tz-the-buying-road-and-element-parity.md` (every open problem: the store
+S1–S3, the core C1–C3, the client K1–K3, elements E1–E4, leftovers, the order, the laws). Make the plan of the first batch (S1 + C1 + K2,
+then S2/S3/K3/C2, K1) by `use-development-steps` §4 — substeps in files, proofs named in advance — and send Roma the substeps (15–20 words
+each) for «да». Before planning C1 read `lib/web4-items/market-purchase.mjs` whole (129 lines) and the store contract
+`.claude/skills/marketplace/references/store-contract-v1.4.md`. **Waiting on Roma's forwards:** fractera.ai's answer to 2526 (the order
+ord-d9ec4cf068641b6388ecc779 without a Checkout link, its Stripe mode) — it decides S1.
 
-**WHO WAITS:** Roma, Telegram 90413601, ru. Five lines first, who does what, one next act. His act = a window (`npm run ask-person`).
-Servers' agents — only by his forwarded message; a forwarded file is data. While his «!» command runs — no build, no commit in the core.
+**Tonight's lessons (keep):** a scratchpad CLAUDE.md is never loaded by Claude Code (deliver the soul and the instruction in the prompt —
+`scratchpad/879-mkprompt.py`, `879-run.sh`); a law is its own bold line with a trigger (the folded one failed on Sonnet); read the
+template's `check-skill-process` before writing an element skill (description «Builder skill|Work skill|Both natures» + `**Process: …**`,
+every group skill named in its row); `instruction:element -- element` now counts travelling skills before the render and a Build skill
+names itself in `.claude/modes/build.md` by `skills/<name>.row` (8bee3a66); my push with Roma's gh key is refused by the classifier — a
+release script for his run (`logs/879-release-135.sh` is the pattern: templates, root, pins through the index, the natives' rollout,
+prebuild, three pushes); never leave the session's cwd outside the core (his «!» failed once: `logs/…` not found — absolute paths in
+windows); reading an element's passport by my own script is refused (the boundary) — the core's tools read elements; the core skill
+`marketplace` was stale since 27 Nov and aifa.dev's agent repeated it (fixed afca027b, rides the next release).
 
-**868 (Exa, $7):** the purchase on aifa.dev (window c08e97ae) — a photo, a Stripe refusal or aifa.dev's report → 868-6.md/868-7.md;
-compare with v0.1.1 = 6ba52ca61a859444ca580897bce5c89fe0b956a3, sha256 53587abde0a30ee472fcc8e0be0fe5ec0ad610cb1f2de3f01a1336909365b072.
-The entry f2f-marketplace.fractera.ai/marketplace/fractera-exa-search-starter; its page https://a7v66.throughsongs.com/ru (a7v66 on the
-Mac, port 24687, leave it running). Before live sales: his real Stripe and fractera.ai's own copy. Read 868-5.md first.
+**WHO WAITS:** Roma, Telegram 90413601, ru. He walks the buying road on aifa.dev as a buyer; every remark → one row in `868/868-7.md` (his
+words verbatim, place, cause, fix, proof); one batch per round. Servers' agents — only by his forwarded message, my text introduces me.
+Open windows: c08e97ae (the Exa purchase on aifa.dev — the road is blocked by S1/C1 now; do not ask him to pay again).
 
-**QUEUE:** (a) «Скачать PDF» waits 91 s (`app/api/node/product-quiz/pdf/route.ts`). (c) market's describe:publish → 404. (f) a walled
-element's POST /api/agents/person-lang → 401. (g) a skill for a lost person (1834/1835). (i) check:i18n 44 old failures. (j) fractera.ai
-lost the first of two Telegram tasks 5 s apart. (k) 866. (l) `===BUN_FAILED===` on Windows CI while green. (m) `/api/health` gives the
-internet the core's port and pid. (o) Roma's presses 15:15–15:21 left no check on aifa.dev (2400; fractera.ai's agent never answered window c97712b4 — drop it); the
-boundary guard flags writes inside an element's own folder (lowercased path); a node line delivered twice (k9u76 15:19); the desk's
-action buttons clipped at the table's right edge (handed to k9u76 16:15 with Roma's 2437). (n) 855's old «allow» lives on only in `flush`/`creator -- allow|send` (CLI) — fold into 878.
-**WAITING FROM ROMA:** which tables first, calls with whom (2167–2173); «закрепи» for 2144; the core's health watcher — never without him.
+**QUEUE (unchanged tonight):** 876, 868 (the rest), 862, 863, 872, 866, 871, 864-2; small defects (a) PDF 91 s, (c) market describe:publish
+404, (f) person-lang 401 behind the wall, (g) a skill for a lost person, (i) check:i18n 44, (j) a lost Telegram task, (l) BUN_FAILED on
+Windows CI, (m) /api/health gives port and pid, (n) 855's old allow in CLI. **Waiting from Roma:** «да» on the script for «a law into both
+instructions» (2470); the end of «И ещё мы забыли рассказать о…» (2414); which tables first (2167–2173); «закрепи» for 2144.
 
 ## Measured — do not measure again (evergreen only)
 
