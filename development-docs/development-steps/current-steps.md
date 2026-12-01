@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **881 — GO (Roma 2534 «Да», 01:56 UTC)**, plan `new-steps/881/`: 881-1 the standard v1.5 written + the core skill (9aaf3d76), the letter to the store sent to Roma for forwarding (Telegram 2535/2536) — waits the store's answer; 881-2 built + stub-proven (9b4ab2f2); 881-3 built + stub-proven (4c1f856d); 881-4 handed to the Mac's market agent (`logs/881-4-market-task.txt`, ~03:00 UTC); 881-5 the release after all four. **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
+**Active steps:** **881 — GO** (Roma 2534 «Да» 01:56; 881-6 added, Roma 2557 «Мой ответ да» 08:35), plan `new-steps/881/`: 881-1 the store took v1.5 (live: the stuck order replaced, Roma's $7 TEST paid, archive sha256 equal — 2549–2552), v1.5.1 letter (returnUrl, real success/cancel pages, the store's journal) sent 2556 — Roma forwards; 881-2 (9b4ab2f2), 881-3 (4c1f856d, 536ca18d), 881-6 core (9a7132c0) built + stub-proven, NOT in the Mac's core build; 881-4 client by the market agent: 0c46907 + 274ee2c (K1–K5), K6 handed ~09:25; 881-5 the release after all. **882** — Roma's TZ «Telegram notifications become interactive flows» (2548), recorded, not planned. **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
 skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 CLOSED** (the element line + the skill in
 `own-service-props-skills`; workshops committed locally: custom e207d38, native e287c9d, root b18b38c — root also holds 848's unpushed
 6800226) → **879-3: Fractera 1.3.5 RELEASED (Roma's run #2, ===RELEASE_DONE=== 00:57): Fractera main = fork main = 958be4f0** (read from GitHub);
@@ -94,16 +94,15 @@ fractera.ai 01:18). 879-1, 879-2 closed; **879 waits ONE thing: the walled bot's
 `completed-steps/879-3.md` + the step summary, `new-steps/879/` deleted in the same commit. My later commits ride on workbench (last ~01:50).
 Uncommitted: only the node's own state (APP-CONFIG, the registry — never commit the registry on the Mac).
 
-**NEXT ACTION — 881 (Roma 2534 «Да»).** Done tonight: 881-1 docs (9aaf3d76: `store-contract-v1.5.md`, the skill's §3.2 page line,
-§5, §8), the letter `logs/881-letter-to-the-store.md` sent (2535/2536); 881-2 (9b4ab2f2) and 881-3 (4c1f856d) built and proven on the
-stub (`market-purchase.test.mjs` 30 ok, the old module fails 14 — the negative control; `market-done.test.mjs` 9 ok; tsc clean), all
-pushed to `workbench`, **NOT built into the Mac's core.** 881-4 — the market agent has the task (K1 badge, K2 `say`/`panel`, K3 the
-author's page in a frame); it answers by reply-core. **The build decision (skill before-a-build): LATER** — one Mac core build when the
-store's v1.5 answers (a Checkout link is needed for the live proofs) and the market agent is done; ask Roma before it (memory
-ask-before-core-build). Then the live proofs of 881-2/3/4 on the Mac (the window in the panel and Telegram, «Готово» → «Оплата ещё не
-пришла», eyes), the summaries, then `logs/881-release.sh` for Roma (core 1.3.6 + client v0.1.6). **Waiting on Roma's forwards:** the
-store's answer (S1's cause, the points of v1.5 taken, the five proofs). Measured: Stripe expire works on `open` sessions, a session lives
-30 min–24 h (docs.stripe.com, 2026-12-01); a7v66.throughsongs.com sends no X-Frame-Options/CSP (an iframe works).
+**NEXT ACTION — 881.** Wait for the market agent's K6 (reply-core) and the store's v1.5.1 answer (Roma's forward). Then ask Roma for ONE
+Mac core build (memory ask-before-core-build; full prebuild first, RC read), deploy the market element (POST /api/node/deploy {ids:
+["market"]}) after the core, then the live proofs: curl `/api/node/market/check?t=bad` through the gate → 410 page (memory
+gate-sees-redirected-path), the core purchase door with the node key (the Exa starter is already BOUGHT by aifa.dev, not by the Mac — the
+Mac can buy it in TEST) → the window in the panel (eyes) and in the main bot with two buttons, «Готово» before paying → «Оплата ещё не
+пришла»; the client's eyes 1440/390. Then `logs/881-release.sh` for Roma (core 1.3.6 + the client's tag v0.1.6 from
+WEB4-ITEMS/core/market HEAD, pattern `logs/release-market-v0.1.2.sh` + `logs/879-release-135.sh`), the servers' window after
+===RELEASE_DONE=== with the walled bot gate, round 1–2 cases again on aifa.dev. Unknown: whether the Exa install on aifa.dev finished
+(only its agent can say). Round 2's evidence: `data/services/build/channel/telegram/inbox/1796113752316-…md` and `…1796113807999-…md`.
 
 **Tonight's lessons (keep):** a scratchpad CLAUDE.md is never loaded by Claude Code (deliver the soul and the instruction in the prompt —
 `scratchpad/879-mkprompt.py`, `879-run.sh`); a law is its own bold line with a trigger (the folded one failed on Sonnet); read the
