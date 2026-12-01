@@ -1,4 +1,4 @@
-# The Fractera store standard, v1.5 — a priced order is always payable, an unpaid one never blocks, `page` is the author's (2026-12-01)
+# The Fractera store standard, v1.5 — a priced order is always payable, an unpaid one never stands in the way, `page` is the author's (2026-12-01)
 
 v1 + v1.1 + v1.2 + v1.3 + v1.4 stand except where this file says otherwise. Written by the creator after round 1 of the buying test on
 aifa.dev (core step 868-7, remarks 2–4; plan 881, Roma's «Да» 2534): the order `ord-d9ec4cf068641b6388ecc779` ($7, Exa v0.1.1, 01:31:36Z)
@@ -12,14 +12,14 @@ again. The field names stay those of v1.2 (`cart`, `items`, `paid`, `paidBy`).
   the store's words, never a key. No order is kept for it.
 - A free cart: as v1.2 (paid at once, `checkoutUrl` absent or null).
 
-## 2. An unpaid order never blocks
+## 2. An unpaid order never stands in the way
 - A cart that meets an OPEN (unpaid) order of the same node: the store expires that order's Checkout Session (Stripe: `POST
   /v1/checkout/sessions/{id}/expire` — «A Checkout Session can be expired when it is in one of these statuses: open»), marks the order
   `replaced`, and answers a NEW order for the whole new cart with **`replaces: "<old order>"`**.
 - The expire call fails because the session is already `complete` → the old order is paid: mark it paid and treat its starters as bought
   (the next point). The store's webhook may not have arrived yet — read the session on your side, never trust a redirect.
 - **409 `already-ordered` only for a PAID starter** (R-05): `items: [{ slug, order, paid: true }]`. An unpaid order is never a reason for 409.
-- Sessions live 30 min – 24 h (Stripe's default 24 h); an order whose session expired by itself is `expired` and blocks nothing.
+- Sessions live 30 min – 24 h (Stripe's default 24 h); an order whose session expired by itself is `expired` and holds nothing back.
 
 ## 3. Order status (§3)
 `200 { v: 2, order, paid, paidBy, at, element, total, items, status: "open" | "paid" | "replaced" | "expired", checkoutUrl?, expiresAt?,

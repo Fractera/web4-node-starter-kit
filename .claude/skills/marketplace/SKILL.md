@@ -85,7 +85,7 @@ proposal, accepted 2026-11-27); `references/store-contract-v1.2.md` — the free
 `items`, `paid`, `already-ordered`, the archive by `slug`) and the new list of a node's orders; `references/store-contract-v1.3.md` — moderation in five statuses waiting for Roma;
 `references/store-contract-v1.4.md` — private starter repositories read through Fractera's GitHub App (manifest flow, one-hour
 installation tokens; authors install the App instead of handing over a token); `references/store-contract-v1.5.md` — a priced order
-always comes with a Stripe Checkout link, an unpaid order never blocks (a new purchase replaces it, `replaces`; 409 only for a paid
+always comes with a Stripe Checkout link, an unpaid order never stands in the way (a new purchase replaces it, `replaces`; 409 only for a paid
 starter), the order status carries the live link, `page` is the author's on every path, the store's card frames the author's page (step
 881). Every call to the store is made by the core and signed with the node's identity; the store never calls a
 project — the project pulls.
