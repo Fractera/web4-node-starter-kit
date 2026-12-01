@@ -271,7 +271,11 @@ const FIX = mkdtempSync(join(tmpdir(), 'node-key-split-'))
 mkdirSync(join(FIX, 'WEB4-ITEMS-REGISTRY'))
 writeFileSync(join(FIX, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: [
   { id: 'config', kind: 'core', port: 24689 }, { id: 'root', kind: 'user', port: 24690 }, { id: 'shop', kind: 'user', port: 24691 },
+  { id: 'exa', kind: 'user', port: 24692 },
 ] }))
+// 891: a native BORN on the node (a bought starter: kind user, passport elementType native)
+mkdirSync(join(FIX, 'WEB4-ITEMS', 'user', 'exa'), { recursive: true })
+writeFileSync(join(FIX, 'WEB4-ITEMS', 'user', 'exa', 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id: 'exa', elementType: 'native' }))
 const at = { root: FIX, env: ENV }
 t('a custom element gets its own key, a native the node key, an unknown id nothing', () => {
   assert.equal(keyFor('root', at), ROOTKEY)
@@ -391,6 +395,11 @@ t('the core\'s door: an element gets the pair key for a custom neighbour, its ow
   assert.deepEqual(r.body, { ok: true, to: 'shop', port: 24691, key: pairKeyOf('root', SHOPKEY) })
   assert.equal(pairCallerOf(r.body.key, SHOPKEY), 'root', 'shop reads root from it')
   assert.deepEqual(keyToCall({ element: 'root' }, 'config', at).body, { ok: true, to: 'config', port: 24689, key: null })
+})
+t('891: a native born on the node (kind user, passport native) is called with the caller\'s own key, like every native', () => {
+  assert.deepEqual(keyToCall({ element: 'root' }, 'exa', at).body, { ok: true, to: 'exa', port: 24692, key: null })
+  // negative: a custom neighbour still gets the pair key
+  assert.equal(pairCallerOf(keyToCall({ element: 'root' }, 'shop', at).body.key, SHOPKEY), 'root')
 })
 t('the core\'s door: a native gets a custom element\'s own key, and null for a native', () => {
   assert.deepEqual(keyToCall({ node: true }, 'shop', at).body, { ok: true, to: 'shop', port: 24691, key: SHOPKEY })
