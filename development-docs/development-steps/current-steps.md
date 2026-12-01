@@ -84,6 +84,11 @@ search before building the Exa call. Next after Roma's press: the template v0.3.
 **20:25:** zkya7 proposed per-element ownership of the deep memory (its own ELEMENT_KEY space) — passed to Roma; Roma 2784 verbatim:
 «Подожди какие-либо действия выполнять сразу не надо я ещё не принял решение он от моего имени сам решил это написать» — NOTHING on
 the deep memory until his decision.
+**20:30:** a2a send zkya7 → a7v66 401 bad_key: ROOT in the core — keyToCall gave a pair key to a native BORN on the node (kind user,
+passport native); fixed + test (negative: old rule fails), prebuild RC=0, commit, rebuild #4. Then zkya7 repeats the send and agrees
+/api/search. Roma 2789 verbatim: «давай закончим тест с тестированием маркетплейса и показы фиксируем что глубинная память в элементах не
+работает» — RECORDED (not to fix now): an element's `npm run memory -- recall` → 401 no-access; «запомни/напомни» go only through the main
+agent; zkya7's proposal (engine one native element, ownership per element by ELEMENT_KEY) waits Roma's decision (2784).
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
