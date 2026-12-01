@@ -67,6 +67,7 @@ R6 Roma pays $7 with Stripe's test card on aifa.dev and the Exa element is insta
 | 881-3 | the payer's window in Telegram, «Готово» without a model (R4) | core main → `workbench` |
 | 881-4 | K1 + K2 + K3 by the Mac's market agent (R5) | the market element → `Fractera/fractera-market-client-starter` |
 | 881-5 | one release (core 1.3.6 + client v0.1.6), both servers, round 1 again (R6) | Roma's runs; aifa.dev, fractera.ai |
+| 881-6 | round 2 (2549–2552): Stripe from the cart, the way back (`returnUrl`), «Я оплатил — проверить» in Telegram, the install said — WAITS «да» | core + client (K6) + store (S4) |
 881-2 and 881-3 are built against the stub before the store answers; their live proofs wait for 881-1. 881-4 waits for 881-2 (`say`,
 `panel`). 881-5 waits for all four.
 
