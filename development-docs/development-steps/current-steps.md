@@ -100,16 +100,12 @@ build. The market agent: the first task never reached its stuck session → clos
 (the store's own `forget` erases a node's messages/bookmarks — measured, erased 0/0 — never reuse that name); ✅3 ✅7 ✅8 + the letter
 file sent (2630/2631), Roma forwards it; the Mac's expired OpenAI key told. Next: the market agent's report → ask Roma for ONE core build
 → deploy market → eyes (badge, «Перейти в Купленные», AI search: no header list, key line) → ✅1 ✅2 ✅4–6 → release 1.3.8 (item 9).
-Prebuild on 2f1c77fa: PREBUILD_RC=0, the tree clean. **Roma 2633 (13:41): «Да собирай не вопрос».** The market agent DONE 13:41 (report:
-888-1 HEAD 1059e5c — K7 e95f165 badge 56×56 at right 16/bottom 64 on 1440 and 390, no ping; K8 123ce7d «Перейти в Купленные», negative
-no button; K9 4db7657 «Купленные» asks GET install each show, none+removed → «Не установлен», «Установить ещё раз»; its eyes in a sandbox;
-unchecked: the live «Установить ещё раз» press); agent closed; reported to Roma 2634. **The core build started ~13:50 detached
-(`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, log `logs/core-build.log`).** AFTER IT: `npm run serve:status`; deploy market
-(POST /api/node/deploy {ids:["market"]}), eyes on its cart badge (--measure) and «Купленные» — check the line «Его элемент <id> удалён»
-does not show a raw id (if it does: one micro-task to the market agent before the tag); run scratchpad `ai-search-proof.mjs` (3 runs:
-«веб search» → no header list, only Exa, the bad-key line; «данные» → data; no-key mocked → the window opens, the key line); then ✅1 ✅2
-✅4–6 to Roma; then RELEASE.json 1.3.8 + `logs/888-release-138.sh` from `logs/881-release-136.sh` (TAG v0.1.7 on 1059e5c, pin
-v0.1.6→v0.1.7), its --check, Roma's run, the aifa.dev window (item 9).
+Core built 13:45 (e857bc20); market deployed on 1059e5c, then 2e4cebf (K10: «Его элемент удалён», no id). Eyes proof of the AI search
+(scratchpad ai-search-proof.mjs): no header name call, «веб search» → Exa only, «данные» → Data, no-key → window + key line; ✅4–6 sent
+2637. ✅1–2 rest on the agent's sandbox eyes (my eyes cannot fill a cart). RELEASE.json 1.3.8 97a62213; `logs/888-release-138.sh --check`
+OK (client 2e4cebf → v0.1.7). Window 2de50c7f put for Roma's release run. Then: the aifa.dev update window (servers' window only after
+===RELEASE_DONE===), builtAt of core and market there, Roma's round 2 on the element side. Open, not in 888: the installed starter's row
+«Элемент <id>» shows an id (agent's note) — needs the element's name from the core; queue for 885/886. Write 881 + 888 summaries at closing.
 
 **NEXT ACTION, in this order:**
 1. Items 1–2 to the market agent at once (`npm run task -- market "Build process: core step 888-1 …" --lang ru`): the badge copies the
