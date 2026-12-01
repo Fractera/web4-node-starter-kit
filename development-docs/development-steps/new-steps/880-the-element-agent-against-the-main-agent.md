@@ -1,6 +1,7 @@
 # 880 — the element agent against the main agent: a research group (Roma, 2026-11-30 23:27; to plan after his answer on 822)
 
-State: INTAKE — his words verbatim below; my comparison sent (Telegram 2458–2459); one question waits (law 822, the marketplace).
+State: INTAKE — his words verbatim below; law 822 decided by 2484 (the element works with the Marketplace exactly as the main agent);
+the browser parity added (2484). Plan after 879 closes.
 
 ## Where it came from
 
@@ -33,6 +34,22 @@ State: INTAKE — his words verbatim below; my comparison sent (Telegram 2458–
   В сухом остатке получается что приложение созданы для работы с главным агентом работа с элементами представляется сухой и скучный.
   Это целая группа исследований которая должна пройти с последующим тестированием и сравнительным анализом как отрабатывать главный
   агент и как отрабатывает агент элемента. Я пожалуй думаю что именно об этом должен размышлять главное агент строитель»
+
+## Roma's words after the comparison (Telegram, verbatim)
+
+- 2484 (2026-12-01 00:42 UTC), verbatim: «Сразу хочу уточнить когда мы говорим про маркетплейсе что у элемента нету полного понимания что
+  такое Marketplace и нет полного понимания как работать с режимом управления браузера. Сегодня на элементе я попросил узнать что-нибудь
+  про веб поиск категорически никакую информацию элемент не смог найти даже с моей помощью. Похоже проблемы была когда я просил элементы
+  управлять браузером он и со всех сил говорил что это невозможно и что он будет использовать только какой-то свой встроенный
+  просмотрщик браузера вместо расширения хром. Мы с тобой позже повторим другие навыки сейчас хочу быть уверены в том что элементы сможет
+  работать с маркетплейса ровно точно также как и сам главный агент аналогично с управлением браузером зафиксируем эти проблемы в рамках
+  этого же задания»
+- Read as his answer on law 822 (2459): the element works with the Marketplace exactly as the main agent does. Two more items of 880:
+  (a) Marketplace parity; (b) browser parity — the element refused the Chrome extension and used «its own built-in viewer» (likely
+  `npm run eyes`); the element also found nothing about web search, even with his help.
+- My answer 2485: recorded in 880; 822 changes so — the element searches and chooses like the main agent, the node's signature and the
+  install stay in the core, the person pays in their window; the browser — two hypotheses to test (no Chrome tools in the element's
+  session; the instruction steers it to `eyes`), proven by the same tasks run through the main agent and an element agent.
 
 ## My comparison (sent 2458–2459): of four problems two reached me
 

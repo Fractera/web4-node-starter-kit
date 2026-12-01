@@ -10,12 +10,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active steps:** **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
 skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 CLOSED** (the element line + the skill in
 `own-service-props-skills`; workshops committed locally: custom e207d38, native e287c9d, root b18b38c — root also holds 848's unpushed
-6800226) → **879-3 RUNNING — Roma's run #1 (00:32): custom v0.3.254, native v0.1.92, root v3.0.71 ON GITHUB; pins committed locally c6dbea66,
-aa12dc0a, ecd5e4c5 (not pushed); STOPPED at the natives' rollout dry run: auth's check-skill-process — repeated-work-to-scripts left out
-of its group row (the generator counted skills before writing them) and use-marketplace missing in auth's build-skills row (862-6's
-tail). Fixed in build.mjs (travelling skills counted before the render; `skills/<name>.row` names a Build skill in `.claude/modes/build.md`);
-ALSO += .claude/modes/build.md; my own dry pass: 8 natives generated, verify-elements OK, rollout --dry OK. NEXT: Roma's run #2 of the
-same command (published parts skipped) → ===RELEASE_DONE=== → CI → the servers' window. Never the servers' window before it.
+6800226) → **879-3: Fractera 1.3.5 RELEASED (Roma's run #2, ===RELEASE_DONE=== 00:57): Fractera main = fork main = 958be4f0** (read from GitHub);
+templates custom v0.3.254, native v0.1.92, root v3.0.71; 8 natives released and pinned (auth v2.4.50, data v2.2.38, storage v1.1.58,
+embeddings v0.1.37, cache v0.1.51, memory v2.2.58, stripe v1.3.50, market v0.1.5); vectors, config, graph left alone (ahead of pins).
+CI three-os running: Fractera 46549442972, fork 46549449595. **Servers' window e0683d85 (01:0x)**: «привет» to a walled bot on aifa.dev
+before and after, «Проверить снова» → «Обновить сборку ядра» on both. Then: health release 1.3.5 on both, the law line on a server, the
+879-3 summary, the step closed (plan deleted in the same commit). Born elements (cck60, fc4vk, a7v66, k9u76) did not take it — `offer`
+only on Roma's word (an agent session each). Proposed to Roma (2477): measure the law after a week by a model-free count.
 main agent, a research group** — his voice message verbatim, my comparison, the question on law 822: `new-steps/880-the-element-agent-against-the-main-agent.md`.
 878 CLOSED (`completed-steps/878.md`). 876 — planned and accepted (2285): a starter's type, «Что нужно для работы», updates of bought
 starters (`new-steps/876/876-main.md`). 868 — the Exa purchase on aifa.dev (window c08e97ae). 863, 871, 872, 866, 864-2, 862 — open.
@@ -89,12 +90,13 @@ scheduled run 46432368947 was GitHub's (no macOS runner). The Mac's core built a
 the node's own state (APP-CONFIG, the registry — NEVER commit the registry on the Mac: it keeps k9u76 and the other Mac-born elements off
 every server).
 
-**NEXT ACTION — 879-2** (`new-steps/879/879-2.md`). The behaviour harness (879-1): a scratchpad CLAUDE.md is never loaded by Claude
-Code — deliver the soul and the instruction in the prompt (`scratchpad/879-mkprompt.py`, `879-run.sh`; for an element — its CLAUDE.md, no
-soul hook unless it has one). **Waiting from Roma:** law 822 (2459): the element searches and chooses in the Marketplace through a core door and proposes to its person,
-the person pays in their window, the core installs for every brother → then 880's plan (the comparison as a repeatable script; the map
-fix — a tag sets `project` with no question, no tag → the agent matches the tree itself, creates a missing item, one line to the person —
-riding 879's template release; the soul; the marketplace). Still to ask him, later: the end of «И ещё мы забыли рассказать о…» (2414).
+**NEXT ACTION — the servers' window e0683d85, then close 879.** On «Готово»: `architect.aifa.dev/api/health` and
+`architect.fractera.ai/api/health` say 1.3.5; the walled bot answered before and after (Roma's words); CI green or its cause; then
+`completed-steps/879-3.md` + `879-main.md` summary, the plan folder deleted in the same commit. **Then 880's plan** — 822 is decided
+(2484: the element works with the Marketplace exactly as the main agent); the browser parity; the map fix (a tag sets `project` with no
+question; no tag → the agent matches the tree itself, creates a missing item, one line to the person); the soul; the comparison as a
+repeatable script. **Waiting from Roma:** «да» on a script for «a law into both instructions» (2470); the end of «И ещё мы забыли
+рассказать о…» (2414). The behaviour harness: deliver the soul and CLAUDE.md in the prompt (`scratchpad/879-mkprompt.py`, `879-run.sh`).
 **DONE (23:21–23:30):** k9u76's table fix (2437; its commits c349938, ff7099f) deployed by me (builtAt 23:21:45), seen at 1440/390
 (`logs/eyes/879-k9u76-desk-*.png`, the desk is `localhost:24688/ru/admin/appeals`), shown to Roma (2451–2453); supervise off, agent off.
 **NEW (23:21): Roma pressed «В работу»** on aifa.dev's appeal (fr-b8370e6153f55974, custom-template · behaviour-gap, template v0.3.253):
