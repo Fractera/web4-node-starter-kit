@@ -66,3 +66,18 @@ No keys or personal data in this file.
   order and the node's first 8 characters (no keys, no payer's data).
 - The Checkout page shows the consent to immediate delivery and no refund with a terms URL — check it on a TEST session and say what the
   payer sees.
+
+## 9. v1.5.2 — a TEST order is reset by its own node (2026-12-01, round 2 on aifa.dev R2-6; core step 888-4)
+- A new signed door **`POST /api/marketplace/reset-test-order`**, `{ order }` in the signed body (the envelope of every signed door). The
+  store's `forget` stays what it is — a node's messages and bookmarks; this is another door.
+- It resets only a **TEST order of the asking node**: its Stripe Checkout Session is a test one (`livemode: false`, `cs_test_…`), or it is
+  a free order made while the store ran on Stripe test keys. Any other order → **403 `live-order`**; another node's or an unknown order →
+  **404** as §3, never saying whose; malformed → 400.
+- A reset removes the order's rows (the order, its items, its delivery records) and its archive copy, so the same node's next purchase of
+  the same starters is a new order, never 409 `already-ordered`. The store's journal keeps one line `reset-test-order` with the order and
+  the node's first 8 characters. Stripe's test payment stays in Stripe's test dashboard; nothing is refunded or touched there.
+- Answer: **200 `{ v: 2, ok: true, order, forgotten: true }`**.
+- The project's side: `npm run market -- reset-test <order>` calls it; on 200 the node records `forgotten`, «Покупки» hide the order and
+  its open payer's window is taken back; a Checkout link the node saw as live (`cs_live_…`) is refused before the store is asked.
+- Proofs the store gives back: (1) a TEST order reset → 200 `forgotten: true`; the same node buys the same starter again → 200, a new
+  order. (2) Negative: a live order → 403, another node's → 404, nothing removed. (3) Negative: `forget` answers as before.

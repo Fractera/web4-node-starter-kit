@@ -8,7 +8,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { installState, journalFile, orderStatus, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
+import { resetTestOrder, installState, journalFile, orderStatus, ordersFile, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
 
 let failures = 0
 const check = (label, ok, extra = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${!ok && extra ? ` — ${extra}` : ''}`) }
@@ -48,6 +48,12 @@ const server = createServer((req, res) => {
       if (b.order === H_OPEN) return json(200, { v: 2, order: H_OPEN, paid: false, status: 'open', checkoutUrl: `${LINK}h`, total: { amount: 7, currency: 'USD' }, items: [{ slug: 'held-open', name: 'Удержанный' }] })
       if (b.order === H_STUCK) return json(200, { v: 2, order: H_STUCK, paid: false, items: [{ slug: 'held-stuck' }] })
       if (b.order === R1) return json(200, { v: 2, order: R1, paid: false, status: 'replaced', replacedBy: R2, items: [{ slug: 'priced-two' }] })
+      return json(404, { error: 'unknown-order' })
+    }
+    if (req.url === '/api/marketplace/reset-test-order') {
+      state.calls.forget = (state.calls.forget ?? 0) + 1
+      if (b.order === R2) return json(200, { ok: true, order: R2, forgotten: true })
+      if (b.order === FREE) return json(403, { error: 'live-order', reason: 'a live order is never forgotten' })
       return json(404, { error: 'unknown-order' })
     }
     json(404, {})
@@ -171,6 +177,20 @@ try {
   check('888-2: the log says installed, the element is gone → «none», removed named', st.state === 'none' && st.removed === 'k9gone', JSON.stringify(st))
   st = installState(root, HAD, 'x')
   check('888-2: «already installed here» of a gone element → «none» too', st.state === 'none' && st.removed === 'k9gone', JSON.stringify(st))
+
+  // 888-4 (R2-6): a TEST order is forgotten by the store's signed door; a live one is refused — by the store, and here when its link is live
+  const held2 = readOrders(root).find((o) => o.order === R2)
+  let f = await resetTestOrder(root, R2, { base, io })
+  check('888-4: the store forgets a TEST order → ok, recorded forgotten', f.ok && !!readOrders(root).find((o) => o.order === R2)?.forgotten, JSON.stringify(f))
+  check('… its open payer window is taken back (panel and Telegram)', !!held2?.window && windows.find((x) => x.id === held2.window)?.dropped === true && closedTg.includes(`${held2.window}:dropped`))
+  f = await resetTestOrder(root, FREE, { base, io })
+  check('888-4 negative: the store refuses a live order → 403, journaled, the order stays', !f.ok && f.status === 403 && f.reason === 'live-order' && journal().at(-1)?.door === 'reset-test-order' && !readOrders(root).find((o) => o.order === FREE)?.forgotten, JSON.stringify(f))
+  const LIVE = id('3'), forgetAsked = state.calls.forget
+  writeFileSync(ordersFile(root), readFileSync(ordersFile(root), 'utf8') + JSON.stringify({ order: LIVE, at: new Date().toISOString(), paid: false, checkoutUrl: 'https://checkout.stripe.com/c/pay/cs_live_a' }) + '\n')
+  f = await resetTestOrder(root, LIVE, { base, io })
+  check('888-4 negative: a live Checkout link seen here → refused, the store not asked', !f.ok && f.status === 403 && state.calls.forget === forgetAsked, JSON.stringify(f))
+  f = await resetTestOrder(root, 'nonsense', { base, io })
+  check('888-4 negative: a malformed order → 400', !f.ok && f.status === 400)
 } finally {
   server.close()
   rmSync(root, { recursive: true, force: true })

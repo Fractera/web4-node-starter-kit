@@ -12,7 +12,8 @@ export async function GET(req: NextRequest) {
   const who = marketCaller(req.headers)
   if (who instanceof NextResponse) return who
   const born = (listServices() as unknown as { id: string; born?: { from?: string; order?: string; slug?: string } }[]).filter((s) => s.born?.from === "starter")
-  // 881-2: an unpaid order a later purchase replaced (v1.5 `replaces`) is not a purchase — it never shows in «Покупки»
-  const orders = readOrders(process.cwd()).filter((o) => !o.replacedBy).map((o) => ({ ...o, elements: born.filter((s) => s.born?.order === o.order).map((s) => ({ id: s.id, slug: s.born?.slug })) }))
+  // 881-2: an unpaid order a later purchase replaced (v1.5 `replaces`) is not a purchase — it never shows in «Покупки»; 888-4: nor a TEST
+  // order the store forgot (`npm run market -- reset-test`)
+  const orders = readOrders(process.cwd()).filter((o) => !o.replacedBy && !o.forgotten).map((o) => ({ ...o, elements: born.filter((s) => s.born?.order === o.order).map((s) => ({ id: s.id, slug: s.born?.slug })) }))
   return NextResponse.json({ ok: true, orders }, { headers: NO_STORE })
 }

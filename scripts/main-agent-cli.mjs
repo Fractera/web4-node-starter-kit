@@ -460,6 +460,18 @@ if (cmd === 'market' && has('--for')) {
   process.exit(0)
 }
 
+if (cmd === 'market' && rest[0] === 'reset-test') {
+  // 888-4 (R2-6): a TEST order of this node forgotten by the store's signed door `reset-test-order` (standard v1.5.2 §9) — the next purchase of the same
+  // starters is a new order; a live order is refused. For a re-run of a buying test, never for a person's real purchase.
+  const order = rest[1] && !rest[1].startsWith('--') ? rest[1] : ''
+  if (!order) fail('market reset-test <TEST order id>')
+  const { resetTestOrder } = await import('../lib/web4-items/market-purchase.mjs')
+  const out = await resetTestOrder(ROOT, order)
+  if (!out.ok) fail(`the store did not forget ${order}: ${out.status} ${out.reason}${out.store ? ` — ${out.store}` : ''}${out.status === 404 && out.reason === 'store' ? ' (the store has no such door yet — standard v1.5.2 §9 waits its agent)' : ''}`)
+  console.log(`===MARKET_RESET_OK=== ${order}: the store forgot this TEST order; «Покупки» hide it; the next purchase is a new order`)
+  process.exit(0)
+}
+
 if (cmd === 'market') {
   // 841-2 (the owner, Telegram 984/985): the Fractera marketplace rung — search v1 (`lib/web4-items/fractera-market.mjs`): the summary and
   // links to public pages; a simulation until Fractera's side answers — said so. The rung before Lagrix on the ladder (skill handle-need).
