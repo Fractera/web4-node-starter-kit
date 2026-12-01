@@ -8,6 +8,8 @@ history of this file is git (`git log -p -- development-docs/development-steps/c
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
 **Active steps:** **890 + 891 — BUILD NOW, no more questions (Roma 2723, 16:46: «Все больше не советуйте со мной сразу делай это всё»).**
+**Scope (Roma 2726, 16:48, verbatim):** «распространяем изменения только на рому и после этого из него делаем стартовый шаблон повторяем
+весь цикл исследований никакие другие элементы не надо искать и переделывать» — item 6 below is rewritten by it.
 Plans: `new-steps/890-a-new-element-is-born-ready.md` (intake, his words 2669–2695 verbatim), `new-steps/891/891-main.md` (plan, corrected
 c4fe1899). **888 SHIPPED** as Fractera 1.3.9 (bc33e866; client v0.1.8 86409a0; aifa.dev on 1.3.9 — core built 14:32:44, market 14:29:17,
 read from their /api/health); 1.3.8 (cff1358e) had rolled back on aifa.dev (the client v0.1.7 did not build — its words guard; my miss:
@@ -34,8 +36,8 @@ wrong (2722); a person's own act is a window — the window-guard refuses a chat
 
 ## Letter to my next session (2026-12-01 ~16:50 UTC; written at effort max, for myself)
 
-**First act:** Roma 2719 asked to come back to effort high after the plan → `npm run session -- model opus --effort high --continue`
-(only if this session is not already high). Then build, no questions to Roma (2723); green checks / one summary to him in Telegram.
+**First act — DONE 16:49:** switched to opus effort high (Roma 2719) with `--continue`; the restarted session does NOT switch again.
+Build now from item 1 below, no questions to Roma (2723); green checks / one summary to him in Telegram.
 
 **The test bench:** custom element «Рома» = zkya7 (born 15:21 from custom v0.3.254 as is, part of the project; site
 https://zkya7.throughsongs.com; bot t.me/zkya7_messenger_h2a_mc47x_bot connected; its talk with Roma = its MAIN session, 22 diary rows).
@@ -45,6 +47,14 @@ Its browser works on the Mac after Roma accepted «Understand the risks» (apple
 (core 85091600, ace10517) = the same file in the custom workshop `act-for-the-person/references/` (c7ad846); custom release v0.3.255
 --dry GREEN, the real push refused `===TEMPLATE_NO_RIGHT===` (403) → template pushes go ONLY through Roma's script (pattern
 `logs/879-release-135.sh`: templates release + pins + core prebuild + workbench → Fractera main → fork main).
+
+**Progress 2026-12-01 ~17:40 (high):** items 1–5 WRITTEN. Core: 761f4e24 (soul voice sealed, worker diary hooks, `instruction:element
+-- templates --only <name>`); uncommitted: newborn step 1 substep 0 «Readiness» (main-agent-cli.mjs), `lib/agent-kit/memory/interests.cjs`
++ `interests-sets.json` + `scripts/interests.mjs` (+ `.test.mjs` in prebuild) + recall hook line + door `app/api/node/interests` + skill
+`proactivity` (core + travelling `lib/instructions/element/skills/own-service-props-skills/proactivity`) + know-the-architect. Custom
+workshop (uncommitted): voice/WHEN in work.md, build.md records-committed, CLAUDE.md regenerated, `scripts/interests.mjs`, know-the-owner.
+Threshold MEASURED (do not redo): 0.48 — check 20/20 hits, 1/20 false; proof 16/20, 1/20 false (below the planned 18: brand, a place,
+indirect wishes — say it to Roma). Next: workshop prebuild → commit; core prebuild → commit; then item 6.
 
 **Build, in this order (one release at the end):**
 1. **One voice** (891-1a; Roma 2714 «про душу согласен», 2721–2722): the main agent's CLAUDE.md §1 «How you speak» has no counterpart for
@@ -66,11 +76,14 @@ Its browser works on the Mac after Roma accepted «Understand the risks» (apple
    reusing the message's ONE vector, its own threshold measured on a check set (20 paraphrases of 5 interests + 20 unrelated; proof on a
    second set: hits ≥18/20, false ≤1/20), cooldown 3 days, one line «⟦интерес: <key> — вы говорили <date>⟧»; skill «проактивность» (one
    text, core + template like the browser one): one warm footnote at the end, the date, never a sale, «не напоминай про X» erases.
-6. **Release** (891-5): every guard (core prebuild; each workshop's WHOLE prebuild after its last edit, `git add` first — guards read the
-   index; the template's check-skill-process refuses a core skill's name in a template file); Roma's script `logs/890-release-1310.sh`
-   (custom/native/root templates + pins + RELEASE.json 1.3.10 + Fractera main), its `--check` green before the window; the aifa.dev
-   window; `npm run template -- offer custom zkya7` (born elements are never rolled into) → its agent merges → `taken` → deploy → live
-   proof on zkya7 (the 891 proofs) → one summary to Roma.
+6. **Only Рома, then the starter from him** (Roma 2726): every guard (core prebuild; the custom workshop's WHOLE prebuild after its last
+   edit, `git add` first — guards read the index; check-skill-process refuses a core skill's name in a template file). The core's part —
+   one rebuild of THIS node (skill `before-a-build`). The template's part — CUSTOM workshop only (native/root workshops: do not commit what
+   `instruction:element` writes there) and it reaches ONLY zkya7: `template offer` fetches a GitHub tag (`pin.repo`) and my template push
+   gets 403 → Roma's script tags the custom template ONLY (no RELEASE.json, no Fractera main, no aifa.dev, no rollout), then
+   `npm run template -- offer custom zkya7` → its merge → `taken` → deploy → live proof on zkya7 (the 891 proofs). Then that proven state is
+   the starter: a NEW element is born from it and the whole research cycle repeats (the 890 born-ready proof). No other element (root,
+   natives, other customs) is looked for or redone; Fractera's release and the servers — after the cycle. One summary to Roma.
 
 **Facts:** `claude auth status` → `email` (the agent's own Claude account; on a server each element its own); recall by meaning MIN_SCORE
 0.4 (expected 0.451–0.692, unrelated ≤0.348), 0.12–0.19 s per message; working-process laws file = `.claude/modes/work.md` (32 lines);

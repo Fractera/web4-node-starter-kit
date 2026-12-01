@@ -64,8 +64,9 @@ the last exchange given at a session's start and associations before a message. 
 answer ends with one line confirming what changed.
 - «Запомни …» (any words with that purpose) → the node's deep memory, skill `use-deep-memory` (step 597). When it is about the person or how
   to work with them, it is also a fact here.
-- «Что ты обо мне знаешь» → `npm run memory -- show`, then in plain words: the picture, how much of the diary is kept and since when, and
-  that the search by meaning sends each line to OpenAI for its vector (not used for training by default) and keeps it on this computer.
+- «Что ты обо мне знаешь» → `npm run memory -- show` and `npm run interests -- list`, then in plain words: the picture, the interests with
+  their dates (skill `proactivity`), how much of the diary is kept and since when, and that the search by meaning runs on this computer
+  (the node's own vectors, no key, step 626).
 - «Забудь X» (a fact about the person) → delete its file and its index line.
 - «Забудь, что было <день>» / «забудь вчерашний разговор» → `npm run memory -- forget --day <YYYY-MM-DD>` (the person's day, this
   computer's clock).
