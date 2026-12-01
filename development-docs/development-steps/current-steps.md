@@ -13,7 +13,8 @@ skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `compl
 6800226) → **879-3: Fractera 1.3.5 RELEASED (Roma's run #2, ===RELEASE_DONE=== 00:57): Fractera main = fork main = 958be4f0** (read from GitHub);
 templates custom v0.3.254, native v0.1.92, root v3.0.71; 8 natives released and pinned (auth v2.4.50, data v2.2.38, storage v1.1.58,
 embeddings v0.1.37, cache v0.1.51, memory v2.2.58, stripe v1.3.50, market v0.1.5); vectors, config, graph left alone (ahead of pins).
-CI three-os running: Fractera 46549442972, fork 46549449595. **Servers' window e0683d85 (01:0x)**: «привет» to a walled bot on aifa.dev
+CI three-os running: Fractera 46549442972, fork 46549449595. **Both servers on 1.3.5 (health: aifa.dev 01:14:32 abf91372, fractera.ai
+01:18:03 fc39d53f); the walled bot's «привет» before/after — asked (2495, 2506), no answer yet.** Servers' window e0683d85 (01:0x): «привет» to a walled bot on aifa.dev
 before and after, «Проверить снова» → «Обновить сборку ядра» on both. Then: health release 1.3.5 on both, the law line on a server, the
 879-3 summary, the step closed (plan deleted in the same commit). Born elements (cck60, fc4vk, a7v66, k9u76) did not take it — `offer`
 only on Roma's word (an agent session each). Proposed to Roma (2477): measure the law after a week by a model-free count.
@@ -95,7 +96,9 @@ every server).
 `completed-steps/879-3.md` + `879-main.md` summary, the plan folder deleted in the same commit. **Then 880's plan** — 822 is decided
 (2484: the element works with the Marketplace exactly as the main agent); the browser parity; the map fix (a tag sets `project` with no
 question; no tag → the agent matches the tree itself, creates a missing item, one line to the person); the soul; the comparison as a
-repeatable script. **Waiting from Roma:** «да» on a script for «a law into both instructions» (2470); the end of «И ещё мы забыли
+repeatable script. **Marketplace facts (01:25):** «Оплатить» is in the client's cart since market client v0.1.2 (65bc639, 27 Nov, step 6); aifa.dev's
+client v0.1.5 rebuilt 01:09; aifa.dev's agent claimed «only doors» (2505, forwarded) — wrong; told Roma (2506) with a text to forward.
+**Waiting from Roma:** «да» on a script for «a law into both instructions» (2470); the end of «И ещё мы забыли
 рассказать о…» (2414). The behaviour harness: deliver the soul and CLAUDE.md in the prompt (`scratchpad/879-mkprompt.py`, `879-run.sh`).
 **DONE (23:21–23:30):** k9u76's table fix (2437; its commits c349938, ff7099f) deployed by me (builtAt 23:21:45), seen at 1440/390
 (`logs/eyes/879-k9u76-desk-*.png`, the desk is `localhost:24688/ru/admin/appeals`), shown to Roma (2451–2453); supervise off, agent off.
