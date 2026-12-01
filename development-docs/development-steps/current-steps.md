@@ -100,6 +100,9 @@ build. The market agent: the first task never reached its stuck session → clos
 (the store's own `forget` erases a node's messages/bookmarks — measured, erased 0/0 — never reuse that name); ✅3 ✅7 ✅8 + the letter
 file sent (2630/2631), Roma forwards it; the Mac's expired OpenAI key told. Next: the market agent's report → ask Roma for ONE core build
 → deploy market → eyes (badge, «Перейти в Купленные», AI search: no header list, key line) → ✅1 ✅2 ✅4–6 → release 1.3.8 (item 9).
+Prebuild on 2f1c77fa: PREBUILD_RC=0 (13:4x), the tree clean. Asked Roma for the Mac core build (2632) — wait his word AND the market
+agent's report (conversation cb7563cb), then build. Eyes script ready: scratchpad `ai-search-proof.mjs` (3 runs: «веб search», «данные»,
+no-key mocked); the release script to write from `logs/881-release-136.sh` (TAG v0.1.7, pin v0.1.6→v0.1.7, RELEASE.json 1.3.8 first).
 
 **NEXT ACTION, in this order:**
 1. Items 1–2 to the market agent at once (`npm run task -- market "Build process: core step 888-1 …" --lang ru`): the badge copies the
