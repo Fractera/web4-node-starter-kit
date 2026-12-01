@@ -5,7 +5,7 @@
 // an order nobody can pay is never recorded; a held unpaid order raises the window again, never twice; `replaces` closes the old order and
 // takes its window back; every answer carries `say` and `panel`. A scratch identity and folder; the windows are a stub.
 import { createServer } from 'node:http'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { journalFile, orderStatus, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
@@ -15,7 +15,7 @@ const check = (label, ok, extra = '') => { if (!ok) failures++; console.log(`${o
 const id = (c) => 'ord-' + c.repeat(24)
 const PRICED = id('b'), FREE = id('a'), NOLINK = id('c'), H_OPEN = id('d'), H_STUCK = id('e'), H_PAID = id('f'), R1 = id('1'), R2 = id('2')
 const LINK = 'https://checkout.stripe.com/c/pay/cs_test_a'
-const state = { pricedPaid: false, held: false, link: LINK, replaced: false, calls: { order: 0 } }
+const state = { pricedPaid: false, held: false, link: LINK, replaced: false, calls: { order: 0 }, bodies: [] }
 const priced = (order, extra = {}) => ({ v: 2, order, paid: false, paidBy: 'stripe', total: { amount: 7, currency: 'USD' }, items: [{ slug: 'x', name: 'Платный' }], ...extra })
 const server = createServer((req, res) => {
   let raw = ''
@@ -24,6 +24,7 @@ const server = createServer((req, res) => {
     const b = JSON.parse(raw).body
     const json = (code, o) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)) }
     if (req.url === '/api/marketplace/purchase') {
+      state.bodies.push(b)
       const s = b.cart.map((x) => x.slug)[0]
       if (state.held && s === 'free-one') return json(409, { error: 'already-ordered', items: [{ slug: 'free-one', order: FREE, paid: true }] })
       if (s === 'priced-one') return json(200, { ...priced(PRICED, { checkoutUrl: state.link }), total: { amount: 9, currency: 'USD' }, items: [{ slug: 'priced-one', name: 'Платный' }] })
@@ -55,12 +56,18 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const base = `http://127.0.0.1:${server.address().port}`
 const root = mkdtempSync(join(tmpdir(), 'market-purchase-'))
+// 881-6: this scratch node has a zone and a client element, so `returnUrl` has hosts of its own to be checked against
+mkdirSync(join(root, 'logs'), { recursive: true }); writeFileSync(join(root, 'logs', 'domain.json'), JSON.stringify({ zone: 'shop.test' }))
+mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true }); writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: [{ id: 'market', port: 24697 }] }))
+const installs = []
 const windows = []
 const closedTg = []
 const announced = []
 const io = {
   add: (_root, w) => { const a = { id: `w${windows.length + 1}`, ...w }; windows.push(a); return a },
-  open: () => windows.filter((w) => !w.dropped),
+  open: () => windows.filter((w) => !w.dropped && !w.done),
+  done: (_root, wid) => { const w = windows.find((x) => x.id === wid && !x.dropped && !x.done); if (w) w.done = true; return w ?? null },
+  install: (_root, { order, slug }) => { installs.push(`${order}:${slug}`); return { ok: true, state: 'running' } },
   drop: (_root, wid) => { const w = windows.find((x) => x.id === wid && !x.dropped); if (w) w.dropped = true; return w ?? null },
   closed: async (_root, a, kind) => { closedTg.push(`${a.id}:${kind}`) },
   announce: async (_root, a) => { announced.push(a); return { sent: 1, via: 'build' } },
@@ -88,17 +95,29 @@ try {
 
   r = await buy('priced-one', { lang: 'ru' })
   const w = windows[0]
-  check('a priced cart → awaiting-payer with the payer\'s window', r.ok && r.state === 'awaiting-payer' && r.window === 'w1' && /внизу панели проекта/.test(r.say), JSON.stringify(r))
+  check('a priced cart → awaiting-payer with the payer\'s window, «установится сам», and the Checkout link for the client (881-6)', r.ok && r.state === 'awaiting-payer' && r.window === 'w1' && /внизу панели проекта/.test(r.say) && /установится сам/.test(r.say) && r.checkoutUrl === state.link, JSON.stringify(r))
   check('the window: the Checkout link, by the client, the total, «для всего проекта», the consent line', w?.href === state.link && w?.by === 'market' && /9\.00 USD/.test(w.text) && /для всего проекта/.test(w.text) && /возврата нет, кроме случаев, когда этого требует закон/.test(w.text))
   check('unpaid until the store says paid', readOrders(root).find((o) => o.order === PRICED)?.paid === false)
   check('881-3: the window carries its order and went to Telegram with the Checkout link', w?.market === PRICED && announced[0]?.id === 'w1' && announced[0]?.href === state.link)
   r = await buy('priced-one')
   check('the same order again → the SAME window, never a second one', r.ok && r.window === 'w1' && windows.length === 1, JSON.stringify(r))
-  let s = await orderStatus(root, PRICED, { base })
-  check('the status pulled: not paid, «ждём оплату»', s.ok && s.paid === false && /Ждём оплату/.test(s.say))
+  let s = await orderStatus(root, PRICED, { base, io })
+  check('the status pulled: not paid, «ждём оплату», the window stays, nothing installed', s.ok && s.paid === false && /Ждём оплату/.test(s.say) && !windows[0].done && installs.length === 0)
   state.pricedPaid = true
-  s = await orderStatus(root, PRICED, { base })
+  s = await orderStatus(root, PRICED, { base, io })
   check('after the payment: paid, the record follows', s.ok && s.paid === true && readOrders(root).find((o) => o.order === PRICED)?.paid === true)
+  check('881-6: the payment seen first → its window closes, Telegram «paid», the install starts', windows[0].done === true && closedTg.includes('w1:paid') && installs.join() === `${PRICED}:priced-one`, JSON.stringify({ installs, closedTg }))
+  s = await orderStatus(root, PRICED, { base, io })
+  check('… seen again → nothing settled twice', s.ok && s.paid === true && installs.length === 1 && closedTg.filter((x) => x === 'w1:paid').length === 1)
+
+  // 881-6 — the way back
+  const sent = state.bodies.length
+  r = await buy('priced-one', { returnUrl: 'https://evil.example/ru/admin/purchases' })
+  check('negative: a returnUrl on another host → 400, nothing sent to the store', !r.ok && r.status === 400 && /не принадлежит/.test(r.say) && state.bodies.length === sent, JSON.stringify(r))
+  r = await buy('priced-one', { returnUrl: 'http://market.shop.test/ru/admin/purchases' })
+  check('negative: a returnUrl without https → 400', !r.ok && r.status === 400 && state.bodies.length === sent)
+  r = await buy('priced-one', { returnUrl: 'https://market.shop.test/ru/admin/purchases' })
+  check('a returnUrl on this node\'s own host travels to the store in the signed purchase', r.ok !== undefined && state.bodies.at(-1)?.returnUrl === 'https://market.shop.test/ru/admin/purchases', JSON.stringify(state.bodies.at(-1)))
 
   // 881-2 — the defects of round 1
   const before = windows.length
@@ -133,12 +152,12 @@ try {
   r = await buy('priced-two')
   check('v1.5 replaces: a new order and a new window', r.ok && r.order === R2 && r.window !== old, JSON.stringify(r))
   check('… the old order is closed in the records and its window taken back (panel and Telegram)', readOrders(root).find((o) => o.order === R1)?.replacedBy === R2 && windows.find((x) => x.id === old)?.dropped === true && closedTg.includes(`${old}:dropped`))
-  s = await orderStatus(root, R1, { base })
+  s = await orderStatus(root, R1, { base, io })
   check('the replaced order\'s status → «заменён новым»', s.ok && s.status === 'replaced' && /заменён/.test(s.say))
 
-  s = await orderStatus(root, id('9'), { base })
+  s = await orderStatus(root, id('9'), { base, io })
   check('negative: an unknown order → 404, journaled', !s.ok && s.status === 404 && journal().at(-1)?.door === 'order')
-  s = await orderStatus(root, 'nonsense', { base })
+  s = await orderStatus(root, 'nonsense', { base, io })
   check('negative: a malformed order → 400, the store not asked', !s.ok && s.status === 400)
 } finally {
   server.close()

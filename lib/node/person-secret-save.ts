@@ -98,11 +98,12 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
       console.log(`[node/person-asks] ${id} «Готово» (${via}) refused — order ${order}: ${paid.reason}`)
       return { notYet: "not-paid" as const }
     }
+    // 881-6: the payment, seen first by this check, already closed the window and told Telegram (`settlePaid`); a window still open —
+    // its order was seen paid before — closes here
     const done = asks.done(ROOT, id) as Ask | null
-    if (!done) return null
-    const tg = await asksTg.closed(ROOT, done, "paid").catch((e: unknown) => String(e))
+    const tg = done ? await asksTg.closed(ROOT, done, "paid").catch((e: unknown) => String(e)) : "closed-by-the-payment"
     console.log(`[node/person-asks] ${id} done (${via}) → order ${order} paid, installing ${paid.started.join(", ") || "nothing"} · no agent woken · telegram: ${tg}`)
-    return { woke: "not-needed", who: done.by ?? "build", tg, paid: true as const }
+    return { woke: "not-needed", who: waiting?.by ?? "build", tg, paid: true as const }
   }
   const a = asks.done(ROOT, id) as Ask | null
   if (!a) return null

@@ -87,6 +87,9 @@ const PUBLIC_API_PREFIXES = [
   "/api/node/secret-entry",
   // 771: «Пульт узла» in Telegram — the same nature: the phone opens it with no session, the door stands on the main bot's signature.
   "/api/node/tg-app",
+  // 881-6: «Я оплатил — проверить» — a URL button of a payer's window in Telegram; the phone opens it with no session, the door stands on
+  // the one-time token of one open payer's window and only asks the store (no money, no key).
+  "/api/node/market/check",
   // 855-4: the creator channel's receiving door — nodes everywhere post signed reports; inert (404) except on Fractera's own node.
   "/api/creator/report",
   // 878-2: the mailbox's own door — only the creator's signed requests; inert (404) except on Fractera's own node.
