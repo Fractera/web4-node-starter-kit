@@ -8,7 +8,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { journalFile, orderStatus, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
+import { installState, journalFile, orderStatus, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
 
 let failures = 0
 const check = (label, ok, extra = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${!ok && extra ? ` — ${extra}` : ''}`) }
@@ -159,6 +159,18 @@ try {
   check('negative: an unknown order → 404, journaled', !s.ok && s.status === 404 && journal().at(-1)?.door === 'order')
   s = await orderStatus(root, 'nonsense', { base, io })
   check('negative: a malformed order → 400, the store not asked', !s.ok && s.status === 400)
+
+  // 888-2 (R2-5): «установлен» is a fact of the living registry, never of an old install log
+  const IN = id('7'), GONE = id('8'), HAD = id('6')
+  writeFileSync(join(root, 'logs', `market-install-${IN}-x.log`), 'born\n===STARTER_INSTALLED=== market\n')
+  writeFileSync(join(root, 'logs', `market-install-${GONE}-x.log`), 'born\n===STARTER_INSTALLED=== k9gone\n')
+  writeFileSync(join(root, 'logs', `market-install-${HAD}-x.log`), 'this order is already installed here: k9gone (x 0.1.0)\n')
+  let st = installState(root, IN, 'x')
+  check('888-2 negative: the element is in the registry → «installed»', st.state === 'installed' && st.element === 'market', JSON.stringify(st))
+  st = installState(root, GONE, 'x')
+  check('888-2: the log says installed, the element is gone → «none», removed named', st.state === 'none' && st.removed === 'k9gone', JSON.stringify(st))
+  st = installState(root, HAD, 'x')
+  check('888-2: «already installed here» of a gone element → «none» too', st.state === 'none' && st.removed === 'k9gone', JSON.stringify(st))
 } finally {
   server.close()
   rmSync(root, { recursive: true, force: true })
