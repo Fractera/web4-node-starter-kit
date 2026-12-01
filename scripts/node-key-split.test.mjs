@@ -396,10 +396,12 @@ t('the core\'s door: an element gets the pair key for a custom neighbour, its ow
   assert.equal(pairCallerOf(r.body.key, SHOPKEY), 'root', 'shop reads root from it')
   assert.deepEqual(keyToCall({ element: 'root' }, 'config', at).body, { ok: true, to: 'config', port: 24689, key: null })
 })
-t('891: a native born on the node (kind user, passport native) is called with the caller\'s own key, like every native', () => {
-  assert.deepEqual(keyToCall({ element: 'root' }, 'exa', at).body, { ok: true, to: 'exa', port: 24692, key: null })
-  // negative: a custom neighbour still gets the pair key
-  assert.equal(pairCallerOf(keyToCall({ element: 'root' }, 'shop', at).body.key, SHOPKEY), 'root')
+// ✗ 2026-12-01 20:17–20:35 (zkya7 → «Веб-поиск Exa» a7v66): the main agent «fixed» a 401 by giving a born native `key: null` — but a born
+// native is installed like a custom element (its own key only, never the node's DATA_SECRET: a bought starter is someone else's code), so it
+// can check nothing but a pair key. The rule stays: a born native is called with the PAIR key; its doors must read pair keys.
+t('891: a native born on the node (kind user) holds only its own key, so it is called with the pair key, like a custom element', () => {
+  const r = keyToCall({ element: 'root' }, 'exa', at).body
+  assert.equal(pairCallerOf(r.key, elementKeyOf('exa', ENV.DATA_SECRET)), 'root', 'exa reads root from the pair key with its own key')
 })
 t('the core\'s door: a native gets a custom element\'s own key, and null for a native', () => {
   assert.deepEqual(keyToCall({ node: true }, 'shop', at).body, { ok: true, to: 'shop', port: 24691, key: SHOPKEY })
