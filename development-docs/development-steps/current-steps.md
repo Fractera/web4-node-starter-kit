@@ -72,6 +72,9 @@ items + prove the Mini App launch end-to-end (self-signed initData, a session wi
 end to end (self-signed initData + a session without the role; the #tgWebAppData fragment suspicion), 2) local interests script + re-add
 Roma's two items. Its need «Web поиск» answered: brother a7v66 (Exa) POST /api/search, i2i after its current task. **Next:** its report →
 deploy zkya7 → Roma opens the Mini App → then the template v0.3.256 from the bench (Roma's script) → a NEW element, the research cycle.
+**20:12:** DEFECT to look at: zkya7's Write/Bash into its OWN `scripts/interests.mjs` was sent to permission as «outside the element's folder:
+/users/…/web4-items/user» (lower-cased, the parent folder) — two asks expired at 18:14/18:23 (I was at the usage limit), the third (its
+scratchpad) allowed 20:11. Find why the boundary hook judged its own folder outside (`data/node/permissions.jsonl`).
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
