@@ -114,6 +114,11 @@ element's own key → 401 no-access; I denied its read of zkya7's folder, gave t
 X-Node-Key). Live on zkya7: recall FOUND «Лансароте» (presumed); remember answered HTTP 200 ok:false «no reason» although the phrase was
 kept → task to memory: a truthful answer (likely the parse fallback, the Mac's OpenAI key expired). My miss: zkya7's report at 22:25 did not
 wake me and I sat silent until Roma 2805 (23:35) — after a task always check `npm run state` before going quiet.
+**23:42:** DEEP MEMORY IN ELEMENTS PROVEN LIVE: memory fba5f63 (truthful remember: kept whole → ok:true + the parse's reason) deployed
+23:40:05; zkya7: remember exit 0 (kept whole, no facts — the Mac's OpenAI key expired), recall exit 0 found «Роме важно выучить
+английский…». The memory element's own repo carries 03c87d5 + fba5f63 (not in the native template — its own code). Tail: an expired OpenAI
+key is not switched to Claude (memory says «by design»; the soul says Claude when no key/no money — look later). Now: the window
+`bash logs/891-templates.sh` → his «Готово» → a NEW custom element from v0.3.256, the research cycle.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
