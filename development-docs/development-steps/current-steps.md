@@ -106,6 +106,10 @@ template-relevant commits (8309734 /tg gate + its test) as `git format-patch` in
 custom workshop; (3) native workshop + Exa starter workshop: nodeCaller reads pair keys, /api/a2a via nodeKeyOk (a7v66 48eb3d7/ea21d53 —
 same code); (4) Roma's script: custom v0.3.256 + native + exa tags & pins; (5) a NEW custom element from v0.3.256 → readiness lines, memory,
 interests, Mini App, marketplace — the research cycle.
+**22:20:** custom workshop d21d2f1 (zkya7's /tg patch via git am, its 7 samples, whole prebuild RC=0); native 712b66c + Exa starter df616ba
+(pair key at every door + /api/a2a nodeKeyOk, test 8 checks, negative: the old code fails 2, prebuilds RC=0). Roma's script
+`logs/891-templates.sh` (custom v0.3.256, native v0.1.93 pinned; Exa v0.1.2 tag) --check green. WAITING: the memory element's report (an
+element's own key → 401 no-access; I denied its read of zkya7's folder, gave the call shape). Then the window with the script.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
