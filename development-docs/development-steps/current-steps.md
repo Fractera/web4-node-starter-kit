@@ -94,7 +94,13 @@ fractera.ai 01:18). 879-1, 879-2 closed; **879 waits ONE thing: the walled bot's
 `completed-steps/879-3.md` + the step summary, `new-steps/879/` deleted in the same commit. My later commits ride on workbench (last ~01:50).
 Uncommitted: only the node's own state (APP-CONFIG, the registry — never commit the registry on the Mac).
 
-**NEXT ACTION — 881, round 2 on aifa.dev continues.** Released today: 1.3.6 (059b2e97, the client v0.1.6) and 1.3.7 (653da16c: the node's
+**NEXT ACTION — round 2 ENDED (Roma 2622, 13:10: «весь путь рабочий исключения составляют временные неудобства которые носят некритически
+характер»).** His order: (1) a summary of the whole test — analyse all of 868-7 rounds 1–2 (R2-1…R2-15) and the store's files; save it as
+`development-docs/reports/test-buying-road-rounds-1-2.md`; (2) a plan for the non-critical problems of this stage (group them: what the
+separate steps 882–887 already hold, the rest — the client: the badge round at the beacon's spot with the count on its circle, «Купленные»
+after a paid cart, «установлен» after a deletion, the AI search's early «ничего не найдено» and native elements in it), substeps for his
+«да»; (3) next tests: the element as a buyer (C3 — not built; today an element raises `need`) and both cases through Telegram. Do it at
+effort max. Released today: 1.3.6 (059b2e97, the client v0.1.6) and 1.3.7 (653da16c: the node's
 settings of an element ride over its new tag — `lib/deploy/element-settings-carry.mjs`, 3ee370f3; CONFIG's platform-config had kept
 aifa.dev's client on v0.1.5). Servers: fractera.ai 1.3.6 (10:55), aifa.dev 1.3.7 (12:5x; its market rebuilt 12:53 with v0.1.6 — proven
 live). Roma walks the purchase again on the new client and sends remarks — COLLECT them in 868-7 «Round 2» (rows R2-1…R2-14 so far), answer
