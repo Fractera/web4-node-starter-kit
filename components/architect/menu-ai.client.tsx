@@ -17,7 +17,9 @@ import type { MenuSearchWords } from "@/components/architect/menu-search.i18n"
 // КНОПКА «ИИ» ПОИСКА МЕНЮ (722-4; окно пересобрано из готовых частей в 722-8). Слово владельца 2026-11-11: «Если модель OpenAI
 // отсутствует переадресация на добавление ключа. Если ключ присутствует то интерфейс для голосового ввода с комментарием расскажите
 // какой компонент вы ищете … модель в этом окне показывает результаты какие совпадают может быть дают комментарии может быть оставляют
-// просто кнопки». Нажатие спрашивает узел, есть ли ключ: нет — страница ключа OpenAI; есть — одно окно проекта (`AppDialog`).
+// просто кнопки». Нажатие спрашивает узел, есть ли ключ, и открывает одно окно проекта (`AppDialog`). 888-3 (D4, Рома 2625 «В работу»):
+// без ключа окно открывается всё равно и ищут векторы узла (им ключ не нужен), а строка под полем говорит, что с ключом поиск понимает
+// точнее, со ссылкой на ключ. ✗ 722-4 отправляло на страницу ключа вместо поиска (R2-2 на aifa.dev).
 // ✗ 722-4 собрало тело окна руками (`Textarea` и голая кнопка микрофона в одну строку) — на узле владельца поле сжалось до одной буквы;
 // владелец: «ты по какой-то причине полез создавать новый и создал говно». Теперь только готовые части: область с голосом —
 // `VoiceControl variant="textarea"` (как в «Реверс-инжиниринге»: микрофон под областью во всю ширину, подсказка про ключ), состояния —
@@ -36,6 +38,8 @@ export function MenuAi({ lang, words, dialogUi, seed = "", onOpenChange }: { lan
   const [text, setText] = useState("")
   const [rows, setRows] = useState<Row[] | null>(null)
   const [by, setBy] = useState<"model" | "vectors" | null>(null)
+  const [model, setModel] = useState("")
+  const [key, setKey] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const keyHref = `${BASE}/${lang}/architect/build/environment#OPENAI_API_KEY`
@@ -43,7 +47,7 @@ export function MenuAi({ lang, words, dialogUi, seed = "", onOpenChange }: { lan
 
   async function start() {
     const r = (await fetch(`${BASE}/api/architect/menu/ai`, { cache: "no-store" }).then((x) => x.json()).catch(() => null)) as { ok?: boolean; key?: boolean } | null
-    if (r?.ok && !r.key) { window.location.href = keyHref; return }
+    setKey(r?.ok ? r.key !== false : true)
     if (seed.trim() && !text.trim()) setText(seed.trim())
     setOpen(true)
   }
@@ -53,12 +57,17 @@ export function MenuAi({ lang, words, dialogUi, seed = "", onOpenChange }: { lan
     if (!t || busy) return
     setBusy(true)
     setError(null)
+    // 888-3 (R2-3): while it searches the window shows only the spinner — never the last answer or «ничего нет».
+    setRows(null)
+    setBy(null)
     try {
       const r = await fetch(`${BASE}/api/architect/menu/ai`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t, lang }) })
-      const j = (await r.json()) as { ok?: boolean; rows?: Row[]; reason?: string; by?: "model" | "vectors" }
-      if (!r.ok || !j.ok || !Array.isArray(j.rows)) { setRows(null); setBy(null); setError(j?.reason === "no-vectors" ? words.aiNoVectors : words.failed); return }
+      const j = (await r.json()) as { ok?: boolean; rows?: Row[]; reason?: string; by?: "model" | "vectors"; model?: string }
+      if (!r.ok || !j.ok || !Array.isArray(j.rows)) { setError(j?.reason === "no-vectors" ? words.aiNoVectors : words.failed); return }
       setRows(j.rows)
       setBy(j.by ?? null)
+      setModel(j.model ?? "")
+      if (j.model === "no-key") setKey(false)
     } catch {
       setError(words.failed)
     } finally {
@@ -66,8 +75,11 @@ export function MenuAi({ lang, words, dialogUi, seed = "", onOpenChange }: { lan
     }
   }
 
+  // The key line: no key — before and after a search; a key OpenAI refused — after the search that met it. A link, like the voice's hint.
+  const keyLine = by !== "model" && (!key || model === "no-key") ? [words.aiNoKey, words.aiKeyAdd] : by === "vectors" && model === "bad-key" ? [words.aiBadKey, words.aiKeyRenew] : null
   const status = busy
     ? <span className="inline-flex items-center gap-2"><Spinner className="size-3.5" />{words.aiSearching}</span>
+    : keyLine ? <>{keyLine[0]}{" "}<a href={keyHref} target="_blank" rel="noopener" className="underline" data-menu-ai-key>{keyLine[1]}</a></>
     : rows && by ? (by === "model" ? words.byModel : words.byVectors) : null
 
   return (
@@ -81,7 +93,9 @@ export function MenuAi({ lang, words, dialogUi, seed = "", onOpenChange }: { lan
         <TooltipContent side="bottom">{words.aiTitle}</TooltipContent>
       </Tooltip>
       <AppDialog open={open} onOpenChange={setOpen} title={words.aiTitle} description={words.aiLead} ui={dialogUi} size="md">
-        <form data-block="menu-ai" className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void search() }}>
+        {/* 888-3 (R2-3): the window is a portal inside the header's search form, and React carries a submit up the component tree —
+            «Искать» also ran the header's name search, whose «Элемента с таким названием нет» opened before the answer. It stops here. */}
+        <form data-block="menu-ai" className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); void search() }}>
           <label htmlFor={id} className="sr-only">{words.aiLead}</label>
           <VoiceControl
             id={id}

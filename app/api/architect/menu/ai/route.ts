@@ -29,10 +29,25 @@ import { menuSearchWords } from "@/components/architect/menu-search.i18n"
 //   3. пороговые совпадения векторов с причиной (навык · область · имя · описание). Ответ говорит, кто подобрал (`by`).
 // Цена названа: один вызов модели текста на поиск, около 2–4 тыс. входных токенов (30 коротких описаний); расшифровка голоса — отдельно.
 // 🔒 Слова идут аргументом процесса, без оболочки; не длиннее 300 знаков; поиск не дольше 25 с, модель — 12 с с одним повтором.
+// 888-3 (round 2 on aifa.dev, R2-2/R2-3; D4 — Roma 2625 «В работу»): without a key the window opens anyway and the vectors answer (they
+// need no key) — GET only lets the window say so; the answer names why the model did not choose (`model`: no-key, bad-key, …), so the
+// window says «добавьте» or «обновите ключ» instead of «модель не ответила». «веб search» brought Exa and under it vectors, graph and data:
+// the model now takes only the elements that do the job themselves, and the vectors path shows its leader and the ones within LEAD of it.
 const ROLES = ["architect", "admin"] as const
 const NO_STORE = { "Cache-Control": "no-store" }
 type Hit = { id: string; score: number; kind: string; text: string; on: boolean }
 type Short = { id: string; name: string; short: string; on: boolean; score?: number }
+type Pick = { matches: { id: string; comment: string }[] | null; off: string }
+
+// Measured on the owner's node 2026-12-01 (12 jobs with their element, 4 jobs nobody here does; `find`'s floor 0.25 as before): every
+// right element was the leader and stays; near neighbours shown — 1 instead of 35 (gap 0.05: 2, ratio 0.9: 2). `find` itself keeps its
+// wider list: an agent reads the cards, a person reads this list.
+const LEAD = 0.03
+function leaders(hits: Hit[] | null): Hit[] | null {
+  if (!hits || hits.length === 0) return hits
+  const best = Math.max(...hits.map((h) => h.score))
+  return hits.filter((h) => h.score >= best - LEAD)
+}
 
 export async function GET(req: NextRequest) {
   const denied = await requireRoles(req, ROLES)
@@ -49,18 +64,19 @@ function findByMeaning(text: string): Promise<{ hits: Hit[] | null; shortlist: S
   })
 }
 
-/** Выбор моделью из короткого списка; null — модели нет или она не ответила как надо (тогда векторы). */
-async function pickByModel(text: string, lang: string, list: Short[]): Promise<{ id: string; comment: string }[] | null> {
+/** Выбор моделью из короткого списка; matches null — модели нет или она не ответила как надо (тогда векторы), off — почему. */
+async function pickByModel(text: string, lang: string, list: Short[]): Promise<Pick> {
   const apiKey = openAiKey()
-  if (!apiKey || list.length === 0) return null
+  if (!apiKey) return { matches: null, off: "no-key" }
+  if (list.length === 0) return { matches: null, off: "empty" }
   // 726-0/726-1: through the AI SDK too — a refusal is read by the node's one reader (`readOpenAiSdkError`: AI_RetryError →
   // AI_APICallError), and every call writes one line of the ledger (`npm run money`) — no prompt, no key.
   const call = { who: "menu/ai", endpoint: "chat/completions", model: textModelId(), started: Date.now() }
   try {
     const { output, totalUsage } = await generateText({
       model: createOpenAI({ apiKey })(textModelId()),
-      output: Output.object({ schema: z.object({ matches: z.array(z.object({ id: z.string(), comment: z.string() })).max(5) }) }),
-      system: "You help a person find a component (an element) of their node. Choose from the given list only the elements that fit the request, best first, at most five; for each write one short comment in the person's language (" + lang + ") — what it does for this request. Use only ids from the list. None fits — return an empty list.",
+      output: Output.object({ schema: z.object({ matches: z.array(z.object({ id: z.string(), comment: z.string() })).max(3) }) }),
+      system: "You help a person find the element of their node that does what they ask. From the given list choose only the elements that do the asked job themselves — usually one, at most three, best first. An element that only works near the request (keeps records or files, finds texts by meaning, links ideas, shows a site, sells starters) does not fit. For each chosen one write one short comment in the person's language (" + lang + ") — what it does for this request. Use only ids from the list. No element does the job — return an empty list: that is a right answer.",
       prompt: `Request: ${text}\n\nElements:\n${list.map((e) => `- id: ${e.id} · name: ${e.name} · ${e.short || "no description"}${e.on ? "" : " · turned off"}`).join("\n")}`,
       // 722-7: один повтор, не больше 12 с. ✗ Замерено на узле владельца 2026-11-11: OpenAI ответил 429 (предел запросов), AI SDK по
       // умолчанию повторял с паузами, и поиск ждал 20,9 с, прежде чем отдать векторы.
@@ -69,12 +85,12 @@ async function pickByModel(text: string, lang: string, list: Short[]): Promise<{
     })
     recordOk({ ...call, usage: totalUsage })
     const known = new Set(list.map((e) => e.id))
-    return output.matches.filter((m) => known.has(m.id)).map((m) => ({ id: m.id, comment: m.comment.replace(/\s+/g, " ").trim().slice(0, 200) }))
+    return { matches: output.matches.filter((m) => known.has(m.id)).map((m) => ({ id: m.id, comment: m.comment.replace(/\s+/g, " ").trim().slice(0, 200) })), off: "" }
   } catch (e) {
     const info = readOpenAiSdkError(e)
     logOpenAiError("menu/ai", info)
     recordRefusal({ ...call, info })
-    return null
+    return { matches: null, off: String(info.reason || "failed") }
   }
 }
 
@@ -86,8 +102,9 @@ export async function POST(req: NextRequest) {
   const lang = typeof body?.lang === "string" && /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(body.lang) ? body.lang : "en"
   if (!text) return NextResponse.json({ ok: false, reason: "empty" }, { status: 400, headers: NO_STORE })
   const found = await findByMeaning(text)
-  const picked = await pickByModel(text, lang, found?.shortlist ?? [])
-  const hits = found?.hits ?? null
+  const pick = await pickByModel(text, lang, found?.shortlist ?? [])
+  const picked = pick.matches
+  const hits = leaders(found?.hits ?? null)
   if (picked === null && hits === null) return NextResponse.json({ ok: false, reason: "no-vectors" }, { status: 503, headers: NO_STORE })
   const ui = web4DraftsUi(lang)
   const sw = menuSearchWords(lang)
@@ -107,5 +124,5 @@ export async function POST(req: NextRequest) {
     }
   }
   const rows = picked !== null ? picked.map((m) => row(m.id, m.comment, "")) : (hits ?? []).map((h) => row(h.id, why(h.kind), h.text))
-  return NextResponse.json({ ok: true, by: picked !== null ? "model" : "vectors", rows }, { headers: NO_STORE })
+  return NextResponse.json({ ok: true, by: picked !== null ? "model" : "vectors", model: pick.off || "ok", rows }, { headers: NO_STORE })
 }
