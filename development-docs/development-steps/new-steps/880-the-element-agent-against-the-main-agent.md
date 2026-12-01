@@ -51,6 +51,16 @@ the browser parity added (2484). Plan after 879 closes.
   install stay in the core, the person pays in their window; the browser — two hypotheses to test (no Chrome tools in the element's
   session; the instruction steers it to `eyes`), proven by the same tasks run through the main agent and an element agent.
 
+- 2498 (2026-12-01 01:04 UTC), verbatim: «У нас висит зада проверить маркетплейс в аифа, как это делать ? И сразу хочу сказать, что
+  только в самых редких случаях главный агент будет выступать покупателем в подавляющем большинстве случаев делать это будет кастомные
+  шаблон одного пользователей например юли . Один будет возникать задача сделай бла-бла-бла пытаться понять какие составные части нужны
+  для этого. Ты со мной согласен? И сходи из этого я считаю что проверка маркетплейса состоит первичная перед полным седлом сопоставление
+  возможностей и способностей элемента кастомного и главного агента что думаешь?»
+- My answer 2499: agreed — the buyer is almost always a custom element (its person's «сделай …» → it decomposes the task and searches);
+  the marketplace goes FIRST in 880. Two parts: (1) now — the existing road on aifa.dev (868-6 lines 7–11, window c08e97ae) after
+  aifa.dev shows 1.3.5; (2) then 880-1 «the element as buyer»: law 822 changed, a core door for an element's search, the skill
+  rewritten, then Yulia's scenario.
+
 ## My comparison (sent 2458–2459): of four problems two reached me
 
 1. A dialogue WITHOUT the app's tag → the agent analyses which task of the app it belongs to — reached (appeal «Карта проектов»).
