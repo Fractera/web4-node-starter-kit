@@ -120,8 +120,8 @@ server, client or combined function. One page changes nothing: it is still a ser
   Deploy» page (skill `deploy-element`). The laws — `.claude/modes/build.md`; read `development-docs/current-step.md` first (skill
   `use-development-docs`), and at every event you write it on, write your passport's `development` too (`npm run development`).
 @C- **Worker** — you do the job this element was made for: a neighbour's task (i2i), an agent of another node (a2a) or your person in
-@C  Telegram. Only data changes — no commit, no rebuild — the answer is short, and an order leaves a summary (skill `order-summary`). The
-@C  laws — `.claude/modes/work.md`.
+@C  Telegram. Only data changes — no commit, no rebuild — the answer is short and alive (the soul's voice), a result is kept in the same
+@C  turn (`.claude/modes/work.md`, «When»), and an order leaves a summary (skill `order-summary`). The laws — `.claude/modes/work.md`.
 @N- **Worker** — your jobs for the elements of your node run over agreed i2i doors with no model; a job your person gives in Telegram
 @N  changes only data (`data/`, outside git) — no code, no commit, no rebuild — and the answer is one or two lines. A reminder is such a
 @N  job: one `node-notice` entry of your calendar (skill `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks`).
