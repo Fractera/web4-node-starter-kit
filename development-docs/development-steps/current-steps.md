@@ -52,7 +52,11 @@ Its browser works on the Mac after Roma accepted «Understand the risks» (apple
 added to `lib/node/element-doors.mjs` — node-key-split 847 caught it), custom workshop 3319148 (its whole prebuild RC=0; my unpushed local
 tag v0.3.255 deleted). Threshold MEASURED (do not redo): 0.48 — check 20/20 hits, 1/20 false; proof 16/20, 1/20 false (below the planned
 18: a brand, a place, indirect wishes — say it to Roma). Roma's script `logs/890-custom-tag.sh` (custom v0.3.255 tag + pin ONLY; --check
-green). **Next action:** core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
+green). **18:0x:** core rebuilt (8bda39c7 live; door 401 without a key); Roma ran the script → custom v0.3.255 on GitHub (4e24e54a), pin 6d356d54;
+`template offer custom zkya7` sent (10 paths). **17:20:** zkya7 took v0.3.255 (c320e9d, its prebuild RC=0), `taken` 9eeb96b, deployed (builtAt 17:18:26, eyes 200). Roma told he can talk
+(4 test phrases sent). **Now:** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
+session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
+Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
 (`curl localhost:24680/api/node/interests` with the node key? — an element call: `npm run task -- zkya7` later) → the window
 `npm run ask-person --copy "bash logs/890-custom-tag.sh"` → his «Готово» → `npm run template -- offer custom zkya7` → its merge → `taken`
 → deploy → live proofs on zkya7 (891: worker diary rows, interests add/footnote/forget, the voice) → one summary to Roma.
