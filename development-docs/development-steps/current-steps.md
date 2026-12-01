@@ -68,6 +68,10 @@ own `data/interests.json` (+ `interests-vectors.json` beside it), the main agent
 (local script), core prebuild RC=0. Roma 2764: «Дневник в работу не берём» (the diary in the core = a known debt, his future task).
 Roma 2763: update, fix the problems, FIRST the Mini App inside «Рома». Rebuild #3 → task zkya7: local interests script + re-add its two
 items + prove the Mini App launch end-to-end (self-signed initData, a session without the role).
+**18:08 (usage limit hit):** rebuild #3 live (e12b2bbd, door 404, no lists in the core). zkya7 tasked (queued): 1) prove the Mini App launch
+end to end (self-signed initData + a session without the role; the #tgWebAppData fragment suspicion), 2) local interests script + re-add
+Roma's two items. Its need «Web поиск» answered: brother a7v66 (Exa) POST /api/search, i2i after its current task. **Next:** its report →
+deploy zkya7 → Roma opens the Mini App → then the template v0.3.256 from the bench (Roma's script) → a NEW element, the research cycle.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
