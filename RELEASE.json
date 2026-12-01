@@ -1,5 +1,5 @@
 {
-  "version": "1.3.8",
+  "version": "1.3.9",
   "date": "2026-12-01",
   "notes": {
     "en": [
@@ -7,14 +7,16 @@
       "The AI search shows only the elements that do what was asked, and no early «nothing found» while it searches.",
       "«Installed» in the marketplace holds only while the element lives: a deleted starter shows «not installed» and can be installed again.",
       "A test purchase is reset by one command (npm run market -- reset-test <order>), with no manual cleaning of the store.",
-      "The marketplace client v0.1.7: the cart badge stands where the panel's beacon stands, round, with the count on its rim; after paying, «Go to Bought»."
+      "The marketplace client v0.1.8: the cart badge stands where the panel's beacon stands, round, with the count on its rim; after paying, «Go to Bought».",
+      "1.3.8 rolled back on servers because its marketplace client did not build; 1.3.9 carries the same changes with a client that builds."
     ],
     "ru": [
       "Поиск ИИ в панели открывается и без ключа OpenAI и ищет по векторам узла; ключ, который OpenAI не принял, назван прямо, со ссылкой, где его обновить.",
       "Поиск ИИ показывает только элементы, которые делают то, что спросили, и не говорит «ничего не найдено» раньше времени.",
       "«Установлен» в маркетплейсе — только пока элемент жив: удалённый стартер показан «не установлен», его можно установить ещё раз.",
       "Тестовая покупка сбрасывается одной командой (npm run market -- reset-test <заказ>), без ручной чистки магазина.",
-      "Клиент «Маркетплейс» v0.1.7: метка корзины стоит там же, где маяк панели, круглая, с числом на ободе; после оплаты — «Перейти в Купленные»."
+      "Клиент «Маркетплейс» v0.1.8: метка корзины стоит там же, где маяк панели, круглая, с числом на ободе; после оплаты — «Перейти в Купленные».",
+      "1.3.8 откатывалась на серверах: её клиент «Маркетплейс» не собирался; 1.3.9 несёт те же изменения с клиентом, который собирается."
     ]
   }
 }
