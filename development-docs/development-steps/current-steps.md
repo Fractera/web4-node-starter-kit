@@ -103,8 +103,8 @@ file sent (2630/2631), Roma forwards it; the Mac's expired OpenAI key told. Next
 Core built 13:45 (e857bc20); market deployed on 1059e5c, then 2e4cebf (K10: «Его элемент удалён», no id). Eyes proof of the AI search
 (scratchpad ai-search-proof.mjs): no header name call, «веб search» → Exa only, «данные» → Data, no-key → window + key line; ✅4–6 sent
 2637. ✅1–2 rest on the agent's sandbox eyes (my eyes cannot fill a cart). RELEASE.json 1.3.8 97a62213; `logs/888-release-138.sh --check`
-OK (client 2e4cebf → v0.1.7). Window 2de50c7f put for Roma's release run. Then: the aifa.dev update window (servers' window only after
-===RELEASE_DONE===), builtAt of core and market there, Roma's round 2 on the element side. Open, not in 888: the installed starter's row
+OK (client 2e4cebf → v0.1.7). **Fractera 1.3.8 RELEASED by Roma's run (~14:05): Fractera main = fork main = cff1358e (read from GitHub),
+client v0.1.7.** aifa.dev update window acf3a4e9 put (fractera.ai untouched). On its «Готово»: builtAt of core and market there, Roma's round 2 on the element side. Open, not in 888: the installed starter's row
 «Элемент <id>» shows an id (agent's note) — needs the element's name from the core; queue for 885/886. Write 881 + 888 summaries at closing.
 
 **NEXT ACTION, in this order:**
