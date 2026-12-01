@@ -1,16 +1,18 @@
 {
-  "version": "1.3.4",
-  "date": "2026-11-30",
+  "version": "1.3.5",
+  "date": "2026-12-01",
   "notes": {
     "en": [
-      "The glossary describes the Telegram bot — the main tool for managing agents — the Remote of the main agent and the app of every element.",
-      "The glossary separates the building process and the working process.",
-      "The creator's node can take the appeals of the nodes into its own queue."
+      "A new law for every agent: repeated work moves from a model to a script.",
+      "When a request comes back, the agent answers it first, then offers once a pipeline that runs without a model — a script, a form or a clock — with its price; the person decides.",
+      "The same law and its skill are in every element: custom, native and root.",
+      "The comparison with chat assistants explains how dialogues become a mechanical process."
     ],
     "ru": [
-      "Глоссарий рассказывает о Telegram-боте — главном инструменте управления агентами, — о Пульте главного агента и приложении каждого элемента.",
-      "В глоссарии раздельно описаны строительный и рабочий процессы.",
-      "Узел создателя забирает обращения узлов в свою очередь."
+      "Новый закон для каждого агента: повторяющаяся работа переходит от модели к скрипту.",
+      "Когда просьба возвращается, агент сначала отвечает, а потом один раз предлагает конвейер без модели — скрипт, форму или часы — с ценой; решает человек.",
+      "Тот же закон и его навык есть у каждого элемента: кастомного, нативного и root.",
+      "В сравнении с чат-ассистентами объяснено, как диалоги превращаются в механический процесс."
     ]
   }
 }

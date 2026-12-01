@@ -9,8 +9,9 @@ State: GO 2026-11-30 23:44 UTC — Roma, Telegram 2463, verbatim: «879 в ра�
    the behaviour proof twice with Sonnet, 879-1); the element skill
    lives in the group `own-service-props-skills` (every mode — repeats show in the working process, the build happens in the build
    process), so `build.mjs` learns a group folder (`lib/instructions/element/skills/<group>/<name>/`; a folder with its own SKILL.md stays
-   build-skills, as `use-marketplace`); the §8 table of the element instruction does not name the skill (the §7 line names it, Claude Code
-   lists its description — a third mention costs words in every session); proposal only, no timer, no watcher.
+   build-skills, as `use-marketplace`); the §8 table of the element instruction names the skill in the `own-service-props-skills` rows (the templates'
+   `check-skill-process` demands every group skill in its row — my first «no third mention» was refused by it); proposal only, no
+   timer, no watcher.
 2. **Reused:** `CLAUDE.md` §6 · `npm run check:instruction -- --seal` · `scripts/check-instruction-skills.mjs` (a named skill must exist)
    · `scripts/check-skill-headers.mjs` · `.claude/skills/fractera-vs-anthropic/SKILL.md` · `lib/instructions/element/` (src, build.mjs,
    check-instruction.mjs, verify-elements.mjs, README) · `lib/agent-kit/system-part.cjs` (every `.claude/skills/` file of a release
