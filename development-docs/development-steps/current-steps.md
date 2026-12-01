@@ -99,6 +99,13 @@ COMPLETED, /api/search {} → 400 query_required, history 200, no key → 401; t
 price text of a7v66's a2a answer (check later). Into the templates later: native template lib/node-key.ts + a2a route read pair keys (and
 the Exa starter repo, mine 868); custom: the /tg gate (zkya7 8309734), the local interests script. Open: the permission guard misjudges an
 element's own folder (6 asks today). Search code in zkya7 waits Roma's word on what to search.
+**22:11 Roma 2803 (verbatim):** «Собирай из ромы новый стартовый шаблон безусловно я очень жду … надеюсь что в втором следующем сообщении ты
+скажешь мы починили Маркетплейс и мы починили глубинную память тести Руй как только хочешь». PLAN: (1) memory element's agent: an element's
+own key opens its own space (zkya7 `npm run memory -- recall` → 401 no-access), negative: never a neighbour's space; (2) zkya7 exports its
+template-relevant commits (8309734 /tg gate + its test) as `git format-patch` into data/services/zkya7/template-patch/ → `git am` in the
+custom workshop; (3) native workshop + Exa starter workshop: nodeCaller reads pair keys, /api/a2a via nodeKeyOk (a7v66 48eb3d7/ea21d53 —
+same code); (4) Roma's script: custom v0.3.256 + native + exa tags & pins; (5) a NEW custom element from v0.3.256 → readiness lines, memory,
+interests, Mini App, marketplace — the research cycle.
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
