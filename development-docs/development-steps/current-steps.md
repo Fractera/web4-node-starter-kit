@@ -7,7 +7,7 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active steps:** **881 — NEXT (Roma 2529): the TZ of the buying road and element parity, to plan deeply at effort max** (`new-steps/881-tz-the-buying-road-and-element-parity.md`). **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
+**Active steps:** **881 — PLANNED at effort max, waits Roma's «да»** (`new-steps/881/`: main + 881-1…5, the TZ moved to `881/881-tz.md`; batch 1 = S1–S3, C1, C2, K1–K3, one release, round 1 again; C3 and E1–E4 planned after round 2). **879 — GO (Roma 2463 «879 в работу», 23:44)**, plan `new-steps/879/`: **879-1 CLOSED** (the core's law line, the
 skill, the paragraph; sealed 18521cb6844d; behaviour proven on Sonnet — `completed-steps/879-1.md`) → **879-2 CLOSED** (the element line + the skill in
 `own-service-props-skills`; workshops committed locally: custom e207d38, native e287c9d, root b18b38c — root also holds 848's unpushed
 6800226) → **879-3: Fractera 1.3.5 RELEASED (Roma's run #2, ===RELEASE_DONE=== 00:57): Fractera main = fork main = 958be4f0** (read from GitHub);
@@ -94,12 +94,13 @@ fractera.ai 01:18). 879-1, 879-2 closed; **879 waits ONE thing: the walled bot's
 `completed-steps/879-3.md` + the step summary, `new-steps/879/` deleted in the same commit. My later commits ride on workbench (last ~01:50).
 Uncommitted: only the node's own state (APP-CONFIG, the registry — never commit the registry on the Mac).
 
-**NEXT ACTION — Roma 2529: plan the TZ deeply.** Read `new-steps/881-tz-the-buying-road-and-element-parity.md` (every open problem: the store
-S1–S3, the core C1–C3, the client K1–K3, elements E1–E4, leftovers, the order, the laws). Make the plan of the first batch (S1 + C1 + K2,
-then S2/S3/K3/C2, K1) by `use-development-steps` §4 — substeps in files, proofs named in advance — and send Roma the substeps (15–20 words
-each) for «да». Before planning C1 read `lib/web4-items/market-purchase.mjs` whole (129 lines) and the store contract
-`.claude/skills/marketplace/references/store-contract-v1.4.md`. **Waiting on Roma's forwards:** fractera.ai's answer to 2526 (the order
-ord-d9ec4cf068641b6388ecc779 without a Checkout link, its Stripe mode) — it decides S1.
+**NEXT ACTION — 881 is planned (2026-12-01 ~02:30 UTC), sent to Roma for «да».** `new-steps/881/881-main.md` holds D1–D7 (an unpaid
+order never blocks — `replaces`, Stripe's expire; a priced order always payable; the journal `data/node/market/journal.jsonl`; `say` +
+`panel`; «Готово» on a payer window checked by the core, no model; the window in Telegram; one letter to the store, one task to the
+market agent; the store's card = the author's page in a frame). On «да»: write `store-contract-v1.5.md` + the letter (881-1), then build
+881-2 and 881-3 against the stub (no store needed), then the market task (881-4). **Still waiting on Roma's forward:** fractera.ai's answer
+to 2526 (S1's cause). Measured: Stripe expire works on `open` sessions, a session lives 30 min–24 h (docs.stripe.com, 2026-12-01);
+a7v66.throughsongs.com sends no X-Frame-Options/CSP (an iframe works).
 
 **Tonight's lessons (keep):** a scratchpad CLAUDE.md is never loaded by Claude Code (deliver the soul and the instruction in the prompt —
 `scratchpad/879-mkprompt.py`, `879-run.sh`); a law is its own bold line with a trigger (the folded one failed on Sonnet); read the
