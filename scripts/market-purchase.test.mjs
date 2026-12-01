@@ -1,18 +1,22 @@
-// Samples of the purchase (core step 862-3) against a local stub of the store with the shapes of standard v1.2: a free cart is paid at
-// once and recorded; a priced cart puts the payer's window with the Checkout link, the total and the consent line, and stays unpaid until
-// the store says paid; a repeat → already-ordered with the held order (R-05). Negatives: no consent, a bad cart, a priced order without
-// an https link, an unknown order → nothing installed, nothing recorded as paid. A scratch identity and folder; the window is a stub.
+// Samples of the purchase (core steps 862-3, 881-2) against a local stub of the store with the shapes of standard v1.2/v1.5: a free cart is
+// paid at once and recorded; a priced cart puts the payer's window with the Checkout link, the total and the consent line, and stays unpaid
+// until the store says paid; a repeat of a paid starter → already-ordered (R-05). 881-2 (round 1 on aifa.dev, 2026-12-01: a $7 order with
+// no Checkout link, then 409 for that unpaid order — the buyer stuck): every failed store call is one journal line with the store's words;
+// an order nobody can pay is never recorded; a held unpaid order raises the window again, never twice; `replaces` closes the old order and
+// takes its window back; every answer carries `say` and `panel`. A scratch identity and folder; the windows are a stub.
 import { createServer } from 'node:http'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { orderStatus, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
+import { join } from 'node:path'
+import { journalFile, orderStatus, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
 
 let failures = 0
 const check = (label, ok, extra = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${!ok && extra ? ` — ${extra}` : ''}`) }
-const PRICED = 'ord-' + 'b'.repeat(24)
-const FREE = 'ord-' + 'a'.repeat(24)
-const state = { pricedPaid: false, held: false, link: 'https://checkout.stripe.com/c/pay/test' }
+const id = (c) => 'ord-' + c.repeat(24)
+const PRICED = id('b'), FREE = id('a'), NOLINK = id('c'), H_OPEN = id('d'), H_STUCK = id('e'), H_PAID = id('f'), R1 = id('1'), R2 = id('2')
+const LINK = 'https://checkout.stripe.com/c/pay/cs_test_a'
+const state = { pricedPaid: false, held: false, link: LINK, replaced: false, calls: { order: 0 } }
+const priced = (order, extra = {}) => ({ v: 2, order, paid: false, paidBy: 'stripe', total: { amount: 7, currency: 'USD' }, items: [{ slug: 'x', name: 'Платный' }], ...extra })
 const server = createServer((req, res) => {
   let raw = ''
   req.on('data', (c) => { raw += c })
@@ -20,14 +24,29 @@ const server = createServer((req, res) => {
     const b = JSON.parse(raw).body
     const json = (code, o) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)) }
     if (req.url === '/api/marketplace/purchase') {
-      const slugs = b.cart.map((x) => x.slug)
-      if (state.held && slugs.includes('free-one')) return json(409, { error: 'already-ordered', items: [{ slug: 'free-one', order: FREE }] })
-      if (slugs.includes('priced-one')) return json(200, { v: 2, order: PRICED, paid: false, paidBy: 'stripe', total: { amount: 9, currency: 'USD' }, items: [{ slug: 'priced-one', name: 'Платный' }], checkoutUrl: state.link })
+      const s = b.cart.map((x) => x.slug)[0]
+      if (state.held && s === 'free-one') return json(409, { error: 'already-ordered', items: [{ slug: 'free-one', order: FREE, paid: true }] })
+      if (s === 'priced-one') return json(200, { ...priced(PRICED, { checkoutUrl: state.link }), total: { amount: 9, currency: 'USD' }, items: [{ slug: 'priced-one', name: 'Платный' }] })
+      if (s === 'nolink-one') return json(200, priced(NOLINK, { checkoutUrl: null }))
+      if (s === 'down-one') return json(500, { error: 'boom', reason: 'Stripe: No API key provided' })
+      if (s === 'unavail-one') return json(502, { error: 'checkout-unavailable', reason: 'Stripe test keys are not set' })
+      if (s === 'held-open') return json(409, { error: 'already-ordered', items: [{ slug: 'held-open', order: H_OPEN }] })
+      if (s === 'held-stuck') return json(409, { error: 'already-ordered', items: [{ slug: 'held-stuck', order: H_STUCK }] })
+      if (s === 'held-paid') return json(409, { error: 'already-ordered', items: [{ slug: 'held-paid', order: H_PAID, paid: true }] })
+      if (s === 'priced-two') {
+        const again = state.replaced
+        state.replaced = true
+        return json(200, priced(again ? R2 : R1, { checkoutUrl: `${LINK}${again ? '2' : '1'}`, ...(again ? { replaces: R1 } : {}), items: [{ slug: 'priced-two', name: 'Второй' }] }))
+      }
       return json(200, { v: 2, order: FREE, paid: true, paidBy: 'free', total: { amount: 0, currency: 'USD' }, items: [{ slug: 'free-one', name: 'Бесплатный', tag: 'v0.1.0' }] })
     }
     if (req.url === '/api/marketplace/order') {
+      state.calls.order++
       if (b.order === PRICED) return json(200, { v: 2, order: PRICED, paid: state.pricedPaid, items: [{ slug: 'priced-one', name: 'Платный', tag: 'v1.0.0' }] })
       if (b.order === FREE) return json(200, { v: 2, order: FREE, paid: true, items: [{ slug: 'free-one', tag: 'v0.1.0' }] })
+      if (b.order === H_OPEN) return json(200, { v: 2, order: H_OPEN, paid: false, status: 'open', checkoutUrl: `${LINK}h`, total: { amount: 7, currency: 'USD' }, items: [{ slug: 'held-open', name: 'Удержанный' }] })
+      if (b.order === H_STUCK) return json(200, { v: 2, order: H_STUCK, paid: false, items: [{ slug: 'held-stuck' }] })
+      if (b.order === R1) return json(200, { v: 2, order: R1, paid: false, status: 'replaced', replacedBy: R2, items: [{ slug: 'priced-two' }] })
       return json(404, { error: 'unknown-order' })
     }
     json(404, {})
@@ -37,41 +56,84 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const base = `http://127.0.0.1:${server.address().port}`
 const root = mkdtempSync(join(tmpdir(), 'market-purchase-'))
 const windows = []
-const add = (_root, w) => { windows.push(w); return { id: `w${windows.length}` } }
+const closedTg = []
+const io = {
+  add: (_root, w) => { const a = { id: `w${windows.length + 1}`, ...w }; windows.push(a); return a },
+  open: () => windows.filter((w) => !w.dropped),
+  drop: (_root, wid) => { const w = windows.find((x) => x.id === wid && !x.dropped); if (w) w.dropped = true; return w ?? null },
+  closed: async (_root, a, kind) => { closedTg.push(`${a.id}:${kind}`) },
+}
 const consent = { immediateDelivery: true, noRefund: true }
+const journal = () => (existsSync(journalFile(root)) ? readFileSync(journalFile(root), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [])
+const buy = (slug, extra = {}) => purchase(root, { cart: [{ slug }], by: 'market', consent, base, io, ...extra })
 try {
-  let r = await purchase(root, { cart: [{ slug: 'free-one' }], by: 'market', consent: { immediateDelivery: true }, base, add })
-  check('negative: no full consent → 400, nothing recorded', !r.ok && r.status === 400 && readOrders(root).length === 0, r.reason)
-  r = await purchase(root, { cart: [{ slug: 'Bad Slug' }], by: 'market', consent, base, add })
+  let r = await purchase(root, { cart: [{ slug: 'free-one' }], by: 'market', consent: { immediateDelivery: true }, base, io })
+  check('negative: no full consent → 400, nothing recorded, a sentence for the person', !r.ok && r.status === 400 && readOrders(root).length === 0 && /согласие/.test(r.say), r.reason)
+  r = await purchase(root, { cart: [{ slug: 'Bad Slug' }], by: 'market', consent, base, io })
   check('negative: a bad cart → 400', !r.ok && r.status === 400)
-  r = await purchase(root, { cart: [{ slug: 'free-one' }, { slug: 'free-one' }], by: 'market', consent, base, add })
+  r = await purchase(root, { cart: [{ slug: 'free-one' }, { slug: 'free-one' }], by: 'market', consent, base, io })
   check('negative: the same starter twice in one cart → 400', !r.ok && r.status === 400)
+  check('negative: refusals before the store leave no journal line', journal().length === 0)
 
-  r = await purchase(root, { cart: [{ slug: 'free-one' }], by: 'market', consent, base, add })
-  check('a free cart → paid at once, no window', r.ok && r.state === 'paid' && r.order === FREE && windows.length === 0, JSON.stringify(r))
+  r = await buy('free-one')
+  check('a free cart → paid at once, no window, say and panel', r.ok && r.state === 'paid' && r.order === FREE && windows.length === 0 && /стартер ставится/.test(r.say) && /\/ru$/.test(r.panel ?? ''), JSON.stringify(r))
   check('the order is in the node\'s records, paid', readOrders(root).find((o) => o.order === FREE)?.paid === true)
 
   state.held = true
-  r = await purchase(root, { cart: [{ slug: 'free-one' }], by: 'market', consent, base, add })
-  check('a repeat → already-ordered with the held order (no second payment)', r.ok && r.state === 'already-ordered' && r.items[0]?.order === FREE)
+  r = await buy('free-one')
+  check('a repeat of a paid starter → already-ordered with the held order, no window', r.ok && r.state === 'already-ordered' && r.items[0]?.order === FREE && windows.length === 0 && /Уже куплено/.test(r.say))
 
-  r = await purchase(root, { cart: [{ slug: 'priced-one' }], by: 'market', consent, lang: 'ru', base, add })
+  r = await buy('priced-one', { lang: 'ru' })
   const w = windows[0]
-  check('a priced cart → awaiting-payer with the payer\'s window', r.ok && r.state === 'awaiting-payer' && r.window === 'w1', JSON.stringify(r))
+  check('a priced cart → awaiting-payer with the payer\'s window', r.ok && r.state === 'awaiting-payer' && r.window === 'w1' && /внизу панели проекта/.test(r.say), JSON.stringify(r))
   check('the window: the Checkout link, by the client, the total, «для всего проекта», the consent line', w?.href === state.link && w?.by === 'market' && /9\.00 USD/.test(w.text) && /для всего проекта/.test(w.text) && /возврата нет, кроме случаев, когда этого требует закон/.test(w.text))
   check('unpaid until the store says paid', readOrders(root).find((o) => o.order === PRICED)?.paid === false)
+  r = await buy('priced-one')
+  check('the same order again → the SAME window, never a second one', r.ok && r.window === 'w1' && windows.length === 1, JSON.stringify(r))
   let s = await orderStatus(root, PRICED, { base })
-  check('the status pulled: not paid', s.ok && s.paid === false)
+  check('the status pulled: not paid, «ждём оплату»', s.ok && s.paid === false && /Ждём оплату/.test(s.say))
   state.pricedPaid = true
   s = await orderStatus(root, PRICED, { base })
   check('after the payment: paid, the record follows', s.ok && s.paid === true && readOrders(root).find((o) => o.order === PRICED)?.paid === true)
 
-  state.link = 'http://evil.example/pay'
+  // 881-2 — the defects of round 1
   const before = windows.length
-  r = await purchase(root, { cart: [{ slug: 'priced-one' }], by: 'market', consent, base, add })
-  check('negative: a priced order without an https link → refused, no window', !r.ok && windows.length === before)
-  s = await orderStatus(root, 'ord-' + 'c'.repeat(24), { base })
-  check('negative: an unknown order → 404', !s.ok && s.status === 404)
+  r = await buy('nolink-one')
+  const j1 = journal().at(-1)
+  check('negative: a priced order without a link → 502, no window, the sentence names it', !r.ok && r.status === 502 && windows.length === before && /не дал ссылку/.test(r.say), JSON.stringify(r))
+  check('negative: … that order is NOT recorded (no phantom in «Покупки»)', !readOrders(root).some((o) => o.order === NOLINK))
+  check('… one journal line: purchase, the order, the cart', j1?.door === 'purchase' && j1.order === NOLINK && j1.error === 'no-checkout-link' && j1.cart?.[0] === 'nolink-one', JSON.stringify(j1))
+  r = await buy('down-one')
+  const j2 = journal().at(-1)
+  check('negative: the store fails → its status and Stripe\'s words verbatim in the journal', !r.ok && j2?.status === 500 && j2.error === 'boom' && j2.reason === 'Stripe: No API key provided', JSON.stringify(j2))
+  r = await buy('unavail-one')
+  check('the store\'s 502 checkout-unavailable → 502, «не дал ссылку», journaled', !r.ok && r.status === 502 && /не дал ссылку/.test(r.say) && journal().at(-1)?.reason === 'Stripe test keys are not set')
+  r = await purchase(root, { cart: [{ slug: 'free-one' }], by: 'market', consent, base: 'http://127.0.0.1:9', io })
+  check('negative: the store unreachable → status 0 in the journal, a sentence', !r.ok && journal().at(-1)?.status === 0 && /не ответил/.test(r.say))
+
+  r = await buy('held-open')
+  const hw = windows.at(-1)
+  check('409 for an UNPAID order with a link → the payer\'s window again (the buyer is not stuck)', r.ok && r.state === 'awaiting-payer' && r.order === H_OPEN && hw?.href === `${LINK}h` && /7\.00 USD/.test(hw.text), JSON.stringify(r))
+  const n = windows.length
+  r = await buy('held-open')
+  check('… pressed again → the same window', r.ok && r.window === hw.id && windows.length === n)
+  r = await buy('held-stuck')
+  check('negative: 409 for an unpaid order with no link → 502, journaled «held-unpaid», no window', !r.ok && r.status === 502 && journal().at(-1)?.error === 'held-unpaid' && journal().at(-1)?.order === H_STUCK && windows.length === n, JSON.stringify(r))
+  const asked = state.calls.order
+  r = await buy('held-paid')
+  check('409 for a paid starter (v1.5) → already-ordered without asking the order', r.ok && r.state === 'already-ordered' && r.items[0]?.order === H_PAID && state.calls.order === asked)
+
+  r = await buy('priced-two')
+  const old = r.window
+  check('v1.5: a priced order → its window', r.ok && r.order === R1 && !!old)
+  r = await buy('priced-two')
+  check('v1.5 replaces: a new order and a new window', r.ok && r.order === R2 && r.window !== old, JSON.stringify(r))
+  check('… the old order is closed in the records and its window taken back (panel and Telegram)', readOrders(root).find((o) => o.order === R1)?.replacedBy === R2 && windows.find((x) => x.id === old)?.dropped === true && closedTg.includes(`${old}:dropped`))
+  s = await orderStatus(root, R1, { base })
+  check('the replaced order\'s status → «заменён новым»', s.ok && s.status === 'replaced' && /заменён/.test(s.say))
+
+  s = await orderStatus(root, id('9'), { base })
+  check('negative: an unknown order → 404, journaled', !s.ok && s.status === 404 && journal().at(-1)?.door === 'order')
   s = await orderStatus(root, 'nonsense', { base })
   check('negative: a malformed order → 400, the store not asked', !s.ok && s.status === 400)
 } finally {
