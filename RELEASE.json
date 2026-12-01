@@ -1,20 +1,16 @@
 {
-  "version": "1.3.6",
+  "version": "1.3.7",
   "date": "2026-12-01",
   "notes": {
     "en": [
-      "Buying a starter works end to end: «Оплатить» in the cart opens Stripe at once, and the store's «Вернуться в проект» brings you back to «Купленные».",
-      "The payment window also comes to Telegram with two buttons: «Pay» and «I paid — check»; the answer comes as a new message.",
-      "The node notices the payment by itself (your return, the button, «Готово») and installs the starter once, then says «installed».",
-      "An unpaid order never stands in the way: a new purchase replaces it. Every store failure is written in the node's journal.",
-      "The marketplace: a blue cart badge, a plain sentence instead of «pending», the author's page first, bought starters marked «Уже куплен»."
+      "A node update no longer leaves a native element on its old version because the node's own settings changed.",
+      "The settings CONFIG writes into an element (its switches, its look) now ride over the new version: the node's values stay, the new ones arrive.",
+      "The marketplace client v0.1.6 reaches every server with this update."
     ],
     "ru": [
-      "Покупка стартера работает до конца: «Оплатить» в корзине сразу открывает Stripe, а «Вернуться в проект» на странице магазина ведёт обратно в «Купленные».",
-      "Окно оплаты приходит и в Telegram с двумя кнопками: «Оплатить» и «Я оплатил — проверить»; ответ приходит новым сообщением.",
-      "Узел сам замечает оплату (возврат, кнопка, «Готово») и один раз ставит стартер, потом пишет «установлен».",
-      "Неоплаченный заказ больше не мешает: новая покупка его заменяет. Каждый сбой магазина записан в журнал узла.",
-      "«Маркетплейс»: голубой значок корзины, понятная фраза вместо «pending», первой — страница автора, купленные стартеры отмечены «Уже куплен»."
+      "Обновление узла больше не оставляет нативный элемент на старой версии из-за изменённых настроек самого узла.",
+      "Настройки, которые CONFIG пишет в элемент (переключатели, оформление), переезжают на новую версию: значения узла остаются, новые добавляются.",
+      "С этим обновлением клиент «Маркетплейс» v0.1.6 доезжает до каждого сервера."
     ]
   }
 }

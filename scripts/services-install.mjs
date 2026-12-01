@@ -46,6 +46,7 @@ import elementProps from '../lib/web4-items/element-props.cjs'
 import { addressOf } from '../lib/web4-items/address-file.mjs'
 import { elementLanguages } from '../lib/web4-items/element-languages.mjs'
 import { dropStaleTypes } from '../lib/deploy/stale-types.mjs'
+import { isNodeSetting, putSettings, takeSettings } from '../lib/deploy/element-settings-carry.mjs'
 import { progressElement } from './progress.mjs'
 // 654-6: the element's own key — the core's copy of the stores' function (its test vector: scripts/check-element-key.mjs).
 const { elementKeyOf } = createRequire(import.meta.url)('../lib/element-key.cjs')
@@ -778,6 +779,8 @@ for (const entry of registry.services) {
       if (!ownWork) {
         const edited = run('git', ['diff', '--name-only', 'HEAD'], dir, { quiet: true }).out.split('\n').map((l) => l.trim()).filter(Boolean)
           .filter((f) => !/(^|\/)(tsconfig\.json|next-env\.d\.ts)$/.test(f))
+          // 881: the node's settings files (CONFIG writes them) are not the element's work — they ride over the new tag (below)
+          .filter((f) => !isNodeSetting(f))
         if (edited.length) {
           ownWork = true
           say(`  несохранённые правки (${edited.slice(0, 3).join(', ')}${edited.length > 3 ? ` и ещё ${edited.length - 3}` : ''}) — на тег не перевожу, их сохраняет или убирает агент элемента`)
@@ -809,13 +812,18 @@ for (const entry of registry.services) {
       const nextOwned = run('git', ['ls-files', '-m'], dir).out.split('\n').map((l) => l.trim())
         .filter((f) => /(^|\/)(tsconfig\.json|next-env\.d\.ts)$/.test(f))
       if (nextOwned.length) run('git', ['checkout', '--quiet', '--', ...nextOwned], dir)
+      // 881 (round 2 on aifa.dev: the marketplace client stayed on v0.1.5 for one file CONFIG had written): the node's settings are taken
+      // before the checkout and merged into the tag's version after it — the node's values win, the tag's new keys come
+      const settings = takeSettings(dir, run)
       const co = run('git', ['checkout', '--quiet', `tags/${entry.version}`], dir)
       if (co.rc !== 0) {
+        putSettings(dir, settings)
         say(`  ОШИБКА перехода на ${entry.version}: ${co.out.trim().split('\n').slice(-1)[0]}`)
         failed += 1
         continue
       }
-      say('  обновлён до закреплённой версии')
+      const carried = putSettings(dir, settings)
+      say(`  обновлён до закреплённой версии${carried.length ? `; настройки узла перенесены (${carried.join(', ')})` : ''}`)
     }
 
     // 🔒 Сверяем ФАКТ, а не код возврата: версия, на которой мы стоим, обязана
