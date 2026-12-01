@@ -79,6 +79,8 @@ scratchpad) allowed 20:11. Find why the boundary hook judged its own folder outs
 folder, both items back). Deployed, builtAt 20:13:39. Window dcf31b68: Roma opens the Mini App from the bot (the last proof). DEFECT of the
 template: `npm run a2a -- send a7v66` → «Unauthenticated: send the node key in the X-Node-Key header»; zkya7 waits Roma's «да» on what to
 search before building the Exa call. Next after Roma's press: the template v0.3.256 from the bench → a NEW element, the research cycle.
+**20:16:** the Mini App PROVEN LIVE — Roma opened it from the bot on his phone at 20:14, «Администрирование элемента» without the plate
+(zkya7 b3e860a, his screenshot). Window dcf31b68 closed. Queued for zkya7: the a2a send key fix (Roma 2777 «да я разрешаю делай»).
 **Now (old):** the worker-diary proof — `task zkya7 --work` waits Roma's permission in its bot (baseline: 28 rows, one
 session 6802f126; old code → null); the interests proof from Roma's own talk (`data/node/memory/interests/zkya7.json`); then step 4 of
 Roma 2726 — a NEW element born from v0.3.255, the research cycle again (readiness lines). Old next action: core rebuild (`serve:rebuild`, detached) started ~17:56 → on return: `serve:status`; live proof of the door
