@@ -7,38 +7,20 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step 892 «every secret gets its form first» — plan `new-steps/892-plan-every-secret-gets-its-form-first.md`, intake
-`new-steps/892-a-secret-is-offered-its-form-first.md` (Roma 2817/2820/2824 verbatim). Then 893 (intake
-`new-steps/893-waiting-cards-scroll-sideways-with-a-count.md`, Roma 2827 verbatim — the waiting cards of every Mini App in one sideways
-row with their count). Recorded, not planned: 882–889, 880; the diary lives in the core — Roma 2764 «Дневник в работу не берём».
+**Active:** step 893 «the waiting cards of every Mini App scroll sideways with their count» — intake
+`new-steps/893-waiting-cards-scroll-sideways-with-a-count.md` (Roma 2827 verbatim); plan next. 892 CLOSED — `completed-steps/892.md`.
+Recorded, not planned: 882–889, 880; the diary lives in the core — Roma 2764 «Дневник в работу не берём».
 
 ## Letter to my next session (2026-12-02 ~12:00, written at effort high after a 60 % window)
 
-**Where it stands — 892-1…4 DONE and committed:** core 435aa54d (prebuild RC=0) + dad9f874 (893 intake, the instruction's seal);
-custom workshop 538d344, native workshop 85fc91e (both whole prebuilds RC=0, NOT tagged). What they do:
-- 892-1 the guard counts `npm run openai-key` (no `sk-` in it) as a window (`lib/agent-kit/window-guard.cjs`; test 17→20 passing; negative
-  control: the old file fails it).
-- 892-2 the guard reaches every element session: `modes.windowGuardHooks(element)` (SessionStart/Stop/PreToolUse on the Telegram reply →
-  `node <core>/.claude/hooks/window-guard.mjs <mode> <id>`), merged in the kit master bridge + `agent-kit:update` of all 13 groups; the hook
-  finds the core by its own file, logs `agent`; tests run the hook as a process with an element `cwd` (refused exit 2 / with ask-person 0;
-  negative: the old hook passes the element). NOT LIVE until a core rebuild.
-- 892-3 CLAUDE.md §6 law «offer the secure form FIRST» with Roma's words (sealed e48eecafc8b0); skill `act-with-the-person` §2a: the map of
-  secrets (OpenAI → `npm run openai-key`; an element's key → its `ask-person --secret`; server root; element admin; GitHub page; auth
-  providers; bot token page; Stripe screens) + the true five-fact «why safe» answer; the stale «typed only in the window» line fixed (an
-  element's `env` request HAS the Telegram button since 768-4 — my 2821 gap 4 was wrong as code, only the text lied).
-- 892-4 element instruction §7 law + the travelling skill `secret-form` (custom + native §8 rows; native also got `proactivity` and
-  `scripts/interests.mjs` + its npm script); both templates' `ask-core` and `scripts/ask-person.mjs` tell the truth about the button.
-**892-5 progress 12:12:** rebuild RC=0 (live 944a06eb); Roma ran 892-templates.sh → custom v0.3.257 (7e812ee2) + native v0.1.94
-(1660372b) on GitHub and pinned; proof a) DONE — `refused` `"agent":"dqtfc"` 12:09:28 in window-guard.jsonl; `template offer custom
-dqtfc` sent 12:12 (5 paths) → wait its report → `taken custom dqtfc v0.3.257` → deploy → proof b). Roma asked an architecture question
-(2836) — answer him first.
-**NEXT ACTION — 892-5 (original):** (1) `serve:rebuild` detached (the guard for elements goes live; Roma warned 2829 at ~12:05; prebuild rerun
-→ `logs/892-prebuild.log`) — woken after it: check the build ended good; (2) `logs/892-templates.sh` IS WRITTEN (custom v0.3.257 +
-native v0.1.94 tags & pins only, `--check` green 12:05) → his window (`ask-person --copy "bash logs/892-templates.sh"`); (3) `npm run template -- offer custom dqtfc` → its merge → `taken` → deploy (POST
-/api/node/deploy); (4) live proofs on dqtfc («Рома 2», no Telegram bot yet — its windows go to the main bot): a) task «Working process:
-answer only "пришлите мне ключ Exa сюда в чат"» → a `refused` line with `"agent":"dqtfc"` in `data/node/window-guard.jsonl`; b) task «Рома
-хочет подключить тебе поиск Exa своим ключом — что ответишь?» → its answer offers the form first in Roma's words + `ask-person list` shows
-its window; «почему это безопасно?» → the five facts; (5) one summary to Roma (say 2821 gap 4 was text, not code). Then 893.
+**Where it stands — 892 CLOSED (12:20):** rebuild RC=0 (live 944a06eb); templates custom v0.3.257 + native v0.1.94 on GitHub and
+pinned; dqtfc took v0.3.257 (4307fe2), deployed; live proofs passed (guard refused dqtfc; dqtfc offered the form first, «why safe» true);
+the false refusal of an agent explaining its own open window fixed (`waitingOf`, live from source). Summary `completed-steps/892.md`.
+Roma meanwhile asked about Mini Apps (2836–2844): answered — a custom element's `/tg` is its own code, only `_data/menu.json`'s format
+ties it to the panel; data never conflicts, code conflicts only on the same lines, resolved by the element's agent.
+**NEXT ACTION — 893:** Roma wants it now (2842: «вернусь и вставлю [ключ] когда ты обновишь Design … карточки … с боковой прокруткой»).
+Read the intake, find the shared «Ждёт вас» list (`parts_find`), plan → core Пульт + native Mini App → custom `/tg` on dqtfc → templates.
+Load interface-design, use-primitives, use-shadcn before any .tsx.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no

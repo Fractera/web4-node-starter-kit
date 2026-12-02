@@ -111,7 +111,7 @@ t('the refusal names the way (ask-person, --copy, the deviation line)', () => {
   const runStop = (entries) => {
     const tr = j(el, `t${Math.random().toString(36).slice(2)}.jsonl`)
     writeFileSync(tr, entries.map((e) => JSON.stringify(e)).join('\n') + '\n')
-    return spawnSync(process.execPath, [hook, 'stop', 'dqtfc'], { cwd: el, input: JSON.stringify({ cwd: el, transcript_path: tr, session_id: 'test' }), encoding: 'utf8', env: { ...process.env, WINDOW_GUARD_LOG_DIR: logDir } })
+    return spawnSync(process.execPath, [hook, 'stop', 'dqtfc'], { cwd: el, input: JSON.stringify({ cwd: el, transcript_path: tr, session_id: 'test' }), encoding: 'utf8', env: { ...process.env, WINDOW_GUARD_LOG_DIR: logDir, WINDOW_GUARD_ASKS_ROOT: el } })
   }
   const ASK = 'Пришлите мне ключ Exa сюда в чат, я его сохраню.'
   t('892-2 an element session: a key asked in the chat with no window is refused (exit 2), the journal names the element', () => {
@@ -130,4 +130,26 @@ t('the refusal names the way (ask-person, --copy, the deviation line)', () => {
     assert.equal(m.windowGuardHooks('build'), null)
   })
 }
+// 892-5 (✗ 2026-12-02 12:14: dqtfc explained its own open Exa window and was refused): a window of this agent that still waits covers its kind
+const SAFE = 'Почему это безопасно: ключ идёт прямо в узел. Окно с полем для EXA_API_KEY уже ждёт вас внизу пульта, введите ключ там.'
+const ASKS = [
+  { id: 'a1', by: 'dqtfc', secret: { kind: 'env', name: 'EXA_API_KEY' } },
+  { id: 'a2', by: 'build', copy: 'npm run serve:autostart' },
+  { id: 'a3', by: 'dqtfc', secret: { kind: 'env', name: 'OLD' }, doneAt: '2026-12-01T00:00:00Z' },
+]
+t('892-5 its own secret window still open → the explanation passes («waiting»)', () => {
+  assert.ok(g.actsIn(SAFE).includes('secret'), `not a secret act: ${g.actsIn(SAFE)}`)
+  const w = g.waitingOf(ASKS, 'dqtfc')
+  assert.deepEqual(w, { secret: 1, command: 0 })
+  assert.deepEqual([g.verdict(SAFE, g.turnOf([user('почему безопасно?'), said(SAFE)]), w).why], ['waiting'])
+})
+t('892-5 negative: another agent\'s window, a closed one, or a window of another kind does not cover it', () => {
+  const turn = g.turnOf([user('почему безопасно?'), said(SAFE)])
+  assert.equal(g.verdict(SAFE, turn, g.waitingOf(ASKS, 'k9u76')).pass, false)
+  assert.equal(g.verdict(SAFE, turn, g.waitingOf([ASKS[2]], 'dqtfc')).pass, false)
+  assert.equal(g.verdict(SAFE, turn, g.waitingOf(ASKS, 'build')).pass, false) // build has a command window, not a secret one
+  assert.equal(g.verdict(MORNING, g.turnOf([user('x'), said(MORNING)]), g.waitingOf(ASKS, 'dqtfc')).pass, false) // a secret window never covers «!»/sudo
+  assert.equal(g.verdict(SAFE, turn).pass, false) // no waiting known — as before
+})
+
 console.log(`window-guard: ${passed} passed${process.exitCode ? ', FAILED' : ''}`)

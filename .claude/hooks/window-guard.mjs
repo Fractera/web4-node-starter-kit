@@ -31,6 +31,14 @@ function log(event, extra) {
   } catch { /* the journal never stops the agent */ }
 }
 
+// 892-5: the windows this agent put earlier that still wait (the core's open requests) — they cover an act of their own kind.
+function waiting() {
+  try {
+    const asks = process.env.WINDOW_GUARD_ASKS_ROOT // a test gives its own open requests (an empty folder — none)
+    return guard.waitingOf(req(path.join(root, "lib", "node", "person-asks.cjs")).open(asks || root), agent)
+  } catch { return null }
+}
+
 function turn() {
   try { return guard.turnOf(guard.parseTranscript(readFileSync(String(call?.transcript_path ?? ""), "utf8"))) } catch { return { texts: [], commands: [], asks: 0 } }
 }
@@ -50,9 +58,10 @@ if (mode === "start") {
 if (mode === "stop") {
   const t = turn()
   const text = t.texts.join("\n\n")
-  const v = guard.verdict(text, t)
+  const v = guard.verdict(text, t, waiting())
   if (v.pass) {
     if (v.why === "deviation") log("deviation", { acts: v.acts, why: v.deviation })
+    if (v.why === "waiting") log("waiting-window", { acts: v.acts })
     process.exit(0)
   }
   if (call?.stop_hook_active === true) {
@@ -67,7 +76,7 @@ if (mode === "stop") {
 if (mode === "reply") {
   const text = String(call?.tool_input?.text ?? "")
   const t = turn()
-  const v = guard.verdict(text, t)
+  const v = guard.verdict(text, t, waiting())
   if (v.pass) {
     if (v.why === "deviation") log("deviation", { acts: v.acts, why: v.deviation, where: "telegram" })
     process.exit(0)
