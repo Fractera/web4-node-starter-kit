@@ -250,5 +250,17 @@ await t('780: «+ Новый элемент» — the last row of «Ваши», 
   assert.ok(nl.parse(nl.head('pult-request', 'build') + 'x'), 'the kind is known to the node')
 })
 
+await t('893: two or more waiting cards — one sideways row that snaps, 85% wide so the next peeks, the count in the header; one card — no row', () => {
+  for (const l of ['ru', 'en']) {
+    const h = page.html(l)
+    assert.match(h, /\.asks-row\{[^}]*overflow-x:auto[^}]*scroll-snap-type:x mandatory/, `${l}: the row scrolls sideways and snaps`)
+    assert.match(h, /\.asks-row>\.ask\{flex:0 0 85%[^}]*scroll-snap-align:start/, `${l}: a card is 85% wide and snaps at its start`)
+    assert.ok(h.includes(l === 'ru' ? 'Ждёт подтверждения · {n}' : 'Waiting for confirmation · {n}'), `${l}: the count words`)
+  }
+  const ru = page.html('ru'), at = ru.indexOf('function render(s)'), end = ru.indexOf('var mine=', at), body = ru.slice(at, end)
+  assert.ok(/if\(nAsk>1\)\{askBox=el\('div','asks-row'\)/.test(body), 'the row is made only for two or more (negative: one card stays in the column)')
+  assert.ok(!/main\.appendChild\(askCard/.test(body) && /askBox\.appendChild\(askCard\(a\)\)/.test(body), 'every card goes into the box, none past it')
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===TG_APP_FAILED=== ${passed} passed` : `===TG_APP_OK=== ${passed} passed`)
