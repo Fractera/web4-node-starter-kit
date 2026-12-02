@@ -258,7 +258,7 @@ await test('894-6: the factory card at birth — none before the node bot is con
     assert.equal(r2.already, true)
     assert.equal(r2.id, r1.id)
     assert.equal(cards(root), 1)
-    assert.equal(tgStub.calls.filter((c) => c.method === 'sendMessage').length, 1, 'its message goes to Telegram once')
+    assert.equal(tgStub.calls.filter((c) => c.method === 'sendMessage').length, 1, 'its message goes to Telegram once') // 639: остаётся (a test counting the card's one message)
     rmSync(root, { recursive: true, force: true })
     const made = await readyRoot() // negative: the factory is there — no card
     nodeBot(made, true)
