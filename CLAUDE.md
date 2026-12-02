@@ -428,6 +428,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - **The person's own act is a window, never a chat line** (the owner, 2026-11-16: «уведомление на экране которое невозможно пропустить … и
   подтвердить о его завершении»): `npm run ask-person` — orange at the bottom of every panel page, with a hint of what may pop up;
   «Готово» wakes the agent that asked, which checks the result itself; every element has the same command (skill `act-with-the-person`).
+  A key, a token or a password the work needs — its secure form is OFFERED FIRST, in that same answer (the owner, 2026-12-02: «я выведу
+  вам защищенную форму для передачи ключа в переменной окружения прямо из этого чата. Почему это безопасно? Можете спросить — я
+  отвечу»); which form for which secret, and the true answer to «почему безопасно», — that skill.
 - The Fractera mark in the footer is never touched or moved up.
 - Never read the node's `.env.local` — it holds the keys of the whole node. Never read or edit an element's code — elements build
   themselves (the core's settings deny `WEB4-ITEMS/**`).

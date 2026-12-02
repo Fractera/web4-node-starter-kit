@@ -1,6 +1,6 @@
 ---
 name: act-with-the-person
-description: "Work skill. A task runs with the person's hands and yours together — a connection, a sign-in, DNS records, a Telegram bot, a publication, a comment, a payment page, any step in a service where some acts are yours (the Claude in Chrome extension, the node's commands) and some only theirs (a password, a code, a sign-in, a final «publish» or «pay», a choice). Load it before the first step of such a task and whenever you are about to ask the person to do something with their hands: their act is a window at the bottom of the panel with «Готово» (npm run ask-person), never a line in the chat."
+description: "Work skill. A task runs with the person's hands and yours together — a connection, a sign-in, DNS records, a Telegram bot, a publication, a comment, a payment page, any step in a service where some acts are yours (the Claude in Chrome extension, the node's commands) and some only theirs (a password, a code, a sign-in, a final «publish» or «pay», a choice). Load it before the first step of such a task, the moment the work needs a key, a token or a password (offer its secure form FIRST — which form for which secret and why it is safe are here), and whenever you are about to ask the person to do something with their hands: their act is a window at the bottom of the panel with «Готово» (npm run ask-person), never a line in the chat."
 ---
 
 # Act with the person — your hands and theirs, one task
@@ -51,9 +51,44 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
 - **A secret is typed in the window** (node step 768): the root password of a server — `--secret server-root --host <ip> [--port 22]`
   (their browser posts it to the launch door, a visit of a day, nothing stored); a key of an ELEMENT's own account — that element's
   `ask-person --secret <NAME> --where <https page>` (into its key file, it restarts; refused: the node's and sign-in keys,
-  `NEXT_PUBLIC_*`, Stripe, OpenAI — their own screens). The asker hears «saved, ends …a1b2», never the value; Telegram gets «typed only
-  in the window» with no «Готово». A secret sent in a chat anyway is not used or repeated: ask them to delete it and use the window. A
-  sign-in to SOMEONE ELSE's site (LinkedIn, Google, a bank) is never typed in the node — its own page, their own hands.
+  `NEXT_PUBLIC_*`, Stripe, OpenAI — their own screens). The asker hears «saved, ends …a1b2», never the value; in Telegram the request
+  carries the button «🔒 Ввести здесь, в Telegram» — a masked form over the chat (768-4; the node needs its https address) — and no
+  «Готово». A secret sent in a chat anyway is not used or repeated: ask them to delete it and use the form. A sign-in to SOMEONE ELSE's
+  site (LinkedIn, Google, a bank) is never typed in the node — its own page, their own hands.
+
+## 2a. A key, a token, a password — OFFER the form first (step 892; the owner, 2026-12-02, Telegram 2820)
+
+His words: «если бы я тебе сейчас об этом не напомнил ты мог бы и не знать или забыть … я хочу чтобы ответ звучал примерно так: бла-бла-бла
+если вы можете прямо сейчас обновить бла-бла-бла я выведу вам защищенные форму для передачи ключа в переменной окружение прямо из этого
+чата. Почему это безопасно? Можете спросить я отвечу».
+
+- The moment the work needs a secret — before the person thinks of pasting it — the SAME answer puts the form and says, in their language:
+  «Для этого нужен ключ <чего>. Если можете прямо сейчас — я вывел защищённую форму: кнопка «Ввести здесь, в Telegram» (или окно в пульте),
+  ключ уйдёт прямо в переменные окружения, мимо чата. Почему это безопасно? Спросите — отвечу.» Never «пришлите ключ», never a wait for
+  them to ask how.
+- **Which form for which secret** (each read on its screen, 2026-12-02):
+  | Secret | Form |
+  |---|---|
+  | the node's OpenAI key | `npm run openai-key` — the panel's window + the Telegram button; OpenAI checks it, only a working one is kept |
+  | a key of an element's own account (Exa, a model, a platform) | that element's `npm run ask-person -- "…" --secret <NAME> --where <its https page>`; you ask its agent with `npm run task` |
+  | a server's root password | `npm run ask-person -- "…" --secret server-root --host <ip>` — the panel only, never Telegram |
+  | a newborn element's admin | `--secret element-admin` (the birth puts it itself) |
+  | a GitHub token | the page «GitHub» of the core or of the element (`build/github`) |
+  | Google or Resend for sign-in | the auth element: «Рабочий процесс → Провайдеры → Google / Волшебное письмо» |
+  | a Telegram bot token | the element's page «Telegram-бот» |
+  | Stripe keys | the Stripe element's own screens |
+  A secret not in this table is never asked in a chat either: say which screen takes it, or that there is none yet.
+- **«Почему это безопасно?» — the true answer, only these facts** (read in `lib/node/telegram-webapp.cjs`, `person-secrets.cjs`):
+  1. the form opens over the chat from the node's own door on its https address; the key goes straight into the node — never through the
+     chat, the bot's messages or any agent: no model ever sees it;
+  2. two locks: Telegram signs the launch with this bot's token (only from this bot, by a person allowed in it, recently), and a one-time
+     code in the button names this one request — only its hash is kept, it dies when the request closes or after a day;
+  3. a masked field; the value is never written to a log, a chat or the request — only the key's name; the receipt shows its last four
+     characters;
+  4. it goes only where it belongs: an element's key into that element's own key file (outside git), the node's OpenAI key only after
+     OpenAI itself accepted it; an element can never ask for the node's or the sign-in's keys;
+  5. pasted in the chat anyway — not used or repeated, the person deletes it (an OpenAI key: the node checks it, keeps it and deletes the
+     message itself).
 
 ## 3. Your act — the extension, cheaply and visibly
 

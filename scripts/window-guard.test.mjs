@@ -37,6 +37,17 @@ t('ask-person list / drop / done is not a window', () => {
   const turn = g.turnOf([user('x'), ran('npm run ask-person -- list'), ran('npm run ask-person -- drop ab12cd34'), said(MORNING)])
   assert.equal(turn.asks, 0)
 })
+// 892-1 (✗ 2026-12-02: the OpenAI key form was put with `npm run openai-key` and the guard did not count it)
+const KEY_ANSWER = 'Введите ключ OpenAI: форма уже пришла кнопкой «Ввести здесь, в Telegram».'
+t('892-1 the OpenAI key form (npm run openai-key) is a window', () => {
+  const turn = g.turnOf([user('хочу ввести ключ'), ran('npm run -s openai-key 2>&1 | tail -3'), result(), said(KEY_ANSWER)])
+  assert.equal(turn.asks, 1)
+  assert.deepEqual([g.verdict(KEY_ANSWER, turn).pass, g.verdict(KEY_ANSWER, turn).why], [true, 'window'])
+})
+t('892-1 negative: saving a key (openai-key sk-…) puts no window, and no form at all is refused', () => {
+  assert.equal(g.turnOf([user('x'), ran('npm run openai-key -- sk-proj-abc123 --chat 1 --message 2'), said(KEY_ANSWER)]).asks, 0)
+  assert.equal(g.verdict(KEY_ANSWER, g.turnOf([user('x'), said(KEY_ANSWER)])).pass, false)
+})
 t('a conscious deviation «⟦без окна: …⟧» passes and carries its reason', () => {
   const text = `${MORNING}\n⟦без окна: панель недоступна, ядро лежит, окно некуда поставить⟧`
   const v = g.verdict(text, g.turnOf([user('x'), said(text)]))
@@ -88,4 +99,35 @@ t('the refusal names the way (ask-person, --copy, the deviation line)', () => {
   for (const s of ['npm run ask-person', '--copy', '⟦без окна:']) assert.ok(r.includes(s), s)
 })
 
+// 892-2: the hook as an ELEMENT's session runs it — by the core's path, `cwd` = the element's own folder (no guard there), its id named.
+{
+  const { mkdtempSync, writeFileSync, readFileSync: rf, mkdirSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join: j } = await import('node:path')
+  const { spawnSync } = await import('node:child_process')
+  const hook = j(import.meta.dirname, '..', '.claude', 'hooks', 'window-guard.mjs')
+  const el = mkdtempSync(j(tmpdir(), 'wg-element-'))
+  const logDir = j(el, 'log'); mkdirSync(logDir)
+  const runStop = (entries) => {
+    const tr = j(el, `t${Math.random().toString(36).slice(2)}.jsonl`)
+    writeFileSync(tr, entries.map((e) => JSON.stringify(e)).join('\n') + '\n')
+    return spawnSync(process.execPath, [hook, 'stop', 'dqtfc'], { cwd: el, input: JSON.stringify({ cwd: el, transcript_path: tr, session_id: 'test' }), encoding: 'utf8', env: { ...process.env, WINDOW_GUARD_LOG_DIR: logDir } })
+  }
+  const ASK = 'Пришлите мне ключ Exa сюда в чат, я его сохраню.'
+  t('892-2 an element session: a key asked in the chat with no window is refused (exit 2), the journal names the element', () => {
+    const r = runStop([user('подключи поиск'), said(ASK)])
+    assert.equal(r.status, 2, r.stderr)
+    assert.match(rf(j(logDir, 'window-guard.jsonl'), 'utf8'), /"agent":"dqtfc".*"refused"|"event":"refused".*"agent":"dqtfc"/)
+  })
+  t('892-2 an element session: the same answer after its own `npm run ask-person … --secret` passes (exit 0)', () => {
+    const r = runStop([user('подключи поиск'), ran('npm run ask-person -- "Ключ Exa для поиска" --secret EXA_API_KEY --where https://dashboard.exa.ai/api-keys'), result(), said(ASK)])
+    assert.equal(r.status, 0, r.stderr)
+  })
+  const m = (await import('node:module')).createRequire(import.meta.url)('../lib/agent-kit/modes.cjs')
+  t('892-2 the bridge gives an element session the guard (start, stop, the Telegram reply); the main agent keeps its own', () => {
+    const h = m.windowGuardHooks('dqtfc')
+    assert.ok(h && /window-guard\.mjs stop dqtfc$/.test(h.Stop[0].hooks[0].command) && h.PreToolUse[0].matcher === 'mcp__plugin_telegram_telegram__reply' && /start dqtfc$/.test(h.SessionStart[0].hooks[0].command))
+    assert.equal(m.windowGuardHooks('build'), null)
+  })
+}
 console.log(`window-guard: ${passed} passed${process.exitCode ? ', FAILED' : ''}`)

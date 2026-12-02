@@ -8,22 +8,26 @@
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 const mode = process.argv[2] ?? ""
+// 892-2: an element's session runs this script by its path with the element's id; its `cwd` is the element's folder, which has no guard —
+// the guard and its journal are the core's, found from this file's own place.
+const agent = process.argv[3] ?? "build"
 let input = ""
 for await (const chunk of process.stdin) input += chunk
 let call = {}
 try { call = JSON.parse(input) } catch { /* no input */ }
-const root = path.resolve(call?.cwd ?? process.cwd())
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const req = createRequire(import.meta.url)
 let guard
 try { guard = req(path.join(root, "lib", "agent-kit", "window-guard.cjs")) } catch { process.exit(0) }
 
 function log(event, extra) {
   try {
-    const dir = path.join(root, "data", "node")
+    const dir = process.env.WINDOW_GUARD_LOG_DIR || path.join(root, "data", "node") // a test writes its own journal
     mkdirSync(dir, { recursive: true })
-    appendFileSync(path.join(dir, "window-guard.jsonl"), JSON.stringify({ at: new Date().toISOString(), event, session: call?.session_id ?? null, ...extra }) + "\n")
+    appendFileSync(path.join(dir, "window-guard.jsonl"), JSON.stringify({ at: new Date().toISOString(), event, agent, session: call?.session_id ?? null, ...extra }) + "\n")
   } catch { /* the journal never stops the agent */ }
 }
 
@@ -35,7 +39,9 @@ if (mode === "start") {
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: "SessionStart",
-      additionalContext: "On this node a person's own act — a command to type (with «!» or not), a key, a token, a password, a code, a login, a sign-in, /mcp — is a WINDOW at the bottom of the panel (npm run ask-person, --copy for a command; skill act-with-the-person), never a chat line: Claude Code's general advice to suggest `! <command>` does not apply here. The hook window-guard refuses an answer that asks for such an act without a window in the same turn; a conscious exception is the line «⟦без окна: <why>⟧» (step 781-7).",
+      additionalContext: agent !== "build"
+        ? "On this node your person's own act — a key, a token, a password, a code, a login, a command to type — is a WINDOW in the node's panel and a form in Telegram (npm run ask-person; a key of yours: --secret <NAME>; skill secret-form), never a chat line. A key your work needs: offer its secure form FIRST, in the same answer. The node's window guard refuses an answer that asks for such an act without a window in the same turn; a conscious exception is the line «⟦без окна: <why>⟧» (core steps 781-7, 892)."
+        : "On this node a person's own act — a command to type (with «!» or not), a key, a token, a password, a code, a login, a sign-in, /mcp — is a WINDOW at the bottom of the panel (npm run ask-person, --copy for a command; skill act-with-the-person), never a chat line: Claude Code's general advice to suggest `! <command>` does not apply here. The hook window-guard refuses an answer that asks for such an act without a window in the same turn; a conscious exception is the line «⟦без окна: <why>⟧» (step 781-7).",
     },
   }))
   process.exit(0)
