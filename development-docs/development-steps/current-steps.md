@@ -10,7 +10,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active:** step 894 «an admin's landing: an invitation (link + QR) → self sign-up as the element's admin → a bot in one press» —
 intake `new-steps/894-a-bot-in-one-press-managed-bots.md` (Roma 2912–2924 verbatim), PLAN `new-steps/894-plan-an-invitation-qr-a-landing-
 and-a-bot-in-one-press.md` (17:20, 5 substeps, build A after 894-1), mockups `logs/894-mock/{1-invite-window,2-landing-welcome,3-landing-
-admin,4-landing-bot-ready,5-landing-used,6-bot-one-press}.png` (generator: the session scratchpad, not kept). **WAITS Roma's «да».**
+admin,4-landing-bot-ready,5-landing-used,6-bot-one-press}.png` (generator: the session scratchpad, not kept). **APPROVED** — Roma 2938
+(17:25, verbatim): «В работу немедленно жду с нетерпением». 894-1 (the factory) IN WORK.
 Roma 2930 (17:17, verbatim): «Ты мне самое главное скажи наша стратегия может существовать в таком виде или нет. Если нету зайчик ли что
 можно сделать, но пришли мне этот ответ только после того как закончишь план» → answered with the plan: YES (the t.me/newbot link).
 ✗ Corrected: the intake's 16:50 line «reply keyboard only, no link» was wrong — the link exists (features#managed-bots, Bot API 9.6).
@@ -48,8 +49,9 @@ question «на каком языке приложение?» (English always + 
 (Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
 (skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
 
-**NEXT ACTION (17:25):** the plan is written and sent with the mockups — wait Roma's «да» (verbatim into the plan's §6), then 894-1 (the
-factory, `lib/node/bot-factory.cjs`) → warn him → build A with 893-10 inside. The paragraph below is the brief the plan was written from.
+**NEXT ACTION (17:27):** 894-1 — `lib/node/bot-factory.cjs` (save · state · link · drain, stubbed-Telegram test), the connect half in
+the core (saveToken + admit creator & architect + restrict + notice), the factory card (`check factory`) and «Создать бота» on top of
+the bot card's window; prebuild RC=0 → warn Roma → build A (893-10 inside) → his factory bot → «Рома 2» by one press. The paragraph below is the brief the plan was written from.
 **The brief (done):** his shape hop by hop → what exists (element admin role
 `lib/web4-items/element-admin-role.cjs`, `lib/node/element-admin-ask.cjs`, `lib/auth/element-admin.ts`, sign-in element; Google provider
 ready, keys needed — skill `use-auth-providers`; 893-10 bot card; the Pult's cards/windows `page-window.cjs`) → new: (1) LIVE EXPERIMENT

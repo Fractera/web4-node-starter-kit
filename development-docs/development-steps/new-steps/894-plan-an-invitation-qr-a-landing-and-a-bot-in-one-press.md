@@ -126,4 +126,5 @@ inside A). Releases custom v0.3.259 / native v0.1.96 (893-10's `ask-core` rule) 
   a pre-created element → QR from his phone → a friend's phone → admin → bot; the friend's time measured (goal: under a minute).
 
 ## 6. Approval
-Roma's answer goes here verbatim before the first line of code.
+Roma 2938 (2026-12-02 17:25, Telegram, verbatim, to the plan + mockups 2931–2937 and «Даёшь «да» плану и сборке А сегодня?»):
+«В работу немедленно жду с нетерпением». Status: APPROVED — 894-1 in work.
