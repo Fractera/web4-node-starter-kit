@@ -239,8 +239,9 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
     const tail = customTail.map((m) => (m.zone === 'custom' ? upper(m) : m))
     return [...head, zone(ui.zoneNative, 'native', holds(nativeZone, page)), nativeButton, ...grouped.map(upper), ...tail]
   }
-  // Короткое меню: root и кастомные элементы — первым уровнем, только название, щелчок — их «Живой сайт» (`preview` дерева).
-  const named = [...rootTree, ...customs].map((t): WorkspaceItem => upper({ label: t.label, icon: t.icon, href: `${t.href}/preview`, active: !!t.open, ...(t.state ? { state: t.state } : {}) }))
+  // Короткое меню: кастомные элементы — первым уровнем, только название, щелчок — их «Живой сайт» (`preview` дерева). 899-4 (владелец
+  // 2026-12-02, Telegram 3041: «вкладку главный сайт … скрыть … показывать её только … в полном режиме»): root — только в полном меню.
+  const named = [...customs].map((t): WorkspaceItem => upper({ label: t.label, icon: t.icon, href: `${t.href}/preview`, active: !!t.open, ...(t.state ? { state: t.state } : {}) }))
   // «Между секции основное и кастомными элементами в компактной настройках должен быть сепаратор как между паспортом и основной»: та же
   // черта, что над подписью зоны, — без подписи и без переключателя.
   const separator: WorkspaceItem = { label: '', node: <div data-block="mmsep" aria-hidden className="mt-2 border-t border-border" /> }

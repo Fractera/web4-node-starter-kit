@@ -43,7 +43,7 @@ export type ArchitectAction = {
 export type BasicsTerm = { key: string; word: string; aside?: string; text: string; more?: string }
 
 export type ArchitectHomeUi = {
-  /** Три действия, чтобы начать (582). */
+  /** Четыре действия, чтобы начать (582; 899 — Roma 3041: the factory and the first custom element instead of reverse engineering). */
   start: { anchor: string; tab: string; title: string; actions: ArchitectAction[] }
   /** Главный ликбез (582, 599-1). */
   basics: { anchor: string; tab: string; title: string; items: BasicsTerm[] }
@@ -54,7 +54,7 @@ const DICT: Record<string, ArchitectHomeUi> = {
     start: {
       anchor: 'start',
       tab: 'Start',
-      title: 'Three things to do first',
+      title: 'Four things to do first',
       actions: [
         {
           title: 'Activate your Claude Code subscription',
@@ -69,10 +69,16 @@ const DICT: Record<string, ArchitectHomeUi> = {
           label: 'Connect',
         },
         {
-          title: 'Use [[reverse engineering|reverse-engineering]]',
-          text: 'Take apart how popular products work, then build your own on their business ideas and technical solutions.',
-          path: '/root/product-design/reverse-engineering',
-          label: 'Open',
+          title: 'Connect the bot factory',
+          text: 'One more bot you make once in @BotFather. After it, every [[element|element]] gets its own Telegram bot in one press — and the person who pressed owns it.',
+          path: '?ask=factory',
+          label: 'Connect',
+        },
+        {
+          title: 'Create your first custom element',
+          text: 'An element is a separate server of your [[node|node]] with its own agent, address and Telegram bot: a site, a shop, an assistant. Tell the [[main agent|main-agent]] what you want — it creates the element, and the element’s own agent builds and runs it for you, so the work grows without you writing code.',
+          path: '/build/terminal',
+          label: 'Create',
         },
       ],
     },
@@ -128,7 +134,7 @@ const DICT: Record<string, ArchitectHomeUi> = {
     start: {
       anchor: 'start',
       tab: 'Начать',
-      title: 'Три действия, чтобы начать',
+      title: 'Четыре действия, чтобы начать',
       actions: [
         {
           title: 'Активируйте подписку Claude Code',
@@ -143,10 +149,16 @@ const DICT: Record<string, ArchitectHomeUi> = {
           label: 'Подключить',
         },
         {
-          title: 'Используйте [[реверс-инжиниринг|reverse-engineering]]',
-          text: 'Разберите, как устроены популярные продукты, и постройте своё на их бизнес-идеях и технических решениях.',
-          path: '/root/product-design/reverse-engineering',
-          label: 'Открыть',
+          title: 'Подключите фабрику ботов',
+          text: 'Ещё один бот, которого вы делаете однажды в @BotFather. Дальше у каждого [[элемента|element]] свой Telegram-бот появляется одним нажатием, и владеет им тот, кто нажал.',
+          path: '?ask=factory',
+          label: 'Подключить',
+        },
+        {
+          title: 'Создайте первый кастомный элемент',
+          text: 'Элемент — отдельный сервер вашего [[узла|node]] со своим агентом, адресом и Telegram-ботом: сайт, магазин, ассистент. Скажите [[главному агенту|main-agent]], что вы хотите, — он создаст элемент, а собственный агент элемента будет строить и вести его для вас, и дело растёт без вашего кода.',
+          path: '/build/terminal',
+          label: 'Создать',
         },
       ],
     },

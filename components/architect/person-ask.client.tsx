@@ -36,11 +36,13 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
 
   // a guest or a signed-in non-architect gets 401/403 once — then this page asks no more (no refusal every 15 s in the console)
   const refused = useRef(false)
+  // 899-2: «?ask=factory» (the home's third action) opens the factory's card at once; no card yet — the node's bot is not connected
+  const want = useRef<string | null>(typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("ask") : null)
   const refresh = useCallback(() => {
     if (refused.current) return
     fetch(url, { cache: "no-store", credentials: "include" })
       .then((r) => { if (r.status === 401 || r.status === 403) refused.current = true; return r.ok ? r.json() : null })
-      .then((d: { ok?: boolean; asks?: Ask[]; channel?: MainChannel | null } | null) => {
+      .then((d: { ok?: boolean; asks?: Ask[]; channel?: MainChannel | null; factoryReady?: boolean } | null) => {
         if (!d?.ok) return
         setChannel(d.channel ?? null)
         if (held.current) return
@@ -50,10 +52,29 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
         setAsks(list)
         setIndex((i) => (fresh >= 0 ? fresh : Math.min(i, Math.max(0, list.length - 1))))
         if (fresh >= 0) { setOpen(true); setTouched(false) }
+        if (want.current === "factory") {
+          want.current = null
+          if (window.location.search.includes("ask=")) window.history.replaceState(null, "", window.location.pathname)
+          const at = list.findIndex((a) => a.secret?.kind === "bot-factory")
+          if (at >= 0) { setIndex(at); setOpen(true); setTouched(true) } else if (d.factoryReady) { toast.success(ui.factoryReady) } else { toast.error(ui.noBotYet) }
+        }
         if (list.length === 0) setOpen(false)
       })
       .catch(() => {})
-  }, [url])
+  }, [url, ui.noBotYet, ui.factoryReady])
+
+  // 899-2: the home's action is a client-side link (the beacon stays mounted) — its press is taken here and opens the card at once
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='ask=factory']")
+      if (!a) return
+      e.preventDefault()
+      want.current = "factory"
+      refresh()
+    }
+    document.addEventListener("click", onClick, true)
+    return () => document.removeEventListener("click", onClick, true)
+  }, [refresh])
 
   useEffect(() => {
     refresh()
@@ -82,6 +103,8 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
       // 893-3: a tag check — the node did not see the release's tag yet; the card stays
       if (d?.reason === "tag-missing") { toast.error(ui.tagMissing); return }
       if (d?.reason === "no-bot-yet") { toast.error(ui.noBotYet); return }
+      // 899-3: a start card stays until its action is done
+      if (d?.reason === "start-not-done") { toast.error(ui.startNotDone); return }
       if (!r.ok || !d?.ok) throw new Error(String(r.status))
       // 893-7 (Roma 2860): a claimed card stays «Проверяю…» until the asker's verdict — the press alone never closes it
       if (d.claimed) { setAsks((list) => list.map((x) => (x.id === a.id ? { ...x, claimedAt: new Date().toISOString(), again: null } : x))); toast.success(ui.claimed); return }

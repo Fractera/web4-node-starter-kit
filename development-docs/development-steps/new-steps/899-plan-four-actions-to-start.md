@@ -1,4 +1,4 @@
-# 899 — the architect's home: four actions to start, their cards at every start, the root tab only in the full menu (PLAN, waits «да»)
+# 899 — the architect's home: four actions to start, their cards at every start, the root tab only in the full menu (PLAN, APPROVED — Roma 3043 22:53: «Оба шага отправляй в работу … шаг 899 имеет больший приоритет? Когда делай его первым»)
 
 **Roma 3041 (2026-12-02 22:50, Telegram, verbatim):** «на главной странице , на странице kh архитектора у нас есть блок: три действия чтобы
 начать – активируйте подписку Claude – подключите Telegram – используйте риверс инжиниринг. Я рекомендую убрать третий шаг Rivers

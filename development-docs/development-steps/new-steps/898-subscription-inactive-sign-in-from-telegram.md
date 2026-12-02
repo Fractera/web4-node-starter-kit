@@ -24,7 +24,7 @@
 
 ## Roma 3038 (22:45, verbatim): «Пока идёт установка на наши сервера нового узла я предлагаю тебе не терять время и заняться этой работой»
 
-## PLAN (22:55, waits Roma's «да»)
+## PLAN (22:55, APPROVED by Roma 3043 — after 899)
 Facts read: the Pult's crimson «Лимит исчерпан» card (`lib/node/tg-app/page.cjs` outCard, 2026-11-17) is the model; `no-account` today is
 only «no credentials file» (`lib/agent-kit/claude-account.cjs`, ownSignedIn by existence); sign-in today = the browser terminal (pty over
 a ticket) types `claude auth login`, `terminal-auth.mjs` pulls the link, the person pastes the code INTO THE TERMINAL — no Telegram road;

@@ -14,6 +14,8 @@ import { OPENAI_KEY, probeOpenAiKey } from "@/lib/openai-probe"
 import { grantElementAdmin } from "@/lib/auth/element-admin"
 import { payerDone } from "@/lib/web4-items/market-purchase.mjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import startCards from "@/lib/node/start-cards.cjs"
+import claudeCli from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/claude-cli.cjs"
 import invites from "@/lib/node/invites.cjs"
 
 const ROOT = process.cwd()
@@ -129,6 +131,14 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
   if (waiting?.check === "factory" && !(botFactory.state(ROOT) as { ready: boolean }).ready) {
     console.log(`[node/person-asks] ${id} (${via}) not yet — the node has no bot factory`)
     return { notYet: "no-factory-yet" as const }
+  }
+  // 899-3: a start card — closes only when its action is done (the subscription card asks Claude itself, about a second)
+  if (typeof waiting?.check === "string" && waiting.check.startsWith("start:")) {
+    const ok = startCards.checkDone(ROOT, waiting.check, { auth: () => claudeCli.claudeAuthState() })
+    if (!ok) {
+      console.log(`[node/person-asks] ${id} (${via}) not yet — ${waiting.check} is not done`)
+      return { notYet: "start-not-done" as const }
+    }
   }
   const tagCheck = typeof waiting?.check === "string" && waiting.check.startsWith("tag:") ? waiting.check : null
   if (tagCheck) {

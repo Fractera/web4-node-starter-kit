@@ -9,7 +9,8 @@ import asks from "@/lib/node/person-asks.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import { closeAsk, knownElement as known, saveSecret, type Ask, type Saved } from "@/lib/node/person-secret-save"
 import mainChannel from "@/lib/node/main-channel.cjs"
-import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
+import startCards from "@/lib/node/start-cards.cjs"
+import botFactory from "@/lib/node/bot-factory.cjs"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
 // `npm run ask-person`, 761-16d), их показывает окно внизу каждой страницы пульта с именем элемента; POST `{ id }` — человек нажал
@@ -29,14 +30,15 @@ export async function GET(req: NextRequest) {
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
   const lang = lang2(req)
-  // 894-6: the node's bot connected and no factory — its card waits here too (once; nothing when it is there)
-  await factoryAsk.ensureFactoryCard(ROOT).catch(() => null)
-  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again }) => ({
+  // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait here too (once; nothing when it is there)
+  await startCards.ensureStartCards(ROOT).catch(() => null)
+  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
     id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
-    secret: secret ?? null,
+    // 899-2: the factory card takes its token here too — the same save as the Pult's window (one field, «Сохранить»)
+    secret: secret ?? (check === "factory" ? { kind: "bot-factory", where: "https://t.me/BotFather" } : null),
     // 877-3: a creator report waiting for «Отправить» / «Не отправлять» — its file name; the text comes from /api/node/creator-report
     report: by === "build" && report ? report : null,
     // 777: a sign-in request — the window builds its link with the node's one builder
@@ -46,7 +48,9 @@ export async function GET(req: NextRequest) {
   }))
   // 781-4: the main agent's channel rides the same poll — the panel's red band shows it only in trouble (deaf, healing, failed).
   const h = mainChannel.health(ROOT, "build")
-  return NextResponse.json({ ok: true, asks: list, channel: mainChannel.trouble(h) ? h : null }, noStore)
+  // 899-2: whether the node already has its bot factory — the home's third action says «it is there» instead of «connect the bot first»
+  const factoryReady = (botFactory.state(ROOT) as { ready: boolean }).ready
+  return NextResponse.json({ ok: true, asks: list, channel: mainChannel.trouble(h) ? h : null, factoryReady }, noStore)
 }
 
 /** An element agent's own requests: put, drop or list — with the node key and its id (761-16d). */
@@ -115,6 +119,14 @@ export async function POST(req: NextRequest) {
     const r = await saveSecret(pending, body.secret)
     if (!r.ok) return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, ...noStore })
     saved = r.saved
+  }
+  // 899-2: the factory's token typed in the panel — only the architect; the node checks it with Telegram, switches management on and keeps
+  // it (`lib/node/bot-factory.cjs` save); the card then closes by its own check
+  if ((pending as (Ask & { check?: string }) | null)?.check === "factory") {
+    const onlyArchitect = await requireRoles(req, ["architect"])
+    if (onlyArchitect) return onlyArchitect
+    const r = (await botFactory.save(ROOT, typeof body.secret === "string" ? body.secret : "")) as { ok: boolean; reason?: string; username?: string }
+    if (!r.ok) return NextResponse.json({ ok: false, reason: r.reason ?? "refused" }, { status: 409, ...noStore })
   }
   // 778-3: a newborn element's admin — only the architect names one (the sign-in's own counterweight, 778-2: a project admin may not
   // give an element-admin role); `admin: { email, password? }` goes straight to the sign-in, `skip: true` sends nothing.
