@@ -21,6 +21,6 @@
 | 900-1 | The Pult (factory window + an element's bot window): `bsTg(FATHER_NEWBOT)`, words ru/en — DONE in code | module loads; on the phone: the draft stands |
 | 900-2 | The panel's factory card link (`person-asks` route `where`) — DONE in code | the card's link carries `?text=%2Fnewbot` |
 | 900-3 | The guide sent to another person (`guideText`) — DONE in code | the text carries the link |
-| 900-4 | The panel's «Telegram-бот агента» page of every element (`telegram-channel.client.tsx`, the agent kit) — next interface pass, with 898-4 | agent-kit:update for all groups |
+| 900-4 | The panel's «Telegram-бот агента» page of every element (`telegram-channel.client.tsx`, the agent kit) — DONE, all 13 copies | agent-kit:update, 13 copies carry the link |
 
 Rides in release 1.3.11 with 899 and 898 (his words).

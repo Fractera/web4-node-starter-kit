@@ -30,7 +30,8 @@ import { TelegramRemove } from "./telegram-remove.client"
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 // 🔒 ДВЕРИ И СОКЕТ — В МАРШРУТЕ СЛУЖБЫ (271): `/{lang}/architect/<служба>/agent-api/*` и `/pty/<служба>`.
-const BOTFATHER = "https://t.me/BotFather"
+// 900 (Roma 3055): BotFather opens with /newbot as a draft — Telegram's t.me/<username>?text= (core.telegram.org/api/links)
+const BOTFATHER = "https://t.me/BotFather?text=%2Fnewbot"
 const POLL_MS = 3000
 
 type State = {
