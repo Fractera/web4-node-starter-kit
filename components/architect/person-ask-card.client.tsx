@@ -15,7 +15,7 @@ import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
 export type AskSecret = { kind: "env" | "openai" | "server-root" | "element-admin"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
-export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null }
+export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null }
 
 type Props = {
   ask: Ask
@@ -82,6 +82,8 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         <span className="font-medium text-foreground text-pretty">{ask.text}</span>
         {ask.why && <span className="text-muted-foreground text-pretty">{ask.why}</span>}
         {ask.hint && <span className="border-l-2 border-warning pl-2 text-muted-foreground text-pretty" data-person-ask-hint>{ui.hint} {ask.hint}</span>}
+        {ask.again && <span className="text-destructive text-pretty" data-person-ask-again>{ui.againWas}: {ask.again}</span>}
+        {ask.claimedAt && !ask.again && <span className="text-muted-foreground text-pretty" data-person-ask-claimed>{ui.claimedNote.replace("{who}", ask.byName ?? ui.mainName)}</span>}
         {ask.copy && (
           <span className="flex flex-col gap-1" data-block="person-ask-copy" data-person-ask-copy>
             <code className="select-all break-all rounded-sm bg-muted px-2 py-1 font-mono text-xs text-foreground">{ask.copy}</code>
@@ -104,7 +106,8 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         {ask.action === "autostart" && <Button type="button" size="sm" disabled={busy || acting} onClick={() => { void act() }} data-person-ask-action="autostart">{acting ? ui.secretChecking : ui.autostart}</Button>}
         {/* 877-3: a creator report closes by «Отправить» / «Не отправлять» in its modal — no «Готово» */}
         {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} onHold={onHold} />}
-        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy} onClick={() => onDone(ask)} data-person-ask-done>{ui.done}</Button>}
+        {/* 893-7 (Roma 2860): only a checked success closes a card — the press claims it, the asker checks («Проверяю…») */}
+        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy} onClick={() => onDone(ask)} data-person-ask-done>{ask.claimedAt ? ui.checking : ui.done}</Button>}
       </div>
     </div>
   )

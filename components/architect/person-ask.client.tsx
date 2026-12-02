@@ -74,12 +74,16 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
     setBusy(true)
     try {
       const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id }) })
-      const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; paid?: boolean } | null
+      const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; paid?: boolean; claimed?: boolean } | null
       // 833-6: a sign-in window stays until the element's own Claude account is signed in — said in words, the card stays
       if (d?.reason === "not-signed-in") { toast.error(ui.notSignedIn); return }
       // 881-3: a payer's window stays until the store says paid — the core asked it, nobody was woken
       if (d?.reason === "not-paid") { toast.error(ui.notPaid); return }
+      // 893-3: a tag check — the node did not see the release's tag yet; the card stays
+      if (d?.reason === "tag-missing") { toast.error(ui.tagMissing); return }
       if (!r.ok || !d?.ok) throw new Error(String(r.status))
+      // 893-7 (Roma 2860): a claimed card stays «Проверяю…» until the asker's verdict — the press alone never closes it
+      if (d.claimed) { setAsks((list) => list.map((x) => (x.id === a.id ? { ...x, claimedAt: new Date().toISOString(), again: null } : x))); toast.success(ui.claimed); return }
       const rest = asks.filter((x) => x.id !== a.id)
       known.current.delete(a.id)
       setAsks(rest)

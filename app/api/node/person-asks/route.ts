@@ -28,7 +28,9 @@ export async function GET(req: NextRequest) {
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
   const lang = lang2(req)
-  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at }) => ({
+  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again }) => ({
+    // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
+    claimedAt: claimedAt ?? null, again: again ?? null,
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
     id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
     secret: secret ?? null,
