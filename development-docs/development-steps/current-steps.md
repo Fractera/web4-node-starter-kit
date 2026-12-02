@@ -86,11 +86,17 @@ element law SOURCE — templates not rendered yet), 893-9 core part a038a073 (el
 via `own-card-act.ts`; `ownAgentOf` passes full asks + its notices; an element's notice ALSO to its own bot with «Открыть» →
 `<site>/tg?open=notice:<id>`; its ask messages from its own bot → `<site>/tg?open=ask:<id>`). Roma 2880: parity for custom elements is
 a condition of «done»; 2882 «полностью согласен» with: its events to its own bot + duplicated in the main Pult, «Понятно» closes both.
-**NEXT ACTION:** core prebuild → RC=0 → warn Roma → `serve:rebuild:detached` → after it: eyes on the real Pult; then the custom
-workshop: `/tg` home two carousels + the window screen (`?open=`), its `../api/agent` route forwards POST {act,id} to the core's
-`my-agent`, `scripts/ask-person.mjs` `again`, `ask-core` / `secret-form` words, render the element instruction (`npm run
-instruction:element -- templates --only custom` and `--only native`), both whole prebuilds → offer to dqtfc → `logs/893-templates.sh`
-(custom v0.3.258 + native v0.1.95) as a `--run` card with `--check tag:custom:v0.3.258` — Roma presses «Выполнить» from the phone.
+**13:40:** the core prebuild failed once on my own line (an element-bot send without the 639 mark) — fixed (commit «639 «остаётся»»),
+rerun → `logs/893c-prebuild.log`. The custom workshop (uncommitted yet): `tg/api/agent/route.ts` (notices + POST {act,id} → core),
+`tg-wait.client.tsx` + `tg-wait.i18n.ts` (two carousels, AppDialog window: key → the core's form with the launch kept by the bridge in
+sessionStorage `tg-init`; claim; «Понятно»; `?open=`), `tg-home-agent.client.tsx` uses it, `widget-static-tg-home` passes waitUi +
+appDialogUi, `tg-bridge` keeps the launch; both workshops: `scripts/ask-person.mjs` `again`, ask-core / act-for-the-person /
+use-marketplace words, CLAUDE.md + seal rendered. Template prebuilds → `logs/893-custom-prebuild2.log`, `logs/893-native-prebuild.log`.
+`logs/893-templates.sh` written (custom v0.3.258 + native v0.1.95).
+**NEXT ACTION:** RC=0 on all three → commit both workshops → warn Roma → core `serve:rebuild:detached` → after it: eyes on the real Pult
+(two carousels) → the release card: `npm run ask-person -- "Выпустить шаблоны 893" --run "bash logs/893-templates.sh" --check
+tag:custom:v0.3.258` → Roma presses «Выполнить» from the phone → offer custom to dqtfc → deploy → eyes on dqtfc /tg → a live notice in
+dqtfc's calendar → completed-steps/893.md → summary.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
