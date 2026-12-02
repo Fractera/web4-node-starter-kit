@@ -11,6 +11,7 @@ import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import { tgState } from "@/lib/node/tg-app/state"
 import { closeAsk, saveSecret, type Ask } from "@/lib/node/person-secret-save"
 import personRun from "@/lib/node/person-run.cjs"
+import noticesStore from "@/lib/node/notices.cjs"
 import { powerState, runElementPower } from "@/lib/web4-items/run-element-power"
 import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
@@ -72,6 +73,11 @@ export async function POST(req: NextRequest) {
   const id = typeof body?.id === "string" ? body.id : ""
   // 893-4 (Roma 2872, 2874): «Выполнить» — the node runs exactly the main agent's card script on this signed press; the launch must be
   // fresh (an hour), not the day the rest of the Pult accepts. The bounds live in `person-run.cjs`.
+  // 893-5: «Понятно» on a notice of the second carousel
+  if (action === "seen") {
+    const n = noticesStore.seen(ROOT, id)
+    return n ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no("gone", 410)
+  }
   if (action === "run" || action === "runStatus") {
     const ask = (asks.open(ROOT) as (Ask & { run?: unknown })[]).find((a) => a.id === id) ?? null
     if (action === "runStatus") return NextResponse.json({ ok: true, run: personRun.status(ROOT, id), open: !!ask }, { headers: HEADERS })

@@ -8,6 +8,8 @@ import { join } from "node:path"
 import { homedir } from "node:os"
 
 import asks from "@/lib/node/person-asks.cjs"
+import noticesStore from "@/lib/node/notices.cjs"
+import personRun from "@/lib/node/person-run.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import mainChannel from "@/lib/node/main-channel.cjs"
 import autostart from "@/lib/node/autostart.cjs"
@@ -33,7 +35,11 @@ const ROOT = process.cwd()
 type Lang = "en" | "ru"
 type Entry = { id: string; kind?: string; required?: boolean; born?: boolean }
 type Pulse = { event?: string; at?: string; last?: string; error?: string }
-export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string } | null; action: string | null }
+export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string } | null; action: string | null
+  // 893-5: what the card's window needs — its page, its check, «Выполнить» with the script's text, the claim and the asker's «again»
+  href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null }
+/** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
+export type TgNotice = { id: string; at: string; from: string; who: string | null; kind: string; text: string }
 /**
  * The agent of an element or of the core (the owner, 2026-11-17: «на какой модели и с каким усилием работает главный агент … внутри каждого
  * элемента … аккаунт, модель, усилия … агент программирует, агент ожидает, агент спит … кнопка серая или активная собственный Telegram бот»).
@@ -62,7 +68,7 @@ export type TgNode = { name: string | null; place: "home" | "server" | "unknown"
 /** 818 (the owner, Telegram 374–378: the server's panel said «идёт сборка ядра», its Pult «узел в сети · агент спит · Разбудить»): the
  *  node's update — the same record the terminal's watcher reads (`data/node/node-update.json`, a dead pid is no update). */
 export type TgUpdate = { running: boolean; stage: string | null; since: string | null }
-export type TgState = { update: TgUpdate | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
+export type TgState = { update: TgUpdate | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; notices: TgNotice[]; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
 
 const readJson = <T>(file: string, fallback: T): T => {
   try { return JSON.parse(readFileSync(file, "utf8")) as T } catch { return fallback }
@@ -338,19 +344,22 @@ function nodeOf(lang: Lang): TgNode {
 }
 
 export async function tgState(lang: Lang): Promise<TgState> {
-  const waiting = (asks.open(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null }[])
+  const waiting = (asks.open(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null }[])
     .map((a) => ({
       id: a.id, text: a.text, why: a.why ?? null, hint: a.hint ?? null, copy: a.copy ?? null, by: a.by ?? "build", at: a.at,
       byName: a.by && a.by !== "build" ? elementName(a.by, lang) : null,
       secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.host ? { host: a.secret.host } : {}), ...(a.secret.label ? { label: a.secret.label } : {}) } : null,
       // 781-5: the request's button does the act (the autostart)
       action: a.action === "autostart" ? "autostart" : null,
+      href: a.href ?? null, check: a.check ?? null, market: !!a.market, report: !!a.report, claimedAt: a.claimedAt ?? null, again: a.again ?? null,
+      run: a.run ? { cmd: a.run.cmd, file: a.run.file, script: personRun.scriptText(ROOT, a.run) as string | null } : null,
     }))
+  const notices = (noticesStore.open(ROOT) as TgNotice[]).map(({ id, at, from, who, kind, text }) => ({ id, at, from, who, kind, text }))
   const builds = buildsOf()
   // 781-4: the main agent's card carries its channel — «спит — Разбудить», «не слышит — Переподключить» (`lib/node/main-channel.cjs`).
   const c = contextWindow.read(ROOT) as (TgContext & { session: string }) | null
   const context: TgContext | null = c ? { used: c.used, window: c.window, percent: c.percent, model: c.model, at: c.at } : null
   // 818 (the owner, Telegram 352: «почему пульт врёт?»): the main agent's card counts its live session too, never the record alone.
   const mainLive = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === "build" && s.running)
-  return { update: updateOf(), node: nodeOf(lang), context, builds, asks: waiting, main: { ...agentOf("build", mainLive), channel: mainChannel.health(ROOT, "build") as TgChannel, autostart: autostart.state().on as boolean | null }, elements: elementsOf(lang, builds, await processes()), limits: limitsOf(), at: new Date().toISOString() }
+  return { update: updateOf(), node: nodeOf(lang), context, builds, asks: waiting, notices, main: { ...agentOf("build", mainLive), channel: mainChannel.health(ROOT, "build") as TgChannel, autostart: autostart.state().on as boolean | null }, elements: elementsOf(lang, builds, await processes()), limits: limitsOf(), at: new Date().toISOString() }
 }

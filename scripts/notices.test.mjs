@@ -31,8 +31,9 @@ t('an element marks only its own notice', () => {
   assert.equal(n.seen(tmp, own.id, { from: 'k9u76' }), null)
   assert.ok(n.seen(tmp, own.id, { from: own.from }))
 })
-t('load and account are acts, not notices; empty words are not kept', () => {
-  for (const kind of ['load', 'account']) assert.equal(n.add(tmp, { kind, from: 'build', text: 'x' }), null)
+t('account is an act with its own card, not a notice; load is kept until its action card exists; empty words are not kept', () => {
+  assert.equal(n.add(tmp, { kind: 'account', from: 'build', text: 'x' }), null)
+  assert.ok(n.add(tmp, { kind: 'load', from: 'build', text: 'усыпить cck60?' }))
   assert.equal(n.add(tmp, { kind: 'reminder', from: 'build', text: '   ' }), null)
 })
 t('only the last 50 are kept', () => {

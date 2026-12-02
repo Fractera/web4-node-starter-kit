@@ -259,7 +259,16 @@ await t('893: two or more waiting cards — one sideways row that snaps, 85% wid
   }
   const ru = page.html('ru'), at = ru.indexOf('function render(s)'), end = ru.indexOf('var mine=', at), body = ru.slice(at, end)
   assert.ok(/if\(nAsk>1\)\{askBox=el\('div','asks-row'\)/.test(body), 'the row is made only for two or more (negative: one card stays in the column)')
-  assert.ok(!/main\.appendChild\(askCard/.test(body) && /askBox\.appendChild\(askCard\(a\)\)/.test(body), 'every card goes into the box, none past it')
+  assert.ok(!/main\.appendChild\(askTile/.test(body) && /askBox\.appendChild\(askTile\(a\)\)/.test(body), 'every card goes into the box, none past it')
+})
+await t('893-5: a card is a window — one act button, Telegram\'s Back closes it, the notices carousel with «Понятно», «Выполнить» polls its run', () => {
+  const ru = page.html('ru')
+  assert.ok(ru.includes("post('web_app_setup_back_button',{is_visible:true})") && ru.includes("if(t==='back_button_pressed'&&win)closeWin()"), 'Back')
+  assert.ok(ru.includes("var wv=winView(s);if(wv){main.appendChild(wv);return}"), 'the window takes the screen')
+  assert.ok(ru.includes("row(main,nts,noticeTile)") && ru.includes("call({action:'seen',id:n.id})"), 'the notices carousel and «Понятно»')
+  assert.ok(ru.includes("call({action:'run',id:a.id})") && ru.includes("call({action:'runStatus',id:a.id})"), '«Выполнить»')
+  assert.ok(ru.includes("if(d&&d.ok&&d.claimed){load();watch()}"), 'a claimed card stays «Проверяю…» (negative: the press never closes it by itself)')
+  for (const l of ['ru', 'en']) assert.ok(page.html(l).includes(l === 'ru' ? 'Я выполнил — проверить' : 'I did it — check'))
 })
 
 rmSync(tmp, { recursive: true, force: true })
