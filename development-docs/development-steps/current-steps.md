@@ -49,9 +49,15 @@ question «на каком языке приложение?» (English always + 
 (Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
 (skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
 
-**NEXT ACTION (17:27):** 894-1 — `lib/node/bot-factory.cjs` (save · state · link · drain, stubbed-Telegram test), the connect half in
-the core (saveToken + admit creator & architect + restrict + notice), the factory card (`check factory`) and «Создать бота» on top of
-the bot card's window; prebuild RC=0 → warn Roma → build A (893-10 inside) → his factory bot → «Рома 2» by one press. The paragraph below is the brief the plan was written from.
+**NEXT ACTION (17:40):** 894-1 code WRITTEN, not committed: `lib/node/bot-factory.cjs` (+ test 13/13), `lib/node/bot-factory-ask.cjs`,
+`lib/node/tg-app/factory-door.ts`, `scripts/bot-factory.mjs` (`npm run bot-factory -- state|card|pending`), edits in person-asks.cjs
+(`check factory`), person-secret-save.ts, tg-app route.ts (drain in `state`, action `factory`), bot-door.ts (`factoryLink`), state.ts,
+page-window.cjs (kind factory + ✗ FIX: a window is built once per card and shape — 893-10's bot window wiped the pasted token every 5 s),
+bot-setup.cjs (one press on top, hand road folded, the factory window), words.cjs, notice kind `bot` (notice.i18n.ts, notices.cjs).
+Narrow tsc RC=0; person-asks 30, notices 5, tg-app 23 green; bench screenshots `logs/894-mock/bench/*.png` seen. NOW: the whole prebuild
+(`logs/894-1-prebuild.log`) → commit → warn Roma → build A → `npm run bot-factory -- card` → his factory bot → «Рома 2» by one press.
+Defect seen, not mine: the Pult's errors merge lets the bot words override 'bad-format' — a wrong OpenAI key in the Pult would read «Токена в
+тексте нет» (bot-setup ERRORS over words.cjs errors).
 **The brief (done):** his shape hop by hop → what exists (element admin role
 `lib/web4-items/element-admin-role.cjs`, `lib/node/element-admin-ask.cjs`, `lib/auth/element-admin.ts`, sign-in element; Google provider
 ready, keys needed — skill `use-auth-providers`; 893-10 bot card; the Pult's cards/windows `page-window.cjs`) → new: (1) LIVE EXPERIMENT

@@ -15,6 +15,8 @@ import noticesStore from "@/lib/node/notices.cjs"
 import { powerState, runElementPower } from "@/lib/web4-items/run-element-power"
 import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
+import { drainFactory, factoryAction } from "@/lib/node/tg-app/factory-door"
+import botFactory from "@/lib/node/bot-factory.cjs"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
@@ -69,9 +71,15 @@ export async function POST(req: NextRequest) {
   const lang = langOf(req)
   const action = typeof body?.action === "string" ? body.action : ""
   if (action === "state") {
+    // 894-1: a bot made by the factory while someone waits is connected first — read only when a link waits (no Telegram call else)
+    await drainFactory(ROOT).catch((e: unknown) => console.log(`[node/bot-factory] read failed — ${String((e as Error)?.message ?? e).slice(0, 160)}`))
     // 893-10: a bot card whose bot is ready (a token and an admitted chat) closes by itself — the window sees it vanish
     for (const a of (asks.open(ROOT) as (Ask & { check?: string })[]).filter((x) => typeof x.check === "string" && x.check.startsWith("bot:"))) {
       if (asksTg.bot(ROOT, String(a.check).slice(4))) await closeAsk(a.id, { via: "telegram" }).catch(() => null)
+    }
+    // 894-1: the factory card closes once the node holds a factory
+    if ((botFactory.state(ROOT) as { ready: boolean }).ready) {
+      for (const a of (asks.open(ROOT) as (Ask & { check?: string })[]).filter((x) => x.check === "factory")) await closeAsk(a.id, { via: "telegram" }).catch(() => null)
     }
     return NextResponse.json({ ok: true, state: await tgState(lang) }, { headers: HEADERS })
   }
@@ -162,6 +170,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(out, { status: out.ok ? 200 : 500, headers: HEADERS })
   }
   // 839 (the owner, 2026-11-22, Telegram 901): an element without a bot gets one from the Pult — state, token, activation, the guide
+  // 894-1: the factory card's window (state, the token, BotFather's steps) and the bot card's «Сделать фабрику»
+  if (action === "factory") {
+    const b = body as { do?: unknown; token?: unknown } | null
+    const out = await factoryAction(ROOT, b?.do, b?.token, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
   if (action === "bot") {
     const b = body as { do?: unknown; token?: unknown } | null
     const out = await botAction(ROOT, id, b?.do, b?.token, lang, bot.token)

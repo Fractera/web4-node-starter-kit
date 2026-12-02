@@ -14,6 +14,8 @@ import { writePassportField } from "@/lib/web4-items/passport-file"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import botSetup from "@/lib/node/tg-app/bot-setup.cjs"
 import { metaForLang } from "@/config/app-config"
+import botFactory from "@/lib/node/bot-factory.cjs"
+import { botFactoryLink } from "@/lib/node/tg-app/factory-door"
 
 type Lang = "en" | "ru"
 type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -38,12 +40,14 @@ function guideOf(root: string, id: string, lang: Lang): string {
   return botSetup.guideText(lang, { element: elementName(id, lang), node: nodeName(lang), name: s.suggestion?.name ?? "", username: s.suggestion?.username ?? "" })
 }
 
-/** POST {action:'bot', id, do: 'state'|'token'|'activate'|'guide', token?} — `signKey` is the main bot's token (the guide link's HMAC). */
+/** POST {action:'bot', id, do: 'state'|'token'|'factoryLink'|'activate'|'guide', token?} — `signKey` is the main bot's token (the guide link's HMAC). */
 export async function botAction(root: string, id: string, what: unknown, token: unknown, lang: Lang, signKey: string): Promise<Out> {
   if (!customElement(root, id) || !isService(id)) return { ok: false, reason: "not-custom", status: 400 }
   if (what === "state") {
     const s = channelState(id) as { suggestion?: { name?: string; username?: string }; botUsername?: string | null; allowed?: number }
-    return { ok: true, name: s.suggestion?.name ?? "", username: s.suggestion?.username ?? "", botUsername: s.botUsername ?? null, allowed: s.allowed ?? 0, guide: guideOf(root, id, lang) }
+    // 894-1: with the node's bot factory the window offers the bot in one press; the hand road folds below it
+    const factory = (botFactory.state(root) as { ready: boolean }).ready
+    return { ok: true, name: s.suggestion?.name ?? "", username: s.suggestion?.username ?? "", botUsername: s.botUsername ?? null, allowed: s.allowed ?? 0, guide: guideOf(root, id, lang), factory }
   }
   if (what === "token") {
     const saved = (await saveToken(id, typeof token === "string" ? token : "")) as { ok: boolean; error?: string; username?: string }
@@ -56,6 +60,8 @@ export async function botAction(root: string, id: string, what: unknown, token: 
     console.log(`[node/tg-app] bot of ${id} connected from the Pult: @${saved.username}`)
     return { ok: true, username: saved.username }
   }
+  // 894-1: «Создать бота» — the factory's link; Telegram's own window makes the bot, the card's window waits and closes by itself
+  if (what === "factoryLink") return botFactoryLink(root, id, lang)
   if (what === "activate") {
     const a = activationLink(id) as { ok: boolean; url?: string; error?: string }
     return a.ok ? { ok: true, url: a.url } : { ok: false, reason: a.error ?? "no-bot-username", status: 409 }

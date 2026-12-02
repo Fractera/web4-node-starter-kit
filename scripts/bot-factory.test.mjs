@@ -1,0 +1,236 @@
+// THE NODE'S BOT FACTORY ON A STUBBED TELEGRAM (node step 894-1): `lib/node/bot-factory.cjs` — save (a bot of its own, management on,
+// or nothing written), the link (one per element and asker), drain (a made bot handed once, matched by its suggested name or the only
+// fresh link, else told as an orphan), the lock. No network, no key, no node file touched: a temporary root.
+import assert from 'node:assert/strict'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const req = createRequire(import.meta.url)
+const factory = req('../lib/node/bot-factory.cjs')
+
+const TOKEN = '7000000001:AAHfactoryfactoryfactoryfactory1234' // 35 after the colon, as Telegram's
+const OTHER = '7000000002:AAHelementelementelementelement1234'
+
+/** A Telegram that answers by method; every call is recorded (method, body). */
+function stubTelegram(handlers) {
+  const calls = []
+  const f = async (url, opts) => {
+    const method = String(url).split('/').pop()
+    const body = opts?.body ? JSON.parse(opts.body) : {}
+    calls.push({ method, body, token: String(url).split('/bot')[1]?.split('/')[0] })
+    const h = handlers[method]
+    const out = typeof h === 'function' ? h(body, calls) : h ?? { ok: true, result: true }
+    return { status: 200, json: async () => out }
+  }
+  return { f, calls }
+}
+
+const fresh = () => mkdtempSync(join(tmpdir(), 'bot-factory-'))
+let failed = 0
+async function test(name, fn) {
+  try { await fn(); console.log(`ok   ${name}`) } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e?.stack ?? e}`) }
+}
+
+await test('a text without a token is refused and nothing is written', async () => {
+  const root = fresh()
+  const r = await factory.save(root, 'hello', { fetch: stubTelegram({}).f })
+  assert.deepEqual(r, { ok: false, reason: 'bad-format' })
+  assert.equal(existsSync(factory.files.factoryFile(root)), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('a token the node already uses for a bot is refused before Telegram is asked', async () => {
+  const root = fresh()
+  mkdirSync(join(root, 'data', 'services', 'dqtfc', 'channel', 'telegram'), { recursive: true })
+  writeFileSync(join(root, 'data', 'services', 'dqtfc', 'channel', 'telegram', '.token.node'), `TELEGRAM_BOT_TOKEN=${TOKEN}\n`)
+  const t = stubTelegram({})
+  const r = await factory.save(root, `Use this token to access the HTTP API:\n${TOKEN}\nKeep your token secure`, { fetch: t.f })
+  assert.deepEqual(r, { ok: false, reason: 'factory-token-in-use' })
+  assert.equal(t.calls.length, 0)
+  assert.equal(existsSync(factory.files.factoryFile(root)), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('a user account is not a factory', async () => {
+  const root = fresh()
+  const r = await factory.save(root, TOKEN, { fetch: stubTelegram({ getMe: { ok: true, result: { id: 1, is_bot: false, username: 'someone' } } }).f })
+  assert.deepEqual(r, { ok: false, reason: 'factory-not-a-bot' })
+  assert.equal(existsSync(factory.files.factoryFile(root)), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('management that Telegram does not switch on — refused, nothing written (negative control)', async () => {
+  const root = fresh()
+  const t = stubTelegram({ getMe: { ok: true, result: { id: 77, is_bot: true, username: 'node_factory_bot', can_manage_bots: false } }, setMySettings: { ok: false, description: 'Bad Request' } })
+  const r = await factory.save(root, TOKEN, { fetch: t.f })
+  assert.deepEqual(r, { ok: false, reason: 'factory-management-off' })
+  assert.equal(existsSync(factory.files.factoryFile(root)), false)
+  assert.deepEqual(t.calls.map((c) => c.method), ['getMe', 'setMySettings', 'getMe'])
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('a real bot: the node switches management on itself, keeps the token 0600 and answers only its tail', async () => {
+  const root = fresh()
+  let on = false
+  const t = stubTelegram({
+    getMe: () => ({ ok: true, result: { id: 77, is_bot: true, username: 'node_factory_bot', first_name: 'Фабрика', can_manage_bots: on } }),
+    setMySettings: (b) => { on = b.can_manage_bots === true; return { ok: true, result: true } },
+  })
+  const r = await factory.save(root, TOKEN, { fetch: t.f })
+  assert.deepEqual(r, { ok: true, username: 'node_factory_bot', tail: TOKEN.slice(-4) })
+  assert.equal(JSON.stringify(r).includes(TOKEN), false)
+  const file = factory.files.factoryFile(root)
+  assert.equal(statSync(file).mode & 0o777, 0o600)
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).token, TOKEN)
+  assert.deepEqual(factory.state(root), { ready: true, username: 'node_factory_bot', id: 77 })
+  assert.equal(JSON.stringify(factory.state(root)).includes(TOKEN), false)
+  const methods = t.calls.map((c) => c.method)
+  assert.ok(methods.includes('deleteWebhook'))
+  assert.equal(methods.filter((m) => m === 'setMyDescription').length, 2) // en + ru
+  assert.ok(t.calls.some((c) => c.method === 'setMyShortDescription' && c.body.language_code === 'ru'))
+  rmSync(root, { recursive: true, force: true })
+})
+
+async function readyRoot() {
+  const root = fresh()
+  let on = false
+  const t = stubTelegram({ getMe: () => ({ ok: true, result: { id: 77, is_bot: true, username: 'node_factory_bot', can_manage_bots: on } }), setMySettings: () => { on = true; return { ok: true, result: true } } })
+  await factory.save(root, TOKEN, { fetch: t.f })
+  return root
+}
+
+await test('names: Cyrillic to Latin, a digit first gets a letter, nothing Latin falls back', async () => {
+  assert.equal(factory.slug('Рома 2'), 'roma_2')
+  assert.equal(factory.slug('2 Редиски'), 'e_2_rediski')
+  assert.equal(factory.slug('🙂🙂'), '')
+  for (const name of ['Рома 2', 'Очень длинное имя элемента для проверки границы', '🙂', 'Shop!']) {
+    const u = factory.suggestUsername(name, 'dqtfc')
+    assert.match(u, /^[a-z][a-z0-9_]{1,26}_[0-9a-f]{4}_bot$/)
+    assert.ok(u.length >= 5 && u.length <= 32, u)
+  }
+  assert.match(factory.suggestUsername('🙂', 'dqtfc'), /^dqtfc_[0-9a-f]{4}_bot$/)
+})
+
+await test('the link: none without a factory; one per element and asker for 30 minutes', async () => {
+  const none = fresh()
+  assert.deepEqual(factory.link(none, 'dqtfc', { name: 'Рома 2' }), { ok: false, reason: 'no-factory' })
+  rmSync(none, { recursive: true, force: true })
+  const root = await readyRoot()
+  const a = factory.link(root, 'dqtfc', { name: 'Рома 2' })
+  assert.equal(a.ok, true)
+  assert.match(a.url, /^https:\/\/t\.me\/newbot\/node_factory_bot\/roma_2_[0-9a-f]{4}_bot\?name=%D0%A0%D0%BE%D0%BC%D0%B0%202$/)
+  assert.equal(factory.link(root, 'dqtfc', { name: 'Рома 2' }).username, a.username)
+  assert.notEqual(factory.link(root, 'dqtfc', { name: 'Рома 2', by: 'admin', account: 'anna@example.com' }).username, a.username)
+  assert.equal(factory.waiting(root), true)
+  assert.equal(JSON.stringify(a).includes(TOKEN), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+const update = (id, botId, username, creatorId = 501) => ({ update_id: id, managed_bot: { user: { id: creatorId, first_name: 'Anna', language_code: 'es' }, bot: { id: botId, is_bot: true, username, first_name: 'X' } } })
+
+await test('drain: a made bot goes to the element whose link suggested its name; the offset is confirmed', async () => {
+  const root = await readyRoot()
+  const a = factory.link(root, 'dqtfc', { name: 'Рома 2' })
+  factory.link(root, 'k9u76', { name: 'Редиска' })
+  const t = stubTelegram({
+    getUpdates: (b) => (b.offset === 11 ? { ok: true, result: [] } : { ok: true, result: [update(10, 9001, a.username)] }),
+    getManagedBotToken: (b) => (b.user_id === 9001 ? { ok: true, result: OTHER } : { ok: false }),
+  })
+  const seen = []
+  const r = await factory.drain(root, { fetch: t.f, connect: async (x) => { seen.push(x); return { ok: true } } })
+  assert.equal(r.ok, true)
+  assert.deepEqual(r.connected, [{ element: 'dqtfc', username: a.username }])
+  assert.equal(seen.length, 1)
+  assert.equal(seen[0].element, 'dqtfc')
+  assert.equal(seen[0].token, OTHER)
+  assert.equal(seen[0].creator.id, 501)
+  assert.ok(t.calls.some((c) => c.method === 'getUpdates' && c.body.offset === 11), 'confirmed with offset 11')
+  assert.deepEqual(t.calls.find((c) => c.method === 'getUpdates').body.allowed_updates, ['managed_bot'])
+  // the other link still waits; the connected one is gone
+  const pend = JSON.parse(readFileSync(factory.files.pendingFile(root), 'utf8')).pending.map((x) => x.element)
+  assert.deepEqual(pend, ['k9u76'])
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('drain: the same bot twice (Telegram repeats) is connected once (negative control)', async () => {
+  const root = await readyRoot()
+  const a = factory.link(root, 'dqtfc', { name: 'Рома 2' })
+  const t = stubTelegram({ getUpdates: { ok: true, result: [update(10, 9001, a.username), update(11, 9001, a.username)] }, getManagedBotToken: { ok: true, result: OTHER } })
+  let n = 0
+  await factory.drain(root, { fetch: t.f, connect: async () => { n++; return { ok: true } } })
+  const t2 = stubTelegram({ getUpdates: { ok: true, result: [update(12, 9001, a.username)] }, getManagedBotToken: { ok: true, result: OTHER } })
+  let refreshed = 0
+  await factory.drain(root, { fetch: t2.f, connect: async () => { n++; return { ok: true } }, refresh: async () => { refreshed++ } })
+  assert.equal(n, 1)
+  assert.equal(refreshed, 1, 'a known bot coming again re-saves its token, never connects again')
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('drain: a renamed bot — the only fresh link takes it; two fresh links — nobody guesses, the architect is told', async () => {
+  const root = await readyRoot()
+  factory.link(root, 'dqtfc', { name: 'Рома 2' })
+  const t = stubTelegram({ getUpdates: { ok: true, result: [update(20, 9100, 'my_own_name_bot')] }, getManagedBotToken: { ok: true, result: OTHER } })
+  const got = []
+  await factory.drain(root, { fetch: t.f, connect: async (x) => { got.push(x.element); return { ok: true } } })
+  assert.deepEqual(got, ['dqtfc'])
+  rmSync(root, { recursive: true, force: true })
+
+  const root2 = await readyRoot()
+  factory.link(root2, 'dqtfc', { name: 'Рома 2' })
+  factory.link(root2, 'k9u76', { name: 'Редиска' })
+  const t2 = stubTelegram({ getUpdates: { ok: true, result: [update(21, 9200, 'renamed_bot')] }, getManagedBotToken: { ok: true, result: OTHER } })
+  let connects = 0
+  const told = []
+  const r = await factory.drain(root2, { fetch: t2.f, connect: async () => { connects++; return { ok: true } }, orphan: async (o) => { told.push(o.reason) } })
+  assert.equal(connects, 0)
+  assert.deepEqual(told, ['no-match'])
+  assert.equal(r.orphans, 1)
+  assert.equal(t2.calls.some((c) => c.method === 'getManagedBotToken'), false, 'no token is taken for a bot nobody is sure of')
+  rmSync(root2, { recursive: true, force: true })
+})
+
+await test('drain: a failed connection is told, its link is used up', async () => {
+  const root = await readyRoot()
+  const a = factory.link(root, 'dqtfc', { name: 'Рома 2' })
+  const t = stubTelegram({ getUpdates: { ok: true, result: [update(30, 9300, a.username)] }, getManagedBotToken: { ok: true, result: OTHER } })
+  const told = []
+  const r = await factory.drain(root, { fetch: t.f, connect: async () => ({ ok: false, reason: 'has-a-bot' }), orphan: async (o) => { told.push(`${o.element}:${o.reason}`) } })
+  assert.deepEqual(told, ['dqtfc:has-a-bot'])
+  assert.equal(r.connected.length, 0)
+  assert.equal(factory.waiting(root), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('drain: one reader at a time — a held lock answers busy and reads nothing', async () => {
+  const root = await readyRoot()
+  writeFileSync(join(root, 'data', 'node', 'bot-factory.lock'), String(Date.now()))
+  const t = stubTelegram({})
+  const r = await factory.drain(root, { fetch: t.f, connect: async () => ({ ok: true }) })
+  assert.equal(r.busy, true)
+  assert.equal(t.calls.length, 0)
+  // a lock left by a crash is taken over after a minute
+  writeFileSync(join(root, 'data', 'node', 'bot-factory.lock'), String(Date.now() - 120_000))
+  const t2 = stubTelegram({ getUpdates: { ok: true, result: [] } })
+  const r2 = await factory.drain(root, { fetch: t2.f, connect: async () => ({ ok: true }) })
+  assert.equal(r2.busy, undefined)
+  assert.equal(existsSync(join(root, 'data', 'node', 'bot-factory.lock')), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('restrict: the owner plus at most ten others, by Telegram ids only', async () => {
+  const root = await readyRoot()
+  const t = stubTelegram({ setManagedBotAccessSettings: { ok: true, result: true } })
+  const r = await factory.restrict(root, 9001, ['90413601', 'x', 90413601, ...Array.from({ length: 12 }, (_, i) => 1000 + i)], { fetch: t.f })
+  assert.equal(r.ok, true)
+  const body = t.calls[0].body
+  assert.equal(body.user_id, 9001)
+  assert.equal(body.is_access_restricted, true)
+  assert.equal(body.added_user_ids.length, 10)
+  assert.equal(body.added_user_ids[0], 90413601)
+  rmSync(root, { recursive: true, force: true })
+})
+
+if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
+console.log('\nbot-factory: all passed')

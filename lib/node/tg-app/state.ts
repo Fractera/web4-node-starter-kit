@@ -37,7 +37,7 @@ type Entry = { id: string; kind?: string; required?: boolean; born?: boolean }
 type Pulse = { event?: string; at?: string; last?: string; error?: string }
 export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string } | null; action: string | null
   // 893-5: what the card's window needs — its page, its check, «Выполнить» with the script's text, the claim and the asker's «again»
-  bot: { id: string; name: string } | null; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null }
+  bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null }
 /** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
 export type TgNotice = { id: string; at: string; from: string; who: string | null; kind: string; text: string }
 /**
@@ -362,6 +362,8 @@ export async function tgState(lang: Lang): Promise<TgState> {
       action: a.action === "autostart" ? "autostart" : null,
       // 893-10: a bot card's window is the element's bot setup — its id and name
       bot: typeof a.check === "string" && a.check.startsWith("bot:") ? { id: a.check.slice(4), name: elementName(a.check.slice(4), lang) } : null,
+      // 894-1: the factory card's window is the factory's setup
+      factory: a.check === "factory",
       href: a.href ?? null, check: a.check ?? null, market: !!a.market, report: !!a.report, claimedAt: a.claimedAt ?? null, again: a.again ?? null,
       run: a.run ? { cmd: a.run.cmd, file: a.run.file, script: personRun.scriptText(ROOT, a.run) as string | null } : null,
     }))

@@ -13,6 +13,7 @@ import { restartService } from "@/lib/domain/resident"
 import { OPENAI_KEY, probeOpenAiKey } from "@/lib/openai-probe"
 import { grantElementAdmin } from "@/lib/auth/element-admin"
 import { payerDone } from "@/lib/web4-items/market-purchase.mjs"
+import botFactory from "@/lib/node/bot-factory.cjs"
 
 const ROOT = process.cwd()
 
@@ -112,6 +113,11 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
   if (botOf && !asksTg.bot(ROOT, botOf)) {
     console.log(`[node/person-asks] ${id} (${via}) not yet — ${botOf} has no admitted bot`)
     return { notYet: "no-bot-yet" as const }
+  }
+  // 894-1: the factory card — closes only when the node holds a factory with Bot Management Mode on
+  if (waiting?.check === "factory" && !(botFactory.state(ROOT) as { ready: boolean }).ready) {
+    console.log(`[node/person-asks] ${id} (${via}) not yet — the node has no bot factory`)
+    return { notYet: "no-factory-yet" as const }
   }
   const tagCheck = typeof waiting?.check === "string" && waiting.check.startsWith("tag:") ? waiting.check : null
   if (tagCheck) {
