@@ -1,20 +1,20 @@
 {
-  "version": "1.3.9",
-  "date": "2026-12-01",
+  "version": "1.3.10",
+  "date": "2026-12-02",
   "notes": {
     "en": [
-      "The panel's AI search opens without an OpenAI key and searches by the node's own vectors; a key the provider refused is named, with a link to renew it.",
-      "The AI search shows only the elements that do what was asked, and no early «nothing found» while it searches.",
-      "«Installed» in the marketplace holds only while the element lives: a deleted starter shows «not installed» and can be installed again.",
-      "A test purchase is reset by one command (npm run market -- reset-test). 1.3.8 rolled back on servers: its client did not build.",
-      "The marketplace client v0.1.8: the cart badge stands where the panel's beacon stands, round, with the count on its rim; after paying, «Go to Bought»."
+      "An element can wait for its person: «Defer activation» makes it free, with one invitation — a QR, «Share», a sheet for print and «Issue a new one».",
+      "Whoever scans the QR signs in on the node's own sign-in page and becomes the element's admin; the link then burns.",
+      "The admin gets the element's Telegram bot in one press: the node's bot factory makes it through Telegram's own window, and the bot is theirs.",
+      "The invitation speaks the person's language, chosen from the languages the node has; npm run invite sends up to three «Activate» buttons to the architect.",
+      "Element templates custom v0.3.259 and native v0.1.96: a card holds the act itself and never points elsewhere."
     ],
     "ru": [
-      "Поиск ИИ в панели открывается и без ключа OpenAI и ищет по векторам узла; ключ, который OpenAI не принял, назван прямо, со ссылкой, где его обновить.",
-      "Поиск ИИ показывает только элементы, которые делают то, что спросили, и не говорит «ничего не найдено» раньше времени.",
-      "«Установлен» в маркетплейсе — только пока элемент жив: удалённый стартер показан «не установлен», его можно установить ещё раз.",
-      "Тестовая покупка сбрасывается одной командой (npm run market -- reset-test). 1.3.8 откатывалась на серверах: её клиент не собирался.",
-      "Клиент «Маркетплейс» v0.1.8: метка корзины стоит там же, где маяк панели, круглая, с числом на ободе; после оплаты — «Перейти в Купленные»."
+      "Элемент может ждать своего человека: «Отложить активацию» делает его свободным, с одним приглашением — QR, «Поделиться», лист для печати и «Выпустить новую».",
+      "Кто отсканировал QR, входит на странице входа самого узла и становится администратором элемента; ссылка после этого сгорает.",
+      "Администратор получает Telegram-бота элемента одним нажатием: фабрика ботов узла делает его через окно самого Telegram, и бот принадлежит ему.",
+      "Приглашение говорит на языке человека — из языков, подключённых к узлу; npm run invite присылает архитектору до трёх кнопок «Активировать».",
+      "Шаблоны элементов custom v0.3.259 и native v0.1.96: карточка держит само действие и никуда не отсылает."
     ]
   }
 }
