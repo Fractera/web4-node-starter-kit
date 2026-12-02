@@ -35,16 +35,27 @@ the dqtfc offer until Roma's question below is answered (he calls the current ca
 внутри которого я совершаю действия и если если совершаются успехов это приложение закрывают карточку. Что строки / Скажи как ты понял
 проблему? / Скажи на текущий момент карточки и Cron события синхронизированы? / Чтобы ответить на этот вопрос переходи в режим
 максимальных усилий в размышлениях. / Текущее решение я даже смотреть не буду я считаю его промежуточным согласен со мной?»
-**What I know already:** my screenshot 2851 used TEST asks WITHOUT `secret`, so every card drew only «Готово» — the real OpenAI card
-(`secret.kind openai`) draws a masked field + «Сохранить» inside the card (`page.cjs` askCard l.139-142), `server-root` a text only,
-`element-admin` its own form, `copy` a «Скопировать», `action autostart` a button. So the screenshot misled him; still his standard is
-new: EVERY card = a button that opens its window (a Telegram Mini App screen / dialog) where the act happens; only a SUCCESS there closes
-the card; «Готово» only for a plain notice (a Cron «выпей воды») — and even then a window with the full text first.
-**NEXT ACTION (max effort):** (1) read every ask kind in `page.cjs` askCard + `person-asks.cjs` + the custom /tg card (text only, no
-action at all!) and the panel's bottom window; (2) check Cron ↔ cards: does `/api/node/notice` (an element's clock) create a card in
-the Pult / panel, or only a chat line «⏰»? (grep notice in app/api/node/notice, lib/node); (3) answer Roma: how I understood (his
-words back, hop by hop), the sync answer with proof, «yes, intermediate» + the standard as a short plan for 893 (or a new step), one
-question at most. Do not release v0.3.258 before his yes.
+**Found at max effort (12:45), sent to Roma as the answer to 2860:**
+- Card kinds today (`lib/node/tg-app/page.cjs` askCard, `components/architect/person-ask-card.client.tsx`): key (env/openai) — a field +
+  «Сохранить» INSIDE the card, closes only on a successful save (no window; in the chat the web_app button «Ввести здесь, в Telegram»);
+  element-admin — e-mail+password inside; autostart — the button does the act, closes on success ✓; server-root in the Pult — text only,
+  NO button 🔴; copy (a command), href, signin, plain — «Готово» by a press, nothing checks success 🔴 (except `check claude:<id>` 833-6
+  and `market` 881-3, which closeAsk verifies); report — its own modal ✓ (panel). Custom `/tg` «Ждёт вас» — bare text, no button, no
+  close 🔴 (`state.ts` l.141 gives only text+at).
+- Cron ↔ cards: NOT synchronized. Every clock event (element clocks via `/api/node/notice`, my calendar `runner.ts`, deep-memory reminders,
+  `missed`, `load`, `account`, `work`) is only a Telegram message «⏰ … · <agent>» (`lib/main-agent-cron/notice.ts`, no reply_markup);
+  no card anywhere; `data/node/notices.jsonl` keeps no words (11 lines: at/from/kind/ok/sent).
+- The same pain = intake 882 (Roma 2548, 1 Dec: «только одну кнопку готово что в принципе уничтожает уведомления») — recorded, never
+  planned; today I slid the old cards into a row.
+**Proposed to Roma:** 893 + 882 → ONE step «a card = a window»: one main button named by the act opens its window (Telegram: a Mini App
+screen / the web_app form; panel: AppDialog) with the full text and the act; success checked by the node closes the card; no «Готово» for
+acts; Cron events become cards of kind «notice» (tap → window → «Понятно»), one source for the Pult, the panel and element Mini Apps; the
+same in the custom template. First proof on the live key cards (OpenAI c4a5bf83, Exa ca4f8d25). Plan + a mockup before code. Asked ONE
+question: a Cron event — the chat message (it pings the phone) with a button to the same window PLUS the card — yes?
+**NEXT ACTION:** wait Roma's answer → write the plan `new-steps/893-plan-…` anew (893+882 merged; read 882's notes: inline buttons do
+not reach the node while a session reads the bot — web_app buttons do, they open the node's https page) at effort max → the mockup to
+Roma (a rendered card + window, 390 px) → code only after his yes. Release v0.3.258 stays held; window b8ead571 → drop it if the plan
+replaces the template change.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
