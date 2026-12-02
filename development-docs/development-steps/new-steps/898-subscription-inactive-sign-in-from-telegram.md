@@ -21,3 +21,24 @@
   (4) one mechanism for the core, natives and custom; on a server behind the wall as the element (skill server-wall §4); (5) the provider
   rule in one line: one person — their own subscription.
 - Asked: record as 898 and plan right after the 894-5 rehearsal. Waits Roma's answer.
+
+## Roma 3038 (22:45, verbatim): «Пока идёт установка на наши сервера нового узла я предлагаю тебе не терять время и заняться этой работой»
+
+## PLAN (22:55, waits Roma's «да»)
+Facts read: the Pult's crimson «Лимит исчерпан» card (`lib/node/tg-app/page.cjs` outCard, 2026-11-17) is the model; `no-account` today is
+only «no credentials file» (`lib/agent-kit/claude-account.cjs`, ownSignedIn by existence); sign-in today = the browser terminal (pty over
+a ticket) types `claude auth login`, `terminal-auth.mjs` pulls the link, the person pastes the code INTO THE TERMINAL — no Telegram road;
+natives and node-account agents ride the node's account (one card for it), own-account elements one card each.
+
+| # | Result | Proof (two planes) |
+|---|---|---|
+| 898-1 | Measured: what Claude Code says for never-signed-in, signed-out and expired/revoked (`claude auth status --json`, a session start, `-p`) in a scratch `CLAUDE_CONFIG_DIR` | the strings recorded; a negative: a live account reads «ok» |
+| 898-2 | The node knows each account's state: ok / none / inactive / limit — the claude-account module + the bridge's start failure `inactive`; the Pult and an element's Mini App state carry it | unit test per state with a negative; the live main account reads ok |
+| 898-3 | The sign-in runner, no model: `lib/node/claude-login.cjs` runs `claude auth login` in a pty in THAT Claude home (on a server as the element, helper `agent`/`run`), pulls the link with the same extractor, takes the code, waits for success, 10 min cap, one per account; never logs the link's state or the code | scratch home: link → a wrong code refused; the real sign-in by Roma on a test element |
+| 898-4 | The window: a crimson card «Подписка неактивна» / «Нет подписки» in place of the e-mail (Pult and the element's Mini App the core draws) → «Войти» → the screen: «Открыть ссылку» (Telegram's openLink → the phone's browser where Claude is signed in), the hint, the code field, «Вставить» → success closes it (`check claude:<id>`); one line of the provider rule — one person, one own subscription | bench screenshots (half size, 897); the Pult's tests |
+| 898-5 | The bots, no model: a failed start of an agent (main or element) says it in one line with a web_app button «Войти в Claude» into that screen; the door accepts the main bot's AND that element bot's Telegram signature, only an admitted person | test: a foreign signature refused |
+| 898-6 | The custom template's own `/tg` links to the core's screen (template release) | the template's prebuild; dqtfc after its update |
+| 898-7 | Live: on this Mac a test element signed out → signed in from the phone; on fractera.ai the same behind the wall | Roma's screenshot + `claude-account` reads ok as the element |
+
+One core build after 898-5, one template release with 898-6, then a server update. Price: ~1–2 sessions of Opus; no new resident process
+(the runner lives only while a sign-in waits, ≤ 10 min).
