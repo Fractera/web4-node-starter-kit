@@ -1,9 +1,10 @@
-// @api an element's own agent card, context window, limits and model switch
+// @api an element's own agent card, limits, model switch and its own cards
 import { NextRequest, NextResponse } from "next/server"
 import { callerOf, refusal } from "@/lib/node/caller"
 import { listServices } from "@/lib/microservices/registry"
 import { ownAgentOf } from "@/lib/node/tg-app/state"
 import choice from "@/lib/node/tg-app/model-choice.cjs"
+import { ownCardAct } from "@/lib/node/tg-app/own-card-act"
 
 // СВОЙ АГЕНТ ЭЛЕМЕНТА (узел, шаг 821; владелец 2026-11-21, макет v2 — «идеально», Telegram 438): Mini App элемента показывает карточку
 // своего агента — работает, ждёт или спит, модель и усилие, своя подписка или узла, бот — и заполнение его контекстного окна. GET с
@@ -31,7 +32,12 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const caller = callerOf(req.headers)
   if (!caller || !("element" in caller)) return NextResponse.json({ ok: false, reason: "element-key-only" }, { status: 401, headers: HEADERS })
-  const body = (await req.json().catch(() => null)) as { model?: unknown; effort?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { model?: unknown; effort?: unknown; act?: unknown; id?: unknown; lang?: unknown } | null
+  // 893-9 (Roma 2880): the element's own Mini App acts on ITS OWN cards and notices — the same as the Pult, never another element's
+  if (typeof body?.act === "string") {
+    const out = await ownCardAct(caller.element, body.act, typeof body.id === "string" ? body.id : "", body.lang === "ru" ? "ru" : "en")
+    return NextResponse.json(out.body, { status: out.status, headers: HEADERS })
+  }
   const picked = choice.modelChoice({ model: body?.model, effort: body?.effort })
   if (!picked.ok) return NextResponse.json({ ok: false, reason: picked.reason }, { status: 400, headers: HEADERS })
   const command = (globalThis as { __web4AgentSession?: (service: string, opts: Record<string, unknown>) => Record<string, unknown> & { ok: boolean } }).__web4AgentSession

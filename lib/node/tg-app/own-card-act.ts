@@ -1,0 +1,43 @@
+// @local — the element Mini App's acts on its own cards and notices (node step 893-9)
+// Roma, 2026-12-02, Telegram 2880: «задача не может быть оценена как завершенное если она не имеет те же самые инструменты для кастомных
+// элементов»; 2882 «полностью согласен». The element's `/tg` gets what the core's Pult has: «Я выполнил — проверить» (the same checked
+// close — `closeAsk`), «Понятно» on its notice, and a fresh one-time entry into the core's secure key form for its own key (the key never
+// passes the element's code: the form is the core's door, opened by the element's bot's signed launch). Only its own — the element key
+// names it (`/api/node/my-agent`), another element's card or the node's keys never.
+import asks from "@/lib/node/person-asks.cjs"
+import asksTg from "@/lib/node/person-asks-telegram.cjs"
+import noticesStore from "@/lib/node/notices.cjs"
+import webapp from "@/lib/node/telegram-webapp.cjs"
+import { closeAsk, type Ask } from "@/lib/node/person-secret-save"
+
+const ROOT = process.cwd()
+type Out = { status: number; body: Record<string, unknown> }
+const no = (reason: string, status = 400): Out => ({ status, body: { ok: false, reason } })
+
+export async function ownCardAct(element: string, act: string, id: string, lang: "ru" | "en"): Promise<Out> {
+  if (!/^[a-f0-9]{8}$/.test(id)) return no("id required")
+  if (act === "seen") {
+    const n = noticesStore.seen(ROOT, id, { from: element })
+    return n ? { status: 200, body: { ok: true } } : no("gone", 410)
+  }
+  const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id && a.by === element) ?? null
+  if (!ask) return no("gone", 410)
+  if (act === "done") {
+    // a key closes only by its form; the rest — the checked close (a press claims it, the element's agent gives the verdict)
+    if (ask.secret) return no("secret-needs-a-value", 400)
+    const out = await closeAsk(id, { via: "telegram" })
+    if (!out) return no("gone", 410)
+    if ("notYet" in out) return no(String(out.notYet), 409)
+    return { status: 200, body: { ok: true, ...("claimed" in out ? { claimed: true } : {}) } }
+  }
+  if (act === "entry") {
+    // the element's own key only (kind env); the form's two locks: this one-time token and the element bot's signature of the launch
+    if (ask.secret?.kind !== "env") return no("not-a-key", 400)
+    const base = (asksTg as { httpsBase: (root: string) => string | null }).httpsBase(ROOT)
+    if (!base) return no("no-https", 409)
+    const { token, entry } = webapp.issue() as { token: string; entry: unknown }
+    if (!asks.setEntry(ROOT, id, entry)) return no("gone", 410)
+    return { status: 200, body: { ok: true, url: `${base}/api/node/secret-entry?t=${token}&lang=${lang}` } }
+  }
+  return no("bad-act")
+}

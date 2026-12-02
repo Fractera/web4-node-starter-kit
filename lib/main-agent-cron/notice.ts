@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { noticeWords, type NoticeKind } from "./notice.i18n"
 import notices from "@/lib/node/notices.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
+import tgMenu from "@/lib/node/tg-menu.cjs"
 
 // УВЕДОМЛЕНИЕ В ГЛАВНЫЙ ЧАТ — ДОГОВОРЁННЫЙ API ВСЕХ ЭЛЕМЕНТОВ (узел, шаг 636-8).
 // 🎯 Владелец 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект независимо от происходящих процессов оно
@@ -79,6 +80,33 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
       why = (e as Error).message
     }
   }
-  journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(why ? { detail: why.slice(0, 200) } : {}) })
-  return sent ? { ok: true, sent, detail: `sent to ${sent} chat(s)` } : { ok: false, sent, detail: `Telegram did not take it: ${why}` }
+  // 893-9 (Roma 2880, 2882): an element with its own bot hears its own event there too — the push comes from ITS bot, «Открыть» leads
+  // into its own Mini App's window; the main chat and the Pult keep the duplicate, and «Понятно» in either closes it in both (one store)
+  const own = n.from !== "build" ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang) : 0
+  journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
+  return sent ? { ok: true, sent, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, detail: `Telegram did not take it: ${why}` }
+}
+
+/** The element's own bot, if it has one: the same words, its «Открыть» into its own `/tg` window (a custom element with a Mini App). */
+async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string): Promise<number> {
+  const b = (asksTg as { bot: (r: string, s: string) => { token: string; chats: string[] } | null }).bot(root, from)
+  if (!b) return 0
+  let url: string | null = null
+  try {
+    const t = (tgMenu as { elementTarget: (r: string, id: string) => { url: string } | null; isNative: (id: string, r: string) => boolean })
+    if (id && !t.isNative(from, root)) { const target = t.elementTarget(root, from); if (target) url = `${target.url}?open=notice:${id}` }
+  } catch { /* no Mini App — the message alone */ }
+  const markup = url ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url } }]] } } : {}
+  let n = 0
+  for (const chat of b.chats) {
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${b.token}/sendMessage`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
+        signal: AbortSignal.timeout(10_000),
+      })
+      if (((await r.json().catch(() => null)) as { ok?: boolean } | null)?.ok) n += 1
+    } catch { /* the main chat already has it */ }
+  }
+  return n
 }

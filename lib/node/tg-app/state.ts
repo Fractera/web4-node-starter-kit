@@ -134,7 +134,9 @@ function agentOf(id: string, live: boolean): TgAgent {
  *  it never goes to an element (an app of its own has another owner). The context — the record its status line writes (limits.cjs). */
 export type TgOwnLimits = { fiveHour: { used: number; resetsAt: string | null } | null; sevenDay: { used: number; resetsAt: string | null } | null; at: string | null }
 export type TgNative = { name: string; description: string | null; on: boolean }
-export type TgOwnAgent = { agent: TgAgent; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: { text: string; at: string }[]; natives: TgNative[] }
+/** 893-9: an element's own card for its Mini App — what its window needs (never another element's, never the node's keys). */
+export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null } | null; claimedAt: string | null; again: string | null }
+export type TgOwnAgent = { agent: TgAgent; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
 export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   const live = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === id && s.running)
   const agent = agentOf(id, live)
@@ -144,8 +146,15 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // architect's); and «Ждёт вас» — the person's acts THIS element asked for (its windows), only their words and time.
   let email: string | null = null
   if (agent.account === "own") { try { email = masked(claudeAccount.ownEmail(ROOT, id) as string | null) } catch { email = null } }
-  const mine = (asks.open(ROOT) as { text: string; by?: string; at: string }[]).filter((a) => a.by === id).map((a) => ({ text: a.text, at: a.at }))
-  return { agent: { ...agent, email }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: mine, natives: nativesOf(lang) }
+  const mine = (asks.open(ROOT) as (TgOwnAsk & { by?: string; secret?: { kind: string; name?: string; where?: string | null } | null })[]).filter((a) => a.by === id).map((a) => ({
+    id: a.id, text: a.text, at: a.at, why: a.why ?? null, hint: a.hint ?? null, href: a.href ?? null, copy: a.copy ?? null,
+    secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.where ? { where: a.secret.where } : {}) } : null,
+    claimedAt: a.claimedAt ?? null, again: a.again ?? null,
+  }))
+  // 893-9 (Roma 2880: «задача не может быть оценена как завершенное если она не имеет те же самые инструменты для кастомных элементов»):
+  // the element's own notices for its second carousel
+  const own = (noticesStore.open(ROOT) as TgNotice[]).filter((n) => n.from === id).map(({ id: nid, at, from, who, kind, text }) => ({ id: nid, at, from, who, kind, text }))
+  return { agent: { ...agent, email }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: mine, notices: own, natives: nativesOf(lang) }
 }
 
 /** 853 (Roma 2026-11-24 via the fractera.ai server's agent, approved 1296): a NATIVE element's Mini App is the core's three parts — its
