@@ -68,7 +68,13 @@ export async function POST(req: NextRequest) {
   }
   const lang = langOf(req)
   const action = typeof body?.action === "string" ? body.action : ""
-  if (action === "state") return NextResponse.json({ ok: true, state: await tgState(lang) }, { headers: HEADERS })
+  if (action === "state") {
+    // 893-10: a bot card whose bot is ready (a token and an admitted chat) closes by itself — the window sees it vanish
+    for (const a of (asks.open(ROOT) as (Ask & { check?: string })[]).filter((x) => typeof x.check === "string" && x.check.startsWith("bot:"))) {
+      if (asksTg.bot(ROOT, String(a.check).slice(4))) await closeAsk(a.id, { via: "telegram" }).catch(() => null)
+    }
+    return NextResponse.json({ ok: true, state: await tgState(lang) }, { headers: HEADERS })
+  }
 
   const id = typeof body?.id === "string" ? body.id : ""
   // 893-4 (Roma 2872, 2874): «Выполнить» — the node runs exactly the main agent's card script on this signed press; the launch must be

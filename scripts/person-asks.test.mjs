@@ -261,5 +261,17 @@ t('893-6 a card\'s message leads into its window in the Pult (a web_app button);
   assert.equal(key.keyboard.inline_keyboard[0][0].text, '🔒 Ввести здесь, в Telegram')
 })
 
+await (async () => {
+  const birth = req(join(ROOT, 'lib', 'node', 'element-admin-ask.cjs'))
+  const a = await birth.askElementBot(tmp, 'roma3', { name: 'Рома 3' })
+  t('893-10 a birth puts the element\'s bot card: its check is bot:<id>, its window is the bot setup; never twice (negative)', () => {
+    assert.equal(a.ok, true)
+    assert.equal(asks.open(tmp).find((x) => x.id === a.id).check, 'bot:roma3')
+    assert.equal(asks.nodeChecked({ check: 'bot:roma3' }), true, 'it closes by the node\'s check, never by a press')
+  })
+  const again = await birth.askElementBot(tmp, 'roma3', { name: 'Рома 3' })
+  t('893-10 the same element gets no second bot card', () => { assert.equal(again.already, true); assert.equal(again.id, a.id) })
+})()
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===PERSON_ASKS_FAILED=== ${passed} passed` : `===PERSON_ASKS_OK=== ${passed} passed`)

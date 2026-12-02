@@ -81,6 +81,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
       if (d?.reason === "not-paid") { toast.error(ui.notPaid); return }
       // 893-3: a tag check — the node did not see the release's tag yet; the card stays
       if (d?.reason === "tag-missing") { toast.error(ui.tagMissing); return }
+      if (d?.reason === "no-bot-yet") { toast.error(ui.noBotYet); return }
       if (!r.ok || !d?.ok) throw new Error(String(r.status))
       // 893-7 (Roma 2860): a claimed card stays «Проверяю…» until the asker's verdict — the press alone never closes it
       if (d.claimed) { setAsks((list) => list.map((x) => (x.id === a.id ? { ...x, claimedAt: new Date().toISOString(), again: null } : x))); toast.success(ui.claimed); return }

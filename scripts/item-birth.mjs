@@ -418,6 +418,9 @@ async function askAdmin() {
   stage(out.ok
     ? `окно «администратор элемента» ждёт архитектора: ${out.id}${out.telegram ? ' (и в Telegram)' : ''}`
     : `окно «администратор элемента» не поставлено (${out.reason}) — повтор: npm run ask-person -- --secret element-admin --element ${id}`)
+  // 893-10 (Roma 2899, 2910): the second card of a birth — the element's own bot, its window is the bot's setup
+  const bot = await require('../lib/node/element-admin-ask.cjs').askElementBot(ROOT, id, { name: bornName || null }).catch((e) => ({ ok: false, reason: e.message }))
+  stage(bot.ok ? `карточка «бот элемента» ждёт архитектора: ${bot.id}` : `карточка «бот элемента» не поставлена (${bot.reason})`)
 }
 const address = await connectAddress()
 stage(address.note)
