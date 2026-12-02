@@ -19,7 +19,10 @@ the false refusal of an agent explaining its own open window fixed (`waitingOf`,
 Roma meanwhile asked about Mini Apps (2836–2844): answered — a custom element's `/tg` is its own code, only `_data/menu.json`'s format
 ties it to the panel; data never conflicts, code conflicts only on the same lines, resolved by the element's agent.
 **NEXT ACTION — 893:** Roma wants it now (2842: «вернусь и вставлю [ключ] когда ты обновишь Design … карточки … с боковой прокруткой»).
-Read the intake, find the shared «Ждёт вас» list (`parts_find`), plan → core Пульт + native Mini App → custom `/tg` on dqtfc → templates.
+Found (12:22): three places — core Пульт `lib/node/tg-app/page.cjs` (plain HTML/JS, render() «Ждёт вас · N», `.ask` cards), native
+`lib/node/tg-app/element-page.cjs` (check if it shows asks), custom/root `/tg/_components/tg-home-agent.client.tsx` («Ждёт вас» Group,
+`asks` from the branch door). parts_find: nothing ready. Layout proposed to Roma 2848 (header «Ждёт подтверждения · N», one row,
+scroll-snap, ~85% width so the next peeks, one card full width, none — the calm line, everywhere) — WAIT his yes, then the plan file.
 Load interface-design, use-primitives, use-shadcn before any .tsx.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
