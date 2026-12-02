@@ -35,6 +35,8 @@ at the core's start, root tab only in the full menu) — built here bf7eb54e, ey
 10 min cap, walled as the element; reuse the kit's `terminal-auth.mjs` extractor) → 898-4 crimson card + screen (model: `page.cjs`
 outCard) → 898-5 bots' button → 898-6 template /tg → one build, release 1.3.11 (899 + 898) by Roma's run of a release script (pattern
 `logs/894-release-1310.sh`; he runs it in the terminal with «!» — the Pult is blocked from Spain while LaLiga blocks Cloudflare IPs).
+**900 (Roma 3055, a BLOCKER of his server test, rides in 1.3.11 with 898+899):** BotFather opens with /newbot as a draft (`?text=%2Fnewbot`,
+core.telegram.org/api/links) — 900-1..3 done in code, 900-4 (the kit's panel bot page .tsx) with 898-4; intake `new-steps/900-botfather-opens-with-newbot.md`.
 **Waiting on Roma:** (a) fractera.ai — did the factory card appear by itself? does a walled element bot answer «привет»? (b) release 899
 now or with 898? (c) the 894-5 rehearsal (Rediska → QR → second phone) on fractera.ai after his answers.
 
