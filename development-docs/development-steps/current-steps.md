@@ -44,13 +44,11 @@ bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches 
 landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild GREEN 23:05 (RC=0) → build B LIVE: core 0e5144b7, builtAt 21:54Z; served Pult has the language list and the share button, /join 200 locally. Domain
 still times out from here (Spain block). Next: Roma's live run from his phone (no free element yet — create «Редиска» on his word).
 then build B at once (his «Да» is the yes).
-**NEXT ACTION (22:30):** Roma 3011 «хочу тестировать на Fractera»; 3020 «Я не буду выпускать … пока ты … не положишь эту новую задачу»
-→ 894-6 DONE in code 89ec6487 (the factory card at birth: instrumentation `bot-factory card --if-bot`, the panel's cards door, the Pult
-state; step 1, launch welcome, dedicated-server skill; test). The old release card 6b3444ff DROPPED. Now: prebuild `logs/894-6-prebuild.log`
-→ core build C here → `bash logs/894-release-1310.sh --check` → a NEW card `npm run ask-person … --run "bash logs/894-release-1310.sh"
---check tag:native:v0.1.96` (my own run of the release was REFUSED by the classifier; the Pult is blocked from Spain — Roma presses it in the
-panel on the Mac or says «выпускай сам») → after ===RELEASE_DONE=== the servers' window (fractera.ai first; walled-bot gate before/after)
-→ on fractera.ai: the factory card must appear by itself (894-6 live proof) → Rediska → QR → second phone (894-5).
+**NEXT ACTION (22:40):** RELEASED — Roma ran `bash logs/894-release-1310.sh` himself (22:35): ===RELEASE_DONE=== Fractera 1.3.10, both
+mains 2fc623bb read from GitHub, templates custom v0.3.259 / native v0.1.96 pinned. Build C here = 1ccfc698 (factory ready → no card: the
+live negative). fractera.ai BEFORE: commit 27fa5d01, builtAt 2026-12-01T14:33Z, 1.3.9. My Chrome is not signed in to architect.fractera.ai
+→ Roma presses «Проверить снова» → «Обновить сборку ядра» from his phone (3033); walled bot «привет» before/after asked. Then: health
+builtAt new → the factory card on fractera.ai appears by itself (894-6 live) → Rediska there → QR → second phone (894-5, timed).
 **Roma's words this session (verbatim):** 2938 «В работу немедленно жду с нетерпением»; 2951 «опиши … в диалоговом окне … добавь туда
 кнопку что это такое зачем нужно»; 2959 (blocked domain → step 896 intake, he said 2961 «пропускаю … возвращаемся к тестированию»);
 2964 «никто мне не предложил ввести логин и пароль … мне никто не отвечал» (the admin of dqtfc was set 2026-12-01 23:51; the bot waited
