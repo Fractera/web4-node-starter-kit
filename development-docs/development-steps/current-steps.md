@@ -99,8 +99,13 @@ Roma warned (2883). Core rebuild started ~13:56.
 **Rebuild 13:28 RC=0, live dfe64393.** Release card dcf7c299 put 13:30 (`--run bash logs/893-templates.sh`, sha d657741b…, `--check
 tag:custom:v0.3.258`); the live panel door lists claimedAt/again. ask-person's printed line fixed 124b7c51. Roma told 2886; by 13:52 he
 had not pressed (no `logs/run-dcf7c299.log`).
-**NEXT ACTION:** wait Roma's press (a «person-done»/his message wakes me) → if the window failed, his screenshot → after the tags: offer
-custom to dqtfc → taken → deploy → eyes on dqtfc /tg → a notice from dqtfc → completed-steps/893.md → summary.
+**RELEASED by Roma's «Выполнить» from the phone (proof, `logs/web4-out.log`):** 13:59:01 `[node/tg-app] run dcf7c299 by 90413601 →
+started`; 13:59:27 `not yet — tag:custom:v0.3.258: no custom v0.3.258 on GitHub yet` (the negative, live); 14:00:09 `dcf7c299 done
+(telegram)`; `logs/run-dcf7c299.log` ends `===RUN_RC=0===`; tags custom v0.3.258 = ce715051, native v0.1.95 = 765ef296, both pinned.
+Roma back 16:22 (2891), told 2892. `template offer custom dqtfc` 16:24 (14 paths).
+**NEXT ACTION:** dqtfc's report → `taken custom dqtfc v0.3.258` → deploy → eyes on dqtfc /tg (the owner's local entry) → task dqtfc
+«Working process: put a node-notice calendar reminder in 2 minutes» → the main chat «⏰ … · Рома 2» with «📲 Открыть» + the Pult's
+«Уведомления» + dqtfc /tg notices → completed-steps/893.md → summary.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
