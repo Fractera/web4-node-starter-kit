@@ -7,6 +7,7 @@ import { encode } from "uqr"
 import invites from "@/lib/node/invites.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
+import { SUPPORTED_LANGUAGES } from "@/config/translations/translations.config"
 
 type Lang = "en" | "ru"
 type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -46,7 +47,7 @@ export function inviteAction(root: string, id: string, what: unknown, lang: Lang
     const l = linkOf(root, id, what === "reissue")
     if (!l.ok) return { ok: false, reason: l.reason, status: 409 }
     if (what === "reissue") console.log(`[node/invites] ${id}: a new invitation — the old link is dead`)
-    return { ok: true, name: elementName(id, lang), link: l.link, where: l.host, qr: qrPath(l.link), ...(invites.settings(root, id) as { lang: string; nodeSub: boolean }) }
+    return { ok: true, name: elementName(id, lang), link: l.link, where: l.host, qr: qrPath(l.link), langs: [...SUPPORTED_LANGUAGES], ...(invites.settings(root, id, [...SUPPORTED_LANGUAGES]) as { lang: string; nodeSub: boolean }) }
   }
   // Roma 2978: the person's language and the node-subscription trial switch, kept with the invitation
   if (what === "set") return { ok: false, reason: "use-setInvite", status: 400 }
@@ -61,7 +62,7 @@ export function inviteAction(root: string, id: string, what: unknown, lang: Lang
 /** POST {action:'invite', id, do:'set', lang?, nodeSub?} */
 export function setInvite(root: string, id: string, lang: unknown, nodeSub: unknown): Out {
   if (!ID.test(id)) return { ok: false, reason: "bad-element", status: 400 }
-  const r = invites.setSettings(root, id, { ...(typeof lang === "string" ? { lang } : {}), ...(typeof nodeSub === "boolean" ? { nodeSub } : {}) }) as { ok: boolean; reason?: string; lang?: string; nodeSub?: boolean }
+  const r = invites.setSettings(root, id, { ...(typeof lang === "string" ? { lang } : {}), ...(typeof nodeSub === "boolean" ? { nodeSub } : {}) }, [...SUPPORTED_LANGUAGES]) as { ok: boolean; reason?: string; lang?: string; nodeSub?: boolean }
   return r.ok ? { ok: true, lang: r.lang, nodeSub: r.nodeSub } : { ok: false, reason: r.reason ?? "refused", status: 409 }
 }
 

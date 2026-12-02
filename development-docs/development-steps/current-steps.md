@@ -35,8 +35,13 @@ auto take → grantElementAdmin → «Администратор» stamp → «�
 notice kinds `bot`, `admin`; `npm run invite -- --list | --any | <id> [--free]` (≤3 web_app buttons «Активировать «…»» in the chat);
 skill `integrator` has the road; the invited admin's no-subscription words in the agent kit's telegram.cjs. Tests green (invites 5,
 bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches `logs/894-mock/bench/*.png` looked at.
-**The prebuild GREEN** (22:20, commit dfd1260f: kit master + 13 copies, invite 639 mark, integrator skill without case arrows).
-Build B ASKED from Roma in Telegram (memory ask-before-core-build) — build only on his «да». Domain still times out from here 22:20.
+**The prebuild GREEN** (22:20, dfd1260f). Roma 2989 (22:46, verbatim): «Да пожалуйста сделай сразу выбор языка. Для выбора языка
+используется диапазон тех возможных языков которые на этот момент подключены к ядру … если только английский то выбор показывать не
+нужно … Переключатель в виде switch … на мобильной версии не очень удобно? Лучше бы какой-то кнопочкой поделиться подпиской … дизайн на
+тебе» → DONE: the door passes SUPPORTED_LANGUAGES (`langs`), 1 → no row, 2 → segment, 3+ → select, autonyms; the switch → a wide button
+«Поделиться подпиской узла» / «✓ … поделена · отменить». Benches `logs/894-mock/bench/8-invite-langs-{1,2,3}.png` sent. ✗ Gap: the /join
+landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild rerunning →
+then build B at once (his «Да» is the yes).
 **NEXT ACTION:** 1) `tail -2 logs/894-2-prebuild.log` → RC=0 (else fix, rerun). 2) Tell Roma one line, then build B detached:
 `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (skills before-a-build, core-build-return). 3) Back: `npm run serve:status`.
 4) Live run when the domain answers (it was BLOCKED from Spain at 21:30 — Cloudflare proxy IPs 104.21.16.1/32.1 time out, the named tunnel
