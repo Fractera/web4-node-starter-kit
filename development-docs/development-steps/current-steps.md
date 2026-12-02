@@ -23,9 +23,28 @@ rendered in Chrome at 390 px: 3 cards [14,308],[330,308] — the next peeks 60 p
 row; 0 → «Ждёт вас» + calm; screenshot `logs/893-pult-row.png`, sent to Roma 2851). 893-2 code in the custom workshop
 (`tg-home-agent.client.tsx` + `tg-agent.i18n.ts` asksCount; tsc clean) — its prebuild → `logs/893-custom-prebuild.log`, then commit.
 Roma 2852 «Всё давай в работу» = yes to the build. Core prebuild → `logs/893-prebuild.log`; RC=0 → `serve:rebuild:detached`.
-**NEXT ACTION — after the rebuild:** window for `bash logs/893-templates.sh` (custom v0.3.258 only; written, `--check` after the workshop
-commit) → `template offer custom dqtfc` → its merge → `taken` → deploy → eyes on dqtfc /tg with ≥ 2 asks (its ca4f8d25 + one more) →
-completed-steps/893.md → summary to Roma.
+**Rebuild 12:32 RC=0, live 57a05e48.** Window b8ead571 (`bash logs/893-templates.sh`, custom v0.3.258) put 12:33 — HOLD the release and
+the dqtfc offer until Roma's question below is answered (he calls the current cards intermediate).
+**ROMA 2860 (12:33, verbatim — answer at effort MAX, he asked for it):** «Стоп! Что это за карточки? Почему у них одна кнопка? Я не так
+давно в одном предыдущих задании очень сильно с тобой ругался как раз из-за этого что значит кнопка готово как она связана с решением
+задачи карточки она не несёт ту пользу которая должна нести должно быть кнопка которой вызывает то самое приложение в котором я ввожу
+ключи и именно там в случае успешного повторяю только успешного ввода ключа внутри этого окна я закрываю кнопку и карточка исчезает. А то
+что ты написал готово это интерфейс для обычного уведомления например если сработало уведомление Crоn выпить воды ты его показал здесь то
+тогда до кнопка готова это то что нужно. Хотя даже в этом случае я должен открыть говая окно или мини приложений в котором я изучу
+полностью всю информацию то есть стандарт к которому мы должны прийти с карточками это всегда во всех случаях открытия диалога в окно
+внутри которого я совершаю действия и если если совершаются успехов это приложение закрывают карточку. Что строки / Скажи как ты понял
+проблему? / Скажи на текущий момент карточки и Cron события синхронизированы? / Чтобы ответить на этот вопрос переходи в режим
+максимальных усилий в размышлениях. / Текущее решение я даже смотреть не буду я считаю его промежуточным согласен со мной?»
+**What I know already:** my screenshot 2851 used TEST asks WITHOUT `secret`, so every card drew only «Готово» — the real OpenAI card
+(`secret.kind openai`) draws a masked field + «Сохранить» inside the card (`page.cjs` askCard l.139-142), `server-root` a text only,
+`element-admin` its own form, `copy` a «Скопировать», `action autostart` a button. So the screenshot misled him; still his standard is
+new: EVERY card = a button that opens its window (a Telegram Mini App screen / dialog) where the act happens; only a SUCCESS there closes
+the card; «Готово» only for a plain notice (a Cron «выпей воды») — and even then a window with the full text first.
+**NEXT ACTION (max effort):** (1) read every ask kind in `page.cjs` askCard + `person-asks.cjs` + the custom /tg card (text only, no
+action at all!) and the panel's bottom window; (2) check Cron ↔ cards: does `/api/node/notice` (an element's clock) create a card in
+the Pult / panel, or only a chat line «⏰»? (grep notice in app/api/node/notice, lib/node); (3) answer Roma: how I understood (his
+words back, hop by hop), the sync answer with proof, «yes, intermediate» + the standard as a short plan for 893 (or a new step), one
+question at most. Do not release v0.3.258 before his yes.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
