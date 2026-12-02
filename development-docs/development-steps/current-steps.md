@@ -44,14 +44,13 @@ bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches 
 landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild GREEN 23:05 (RC=0) → build B LIVE: core 0e5144b7, builtAt 21:54Z; served Pult has the language list and the share button, /join 200 locally. Domain
 still times out from here (Spain block). Next: Roma's live run from his phone (no free element yet — create «Редиска» on his word).
 then build B at once (his «Да» is the yes).
-**NEXT ACTION:** 1) `tail -2 logs/894-2-prebuild.log` → RC=0 (else fix, rerun). 2) Tell Roma one line, then build B detached:
-`node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (skills before-a-build, core-build-return). 3) Back: `npm run serve:status`.
-4) Live run when the domain answers (it was BLOCKED from Spain at 21:30 — Cloudflare proxy IPs 104.21.16.1/32.1 time out, the named tunnel
-registers fine; never restart the tunnel; check `curl -s -o /dev/null -w "%{http_code}" -m 15 https://architect.throughsongs.com/
-api/node/tg-app`): create «Редиска» (`npm run create`, Roma's word) → he presses «Отложить активацию» → `npm run invite -- --any` →
-QR → a second phone → sign-up → admin → «Получить Telegram-бота» → `npm run bot-factory -- check <id>`. Or on a server after a release
-(its DNS points straight to its IP — Roma 2979 asked; my answer 2980). Then 894-5 (server) and the template releases v0.3.259/v0.1.96.
-
+**NEXT ACTION (22:30):** Roma 3011 «хочу тестировать на Fractera»; 3020 «Я не буду выпускать … пока ты … не положишь эту новую задачу»
+→ 894-6 DONE in code 89ec6487 (the factory card at birth: instrumentation `bot-factory card --if-bot`, the panel's cards door, the Pult
+state; step 1, launch welcome, dedicated-server skill; test). The old release card 6b3444ff DROPPED. Now: prebuild `logs/894-6-prebuild.log`
+→ core build C here → `bash logs/894-release-1310.sh --check` → a NEW card `npm run ask-person … --run "bash logs/894-release-1310.sh"
+--check tag:native:v0.1.96` (my own run of the release was REFUSED by the classifier; the Pult is blocked from Spain — Roma presses it in the
+panel on the Mac or says «выпускай сам») → after ===RELEASE_DONE=== the servers' window (fractera.ai first; walled-bot gate before/after)
+→ on fractera.ai: the factory card must appear by itself (894-6 live proof) → Rediska → QR → second phone (894-5).
 **Roma's words this session (verbatim):** 2938 «В работу немедленно жду с нетерпением»; 2951 «опиши … в диалоговом окне … добавь туда
 кнопку что это такое зачем нужно»; 2959 (blocked domain → step 896 intake, he said 2961 «пропускаю … возвращаемся к тестированию»);
 2964 «никто мне не предложил ввести логин и пароль … мне никто не отвечал» (the admin of dqtfc was set 2026-12-01 23:51; the bot waited
