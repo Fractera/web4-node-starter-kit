@@ -5,7 +5,7 @@
 // бота, пока терминал выключен, и разбудить агента без браузера (409-1, `wake`). Удалили папку службы — после
 // перезапуска узла её здесь нет.
 
-const { onConnection, wake, done, answerTrust, sessionCommand, channelAction } = require('./bridge.cjs')
+const { onConnection, wake, done, answerTrust, sessionCommand, channelAction, claudeLogin } = require('./bridge.cjs')
 const { clearPoison } = require('./channel-health.cjs')
 const { startIdlePoller, personLang, setPersonLang } = require('./telegram.cjs')
 // 552-6: ещё три бота элемента (h2h · orders · work) — опрос при старте узла, список и отправка для ядра (`/api/agents/telegram`).
@@ -16,4 +16,5 @@ const { startPollers: startSlotPollers, bots: telegramBots, send: telegramSend }
 // 604: `answerTrust` — ответ человека «да» на вопрос доверия папке (дверь `/api/agents/trust`, бот главного агента).
 // 620: `sessionCommand` — очистить контекст или сменить модель живой сессии (дверь `/api/agents/session`).
 // 781: `channelAction` — the Pult's and the panel's «Разбудить» / «Переподключить»; `clearPoison` — the core's start takes the poison out.
-module.exports = { onConnection, startIdlePoller, wake, done, answerTrust, sessionCommand, channelAction, clearPoison, personLang, setPersonLang, startSlotPollers, telegramBots, telegramSend }
+// 898-3: `claudeLogin` — the sign-in to Claude from Telegram, no model (start · code · state · cancel).
+module.exports = { onConnection, startIdlePoller, wake, done, answerTrust, sessionCommand, channelAction, claudeLogin, clearPoison, personLang, setPersonLang, startSlotPollers, telegramBots, telegramSend }

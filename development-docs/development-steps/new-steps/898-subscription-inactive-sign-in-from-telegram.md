@@ -64,3 +64,15 @@ One core build after 898-5, one template release with 898-6, then a server updat
 - Proofs: `scripts/claude-state.test.mjs` 10/10 (module, the REAL pulse hook in a copy, the screen with Ink moves; negatives: a fresh
   node ok, a server error notes nothing, a working screen nothing) — in prebuild; live: every agent of this node reads ok, no record.
 - `-p` workers of the node (`task --work`) are interactive sessions with the same hooks — covered; the owner's catalog `-p` is not wired.
+
+## 898-3 DONE (2026-12-02)
+- Measured in a scratch home (Claude Code 2.1.334): `claude auth login` prints the link, then «Paste code here if prompted >»; a wrong code →
+  «Signing in…» + «Couldn't log in: That code wasn't accepted…» and the command exits; success → «Login successful.» (its binary). It
+  HONOURS `BROWSER` (a fake browser script was called) — the runner's shell sets `BROWSER=true`, no tab pops up on the computer.
+- The kit's `server/login-runner.cjs` (start · code · state · cancel; one per account; 10 min cap; the code's shape checked before the
+  shell; the proof is `claude auth status --json` in the SAME shell — same user, same home, behind the wall too; link and code never
+  logged). The bridge: `loginShell(service, { quiet })` shared with the panel's terminal sign-in; `claudeLogin(service, {do, code})`,
+  the extractor `client/terminal-auth.mjs` (its `.url`); a checked sign-in clears `claude-state` of that login. Entry exports it, mount
+  gives `globalThis.__web4ClaudeLogin(service, opts)` for the doors of 898-4/5.
+- Proofs: `scripts/claude-login.test.mjs` 7/7 — 6 with a fake terminal (in prebuild) + `--live`: the real CLI in a scratch home, Claude's
+  own link, a wrong code refused (not in prebuild: it calls Anthropic). The real sign-in waits for Roma (898-7).

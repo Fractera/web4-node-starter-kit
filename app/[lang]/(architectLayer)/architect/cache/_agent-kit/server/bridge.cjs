@@ -1483,25 +1483,14 @@ function onConnection(ws, service) {
         fail('too-many-sessions')
         return
       }
-      const shell = shellPath()
-      // 689: у элемента на подписке своего человека `claude auth login` пишет вход в ЕГО папку, а вход узла не трогает.
-      // 837-0e: an own-only element's login writes into its own folder — made first, so the walled shell finds it
-      if (serviceDir(service) && ownAccountRule().ownOnly(process.cwd(), service)) ownAccountRule().ensureOwnHome(process.cwd(), service)
-      const home = ownClaudeDir(service)
-      // 811-5c: on a server the element's shell is its own user's (`!` there sees only its folder), never the node's
-      const walled = serviceDir(service) ? walledSession().walledAt(process.cwd(), serviceDir(service)) : null
-      const ws_ = walled ? walledSession().walledShell({ root: process.cwd(), id: walled.id, home: home ?? require('./workspace.cjs').ownClaudeHome(service) }) : null
-      try {
-        own = ws_
-          ? pty.spawn(ws_.cmd, ws_.args, { cols: 100, rows: 24, cwd: serviceDir(service), env: ws_.env, name: 'xterm-256color' })
-          // 837-0b: bash -l like a walled element's; a zsh with no start-up file -f, else Debian's new-user menu eats the typed command
-          : pty.spawn(shell, loginShellArgs(shell), { cols: 100, rows: 24, cwd: serviceDir(service) || os.homedir(), env: home ? { ...shellEnv(shell), CLAUDE_CONFIG_DIR: home } : shellEnv(shell), name: 'xterm-256color' })
-        if (ws_) own.wallStop = ws_.stop
-      } catch (err) {
-        ws.send(`\r\n[оболочка ${shell} не запустилась: ${err instanceof Error ? err.message : String(err)}]\r\n`)
+      const sh = loginShell(service)
+      if (!sh.proc) {
+        ws.send(`\r\n[оболочка не запустилась: ${sh.error ?? sh.reason}]\r\n`)
         fail('spawn-failed')
         return
       }
+      own = sh.proc
+      if (sh.stop) own.wallStop = sh.stop
       ephemeral += 1
       started = true
       clearTimeout(deadline)
@@ -1581,4 +1570,55 @@ function onConnection(ws, service) {
   }
 }
 
-module.exports = { onConnection, spawnAgent, wake, done, answerTrust, sessionCommand, channelAction, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
+/**
+ * The shell a sign-in runs in — the panel's terminal (267-2) and the sign-in from Telegram (898-3) alike.
+ * 689: an element on its person's own subscription signs in into ITS folder and never touches the node's login.
+ * 837-0e: an own-only element's folder is made first, so the walled shell finds it. 811-5c: on a server the element's shell is its own
+ * user's, never the node's. `quiet` (898-3, the sign-in from the phone): `BROWSER` is a no-op — Claude Code honours it (measured
+ * 2026-12-02), so no tab opens on the computer the person is not at. → { proc, stop? } · { reason, error? }
+ */
+function loginShell(service, { quiet = false } = {}) {
+  if (!pty) return { reason: 'pty-unavailable', error: ptyLoadError }
+  const shell = shellPath()
+  if (serviceDir(service) && ownAccountRule().ownOnly(process.cwd(), service)) ownAccountRule().ensureOwnHome(process.cwd(), service)
+  const home = ownClaudeDir(service)
+  const walled = serviceDir(service) ? walledSession().walledAt(process.cwd(), serviceDir(service)) : null
+  const ws_ = walled ? walledSession().walledShell({ root: process.cwd(), id: walled.id, home: home ?? require('./workspace.cjs').ownClaudeHome(service) }) : null
+  try {
+    const proc = ws_
+      ? pty.spawn(ws_.cmd, ws_.args, { cols: 100, rows: 24, cwd: serviceDir(service), env: ws_.env, name: 'xterm-256color' })
+      // 837-0b: bash -l like a walled element's; a zsh with no start-up file -f, else Debian's new-user menu eats the typed command
+      : pty.spawn(shell, loginShellArgs(shell), { cols: 100, rows: 24, cwd: serviceDir(service) || os.homedir(), env: { ...shellEnv(shell), ...(home ? { CLAUDE_CONFIG_DIR: home } : {}), ...(quiet ? { BROWSER: 'true' } : {}) }, name: 'xterm-256color' })
+    return { proc, stop: ws_ ? ws_.stop : null }
+  } catch (err) {
+    return { reason: 'spawn-failed', error: `${shell}: ${err instanceof Error ? err.message : String(err)}` }
+  }
+}
+
+// 898-3: the sign-in to Claude from Telegram, no model — `login-runner.cjs`; the link extractor is the panel terminal's own
+// (`client/terminal-auth.mjs`, 114-4), never a second copy. A checked sign-in clears the account's state (`claude-state.cjs`, 898-2).
+let loginRunner = null
+let extractAuthUrl = null
+async function claudeLogin(service, { do: what, code } = {}) {
+  const id = modes.baseOf(String(service ?? ''))
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return { ok: false, reason: 'bad-service' }
+  if (!extractAuthUrl) extractAuthUrl = (await import(require('node:url').pathToFileURL(path.join(__dirname, '..', 'client', 'terminal-auth.mjs')).href)).extractAuthUrl
+  if (!loginRunner) {
+    loginRunner = require('./login-runner.cjs').create({
+      spawnShell: (svc) => loginShell(svc, { quiet: true }),
+      extractLink: (b) => extractAuthUrl(b)?.url ?? null,
+      bin: claudeBin,
+      onSignedIn: (svc) => {
+        const st = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs'))
+        st.clear(process.cwd(), st.loginOf(process.cwd(), svc))
+      },
+    })
+  }
+  if (what === 'start') return loginRunner.start(id)
+  if (what === 'code') return loginRunner.code(id, code)
+  if (what === 'cancel') return loginRunner.cancel(id)
+  if (what === 'state') return { ok: true, ...loginRunner.state(id) }
+  return { ok: false, reason: 'bad-action' }
+}
+
+module.exports = { onConnection, spawnAgent, wake, done, answerTrust, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
