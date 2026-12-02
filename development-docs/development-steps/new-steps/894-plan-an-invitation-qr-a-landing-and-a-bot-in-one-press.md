@@ -128,3 +128,20 @@ inside A). Releases custom v0.3.259 / native v0.1.96 (893-10's `ask-core` rule) 
 ## 6. Approval
 Roma 2938 (2026-12-02 17:25, Telegram, verbatim, to the plan + mockups 2931–2937 and «Даёшь «да» плану и сборке А сегодня?»):
 «В работу немедленно жду с нетерпением». Status: APPROVED — 894-1 in work.
+
+## 7. Roma 2966 (18:04, verbatim) — free elements, deferred activation, ≤ 3 buttons — folded into 894-2 and 894-4
+«Теперь я хочу увидеть полный кейс исправляй ошибки я хочу увидеть всё включаю QR-код хочу заранее создать элемент … когда я создаю новый
+элемент например редиска после создания ты предлагаешь мне войти в него сразу показываешь логин и пароль это хорошо но в нашем новом кейсе
+должна существовать кнопка отложить активацию. Как раз для таких кейсов когда у нас элементы не активируются сразу. – Я ожидаю что эти
+элементы появятся внизу списки наших элементов но с бейдж: Это свободный элемент только коротко одним словом придумай каким. При нажатии на
+этот элемент будет как раз открываться это самая страница которая запустит процесс связанные с тем что будет показывать QR-код либо ссылка.
+А если архитектор говорит … давай любой свободный элемент привяжем к новому пользователю, то ты отвечаешь и показываешь … несколько кнопок
+… не больше трёх … первые три случайные достаточно если пользователь сам не указал … если он сказал дай мне редиску то … кнопку которая
+будет называться активировать редиску … Я думаю понимаешь запускай ты в работу»
+Said back and taken: the admin card keeps «e-mail и пароль» and gets «Отложить активацию» → the element is FREE (its admin and bot cards
+close) → it stands at the bottom of «Ваши» with the badge «свободен» → a tap opens its invitation window (QR, link, share, print, reissue,
+«назначить самому» folded). The main agent: «любой свободный» → a message with up to 3 buttons (3 random free ones); «дай Редиску» → one
+button «Активировать «Редиска»»; each opens that window (`npm run invite`). The QR leaves the admin card for the free element's window.
+Live 894-1 (17:58–18:07): @roma_2_b634_bot made by ONE press (Telegram's window worked); ✗ the Mini App closed and its poll stopped →
+fixed 4950baf7 (the node waits itself ≤ 10 min, rides build B); connected by a one-off drain script; `check dqtfc`: answers getMe ·
+managed by @throughsongs_factory_bot · restricted: yes · admitted 1 (architect: yes).
