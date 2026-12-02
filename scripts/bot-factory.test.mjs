@@ -232,5 +232,41 @@ await test('restrict: the owner plus at most ten others, by Telegram ids only', 
   rmSync(root, { recursive: true, force: true })
 })
 
+await test('894-6: the factory card at birth — none before the node bot is connected, one card once it is, none when the factory is made', async () => {
+  const ask = req('../lib/node/bot-factory-ask.cjs')
+  const asks = req('../lib/node/person-asks.cjs')
+  const saved = globalThis.fetch
+  const tgStub = stubTelegram({ sendMessage: { ok: true, result: { message_id: 1 } } })
+  globalThis.fetch = tgStub.f
+  const nodeBot = (root, admitted) => {
+    const d = join(root, 'data', 'services', 'build', 'channel', 'telegram')
+    mkdirSync(d, { recursive: true })
+    writeFileSync(join(d, '.env'), `TELEGRAM_BOT_TOKEN=${OTHER}\n`)
+    if (admitted) writeFileSync(join(d, 'access.json'), JSON.stringify({ allowFrom: ['90413601'] }))
+  }
+  const cards = (root) => asks.open(root).filter((a) => a.check === 'factory').length
+  try {
+    const root = fresh()
+    assert.deepEqual(await ask.ensureFactoryCard(root), { ok: false, reason: 'no-node-bot' })
+    nodeBot(root, false) // negative: a token nobody was admitted to is not a connected bot yet
+    assert.equal((await ask.ensureFactoryCard(root)).reason, 'no-node-bot')
+    assert.equal(cards(root), 0)
+    nodeBot(root, true)
+    const r1 = await ask.ensureFactoryCard(root)
+    assert.equal(r1.ok, true)
+    const r2 = await ask.ensureFactoryCard(root)
+    assert.equal(r2.already, true)
+    assert.equal(r2.id, r1.id)
+    assert.equal(cards(root), 1)
+    assert.equal(tgStub.calls.filter((c) => c.method === 'sendMessage').length, 1, 'its message goes to Telegram once')
+    rmSync(root, { recursive: true, force: true })
+    const made = await readyRoot() // negative: the factory is there — no card
+    nodeBot(made, true)
+    assert.deepEqual(await ask.ensureFactoryCard(made), { ok: false, reason: 'factory-ready' })
+    assert.equal(cards(made), 0)
+    rmSync(made, { recursive: true, force: true })
+  } finally { globalThis.fetch = saved }
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\nbot-factory: all passed')

@@ -9,6 +9,7 @@ import asks from "@/lib/node/person-asks.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import { closeAsk, knownElement as known, saveSecret, type Ask, type Saved } from "@/lib/node/person-secret-save"
 import mainChannel from "@/lib/node/main-channel.cjs"
+import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
 // `npm run ask-person`, 761-16d), их показывает окно внизу каждой страницы пульта с именем элемента; POST `{ id }` — человек нажал
@@ -28,6 +29,8 @@ export async function GET(req: NextRequest) {
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
   const lang = lang2(req)
+  // 894-6: the node's bot connected and no factory — its card waits here too (once; nothing when it is there)
+  await factoryAsk.ensureFactoryCard(ROOT).catch(() => null)
   const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,

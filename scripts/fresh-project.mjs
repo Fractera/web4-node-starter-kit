@@ -104,6 +104,9 @@ a single question they cannot answer.
   the project, the registrar and Cloudflare (skill \`use-domain\`). Proof: the home page opens on the own domain.
 - **1-4 — the Telegram bot.** @BotFather (https://t.me/BotFather), the token on the node's Telegram page. Proof: the bot answers the
   person's first message.
+  Right after it — the node's bot factory (step 894-6): the node puts its card «Фабрика ботов узла» itself once its bot answers; one bot
+  made by hand in BotFather, its token into the card, and every element's bot comes in one press (`npm run bot-factory -- state`). Proof:
+  `===BOT_FACTORY=== ready`.
 - **1-5 — the first task.** The person writes what they want to build, on the home page or to the bot (\`/api/node/first-task\`). Proof:
   the main agent answers and the task is routed (\`npm run find\` → an element, or \`npm run create\`). Any question about the
   architecture — skill \`explain-this-project\`.

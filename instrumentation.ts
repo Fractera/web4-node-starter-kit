@@ -13,6 +13,7 @@ export async function register() {
   await startMemoryByFree()
   await checkCutBuild()
   await checkLostSessions()
+  await askFactoryAtBirth()
 }
 
 // 707-2 (владелец 2026-11-09: подниматься и после неудачи): старт ядра — один из концов сборки. Осталась запись сборки
@@ -37,6 +38,13 @@ async function checkLostSessions() {
   if (!lost.length) return
   console.log(`[resume] сессии, умершие с ядром: ${lost.join(", ")} — помечены, их разговоры можно продолжить`)
   if (lost.includes("build")) await spawnFree(root, ["agent-return.mjs", "--lost"], "[resume] главный агент возвращается в тот же разговор")
+}
+
+// 894-6 (владелец 2026-12-02, Telegram 3018, 3020): узел, рождённый из форка дома или на сервере, сразу после своего бота обязан показать
+// карточку «Фабрика ботов узла» — без неё бот элемента одним нажатием не сделать. При старте один раз: есть бот узла и нет фабрики —
+// карточка (её сообщение уходит в Telegram один раз); иначе ничего.
+async function askFactoryAtBirth() {
+  await spawnFree(process.cwd(), ["bot-factory.mjs", "card", "--if-bot"], "[node/bot-factory] старт ядра — есть ли бот узла и фабрика (894-6)")
 }
 
 async function startMemoryByFree() {

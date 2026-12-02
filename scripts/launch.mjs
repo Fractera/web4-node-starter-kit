@@ -201,6 +201,7 @@ function welcome() {
 – Подключите вашу подписку Claude Code (обязательно): ${ru('build/subscription')}
 – Если вы ещё не пользуетесь Telegram, установите его на телефон и на этот компьютер (рекомендуется): https://telegram.org/apps
 – Создайте Telegram-бота и начните работу в чате (рекомендуется): ${ru('build/telegram')}
+– Следом сделайте бота-фабрику: с ней бот любого элемента появляется одним нажатием. Узел сам покажет её карточку с шагами, как только бот узла заработает
 – Если вы не пользуетесь Telegram, работайте через терминал: ${ru('build/terminal')}
 ${temporary ? `
 Вам выдана временная публичная ссылка — по ней ваш проект виден из интернета, на первое время этого достаточно: ${temporary}
@@ -215,6 +216,7 @@ ${temporary ? `
 – Connect your Claude Code subscription (required): ${en('build/subscription')}
 – If you do not use Telegram yet, install it on your phone and on this computer (recommended): https://telegram.org/apps
 – Create a Telegram bot and start working in the chat (recommended): ${en('build/telegram')}
+– Then make the bot factory: with it, any element's bot comes in one press. The node shows its card with the steps itself as soon as the node's bot works
 – If you do not use Telegram, work through the terminal: ${en('build/terminal')}
 ${temporary ? `
 You have a temporary public link — it makes your project visible from the internet, and that is enough for a start: ${temporary}

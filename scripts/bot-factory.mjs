@@ -1,6 +1,6 @@
 // THE NODE'S BOT FACTORY FROM THE TERMINAL (node step 894-1). `npm run bot-factory -- state | card | pending`:
 //   state   — is there a factory (its @username), never the token;
-//   card    — put the card «Фабрика ботов узла» (its window is BotFather's steps for that one bot; the node switches its management on and
+//   card [--if-bot] — put the card «Фабрика ботов узла» (its window is BotFather's steps for that one bot; the node switches its management on and
 //             closes the card itself) and send its message with «📲 Открыть» to the architect's chat; nothing when the factory is there;
 //   pending — the links that wait for a made bot (element, who asked, age), no token;
 //   check <element> — the proof on the wire: the element's bot answers getMe by its stored token, the factory sees it as its managed bot
@@ -21,7 +21,9 @@ if (what === 'state') {
   const s = factory.state(ROOT)
   console.log(s.ready ? `===BOT_FACTORY=== ready @${s.username}` : '===BOT_FACTORY=== none — `npm run bot-factory -- card` puts its card')
 } else if (what === 'card') {
-  const r = await factoryAsk.askFactory(ROOT)
+  // 894-6: `--if-bot` (the core's start) — only once the node's own bot is connected
+  const r = process.argv.includes('--if-bot') ? await factoryAsk.ensureFactoryCard(ROOT) : await factoryAsk.askFactory(ROOT)
+  if (!r.ok && r.reason === 'no-node-bot') { console.log('===BOT_FACTORY=== the node has no bot yet — its card waits for it'); process.exit(0) }
   if (!r.ok) console.log(r.reason === 'factory-ready' ? `===BOT_FACTORY=== already ready @${factory.state(ROOT).username}` : `===BOT_FACTORY_FAILED=== ${r.reason}`)
   else console.log(`===BOT_FACTORY_CARD=== ${r.id}${r.already ? ' (already waiting)' : ''}${r.telegram ? ' · sent to Telegram with «📲 Открыть»' : ''}`)
 } else if (what === 'pending') {

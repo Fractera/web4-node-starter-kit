@@ -17,6 +17,7 @@ import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
 import { drainFactory, factoryAction } from "@/lib/node/tg-app/factory-door"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 
@@ -82,6 +83,8 @@ export async function POST(req: NextRequest) {
   if (action === "state") {
     // 894-1: a bot made by the factory while someone waits is connected first — read only when a link waits (no Telegram call else)
     await drainFactory(ROOT).catch((e: unknown) => console.log(`[node/bot-factory] read failed — ${String((e as Error)?.message ?? e).slice(0, 160)}`))
+    // 894-6: the node's bot connected and no factory — its card waits in the Pult (once; nothing when it is there)
+    await factoryAsk.ensureFactoryCard(ROOT).catch(() => null)
     // 893-10: a bot card whose bot is ready (a token and an admitted chat) closes by itself — the window sees it vanish
     for (const a of (asks.open(ROOT) as (Ask & { check?: string })[]).filter((x) => typeof x.check === "string" && x.check.startsWith("bot:"))) {
       if (asksTg.bot(ROOT, String(a.check).slice(4))) await closeAsk(a.id, { via: "telegram" }).catch(() => null)
