@@ -15,12 +15,18 @@ notifications (2874). Recorded, not planned: 882's purchase flow screens in Tele
 **Where it stands — 893 CLOSED (16:40):** a card is a window, two carousels, «Выполнить» from the phone — live in the core (dfe64393),
 custom v0.3.258 + native v0.1.95 released by Roma's own «Выполнить» (the first live use), dqtfc on v0.3.258 proven live (its reminder →
 main chat + store → its carousel → «Понятно» closed it in the core). Summary `completed-steps/893.md`.
-**Roma 2899 (16:36):** «странно что ты создал новый элемент и не предложил мне его настроить … покажи … создать доступ и Telegram» —
-dqtfc has NO bot. Card 0acad653 «Создайте Telegram-бота для «Рома 2»» (claimed close) put 16:42, answered 2901.
-**NEXT ACTION:** his «Я выполнил — проверить» wakes me (claim) → `npm run telegram -- dqtfc` shows the bot → `npm run ask-person -- done
-0acad653` (or `again` with what is missing) → its menu button opens `/tg` (`npm run tg-app -- menu dqtfc` if not) → a reminder from dqtfc →
-push from ITS bot with «📲 Открыть» → `?open=notice:` opens the window — the two «not checked live» of 893 closed. Then his purchase test; the core's local commits go to the fork's
-`workbench` with the next release (never main).
+**893-10 (after the close, Roma very angry 16:38–16:41, Telegram 2902/2905/2906/2907/2910, verbatim core):** «Третий день подряд тебе
+говорю сука не ставь ни одну кнопку сука говорю у меня должно быть интерфейс для того чтобы я все настроил сука где это»; «Как такой
+интерфейс мне помогает настроить Telegram?»; «раньше все сука работала … я на что сука потратил целый день»; «пользователь должен ввести
+логин пароль активировать Telegram бот до сих пор пока это не сделано тревожные карточки должны оставаться разве у тебя нет этого навыка?»
+Cause: my card 0acad653 was a POINTER («Пульт → Ваши → Рома 2 → Telegram-бот агента» + «Я выполнил») — dropped. Checked: the old path
+(element row → «Telegram-бот агента», `botSetup(e)`) is untouched and works. Fix 85300d8f: `--check bot:<id>` — the card's window IS
+`botSetup` (839), closes when `asksTg.bot(ROOT,id)` (token + admitted chat), the Pult's `state` settles such cards; every custom birth
+puts `askElementBot` beside the admin card (`lib/node/element-admin-ask.cjs`, `scripts/item-birth.mjs`); tests 30 + 23; eyes
+`bot-window.png` (sent 2908/2909). Memory `card-holds-the-act`. Asked «собирать сейчас?» (2908, 2911) — prebuild → `logs/893d-prebuild.log`.
+**NEXT ACTION:** prebuild RC=0 → on his yes: `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
+(or via a tiny script) to put the bot card for «Рома 2» → he sets the bot up inside the card → the card closes itself → a reminder from
+dqtfc → push from ITS bot with «📲 Открыть» → `?open=notice:` in its /tg. Then his purchase test (881).
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
