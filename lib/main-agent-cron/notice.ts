@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { noticeWords, type NoticeKind } from "./notice.i18n"
 import notices from "@/lib/node/notices.cjs"
+import asksTg from "@/lib/node/person-asks-telegram.cjs"
 
 // УВЕДОМЛЕНИЕ В ГЛАВНЫЙ ЧАТ — ДОГОВОРЁННЫЙ API ВСЕХ ЭЛЕМЕНТОВ (узел, шаг 636-8).
 // 🎯 Владелец 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект независимо от происходящих процессов оно
@@ -45,7 +46,8 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   const text = n.text.trim()
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
-  try { notices.add(root, { kind: n.kind, from: n.from, who: n.who, text }) } catch { /* the carousel is not a condition of sending */ }
+  let kept: { id: string } | null = null
+  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text }) as { id: string } | null } catch { /* the carousel is not a condition of sending */ }
   let token = ""
   let chats: string[] = []
   try { token = (readFileSync(join(tgDir(root), ".env"), "utf8").match(/^TELEGRAM_BOT_TOKEN=(.+)$/m)?.[1] ?? "").trim() } catch { /* бот не подключён */ }
@@ -55,6 +57,10 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
     return { ok: false, sent: 0, detail: "the main agent's Telegram bot is not connected" }
   }
   const html = noticeHtml(n.kind, n.who, text, noticeLang(root))
+  // 893-6 (Roma 2864, 2874: «Fractera: открыть, проверить»): the push leads into this notice's window in the Pult — a web_app button
+  const lang = noticeLang(root)
+  const open = kept ? ((asksTg as { pultOpenUrl: (r: string, l: string, k: string, id: string) => string | null }).pultOpenUrl(root, lang, "notice", kept.id)) : null
+  const markup = open ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url: open } }]] } } : {}
   let sent = 0
   let why = ""
   for (const chat of chats) {
@@ -63,7 +69,7 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
       const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true } }),
+        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
         signal: AbortSignal.timeout(10_000),
       })
       const j = (await r.json().catch(() => null)) as { ok?: boolean; description?: string } | null

@@ -250,5 +250,16 @@ t('893-3 the tag check: present → ok; absent → not yet with words; GitHub si
   assert.equal(checks.tagOf('tag:custom:v0.3.258').repo, 'https://github.com/Fractera/fractera-custom-item-starter.git')
 })
 
+t('893-6 a card\'s message leads into its window in the Pult (a web_app button); no https address — no button; a key keeps its form', () => {
+  const url = 'https://architect.example.com/api/node/tg-app?lang=ru&open=ask:abcd1234'
+  const m = tg.message({ id: 'abcd1234', text: 'Подтвердите домен', href: 'https://dash.cloudflare.com', at: '2026-12-02T12:00:00Z' }, 'ru', null, null, null, url)
+  assert.deepEqual(m.keyboard, { inline_keyboard: [[{ text: '📲 Открыть', web_app: { url } }]] })
+  assert.match(m.text, /Откройте карточку/)
+  const none = tg.message({ id: 'abcd1234', text: 'Подтвердите домен', at: '2026-12-02T12:00:00Z' }, 'ru')
+  assert.deepEqual(none.keyboard, { remove_keyboard: true }, 'negative: without the Pult\'s address nothing changes')
+  const key = tg.message({ id: 'abcd1234', text: 'Ключ', secret: { kind: 'env', name: 'EXA_API_KEY' }, at: '2026-12-02T12:00:00Z' }, 'ru', null, null, 'https://x/api/node/secret-entry?t=1', url)
+  assert.equal(key.keyboard.inline_keyboard[0][0].text, '🔒 Ввести здесь, в Telegram')
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===PERSON_ASKS_FAILED=== ${passed} passed` : `===PERSON_ASKS_OK=== ${passed} passed`)
