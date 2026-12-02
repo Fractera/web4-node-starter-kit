@@ -24,6 +24,10 @@ Cause: my card 0acad653 was a POINTER («Пульт → Ваши → Рома 2 
 `botSetup` (839), closes when `asksTg.bot(ROOT,id)` (token + admitted chat), the Pult's `state` settles such cards; every custom birth
 puts `askElementBot` beside the admin card (`lib/node/element-admin-ask.cjs`, `scripts/item-birth.mjs`); tests 30 + 23; eyes
 `bot-window.png` (sent 2908/2909). Memory `card-holds-the-act`. Asked «собирать сейчас?» (2908, 2911) — prebuild → `logs/893d-prebuild.log`.
+**Roma 2914 (16:43):** «Ты ничего не должен записывать себе в память мы не тебя делаем а мы делаем из тебя образцовый клон который
+приедет на каждый сервер … нужно … сделать правильную инструкцию либо навык». Done: memory note deleted, the rule in skill
+`act-with-the-person` (f849f701) + both templates' `ask-core` (custom b8d0819, native 4d18cf7 — AFTER the pins v0.3.258 / v0.1.95: a
+release v0.3.259 / v0.1.96 is due, by a `--run` card); personal memory keeps only `clone-first`.
 **NEXT ACTION:** prebuild RC=0 → on his yes: `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
 (or via a tiny script) to put the bot card for «Рома 2» → he sets the bot up inside the card → the card closes itself → a reminder from
 dqtfc → push from ITS bot with «📲 Открыть» → `?open=notice:` in its /tg. Then his purchase test (881).
