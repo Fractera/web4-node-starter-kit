@@ -7,6 +7,11 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
+**NEXT ACTION (2026-12-02 11:45):** step 892 — `new-steps/892-a-secret-is-offered-its-form-first.md` (Roma 2817/2820/2824 verbatim +
+my analysis). At effort MAX (switched 11:45 with --continue): write the plan `new-steps/892-plan.md` (substeps, files, proofs named in
+advance, the core → bench dqtfc → templates), then `npm run session -- model opus --effort high --continue` and build it. «Рома» zkya7
+is DELETED by Roma (2824); the bench is «Рома 2» dqtfc. The OpenAI key form c4a5bf83 waits Roma (on save: check the memory parses facts).
+
 **Active steps:** **890 + 891 — BUILD NOW, no more questions (Roma 2723, 16:46: «Все больше не советуйте со мной сразу делай это всё»).**
 **Scope (Roma 2726, 16:48, verbatim):** «распространяем изменения только на рому и после этого из него делаем стартовый шаблон повторяем
 весь цикл исследований никакие другие элементы не надо искать и переделывать» — item 6 below is rewritten by it.
