@@ -76,10 +76,13 @@ push (missed my 2871) — answered again in plain words.
 v0.3.257 ok / v0.3.999 «no … yet»; a flag as a window's title refused), 893-4 59f64ad5 («Выполнить»: `lib/node/person-run.cjs`,
 `--run`, Pult door `run`/`runStatus` with a launch ≤ 1 h; test 5 with a real detached run; DEVIATION: no «Выполнить» in the panel —
 localhost opens it without sign-in). Nothing built yet — all of it waits for the ONE core build after 893-8.
-**NEXT ACTION:** 893-5 the Pult (`page.cjs` + new `page-window.cjs`): two carousels (asks — state l.341 must also pass `run`, `check`,
-`claimedAt`, `again`, `market`, `href`, `report`; notices — `notices.open()` + door action `seen`), a card = kind · title · one line · one
-act button; the window screen with Telegram Back (`web_app_setup_back_button`, `receiveEvent('back_button_pressed')`); per kind as the
-mockup `logs/893-mock/*`; «Выполнить» polls `runStatus` every 2 s, on rc 0 calls `done`; `#ask=` / `#notice=`. Then 893-6 … 893-8.
+**893-5 DONE 7c00881f (13:15):** `page-window.cjs` (askTile / noticeTile / askWin / noticeWin / runBox / claim / Back / `?open=`),
+state passes href/check/market/report/run(+script)/claimedAt/again and `notices`; door `seen`; `load` kept as a notice (DEVIATION: its
+«Усыпить» card is a step of its own); eyes on the real page with a fake door: every window, run → closed, claim → «Проверяю…», Back,
+«Понятно» → «Уведомления · 1», `?open=notice:` — 0 page errors (`logs/893-eyes/*`, sent to Roma 2876–2879). Lesson: `.tile` was taken
+by the element icon — my class is `.wt`.
+**NEXT ACTION:** 893-6 the chat's «Открыть» (`person-asks-telegram.cjs` announce + `notice.ts` sendNotice: an inline `web_app` button to
+the Pult URL `…?open=ask:<id>` / `notice:<id>`, only with an https base) → 893-7 panel → 893-8 skills/templates → build.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
