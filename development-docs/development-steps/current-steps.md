@@ -16,7 +16,8 @@ Roma 2930 (17:17, verbatim): «Ты мне самое главное скажи 
 можно сделать, но пришли мне этот ответ только после того как закончишь план» → answered with the plan: YES (the t.me/newbot link).
 ✗ Corrected: the intake's 16:50 line «reply keyboard only, no link» was wrong — the link exists (features#managed-bots, Bot API 9.6).
 893 (+882) CLOSED (`completed-steps/893.md`). Recorded, not planned: 882's purchase screens in Telegram, the load rule's «Усыпить» card,
-883–889, 880, 895 (an element's language chosen at birth — Roma 2924). Roma's purchase test (881) waits until after this.
+883–889, 880, 895 (an element's language chosen at birth — Roma 2924), 897 (pictures cost tokens: look once, small — PLAN written,
+waits for Roma's «да», `new-steps/897-plan-pictures-cost-tokens-look-once-small.md`). Roma's purchase test (881) waits until after this.
 
 ## Letter to my next session (2026-12-02 ~21:45, written at a 56 % window — Roma 2982: tokens burn 5–10× because my window was huge)
 
