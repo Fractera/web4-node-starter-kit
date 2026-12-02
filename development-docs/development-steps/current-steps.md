@@ -93,10 +93,13 @@ sessionStorage `tg-init`; claim; «Понятно»; `?open=`), `tg-home-agent.c
 appDialogUi, `tg-bridge` keeps the launch; both workshops: `scripts/ask-person.mjs` `again`, ask-core / act-for-the-person /
 use-marketplace words, CLAUDE.md + seal rendered. Template prebuilds → `logs/893-custom-prebuild2.log`, `logs/893-native-prebuild.log`.
 `logs/893-templates.sh` written (custom v0.3.258 + native v0.1.95).
-**NEXT ACTION:** RC=0 on all three → commit both workshops → warn Roma → core `serve:rebuild:detached` → after it: eyes on the real Pult
-(two carousels) → the release card: `npm run ask-person -- "Выпустить шаблоны 893" --run "bash logs/893-templates.sh" --check
-tag:custom:v0.3.258` → Roma presses «Выполнить» from the phone → offer custom to dqtfc → deploy → eyes on dqtfc /tg → a live notice in
-dqtfc's calendar → completed-steps/893.md → summary.
+**13:55:** all green — core (893c failed only on the words guard: `display='block'` → `''`, 55b6cb76; every later step run alone: RC 0),
+custom workshop 8de24b7 (prebuild RC 0 after widget ids + parts map), native 0a27370 (RC 0); `bash logs/893-templates.sh --check` OK.
+Roma warned (2883). Core rebuild started ~13:56.
+**NEXT ACTION (after the rebuild):** eyes on the real Pult → `npm run ask-person -- "Выпустить шаблоны 893: custom v0.3.258 и native
+v0.1.95" --run "bash logs/893-templates.sh" --check tag:custom:v0.3.258` → Roma presses «Выполнить» → card closes by the tag → offer custom
+to dqtfc → taken → deploy → eyes on dqtfc /tg → a notice in dqtfc's calendar (`/api/node/notice` from dqtfc, kind reminder) → its own
+bot? (dqtfc has NO bot — so the main chat + Pult only) → completed-steps/893.md → summary.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
