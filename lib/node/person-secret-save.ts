@@ -4,6 +4,7 @@
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import { listServices } from "@/lib/microservices/registry"
 import asks from "@/lib/node/person-asks.cjs"
+import askChecks from "@/lib/node/ask-checks.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import secrets from "@/lib/node/person-secrets.cjs"
@@ -105,11 +106,35 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
     console.log(`[node/person-asks] ${id} done (${via}) → order ${order} paid, installing ${paid.started.join(", ") || "nothing"} · no agent woken · telegram: ${tg}`)
     return { woke: "not-needed", who: waiting?.by ?? "build", tg, paid: true as const }
   }
+  // 893-3: a release card — the node itself looks for the template's tag on GitHub; no tag → the card stays, said in words
+  const tagCheck = typeof waiting?.check === "string" && waiting.check.startsWith("tag:") ? waiting.check : null
+  if (tagCheck) {
+    const seen = askChecks.tagSeen(tagCheck) as { ok: boolean; reason?: string }
+    if (!seen.ok) {
+      console.log(`[node/person-asks] ${id} (${via}) not yet — ${tagCheck}: ${seen.reason}`)
+      return { notYet: "tag-missing" as const, reason: seen.reason ?? null }
+    }
+  }
+  const wake = (globalThis as { __web4AgentWake?: Wake }).__web4AgentWake
+  // 893-3 (Roma 2860): a card the node cannot check itself is never closed by a press — the press claims it («Проверяю…») and wakes the
+  // asker, who closes it after its own check (`ask-person -- done <id>`) or gives it back (`again <id> "<why>"`)
+  if (waiting && !asks.nodeChecked(waiting)) {
+    const c = asks.claim(ROOT, id) as Ask | null
+    if (!c) return null
+    const asker = c.by && c.by !== "build" && knownElement(c.by) ? c.by : "build"
+    let wokeC = "no-agent-kit"
+    if (typeof wake === "function") {
+      const lead = asker === "build" ? "" : "Working process: "
+      const out = await wake(asker, { text: `${lead}${nodeLine.head("person-done", asker)}${asks.claimText(c)}`, from: "node", confirmed: true })
+      wokeC = out.ok ? "ok" : String(out.reason ?? "refused")
+    }
+    console.log(`[node/person-asks] ${id} claimed (${via}) → ${asker}: ${wokeC} · the card stays «Проверяю…» until the asker's verdict`)
+    return { claimed: true as const, woke: wokeC, who: asker }
+  }
   const a = asks.done(ROOT, id) as Ask | null
   if (!a) return null
   // the one who asked wakes: the main agent (`build`) or the element whose agent put the request
   const who = a.by && a.by !== "build" && knownElement(a.by) ? a.by : "build"
-  const wake = (globalThis as { __web4AgentWake?: Wake }).__web4AgentWake
   let woke: string = "no-agent-kit"
   // 778-3: nobody waits for a birth window — the window and Telegram say the outcome; the main agent is not woken for it (no fuel spent)
   if (a.secret?.kind === "element-admin") woke = "not-needed"

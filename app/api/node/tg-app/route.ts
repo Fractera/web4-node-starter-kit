@@ -75,8 +75,9 @@ export async function POST(req: NextRequest) {
     if (action === "done") {
       if (ask.secret) return no("secret-needs-a-value", 400)
       const closed = await closeAsk(id, { via: "telegram" })
-      if (closed?.notYet) return no(closed.notYet, 409)
-      return NextResponse.json({ ok: true }, { headers: HEADERS })
+      if (closed && "notYet" in closed) return no(String(closed.notYet), 409)
+      // 893-3: a claimed card stays «Проверяю…» until the asker's verdict
+      return NextResponse.json({ ok: true, ...(closed && "claimed" in closed ? { claimed: true } : {}) }, { headers: HEADERS })
     }
     if (!ask.secret?.kind || !asks.TELEGRAM_FORM.has(ask.secret.kind)) return no("computer-only", 400)
     // 778-3: a newborn element's admin — `admin: { email, password? }` or `skip: true` (the Pult is the architect's own: his bot's signature)

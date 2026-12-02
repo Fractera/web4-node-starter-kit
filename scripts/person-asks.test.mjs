@@ -217,5 +217,38 @@ t('874 a one-line command is copied as «! <command>»; «!», a slash command, 
   asks.drop(tmp, a.id); asks.drop(tmp, d.id)
 })
 
+// 893-3 (Roma 2860: only a success closes a card, never a press)
+const checks = req(join(ROOT, 'lib', 'node', 'ask-checks.cjs'))
+t('893-3 a command card is not node-checked: a press claims it, the card stays open; again clears the claim with words; done closes', () => {
+  const a = asks.add(tmp, { text: 'Выпустить шаблон', copy: 'bash logs/x.sh' })
+  assert.equal(asks.nodeChecked(a), false)
+  assert.ok(asks.claim(tmp, a.id).claimedAt)
+  assert.ok(asks.open(tmp).some((x) => x.id === a.id), 'negative: the press alone never closes it')
+  const g = asks.again(tmp, a.id, 'Тега на GitHub нет — команда остановилась на проверке')
+  assert.equal(g.claimedAt, null)
+  assert.match(g.again, /Тега на GitHub нет/)
+  assert.ok(asks.claim(tmp, a.id) && asks.done(tmp, a.id))
+  assert.equal(asks.claim(tmp, a.id), null, 'a closed card cannot be claimed')
+  assert.match(asks.claimText(a), /npm run ask-person -- done [a-f0-9]{8}/)
+})
+t('893-3 node-checked kinds close by their own check: a secret, an action, a market order, a check', () => {
+  assert.equal(asks.nodeChecked({ secret: { kind: 'env' } }), true)
+  assert.equal(asks.nodeChecked({ action: 'autostart' }), true)
+  assert.equal(asks.nodeChecked({ market: 'ord-x' }), true)
+  assert.equal(asks.nodeChecked({ check: 'tag:custom:v0.3.258' }), true)
+  assert.equal(asks.nodeChecked({ href: '/ru' }), false)
+})
+t('893-3 --check tag:<kind>:<version> is accepted; anything else is refused', () => {
+  assert.equal(asks.add(tmp, { text: 'Релиз', check: 'tag:native:v0.1.95' }).check, 'tag:native:v0.1.95')
+  assert.throws(() => asks.add(tmp, { text: 'Релиз', check: 'tag:root:v1.0.0' }), /check is/)
+  assert.throws(() => asks.add(tmp, { text: 'Релиз', check: 'tag:custom:latest' }), /check is/)
+})
+t('893-3 the tag check: present → ok; absent → not yet with words; GitHub silent → not yet (no network: the run is replaced)', () => {
+  assert.deepEqual(checks.tagSeen('tag:custom:v0.3.257', () => '7e812ee2\trefs/tags/v0.3.257\n'), { ok: true })
+  assert.match(checks.tagSeen('tag:custom:v9.9.9', () => '').reason, /no custom v9\.9\.9/)
+  assert.match(checks.tagSeen('tag:native:v0.1.95', () => { throw new Error('timeout') }).reason, /GitHub did not answer/)
+  assert.equal(checks.tagOf('tag:custom:v0.3.258').repo, 'https://github.com/Fractera/fractera-custom-item-starter.git')
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===PERSON_ASKS_FAILED=== ${passed} passed` : `===PERSON_ASKS_OK=== ${passed} passed`)

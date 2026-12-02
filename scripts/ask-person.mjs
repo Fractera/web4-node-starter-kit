@@ -6,9 +6,12 @@
 //   [--action autostart]   781-5: the window's button turns the autostart on (the core writes the LaunchAgent); «Готово» is that press
 //   [--report <file name>]   877-3: a creator report waiting in data/node/creator-reports — «Открыть» shows it, «Отправить» / «Не отправлять»
 //   [--check claude:<id>]   833-6: «Готово» closes the window only when that element's own Claude account is signed in
+//   [--check tag:<custom|native>:<vX.Y.Z>]   893-3: a release card — the node closes it itself when the tag is on GitHub
 //   [--signin]   777: «sign in as the architect» — the button's link is built by the node's one builder (lib/auth/sign-in-link.cjs):
 //                the sign-in form with the way back to the same panel page on the node's own domain; never an --href of yours
-// npm run ask-person -- list | drop <id> | done <id>   (done: the person answered «Готово · <id>» in Telegram — you close it, no wake)
+// npm run ask-person -- list | drop <id> | done <id> | again <id> "<what is wrong>"
+//   893-3 (Roma 2860): a card the node cannot check itself is never closed by the person's press — the press shows «Проверяю…» and
+//   wakes you; check by effect, then `done <id>` (the card disappears) or `again <id> "<why>"` (the card shows your words and waits)
 // Node step 761-16: a step needs the person's own hands — the request shows at the bottom of every page of the panel until «Готово»,
 // and that press wakes you with the node line `person-done`. Never a chat line instead (the owner, 2026-11-16).
 import { createRequire } from 'node:module'
@@ -35,6 +38,10 @@ if (args[0] === 'list') {
   const a = asks.done(ROOT, id)
   const sent = a ? await tg.closed(ROOT, a, 'taken').catch((e) => String(e)) : null
   console.log(a ? `===ASK_DONE=== ${a.id} «${a.text}» — the window is closed (telegram: ${sent}); check the result yourself, then go on` : `===ASK_ALREADY=== ${id} is not open (closed in the panel already, or unknown) — tell the person it was already done`)
+} else if (args[0] === 'again') {
+  const a = asks.again(ROOT, args[1] ?? '', args.slice(2).join(' '))
+  console.log(a ? `===ASK_AGAIN=== ${a.id} — the card shows «${a.again ?? ''}» and waits for the person again` : '===ASK_NOT_FOUND===')
+  if (!a) process.exitCode = 1
 } else if (args[0] === 'drop') {
   const a = asks.drop(ROOT, args[1] ?? '')
   const sent = a ? await tg.closed(ROOT, a, 'dropped').catch((e) => String(e)) : null
@@ -68,6 +75,8 @@ if (args[0] === 'list') {
     if (secretKind && secretKind !== 'server-root' && secretKind !== 'openai') throw new Error(`--secret ${secretKind}: the main agent asks server-root (--host <ip> [--port 22]), openai (the node's OpenAI key) or element-admin (--element <id>); an element's key is asked by that element`)
     const secret = secretKind === 'openai' ? { kind: 'openai' } : secretKind ? { kind: 'server-root', host, port: port ? Number(port) : 22 } : null
     if (signin && href) throw new Error('--signin builds its own link (the way back to the panel on the domain): drop --href')
+    // 893-3 (✗ 2026-12-02 12:08: `ask-person -- --help` put a window titled «--help» in front of Roma): a text that is a flag is refused
+    if (/^--?[a-z]/i.test(args.join(' ').trim()) || !args.join(' ').trim()) throw new Error('the text is the request in the person\'s words; usage — the lines at the top of scripts/ask-person.mjs')
     const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy, literal: copyText != null, report, secret, signin, action, check })
     const t = await tg.announce(ROOT, a)
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })

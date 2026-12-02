@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
 
 /** An element agent's own requests: put, drop or list — with the node key and its id (761-16d). */
 async function fromElement(req: NextRequest, caller: Caller) {
-  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; list?: unknown }
+  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; again?: unknown; why_again?: unknown; list?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const from = typeof body.from === "string" ? body.from.trim() : ""
   if (from === "build" || !known(from)) return NextResponse.json({ ok: false, reason: "from must be an element of this node" }, { status: 400, ...noStore })
@@ -63,6 +63,12 @@ async function fromElement(req: NextRequest, caller: Caller) {
     const mine = (asks.open(ROOT) as (Ask & { market?: string })[]).some((a) => a.id === body.done && a.by === from && a.secret?.kind !== "env" && a.secret?.kind !== "openai" && !a.market)
     const out = mine ? (asks.done(ROOT, body.done) as Ask | null) : null
     return NextResponse.json({ ok: true, done: !!out, ...(out ? {} : { already: true }) }, noStore)
+  }
+  // 893-3: the element checked a claimed card and the act is NOT done — the card shows its words and waits again
+  if (typeof body.again === "string") {
+    const mine = (asks.open(ROOT) as Ask[]).some((a) => a.id === body.again && a.by === from)
+    const out = mine ? asks.again(ROOT, body.again, str(body.why_again)) : null
+    return NextResponse.json({ ok: !!out, ...(out ? {} : { reason: "no open request of yours with this id" }) }, { status: out ? 200 : 404, ...noStore })
   }
   if (typeof body.drop === "string") {
     const mine = (asks.open(ROOT) as Ask[]).some((a) => a.id === body.drop && a.by === from)
@@ -116,7 +122,8 @@ export async function POST(req: NextRequest) {
   }
   const out = await closeAsk(id, { saved, via: "window" })
   if (!out) return NextResponse.json({ ok: true, already: true }, noStore)
-  if ("notYet" in out) return NextResponse.json({ ok: false, reason: out.notYet }, { status: 409, ...noStore })
+  if ("notYet" in out) return NextResponse.json({ ok: false, reason: out.notYet, ...("reason" in out && out.reason ? { detail: out.reason } : {}) }, { status: 409, ...noStore })
   const { woke, who } = out
-  return NextResponse.json({ ok: true, woke, who, ...("paid" in out && out.paid ? { paid: true } : {}), ...(saved ? { saved: true, restarted: saved.restarted, ...(saved.admin ? { admin: saved.admin } : {}) } : {}) }, noStore)
+  // 893-3: `claimed` — the card stays «Проверяю…» until the asker's verdict
+  return NextResponse.json({ ok: true, woke, who, ...("claimed" in out ? { claimed: true } : {}), ...("paid" in out && out.paid ? { paid: true } : {}), ...(saved ? { saved: true, restarted: saved.restarted, ...(saved.admin ? { admin: saved.admin } : {}) } : {}) }, noStore)
 }
