@@ -20,8 +20,10 @@ const ID = /^[a-z0-9][a-z0-9-]{0,39}$/
 
 export const elementIdOk = (id: string | null): id is string => typeof id === "string" && ID.test(id) && id !== "build"
 
-/** The page for the element's bot button; a custom element or an unknown id gets null (its Mini App is its own `/tg`). */
-export function elementHtml(id: string, lang: Lang): string | null {
+/** The page for the element's bot button; a custom element or an unknown id gets null (its Mini App is its own `/tg`).
+ *  898-5: `view=claude` — the sign-in to Claude alone, for ANY element with a bot (its alarm line's button, its own `/tg`'s link). */
+export function elementHtml(id: string, lang: Lang, view: string | null = null): string | null {
+  if (view === "claude") return asksTg.bot(process.cwd(), id) ? elementPage.signinHtml(lang, id) : null
   return elementAppOf(id, lang) ? elementPage.html(lang, id) : null
 }
 
@@ -33,6 +35,8 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
     console.log(`[node/tg-app] ${id} refused — ${signed.reason}`)
     return { ok: false, reason: signed.reason ?? "refused", status: 401 }
   }
+  // 898-5: the sign-in to Claude — any element with a bot, custom too (the page `view=claude`); a native's Mini App calls it the same way
+  if (body?.action === "claude-login") return claudeLoginAction(root, id, body.do, body.code, { from: "element" })
   const app = elementAppOf(id, lang)
   if (!app) return { ok: false, reason: "not-native", status: 404 }
   if (body?.action === "state") return { ok: true, app }
@@ -63,7 +67,5 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
     if (!out.ok) return { ok: false, reason: String(out.reason ?? "refused"), status: out.reason === "no-session" ? 409 : 400 }
     return { ok: true, model: picked.model, effort: picked.effort }
   }
-  // 898-4: «Подписка неактивна» in this element's own Mini App — the sign-in of the account its agent runs on (a native rides the node's)
-  if (body?.action === "claude-login") return claudeLoginAction(root, id, body.do, body.code)
   return { ok: false, reason: "unknown-action", status: 400 }
 }

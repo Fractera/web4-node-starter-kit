@@ -20,9 +20,19 @@ export function loginKey(root: string, id: string): string {
   return acc === "node" ? "build" : id
 }
 
-export async function claudeLoginAction(root: string, id: string, what: unknown, code: unknown): Promise<Out> {
+/** 898-5: may a sign-in started from THIS element's own bot touch this account? Its own account — yes; the node's — only a native's bot
+ *  (natives are the architect's); a custom element's bot may admit other people (a family, a team), and the node's subscription is the
+ *  architect's — never theirs to replace (CLAUDE.md: one element = one Claude account). */
+export function elementMaySignIn(root: string, id: string): boolean {
+  if (loginKey(root, id) === id) return true
+  const e = ((elementApp.readRegistry(root) as { services?: { id?: string; kind?: string }[] }).services ?? []).find((x) => x?.id === id)
+  return Boolean(e && e.kind !== "user")
+}
+
+export async function claudeLoginAction(root: string, id: string, what: unknown, code: unknown, { from = "pult" }: { from?: "pult" | "element" } = {}): Promise<Out> {
   if (!ID.test(id)) return { ok: false, reason: "bad-id", status: 400 }
   if (id !== "build" && !((elementApp.readRegistry(root) as { services?: { id?: string }[] }).services ?? []).some((e) => e?.id === id)) return { ok: false, reason: "unknown-element", status: 404 }
+  if (from === "element" && !elementMaySignIn(root, id)) return { ok: false, reason: "node-account", status: 403 }
   const act = typeof what === "string" && DO.has(what) ? what : null
   if (!act) return { ok: false, reason: "bad-action", status: 400 }
   const run = (globalThis as { __web4ClaudeLogin?: (service: string, opts: Record<string, unknown>) => Promise<Record<string, unknown> & { ok: boolean; reason?: string }> }).__web4ClaudeLogin

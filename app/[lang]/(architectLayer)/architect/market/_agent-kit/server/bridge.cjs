@@ -42,7 +42,11 @@ function noteLoginScreen(element, stream) {
     const state = screen.loginOnScreen(stream)
     if (!state) return null
     const st = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs'))
-    st.note(process.cwd(), st.loginOf(process.cwd(), element), state, { from: 'start' })
+    const login = st.loginOf(process.cwd(), element)
+    st.note(process.cwd(), login, state, { from: 'start' })
+    // 898-5: the person hears it in the agent's bot once per outage, with «Войти в Claude» into the sign-in (stop-line.cjs, 863)
+    const line = require(path.join(process.cwd(), 'lib', 'agent-kit', 'stop-line.cjs'))
+    void line.run(process.cwd(), element, 'stop', { error: state === 'none' ? 'not_logged_in' : 'authentication_failed', last: '', login: login === 'node' ? 'node' : 'own' }).catch(() => null)
     return state
   } catch { return null }
 }

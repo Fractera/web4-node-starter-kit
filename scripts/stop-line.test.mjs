@@ -123,6 +123,38 @@ await t('no token is ever written into the record or the text', async () => {
   assert.doesNotMatch(readFileSync(join(root, 'data', 'node', 'stops', 'build-node.json'), 'utf8') + tg.out[0].text, /TOKEN-/)
 })
 
+// 898-5: with an HTTPS address the line carries «Войти в Claude» into the sign-in screen — never the node's account from a custom bot
+const https = (root) => { mkdirSync(join(root, 'logs'), { recursive: true }); writeFileSync(join(root, 'logs', 'tunnel.json'), JSON.stringify({ url: 'https://abc.trycloudflare.com' })) }
+const registry = (root, list) => { mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true }); writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: list })) }
+const button = (m) => m.reply_markup?.inline_keyboard?.[0]?.[0]
+await t('898-5: the main bot\'s line opens the Pult\'s sign-in window; the words send to the button, not to a computer', async () => {
+  const root = node(); https(root); const tg = telegram()
+  assert.equal(await line.run(root, 'build', 'stop', stop('authentication_failed'), tg), 'sent')
+  const b = button(tg.out[0])
+  assert.equal(b.text, 'Войти в Claude'); assert.equal(b.web_app.url, 'https://abc.trycloudflare.com/api/node/tg-app?lang=ru&open=claude:build')
+  assert.match(tg.out[0].text, /кнопкой ниже, прямо с телефона/); assert.doesNotMatch(tg.out[0].text, /только на этом компьютере/)
+})
+await t('898-5: an element on its own account — its own bot opens the core\'s sign-in page under its own signature', async () => {
+  const root = node(); https(root); bot(root, 'fc4vk'); registry(root, [{ id: 'fc4vk', kind: 'user' }]); const tg = telegram()
+  assert.equal(await line.run(root, 'fc4vk', 'stop', stop('authentication_failed', '', 'own'), tg), 'sent')
+  assert.equal(button(tg.out[0]).web_app.url, 'https://abc.trycloudflare.com/api/node/tg-app?el=fc4vk&view=claude&lang=ru')
+})
+await t('898-5: a custom element on the node\'s account — its bot gets NO sign-in button (the node\'s account is the architect\'s); a native\'s does', async () => {
+  const root = node(); https(root); bot(root, 'fc4vk'); bot(root, 'market'); registry(root, [{ id: 'fc4vk', kind: 'user' }, { id: 'market', kind: 'native' }]); const tg = telegram()
+  await line.run(root, 'fc4vk', 'stop', stop('authentication_failed', '', 'node'), tg)
+  await line.run(root, 'market', 'stop', stop('authentication_failed', '', 'node'), tg)
+  const byBot = Object.fromEntries(tg.out.map((m) => [m.bot, m]))
+  assert.equal(button(byBot['TOKEN-fc4vk']), undefined)
+  assert.match(button(byBot['TOKEN-market']).web_app.url, /\?el=market&view=claude/)
+})
+await t('898-5: «Not logged in» on the start screen — its own words, the button; a limit never gets a sign-in button', async () => {
+  const root = node(); https(root); const tg = telegram()
+  assert.equal(await line.run(root, 'build', 'stop', stop('not_logged_in', ''), tg), 'sent')
+  assert.match(tg.out[0].text, /не может начать работу: Claude Code не вошёл в аккаунт/); assert.ok(button(tg.out[0]))
+  const lim = node(); https(lim); const tl = telegram()
+  await line.run(lim, 'build', 'stop', stop('rate_limit', 'resets 3pm'), tl); assert.equal(tl.out[0].reply_markup, undefined)
+})
+
 // Part 2 — the real hook, started the way Claude Code starts it (JSON on stdin), in a copy of the core's files.
 const copy = node()
 cpSync(join(ROOT, 'lib', 'agent-kit'), join(copy, 'lib', 'agent-kit'), { recursive: true, filter: (s) => !/[\\/]agent-kit[\\/](skills|memory)([\\/]|$)/.test(s) })

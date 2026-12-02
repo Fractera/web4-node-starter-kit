@@ -89,3 +89,15 @@ One core build after 898-5, one template release with 898-6, then a server updat
   elements refused; route `claude-login` in the Pult's door and the element door.
 - Proofs: bench `npm run tg-app:preview -- --claude inactive` + eyes at 390 px — `logs/eyes/898-card-s.png`, `898-window-s.png`,
   `898-link-s.png`, no console errors; `claude-login.test.mjs` part «898-4» (both pages × both languages parse and carry it); tsc clean.
+
+## 898-5 DONE (2026-12-02)
+- The bot line (`stop-line.cjs`, 863) of an «account» stop (and a new kind `none` — our code `not_logged_in` from the bridge's start
+  screen) carries a web_app button «Войти в Claude» when the node has an HTTPS address: the main bot → the Pult `?open=claude:<id>`
+  (its window); an element's own bot → the core's sign-in page `/api/node/tg-app?el=<id>&view=claude` (`element-page.cjs` signinHtml,
+  that bot's signature). The words point to the button instead of a computer. A limit never gets the button.
+- 🔒 A custom element's bot never signs in the node's account: no button when its login is the node's (its person may not be the
+  architect), and the element door refuses `node-account` (403) — only its own account, or a native's (the architect's).
+- The bridge's `noteLoginScreen` raises the line itself (once per outage). ✗ found on the way: an own-only element with no account was
+  keyed to the node's login — now `loginOf` gives `own-<id>` for `none`; a «none» record yields to a sign-in its folder now holds.
+- Proofs: stop-line 17/17 (4 new: the Pult URL, the element page, no button for a custom on the node's account but yes for a native,
+  `not_logged_in` words, a limit without a button); claude-state 10/10; eyes `logs/eyes/898-element-signin-s.png`; tsc clean.

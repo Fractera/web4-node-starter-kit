@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
   // 853: `?el=<id>` — a native element's Mini App, opened by ITS bot's menu button (lib/node/tg-app/element-door.ts)
   const el = req.nextUrl.searchParams.get("el")
   if (el !== null) {
-    const html = elementIdOk(el) ? elementHtml(el, langOf(req)) : null
+    const html = elementIdOk(el) ? elementHtml(el, langOf(req), req.nextUrl.searchParams.get("view")) : null
     if (!html) return new NextResponse(null, { status: 404, headers: HEADERS })
     return new NextResponse(html, { headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } })
   }
