@@ -35,9 +35,8 @@ auto take → grantElementAdmin → «Администратор» stamp → «�
 notice kinds `bot`, `admin`; `npm run invite -- --list | --any | <id> [--free]` (≤3 web_app buttons «Активировать «…»» in the chat);
 skill `integrator` has the road; the invited admin's no-subscription words in the agent kit's telegram.cjs. Tests green (invites 5,
 bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches `logs/894-mock/bench/*.png` looked at.
-**The prebuild** (22:00, after the reset): 2 errors fixed — invite.mjs send marked «639: остаётся»; the invited-admin words were
-written into the [item] COPY of the agent kit, not the master (✗ — the copy guard caught it): moved into `kits/_agent-kit/core/server/
-telegram.cjs`, all 13 copies refreshed by `agent-kit:update`. Rerun → `logs/894-2-prebuild.log`, READ ITS RC FIRST, then commit.
+**The prebuild GREEN** (22:20, commit dfd1260f: kit master + 13 copies, invite 639 mark, integrator skill without case arrows).
+Build B ASKED from Roma in Telegram (memory ask-before-core-build) — build only on his «да». Domain still times out from here 22:20.
 **NEXT ACTION:** 1) `tail -2 logs/894-2-prebuild.log` → RC=0 (else fix, rerun). 2) Tell Roma one line, then build B detached:
 `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (skills before-a-build, core-build-return). 3) Back: `npm run serve:status`.
 4) Live run when the domain answers (it was BLOCKED from Spain at 21:30 — Cloudflare proxy IPs 104.21.16.1/32.1 time out, the named tunnel
