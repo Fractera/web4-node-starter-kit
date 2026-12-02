@@ -52,10 +52,15 @@ screen / the web_app form; panel: AppDialog) with the full text and the act; suc
 acts; Cron events become cards of kind «notice» (tap → window → «Понятно»), one source for the Pult, the panel and element Mini Apps; the
 same in the custom template. First proof on the live key cards (OpenAI c4a5bf83, Exa ca4f8d25). Plan + a mockup before code. Asked ONE
 question: a Cron event — the chat message (it pings the phone) with a button to the same window PLUS the card — yes?
-**NEXT ACTION:** wait Roma's answer → write the plan `new-steps/893-plan-…` anew (893+882 merged; read 882's notes: inline buttons do
-not reach the node while a session reads the bot — web_app buttons do, they open the node's https page) at effort max → the mockup to
-Roma (a rendered card + window, 390 px) → code only after his yes. Release v0.3.258 stays held; window b8ead571 → drop it if the plan
-replaces the template change.
+**Roma 2864 (12:47):** Cron stays in the chat feed with the clock, AND a SECOND carousel «Уведомления» in the Mini App — «две карусели это
+нормально». **Roma 2865 (12:49):** can the Mini App push when a Cron event fires on a sleeping phone? — Telegram's own doc (core.telegram.org/
+bots/webapps, read 12:50): «Like bots, Mini Apps support … delivering tailored push notifications to users» = the bot's message is the
+push; `sendNotice` sends without `disable_notification` → a push with sound already today (unless the chat is muted).
+**Plan rewritten** `new-steps/893-plan-waiting-cards-sideways.md` (893+882 merged, 8 substeps, 893-1 done); mockup `logs/893-mock/1..4.png`
+(home with two carousels, the key window, the command window with «Проверяю…», the notice window). Window b8ead571 DROPPED (the release
+will carry the whole step).
+**NEXT ACTION:** the plan + mockups + the push answer sent to Roma (one reply with files) → wait his yes → 893-2 (notices store) at high
+effort is fine for code; offer him a live push test (`/api/node/notice` from build, kind reminder) only if he says yes.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
