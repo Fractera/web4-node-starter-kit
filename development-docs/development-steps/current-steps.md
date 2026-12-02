@@ -18,75 +18,47 @@ Roma 2930 (17:17, verbatim): «Ты мне самое главное скажи 
 893 (+882) CLOSED (`completed-steps/893.md`). Recorded, not planned: 882's purchase screens in Telegram, the load rule's «Усыпить» card,
 883–889, 880, 895 (an element's language chosen at birth — Roma 2924). Roma's purchase test (881) waits until after this.
 
-## Letter to my next session (2026-12-02 ~17:10, written at effort max with a 61 % window)
+## Letter to my next session (2026-12-02 ~21:45, written at a 56 % window — Roma 2982: tokens burn 5–10× because my window was huge)
 
-**Where it stands:** 893 closed and live (core dfe64393; custom v0.3.258 + native v0.1.95 released by Roma's own «Выполнить» from his
-phone — the first live use; dqtfc on v0.3.258 proven). AFTER the close, Roma was furious (2902–2910): my card «Создайте Telegram-бота для
-«Рома 2»» was a POINTER with «Я выполнил» — dropped. Fixed in code, NOT BUILT: 893-10 85300d8f (`--check bot:<id>` — the card's window IS
-`botSetup` (839); closes when `asksTg.bot(ROOT,id)`; every custom birth puts `askElementBot` beside the admin card), prebuild
-`logs/893d-prebuild.log` RC=0; the rule «a card holds the act, never points to it» is in skill `act-with-the-person` (f849f701) and both
-templates' `ask-core` (custom b8d0819, native 4d18cf7 — AFTER the pins v0.3.258 / v0.1.95 → a release v0.3.259 / v0.1.96 is due, by a
-`--run` card). Roma 2914: lessons go into skills/instruction for every clone, NEVER my personal memory (memory keeps only `clone-first`).
-dqtfc still has NO bot — its bot card waits the 893-10 build.
+**Where it stands:** step 894 (plan `new-steps/894-plan-an-invitation-qr-a-landing-and-a-bot-in-one-press.md`, Roma's «да» 2938 and
+2966 in its §6–7). **894-1 LIVE** (build A, core 6bc81b59): the factory @throughsongs_factory_bot (`data/node/bot-factory.json`, Roma
+made it 17:54); «Рома 2» (dqtfc) got @roma_2_b634_bot by ONE press, agent answers, menu button set. Later fixes on top (NOT built):
+4950baf7 (the node waits for a made bot itself ≤10 min — the Mini App closes when Telegram's window opens), 23c13955 (the factory
+window's «Что это и зачем?», Roma 2951).
+**894-2..4 CODE DONE, NOT BUILT** (commits 33e5ef7e … the @api-name fix after 0fb77cd1): «Отложить активацию» in the admin card (Pult
+`page.cjs` adminAsk + panel `person-ask-admin.client.tsx`; core `person-secret-save.ts` defer → `lib/node/invites.cjs` free, the bot card
+dropped); the Pult: badge «свободен» at the bottom of «Ваши», tap → `lib/node/tg-app/invite-window.cjs` (QR by `uqr` drawn by the DOM,
+«Поделиться в Telegram», «Для печати» SVG sheet, «Выпустить новую» behind Telegram's popup, language EN/RU, the node-subscription trial
+switch — Roma 2978), door `invite-door.ts`; the landing `/join#<code>` → proxy rewrite (`proxy/common.ts` beforeDoors) → `app/api/
+node/join/route.ts` (`lib/node/join/page.cjs` + `door.ts`: welcome → the sign-in element's /register|/login → back `?signed-in=1` →
+auto take → grantElementAdmin → «Администратор» stamp → «Получить Telegram-бота» = the factory link, the page polls `botState`);
+notice kinds `bot`, `admin`; `npm run invite -- --list | --any | <id> [--free]` (≤3 web_app buttons «Активировать «…»» in the chat);
+skill `integrator` has the road; the invited admin's no-subscription words in the agent kit's telegram.cjs. Tests green (invites 5,
+bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches `logs/894-mock/bench/*.png` looked at.
+**The prebuild** `logs/894-2-prebuild.log` was re-running when I reset (first run failed only on check:api — fixed). READ ITS RC FIRST.
 
-**Roma 2924 (17:03, verbatim — the shape of 894; he switched me to max thinking for it):** «на сервере архитектор лично сидит в кафе и
-говорит: хочешь попробовать новое приложение? – Давай говорит друг – предварительно архитектор уже создал несколько элементов впрок – он
-говорит … посмотри у меня есть кажется элемент редиска он ещё пока свободен я хочу пользователя пригласить. – Агент архитектор говорит
-отлично открой Telegram мини приложение по этой кнопке, – агент оркестратор открывает внутри есть QR-код и кнопка поделиться ссылкой –
-пользователь друг сканирует QR-код на своем телефоне видит приветственное сообщение придумывает логин и пароль а ещё лучше авторизуется
-через Google получай информацию о том что он встал администратором элемента в архитектуре Fractera, ему предлагается скопировать ссылку
-чтобы не потерять и нажать кнопку чтобы получить Telegram бот, друг нажимает получает Telegram бот. … QR-кода я могу распечатать и на
-брошюре у каждого свой то есть один элемент один QR-код верно? … очень внимательно относись к тому что у нас главный язык английский русский
-язык мы добавляем по умолчанию … английский главный во всех кейсах … если нам нужно чтобы созданы элемент поддерживал любой из 82 языков
-как это меняет нашу архитектуру … при создании элемента мы спросим пользователя выбери язык … сейчас … русский и английский а в будущем
-мы расширим переводы?»
-**Answered (2925):** the own domain fits; Spain's LaLiga match-day blocks hit every Cloudflare IP (memory spain-cloudflare-ip-blocks) and
-the Mac must be on — a dedicated server has neither (DNS straight to its IP) → the café scene is the server case. One element = one QR =
-one admin; first scan takes it, the QR burns, the next sees «уже занят»; lost → the architect reissues. English is the base everywhere
-(sources, fallback, development), Russian is in the node's config. 82 languages: platform chrome already has 82
-(`components/dialog/app-dialog.i18n.ts`), languages are per element (`NEXT_PUBLIC_SUPPORTED_LANGUAGES` in its env); missing — the birth
-question «на каком языке приложение?» (English always + the chosen one) and the template's own texts in it: I recommended LANGUAGE PACKS
-(Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
-(skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
+**NEXT ACTION:** 1) `tail -2 logs/894-2-prebuild.log` → RC=0 (else fix, rerun). 2) Tell Roma one line, then build B detached:
+`node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (skills before-a-build, core-build-return). 3) Back: `npm run serve:status`.
+4) Live run when the domain answers (it was BLOCKED from Spain at 21:30 — Cloudflare proxy IPs 104.21.16.1/32.1 time out, the named tunnel
+registers fine; never restart the tunnel; check `curl -s -o /dev/null -w "%{http_code}" -m 15 https://architect.throughsongs.com/
+api/node/tg-app`): create «Редиска» (`npm run create`, Roma's word) → he presses «Отложить активацию» → `npm run invite -- --any` →
+QR → a second phone → sign-up → admin → «Получить Telegram-бота» → `npm run bot-factory -- check <id>`. Or on a server after a release
+(its DNS points straight to its IP — Roma 2979 asked; my answer 2980). Then 894-5 (server) and the template releases v0.3.259/v0.1.96.
 
-**NEXT ACTION (21:45):** 894-1 LIVE (build A 6bc81b59): factory @throughsongs_factory_bot (can_manage_bots true, Roma's act 17:54);
-«Рома 2» got @roma_2_b634_bot by ONE press (17:58) — connected by a one-off drain script (the Mini App closed → fix 4950baf7 «the node
-waits itself ≤10 min»), menu button set by `npm run tg-app -- menu dqtfc`; `check dqtfc`: managed · restricted · admitted (architect).
-894-2..4 CODE DONE, committed 33e5ef7e + the last commit (free elements: «Отложить активацию» in the admin card (Pult + panel) →
-`lib/node/invites.cjs`; Pult: badge «свободен» at the bottom of «Ваши», tap → invite window (QR by `uqr` drawn by the DOM, share, print
-sheet, new link, language EN/RU, node-subscription trial switch — Roma 2978); landing `/join` → `/api/node/join` (`lib/node/join/
-page.cjs` + `door.ts`, proxy rewrite in beforeDoors, public prefix); notice kinds `bot`, `admin`; `npm run invite -- --list|--any|<id>
-[--free]`; integrator skill). Tests: invites 5, bot-factory 13, tg-app 23, person-asks 30, notices 5; narrow tsc RC=0; benches seen
-(`logs/894-mock/bench/*`). NOW: prebuild `logs/894-2-prebuild.log` → warn Roma → BUILD B → live run when the domain answers.
-🔴 21:30 the own domain is BLOCKED from Spain (Cloudflare proxy IPs 104.21.16.1/32.1 time out; the named tunnel registers fine at mad05/
-mad08; the temporary trycloudflare address is dead since 20:47 — «Tunnel not found»). Not the node's fault (memory spain-cloudflare-ip-
-blocks); never restart the tunnel for it (the domain watchdog restarts cloudflared every 3 min anyway). Live run: here when the domain is
-back, or on a server (its DNS points straight to its IP).
-Roma 2978 (21:34) verbatim: «Также помню что здесь у нас должен быть ещё выбор языка ты его не нарисовал и должен быть ещё переключатель
-использовать подписку узла. Не надо меня предупреждать … это только промежуточный пробный этап» — done; told the provider rule in ONE
-line (system part wins), the switch is off by default. On a server the switch needs the wall (811) — not built.
-Defect seen, not mine: the Pult's errors merge lets the bot words override 'bad-format' — a wrong OpenAI key in the Pult would read «Токена в
-тексте нет» (bot-setup ERRORS over words.cjs errors). ✗ My session went silent 18:13–21:21 mid-work (Roma 2973 «Ты спишь еще?»).
-**The brief (done):** his shape hop by hop → what exists (element admin role
-`lib/web4-items/element-admin-role.cjs`, `lib/node/element-admin-ask.cjs`, `lib/auth/element-admin.ts`, sign-in element; Google provider
-ready, keys needed — skill `use-auth-providers`; 893-10 bot card; the Pult's cards/windows `page-window.cjs`) → new: (1) LIVE EXPERIMENT
-FIRST — a test manager bot (`setMySettings can_manage_bots`), `request_managed_bot` from a second Telegram account: does a non-Premium
-user get the dialog, is the bot theirs, does `getManagedBotToken` give the token (fail fast); (2) a one-time invitation per element (link +
-QR, burns on use, reissue) as a main-agent card «Пригласить администратора «<элемент>»» whose window shows the QR + «Поделиться»; (3)
-the public landing page (on the element? on the core's domain? — decide; English base + ru) — welcome, login/password or Google → the
-element's admin (the role), «вы администратор элемента в Fractera», «скопируйте ссылку», «Получить Telegram-бота»; (4) «Фабрика ботов» —
-a per-server manager bot read only by the node (no plugin) → `managed_bot` → token → the element's bot connected → access restricted
-(`setManagedBotAccessSettings`: the admin owns, + the architect); (5) the languages question as its own substep or step. Mockups (the
-Pult's styles, 390 px) of: the invitation card's window with the QR, the landing page, «you are the admin», the bot button. Show Roma →
-his yes → code. The 893-10 build + the template release ride with 894's first build.
+**Roma's words this session (verbatim):** 2938 «В работу немедленно жду с нетерпением»; 2951 «опиши … в диалоговом окне … добавь туда
+кнопку что это такое зачем нужно»; 2959 (blocked domain → step 896 intake, he said 2961 «пропускаю … возвращаемся к тестированию»);
+2964 «никто мне не предложил ввести логин и пароль … мне никто не отвечал» (the admin of dqtfc was set 2026-12-01 23:51; the bot waited
+for a drain); 2966 (free elements, deferred activation, ≤3 buttons — in the plan §7); 2978 «должен быть ещё выбор языка … и должен быть
+ещё переключатель использовать подписку узла. Не надо меня предупреждать … промежуточный пробный этап» (done; I said the provider rule in
+ONE line, the switch is OFF by default; on a server it needs the wall 811 — not built); 2979 «увидеть я смогу только если мы обновим сервер
+… большую часть можно пройти здесь?»; 2982 «расход токена … в пять или 10 раз больше чем вчера» → answered: my 560k window + a cold cache
+after 3 h silence; this reset is the cure — keep the next session small.
 
-**Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
-judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
-a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
-key) — look later; the memory element's own repo carries 03c87d5 + fba5f63 (its push later).
-**Benches:** «Рома» zkya7 DELETED by Roma (2824). «Рома 2» = dqtfc, born from custom v0.3.256 at 23:47, four green readiness lines at
-23:52, its Q-01 «which option first» passed to Roma (2813) — my pick sent 2816: memory → Exa search → a reminder. «Веб-поиск Exa» = a7v66
-(native born from the Exa starter, reads pair keys since 20:47). Templates now: custom v0.3.256, native v0.1.93, Exa starter v0.1.2.
+**Clues:** a one-off drain from the terminal: `node <scratchpad>/drain-once.cjs` pattern (bot-factory.drain with saveToken + access +
+restrict) works because the core already runs every born element's idle reader; the menu button then needs `npm run tg-app -- menu <id>`.
+The Pult forbids `innerHTML` (tg-app test) and needs `\\/` in regexes inside template-literal SOURCE. Test tokens: 35 chars after the
+colon. `getMe.can_manage_bots` proves management; `getManagedBotAccessSettings` → `added_users`. ✗ My session went silent 18:13–21:21.
+Open from before: the OpenAI key form c4a5bf83; the Exa key card ca4f8d25; step 895 (language at birth), 896 (blocked domain → chat).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
