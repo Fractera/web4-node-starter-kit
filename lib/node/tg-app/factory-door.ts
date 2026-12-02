@@ -115,12 +115,37 @@ export async function drainFactory(root: string): Promise<{ ok: boolean; connect
   }) as Promise<{ ok: boolean; connected?: { element: string; username: string }[]; reason?: string }>
 }
 
+// ✗ 2026-12-02 17:58 (the first live press, Roma 2962): Telegram's «Создать» window closes the Mini App, so the card window's own poll
+// stopped and the made bot waited unread until the Pult was opened again. The person's press now starts the node's own short wait: a read
+// every 3 s while a link waits, for at most 10 minutes — started by the act, never resident (CLAUDE.md §6), one at a time.
+const WAIT_MS = 10 * 60 * 1000
+const WAIT_EVERY_MS = 3000
+export function waitForMadeBot(root: string): void {
+  const g = globalThis as { __web4FactoryWait?: { timer: ReturnType<typeof setInterval>; until: number } }
+  const until = Date.now() + WAIT_MS
+  if (g.__web4FactoryWait) { g.__web4FactoryWait.until = until; return }
+  let busy = false
+  const timer = setInterval(async () => {
+    const w = g.__web4FactoryWait
+    if (!w) return
+    if (Date.now() > w.until || !factory.waiting(root)) { clearInterval(w.timer); g.__web4FactoryWait = undefined; return }
+    if (busy) return
+    busy = true
+    try { await drainFactory(root) } catch (e) { console.log(`[node/bot-factory] wait read failed — ${String((e as Error)?.message ?? e).slice(0, 160)}`) }
+    busy = false
+  }, WAIT_EVERY_MS)
+  timer.unref?.()
+  g.__web4FactoryWait = { timer, until }
+}
+
 /** The link of the bot card's «Создать бота» — the architect presses it, the architect owns the bot. */
 export function botFactoryLink(root: string, id: string, lang: Lang): Out {
   if (!customElement(root, id) || !isService(id)) return { ok: false, reason: "not-custom", status: 400 }
   if (asksTg.bot(root, id)) return { ok: false, reason: "has-a-bot", status: 409 }
   const l = factory.link(root, id, { name: elementName(id, lang), by: "architect" }) as { ok: boolean; url?: string; username?: string; reason?: string }
-  return l.ok ? { ok: true, url: l.url, username: l.username } : { ok: false, reason: l.reason ?? "no-factory", status: 409 }
+  if (!l.ok) return { ok: false, reason: l.reason ?? "no-factory", status: 409 }
+  waitForMadeBot(root)
+  return { ok: true, url: l.url, username: l.username }
 }
 
 function nodeSlug(root: string, lang: Lang): string {
