@@ -96,10 +96,11 @@ use-marketplace words, CLAUDE.md + seal rendered. Template prebuilds → `logs/8
 **13:55:** all green — core (893c failed only on the words guard: `display='block'` → `''`, 55b6cb76; every later step run alone: RC 0),
 custom workshop 8de24b7 (prebuild RC 0 after widget ids + parts map), native 0a27370 (RC 0); `bash logs/893-templates.sh --check` OK.
 Roma warned (2883). Core rebuild started ~13:56.
-**NEXT ACTION (after the rebuild):** eyes on the real Pult → `npm run ask-person -- "Выпустить шаблоны 893: custom v0.3.258 и native
-v0.1.95" --run "bash logs/893-templates.sh" --check tag:custom:v0.3.258` → Roma presses «Выполнить» → card closes by the tag → offer custom
-to dqtfc → taken → deploy → eyes on dqtfc /tg → a notice in dqtfc's calendar (`/api/node/notice` from dqtfc, kind reminder) → its own
-bot? (dqtfc has NO bot — so the main chat + Pult only) → completed-steps/893.md → summary.
+**Rebuild 13:28 RC=0, live dfe64393.** Release card dcf7c299 put 13:30 (`--run bash logs/893-templates.sh`, sha d657741b…, `--check
+tag:custom:v0.3.258`); the live panel door lists claimedAt/again. ask-person's printed line fixed 124b7c51. Roma told 2886; by 13:52 he
+had not pressed (no `logs/run-dcf7c299.log`).
+**NEXT ACTION:** wait Roma's press (a «person-done»/his message wakes me) → if the window failed, his screenshot → after the tags: offer
+custom to dqtfc → taken → deploy → eyes on dqtfc /tg → a notice from dqtfc → completed-steps/893.md → summary.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
