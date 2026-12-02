@@ -1,6 +1,6 @@
 ---
 name: act-with-the-person
-description: "Work skill. A task runs with the person's hands and yours together — a connection, a sign-in, DNS records, a Telegram bot, a publication, a comment, a payment page, any step in a service where some acts are yours (the Claude in Chrome extension, the node's commands) and some only theirs (a password, a code, a sign-in, a final «publish» or «pay», a choice). Load it before the first step of such a task, the moment the work needs a key, a token or a password (offer its secure form FIRST — which form for which secret and why it is safe are here), and whenever you are about to ask the person to do something with their hands: their act is a window at the bottom of the panel with «Готово» (npm run ask-person), never a line in the chat."
+description: "Work skill. A task runs with the person's hands and yours together — a connection, a sign-in, DNS records, a Telegram bot, a publication, a comment, a payment page, any step in a service where some acts are yours (the Claude in Chrome extension, the node's commands) and some only theirs (a password, a code, a sign-in, a final «publish» or «pay», a choice). Load it before the first step of such a task, the moment the work needs a key, a token or a password (offer its secure form FIRST — which form for which secret and why it is safe are here), and whenever you are about to ask the person to do something with their hands: their act is a card that opens its window — the panel and the Pult (npm run ask-person); only a checked success closes it, never a line in the chat."
 ---
 
 # Act with the person — your hands and theirs, one task
@@ -25,11 +25,21 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   --why "<why only they can>" --hint "<what may pop up on the way and what to press>"
 ```
 
-- An orange window at the bottom right of every page of the panel, until they press «Готово» (the top of the screen is full — the
-  owner, 2026-11-16). The chat gets one line: «окно внизу ждёт вас».
-- **«Готово» wakes you** with `⟦node · person-done · build · HH:MM⟧`. It says they pressed, not that it worked: check the result
-  yourself (the page, the record, the door, the command) before the next act. Not done — say what you saw and put the request again,
-  sharper (the exact command, the exact button).
+- A card in two places: the orange window at the bottom right of every page of the panel, and the Pult's «Ждёт подтверждения» in
+  Telegram — its message in the chat carries «📲 Открыть» straight into the card's window. The chat gets one line: «окно ждёт вас».
+- **A card is a window; only a checked success closes it** (step 893; the owner, 2026-12-02, Telegram 2860: «должно быть кнопка которой
+  вызывает то самое приложение … в случае успешного … ввода … карточка исчезает»). Their press «Я выполнил — проверить» does NOT close it:
+  it shows «Проверяю…» and wakes you with `⟦node · person-done · …⟧` and the card's id. Check by effect (the page, the record, the door,
+  the tag), then `npm run ask-person -- done <id>` (the card disappears) or `npm run ask-person -- again <id> "<what is wrong, their
+  language>"` (the card shows it and waits). Never `done` on their word alone.
+- **Let the node check what it can**: a template release → `--check tag:<custom|native>:<vX.Y.Z>` (the card closes by itself when the
+  tag is on GitHub); an element's Claude sign-in → `--check claude:<id>`. A key, an admin, the autostart, a payment close by their own
+  success already.
+- **«Выполнить» from the phone** (step 893-4; the owner, 2026-12-02, Telegram 2872: «это очень ограничивает свободу … Mac mini»): a
+  command of yours they would paste with «!» goes as `--run "bash logs/<file>.sh [plain args]"` — write the script into the core's `logs/`
+  first. The Pult's window shows the script and runs exactly it on their signed tap, the output live; a changed file is refused, `sudo`
+  is refused (that stays at the computer). Pair it with `--check` so the card closes by the effect. The panel has no «Выполнить» (on
+  this computer it opens without sign-in) — there the copy and the terminal's «!» stay.
 - **The hint is where foresight goes.** Everything that can pop up on their way is named in `--hint` with the button to press:
   Chrome's «Открыть приложение "Telegram"?» → «Отмена»; a cookie banner → «Только необходимые»; a two-factor prompt → «код с
   телефона, вводите сами». The owner, with a screenshot of such a dialog: «чтобы ты в
@@ -40,7 +50,8 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   базовый синтаксис … а другой клиент нет») — never write the «!» yourself and never tell them to add it. Plain text they paste elsewhere
   (a DNS value, a name) goes with `--copy-text`, copied as written.
 - One request per act. A request that no longer fits — `npm run ask-person -- drop <id>`; open ones — `npm run ask-person -- list`.
-- An element's agent has the same command from its template (761-16d): its window names the element, its «Готово» wakes that agent.
+- An element's agent has the same command from its template (761-16d): its window names the element, the press wakes that agent, and
+  it closes its own card the same way (`done` / `again`).
 - **A guard holds this, not your memory** (step 781-7; the owner, 2026-11-18: «есть ли у тебя сторож … Который ловит! В чате»): the
   hook `window-guard` refuses an answer — and a Telegram `reply` — that asks for a `!` command, `sudo`, a slash command, a key, a token,
   a password, a code or a login when this turn put no `npm run ask-person`. Claude Code's own advice «suggest `! <command>`» does not
@@ -114,12 +125,12 @@ His words: «если бы я тебе сейчас об этом не напо�
 
 When the asker has a bot (the main agent's, or the element's own — an element without one speaks through the main bot), `ask-person`
 also sends ONE message there: the act, why, the hint, the command apart in mono, «это делается на компьютере» when it is, and where
-to confirm — the Pult's «Ждёт вас» (the bot's menu button). No button with the request's id (826, the owner: «я тебе что машина чтобы
+to confirm — the Pult's «Ждёт подтверждения» (the bot's menu button; the message's «📲 Открыть» opens the card's window). No button with the request's id (826, the owner: «я тебе что машина чтобы
 шестнадцатеричный код понимать … у нас для этого есть раздел ждёт вас»): the press in the Pult or the panel wakes you (person-done).
 A «Готово · <id>» still arriving as a message (an old keyboard, typed by hand) → `npm run ask-person -- done <id>` (`===ASK_ALREADY===`
 — it was closed in the panel: say so), then check the result. No bot — the window alone, and the command says so.
 
 ## 6. Never
 
-- Ask for a hand act in the chat text instead of the window; take «Готово» as proof; leave a request open after the task went
+- Ask for a hand act in the chat text instead of the window; take their press as proof; leave a request open after the task went
   another way; hide a failed act — name it first, then the next request.
