@@ -28,7 +28,11 @@ puts `askElementBot` beside the admin card (`lib/node/element-admin-ask.cjs`, `s
 приедет на каждый сервер … нужно … сделать правильную инструкцию либо навык». Done: memory note deleted, the rule in skill
 `act-with-the-person` (f849f701) + both templates' `ask-core` (custom b8d0819, native 4d18cf7 — AFTER the pins v0.3.258 / v0.1.95: a
 release v0.3.259 / v0.1.96 is due, by a `--run` card); personal memory keeps only `clone-first`.
-**NEXT ACTION:** prebuild RC=0 → on his yes: `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
+**894 intake** `new-steps/894-a-bot-in-one-press-managed-bots.md` (16:55): Telegram's managed bots researched — the admin's path IS
+possible (owner = who pressed; the node gets the token; access restricted by Telegram); our obstacle — the main bot is read by the
+Claude Code plugin → a per-server «Фабрика ботов» read only by the node. Asked Roma (2921) «Ставим опыт?» (≈15 min, a test manager bot
++ a press from another account). The 893-10 core build still waits his «собирай» (prebuild `logs/893d-prebuild.log` RC=0).
+**NEXT ACTION:** his answer → (a) «собирай» → `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
 (or via a tiny script) to put the bot card for «Рома 2» → he sets the bot up inside the card → the card closes itself → a reminder from
 dqtfc → push from ITS bot with «📲 Открыть» → `?open=notice:` in its /tg. Then his purchase test (881).
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
