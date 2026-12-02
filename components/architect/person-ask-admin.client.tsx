@@ -24,21 +24,22 @@ export function PersonAskAdmin({ ask, ui, url, onSaved }: Props) {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [shown, setShown] = useState(false)
-  const [busy, setBusy] = useState<"save" | "skip" | null>(null)
+  const [busy, setBusy] = useState<"save" | "skip" | "defer" | null>(null)
   const [error, setError] = useState<string | null>(null)
   const field = `person-ask-admin-${ask.id}`
 
-  const send = async (skip: boolean) => {
-    if (busy || (!skip && !email.trim())) return
-    setBusy(skip ? "skip" : "save")
+  // 894-2 (Roma 2966): «Отложить активацию» — the element becomes free; a person takes it later through its QR
+  const send = async (skip: boolean, defer = false) => {
+    if (busy || (!skip && !defer && !email.trim())) return
+    setBusy(defer ? "defer" : skip ? "skip" : "save")
     setError(null)
     try {
-      const body = skip ? { id: ask.id, skip: true } : { id: ask.id, admin: { email: email.trim(), password } }
+      const body = defer ? { id: ask.id, defer: true } : skip ? { id: ask.id, skip: true } : { id: ask.id, admin: { email: email.trim(), password } }
       const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; admin?: string } | null
       if (!r.ok || !d?.ok) throw new Error(d?.reason ?? (r.status === 403 ? "Forbidden" : String(r.status)))
       setPassword("")
-      toast.success(d.admin === "skipped" ? ui.adminSkipped : d.admin === "created" ? ui.adminCreated : ui.adminAdded)
+      toast.success(d.admin === "skipped" ? ui.adminSkipped : d.admin === "deferred" ? ui.adminDeferred : d.admin === "created" ? ui.adminCreated : ui.adminAdded)
       onSaved(ask)
     } catch (e) {
       const reason = e instanceof Error ? e.message : String(e)
@@ -66,6 +67,9 @@ export function PersonAskAdmin({ ask, ui, url, onSaved }: Props) {
       {error && <span className="text-xs text-destructive" role="alert" data-person-ask-admin-error>{error}</span>}
       <span className="text-xs text-muted-foreground text-pretty">{ui.adminNote} {ui.secretChrome}</span>
       <div className="flex flex-wrap items-center justify-end gap-2" data-block="person-ask-admin-actions">
+        <Button type="button" size="sm" variant="outline" disabled={busy !== null} onClick={() => { void send(false, true) }} data-person-ask-defer>
+          {busy === "defer" && <Spinner data-icon="inline-start" />}{ui.adminDefer}
+        </Button>
         <Button type="button" size="sm" variant="outline" disabled={busy !== null} onClick={() => { void send(true) }} data-person-ask-skip>
           {busy === "skip" && <Spinner data-icon="inline-start" />}{ui.adminSkip}
         </Button>

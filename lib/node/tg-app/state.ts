@@ -29,6 +29,7 @@ import { readPlace } from "@/lib/node-state/place"
 import bases from "@/lib/auth/sign-in-bases.cjs"
 import { elementMemory } from "@/lib/web4-items/machine"
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
+import invites from "@/lib/node/invites.cjs"
 
 const ROOT = process.cwd()
 
@@ -47,7 +48,7 @@ export type TgNotice = { id: string; at: string; from: string; who: string | nul
  * channel. `null` — not known yet (the default model, an agent that never ran).
  */
 export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string | null; effort: string | null; ultracode: boolean; account: "node" | "own" | null; email: string | null; bot: string | null; botReady: boolean }
-export type TgElement = { build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null }
+export type TgElement = { build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean }
 /** 840-2 (the owner, Telegram 942: «на каждом элементе сразу видно его учетную запись … контекстного окна … расход подписки»). */
 export type TgGlance = { account: string | null; context: number | null; fiveHour: number | null }
 /**
@@ -295,6 +296,8 @@ function elementsOf(lang: Lang, builds: TgBuilds, procs: Map<string, string> | n
       glance: glanceOf(e),
       // 852-8: the Pult lists only the elements whose quiz tree has started, with a link to each one's bot.
       quiz: quizGlance(e.id),
+      // 894-2 (Roma 2966): a free element — «Отложить активацию» — waits for a person; the Pult shows it with its badge at the bottom
+      free: e.kind === "user" && (invites.isFree(ROOT, e.id) as boolean),
     }
   }).map((x) => ({ ...x, botLink: x.agent.bot ? `https://t.me/${x.agent.bot}` : null }))
 }

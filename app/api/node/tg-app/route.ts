@@ -17,6 +17,7 @@ import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
 import { drainFactory, factoryAction } from "@/lib/node/tg-app/factory-door"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import { inviteAction, invitePrint } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
@@ -40,6 +41,14 @@ export async function GET(req: NextRequest) {
     const g = guideFile(ROOT, req.nextUrl.searchParams, bot.token)
     if (!g.ok) return new NextResponse(null, { status: g.status, headers: HEADERS })
     return new NextResponse(g.text, { headers: { ...HEADERS, "Content-Type": "text/plain; charset=utf-8", "Content-Disposition": `attachment; filename="${g.file}"` } })
+  }
+  // 894-2: a free element's print sheet (its QR) — an SVG behind a signed link that lives an hour (lib/node/tg-app/invite-door.ts)
+  if (req.nextUrl.searchParams.has("invitePrint")) {
+    const bot = asksTg.bot(ROOT, "build")
+    if (!bot) return no("no-bot", 409)
+    const p = invitePrint(ROOT, req.nextUrl.searchParams, bot.token)
+    if (!p.ok) return new NextResponse(null, { status: p.status, headers: HEADERS })
+    return new NextResponse(p.svg, { headers: { ...HEADERS, "Content-Type": "image/svg+xml; charset=utf-8", "Content-Disposition": `attachment; filename="${p.file}"` } })
   }
   // 853: `?el=<id>` — a native element's Mini App, opened by ITS bot's menu button (lib/node/tg-app/element-door.ts)
   const el = req.nextUrl.searchParams.get("el")
@@ -114,7 +123,7 @@ export async function POST(req: NextRequest) {
     if (!ask.secret?.kind || !asks.TELEGRAM_FORM.has(ask.secret.kind)) return no("computer-only", 400)
     // 778-3: a newborn element's admin — `admin: { email, password? }` or `skip: true` (the Pult is the architect's own: his bot's signature)
     const admin = ask.secret?.kind === "element-admin"
-    const r = await saveSecret(ask, admin ? body?.admin : body?.secret, { skip: admin && body?.skip === true })
+    const r = await saveSecret(ask, admin ? body?.admin : body?.secret, { skip: admin && body?.skip === true, defer: admin && (body as { defer?: unknown } | null)?.defer === true })
     if (!r.ok) return no(r.reason, r.status)
     await closeAsk(id, { saved: r.saved, via: "telegram" })
     return NextResponse.json({ ok: true, tail: r.saved.tail, ...(r.saved.admin ? { admin: r.saved.admin } : {}) }, { headers: HEADERS })
@@ -170,6 +179,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(out, { status: out.ok ? 200 : 500, headers: HEADERS })
   }
   // 839 (the owner, 2026-11-22, Telegram 901): an element without a bot gets one from the Pult — state, token, activation, the guide
+  // 894-2: a free element's invitation window — its link and QR, a new link, the print sheet
+  if (action === "invite") {
+    const out = inviteAction(ROOT, id, (body as { do?: unknown } | null)?.do, lang, bot.token)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
   // 894-1: the factory card's window (state, the token, BotFather's steps) and the bot card's «Сделать фабрику»
   if (action === "factory") {
     const b = body as { do?: unknown; token?: unknown } | null

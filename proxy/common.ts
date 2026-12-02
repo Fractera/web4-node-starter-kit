@@ -90,6 +90,9 @@ const PUBLIC_API_PREFIXES = [
   // 881-6: «Я оплатил — проверить» — a URL button of a payer's window in Telegram; the phone opens it with no session, the door stands on
   // the one-time token of one open payer's window and only asks the store (no money, no key).
   "/api/node/market/check",
+  // 894-2: the invitation's landing — a phone opens it with no session; the door stands on the invitation code (16 random bytes) and, to
+  // take the element, on the person's own sign-in.
+  "/api/node/join",
   // 855-4: the creator channel's receiving door — nodes everywhere post signed reports; inert (404) except on Fractera's own node.
   "/api/creator/report",
   // 878-2: the mailbox's own door — only the creator's signed requests; inert (404) except on Fractera's own node.
@@ -406,6 +409,10 @@ export function beforeDoors(request: NextRequest): NextResponse | null {
       { status: 403 },
     );
   }
+  // ── Job −1: THE INVITATION'S LANDING (894-2; Roma 2922, 2924) — `/join#<code>` on the core's own address is one public page for every
+  // free element; the door it is (`/api/node/join`) stands on the code and the person's sign-in, never on a session the gate would ask.
+  if (pathname === "/join") return NextResponse.rewrite(new URL("/api/node/join", request.url));
+
   return null;
 }
 

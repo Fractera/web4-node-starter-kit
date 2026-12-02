@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
   if (pending?.secret?.kind === "element-admin") {
     const onlyArchitect = await requireRoles(req, ["architect"])
     if (onlyArchitect) return onlyArchitect
-    const r = await saveSecret(pending, body.admin, { skip: body.skip === true })
+    const r = await saveSecret(pending, body.admin, { skip: body.skip === true, defer: body.defer === true })
     if (!r.ok) return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, ...noStore })
     saved = r.saved
   }

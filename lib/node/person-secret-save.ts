@@ -14,12 +14,13 @@ import { OPENAI_KEY, probeOpenAiKey } from "@/lib/openai-probe"
 import { grantElementAdmin } from "@/lib/auth/element-admin"
 import { payerDone } from "@/lib/web4-items/market-purchase.mjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import invites from "@/lib/node/invites.cjs"
 
 const ROOT = process.cwd()
 
 export type Secret = { kind: "env" | "openai" | "server-root" | "element-admin"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
 export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; by?: string; secret?: Secret; signin?: "architect" | null; at: string; tg?: { via: string; sent: number } | null; tgEntry?: { hash: string; until: string } }
-export type Saved = { tail: string | null; restarted: boolean; admin?: "created" | "added" | "skipped" }
+export type Saved = { tail: string | null; restarted: boolean; admin?: "created" | "added" | "skipped" | "deferred" }
 type Wake = (service: string, opts: { text?: string; from?: string; confirmed?: boolean }) => Promise<Record<string, unknown> & { ok: boolean }>
 
 export const knownElement = (id: string) => /^[a-z][a-z0-9-]{0,39}$/.test(id) && (listServices() as unknown as { id: string }[]).some((s) => s.id === id)
@@ -56,9 +57,18 @@ export async function saveOpenAiSecret(raw: unknown): Promise<{ ok: true; saved:
 /** 778-3 (the owner, 2026-11-17, Telegram 470, 471): the admin of a newborn element — the e-mail and the password go straight to the sign-in
  * (`grantElementAdmin`: a new e-mail → an account with that password and the element's role; a known one → the role only, its password
  * unchanged); «Пропустить» sends nothing — the role stays the architect's alone. Neither value is logged, kept or answered back. */
-export async function saveElementAdmin(ask: Ask, raw: unknown, skip: boolean): Promise<{ ok: true; saved: Saved } | { ok: false; reason: string; status: number }> {
+export async function saveElementAdmin(ask: Ask, raw: unknown, skip: boolean, defer = false): Promise<{ ok: true; saved: Saved } | { ok: false; reason: string; status: number }> {
   const s = ask.secret
   if (s?.kind !== "element-admin" || !s.role) return { ok: false, reason: "not-an-admin-request", status: 400 }
+  // 894-2 (Roma 2966: «кнопка отложить активацию»): the element becomes FREE — it waits for a person who takes it through its invitation
+  // (QR + link, the Pult's free element). Its bot card goes too: the person who takes it makes the bot on the landing.
+  if (defer && s.element) {
+    const f = invites.free(ROOT, s.element) as { ok: boolean; reason?: string }
+    if (!f.ok) return { ok: false, reason: f.reason ?? "refused", status: 409 }
+    for (const b of (asks.open(ROOT) as { id: string; check?: string }[]).filter((x) => x.check === `bot:${s.element}`)) asks.drop(ROOT, b.id)
+    console.log(`[node/person-asks] ${ask.id} the admin of ${s.element}: deferred — a free element, waiting for its invitation`)
+    return { ok: true, saved: { tail: null, restarted: false, admin: "deferred" } }
+  }
   if (skip) {
     console.log(`[node/person-asks] ${ask.id} the admin of ${s.element}: skipped — the architect alone`)
     return { ok: true, saved: { tail: null, restarted: false, admin: "skipped" } }
@@ -73,12 +83,13 @@ export async function saveElementAdmin(ask: Ask, raw: unknown, skip: boolean): P
     return { ok: false, reason: r.reason, status: ["auth-unreachable", "no-auth-element", "no-architect-token"].includes(r.reason) ? 502 : 400 }
   }
   console.log(`[node/person-asks] ${ask.id} the admin of ${s.element} (${s.role}): ${r.created ? "a new account" : "an existing account"} got the role`)
+  if (s.element) invites.unfree(ROOT, s.element) // an admin set by hand — the element is no longer free
   return { ok: true, saved: { tail: null, restarted: false, admin: r.created ? "created" : "added" } }
 }
 
 /** The person's secret by its kind: an element's key, the node's OpenAI key or a newborn element's admin (`skip` — «Пропустить»). */
-export async function saveSecret(ask: Ask, raw: unknown, { skip = false }: { skip?: boolean } = {}) {
-  if (ask.secret?.kind === "element-admin") return saveElementAdmin(ask, raw, skip)
+export async function saveSecret(ask: Ask, raw: unknown, { skip = false, defer = false }: { skip?: boolean; defer?: boolean } = {}) {
+  if (ask.secret?.kind === "element-admin") return saveElementAdmin(ask, raw, skip, defer)
   return ask.secret?.kind === "openai" ? saveOpenAiSecret(raw) : saveEnvSecret(ask, raw)
 }
 
@@ -158,7 +169,7 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
     const out = await wake(who, { text: `${lead}${nodeLine.head("person-done", who)}${words}`, from: "node", confirmed: true })
     woke = out.ok ? "ok" : String(out.reason ?? "refused")
   }
-  const kind = a.secret?.kind === "element-admin" && saved?.admin ? (saved.admin === "skipped" ? "adminSkipped" : "adminSet")
+  const kind = a.secret?.kind === "element-admin" && saved?.admin ? (saved.admin === "skipped" ? "adminSkipped" : saved.admin === "deferred" ? "adminDeferred" : "adminSet")
     : (a.secret?.kind === "env" || a.secret?.kind === "openai") && saved ? "saved" : "closed"
   const tg = await asksTg.closed(ROOT, a, kind, { tail: saved?.tail ?? null }).catch((e: unknown) => String(e))
   console.log(`[node/person-asks] ${id} done (${via}) → ${who}: ${woke} · telegram: ${tg}`)
