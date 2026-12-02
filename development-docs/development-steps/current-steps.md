@@ -72,8 +72,14 @@ interactive; never pressed by an agent. Not a bypass of the classifier: the same
 **Roma 2874 (12:57): the plan APPROVED, in work today** — the FINAL plan is `new-steps/893-plan-waiting-cards-sideways.md` (9 substeps,
 893-1 done; «Выполнить» is 893-4; his purchase test (881) comes right after this stage — keep the market card working). He re-asked about
 push (missed my 2871) — answered again in plain words.
-**NEXT ACTION:** 893-2 (the notices store) → 893-3 → … in the plan's order, effort high for code; the state after each substep; ONE core
-build after 893-8 (warn Roma before going dark); then 893-9.
+**Done (13:20):** 893-2 eeb76684 (notices store, test 5), 893-3 2092432a (claim/again/`--check tag:`; tests 27; the real tag check
+v0.3.257 ok / v0.3.999 «no … yet»; a flag as a window's title refused), 893-4 59f64ad5 («Выполнить»: `lib/node/person-run.cjs`,
+`--run`, Pult door `run`/`runStatus` with a launch ≤ 1 h; test 5 with a real detached run; DEVIATION: no «Выполнить» in the panel —
+localhost opens it without sign-in). Nothing built yet — all of it waits for the ONE core build after 893-8.
+**NEXT ACTION:** 893-5 the Pult (`page.cjs` + new `page-window.cjs`): two carousels (asks — state l.341 must also pass `run`, `check`,
+`claimedAt`, `again`, `market`, `href`, `report`; notices — `notices.open()` + door action `seen`), a card = kind · title · one line · one
+act button; the window screen with Telegram Back (`web_app_setup_back_button`, `receiveEvent('back_button_pressed')`); per kind as the
+mockup `logs/893-mock/*`; «Выполнить» polls `runStatus` every 2 s, on rc 0 calls `done`; `#ask=` / `#notice=`. Then 893-6 … 893-8.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
