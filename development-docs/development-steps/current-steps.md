@@ -49,15 +49,24 @@ question «на каком языке приложение?» (English always + 
 (Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
 (skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
 
-**NEXT ACTION (17:50):** 894-1 committed 8cb21416 (prebuild `logs/894-1-prebuild.log` RC=0; 893-10 85300d8f rides too). BUILD A STARTED
-detached (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). When I come back: `npm run serve:status` → `npm run bot-factory --
-card` (the factory card → Roma: BotFather /newbot, paste the token → the node switches management on, the card closes) → the bot card of
-«Рома 2»: `node -e "require('./lib/node/element-admin-ask.cjs').askElementBot(process.cwd(),'dqtfc',{name:'Рома 2'}).then(console.log)"`
-→ he presses «Создать бота» → proofs: `npm run bot-factory -- state` (ready) and `npm run bot-factory -- check dqtfc` (getMe · managed ·
-restricted · admitted, architect yes); eye — his screenshot / the bot greets him; negative live — paste the MAIN bot's token into the
-factory card → «токен бота, который уже работает в узле», `data/node/bot-factory.json` absent. Then 894-2.
+**NEXT ACTION (21:45):** 894-1 LIVE (build A 6bc81b59): factory @throughsongs_factory_bot (can_manage_bots true, Roma's act 17:54);
+«Рома 2» got @roma_2_b634_bot by ONE press (17:58) — connected by a one-off drain script (the Mini App closed → fix 4950baf7 «the node
+waits itself ≤10 min»), menu button set by `npm run tg-app -- menu dqtfc`; `check dqtfc`: managed · restricted · admitted (architect).
+894-2..4 CODE DONE, committed 33e5ef7e + the last commit (free elements: «Отложить активацию» in the admin card (Pult + panel) →
+`lib/node/invites.cjs`; Pult: badge «свободен» at the bottom of «Ваши», tap → invite window (QR by `uqr` drawn by the DOM, share, print
+sheet, new link, language EN/RU, node-subscription trial switch — Roma 2978); landing `/join` → `/api/node/join` (`lib/node/join/
+page.cjs` + `door.ts`, proxy rewrite in beforeDoors, public prefix); notice kinds `bot`, `admin`; `npm run invite -- --list|--any|<id>
+[--free]`; integrator skill). Tests: invites 5, bot-factory 13, tg-app 23, person-asks 30, notices 5; narrow tsc RC=0; benches seen
+(`logs/894-mock/bench/*`). NOW: prebuild `logs/894-2-prebuild.log` → warn Roma → BUILD B → live run when the domain answers.
+🔴 21:30 the own domain is BLOCKED from Spain (Cloudflare proxy IPs 104.21.16.1/32.1 time out; the named tunnel registers fine at mad05/
+mad08; the temporary trycloudflare address is dead since 20:47 — «Tunnel not found»). Not the node's fault (memory spain-cloudflare-ip-
+blocks); never restart the tunnel for it (the domain watchdog restarts cloudflared every 3 min anyway). Live run: here when the domain is
+back, or on a server (its DNS points straight to its IP).
+Roma 2978 (21:34) verbatim: «Также помню что здесь у нас должен быть ещё выбор языка ты его не нарисовал и должен быть ещё переключатель
+использовать подписку узла. Не надо меня предупреждать … это только промежуточный пробный этап» — done; told the provider rule in ONE
+line (system part wins), the switch is off by default. On a server the switch needs the wall (811) — not built.
 Defect seen, not mine: the Pult's errors merge lets the bot words override 'bad-format' — a wrong OpenAI key in the Pult would read «Токена в
-тексте нет» (bot-setup ERRORS over words.cjs errors).
+тексте нет» (bot-setup ERRORS over words.cjs errors). ✗ My session went silent 18:13–21:21 mid-work (Roma 2973 «Ты спишь еще?»).
 **The brief (done):** his shape hop by hop → what exists (element admin role
 `lib/web4-items/element-admin-role.cjs`, `lib/node/element-admin-ask.cjs`, `lib/auth/element-admin.ts`, sign-in element; Google provider
 ready, keys needed — skill `use-auth-providers`; 893-10 bot card; the Pult's cards/windows `page-window.cjs`) → new: (1) LIVE EXPERIMENT
