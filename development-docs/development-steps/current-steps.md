@@ -7,38 +7,55 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** none — 893 (+882) CLOSED (`completed-steps/893.md`). Roma goes back to testing the purchase path (881), maybe tied to these
-notifications (2874). Recorded, not planned: 882's purchase flow screens in Telegram, the load rule's «Усыпить» card, 883–889, 880.
+**Active:** step 894 «an admin's landing: an invitation (link + QR) → self sign-up as the element's admin → a bot in one press» —
+intake `new-steps/894-a-bot-in-one-press-managed-bots.md` (Roma 2912–2924 verbatim, the managed-bots research). NEXT: the PLAN + mockups at
+effort MAX, shown to Roma before any code. 893 (+882) CLOSED (`completed-steps/893.md`). Recorded, not planned: 882's purchase screens in
+Telegram, the load rule's «Усыпить» card, 883–889, 880. Roma's purchase test (881) waits until after this.
 
-## Letter to my next session (2026-12-02 ~12:00, written at effort high after a 60 % window)
+## Letter to my next session (2026-12-02 ~17:10, written at effort max with a 61 % window)
 
-**Where it stands — 893 CLOSED (16:40):** a card is a window, two carousels, «Выполнить» from the phone — live in the core (dfe64393),
-custom v0.3.258 + native v0.1.95 released by Roma's own «Выполнить» (the first live use), dqtfc on v0.3.258 proven live (its reminder →
-main chat + store → its carousel → «Понятно» closed it in the core). Summary `completed-steps/893.md`.
-**893-10 (after the close, Roma very angry 16:38–16:41, Telegram 2902/2905/2906/2907/2910, verbatim core):** «Третий день подряд тебе
-говорю сука не ставь ни одну кнопку сука говорю у меня должно быть интерфейс для того чтобы я все настроил сука где это»; «Как такой
-интерфейс мне помогает настроить Telegram?»; «раньше все сука работала … я на что сука потратил целый день»; «пользователь должен ввести
-логин пароль активировать Telegram бот до сих пор пока это не сделано тревожные карточки должны оставаться разве у тебя нет этого навыка?»
-Cause: my card 0acad653 was a POINTER («Пульт → Ваши → Рома 2 → Telegram-бот агента» + «Я выполнил») — dropped. Checked: the old path
-(element row → «Telegram-бот агента», `botSetup(e)`) is untouched and works. Fix 85300d8f: `--check bot:<id>` — the card's window IS
-`botSetup` (839), closes when `asksTg.bot(ROOT,id)` (token + admitted chat), the Pult's `state` settles such cards; every custom birth
-puts `askElementBot` beside the admin card (`lib/node/element-admin-ask.cjs`, `scripts/item-birth.mjs`); tests 30 + 23; eyes
-`bot-window.png` (sent 2908/2909). Memory `card-holds-the-act`. Asked «собирать сейчас?» (2908, 2911) — prebuild → `logs/893d-prebuild.log`.
-**Roma 2914 (16:43):** «Ты ничего не должен записывать себе в память мы не тебя делаем а мы делаем из тебя образцовый клон который
-приедет на каждый сервер … нужно … сделать правильную инструкцию либо навык». Done: memory note deleted, the rule in skill
-`act-with-the-person` (f849f701) + both templates' `ask-core` (custom b8d0819, native 4d18cf7 — AFTER the pins v0.3.258 / v0.1.95: a
-release v0.3.259 / v0.1.96 is due, by a `--run` card); personal memory keeps only `clone-first`.
-**894 intake** `new-steps/894-a-bot-in-one-press-managed-bots.md` (16:55): Telegram's managed bots researched — the admin's path IS
-possible (owner = who pressed; the node gets the token; access restricted by Telegram); our obstacle — the main bot is read by the
-Claude Code plugin → a per-server «Фабрика ботов» read only by the node. Asked Roma (2921) «Ставим опыт?» (≈15 min, a test manager bot
-+ a press from another account). The 893-10 core build still waits his «собирай» (prebuild `logs/893d-prebuild.log` RC=0).
-**Roma 2922 (16:54):** the ideal admin landing — invitation link + QR → self sign-up as the element's admin → «Получить Telegram-бота»
-in one press (verbatim in `new-steps/894-…md`). Said back hop by hop in 2923, proposed: plan + mockups at effort MAX in a fresh session
-before code; substep 1 = the live factory experiment; the 893-10 build rides with 894. Waiting his «так».
-**NEXT ACTION:** on his yes → `npm run session -- model opus --effort max --continue` (or clear + continue) → plan 894 with mockups
-(QR card, the invitation page, the bot button) → show him → code. Else (a) «собирай» → `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
-(or via a tiny script) to put the bot card for «Рома 2» → he sets the bot up inside the card → the card closes itself → a reminder from
-dqtfc → push from ITS bot with «📲 Открыть» → `?open=notice:` in its /tg. Then his purchase test (881).
+**Where it stands:** 893 closed and live (core dfe64393; custom v0.3.258 + native v0.1.95 released by Roma's own «Выполнить» from his
+phone — the first live use; dqtfc on v0.3.258 proven). AFTER the close, Roma was furious (2902–2910): my card «Создайте Telegram-бота для
+«Рома 2»» was a POINTER with «Я выполнил» — dropped. Fixed in code, NOT BUILT: 893-10 85300d8f (`--check bot:<id>` — the card's window IS
+`botSetup` (839); closes when `asksTg.bot(ROOT,id)`; every custom birth puts `askElementBot` beside the admin card), prebuild
+`logs/893d-prebuild.log` RC=0; the rule «a card holds the act, never points to it» is in skill `act-with-the-person` (f849f701) and both
+templates' `ask-core` (custom b8d0819, native 4d18cf7 — AFTER the pins v0.3.258 / v0.1.95 → a release v0.3.259 / v0.1.96 is due, by a
+`--run` card). Roma 2914: lessons go into skills/instruction for every clone, NEVER my personal memory (memory keeps only `clone-first`).
+dqtfc still has NO bot — its bot card waits the 893-10 build.
+
+**Roma 2924 (17:03, verbatim — the shape of 894; he switched me to max thinking for it):** «на сервере архитектор лично сидит в кафе и
+говорит: хочешь попробовать новое приложение? – Давай говорит друг – предварительно архитектор уже создал несколько элементов впрок – он
+говорит … посмотри у меня есть кажется элемент редиска он ещё пока свободен я хочу пользователя пригласить. – Агент архитектор говорит
+отлично открой Telegram мини приложение по этой кнопке, – агент оркестратор открывает внутри есть QR-код и кнопка поделиться ссылкой –
+пользователь друг сканирует QR-код на своем телефоне видит приветственное сообщение придумывает логин и пароль а ещё лучше авторизуется
+через Google получай информацию о том что он встал администратором элемента в архитектуре Fractera, ему предлагается скопировать ссылку
+чтобы не потерять и нажать кнопку чтобы получить Telegram бот, друг нажимает получает Telegram бот. … QR-кода я могу распечатать и на
+брошюре у каждого свой то есть один элемент один QR-код верно? … очень внимательно относись к тому что у нас главный язык английский русский
+язык мы добавляем по умолчанию … английский главный во всех кейсах … если нам нужно чтобы созданы элемент поддерживал любой из 82 языков
+как это меняет нашу архитектуру … при создании элемента мы спросим пользователя выбери язык … сейчас … русский и английский а в будущем
+мы расширим переводы?»
+**Answered (2925):** the own domain fits; Spain's LaLiga match-day blocks hit every Cloudflare IP (memory spain-cloudflare-ip-blocks) and
+the Mac must be on — a dedicated server has neither (DNS straight to its IP) → the café scene is the server case. One element = one QR =
+one admin; first scan takes it, the QR burns, the next sees «уже занят»; lost → the architect reissues. English is the base everywhere
+(sources, fallback, development), Russian is in the node's config. 82 languages: platform chrome already has 82
+(`components/dialog/app-dialog.i18n.ts`), languages are per element (`NEXT_PUBLIC_SUPPORTED_LANGUAGES` in its env); missing — the birth
+question «на каком языке приложение?» (English always + the chosen one) and the template's own texts in it: I recommended LANGUAGE PACKS
+(Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
+(skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
+
+**NEXT ACTION (effort max):** write `new-steps/894-plan-…md`: his shape hop by hop → what exists (element admin role
+`lib/web4-items/element-admin-role.cjs`, `lib/node/element-admin-ask.cjs`, `lib/auth/element-admin.ts`, sign-in element; Google provider
+ready, keys needed — skill `use-auth-providers`; 893-10 bot card; the Pult's cards/windows `page-window.cjs`) → new: (1) LIVE EXPERIMENT
+FIRST — a test manager bot (`setMySettings can_manage_bots`), `request_managed_bot` from a second Telegram account: does a non-Premium
+user get the dialog, is the bot theirs, does `getManagedBotToken` give the token (fail fast); (2) a one-time invitation per element (link +
+QR, burns on use, reissue) as a main-agent card «Пригласить администратора «<элемент>»» whose window shows the QR + «Поделиться»; (3)
+the public landing page (on the element? on the core's domain? — decide; English base + ru) — welcome, login/password or Google → the
+element's admin (the role), «вы администратор элемента в Fractera», «скопируйте ссылку», «Получить Telegram-бота»; (4) «Фабрика ботов» —
+a per-server manager bot read only by the node (no plugin) → `managed_bot` → token → the element's bot connected → access restricted
+(`setManagedBotAccessSettings`: the admin owns, + the architect); (5) the languages question as its own substep or step. Mockups (the
+Pult's styles, 390 px) of: the invitation card's window with the QR, the landing page, «you are the admin», the bot button. Show Roma →
+his yes → code. The 893-10 build + the template release ride with 894's first build.
+
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
