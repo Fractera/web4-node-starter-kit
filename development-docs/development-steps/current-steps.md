@@ -59,8 +59,17 @@ push; `sendNotice` sends without `disable_notification` → a push with sound al
 **Plan rewritten** `new-steps/893-plan-waiting-cards-sideways.md` (893+882 merged, 8 substeps, 893-1 done); mockup `logs/893-mock/1..4.png`
 (home with two carousels, the key window, the command window with «Проверяю…», the notice window). Window b8ead571 DROPPED (the release
 will carry the whole step).
-**NEXT ACTION:** the plan + mockups + the push answer sent to Roma (one reply with files) → wait his yes → 893-2 (notices store) at high
-effort is fine for code; offer him a live push test (`/api/node/notice` from build, kind reminder) only if he says yes.
+**Plan + mockups + push answer sent 12:53 (2867–2871), asked «Начинаю по этому плану?» — no answer yet.**
+**Roma 2872 (12:53, verbatim):** «Скажи а выполнить команду с восклицательным знаком из терминала мы не сможем отправлять? Сейчас это
+требует мне находиться всегда в зоне видимости компьютера это очень ограничивает свободу особенно если я использую компьютер без экрана
+например Mac mini». Facts: my releases with his gh key are refused by Claude Code's auto-mode classifier (857-main, 868-main, 881-tz), so
+they are his «!» runs; this session is spawned by the core (`server.js` → claude, pm2), and the panel's page «Терминал» of the main agent
+(`/ru/build/terminal`, 200 on https://architect.throughsongs.com) is THIS session — so «!» works from the phone today, clumsy.
+Proposed (893-9, if he says yes): «Выполнить» in the command card's window — the node runs exactly the card's script on his signed tap
+(Telegram signature + a one-time token, like the key form), output live in the window, the card's check closes it; only the main agent's
+cards; only `bash logs/<file>.sh` with its content shown and its sha256 fixed at the card's birth (changed → refused); no sudo, nothing
+interactive; never pressed by an agent. Not a bypass of the classifier: the same human decision, moved from the keyboard to the phone.
+**NEXT ACTION:** his answer to «план + Выполнить?» → 893-2 …
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
