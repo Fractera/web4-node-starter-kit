@@ -100,6 +100,7 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
   let n = 0
   for (const chat of b.chats) {
     try {
+      // 639: остаётся — the element's own copy of a scheduled message is never deleted either (636-8)
       const r = await fetch(`https://api.telegram.org/bot${b.token}/sendMessage`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
