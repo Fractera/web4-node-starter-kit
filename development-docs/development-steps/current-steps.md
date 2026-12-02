@@ -40,7 +40,7 @@ bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches 
 нужно … Переключатель в виде switch … на мобильной версии не очень удобно? Лучше бы какой-то кнопочкой поделиться подпиской … дизайн на
 тебе» → DONE: the door passes SUPPORTED_LANGUAGES (`langs`), 1 → no row, 2 → segment, 3+ → select, autonyms; the switch → a wide button
 «Поделиться подпиской узла» / «✓ … поделена · отменить». Benches `logs/894-mock/bench/8-invite-langs-{1,2,3}.png` sent. ✗ Gap: the /join
-landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild rerunning →
+landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild GREEN 23:05 (RC=0) → build B STARTED 23:06 (spawn-free serve rebuild); back: serve:status, health builtAt ≠ 17:43, Pult invite
 then build B at once (his «Да» is the yes).
 **NEXT ACTION:** 1) `tail -2 logs/894-2-prebuild.log` → RC=0 (else fix, rerun). 2) Tell Roma one line, then build B detached:
 `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (skills before-a-build, core-build-return). 3) Back: `npm run serve:status`.
