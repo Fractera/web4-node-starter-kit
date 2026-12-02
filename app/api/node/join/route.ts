@@ -1,4 +1,4 @@
-// @api the invitation's landing: a free element taken by its one code, then its bot (894-2)
+// @api the invitation landing where a person takes a free element
 import { NextRequest, NextResponse } from "next/server"
 import page from "@/lib/node/join/page.cjs"
 import { joinAction } from "@/lib/node/join/door"
