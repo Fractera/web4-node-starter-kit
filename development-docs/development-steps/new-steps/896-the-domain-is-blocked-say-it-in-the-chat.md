@@ -14,3 +14,10 @@
   (Telegram is not blocked); the menu button's label may say «Пульт (домен недоступен)» while it lasts. (2) optional, heavier: a tiny Pult
   shell on a host outside Cloudflare that loads and shows the words when our domain does not answer.
 - Not decided by Roma. After 894.
+
+## Roma 3007 (2026-12-02 22:06, verbatim) and my answer 3008
+«Если мне предлагаешь сейчас сделать промежуточный шаг для того чтобы разработать решение при котором во время матча у меня всё равно
+работает и пульт приложения? … Это тяжелое разработка? Она без безопасно?» → no crutch before 894: a home node has no public IP and the
+Free plan does not choose the zone's Cloudflare IPs, so no code reopens them. Options named: (1) the Pult's menu falls back to the
+temporary address — medium, safe (Telegram signature), but /join, sign-in and element sites still need the own domain; (2) this step —
+light, safe, after 894; (3) the real cure — a dedicated server, its DNS straight to its IP. My pick: WARP on the phone now, test here.
