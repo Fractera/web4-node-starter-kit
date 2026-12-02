@@ -3,16 +3,14 @@
   "date": "2026-12-02",
   "notes": {
     "en": [
-      "An element can wait for its person: «Defer activation» makes it free, with one invitation — a QR, «Share», a sheet for print and «Issue a new one».",
-      "Whoever scans the QR signs in on the node's own sign-in page and becomes the element's admin; the link then burns.",
+      "An element can wait for its person: «Defer activation» makes it free with one invitation — a QR, «Share», a print sheet; whoever scans it signs in on the node's own page and becomes its admin, and the link burns.",
       "The admin gets the element's Telegram bot in one press: the node's bot factory makes it through Telegram's own window, and the bot is theirs.",
       "A node born from the fork, at home or on a server, shows the card «The node's bot factory» by itself once its own bot works, and keeps it until the factory is made.",
       "The invitation speaks the person's language, chosen from the languages the node has; npm run invite sends up to three «Activate» buttons to the architect.",
       "Element templates custom v0.3.259 and native v0.1.96: a card holds the act itself and never points elsewhere."
     ],
     "ru": [
-      "Элемент может ждать своего человека: «Отложить активацию» делает его свободным, с одним приглашением — QR, «Поделиться», лист для печати и «Выпустить новую».",
-      "Кто отсканировал QR, входит на странице входа самого узла и становится администратором элемента; ссылка после этого сгорает.",
+      "Элемент может ждать своего человека: «Отложить активацию» делает его свободным с одним приглашением — QR, «Поделиться», лист для печати; кто отсканировал, входит на странице узла и становится администратором, ссылка сгорает.",
       "Администратор получает Telegram-бота элемента одним нажатием: фабрика ботов узла делает его через окно самого Telegram, и бот принадлежит ему.",
       "Узел, рождённый из форка дома или на сервере, сам показывает карточку «Фабрика ботов узла», как только заработал его бот, и держит её, пока фабрика не сделана.",
       "Приглашение говорит на языке человека — из языков, подключённых к узлу; npm run invite присылает архитектору до трёх кнопок «Активировать».",
