@@ -35,6 +35,17 @@ const walledSession = () => require(path.join(process.cwd(), 'lib', 'agent-kit',
 const ownAppOf = (id) => { try { return require(path.join(process.cwd(), 'lib', 'web4-items', 'element-app.cjs')).isOwnApp(id, process.cwd()) } catch { return false } }
 // 837-0e: whose Claude account an element runs on, and its own folder made when it may run only on its own (lib/agent-kit/claude-account.cjs)
 const ownAccountRule = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-account.cjs'))
+// 898-2: Claude's words about the account on a session's screen are noted for the Pult and the element's Mini App
+// (lib/agent-kit/claude-state.cjs in the core); the state, never the words. Null when the screen says nothing of the account.
+function noteLoginScreen(element, stream) {
+  try {
+    const state = screen.loginOnScreen(stream)
+    if (!state) return null
+    const st = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs'))
+    st.note(process.cwd(), st.loginOf(process.cwd(), element), state, { from: 'start' })
+    return state
+  } catch { return null }
+}
 const { randomUUID } = require('node:crypto')
 // 624-1: доступная память — один модуль ядра; `os.freemem()` на macOS видит только пустые страницы (свободно 114 МБ при 79% свободной).
 const { availableMb, topApps } = require(path.join(process.cwd(), 'lib', 'free-memory.cjs'))
@@ -715,11 +726,12 @@ function watchStart(s, element, at, about) {
     const j = journalSince(s, element, at)
     if (j.state === 'took') return console.log(`[agents/start] ${s.service}: работа началась (задача ${hhmm(at)}, запись журнала ${hhmm(j.tookAt)})`)
     const asked = same && questionOnScreen(liveScreen(s))
+    const login = same ? noteLoginScreen(element, liveScreen(s)) : null
     // 851-1: the journal could not be read (behind the wall) and no question stands on the screen — nothing is known to be wrong.
     if (j.state === 'unknown' && !asked) return console.log(`[agents/start] ${s.service}: начало не проверить — журнал не прочитан (${j.why}); тревоги нет`)
     // 850-2: the session holds messages in its queue — the person's words wait behind something on its input line.
     const held = j.waiting && same ? `его сессия держит ${j.waiting.count} сообщ. в очереди с ${hhmm(j.waiting.since)}, ход не идёт; низ экрана: «${screen.plainScreen(String(liveScreen(s)).slice(-600)).trim().slice(-160)}»` : null
-    const why = !same ? 'его сессии больше нет' : asked ? `на его экране вопрос: «${questionLine(liveScreen(s))}»` : held ?? 'задачи нет в его разговоре — ход не начался'
+    const why = !same ? 'его сессии больше нет' : login ? (login === 'none' ? 'Claude Code не вошёл в аккаунт («Not logged in»): войти может только человек — страница «Подписка Claude Code» элемента' : 'Claude не принимает вход аккаунта (сессия входа истекла или отозвана): войти заново может только человек — страница «Подписка Claude Code» элемента') : asked ? `на его экране вопрос: «${questionLine(liveScreen(s))}»` : held ?? 'задачи нет в его разговоре — ход не начался'
     console.log(`[agents/start] ${s.service}: НЕ начал за ${Math.round(startCheckMs() / 60000)} мин — ${why}`)
     if (held) void telegram.tellHeld(element, hhmm(j.waiting.since)).catch(() => {})
     tellMain('not-started', element, `Узел: агент элемента ${element} не начал работу через ${Math.round(startCheckMs() / 60000)} мин после твоей задачи («${about ?? ''}», ${hhmm(at)}): ${why}. Реши сейчас: вопрос разрешения — npm run permit; доверие папке — npm run trust -- ${element}; ${held ? `сообщения человека стоят за строкой ввода — npm run close -- ${element}, затем npm run task -- ${element} "<его сообщения дословно, они в журнале элемента: queue-operation enqueue>"` : `хода нет или сессии нет — npm run task -- ${element} "<задача>" ещё раз`}.`)
@@ -1054,6 +1066,8 @@ function watchHearing(s, element, { t0, heard = false }) {
 async function onDeaf(s, element, why) {
   const service = s.service
   s.deaf = true
+  const login = noteLoginScreen(element, liveScreen(s))
+  if (login) console.log(`[channel] ${service}: на экране Claude Code — аккаунт ${login === 'none' ? 'не вошёл' : 'не принят'} (898-2: состояние записано для Пульта)`)
   const again = Date.now() - (lastHeal.get(service) ?? 0) < healGapMs()
   console.log(`[channel] ${service}: Telegram не слышит (${why === 'dropped' ? 'плагин пропал' : 'плагин не встал'}) — ${again ? 'второй раз за 10 мин: сессия закроется после хода, бота прочтёт узел' : 'тот же разговор перезапустится, когда закончится ход'}`)
   if (again) return giveUp(s, element, why)

@@ -30,8 +30,8 @@ at the core's start, root tab only in the full menu) — built here bf7eb54e, ey
 `auth status` says loggedIn:true for a dead token; only a real call says «OAuth session expired…»; empty home → «Not logged in · Please run
 /login». No polling: detect on failures the node already sees + a «Проверить» press.
 
-**NEXT ACTION:** 898-2 (account state none/inactive/limit/ok from failures: the bridge's start screen, a turn's error, a `-p` worker's
-`result`; carried to the Pult and the element Mini App state) → 898-3 (the model-free sign-in runner in a pty: link → code → success,
+**898-2 DONE** (`lib/agent-kit/claude-state.cjs`, `TgAgent.claude`, test 10/10 — see the plan's 898-2 section).
+**NEXT ACTION:** 898-3 (the model-free sign-in runner in a pty: link → code → success,
 10 min cap, walled as the element; reuse the kit's `terminal-auth.mjs` extractor) → 898-4 crimson card + screen (model: `page.cjs`
 outCard) → 898-5 bots' button → 898-6 template /tg → one build, release 1.3.11 (899 + 898) by Roma's run of a release script (pattern
 `logs/894-release-1310.sh`; he runs it in the terminal with «!» — the Pult is blocked from Spain while LaLiga blocks Cloudflare IPs).

@@ -29,6 +29,7 @@ import { readPlace } from "@/lib/node-state/place"
 import bases from "@/lib/auth/sign-in-bases.cjs"
 import { elementMemory } from "@/lib/web4-items/machine"
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
+import claudeState from "@/lib/agent-kit/claude-state.cjs"
 import invites from "@/lib/node/invites.cjs"
 
 const ROOT = process.cwd()
@@ -47,7 +48,10 @@ export type TgNotice = { id: string; at: string; from: string; who: string | nul
  * Read from the node's records: the model and effort from the session's settings, the account from the agent's pulse, the bot from its
  * channel. `null` — not known yet (the default model, an agent that never ran).
  */
-export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string | null; effort: string | null; ultracode: boolean; account: "node" | "own" | null; email: string | null; bot: string | null; botReady: boolean }
+export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string | null; effort: string | null; ultracode: boolean; account: "node" | "own" | null; email: string | null; bot: string | null; botReady: boolean; claude: TgClaude }
+/** 898-2: the state of the Claude account the agent runs on — noted by the node where it saw a refused call, cleared by a good turn
+ *  (`lib/agent-kit/claude-state.cjs`). `until` — a limit's reset. Never a word of the session. */
+export type TgClaude = { state: "ok" | "none" | "inactive" | "limit"; until: string | null; at: string | null }
 export type TgElement = { build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean }
 /** 840-2 (the owner, Telegram 942: «на каждом элементе сразу видно его учетную запись … контекстного окна … расход подписки»). */
 export type TgGlance = { account: string | null; context: number | null; fiveHour: number | null }
@@ -127,7 +131,15 @@ function agentOf(id: string, live: boolean): TgAgent {
     email: login === "node" ? accountNow() : null,
     bot: typeof bot === "string" && /^[A-Za-z0-9_]{3,64}$/.test(bot) ? bot : null,
     botReady: Array.isArray(admitted) && admitted.length > 0,
+    claude: claudeOfAgent(id),
   }
+}
+
+function claudeOfAgent(id: string): TgClaude {
+  try {
+    const r = claudeState.stateOf(ROOT, id) as { state: TgClaude["state"]; until: string | null; at: string | null }
+    return { state: r.state, until: r.until, at: r.at }
+  } catch { return { state: "ok", until: null, at: null } }
 }
 
 /** 821: one element's own agent card and the fill of its context window, for that element's own Mini App (the core's door

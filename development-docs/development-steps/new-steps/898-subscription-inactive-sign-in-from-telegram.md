@@ -53,3 +53,14 @@ One core build after 898-5, one template release with 898-6, then a server updat
   node already sees (a session start, a turn, a `-p` worker) or on the person's press «Проверить».
 - The strings to recognise: `Not logged in` / `Please run /login` → none; `OAuth session expired` / `could not be refreshed` /
   `Failed to authenticate` → inactive. (Linux keeps `.credentials.json`; macOS a keychain — the same CLI words; to re-measure on fractera.ai.)
+
+## 898-2 DONE (2026-12-02, Telegram-silent build session)
+- `lib/agent-kit/claude-state.cjs`: `stateOf(root, id)` → ok · none · inactive · limit (+ until, at); record `data/node/claude-state/<login>.json`
+  (login `node` | `own-<id>`), the state only — never a word of the session. Sources: the pulse hook (a refused turn notes: rate_limit → limit
+  with the reset from `resetOf`; authentication_failed, oauth_org_not_allowed, billing_error, account_on_hold → inactive; else the words),
+  a good turn clears; the kit's bridge reads Claude's login words on the screen (`screen.loginOnScreen`) in `watchStart` (the reason told
+  to the main agent) and `onDeaf`; an own-only element with an empty folder → none by files.
+- The Pult's and the element Mini App's `TgAgent.claude` = { state, until, at } (state.ts).
+- Proofs: `scripts/claude-state.test.mjs` 10/10 (module, the REAL pulse hook in a copy, the screen with Ink moves; negatives: a fresh
+  node ok, a server error notes nothing, a working screen nothing) — in prebuild; live: every agent of this node reads ok, no record.
+- `-p` workers of the node (`task --work`) are interactive sessions with the same hooks — covered; the owner's catalog `-p` is not wired.

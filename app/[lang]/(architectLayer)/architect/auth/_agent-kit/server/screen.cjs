@@ -57,6 +57,18 @@ function questionLine(stream) {
   return (m ? m[1] : tail.slice(-160)).trim()
 }
 
+/**
+ * 898-2: Claude Code's own words about the account on the screen's tail — «Not logged in · Please run /login», its «Select login method»
+ * (none), «OAuth session expired … could not be refreshed», «Failed to authenticate» (inactive). The words of Claude Code 2.1.334, measured
+ * in a scratch home (898-1). Null — the screen says nothing of the account.
+ */
+function loginOnScreen(stream) {
+  const tail = plainScreen(String(stream).slice(-3000))
+  if (/OAuth session expired|could not be refreshed|Failed to authenticate/i.test(tail)) return 'inactive'
+  if (/Not logged in|Please run \/login|Select login method/i.test(tail)) return 'none'
+  return null
+}
+
 /** How much the session has printed — `seen` keeps moving after the 256 KB buffer is full (728). */
 const seenOf = (s) => (typeof s.seen === 'number' ? s.seen : String(s.buffer).length)
 
@@ -75,4 +87,4 @@ function liveStream(s, trusted) {
   return after <= 0 ? '' : buffer.slice(-Math.min(after, buffer.length))
 }
 
-module.exports = { plainScreen, trustOnScreen, promptOnScreen, questionOnScreen, turnOnScreen, questionLine, liveStream, seenOf }
+module.exports = { plainScreen, trustOnScreen, promptOnScreen, questionOnScreen, turnOnScreen, questionLine, loginOnScreen, liveStream, seenOf }
