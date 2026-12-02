@@ -10,7 +10,13 @@
 - `KeyboardButton.request_managed_bot` (`KeyboardButtonRequestManagedBot`: `request_id`, `suggested_name`, `suggested_username` — ends with
   «bot»): «pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots
   that enabled management of other bots in the @BotFather Mini App or using the parameter can_manage_bots of the method setMySettings.
-  Available in private chats only.» Reply keyboard only — no inline form; a `t.me/BotFather` link carries only /start, never /newbot.
+  Available in private chats only.»
+- ✗ CORRECTED 2026-12-02 17:10 (my 16:50 line said «reply keyboard only, no link» — wrong): core.telegram.org/bots/features#managed-bots
+  «send users a link in this format: https://t.me/newbot/{manager_bot_username}/{new_username}?name={new_name} … When the user opens the
+  link, they will see a window to finish creating their bot, where the bot's @username and display name are pre-filled, but editable»;
+  the changelog of Bot API 9.6 (2026-04-03) lists that link. So the bot comes from ONE link on any page — no /start, no keyboard. A
+  non-Premium creator is expected: the doc's username rule names what changes «if the user creating the bot has a Telegram Premium
+  subscription». Step 798's plan (2026-11-18) had the link right; this intake forgot it.
 - `setMySettings(can_manage_bots: true)` — the node turns it on itself with the manager's token.
 - Update `managed_bot` (`ManagedBotUpdated`: `user` — who created it, `bot`) and the message field `managed_bot_created`;
   `getManagedBotToken(user_id)` → the token; `replaceManagedBotToken` — a new token.

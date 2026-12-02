@@ -8,9 +8,14 @@ history of this file is git (`git log -p -- development-docs/development-steps/c
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
 **Active:** step 894 «an admin's landing: an invitation (link + QR) → self sign-up as the element's admin → a bot in one press» —
-intake `new-steps/894-a-bot-in-one-press-managed-bots.md` (Roma 2912–2924 verbatim, the managed-bots research). NEXT: the PLAN + mockups at
-effort MAX, shown to Roma before any code. 893 (+882) CLOSED (`completed-steps/893.md`). Recorded, not planned: 882's purchase screens in
-Telegram, the load rule's «Усыпить» card, 883–889, 880. Roma's purchase test (881) waits until after this.
+intake `new-steps/894-a-bot-in-one-press-managed-bots.md` (Roma 2912–2924 verbatim), PLAN `new-steps/894-plan-an-invitation-qr-a-landing-
+and-a-bot-in-one-press.md` (17:20, 5 substeps, build A after 894-1), mockups `logs/894-mock/{1-invite-window,2-landing-welcome,3-landing-
+admin,4-landing-bot-ready,5-landing-used,6-bot-one-press}.png` (generator: the session scratchpad, not kept). **WAITS Roma's «да».**
+Roma 2930 (17:17, verbatim): «Ты мне самое главное скажи наша стратегия может существовать в таком виде или нет. Если нету зайчик ли что
+можно сделать, но пришли мне этот ответ только после того как закончишь план» → answered with the plan: YES (the t.me/newbot link).
+✗ Corrected: the intake's 16:50 line «reply keyboard only, no link» was wrong — the link exists (features#managed-bots, Bot API 9.6).
+893 (+882) CLOSED (`completed-steps/893.md`). Recorded, not planned: 882's purchase screens in Telegram, the load rule's «Усыпить» card,
+883–889, 880, 895 (an element's language chosen at birth — Roma 2924). Roma's purchase test (881) waits until after this.
 
 ## Letter to my next session (2026-12-02 ~17:10, written at effort max with a 61 % window)
 
@@ -43,7 +48,9 @@ question «на каком языке приложение?» (English always + 
 (Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
 (skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
 
-**NEXT ACTION (effort max):** write `new-steps/894-plan-…md`: his shape hop by hop → what exists (element admin role
+**NEXT ACTION (17:25):** the plan is written and sent with the mockups — wait Roma's «да» (verbatim into the plan's §6), then 894-1 (the
+factory, `lib/node/bot-factory.cjs`) → warn him → build A with 893-10 inside. The paragraph below is the brief the plan was written from.
+**The brief (done):** his shape hop by hop → what exists (element admin role
 `lib/web4-items/element-admin-role.cjs`, `lib/node/element-admin-ask.cjs`, `lib/auth/element-admin.ts`, sign-in element; Google provider
 ready, keys needed — skill `use-auth-providers`; 893-10 bot card; the Pult's cards/windows `page-window.cjs`) → new: (1) LIVE EXPERIMENT
 FIRST — a test manager bot (`setMySettings can_manage_bots`), `request_managed_bot` from a second Telegram account: does a non-Premium
