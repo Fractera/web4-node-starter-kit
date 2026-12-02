@@ -32,7 +32,11 @@ release v0.3.259 / v0.1.96 is due, by a `--run` card); personal memory keeps onl
 possible (owner = who pressed; the node gets the token; access restricted by Telegram); our obstacle — the main bot is read by the
 Claude Code plugin → a per-server «Фабрика ботов» read only by the node. Asked Roma (2921) «Ставим опыт?» (≈15 min, a test manager bot
 + a press from another account). The 893-10 core build still waits his «собирай» (prebuild `logs/893d-prebuild.log` RC=0).
-**NEXT ACTION:** his answer → (a) «собирай» → `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
+**Roma 2922 (16:54):** the ideal admin landing — invitation link + QR → self sign-up as the element's admin → «Получить Telegram-бота»
+in one press (verbatim in `new-steps/894-…md`). Said back hop by hop in 2923, proposed: plan + mockups at effort MAX in a fresh session
+before code; substep 1 = the live factory experiment; the 893-10 build rides with 894. Waiting his «так».
+**NEXT ACTION:** on his yes → `npm run session -- model opus --effort max --continue` (or clear + continue) → plan 894 with mockups
+(QR card, the invitation page, the bot button) → show him → code. Else (a) «собирай» → `serve:rebuild:detached` → after it: `node -e` askElementBot(ROOT,'dqtfc',{name:'Рома 2'})
 (or via a tiny script) to put the bot card for «Рома 2» → he sets the bot up inside the card → the card closes itself → a reminder from
 dqtfc → push from ITS bot with «📲 Открыть» → `?open=notice:` in its /tg. Then his purchase test (881).
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard

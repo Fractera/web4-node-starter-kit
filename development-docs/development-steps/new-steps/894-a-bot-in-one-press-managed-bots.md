@@ -27,3 +27,17 @@ element's bot card closes (`check: bot:<id>`, 893-10).
 ## Unknown until a live test (≈15 min)
 The creation dialog for a non-Premium account; whether the per-user bot limit applies; whether ownership can move later
 (`ManagedBotUpdated` mentions «owner update»). Test: one test manager bot + one press from another Telegram account. Waits Roma's yes.
+
+## Roma 2922 (16:54, verbatim) — the whole shape: an admin's landing
+«я прошу тебя создать нового пользователя – новый элемент например Роматри например ты создаёшь такой элемент и главное что мы должны
+сделать это возможность пользователя стать администратором. Мне нужно очень лёгкий кейс например ты генерирует одноразовую ссылку
+человека который переходит по этой ссылке или по QR-коду (лучше сгенерировать и то и другое) например сканируй телефоном этот QR-код
+открывается решение в котором она авторизуется ему предлагается ввести логин и пароль, теперь он администратор этого элемента и записан у
+тебя и зафиксирован. Сразу после этого он выполняет 10 получить Telegram бот нажимают одну кнопку и у него в телефоне появляются Telegram
+бот. Мы можем спроектировать такой проект это будет действительно идеальная посадка пользователя?»
+Said back (2923): 1 «создай Рома 3» → 2 a one-time admin invitation — a link AND a QR → 3 the page of the element: login + password → the
+element's admin, recorded, the invitation burns → 4 on the same page «Получить Telegram-бота» → one press + Telegram's confirmation → the
+bot on their phone, they own it, only they and the architect inside. Exists: the admin role, the node's sign-in, the admin window
+(filled by the architect today), the bot card with its check (893-10, not built). New: the one-time invitation (link + QR), the page where
+a person makes THEMSELF the admin, the «Фабрика ботов». Needs an internet address (the own domain). Proposed: plan + mockups at effort
+max in a fresh session, before code; the factory experiment as substep 1 (fail fast); the 893-10 build rides with it.
