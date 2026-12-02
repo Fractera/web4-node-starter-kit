@@ -18,12 +18,14 @@ pinned; dqtfc took v0.3.257 (4307fe2), deployed; live proofs passed (guard refus
 the false refusal of an agent explaining its own open window fixed (`waitingOf`, live from source). Summary `completed-steps/892.md`.
 Roma meanwhile asked about Mini Apps (2836–2844): answered — a custom element's `/tg` is its own code, only `_data/menu.json`'s format
 ties it to the panel; data never conflicts, code conflicts only on the same lines, resolved by the element's agent.
-**NEXT ACTION — 893:** Roma wants it now (2842: «вернусь и вставлю [ключ] когда ты обновишь Design … карточки … с боковой прокруткой»).
-Found (12:22): three places — core Пульт `lib/node/tg-app/page.cjs` (plain HTML/JS, render() «Ждёт вас · N», `.ask` cards), native
-`lib/node/tg-app/element-page.cjs` (check if it shows asks), custom/root `/tg/_components/tg-home-agent.client.tsx` («Ждёт вас» Group,
-`asks` from the branch door). parts_find: nothing ready. Layout proposed to Roma 2848 (header «Ждёт подтверждения · N», one row,
-scroll-snap, ~85% width so the next peeks, one card full width, none — the calm line, everywhere) — WAIT his yes, then the plan file.
-Load interface-design, use-primitives, use-shadcn before any .tsx.
+**893 progress (12:30):** plan `new-steps/893-plan-waiting-cards-sideways.md`. 893-1 DONE c0dedeaf (Pult row; test 22 passed; the page
+rendered in Chrome at 390 px: 3 cards [14,308],[330,308] — the next peeks 60 px, a 200 px swipe snaps to 316; 1 card full width 362, no
+row; 0 → «Ждёт вас» + calm; screenshot `logs/893-pult-row.png`, sent to Roma 2851). 893-2 code in the custom workshop
+(`tg-home-agent.client.tsx` + `tg-agent.i18n.ts` asksCount; tsc clean) — its prebuild → `logs/893-custom-prebuild.log`, then commit.
+Roma 2852 «Всё давай в работу» = yes to the build. Core prebuild → `logs/893-prebuild.log`; RC=0 → `serve:rebuild:detached`.
+**NEXT ACTION — after the rebuild:** window for `bash logs/893-templates.sh` (custom v0.3.258 only; written, `--check` after the workshop
+commit) → `template offer custom dqtfc` → its merge → `taken` → deploy → eyes on dqtfc /tg with ≥ 2 asks (its ca4f8d25 + one more) →
+completed-steps/893.md → summary to Roma.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
