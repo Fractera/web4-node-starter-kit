@@ -42,3 +42,14 @@ natives and node-account agents ride the node's account (one card for it), own-a
 
 One core build after 898-5, one template release with 898-6, then a server update. Price: ~1–2 sessions of Opus; no new resident process
 (the runner lives only while a sign-in waits, ≤ 10 min).
+
+## 898-1 MEASURED (2026-12-02 23:15, Claude Code 2.1.334, macOS, scratch CLAUDE_CONFIG_DIR — no real account touched)
+| home | `claude auth status --json` | `claude -p … --output-format json` → `result` (is_error true, terminal_reason api_error, cost 0) |
+|---|---|---|
+| empty (never signed in / signed out) | `loggedIn: false`, authMethod none, **RC 1** | «Not logged in · Please run /login» |
+| a credentials file with a dead token (expired, revoked) | **`loggedIn: true`**, authMethod claude.ai, email null, RC 0 | «Failed to authenticate: OAuth session expired and could not be refreshed» |
+- ✗ `auth status` cannot see an INACTIVE account — it reads the file, not the server. Only a real call (or a session's own screen) says
+  it. A failed call costs nothing; a live check of a good account costs one tiny call — so: no polling, the check runs on a failure the
+  node already sees (a session start, a turn, a `-p` worker) or on the person's press «Проверить».
+- The strings to recognise: `Not logged in` / `Please run /login` → none; `OAuth session expired` / `could not be refreshed` /
+  `Failed to authenticate` → inactive. (Linux keeps `.credentials.json`; macOS a keychain — the same CLI words; to re-measure on fractera.ai.)
