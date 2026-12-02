@@ -7,8 +7,8 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step 893 «the waiting cards of every Mini App scroll sideways with their count» — intake
-`new-steps/893-waiting-cards-scroll-sideways-with-a-count.md` (Roma 2827 verbatim); plan next. 892 CLOSED — `completed-steps/892.md`.
+**Active:** step 893 (+882) «a card is a window; two carousels; «Выполнить» from the phone» — FINAL plan
+`new-steps/893-plan-waiting-cards-sideways.md` (approved, Roma 2874); intakes 893 (2827) and 882 (2548). 892 CLOSED — `completed-steps/892.md`.
 Recorded, not planned: 882–889, 880; the diary lives in the core — Roma 2764 «Дневник в работу не берём».
 
 ## Letter to my next session (2026-12-02 ~12:00, written at effort high after a 60 % window)
@@ -69,7 +69,11 @@ Proposed (893-9, if he says yes): «Выполнить» in the command card's w
 (Telegram signature + a one-time token, like the key form), output live in the window, the card's check closes it; only the main agent's
 cards; only `bash logs/<file>.sh` with its content shown and its sha256 fixed at the card's birth (changed → refused); no sudo, nothing
 interactive; never pressed by an agent. Not a bypass of the classifier: the same human decision, moved from the keyboard to the phone.
-**NEXT ACTION:** his answer to «план + Выполнить?» → 893-2 …
+**Roma 2874 (12:57): the plan APPROVED, in work today** — the FINAL plan is `new-steps/893-plan-waiting-cards-sideways.md` (9 substeps,
+893-1 done; «Выполнить» is 893-4; his purchase test (881) comes right after this stage — keep the market card working). He re-asked about
+push (missed my 2871) — answered again in plain words.
+**NEXT ACTION:** 893-2 (the notices store) → 893-3 → … in the plan's order, effort high for code; the state after each substep; ONE core
+build after 893-8 (warn Roma before going dark); then 893-9.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
