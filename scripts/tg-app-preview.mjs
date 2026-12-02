@@ -14,6 +14,8 @@ const args = process.argv.slice(2)
 const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] ? args[i + 1] : fallback }
 const lang = opt('lang', 'ru') === 'en' ? 'en' : 'ru'
 const ctxArg = opt('context', '38')
+// 898-4: `--claude inactive|none` — the node's account refused: the crimson card; eyes' --click «Войти в Claude» opens its window
+const claudeArg = opt('claude', 'ok')
 const ru = lang === 'ru'
 
 const agent = (over = {}) => ({ mode: 'sleeping', model: 'opus', effort: 'high', ultracode: false, account: 'node', email: 'owner@example.com', bot: null, ...over })
@@ -23,7 +25,7 @@ const state = {
   context: percent === null ? null : { used: percent * 10_000, window: 1_000_000, percent, model: 'claude-opus-5-5', at: now },
   builds: { running: false, current: null, queue: [], done: [] },
   asks: [],
-  main: { ...agent({ mode: 'waiting', effort: 'max' }), channel: { bot: true, state: 'hears', why: null, since: now }, autostart: true },
+  main: { ...agent({ mode: 'waiting', effort: 'max' }), claude: { state: ['none', 'inactive'].includes(claudeArg) ? claudeArg : 'ok', until: null, at: now }, channel: { bot: true, state: 'hears', why: null, since: now }, autostart: true },
   elements: [
     { build: null, serve: null, claude: 'node', subscription: null, id: 'root', name: ru ? 'Главный сайт' : 'Main site', native: false, required: false, on: true, offReason: null, live: false, step: ru ? 'Шаг 4 — страница тарифов (в работе)' : 'Step 4 — the pricing page (in progress)', turn: { event: 'turn-end', at: now, last: ru ? 'собрал раздел цен' : 'built the prices section' }, agent: agent({ bot: 'example_root_bot' }),
       description: ru ? 'Сайт проекта: главная страница, тарифы и вход для клиентов.' : 'The project site: home, pricing and sign-in for clients.', site: 'https://example.com', botLink: 'https://t.me/example_root_bot' },
@@ -40,7 +42,8 @@ const state = {
   limits: [{ who: 'node', account: 'owner@example.com', current: 'owner@example.com', stale: false, at: now, fiveHour: { used: 41, resetsAt: now }, sevenDay: { used: 63, resetsAt: now } }],
   at: now,
 }
-const stub = `<script>window.fetch=function(){return Promise.resolve({json:function(){return Promise.resolve({ok:true,state:${JSON.stringify(state).replace(/</g, '\\u003c')}})}})}</script>`
+const LINK = 'https://claude.ai/oauth/authorize?code=true&client_id=example&state=bench'
+const stub = `<script>window.fetch=function(u,o){var b={};try{b=JSON.parse(o&&o.body||'{}')}catch(e){}var r=b.action==='claude-login'?(b.do==='start'?{ok:true,link:'${LINK}'}:b.do==='code'?{ok:false,reason:'code-rejected'}:{ok:true}):{ok:true,state:${JSON.stringify(state).replace(/</g, '\\u003c')}};return Promise.resolve({json:function(){return Promise.resolve(r)}})}</script>`
 const html = page.html(lang).replace('<script>', `${stub}<script>`)
 const out = join(ROOT, 'logs', 'eyes', `tg-app-preview-${lang}.html`)
 mkdirSync(dirname(out), { recursive: true })

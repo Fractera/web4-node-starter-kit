@@ -32,8 +32,8 @@ at the core's start, root tab only in the full menu) — built here bf7eb54e, ey
 
 **898-2 DONE** (`lib/agent-kit/claude-state.cjs`, `TgAgent.claude`, test 10/10 — see the plan's 898-2 section).
 **898-3 DONE** (the kit's `login-runner.cjs`, `globalThis.__web4ClaudeLogin`; test 7/7 with a live wrong code).
-**NEXT ACTION:** 898-4 crimson card + screen (model: `page.cjs`
-outCard) → 898-5 bots' button → 898-6 template /tg → one build, release 1.3.11 (899 + 898) by Roma's run of a release script (pattern
+**898-4 DONE** (the card + screen `claude-signin.cjs`, door `claude-login-door.ts`; eyes `logs/eyes/898-*-s.png`).
+**NEXT ACTION:** 898-5 bots' button → 898-6 template /tg → one build, release 1.3.11 (899 + 898) by Roma's run of a release script (pattern
 `logs/894-release-1310.sh`; he runs it in the terminal with «!» — the Pult is blocked from Spain while LaLiga blocks Cloudflare IPs).
 **900 (Roma 3055, a BLOCKER of his server test, rides in 1.3.11 with 898+899):** BotFather opens with /newbot as a draft (`?text=%2Fnewbot`,
 core.telegram.org/api/links) — 900-1..3 done in code, 900-4 (the kit's panel bot page .tsx) with 898-4; intake `new-steps/900-botfather-opens-with-newbot.md`.

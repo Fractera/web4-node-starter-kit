@@ -76,3 +76,16 @@ One core build after 898-5, one template release with 898-6, then a server updat
   gives `globalThis.__web4ClaudeLogin(service, opts)` for the doors of 898-4/5.
 - Proofs: `scripts/claude-login.test.mjs` 7/7 — 6 with a fake terminal (in prebuild) + `--live`: the real CLI in a scratch home, Claude's
   own link, a wrong code refused (not in prebuild: it calls Anthropic). The real sign-in waits for Roma (898-7).
+
+## 898-4 DONE (2026-12-02)
+- `lib/node/tg-app/claude-signin.cjs` (words ru/en, CSS, script): `csCard` — crimson «Подписка неактивна» / «Нет подписки Claude» with
+  «Войти в Claude»; `csScreen` — 1 «Получить ссылку» → 2 «Открыть ссылку» (Telegram's web_app_open_link → the phone's browser) and
+  «Скопировать ссылку» → 3 the code → «Войти»; errors in words; «Если причина в оплате» fold (billing link); the provider rule line.
+- The Pult: the card replaces the fuel card when `main.claude` is none/inactive; its window kind `claude` (Back closes, closes itself
+  when the state reads ok); the old 833-2 «open it on a computer» card of an own-only element became a sign-in card from the phone, and
+  an own-account element whose sign-in Claude refused gets the same card. A native's Mini App: the card in place of the fuel card,
+  the screen in place.
+- Doors: `lib/node/tg-app/claude-login-door.ts` — every agent on the node's account signs in as `build`, an own account as itself; unknown
+  elements refused; route `claude-login` in the Pult's door and the element door.
+- Proofs: bench `npm run tg-app:preview -- --claude inactive` + eyes at 390 px — `logs/eyes/898-card-s.png`, `898-window-s.png`,
+  `898-link-s.png`, no console errors; `claude-login.test.mjs` part «898-4» (both pages × both languages parse and carry it); tsc clean.

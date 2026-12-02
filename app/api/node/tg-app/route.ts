@@ -20,6 +20,7 @@ import botFactory from "@/lib/node/bot-factory.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
+import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
 // 23:13 — «Хорошо продолжай работать до конца». Кнопка меню бота главного агента (771-3) открывает GET — страницу; страница зовёт POST
@@ -192,6 +193,14 @@ export async function POST(req: NextRequest) {
   if (action === "factory") {
     const b = body as { do?: unknown; token?: unknown } | null
     const out = await factoryAction(ROOT, b?.do, b?.token, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  // 898-4: «Подписка неактивна» → the sign-in to Claude from the phone (start · code · cancel · state); the main agent's card signs in the
+  // node's own account (`build`), an element's — its own when it has one (`claude-login-door.ts`)
+  if (action === "claude-login") {
+    const b = body as { id?: unknown; do?: unknown; code?: unknown } | null
+    const who = typeof b?.id === "string" ? b.id : "build"
+    const out = await claudeLoginAction(ROOT, who, b?.do, b?.code)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   if (action === "bot") {

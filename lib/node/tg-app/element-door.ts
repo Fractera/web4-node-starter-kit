@@ -11,6 +11,7 @@ import webapp from "@/lib/node/telegram-webapp.cjs"
 import elementPage from "@/lib/node/tg-app/element-page.cjs"
 import choice from "@/lib/node/tg-app/model-choice.cjs"
 import { elementAppOf } from "@/lib/node/tg-app/state"
+import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 
 type Lang = "en" | "ru"
 type Out = { ok: true; status?: never; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -24,7 +25,7 @@ export function elementHtml(id: string, lang: Lang): string | null {
   return elementAppOf(id, lang) ? elementPage.html(lang, id) : null
 }
 
-export async function elementAction(root: string, id: string, lang: Lang, body: { initData?: unknown; action?: unknown; model?: unknown; effort?: unknown } | null): Promise<Out> {
+export async function elementAction(root: string, id: string, lang: Lang, body: { initData?: unknown; action?: unknown; model?: unknown; effort?: unknown; do?: unknown; code?: unknown } | null): Promise<Out> {
   const bot = asksTg.bot(root, id) as { token: string; chats: string[] } | null
   if (!bot) return { ok: false, reason: "no-bot", status: 409 }
   const signed = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: DAY_S }) as { ok: boolean; user?: string; reason?: string }
@@ -62,5 +63,7 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
     if (!out.ok) return { ok: false, reason: String(out.reason ?? "refused"), status: out.reason === "no-session" ? 409 : 400 }
     return { ok: true, model: picked.model, effort: picked.effort }
   }
+  // 898-4: «Подписка неактивна» in this element's own Mini App — the sign-in of the account its agent runs on (a native rides the node's)
+  if (body?.action === "claude-login") return claudeLoginAction(root, id, body.do, body.code)
   return { ok: false, reason: "unknown-action", status: 400 }
 }

@@ -104,6 +104,19 @@ await t('no link from the CLI → no-link and the shell is closed; the 10-minute
   assert.match(capped.lines.join('\n'), /10 minutes/)
 })
 
+await t('898-4: the Pult and a native\'s Mini App carry the crimson card and the screen, in both languages; their scripts parse', async () => {
+  const pult = require(join(ROOT, 'lib', 'node', 'tg-app', 'page.cjs'))
+  const elementPage = require(join(ROOT, 'lib', 'node', 'tg-app', 'element-page.cjs'))
+  for (const lang of ['ru', 'en']) {
+    for (const h of [pult.html(lang), elementPage.html(lang, 'market')]) {
+      const js = /<script>([\s\S]*)<\/script>/.exec(h)[1]
+      new Function(js) // eslint-disable-line no-new-func
+      assert.match(js, /function csCard\(/); assert.match(js, /action:'claude-login',id:id,do:'start'/); assert.match(h, /\.cs-card\{/)
+      assert.match(js, lang === 'ru' ? /Подписка неактивна/ : /Subscription inactive/)
+    }
+  }
+})
+
 if (process.argv.includes('--live')) {
   const pty = require(join(ROOT, 'node_modules', 'node-pty'))
   const home = mkdtempSync(join(tmpdir(), 'claude-login-live-'))
