@@ -32,6 +32,12 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   it shows «Проверяю…» and wakes you with `⟦node · person-done · …⟧` and the card's id. Check by effect (the page, the record, the door,
   the tag), then `npm run ask-person -- done <id>` (the card disappears) or `npm run ask-person -- again <id> "<what is wrong, their
   language>"` (the card shows it and waits). Never `done` on their word alone.
+- **A card holds the act, never points to it** (the owner, 2026-12-02, Telegram 2902: «Третий день подряд тебе говорю … у меня должно
+  быть интерфейс для того чтобы я все настроил … где это»): before `ask-person` ask «can they finish the act inside this window?». The
+  act has a screen in the node → the kind that embeds it: a key `--secret`, an element's bot `--check bot:<id>` (the window IS the bot's
+  setup — BotFather's steps, the token field; it closes when the bot has admitted them), a command `--run`, the autostart `--action`, a
+  sign-in `--signin`. No kind fits → build that kind first. Never a card of words «go to …, press …» with «Я выполнил» — it is a dead
+  end on the phone. A newborn custom element puts two such cards itself: its admin and its bot (step 893-10).
 - **Let the node check what it can**: a template release → `--check tag:<custom|native>:<vX.Y.Z>` (the card closes by itself when the
   tag is on GitHub); an element's Claude sign-in → `--check claude:<id>`. A key, an admin, the autostart, a payment close by their own
   success already.
