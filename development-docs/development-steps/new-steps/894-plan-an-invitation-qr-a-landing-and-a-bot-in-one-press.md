@@ -125,6 +125,14 @@ inside A). Releases custom v0.3.259 / native v0.1.96 (893-10's `ask-core` rule) 
 - `before-a-build` weighed; his «Обновить сборку ядра» after my «Проверить снова»; the server's factory bot (his one act, its card);
   a pre-created element → QR from his phone → a friend's phone → admin → bot; the friend's time measured (goal: under a minute).
 
+- Roma 3016 (22:14, verbatim): «мне нужна абсолютно гарантия что пользователь который ставит новый сервер сможем настроить эту фабрику
+  себе. Об этом должны при необходимости рассказывать стартовый водный инструкции … нужно ли вносить изменения в навыки инструкции или что-
+  то ещё» → my answer 3017: the road is found at the point of need (the bot card → the factory card); no wall obstacle seen in code; the
+  guarantee is this rehearsal. Added here: (a) the skill `dedicated-server` and the server's welcome name the factory in one line;
+  (b) the launch's bot step offers the factory too (the server's main bot cannot be the factory — the plugin drops `managed_bot`).
+- Release: `logs/894-release-1310.sh` (--check OK 22:20, core 406fdb2c); the classifier refused MY run — Roma's card 6b3444ff «Выполнить»
+  (Pult blocked by the domain block) or his explicit word.
+
 ## 6. Approval
 Roma 2938 (2026-12-02 17:25, Telegram, verbatim, to the plan + mockups 2931–2937 and «Даёшь «да» плану и сборке А сегодня?»):
 «В работу немедленно жду с нетерпением». Status: APPROVED — 894-1 in work.
