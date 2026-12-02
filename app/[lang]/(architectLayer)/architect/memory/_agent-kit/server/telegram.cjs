@@ -840,8 +840,11 @@ function sectionPaths(service) {
 }
 
 /** 832-4: why an agent did not turn on, in the person's words; `no-account` names the page where its own Claude account is signed in. */
+// 894-3: an element a person took by its invitation (`data/node/invites.json`, read as a file — a computed require does not build here,
+// ✗ 552-6) is talked to by that person, who has no main bot to write to — its words never send them there.
+const takenByInvite = (service) => readJson(path.join(/* turbopackIgnore: true */ ROOT, 'data', 'node', 'invites.json'), {})?.elements?.[String(service).split('--')[0]]?.state === 'taken'
 function failedWords(t, a, reason, service, via) {
-  if (reason === 'no-account') return (t.noAccount ?? ASK.en.noAccount)(a, `${coreOrigin()}/${personLang(via || service)}${sectionPaths(service).subscription}`)
+  if (reason === 'no-account') return ((takenByInvite(service) ? t.noAccountAdmin ?? ASK.en.noAccountAdmin : null) ?? t.noAccount ?? ASK.en.noAccount)(a, `${coreOrigin()}/${personLang(via || service)}${sectionPaths(service).subscription}`)
   return t.failed(a, String(reason ?? 'unknown'))
 }
 
@@ -899,6 +902,7 @@ const ASK = {
       `\nIf this happens often, the node is cramped on this computer: ask the main agent which computer or VPS to move to.`,
     failed: (a, r) => `Agent ${a} did not turn on: ${r}. Press «Turn on» again.`,
     noAccount: (a, link) => `On the server agent ${a} works only on its own Claude account — it has none yet. Sign in to Claude on the element's page «Claude Code subscription»: ${link}\nThen press «Turn on». Until then, write to me in the main bot — I will do it myself.`,
+    noAccountAdmin: (a, link) => `Agent ${a} works on your own Claude subscription — connect it once on the element's page «Claude Code subscription»: ${link}\nThen write to me here again.`,
     declineText: (a) => `The owner of ${a} chose not to turn its agent on now.`,
     toast: 'Turning on…',
     moved: '↓ More questions came — the updated question is below.',
@@ -961,6 +965,7 @@ const ASK = {
     failed: (a, r) => `Агент ${a} не включился: ${r}. Нажмите «Включить» ещё раз.`,
     // 832-4 (the owner, Telegram 625: «Агент marina не включился: no-account. Нажмите «Включить» ещё раз» — the press can never help)
     noAccount: (a, link) => `Агент ${a} на сервере работает только на своём аккаунте Claude — его ещё нет. Войдите в Claude на странице элемента «Подписка Claude Code»: ${link}\nПосле входа нажмите «Включить». А пока всё, что нужно, пишите мне в главный бот — сделаю сам.`,
+    noAccountAdmin: (a, link) => `Агент ${a} работает на вашей подписке Claude — подключите её один раз на странице элемента «Подписка Claude Code»: ${link}\nПотом снова напишите мне здесь.`,
     declineText: (a) => `Хозяин ${a} не стал сейчас включать его агента.`,
     toast: 'Включаю…',
     moved: '↓ Пришли ещё вопросы — обновлённый вопрос ниже.',

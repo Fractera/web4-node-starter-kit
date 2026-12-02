@@ -46,13 +46,14 @@ One person who can drive the node is enough; everyone else only talks.
 - **A free element.** In an element's admin card the architect presses «Отложить активацию»: the element is FREE — at the bottom of
   «Ваши» in the Pult with the badge «свободен»; a tap opens its ONE invitation: the QR, «Поделиться», «Для печати» (a sheet for a
   brochure), «Выпустить новую» (the old link and printed QR die). One element — one QR — one admin; it burns on first use.
-- **The architect asks** «привяжи любой свободный элемент к новому человеку» → `npm run invite -- --any` (one message, up to three
-  buttons «Активировать «…»», random free ones); he names one («дай Редиску») → `npm run invite -- <id>` (one button). Not free and he
-  says to defer it → `npm run invite -- <id> --free`. `npm run invite -- --list` — who is free. Then one line: the buttons are in the chat.
-- **The person** scans → the core's page `/join` → signs in on the node's own sign-in form (Google when the node has its keys, or a login
-  and a password) → the element's admin role → «Получить Telegram-бота»: the node's bot factory makes the bot by Telegram's own window;
-  the person owns it, the architect is inside too (`npm run bot-factory -- state | card | check <id>`). Then the bot leads them to their
-  own Claude subscription on the element's page. Works only on the node's own domain (a server for a café: no tunnel, no home computer).
+- **The architect's means.** Any free element for a new person: `npm run invite -- --any` (one message, up to three buttons
+  «Активировать «…»», random free ones); a named one: `npm run invite -- <id>` (one button); an element not free yet that he wants to
+  defer: `npm run invite -- <id> --free`; who is free: `npm run invite -- --list`. Then one line: the buttons are in the chat.
+- **The person's road.** A scan opens the core's page `/join`; they sign in on the node's own sign-in form (Google when the node has its
+  keys, or a login and a password) and get the element's admin role; «Получить Telegram-бота» lets the node's bot factory make the bot by
+  Telegram's own window — the person owns it, the architect is inside too (`npm run bot-factory -- state | card | check <id>`). Then the
+  bot leads them to their own Claude subscription on the element's page. Works only on the node's own domain (a server for a café: no
+  tunnel, no home computer).
 
 ## Laws
 - Personal data of the people never goes into git; an order leaves a summary without it (`order:save`).

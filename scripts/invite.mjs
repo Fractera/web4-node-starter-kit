@@ -46,7 +46,7 @@ async function send(ids) {
   let sent = 0
   for (const chat of b.chats) {
     try {
-      const r = await fetch(`https://api.telegram.org/bot${b.token}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text, reply_markup: { inline_keyboard: rows } }), signal: AbortSignal.timeout(15_000) })
+      const r = await fetch(`https://api.telegram.org/bot${b.token}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text, reply_markup: { inline_keyboard: rows } }), signal: AbortSignal.timeout(15_000) }) // 639: остаётся
       if ((await r.json()).ok) sent++
     } catch { /* the next chat */ }
   }
