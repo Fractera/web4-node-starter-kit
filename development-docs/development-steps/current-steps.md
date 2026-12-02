@@ -49,13 +49,13 @@ question «на каком языке приложение?» (English always + 
 (Fractera translates the template's texts once per release, clone-first) + the element's agent translates what it builds later
 (skill `translate-pending`, a separate pass, Roma's 2026-09-20 decision). Not yet decided by Roma.
 
-**NEXT ACTION (17:40):** 894-1 code WRITTEN, not committed: `lib/node/bot-factory.cjs` (+ test 13/13), `lib/node/bot-factory-ask.cjs`,
-`lib/node/tg-app/factory-door.ts`, `scripts/bot-factory.mjs` (`npm run bot-factory -- state|card|pending`), edits in person-asks.cjs
-(`check factory`), person-secret-save.ts, tg-app route.ts (drain in `state`, action `factory`), bot-door.ts (`factoryLink`), state.ts,
-page-window.cjs (kind factory + ✗ FIX: a window is built once per card and shape — 893-10's bot window wiped the pasted token every 5 s),
-bot-setup.cjs (one press on top, hand road folded, the factory window), words.cjs, notice kind `bot` (notice.i18n.ts, notices.cjs).
-Narrow tsc RC=0; person-asks 30, notices 5, tg-app 23 green; bench screenshots `logs/894-mock/bench/*.png` seen. NOW: the whole prebuild
-(`logs/894-1-prebuild.log`) → commit → warn Roma → build A → `npm run bot-factory -- card` → his factory bot → «Рома 2» by one press.
+**NEXT ACTION (17:50):** 894-1 committed 8cb21416 (prebuild `logs/894-1-prebuild.log` RC=0; 893-10 85300d8f rides too). BUILD A STARTED
+detached (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). When I come back: `npm run serve:status` → `npm run bot-factory --
+card` (the factory card → Roma: BotFather /newbot, paste the token → the node switches management on, the card closes) → the bot card of
+«Рома 2»: `node -e "require('./lib/node/element-admin-ask.cjs').askElementBot(process.cwd(),'dqtfc',{name:'Рома 2'}).then(console.log)"`
+→ he presses «Создать бота» → proofs: `npm run bot-factory -- state` (ready) and `npm run bot-factory -- check dqtfc` (getMe · managed ·
+restricted · admitted, architect yes); eye — his screenshot / the bot greets him; negative live — paste the MAIN bot's token into the
+factory card → «токен бота, который уже работает в узле», `data/node/bot-factory.json` absent. Then 894-2.
 Defect seen, not mine: the Pult's errors merge lets the bot words override 'bad-format' — a wrong OpenAI key in the Pult would read «Токена в
 тексте нет» (bot-setup ERRORS over words.cjs errors).
 **The brief (done):** his shape hop by hop → what exists (element admin role
