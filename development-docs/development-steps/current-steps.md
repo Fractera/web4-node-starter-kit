@@ -19,51 +19,35 @@ Roma 2930 (17:17, verbatim): «Ты мне самое главное скажи 
 883–889, 880, 895 (an element's language chosen at birth — Roma 2924), 897 (pictures cost tokens: look once, small — PLAN written,
 waits for Roma's «да», `new-steps/897-plan-pictures-cost-tokens-look-once-small.md`). Roma's purchase test (881) waits until after this.
 
-## Letter to my next session (2026-12-02 ~21:45, written at a 56 % window — Roma 2982: tokens burn 5–10× because my window was huge)
+## Letter to my next session (2026-12-02 23:18, written at a 38 % window — my own rule from 897: reset at a step boundary past ~40 %)
 
-**Where it stands:** step 894 (plan `new-steps/894-plan-an-invitation-qr-a-landing-and-a-bot-in-one-press.md`, Roma's «да» 2938 and
-2966 in its §6–7). **894-1 LIVE** (build A, core 6bc81b59): the factory @throughsongs_factory_bot (`data/node/bot-factory.json`, Roma
-made it 17:54); «Рома 2» (dqtfc) got @roma_2_b634_bot by ONE press, agent answers, menu button set. Later fixes on top (NOT built):
-4950baf7 (the node waits for a made bot itself ≤10 min — the Mini App closes when Telegram's window opens), 23c13955 (the factory
-window's «Что это и зачем?», Roma 2951).
-**894-2..4 CODE DONE, NOT BUILT** (commits 33e5ef7e … the @api-name fix after 0fb77cd1): «Отложить активацию» in the admin card (Pult
-`page.cjs` adminAsk + panel `person-ask-admin.client.tsx`; core `person-secret-save.ts` defer → `lib/node/invites.cjs` free, the bot card
-dropped); the Pult: badge «свободен» at the bottom of «Ваши», tap → `lib/node/tg-app/invite-window.cjs` (QR by `uqr` drawn by the DOM,
-«Поделиться в Telegram», «Для печати» SVG sheet, «Выпустить новую» behind Telegram's popup, language EN/RU, the node-subscription trial
-switch — Roma 2978), door `invite-door.ts`; the landing `/join#<code>` → proxy rewrite (`proxy/common.ts` beforeDoors) → `app/api/
-node/join/route.ts` (`lib/node/join/page.cjs` + `door.ts`: welcome → the sign-in element's /register|/login → back `?signed-in=1` →
-auto take → grantElementAdmin → «Администратор» stamp → «Получить Telegram-бота» = the factory link, the page polls `botState`);
-notice kinds `bot`, `admin`; `npm run invite -- --list | --any | <id> [--free]` (≤3 web_app buttons «Активировать «…»» in the chat);
-skill `integrator` has the road; the invited admin's no-subscription words in the agent kit's telegram.cjs. Tests green (invites 5,
-bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches `logs/894-mock/bench/*.png` looked at.
-**The prebuild GREEN** (22:20, dfd1260f). Roma 2989 (22:46, verbatim): «Да пожалуйста сделай сразу выбор языка. Для выбора языка
-используется диапазон тех возможных языков которые на этот момент подключены к ядру … если только английский то выбор показывать не
-нужно … Переключатель в виде switch … на мобильной версии не очень удобно? Лучше бы какой-то кнопочкой поделиться подпиской … дизайн на
-тебе» → DONE: the door passes SUPPORTED_LANGUAGES (`langs`), 1 → no row, 2 → segment, 3+ → select, autonyms; the switch → a wide button
-«Поделиться подпиской узла» / «✓ … поделена · отменить». Benches `logs/894-mock/bench/8-invite-langs-{1,2,3}.png` sent. ✗ Gap: the /join
-landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild GREEN 23:05 (RC=0) → build B LIVE: core 0e5144b7, builtAt 21:54Z; served Pult has the language list and the share button, /join 200 locally. Domain
-still times out from here (Spain block). Next: Roma's live run from his phone (no free element yet — create «Редиска» on his word).
-then build B at once (his «Да» is the yes).
-**NEXT ACTION (23:10):** 1.3.10 released (2fc623bb) and LIVE on fractera.ai (b4338de7, built 22:48) — asked Roma (3047): the factory
-card there by itself? a walled bot's «привет» after? 899 (four actions, the panel's factory window, start cards, root tab only in the full
-menu) DONE + built here bf7eb54e: eyes `logs/899-home-tall-s.png` (four actions, compact menu without root), the factory click → toast
-«уже сделана» (factory ready here); start cards: none here (all done). Not live-proven: the panel's factory token window (no node without a
-factory here). Asked: release 899 as 1.3.11 now or with 898. NEXT: 898-1 (measure Claude's words for none / signed-out / expired in a
-scratch CLAUDE_CONFIG_DIR), then 898-2..7 (plan in `new-steps/898-…`). Rediska/QR rehearsal (894-5) on fractera.ai still waits.
-**Roma's words this session (verbatim):** 2938 «В работу немедленно жду с нетерпением»; 2951 «опиши … в диалоговом окне … добавь туда
-кнопку что это такое зачем нужно»; 2959 (blocked domain → step 896 intake, he said 2961 «пропускаю … возвращаемся к тестированию»);
-2964 «никто мне не предложил ввести логин и пароль … мне никто не отвечал» (the admin of dqtfc was set 2026-12-01 23:51; the bot waited
-for a drain); 2966 (free elements, deferred activation, ≤3 buttons — in the plan §7); 2978 «должен быть ещё выбор языка … и должен быть
-ещё переключатель использовать подписку узла. Не надо меня предупреждать … промежуточный пробный этап» (done; I said the provider rule in
-ONE line, the switch is OFF by default; on a server it needs the wall 811 — not built); 2979 «увидеть я смогу только если мы обновим сервер
-… большую часть можно пройти здесь?»; 2982 «расход токена … в пять или 10 раз больше чем вчера» → answered: my 560k window + a cold cache
-after 3 h silence; this reset is the cure — keep the next session small.
+**Where it stands:** 894 code + 894-6 (factory card at birth) released as **Fractera 1.3.10** (Roma ran `bash logs/894-release-1310.sh`
+himself — the classifier refused MY run of a Fractera push; both mains 2fc623bb; templates custom v0.3.259 / native v0.1.96) and LIVE on
+fractera.ai (b4338de7, built 22:48). **899 DONE** (four actions on the home, the panel's factory token window = `secret: bot-factory`
+derived from `check: factory` in the cards door, `?ask=factory` opens it, start cards `lib/node/start-cards.cjs` + `npm run start-cards`
+at the core's start, root tab only in the full menu) — built here bf7eb54e, eyes `logs/899-home-tall-s.png` sent to Roma (3050).
+**898 APPROVED** (Roma 3043; plan in `new-steps/898-subscription-inactive-sign-in-from-telegram.md`): **898-1 MEASURED** (36780d2b) —
+`auth status` says loggedIn:true for a dead token; only a real call says «OAuth session expired…»; empty home → «Not logged in · Please run
+/login». No polling: detect on failures the node already sees + a «Проверить» press.
 
-**Clues:** a one-off drain from the terminal: `node <scratchpad>/drain-once.cjs` pattern (bot-factory.drain with saveToken + access +
-restrict) works because the core already runs every born element's idle reader; the menu button then needs `npm run tg-app -- menu <id>`.
-The Pult forbids `innerHTML` (tg-app test) and needs `\\/` in regexes inside template-literal SOURCE. Test tokens: 35 chars after the
-colon. `getMe.can_manage_bots` proves management; `getManagedBotAccessSettings` → `added_users`. ✗ My session went silent 18:13–21:21.
-Open from before: the OpenAI key form c4a5bf83; the Exa key card ca4f8d25; step 895 (language at birth), 896 (blocked domain → chat).
+**NEXT ACTION:** 898-2 (account state none/inactive/limit/ok from failures: the bridge's start screen, a turn's error, a `-p` worker's
+`result`; carried to the Pult and the element Mini App state) → 898-3 (the model-free sign-in runner in a pty: link → code → success,
+10 min cap, walled as the element; reuse the kit's `terminal-auth.mjs` extractor) → 898-4 crimson card + screen (model: `page.cjs`
+outCard) → 898-5 bots' button → 898-6 template /tg → one build, release 1.3.11 (899 + 898) by Roma's run of a release script (pattern
+`logs/894-release-1310.sh`; he runs it in the terminal with «!» — the Pult is blocked from Spain while LaLiga blocks Cloudflare IPs).
+**Waiting on Roma:** (a) fractera.ai — did the factory card appear by itself? does a walled element bot answer «привет»? (b) release 899
+now or with 898? (c) the 894-5 rehearsal (Rediska → QR → second phone) on fractera.ai after his answers.
+
+**Roma's words this session (verbatim, newest first):** 3043 «Оба шага отправляй в работу определи приоритет может быть шаг 899 имеет
+больший приоритет? Когда делай его первым»; 3041 (899, in its file); 3038 «Пока идёт установка … заняться этой работой»; 3034 (898, in its
+file); 3020 «Я не буду выпускать новый обновление до тех пор пока ты в это обновлении не положишь эту новую задачу»; 3018 (894-6, in the
+894 plan); 3011 «хочу тестировать на Fractera»; 3003 «Создай сейчас шаг … с картинками» (→ 897 plan, waits his «да»); 2989 (language
+from the core's languages + a share button instead of a switch — done).
+
+**Clues:** the release script needs the build running = HEAD code (it checks app/lib/components/proxy); notes ≤5 lines, ≤200 chars a
+line (check:release); `tail -1` hides an RC — read `RC=` lines; agent kit edits go into `kits/_agent-kit/core/...` then
+`npm run agent-kit:update -- <group>` for all 13 groups ("[item]" quoted); the words guard refuses «block» for a section in comments.
+Screenshots: half size (`sips -Z 800`) before reading (897's rule, my own promise to Roma 3002).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
