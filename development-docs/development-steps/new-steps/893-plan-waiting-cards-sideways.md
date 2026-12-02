@@ -37,8 +37,9 @@ never does. A plain event (Cron) is a card of the second carousel «Уведом
   A second press re-wakes. A node check closes by itself: `--check tag:<custom|native>:<version>` (the tag on the template's GitHub).
 - «Выполнить» runs ONLY a main agent's card naming `bash logs/<file>.sh [args]`; the file's content is shown in the window and its sha256
   is fixed at the card's birth (changed → refused); no `sudo`, nothing interactive; the press is Roma's — the Pult's Telegram signature
-  plus a one-time run token in the card (sha256 kept, dies with the card), the panel's architect session plus a click; an agent never
-  presses it. Not a bypass of the classifier: the same human decision, moved from the keyboard to the phone.
+  of a FRESH launch (an hour). DEVIATION decided in 893-4: no run token and NO «Выполнить» in the panel — on this computer the panel opens
+  without sign-in, so a press there cannot be told from a script; the token would add nothing over Telegram's signature; at the keyboard
+  the terminal's «!» stays. An agent never presses it. Not a bypass of the classifier: the same human decision, moved from the keyboard to the phone.
 - The purchase path (881) must keep working through all of it — Roma tests it right after this stage: the market card's window shows
   the order and «Я оплатил — проверить» with the same store check.
 
@@ -46,9 +47,9 @@ never does. A plain event (Cron) is a card of the second carousel «Уведом
 | # | Result | Where |
 |---|---|---|
 | 893-1 | DONE c0dedeaf — the Pult's waiting cards in a sideways row, 85%, the count | `page.cjs` |
-| 893-2 | the notices store: `sendNotice` keeps `{id, at, from, kind, text, seenAt}` (last 50; not `load`/`account`); `open()`, `seen(id)`; tests | `lib/node/notices.cjs`, `notice.ts`, `scripts/notices.test.mjs` |
-| 893-3 | the checked close: `claim(id)` / `again(id, why)` in the asks store; `closeAsk` claims the unchecked kinds instead of closing, wakes the asker with the verdict commands; `--check tag:…` verified by `git ls-remote`; the core's `ask-person -- again`; door `{from, again}` for elements; tests (a press never closes; done/again; tag present/absent) | `person-asks.cjs`, `person-secret-save.ts`, `app/api/node/person-asks`, `scripts/ask-person.mjs`, `scripts/person-asks.test.mjs` |
-| 893-4 | «Выполнить»: a runnable card (`--run "bash logs/x.sh …"` → `run: {cmd, sha256}`), door action `run` (Pult: signed + run token; panel: architect), detached run → `logs/run-<id>.log`, output polled into the window, exit code, then the card's check; tests (changed file refused, sudo refused, an element's card refused) | `lib/node/person-run.cjs`, `app/api/node/tg-app/route.ts`, `app/api/node/person-asks`, tests |
+| 893-2 | DONE eeb76684 — the notices store: `sendNotice` keeps `{id, at, from, kind, text, seenAt}` (last 50; not `load`/`account`); `open()`, `seen(id)`; tests | `lib/node/notices.cjs`, `notice.ts`, `scripts/notices.test.mjs` |
+| 893-3 | DONE 2092432a — the checked close: `claim(id)` / `again(id, why)` in the asks store; `closeAsk` claims the unchecked kinds instead of closing, wakes the asker with the verdict commands; `--check tag:…` verified by `git ls-remote`; the core's `ask-person -- again`; door `{from, again}` for elements; tests (a press never closes; done/again; tag present/absent) | `person-asks.cjs`, `person-secret-save.ts`, `app/api/node/person-asks`, `scripts/ask-person.mjs`, `scripts/person-asks.test.mjs` |
+| 893-4 | DONE — «Выполнить»: a runnable card (`--run "bash logs/x.sh …"` → `run: {cmd, file, sha256}`), door action `run` / `runStatus` (the Pult only, a fresh signed launch), detached run → `logs/run-<id>.log`, output polled into the window, exit code, then the card's check; tests (changed file refused, sudo refused, an element's card refused) | `lib/node/person-run.cjs`, `app/api/node/tg-app/route.ts`, `app/api/node/person-asks`, tests |
 | 893-5 | the Pult: two carousels; a card = kind · title · one line · ONE act button; the window screen with Back (key, admin, autostart, copy+run, href/signin, server-root «на компьютере», report, market, notice «Понятно», load «Усыпить»/«Не трогать», account «Войти»); `#ask=` / `#notice=` open a window directly | `page.cjs` + `page-window.cjs`, `words.cjs`, `state.ts`, `tg-app.test.mjs` |
 | 893-6 | the chat: an ask's message and every notice get a `web_app` button «Открыть» → that window (an element's own bot → its `/tg`) | `person-asks-telegram.cjs`, `notice.ts` |
 | 893-7 | the panel: the beacon's card — «Я выполнил — проверить», «Проверяю…», `again`, «Выполнить» with live output | `person-ask-card.client.tsx`, `person-ask.i18n` |

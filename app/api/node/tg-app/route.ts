@@ -10,6 +10,7 @@ import choice from "@/lib/node/tg-app/model-choice.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import { tgState } from "@/lib/node/tg-app/state"
 import { closeAsk, saveSecret, type Ask } from "@/lib/node/person-secret-save"
+import personRun from "@/lib/node/person-run.cjs"
 import { powerState, runElementPower } from "@/lib/web4-items/run-element-power"
 import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
@@ -69,6 +70,17 @@ export async function POST(req: NextRequest) {
   if (action === "state") return NextResponse.json({ ok: true, state: await tgState(lang) }, { headers: HEADERS })
 
   const id = typeof body?.id === "string" ? body.id : ""
+  // 893-4 (Roma 2872, 2874): «Выполнить» — the node runs exactly the main agent's card script on this signed press; the launch must be
+  // fresh (an hour), not the day the rest of the Pult accepts. The bounds live in `person-run.cjs`.
+  if (action === "run" || action === "runStatus") {
+    const ask = (asks.open(ROOT) as (Ask & { run?: unknown })[]).find((a) => a.id === id) ?? null
+    if (action === "runStatus") return NextResponse.json({ ok: true, run: personRun.status(ROOT, id), open: !!ask }, { headers: HEADERS })
+    const fresh = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: 3600 })
+    if (!fresh.ok) return no(fresh.reason ?? "stale", 401)
+    const r = personRun.start(ROOT, ask) as { ok: boolean; reason?: string }
+    console.log(`[node/tg-app] run ${id} by ${fresh.user} → ${r.ok ? "started" : r.reason}`)
+    return r.ok ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no(r.reason ?? "refused", 409)
+  }
   if (action === "done" || action === "secret") {
     const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id) ?? null
     if (!ask) return no("gone", 410)

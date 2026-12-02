@@ -7,6 +7,8 @@
 //   [--report <file name>]   877-3: a creator report waiting in data/node/creator-reports — «Открыть» shows it, «Отправить» / «Не отправлять»
 //   [--check claude:<id>]   833-6: «Готово» closes the window only when that element's own Claude account is signed in
 //   [--check tag:<custom|native>:<vX.Y.Z>]   893-3: a release card — the node closes it itself when the tag is on GitHub
+//   [--run "bash logs/<file>.sh [args]"]   893-4: «Выполнить» in the Telegram Pult — the node runs exactly this script on the person's press
+//                (its text shown, its sha256 fixed now; no sudo); the command is also the card's copy for the terminal
 //   [--signin]   777: «sign in as the architect» — the button's link is built by the node's one builder (lib/auth/sign-in-link.cjs):
 //                the sign-in form with the way back to the same panel page on the node's own domain; never an --href of yours
 // npm run ask-person -- list | drop <id> | done <id> | again <id> "<what is wrong>"
@@ -51,6 +53,7 @@ if (args[0] === 'list') {
   const signin = has('--signin') ? 'architect' : null
   // 833-6: `--check claude:<id>` — «Готово» closes it only when that element's own Claude account is signed in
   const check = flag('--check')
+  const runCmd = flag('--run')
   const href = flag('--href')
   const why = flag('--why')
   const hint = flag('--hint')
@@ -77,7 +80,13 @@ if (args[0] === 'list') {
     if (signin && href) throw new Error('--signin builds its own link (the way back to the panel on the domain): drop --href')
     // 893-3 (✗ 2026-12-02 12:08: `ask-person -- --help` put a window titled «--help» in front of Roma): a text that is a flag is refused
     if (/^--?[a-z]/i.test(args.join(' ').trim()) || !args.join(' ').trim()) throw new Error('the text is the request in the person\'s words; usage — the lines at the top of scripts/ask-person.mjs')
-    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy, literal: copyText != null, report, secret, signin, action, check })
+    let run = null
+    if (runCmd != null) {
+      const p = req(join(ROOT, 'lib', 'node', 'person-run.cjs')).parse(ROOT, runCmd)
+      if (!p.ok) throw new Error(`--run: ${p.reason}`)
+      run = p.run
+    }
+    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run })
     const t = await tg.announce(ROOT, a)
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     const how = a.secret?.kind === 'openai' ? ' The person types the key in the window or in the Telegram form (never in a chat); OpenAI checks it live, saving wakes you (person-done).' : a.secret ? ' The person types the password in the window\'s masked field (never in a chat); their browser opens the visit, and «Сохранить» wakes you (person-done).' : ''
