@@ -44,11 +44,12 @@ bot-factory 13, tg-app 23, person-asks 30, notices 5), narrow tsc RC=0, benches 
 landing has only en/ru words — another core language falls back to English there (a translation pass, later). Prebuild GREEN 23:05 (RC=0) → build B LIVE: core 0e5144b7, builtAt 21:54Z; served Pult has the language list and the share button, /join 200 locally. Domain
 still times out from here (Spain block). Next: Roma's live run from his phone (no free element yet — create «Редиска» on his word).
 then build B at once (his «Да» is the yes).
-**NEXT ACTION (22:40):** RELEASED — Roma ran `bash logs/894-release-1310.sh` himself (22:35): ===RELEASE_DONE=== Fractera 1.3.10, both
-mains 2fc623bb read from GitHub, templates custom v0.3.259 / native v0.1.96 pinned. Build C here = 1ccfc698 (factory ready → no card: the
-live negative). fractera.ai BEFORE: commit 27fa5d01, builtAt 2026-12-01T14:33Z, 1.3.9. My Chrome is not signed in to architect.fractera.ai
-→ Roma presses «Проверить снова» → «Обновить сборку ядра» from his phone (3033); walled bot «привет» before/after asked. Then: health
-builtAt new → the factory card on fractera.ai appears by itself (894-6 live) → Rediska there → QR → second phone (894-5, timed).
+**NEXT ACTION (23:10):** 1.3.10 released (2fc623bb) and LIVE on fractera.ai (b4338de7, built 22:48) — asked Roma (3047): the factory
+card there by itself? a walled bot's «привет» after? 899 (four actions, the panel's factory window, start cards, root tab only in the full
+menu) DONE + built here bf7eb54e: eyes `logs/899-home-tall-s.png` (four actions, compact menu without root), the factory click → toast
+«уже сделана» (factory ready here); start cards: none here (all done). Not live-proven: the panel's factory token window (no node without a
+factory here). Asked: release 899 as 1.3.11 now or with 898. NEXT: 898-1 (measure Claude's words for none / signed-out / expired in a
+scratch CLAUDE_CONFIG_DIR), then 898-2..7 (plan in `new-steps/898-…`). Rediska/QR rehearsal (894-5) on fractera.ai still waits.
 **Roma's words this session (verbatim):** 2938 «В работу немедленно жду с нетерпением»; 2951 «опиши … в диалоговом окне … добавь туда
 кнопку что это такое зачем нужно»; 2959 (blocked domain → step 896 intake, he said 2961 «пропускаю … возвращаемся к тестированию»);
 2964 «никто мне не предложил ввести логин и пароль … мне никто не отвечал» (the admin of dqtfc was set 2026-12-01 23:51; the bot waited
