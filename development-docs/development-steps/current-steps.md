@@ -81,8 +81,16 @@ state passes href/check/market/report/run(+script)/claimedAt/again and `notices`
 «Усыпить» card is a step of its own); eyes on the real page with a fake door: every window, run → closed, claim → «Проверяю…», Back,
 «Понятно» → «Уведомления · 1», `?open=notice:` — 0 page errors (`logs/893-eyes/*`, sent to Roma 2876–2879). Lesson: `.tile` was taken
 by the element icon — my class is `.wt`.
-**NEXT ACTION:** 893-6 the chat's «Открыть» (`person-asks-telegram.cjs` announce + `notice.ts` sendNotice: an inline `web_app` button to
-the Pult URL `…?open=ask:<id>` / `notice:<id>`, only with an https base) → 893-7 panel → 893-8 skills/templates → build.
+**Done 13:25:** 893-6 25d2d4d9 (chat «📲 Открыть»), 893-7 a05625ec (panel claim), 893-8 core part d1126639 (act-with-the-person +
+element law SOURCE — templates not rendered yet), 893-9 core part a038a073 (element door `my-agent` POST {act: done|seen|entry, id}
+via `own-card-act.ts`; `ownAgentOf` passes full asks + its notices; an element's notice ALSO to its own bot with «Открыть» →
+`<site>/tg?open=notice:<id>`; its ask messages from its own bot → `<site>/tg?open=ask:<id>`). Roma 2880: parity for custom elements is
+a condition of «done»; 2882 «полностью согласен» with: its events to its own bot + duplicated in the main Pult, «Понятно» closes both.
+**NEXT ACTION:** core prebuild → RC=0 → warn Roma → `serve:rebuild:detached` → after it: eyes on the real Pult; then the custom
+workshop: `/tg` home two carousels + the window screen (`?open=`), its `../api/agent` route forwards POST {act,id} to the core's
+`my-agent`, `scripts/ask-person.mjs` `again`, `ask-core` / `secret-form` words, render the element instruction (`npm run
+instruction:element -- templates --only custom` and `--only native`), both whole prebuilds → offer to dqtfc → `logs/893-templates.sh`
+(custom v0.3.258 + native v0.1.95) as a `--run` card with `--check tag:custom:v0.3.258` — Roma presses «Выполнить» from the phone.
 **Open:** the OpenAI key form c4a5bf83 waits Roma (on save: `npm run remind` path / memory parses facts again). Tails: the permission guard
 judged an element's own folder «outside» 6 times on 1 Dec (`data/node/permissions.jsonl`, the reason shows the parent folder); «$» eaten in
 a7v66's a2a price text; memory element does not switch an expired OpenAI key to Claude (it says «by design», the soul says Claude when no
