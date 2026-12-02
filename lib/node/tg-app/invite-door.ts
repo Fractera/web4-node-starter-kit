@@ -3,7 +3,7 @@
 // dies); «Для печати» is a sheet — the big QR, the element's name and one line in English and the node's language — behind a signed link
 // that lives an hour (Telegram's downloader has no session), the same HMAC as the bot guide (839). No model; the code is never logged.
 import { createHmac, timingSafeEqual } from "node:crypto"
-import { encode, renderSVG } from "uqr"
+import { encode } from "uqr"
 import invites from "@/lib/node/invites.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
@@ -27,6 +27,14 @@ function linkOf(root: string, id: string, fresh = false): { ok: true; link: stri
   return { ok: true, link: `${base}/join#${c.code}`, host: new URL(base).host }
 }
 
+/** The QR as one SVG path in a size×size box (a quiet zone of one cell) — the window draws it with the DOM, never as markup. */
+function qrPath(link: string): { size: number; d: string } {
+  const m = encode(link, { ecc: "M", border: 1 }) as { size: number; data: boolean[][] }
+  let d = ""
+  m.data.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x},${y}h1v1h-1z` }))
+  return { size: m.size, d }
+}
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 const sign = (key: string, id: string, lang: Lang, exp: number) => createHmac("sha256", key).update(`invite-print|${id}|${lang}|${exp}`).digest("hex")
 
@@ -38,14 +46,23 @@ export function inviteAction(root: string, id: string, what: unknown, lang: Lang
     const l = linkOf(root, id, what === "reissue")
     if (!l.ok) return { ok: false, reason: l.reason, status: 409 }
     if (what === "reissue") console.log(`[node/invites] ${id}: a new invitation — the old link is dead`)
-    return { ok: true, name: elementName(id, lang), link: l.link, where: l.host, qr: renderSVG(l.link, { ecc: "M", border: 1 }) }
+    return { ok: true, name: elementName(id, lang), link: l.link, where: l.host, qr: qrPath(l.link), ...(invites.settings(root, id) as { lang: string; nodeSub: boolean }) }
   }
+  // Roma 2978: the person's language and the node-subscription trial switch, kept with the invitation
+  if (what === "set") return { ok: false, reason: "use-setInvite", status: 400 }
   if (what === "print") {
     const exp = Date.now() + PRINT_TTL_MS
     const q = new URLSearchParams({ invitePrint: id, lang, exp: String(exp), sig: sign(signKey, id, lang, exp) })
     return { ok: true, url: `/api/node/tg-app?${q}`, file: `invite-${id}.svg` }
   }
   return { ok: false, reason: "unknown-action", status: 400 }
+}
+
+/** POST {action:'invite', id, do:'set', lang?, nodeSub?} */
+export function setInvite(root: string, id: string, lang: unknown, nodeSub: unknown): Out {
+  if (!ID.test(id)) return { ok: false, reason: "bad-element", status: 400 }
+  const r = invites.setSettings(root, id, { ...(typeof lang === "string" ? { lang } : {}), ...(typeof nodeSub === "boolean" ? { nodeSub } : {}) }) as { ok: boolean; reason?: string; lang?: string; nodeSub?: boolean }
+  return r.ok ? { ok: true, lang: r.lang, nodeSub: r.nodeSub } : { ok: false, reason: r.reason ?? "refused", status: 409 }
 }
 
 /** GET ?invitePrint=<id>&lang&exp&sig — the print sheet (SVG, A6 proportions), while its signed link lives. */

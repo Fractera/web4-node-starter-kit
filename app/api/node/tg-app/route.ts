@@ -17,7 +17,7 @@ import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
 import { drainFactory, factoryAction } from "@/lib/node/tg-app/factory-door"
 import botFactory from "@/lib/node/bot-factory.cjs"
-import { inviteAction, invitePrint } from "@/lib/node/tg-app/invite-door"
+import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
@@ -181,7 +181,8 @@ export async function POST(req: NextRequest) {
   // 839 (the owner, 2026-11-22, Telegram 901): an element without a bot gets one from the Pult — state, token, activation, the guide
   // 894-2: a free element's invitation window — its link and QR, a new link, the print sheet
   if (action === "invite") {
-    const out = inviteAction(ROOT, id, (body as { do?: unknown } | null)?.do, lang, bot.token)
+    const ib = body as { do?: unknown; lang?: unknown; nodeSub?: unknown } | null
+    const out = ib?.do === "set" ? setInvite(ROOT, id, ib.lang, ib.nodeSub) : inviteAction(ROOT, id, ib?.do, lang, bot.token)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   // 894-1: the factory card's window (state, the token, BotFather's steps) and the bot card's «Сделать фабрику»

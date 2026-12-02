@@ -20,7 +20,7 @@ import { grantElementAdmin } from "@/lib/auth/element-admin"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import { metaForLang } from "@/config/app-config"
 import { sendNotice, noticeLang } from "@/lib/main-agent-cron/notice"
-import { activationLink, channelState } from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/telegram.cjs"
+import { activationLink, channelState, setPersonLang } from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/telegram.cjs"
 import { drainFactory, waitForMadeBot } from "@/lib/node/tg-app/factory-door"
 
 type Lang = "en" | "ru"
@@ -58,7 +58,9 @@ function signInLinks(): { register: string; login: string } | null {
 }
 
 function info(id: string, lang: Lang) {
-  return { name: elementName(id, lang), node: nodeName(lang), site: (tgMenu.elementSite(ROOT, id) as string | null) ?? null }
+  // Roma 2978: the invitation's own language (the page opens in it) and the node-subscription trial switch
+  const s = invites.settings(ROOT, id) as { lang: string; nodeSub: boolean }
+  return { name: elementName(id, lang), node: nodeName(lang), site: (tgMenu.elementSite(ROOT, id) as string | null) ?? null, lang: s.lang, nodeSub: s.nodeSub }
 }
 
 export async function joinAction(req: NextRequest, body: { do?: unknown; code?: unknown; lang?: unknown } | null): Promise<Out> {
@@ -105,6 +107,8 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
       console.log(`[node/invites] ${id}: the sign-in refused the role — ${g.reason}; the invitation lives again`)
       return { ok: false, reason: g.reason, status: 502 }
     }
+    // the element's bot speaks the language the architect chose for this person
+    try { setPersonLang(id, (invites.settings(ROOT, id) as { lang: string }).lang, "invite") } catch { /* the bot keeps its language */ }
     // the birth's admin card of this element, if one still waits, is answered now
     for (const a of (asks.open(ROOT) as { id: string; secret?: { kind?: string; element?: string } }[]).filter((x) => x.secret?.kind === "element-admin" && x.secret.element === id)) asks.drop(ROOT, a.id)
     const nl = noticeLang(ROOT)
