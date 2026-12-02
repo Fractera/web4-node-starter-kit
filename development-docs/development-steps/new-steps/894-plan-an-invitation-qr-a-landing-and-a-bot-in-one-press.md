@@ -133,6 +133,15 @@ inside A). Releases custom v0.3.259 / native v0.1.96 (893-10's `ask-core` rule) 
 - Release: `logs/894-release-1310.sh` (--check OK 22:20, core 406fdb2c); the classifier refused MY run — Roma's card 6b3444ff «Выполнить»
   (Pult blocked by the domain block) or his explicit word.
 
+### 894-6 — the factory at a node's birth (PROPOSED 3019, waits Roma's «да»)
+- Roma 3018 (22:16, verbatim): «я именно про установку нового сервера с нуля когда человек делает for к репозиторий или когда он из нашего
+  репозитория поднимает сервер … есть ли там у нас требования для архитектуры показать это тревожное окно в котором пользователь обязан
+  создать фабрику?» → checked: NO (fresh-project.mjs step 1-4 and the server launch's bot step name only the node's bot; the factory card
+  appears only from an element's «Создать бота»).
+- Proposed: (1) once the node's bot is connected, the node puts the factory card itself (bot-factory-ask, once, closes by `check:
+  factory`); (2) the fresh node's step 1 names the factory after the bot (home and server); (3) the server launch's bot step offers two
+  bots in a row; (4) a test: a new node without a factory → the card, with one → none.
+
 ## 6. Approval
 Roma 2938 (2026-12-02 17:25, Telegram, verbatim, to the plan + mockups 2931–2937 and «Даёшь «да» плану и сборке А сегодня?»):
 «В работу немедленно жду с нетерпением». Status: APPROVED — 894-1 in work.
