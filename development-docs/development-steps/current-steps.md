@@ -47,6 +47,9 @@ intake) — answered 3305, waits his word: release 1.3.17 now or hold for one re
 put, the 1.3.16 one dropped). **904-5 committed 4b547687** (written in a worktree during the release, cherry-picked): «Взять себе» +
 «Поделиться» on a free element (take door → `takeElement`: unfree, admin + bot cards; the Pult draws the Claude sign-in), one line at birth,
 the bot's hand road always folded. Asked Roma (3310): build now for 1.3.18? Proof only on a server (own apps are born only there).
+**19:29 Roma 3314 «Приступай» = build 1.3.18.** Notes bbefd134, script `logs/904-release-1318.sh`, prebuild RC=0; the build started
+detached (spawn-free). After it: `--check`, the card «Выпусти Fractera 1.3.18» `--run bash logs/904-release-1318.sh`; after RELEASE_DONE —
+the servers card for 1.3.18 (drop def3250d if still open). Fact: a Telegram reply's quoted message does NOT reach me (3316) — told him.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
