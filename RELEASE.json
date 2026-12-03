@@ -1,14 +1,14 @@
 {
-  "version": "1.3.16",
+  "version": "1.3.17",
   "date": "2026-12-03",
   "notes": {
     "en": [
-      "«Delete all» is answered with each element's loss sheet, never done as a list.",
-      "A live element (the root site, an app of its own, a store, databases) goes only by your own press in the window that showed its sheet."
+      "An element is deleted right in the Pult: its loss sheet, its name typed, «Delete» — no trip to the site.",
+      "A newborn app of its own is free: no admin or bot cards, one question «for yourself or a partner», the badge «Free» and «Share»."
     ],
     "ru": [
-      "На «удали все» агент показывает лист потерь каждого элемента и никогда не удаляет списком.",
-      "Живой элемент (корневой сайт, своё приложение, магазин, базы) удаляется только вашим нажатием в окне, где был его лист потерь."
+      "Элемент удаляется прямо в Пульте: лист потерь, его название, «Удалить» — без перехода на сайт.",
+      "Новое своё приложение рождается свободным: без карточек администратора и бота, один вопрос «для себя или для партнёра», бейдж «Свободен» и «Поделиться»."
     ]
   }
 }
