@@ -25,6 +25,7 @@ the answer reaching me with person-done; text answer stored with the card), one 
 of his list. Until then he answers in the chat. **Asked: «Собрать ядро, как только будет готово?» — his answer is the build's yes.**
 **Waiting on Roma:** that answer; the walled bot's two «привет» around the 1.3.11 server update (asked 3081).
 **Roma 3100 (11:18) «Собирай» — the core build started detached ~11:20, prebuild RC=0; on return: serve:status, then the proofs below.**
+**1.3.12 (Roma 3105 «А сервер разве не нужно сейчас обновить?», 3107 «Да делай все что нужно»):** RELEASE.json 1.3.12 committed, script `logs/901-release-1312.sh` (no templates). Second core build started ~11:29 for 44ee76cb (/tg backticks). On return: `bash logs/901-release-1312.sh --check` → `ask-person --run "bash logs/901-release-1312.sh"` card for Roma → after ===RELEASE_DONE=== he updates fractera.ai, I check. Test answer card dff86bd1 waits for his answer (901-2 live proof).
 **901 progress (2026-12-03 ~11:50):** plan `new-steps/901/` (d46aeae1; Roma 3093 «901 начинай»). 901-1 glossary 7cc576e4 (7 entries
 en+ru; root has NO /tg — said honestly). 901-2 answer field aa90fe34 (`ask-person --answer`; panel VoiceTextarea, Pult «✍️ Вопрос»;
 the reply rides claimText; tests 32/32). 901-4 report 2e1da5f6 (`reports/feature-the-bot-instructions-…`: custom/native in sync, root
