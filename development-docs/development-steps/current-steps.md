@@ -33,7 +33,7 @@ the run's status (`person-run.cjs` status 12c987c5), GitHub heads = HEAD, `ask-p
 build for 903-2 + 904, eyes, release 1.3.17.**
 **18:25 Roma 3275: «выполни сразу и дай мне одно обновление 17»** — his yes to the build. Done before it: 903-2 7580849a, 904-3 badge
 16c25bc5 (free before no-Claude), notes 1.3.17 5702e55e, script `logs/904-release-1317.sh`, prebuild RC=0. Servers card 23894757 (1.3.16,
-answer card) waits him. **The core build (serve:rebuild) started ~18:26.** After it: (a) proof — a temp own app «Проба 904» born
+answer card) waits him. **The core build ~18:26 was CUT OFF** (run as my child — it died with me; lesson: always `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). **Restarted detached 19:01.** After it: (a) proof — a temp own app «Проба 904» born
 (`free: yes`, no admin/bot cards, invite --list), the Pult by eyes with signed initData (`telegram-webapp.cjs sign`), a wrong name →
 nothing, the right name + second press → gone; (b) `bash logs/904-release-1317.sh --check`; (c) the card «Выпусти Fractera 1.3.17»
 `--run bash logs/904-release-1317.sh`, screenshots to Roma; after RELEASE_DONE — the servers card for 1.3.17 at once (he was angry I forgot it).
