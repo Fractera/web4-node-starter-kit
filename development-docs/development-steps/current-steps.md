@@ -24,9 +24,14 @@ his). Cards have NO answer field → build it (a textarea in a card's window —
 the answer reaching me with person-done; text answer stored with the card), one build with the glossary (~1 h), then one card per item
 of his list. Until then he answers in the chat. **Asked: «Собрать ядро, как только будет готово?» — his answer is the build's yes.**
 **Waiting on Roma:** that answer; the walled bot's two «привет» around the 1.3.11 server update (asked 3081).
-**NEXT ACTION:** plan 901 in its file (substeps: 901-1 glossary ×7 in en+ru, his words where he gave them, fact-check `element-app`'s
-«env variables / commands» claim; 901-2 the card's answer field — `ask-person -- … --answer` → a textarea in both windows, the door
-saves the text, person-done carries it; 901-3 the cards, one per item; 901-4 the instruction-width comparison report), then build.
+**901 progress (2026-12-03 ~11:50):** plan `new-steps/901/` (d46aeae1; Roma 3093 «901 начинай»). 901-1 glossary 7cc576e4 (7 entries
+en+ru; root has NO /tg — said honestly). 901-2 answer field aa90fe34 (`ask-person --answer`; panel VoiceTextarea, Pult «✍️ Вопрос»;
+the reply rides claimText; tests 32/32). 901-4 report 2e1da5f6 (`reports/feature-the-bot-instructions-…`: custom/native in sync, root
+v3.0.71 lags — no /tg, no 893 claim law, no secret-form law; proposal: root up to custom + release recipe line — waits Roma's yes).
+Anonymous A2A refusal = one line 4a6006ac. **NEXT ACTION:** prebuild ran in background (scratchpad prebuild.log, read RC) → green: tell
+Roma «собираю», `npm run serve:rebuild` → after: eyes on /ru/architect glossary + a test `ask-person --answer` card answered in the
+Pult (901-1/901-2 proofs) → summaries `completed-steps/901-*` → 901-3 the cards (one per item of 3082 + 898-7, 894-5, 881). Fork push:
+workbench only (origin-is-fork).
 Skills for interface files: interface-design, use-primitives, use-shadcn (the hook demands them).
 
 **Rides in 901's build (Roma 3091, 2026-12-03 11:03):** an anonymous A2A call refused for no node key now reaches Telegram as ONE line
