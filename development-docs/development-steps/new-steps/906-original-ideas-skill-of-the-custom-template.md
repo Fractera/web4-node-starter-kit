@@ -1,0 +1,38 @@
+# 906 — the skill «original-ideas» of the custom template: patterns of the person × scouts × the web, with the person, never a bore (INTAKE)
+
+**Roma 3394, 3395 (2026-12-03 22:08, Telegram, the gist verbatim):** «Владельцы … элементов очень часто обращаются: – дай мне идею для
+бла-бла-бла – посоветуй мне бла-бла-бла – мне нужно твоё мнение о бла-бла-бла … если она эта модель повторяет то что пользователь так везде
+её знает то это будет считаться каким-то повторением … ещё больше будет разочарование если идея будут основаны на обычном анализе того чем
+обучена модель … модель может спросить насколько для тебя это важно … я поставлю для себя уровень размышлений на максимум … после выполнения
+… модель автоматически должна вернуться на предыдущие усилия и предыдущий модель … явно пытается извлечь паттерны из того что она знает о
+человеке из памяти, а затем … наложить … на вопрос … Если у модели есть собственные инструмент для поиска в интернете например Exa …
+должна попытаться задействовать … об этом агент должен явно спросить … мягко и аккуратно … дозорные … механизмы которые получают … данные по
+его интересам в социальных сетях и лентах новостей … элемент для извлечения паттернов из групп на которые подписан пользователь … будет
+доступен в бесплатном решении в маркетплейсе в ближайшие дни … пользователь и сам бы догадался если бы у него было время прочитать всех
+авторов на которых он подписан … И этот навык нам нужен только для стартового кастомного шаблона … как ты создашь такой навык и как ты
+запишешь правила его активации в инструкции?» Also 3394: 905 goes into the next update.
+
+## My design (3396, waits his word)
+**Activation — one law in the CUSTOM variant of the element instruction (`@C`), its own bold line:** «An idea, advice or opinion asked
+for — «дай идею», «посоветуй», «твоё мнение», «придумай темы», by purpose in any language — load the skill `original-ideas` before the
+first word; a question of fact is not this.» The skill: group own-service-props-skills, «Both natures», named in its group's row.
+**The skill's road:**
+1. Weight — one soft line, only for an open creative request: «Это важно? Подниму размышления на максимум — дороже, зато интереснее».
+   Yes → the element's own model switch with its previous model and effort kept; after the answer the switch back by itself.
+2. Patterns — 3–5 written explicitly from what the element knows of its person: its interests (proactivity), its own diary, its channels'
+   past posts — «вы возвращаетесь к X, вашим откликается Y, Z вы не трогали».
+3. Never a repeat — what the person already published or said is a list the ideas are checked against.
+4. Fresh signals — the scouts (a scout element of the node: `find` by role, the free marketplace starter «patterns from subscribed groups»
+   when it is out) and the web search (the marketplace starter «Веб-поиск Exa»); not there — one line why it pays off, and `need`.
+   Asked once, softly: «Поискать свежее в интернете? Модель знает мир с отставанием на месяцы».
+5. Overlay and filter — pattern × signal × question; each candidate passes «would plain Claude without this person say it?» — yes →
+   dropped with its reason (ce-ideate's rejection with a reason); kept ones ranked by value, how fast to try, how much it is theirs
+   (brainstorm-ideas-new's axes).
+6. With the person, never a bore — at most one question before the work, the plan in 2–3 lines, then the result; nothing asked that can
+   be decided.
+7. The answer — 3–5 ideas, each: one line, why it is theirs (the pattern), why now (the signal with its link); a «not doing» line
+   (idea-refine); one step deeper.
+8. The scouts — no scouts: one line once a week at most, «с дозорными идеи были бы точнее — …», the date kept.
+**Open points (honest):** a model switch restarts the element's session (the conversation continues — measured on the core's switch);
+the deep memory is the core's — an element reads its own data, the core's memory only through the main agent; the scout element does not
+exist yet — the skill finds it by role, never by a name.
