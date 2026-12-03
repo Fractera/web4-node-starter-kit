@@ -43,8 +43,8 @@ prebuild is GREEN (RC=0) on HEAD.
 link and by the click (`logs/eyes/899-create-s.png`, `899-click-s.png`, no console errors); `?el=dqtfc&view=claude` 200 with the screen,
 a native without a bot of its own 404, a forged call refused (`no-hash`).
 **1.3.11 RELEASED** (Roma's «Выполнить», run-9e845d04 RC=0): template tag v0.3.260 on GitHub, Fractera main = fork main = workbench =
-9b6c5ab7. Before the server: server-wall re-read for the batch; `check:bundle-requires` OK, `prove:build-wall` OK (75 s). dqtfc offered
-v0.3.258 → v0.3.260 (4 paths; its report wakes me → `npm run template -- taken custom dqtfc v0.3.260`, push, deploy, eyes of its /tg).
+9b6c5ab7. Before the server: server-wall re-read for the batch; `check:bundle-requires` OK, `prove:build-wall` OK (75 s). dqtfc TOOK
+v0.3.260 (23a19ff, no conflicts, its prebuild RC=0), recorded fc1bb5f3, deployed — live build 2026-12-03 09:28; reported to Roma (3079).
 **NEXT ACTION:** card 2206036b waits for Roma — fractera.ai: «привет» to a walled bot → «Проверить снова» → «Обновить сборку ядра» →
 «привет» again (my Chrome is not signed in there: his act). On his «Готово»: health builtAt/commit 9b6c5ab7 on architect.fractera.ai, his
 two «привет» answers, then 898-7 live (a walled test element signed out → in from the phone).
