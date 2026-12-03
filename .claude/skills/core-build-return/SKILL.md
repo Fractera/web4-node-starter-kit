@@ -47,7 +47,9 @@ and «Close» (only «Close» after a failure).
   пользователей к тому чтобы он однажды прошел этот путь предоставил токен».
 - **Before a build:** write your state — `current-steps.md` and the work record — as if you would not come back; tell the person in one
   line: «I go off with the build and come back by myself in a few minutes». Start the update or the build detached, never as your own
-  child (`node scripts/spawn-free.mjs scripts/node-update-run.mjs`).
+  child (`node scripts/spawn-free.mjs scripts/node-update-run.mjs`; a core build — `node scripts/spawn-free.mjs scripts/serve.mjs
+  rebuild`, never `npm run serve:rebuild` from your Bash, even in the background: ✗ 2026-12-03 18:26 it died with the session it stopped,
+  «CUT OFF», the release waited 35 minutes).
 - **When you come back** with the node's line: `npm run serve:status`, then go on from where you stopped and tell the person the result.
   The line is a continuation of their conversation, not a task from the node — do not close yourself.
 - **Who did not come back** (the line names them, memory was short): wake them when the person needs them — `npm run wake -- <id>`.
