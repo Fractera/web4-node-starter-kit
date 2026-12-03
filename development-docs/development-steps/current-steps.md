@@ -50,6 +50,14 @@ the bot's hand road always folded. Asked Roma (3310): build now for 1.3.18? Proo
 **19:29 Roma 3314 «Приступай» = build 1.3.18.** Notes bbefd134, script `logs/904-release-1318.sh`, prebuild RC=0; the build started
 detached (spawn-free). After it: `--check`, the card «Выпусти Fractera 1.3.18» `--run bash logs/904-release-1318.sh`; after RELEASE_DONE —
 the servers card for 1.3.18 (drop def3250d if still open). Fact: a Telegram reply's quoted message does NOT reach me (3316) — told him.
+**Roma 3319 (19:34, verbatim) — a NEW LAW, waits his next message before I write it:** «Когда ты собираешься выпустить обновление ты
+меня спрашиваешь об подтверждении команды. Ну почему ты меня не спрашиваешь о том что ты уходишь на сборку и тебя не будет 10 или 15
+минут? У меня за последний день было больше 10 случаев когда ты прервал меня посредине общений и начал сборку я потерял сумасшедшее
+количество времени а самое главное что я теряю фокус внимания в этих процессах. Поэтому требую чтобы точно также перед тем как уходить на
+сборку ты явно спрашивал у меня и только вот то как я отвечу что я согласен явно только после этого ты уходишь на сборку и каждый раз ты
+предупреждаешь что это займёт от 10 до 20 минут если я соглашусь. Пожалуйста сделай так в инструкции для каждого нативного, кастомного
+элемента, для элемента стартового шаблона руут ну и конечно для себя. Жди моё следующее сообщение». Targets: core CLAUDE.md (+ seal),
+the element instruction source (custom, native, root templates — release-template), skills before-a-build / core-build-return.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
