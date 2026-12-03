@@ -1,5 +1,5 @@
 // npm run zone                         — the person's time zone of the main bot, their wall clock now, the machine's zone
-// npm run zone -- set <IANA> [--for <bot>]   — write it (Europe/Madrid); the architect's also goes as one line into the person's block
+// npm run zone -- set <IANA> [--for <bot>]   — write it (Europe/Madrid); the architect's also goes as one line into the person's part
 // npm run zone -- convert "<YYYY-MM-DD HH:MM>" [--for <bot>] — the person's wall time as this machine's wall time
 // Node step 902-1 (Roma 3120): the person's zone is data, read by one method (lib/node/person-zone.cjs). No model.
 import { createRequire } from 'node:module'
