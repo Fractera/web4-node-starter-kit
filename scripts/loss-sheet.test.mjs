@@ -16,7 +16,7 @@ mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true })
 writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: [
   { id: 'root', kind: 'user', address: 'root' },
   { id: 'lidt5', kind: 'user', address: 'store', provides: ['market'] },
-  { id: 'z8asv', kind: 'user', address: 'test' },
+  { id: 'z8asv', kind: 'user', address: 'test', provides: ['element-site'] },
   { id: 'shop1', kind: 'user', address: 'shop' },
 ] }))
 mkdirSync(join(root, 'data', 'services', 'shop1', 'marketplace'), { recursive: true })
@@ -31,7 +31,7 @@ t('903-1 an element other elements use is live, and the sheet names what it serv
 t('903-1 an element with a database is live, and the sheet names the database', () => {
   const s = lossSheet(root, 'shop1'); assert.equal(s.live, true); assert.ok(s.databases.some((d) => d.endsWith('orders.db')))
 })
-t('903-1 an empty trial is NOT live — negative: the person can still delete what is truly empty', () => {
+t('903-1 an empty trial with only its template\'s own capabilities is NOT live — negative: the person can still delete what is truly empty', () => {
   const s = lossSheet(root, 'z8asv'); assert.equal(s.live, false); assert.deepEqual(s.why, [])
 })
 t('903-1 the fingerprint is stable while nothing changes, and changes with the sheet', () => {
