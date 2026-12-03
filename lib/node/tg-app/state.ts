@@ -41,7 +41,7 @@ type Entry = { id: string; kind?: string; required?: boolean; born?: boolean }
 type Pulse = { event?: string; at?: string; last?: string; error?: string }
 export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string } | null; action: string | null
   // 893-5: what the card's window needs — its page, its check, «Выполнить» with the script's text, the claim and the asker's «again»
-  bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null }
+  bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null; answer: boolean; reply: string | null }
 /** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
 export type TgNotice = { id: string; at: string; from: string; who: string | null; kind: string; text: string }
 /**
@@ -380,7 +380,7 @@ function nodeOf(lang: Lang): TgNode {
 }
 
 export async function tgState(lang: Lang): Promise<TgState> {
-  const waiting = (asks.open(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null }[])
+  const waiting = (asks.open(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null }[])
     .map((a) => ({
       id: a.id, text: a.text, why: a.why ?? null, hint: a.hint ?? null, copy: a.copy ?? null, by: a.by ?? "build", at: a.at,
       byName: a.by && a.by !== "build" ? elementName(a.by, lang) : null,
@@ -392,6 +392,8 @@ export async function tgState(lang: Lang): Promise<TgState> {
       // 894-1: the factory card's window is the factory's setup
       factory: a.check === "factory",
       href: a.href ?? null, check: a.check ?? null, market: !!a.market, report: !!a.report, claimedAt: a.claimedAt ?? null, again: a.again ?? null,
+      // 901-2: an answer card — the window shows a text field (with the last answer)
+      answer: a.answer === true, reply: a.answer === true ? a.reply ?? null : null,
       run: a.run ? { cmd: a.run.cmd, file: a.run.file, script: personRun.scriptText(ROOT, a.run) as string | null } : null,
     }))
   const notices = (noticesStore.open(ROOT) as TgNotice[]).map(({ id, at, from, who, kind, text }) => ({ id, at, from, who, kind, text }))

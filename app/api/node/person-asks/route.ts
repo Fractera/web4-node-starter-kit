@@ -32,9 +32,11 @@ export async function GET(req: NextRequest) {
   const lang = lang2(req)
   // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait here too (once; nothing when it is there)
   await startCards.ensureStartCards(ROOT).catch(() => null)
-  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check }) => ({
+  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,
+    // 901-2: a card that takes the person's text answer, and what they wrote last (shown again in the field)
+    answer: answer === true, reply: answer === true ? reply ?? null : null,
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
     id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
     // 899-2: the factory card takes its token here too — the same save as the Pult's window (one field, «Сохранить»)
@@ -107,7 +109,7 @@ export async function POST(req: NextRequest) {
   if (isTemporaryPublicAddress(req)) return NextResponse.json({ ok: false, reason: "temporary address" }, { status: 403, ...noStore })
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
-  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown }
+  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const id = typeof body.id === "string" && /^[a-f0-9]{8}$/.test(body.id) ? body.id : null
   if (!id) return NextResponse.json({ ok: false, reason: "id required" }, { status: 400, ...noStore })
@@ -136,6 +138,10 @@ export async function POST(req: NextRequest) {
     const r = await saveSecret(pending, body.admin, { skip: body.skip === true, defer: body.defer === true })
     if (!r.ok) return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, ...noStore })
     saved = r.saved
+  }
+  // 901-2: an answer card — the person's text is kept before the press claims it (the asker's wake line carries it); empty is refused
+  if ((pending as (Ask & { answer?: boolean }) | null)?.answer === true && !asks.reply(ROOT, id, body.reply)) {
+    return NextResponse.json({ ok: false, reason: "answer-empty" }, { status: 400, ...noStore })
   }
   const out = await closeAsk(id, { saved, via: "window" })
   if (!out) return NextResponse.json({ ok: true, already: true }, noStore)

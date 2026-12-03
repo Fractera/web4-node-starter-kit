@@ -1958,6 +1958,7 @@
       ],
       "usedBy": [
         "app/[lang]/(architectLayer)/_components/schedule-task.client.tsx",
+        "components/architect/person-ask-card.client.tsx",
         "components/tools-tab/tool-looks.client.tsx",
         "components/tools-tab/tools-tab.client.tsx"
       ],

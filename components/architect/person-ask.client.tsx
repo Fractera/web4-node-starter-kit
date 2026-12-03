@@ -91,10 +91,10 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
     return () => window.clearTimeout(t)
   }, [open, touched, index])
 
-  const done = useCallback(async (a: Ask) => {
+  const done = useCallback(async (a: Ask, reply?: string) => {
     setBusy(true)
     try {
-      const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id }) })
+      const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reply ? { id: a.id, reply } : { id: a.id }) })
       const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string; paid?: boolean; claimed?: boolean } | null
       // 833-6: a sign-in window stays until the element's own Claude account is signed in — said in words, the card stays
       if (d?.reason === "not-signed-in") { toast.error(ui.notSignedIn); return }
@@ -105,9 +105,10 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
       if (d?.reason === "no-bot-yet") { toast.error(ui.noBotYet); return }
       // 899-3: a start card stays until its action is done
       if (d?.reason === "start-not-done") { toast.error(ui.startNotDone); return }
+      if (d?.reason === "answer-empty") { toast.error(ui.answerEmpty); return }
       if (!r.ok || !d?.ok) throw new Error(String(r.status))
       // 893-7 (Roma 2860): a claimed card stays «Проверяю…» until the asker's verdict — the press alone never closes it
-      if (d.claimed) { setAsks((list) => list.map((x) => (x.id === a.id ? { ...x, claimedAt: new Date().toISOString(), again: null } : x))); toast.success(ui.claimed); return }
+      if (d.claimed) { setAsks((list) => list.map((x) => (x.id === a.id ? { ...x, claimedAt: new Date().toISOString(), again: null, ...(reply ? { reply } : {}) } : x))); toast.success(ui.claimed); return }
       const rest = asks.filter((x) => x.id !== a.id)
       known.current.delete(a.id)
       setAsks(rest)
@@ -156,9 +157,9 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
           className="w-[min(28rem,calc(100vw-2rem))] border-l-4 border-l-warning p-4 shadow-xl"
           onOpenAutoFocus={(e) => e.preventDefault()}
           onPointerEnter={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
-          <PersonAskCard ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved} onHold={hold}
+          <PersonAskCard key={ask.id} ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved} onHold={hold}
             onStep={(d) => { setTouched(true); setIndex((i) => (i + d + asks.length) % asks.length) }}
-            onCollapse={() => setOpen(false)} onDone={(a) => { void done(a) }} />
+            onCollapse={() => setOpen(false)} onDone={(a, reply) => { void done(a, reply) }} />
         </PopoverContent>
       </Popover>
     </div>

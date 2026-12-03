@@ -261,6 +261,27 @@ t('893-6 a card\'s message leads into its window in the Pult (a web_app button);
   assert.equal(key.keyboard.inline_keyboard[0][0].text, '🔒 Ввести здесь, в Telegram')
 })
 
+// 901-2 (Roma 3082): a card with a text field — the answer is kept, the claim's wake line carries it; a card without one takes no text
+t('901-2 an answer card keeps the text and the asker\'s wake line carries it', () => {
+  const a = asks.add(tmp, { text: 'Проверь бота корня и напиши, что видишь', answer: true })
+  assert.equal(a.answer, true)
+  assert.equal(asks.nodeChecked(a), false, 'an answer is checked by the asker, never closed by the press alone')
+  assert.equal(asks.reply(tmp, a.id, '   '), null, 'an empty answer is refused')
+  const r = asks.reply(tmp, a.id, '  Кнопка открывает меню команд  ')
+  assert.equal(r.reply, 'Кнопка открывает меню команд')
+  const c = asks.claim(tmp, a.id)
+  assert.match(asks.claimText(c), /ANSWERED .*«Кнопка открывает меню команд»/)
+  assert.equal(asks.reply(tmp, a.id, 'x'.repeat(5000)).reply.length, asks.REPLY_MAX, 'a long answer is cut to the limit')
+  asks.drop(tmp, a.id)
+})
+t('901-2 a card without the field takes no text and its wake line has none — negative control', () => {
+  const b = asks.add(tmp, { text: 'Нажмите кнопку' })
+  assert.equal(b.answer, undefined)
+  assert.equal(asks.reply(tmp, b.id, 'ответ'), null)
+  assert.doesNotMatch(asks.claimText(asks.claim(tmp, b.id)), /ANSWERED/)
+  asks.drop(tmp, b.id)
+})
+
 await (async () => {
   const birth = req(join(ROOT, 'lib', 'node', 'element-admin-ask.cjs'))
   const a = await birth.askElementBot(tmp, 'roma3', { name: 'Рома 3' })

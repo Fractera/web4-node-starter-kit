@@ -10,12 +10,13 @@ import type { PersonAskUi } from "./person-ask.i18n"
 import { PersonAskSecret } from "./person-ask-secret.client"
 import { PersonAskAdmin } from "./person-ask-admin.client"
 import { PersonAskReport } from "./person-ask-report.client"
+import { VoiceTextarea } from "@/components/form/voice-textarea.client"
 import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
 export type AskSecret = { kind: "env" | "openai" | "server-root" | "element-admin" | "bot-factory"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
-export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null }
+export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null }
 
 type Props = {
   ask: Ask
@@ -28,7 +29,7 @@ type Props = {
   url: string
   onStep: (delta: number) => void
   onCollapse: () => void
-  onDone: (a: Ask) => void
+  onDone: (a: Ask, reply?: string) => void
   onSaved: (a: Ask) => void
   onHold: (id: string | null) => void
 }
@@ -38,6 +39,8 @@ type Props = {
 export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onSaved, onHold }: Props) {
   // 781-5: a request whose button does the act — the core turns the autostart on, and only then the request closes (it wakes the agent)
   const [acting, setActing] = useState(false)
+  // 901-2 (Roma 3082): an answer card — the person's text, dictated or typed, goes with the press; the last answer stands in the field
+  const [reply, setReply] = useState(ask.reply ?? "")
   const act = async () => {
     setActing(true)
     try {
@@ -91,6 +94,11 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
           </span>
         )}
       </div>
+      {ask.answer && (
+        <div data-block="person-ask-answer" data-person-ask-answer>
+          <VoiceTextarea title={ui.answerTitle} hint={ui.answerHint} value={reply} onChange={setReply} lang={lang} rows={4} disabled={busy} />
+        </div>
+      )}
       {/* 768: a secret is typed here and «Сохранить» closes the request — no «Готово» without it */}
       {/* 778-3: a newborn element's admin — e-mail, password and «Пропустить» */}
       {ask.secret && (ask.secret.kind === "element-admin"
@@ -107,7 +115,7 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         {/* 877-3: a creator report closes by «Отправить» / «Не отправлять» in its modal — no «Готово» */}
         {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} onHold={onHold} />}
         {/* 893-7 (Roma 2860): only a checked success closes a card — the press claims it, the asker checks («Проверяю…») */}
-        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy} onClick={() => onDone(ask)} data-person-ask-done>{ask.claimedAt ? ui.checking : ui.done}</Button>}
+        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy || (ask.answer === true && !reply.trim())} onClick={() => onDone(ask, ask.answer ? reply.trim() : undefined)} data-person-ask-done>{ask.claimedAt ? ui.checking : ask.answer ? ui.answerSend : ui.done}</Button>}
       </div>
     </div>
   )

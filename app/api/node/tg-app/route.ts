@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) return no("json-only", 415)
-  const body = (await req.json().catch(() => null)) as { initData?: unknown; action?: unknown; id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; power?: unknown; reason?: unknown; model?: unknown; effort?: unknown; ultracode?: unknown; confirmed?: unknown; text?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { initData?: unknown; action?: unknown; id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; power?: unknown; reason?: unknown; model?: unknown; effort?: unknown; ultracode?: unknown; confirmed?: unknown; text?: unknown; reply?: unknown } | null
   // 853: a native element's Mini App — the lock is that element's own bot, never the main one
   const el = req.nextUrl.searchParams.get("el")
   if (el !== null) {
@@ -119,6 +119,8 @@ export async function POST(req: NextRequest) {
     if (!ask) return no("gone", 410)
     if (action === "done") {
       if (ask.secret) return no("secret-needs-a-value", 400)
+      // 901-2: an answer card — the text typed in the Pult's window is kept first; empty is refused
+      if ((ask as Ask & { answer?: boolean }).answer === true && !asks.reply(ROOT, id, body?.reply)) return no("answer-empty", 400)
       const closed = await closeAsk(id, { via: "telegram" })
       if (closed && "notYet" in closed) return no(String(closed.notYet), 409)
       // 893-3: a claimed card stays «Проверяю…» until the asker's verdict

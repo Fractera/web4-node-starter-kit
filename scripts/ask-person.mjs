@@ -9,6 +9,7 @@
 //   [--check tag:<custom|native>:<vX.Y.Z>]   893-3: a release card — the node closes it itself when the tag is on GitHub
 //   [--run "bash logs/<file>.sh [args]"]   893-4: «Выполнить» in the Telegram Pult — the node runs exactly this script on the person's press
 //                (its text shown, its sha256 fixed now; no sudo); the command is also the card's copy for the terminal
+//   [--answer]   901-2: the card's window has a text field — the person's answer comes back in your wake line (person-done)
 //   [--signin]   777: «sign in as the architect» — the button's link is built by the node's one builder (lib/auth/sign-in-link.cjs):
 //                the sign-in form with the way back to the same panel page on the node's own domain; never an --href of yours
 // npm run ask-person -- list | drop <id> | done <id> | again <id> "<what is wrong>"
@@ -51,6 +52,7 @@ if (args[0] === 'list') {
   if (!a) process.exitCode = 1
 } else {
   const signin = has('--signin') ? 'architect' : null
+  const answer = has('--answer')
   // 833-6: `--check claude:<id>` — «Готово» closes it only when that element's own Claude account is signed in
   const check = flag('--check')
   const runCmd = flag('--run')
@@ -86,13 +88,13 @@ if (args[0] === 'list') {
       if (!p.ok) throw new Error(`--run: ${p.reason}`)
       run = p.run
     }
-    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run })
+    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run, answer })
     const t = await tg.announce(ROOT, a)
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     const how = a.secret?.kind === 'openai' ? ' The person types the key in the window or in the Telegram form (never in a chat); OpenAI checks it live, saving wakes you (person-done).' : a.secret ? ' The person types the password in the window\'s masked field (never in a chat); their browser opens the visit, and «Сохранить» wakes you (person-done).' : ''
     // 893: a card opens its window; only a checked success closes it
     const closes = a.secret || a.action || a.market || a.check ? 'it closes by its own check' : `their «Я выполнил — проверить» only claims it and wakes you (person-done): check by effect, then npm run ask-person -- done ${a.id} or again ${a.id} "<what is wrong>"`
-    console.log(`===ASK_PUT=== ${a.id} — a card in the panel and the Pult's «Ждёт подтверждения»${a.run ? ', with «Выполнить» in the Pult' : ''}; ${closes}.${how}${t.sent ? ` Telegram (${t.detail}) — ${a.secret && t.via ? 'its form button «Ввести здесь, в Telegram»' : 'its «📲 Открыть» into the window when the node has an HTTPS address'}.` : ' No Telegram bot: the panel alone.'} Say one line to the person that the card waits for them.`)
+    console.log(`===ASK_PUT=== ${a.id} — a card in the panel and the Pult's «Ждёт подтверждения»${a.run ? ', with «Выполнить» in the Pult' : ''}${a.answer ? ', with a text field for the answer (it comes back in the wake line)' : ''}; ${closes}.${how}${t.sent ? ` Telegram (${t.detail}) — ${a.secret && t.via ? 'its form button «Ввести здесь, в Telegram»' : 'its «📲 Открыть» into the window when the node has an HTTPS address'}.` : ' No Telegram bot: the panel alone.'} Say one line to the person that the card waits for them.`)
   } catch (e) {
     console.log(`===ASK_REFUSED=== ${e instanceof Error ? e.message : e}`)
     process.exitCode = 1
