@@ -64,3 +64,13 @@ computer, signed in themselves, the Claude in Chrome extension on; the agent onl
 rules first (`npm run site-rules`; CLAUDE.md §6 — a claim about a foreign service only from its primary source): before the skill is
 built, LinkedIn's User Agreement is read at its source; if automated reading is forbidden — the lawful ways: the person's own data export
 («Get a copy of your data») or their screenshots.
+
+## Roma 3405 (22:26, the gist verbatim) — the hypothetical search: offer the door where the answer is
+«если например веб поиск или твои собственные обученные данные говорят что есть какая-то сеть в которой можно получить актуальную
+информацию но там нужно залогиниться ты можешь прямо говорить: есть предложение создать учётную запись в проекте бла-бла это позволит в
+неё получить расширенный доступ а если ты выберешь интересные топики то мы сможем их отслеживать в дозорном … ну или ты всегда можешь
+забыть про него … речь … о … гипотетическом поиске ответа там где его нет. Усиливаем навык?»
+My answer 3406 — yes, with five rules: (1) a place found with fresh data behind a sign-in → the offer in his words, with «или забудем»;
+(2) the account is the person's own act (registration, password, code — never the agent's; a window, `ask-person`, steps led);
+(3) at most ONE new source per answer, with what only it gives; (4) «забудь» is kept in the element's memory — never offered again;
+(5) before a scout is pointed there — the site's own rules (`npm run site-rules`): official API or reading with the person present only.
