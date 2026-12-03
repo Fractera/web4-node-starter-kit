@@ -303,6 +303,12 @@ if (cmd === 'rollout') {
     // 778: a generated file that was clean before the rollout comes back from HEAD too (a dry run, a broken guard).
     const restoreGen = () => { const gen = cleanBefore.filter((p) => git(dir, ['status', '--porcelain', '--', p])); if (gen.length) git(dir, ['checkout', 'HEAD', '--', ...gen]) }
     git(dir, ['add', '--', ...all])
+    // 904-7 (aifa.dev's report 2026-12-03, Roma 3374: 1.3.18 failed on 7 native elements — their CLAUDE.md names «secret-form» and
+    // «proactivity», which were never committed): the guards read the working tree, so a skill file lying there uncommitted made them green
+    // here while the commit went out without it. A file under .claude/ or scripts/ that is not in the commit stops the rollout by name.
+    const lines = (out) => out.split('\n').map((l) => l.trim()).filter(Boolean)
+    const loose = [...lines(git(dir, ['diff', '--name-only', '--', '.claude', 'scripts', 'CLAUDE.md'])), ...lines(git(dir, ['ls-files', '--others', '--exclude-standard', '--', '.claude', 'scripts', 'CLAUDE.md']))]
+    if (loose.length) { git(dir, ['reset', '-q', '--', ...all]); restore(); restoreGen(); fail('FAIL', `${s.id}: files the guards would read but the commit would not carry: ${loose.slice(0, 6).join(', ')}${loose.length > 6 ? ' …' : ''} — add them with --also (or remove them); its files are back as they were`) }
     // 778: the element's guards run on a dry run as well — a dry «OK» that the real run then refuses costs the person a second paste.
     const broke = runGuards(dir, ELEMENT_GUARDS.filter((g) => existsSync(join(dir, 'scripts', `${g}.mjs`))).map((g) => `node scripts/${g}.mjs`))
     if (broke) { git(dir, ['reset', '-q', '--', ...all]); restore(); restoreGen(); fail('FAIL', `${s.id}: ${broke} — its files are back as they were`) }

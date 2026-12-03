@@ -1054,7 +1054,9 @@ for (const entry of registry.services) {
         lines.push(`${v.name}=${kept}`)
       } else {
         lines.push(`${v.name}=`)
-        missingForeign.push({ id: entry.id, name: v.name, file: join(dir, envName) })
+        // 904-7 (fractera.ai's report, 2026-12-03): the OpenAI key is taken from the core first (CLAUDE.md §2) — with the core's key the
+        // element is not missing it, and «впишите» would send the person to type a key the node already has
+        if (!(v.name === 'OPENAI_API_KEY' && (nodeEnv.get('OPENAI_API_KEY') ?? '').trim())) missingForeign.push({ id: entry.id, name: v.name, file: join(dir, envName) })
       }
     } else {
       lines.push(`${v.name}=${derivedValue(v.name, ctx)}`)
