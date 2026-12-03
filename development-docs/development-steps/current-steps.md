@@ -86,6 +86,12 @@ natives get 5 files by --also, then core 1.3.19. Roma «yes» (terminal) — pre
 **21:55 Roma 3392:** keep proactivity/secret-form in the native variant; a reflection «на максимальный уровень» → my 3393: the missing
 rule «a version is proven as the server gets it» — intake 905 (manifest-based instruction delivery, `pins:verify` on clean clones, a
 release run wakes me at its end). Waits his word; 1.3.19's card 12983865 waits his press, my watcher b5evcn2i8 runs.
+**22:45 906 BUILT, waiting behind 1.3.19:** skill in the custom workshop 2fbbeaa (original-ideas), root workshop 155bf45 (the law
+without the skill), custom/root/native guards green. ⚠ Core change STASHED («906 core (after 1.3.19)»: build.mjs strips absent skills in
+templates too — caught root naming original-ideas; the @C law) — stashed so the pending 1.3.19 card 12983865 is not stopped. After
+1.3.19's RELEASE_DONE: `git stash pop`, commit, ask Roma the build, release 1.3.20 = custom v0.3.263 + root v3.0.73 + core.
+Not done in 906: the one-turn deepening («ultrathink» appended by the node) — unmeasured, the skill says it is not offered yet;
+LinkedIn's terms not read yet (the skill sends every site to `site-rules` and its own terms).
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
