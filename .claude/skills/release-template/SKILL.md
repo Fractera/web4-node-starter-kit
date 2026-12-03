@@ -39,6 +39,8 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
 
 ## Laws (each was paid for)
 - A tag is never moved; a broken release gets the next patch. Guards run after `git add` — they read the index.
+- An element's guards read its working tree: a file there the commit does not carry made 1.3.18's natives green here and red on both
+  servers (secret-form, proactivity). The rollout now stops on such a file by name — carry it with `--also`, never delete it to pass.
 - A pin commits only its own file: someone's staged work and the node's state never ride along.
 - A change of an element's code needs that element rebuilt (`npm run services:install -- --only <id>` — the id, not the address);
   documents and skills do not.
