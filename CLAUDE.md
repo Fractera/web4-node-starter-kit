@@ -423,6 +423,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   build, a template release or a server update — first the cases it touches (this computer and a server; a cuid address, a renamed
   one, an own domain), each with its proof, and what else waits to ride in it; one build for all of it, a question to the architect
   when the wait or the choice is theirs — skill `before-a-build`; a change an element on a server crosses the wall with — `server-wall`.
+- **A build only after the person's explicit yes** (the owner, 2026-12-03, Telegram 3319: «перед тем как уходить на сборку ты явно спрашивал
+  у меня и только … как я отвечу что я согласен явно только после этого ты уходишь на сборку»): before a core build, a rebuild or a deploy
+  that silences you, ask in one line «Ухожу на сборку, 10–20 минут — можно?» and wait; a yes to a task or a release is not a yes to the build.
 - The answer form: the request retold → what you do → what result; the unverified is named before the word «done».
 - A built surface is seen first — `npm run eyes`, its screenshot looked at, overlaps and console read (`use-browser`) — then shown to the
   architect. The person's Chrome with the Claude extension is for acting in someone else's interface, in GitHub and on the node's own

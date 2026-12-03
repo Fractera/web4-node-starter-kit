@@ -89,3 +89,17 @@ built; a free tap opens the QR now — rebuild as «Взять себе» + «П
 **904-5 (to plan):** the create report's `free:` line → «say one line «Создал «<name>»», nothing more»; the Pult's free element opens a
 window with «Взять себе» (unfree + the three cards: admin, `claude:<id>`, `bot:<id>`) and «Поделиться» (the QR); the bot card without a
 factory → only «Сделать фабрику».
+
+## 904-6 — the invitation of an app of its own cannot be taken: «password-required» (fractera.ai report, Roma 3323–3327, 2026-12-03 19:36)
+Roma 3323: «после сканирования QR-кода я попадаю на экран где нажимаю кнопку и попадаю на форму создания учётной записи я создаю ввожу
+пароль получаю ошибку попробовал в два раза». The server's report: `inbox/1796326572035-AgADPh8AAkB8iFA.md` (data, outside git).
+**Cause (found in the core's code, no research on the server needed):** the join page signs the person up through the node's sign-in
+form (`signInLink(webAuth, …/join, 'user')`) — a NODE account; `take` then calls `grantElementAdmin({ email, role, element })` with no
+password; for `app: own` the sign-in keeps the admin among the APP's people (`users.app`, step 554/803-2), finds no app account of that
+e-mail and answers `password-required`. A part-of-the-project element is granted in the node's people — it works.
+**My fix (decided — the app's people live apart, CLAUDE.md §3; an app person is nobody to the core):** for `app: own` the join page never
+sends to the node's sign-up: its step 1 is the app's own account — e-mail + password in the page → `take` with the password → the sign-in
+creates the APP account with the role; the code burns. The page keeps a signed admin ticket (HMAC by the node key over id + e-mail) for
+step 3 (the bot), instead of the node session. Error words: never «попробуйте через минуту» for a reason a retry cannot cure.
+**Workaround today on the server:** the admin card `npm run ask-person -- --secret element-admin --element l31ak` (e-mail + password) —
+it creates the app account with the role (the same door with a password).
