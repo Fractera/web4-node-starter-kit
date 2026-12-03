@@ -1,6 +1,6 @@
 // Node step 761-16: the main agent's action requests to the person — put, shown open, closed once by «Готово», dropped, refused when bad.
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -280,6 +280,48 @@ t('901-2 a card without the field takes no text and its wake line has none — n
   assert.equal(asks.reply(tmp, b.id, 'ответ'), null)
   assert.doesNotMatch(asks.claimText(asks.claim(tmp, b.id)), /ANSWERED/)
   asks.drop(tmp, b.id)
+})
+t('901-5 a file attached to an answer card is on disk, in the card and in the wake line by its absolute path', () => {
+  const a = asks.add(tmp, { text: 'Пришлите фото витрины', answer: true })
+  assert.equal(asks.reply(tmp, a.id, ''), null, 'no text and no file — refused')
+  const r = asks.attach(tmp, a.id, { name: 'витрина.jpg', type: 'image/jpeg', data: Buffer.from('jpegbytes') })
+  assert.equal(r.ok, true)
+  const p = asks.filePath(tmp, a.id, 'витрина.jpg')
+  assert.equal(readFileSync(p, 'utf8'), 'jpegbytes')
+  assert.equal(asks.open(tmp).find((x) => x.id === a.id).files[0].type, 'image/jpeg')
+  const twin = asks.attach(tmp, a.id, { name: 'витрина.jpg', type: 'image/jpeg', data: Buffer.from('second') })
+  assert.equal(twin.file.name, 'витрина (2).jpg', 'the same name twice — never an overwrite')
+  assert.ok(asks.reply(tmp, a.id, ''), 'a photo alone is an answer')
+  const line = asks.claimText(asks.claim(tmp, a.id), tmp)
+  assert.ok(line.includes(`ATTACHED 2 file(s)`) && line.includes(p), line)
+  assert.doesNotMatch(line, /ANSWERED/, 'no text — no «answered» words')
+  assert.equal(asks.unattach(tmp, a.id, 'витрина (2).jpg'), true)
+  assert.equal(existsSync(asks.filePath(tmp, a.id, 'витрина (2).jpg')), false)
+  asks.drop(tmp, a.id)
+})
+t('901-5 an element\'s answer card keeps its files in THAT element\'s data, where its agent reads (Roma 3152)', () => {
+  const a = asks.add(tmp, { text: 'Пришлите логотип', answer: true, by: 'shop7' })
+  asks.attach(tmp, a.id, { name: 'logo.png', type: 'image/png', data: Buffer.from('png') })
+  const p = asks.filePath(tmp, a.id, 'logo.png')
+  assert.equal(p, join(tmp, 'data', 'services', 'shop7', 'person-files', a.id, 'logo.png'))
+  assert.ok(existsSync(p))
+  assert.ok(asks.claimText(asks.claim(tmp, a.id), tmp).includes(p))
+  asks.drop(tmp, a.id)
+})
+t('901-5 negative: a card without the field, a 6th file, a too big file and a path in the name', () => {
+  const b = asks.add(tmp, { text: 'Нажмите кнопку' })
+  assert.equal(asks.attach(tmp, b.id, { name: 'a.png', type: 'image/png', data: Buffer.from('x') }).reason, 'gone')
+  asks.drop(tmp, b.id)
+  const a = asks.add(tmp, { text: 'Документы', answer: true })
+  assert.equal(asks.attach(tmp, a.id, { name: 'big.pdf', type: 'application/pdf', data: Buffer.alloc(asks.FILE_MAX + 1) }).reason, 'file-too-big')
+  assert.equal(asks.attach(tmp, a.id, { name: 'e.pdf', data: Buffer.alloc(0) }).reason, 'file-empty')
+  const evil = asks.attach(tmp, a.id, { name: '../../../.env.local', type: 'text/plain', data: Buffer.from('x') })
+  assert.equal(evil.file.name, 'env.local', 'no folders, no dot in front')
+  assert.ok(asks.filePath(tmp, a.id, evil.file.name).startsWith(join(tmp, 'data', 'services', 'build', 'person-files', a.id)))
+  assert.equal(asks.attach(tmp, a.id, { name: 'x', type: '<script>', data: Buffer.from('x') }).file.type, 'application/octet-stream')
+  for (let i = 0; i < 3; i++) asks.attach(tmp, a.id, { name: `p${i}.png`, type: 'image/png', data: Buffer.from('x') })
+  assert.equal(asks.attach(tmp, a.id, { name: 'six.png', type: 'image/png', data: Buffer.from('x') }).reason, 'files-max')
+  asks.drop(tmp, a.id)
 })
 
 await (async () => {

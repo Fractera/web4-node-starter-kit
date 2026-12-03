@@ -12,6 +12,7 @@ import mainChannel from "@/lib/node/main-channel.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
 import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import { fileAction } from "@/lib/node/person-ask-files"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
 // `npm run ask-person`, 761-16d), их показывает окно внизу каждой страницы пульта с именем элемента; POST `{ id }` — человек нажал
@@ -35,11 +36,13 @@ export async function GET(req: NextRequest) {
   await startCards.ensureStartCards(ROOT).catch(() => null)
   // 902-6: the panel asks — the network is there; a stuck «идёт сборка» button or result is set again (at most once a minute)
   void buildNotice.heal(ROOT).catch(() => null)
-  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply }) => ({
+  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string; files?: { name: string; type: string; size: number }[] })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply, files }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,
     // 901-2: a card that takes the person's text answer, and what they wrote last (shown again in the field)
     answer: answer === true, reply: answer === true ? reply ?? null : null,
+    // 901-5: the files attached to the answer (names only — the bytes stay on the node)
+    files: answer === true && Array.isArray(files) ? files.map((f) => ({ name: f.name, type: f.type, size: f.size })) : [],
     // 902-2: the zone card — the window fills in the device's zone
     zone: check === "zone",
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
@@ -62,7 +65,7 @@ export async function GET(req: NextRequest) {
 
 /** An element agent's own requests: put, drop or list — with the node key and its id (761-16d). */
 async function fromElement(req: NextRequest, caller: Caller) {
-  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; again?: unknown; why_again?: unknown; list?: unknown }
+  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; again?: unknown; why_again?: unknown; list?: unknown; answer?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const from = typeof body.from === "string" ? body.from.trim() : ""
   if (from === "build" || !known(from)) return NextResponse.json({ ok: false, reason: "from must be an element of this node" }, { status: 400, ...noStore })
@@ -94,11 +97,13 @@ async function fromElement(req: NextRequest, caller: Caller) {
   try {
     // 768: `secret: { name, where? }` — a key of this element's own account, typed by the person in the window; refused names say why
     const secret = body.secret && typeof body.secret === "object" ? { ...(body.secret as Record<string, unknown>), kind: "env" } : null
-    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret }) as Ask
+    // 901-5 (Roma 3152: «не только для узла но и для кастомного элемента и нативного»): an element's card may take the person's answer —
+    // text, voice, files; the files lie in ITS data (data/services/<id>/person-files), which its agent reads
+    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret, answer: body.answer === true && !secret }) as Ask & { answer?: boolean }
     const t = await asksTg.announce(ROOT, a, elementName(from, "ru"))
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     console.log(`[node/person-asks] ${from} put ${a.id}; telegram: ${t.detail}`)
-    return NextResponse.json({ ok: true, id: a.id, telegram: t.sent > 0 }, noStore)
+    return NextResponse.json({ ok: true, id: a.id, telegram: t.sent > 0, answer: a.answer === true }, noStore)
   } catch (e) {
     return NextResponse.json({ ok: false, reason: e instanceof Error ? e.message : String(e) }, { status: 400, ...noStore })
   }
@@ -114,10 +119,15 @@ export async function POST(req: NextRequest) {
   if (isTemporaryPublicAddress(req)) return NextResponse.json({ ok: false, reason: "temporary address" }, { status: 403, ...noStore })
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
-  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown }
+  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown; attach?: unknown; unattach?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const id = typeof body.id === "string" && /^[a-f0-9]{8}$/.test(body.id) ? body.id : null
   if (!id) return NextResponse.json({ ok: false, reason: "id required" }, { status: 400, ...noStore })
+  // 901-5: a file attached to an answer card in the panel, or taken back — the card stays open
+  if (body.attach !== undefined || body.unattach !== undefined) {
+    const out = fileAction(id, body)
+    return out.ok ? NextResponse.json(out, noStore) : NextResponse.json({ ok: false, reason: out.reason }, { status: out.status, ...noStore })
+  }
   // 768: an element's key typed in the window — written into ITS key file, its process restarted, then the request closes as «Готово»
   // (the same road as the Telegram form, `lib/node/person-secret-save.ts`).
   let saved: Saved | null = null

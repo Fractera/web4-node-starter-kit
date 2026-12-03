@@ -22,6 +22,7 @@ import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
+import { fileAction, transcribeVoice } from "@/lib/node/person-ask-files"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
 // 23:13 — «Хорошо продолжай работать до конца». Кнопка меню бота главного агента (771-3) открывает GET — страницу; страница зовёт POST
@@ -116,6 +117,15 @@ export async function POST(req: NextRequest) {
     const r = personRun.start(ROOT, ask) as { ok: boolean; reason?: string }
     console.log(`[node/tg-app] run ${id} by ${fresh.user} → ${r.ok ? "started" : r.reason}`)
     return r.ok ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no(r.reason ?? "refused", 409)
+  }
+  // 901-5 (Roma 3111): an answer card's voice and files — the text of a recording (the node's one transcription), a file attached or taken back
+  if (action === "transcribe") {
+    const out = await transcribeVoice(body as { audio?: unknown; type?: unknown } | null, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  if (action === "attach" || action === "unattach") {
+    const out = fileAction(id, action === "attach" ? { attach: (body as { file?: unknown } | null)?.file } : { unattach: (body as { name?: unknown } | null)?.name })
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   if (action === "done" || action === "secret") {
     const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id) ?? null

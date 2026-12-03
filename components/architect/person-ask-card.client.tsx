@@ -11,12 +11,13 @@ import { PersonAskSecret } from "./person-ask-secret.client"
 import { PersonAskAdmin } from "./person-ask-admin.client"
 import { PersonAskReport } from "./person-ask-report.client"
 import { VoiceTextarea } from "@/components/form/voice-textarea.client"
+import { PersonAskFiles, type AskFile } from "./person-ask-files.client"
 import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
 export type AskSecret = { kind: "env" | "openai" | "server-root" | "element-admin" | "bot-factory"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
-export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; zone?: boolean }
+export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; zone?: boolean; files?: AskFile[] }
 
 type Props = {
   ask: Ask
@@ -42,6 +43,8 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
   // 901-2 (Roma 3082): an answer card — the person's text, dictated or typed, goes with the press; the last answer stands in the field
   // 902-2: the zone card starts with this browser's zone — the person checks it and sends
   const [reply, setReply] = useState(ask.reply ?? (ask.zone && typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "" : ""))
+  // 901-5: the files attached to the answer — a photo or a document alone answers too
+  const [files, setFiles] = useState<AskFile[]>(ask.files ?? [])
   const act = async () => {
     setActing(true)
     try {
@@ -96,8 +99,9 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         )}
       </div>
       {ask.answer && (
-        <div data-block="person-ask-answer" data-person-ask-answer>
+        <div className="flex flex-col gap-2" data-block="person-ask-answer" data-person-ask-answer>
           <VoiceTextarea title={ui.answerTitle} hint={ui.answerHint} value={reply} onChange={setReply} lang={lang} rows={4} disabled={busy} />
+          {!ask.zone && <PersonAskFiles id={ask.id} url={url} files={files} ui={ui} disabled={busy} onChange={setFiles} />}
         </div>
       )}
       {/* 768: a secret is typed here and «Сохранить» closes the request — no «Готово» without it */}
@@ -116,7 +120,7 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         {/* 877-3: a creator report closes by «Отправить» / «Не отправлять» in its modal — no «Готово» */}
         {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} onHold={onHold} />}
         {/* 893-7 (Roma 2860): only a checked success closes a card — the press claims it, the asker checks («Проверяю…») */}
-        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy || (ask.answer === true && !reply.trim())} onClick={() => onDone(ask, ask.answer ? reply.trim() : undefined)} data-person-ask-done>{ask.claimedAt ? ui.checking : ask.answer ? ui.answerSend : ui.done}</Button>}
+        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy || (ask.answer === true && !reply.trim() && files.length === 0)} onClick={() => onDone(ask, ask.answer ? reply.trim() : undefined)} data-person-ask-done>{ask.claimedAt ? ui.checking : ask.answer ? ui.answerSend : ui.done}</Button>}
       </div>
     </div>
   )

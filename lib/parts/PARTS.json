@@ -1717,7 +1717,8 @@
       "usedBy": [
         "_tools/translations-dialog/client/translation-cell.client.tsx",
         "app/api/transcribe/route.ts",
-        "components/form/voice-control.client.tsx"
+        "components/form/voice-control.client.tsx",
+        "lib/node/person-ask-files.ts"
       ],
       "body": [
         "_tools/voice-input/client/use-voice-recorder.ts",
@@ -3122,6 +3123,7 @@
         "app/[lang]/(architectLayer)/architect/stripe/_agent-kit/client/claude-subscription.client.tsx",
         "app/[lang]/(architectLayer)/architect/vectors/_agent-kit/client/claude-subscription.client.tsx",
         "components/ai-provider/ai-provider-card.tsx",
+        "components/architect/person-ask-files.client.tsx",
         "components/architect/person-ask.client.tsx",
         "components/dashboard/node-passport.client.tsx",
         "components/dashboard/subscriptions-board.client.tsx",
@@ -3355,6 +3357,7 @@
         "components/architect/menu-search.client.tsx",
         "components/architect/person-ask-admin.client.tsx",
         "components/architect/person-ask-card.client.tsx",
+        "components/architect/person-ask-files.client.tsx",
         "components/architect/person-ask-report.client.tsx",
         "components/architect/person-ask-secret.client.tsx",
         "components/architect/person-ask.client.tsx",
@@ -3940,6 +3943,7 @@
         "app/[lang]/(architectLayer)/architect/vectors/_agent-kit/client/telegram-channel.client.tsx",
         "components/ai-elements/web-preview.tsx",
         "components/architect/person-ask-admin.client.tsx",
+        "components/architect/person-ask-files.client.tsx",
         "components/auth/google-setup.client.tsx",
         "components/auth/resend-dns.client.tsx",
         "components/auth/resend-setup.client.tsx",
