@@ -36,3 +36,12 @@ first word; a question of fact is not this.» The skill: group own-service-props
 **Open points (honest):** a model switch restarts the element's session (the conversation continues — measured on the core's switch);
 the deep memory is the core's — an element reads its own data, the core's memory only through the main agent; the scout element does not
 exist yet — the skill finds it by role, never by a name.
+
+## Roma 3399 (22:18, verbatim) — no model switch
+«Переключение модели это плохо потому что оно будет требовать сброса контекста а это дорого. Давай будем оставаться в рамках той же модели
+но просто повышать её размышления до максимума? А потом сбрасывать прям к той же модели назад?»
+My answer 3400: the same model, deeper thinking for one turn, no reset. Way 1 (my pick): the keyword «ultrathink» — the agent asks «Это
+важно? Подумаю по максимуму?», the node appends «ultrathink» to the person's next message when it relays it; that one turn thinks at
+max, the next ones as before. Way 2: an effort command typed into the live session, if our Claude Code version has one. **To measure
+before the skill is written:** on this node, does «ultrathink» in a relayed message raise the thinking of that turn, and does it leave
+the context and the session as they were.
