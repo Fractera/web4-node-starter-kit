@@ -31,10 +31,12 @@ the run's status (`person-run.cjs` status 12c987c5), GitHub heads = HEAD, `ask-p
 **Roma 3265 (18:04):** deleting «Редиска» on fractera.ai the Pult sent him to the site in the phone, not signed in — «это жутко … ты это
 делал или нет». My answer 3266: no — 903-2 not built, my miss not to say it at the release. **Order now: 903-2 FIRST, then one core
 build for 903-2 + 904, eyes, release 1.3.17.**
-**903-2 committed 7580849a** (the card `delete:<id>`, `lib/node/tg-app/delete-door.ts` + `delete-window.cjs`, tg-app 24 green, tsc
-clean). Asked Roma (3267) for ONE core build for 903-2 + 904; proof plan after it: a temp own app born (free, no cards), the Pult by eyes
-with initData signed by `telegram-webapp.cjs sign` (the bot token from the node's data), a wrong name → nothing, the right name + the
-second press → gone from the registry, its port silent; screenshots to Roma; then release 1.3.17 (copy logs/903-release-1316.sh).
+**18:25 Roma 3275: «выполни сразу и дай мне одно обновление 17»** — his yes to the build. Done before it: 903-2 7580849a, 904-3 badge
+16c25bc5 (free before no-Claude), notes 1.3.17 5702e55e, script `logs/904-release-1317.sh`, prebuild RC=0. Servers card 23894757 (1.3.16,
+answer card) waits him. **The core build (serve:rebuild) started ~18:26.** After it: (a) proof — a temp own app «Проба 904» born
+(`free: yes`, no admin/bot cards, invite --list), the Pult by eyes with signed initData (`telegram-webapp.cjs sign`), a wrong name →
+nothing, the right name + second press → gone; (b) `bash logs/904-release-1317.sh --check`; (c) the card «Выпусти Fractera 1.3.17»
+`--run bash logs/904-release-1317.sh`, screenshots to Roma; after RELEASE_DONE — the servers card for 1.3.17 at once (he was angry I forgot it).
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
