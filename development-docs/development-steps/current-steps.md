@@ -45,9 +45,10 @@ a native without a bot of its own 404, a forged call refused (`no-hash`).
 **1.3.11 RELEASED** (Roma's «Выполнить», run-9e845d04 RC=0): template tag v0.3.260 on GitHub, Fractera main = fork main = workbench =
 9b6c5ab7. Before the server: server-wall re-read for the batch; `check:bundle-requires` OK, `prove:build-wall` OK (75 s). dqtfc TOOK
 v0.3.260 (23a19ff, no conflicts, its prebuild RC=0), recorded fc1bb5f3, deployed — live build 2026-12-03 09:28; reported to Roma (3079).
-**NEXT ACTION:** card 2206036b waits for Roma — fractera.ai: «привет» to a walled bot → «Проверить снова» → «Обновить сборку ядра» →
-«привет» again (my Chrome is not signed in there: his act). On his «Готово»: health builtAt/commit 9b6c5ab7 on architect.fractera.ai, his
-two «привет» answers, then 898-7 live (a walled test element signed out → in from the phone).
+**fractera.ai on 1.3.11** (Roma's presses; its merge commit 3c93e2de, built 09:37, up 09:41): the server's Pult carries csCard, «Подписка
+неактивна», BotFather `?text=%2Fnewbot`; a forged `claude-login` → `no-hash`. Card 2206036b closed by me.
+**NEXT ACTION:** Roma's word on the walled bot's two «привет» (before/after) — asked 3081; then 898-7 live on fractera.ai: a walled test
+element signed out → «Войти в Claude» from the phone → its bot answers again.
 **Waiting on Roma:** (a) fractera.ai — did the factory card appear by itself? does a walled element bot answer «привет»? (b) release 899
 now or with 898? (c) the 894-5 rehearsal (Rediska → QR → second phone) on fractera.ai after his answers.
 
