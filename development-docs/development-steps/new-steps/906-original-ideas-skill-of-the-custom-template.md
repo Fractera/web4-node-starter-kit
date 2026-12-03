@@ -85,3 +85,14 @@ from X's pricing page at the moment of the offer, never from memory, and a yes; 
 its window; (3) **no API, posts behind a sign-in** — the person's own account and reading with them present, by the site's rules.
 Strengthened: which network sits on which shelf is a table of the node (data, checked at primary sources, kept up), never the model's
 memory; a scout on an API is a script without a model (the law «repeated work moves to scripts»).
+
+## Roma 3409 (22:31, the gist verbatim) — three depths; the skill is not for every idea
+«если пользователь просит идеи для пирога то вряд ли нужно активировать весь этот процесс если тебе это очевидно просто отвечай из
+обученный памяти модели. Если же это глубинный вопрос например: дай мне идеи для следующих 10 публикаций которые будут супер креативными
+и будут явно отличаться от обычных идей то это как раз то что нужно … а для любого среднего варианта лучше спросить: хотите ли вы чтобы я
+сейчас ответил из собственной памяти модели и кстати говоря вы можете попросить меня использовать максимальный режим размышлений но есть
+предложения получше это использование моего собственного алгоритма и инструментов для глубокого изучения вопроса»
+My answer 3410: the activation law sorts first. «An idea, advice or opinion asked for → weigh its depth first: plain (a pie) — answer
+from the model's own knowledge, no skill; deep (10 posts unlike anyone's) — the skill original-ideas, the whole road with the light
+boast; middle — ONE question with three ways: from my knowledge now · thinking at max · my own road (your patterns, fresh search,
+scouts).» The skill carries examples of every depth, Roma's own among them (the pie, the 10 posts), so the sorting is not a guess.
