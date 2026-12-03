@@ -34,13 +34,14 @@ at the core's start, root tab only in the full menu) — built here bf7eb54e, ey
 **898-3 DONE** (the kit's `login-runner.cjs`, `globalThis.__web4ClaudeLogin`; test 7/7 with a live wrong code).
 **898-4 DONE** (the card + screen `claude-signin.cjs`, door `claude-login-door.ts`; eyes `logs/eyes/898-*-s.png`).
 **898-5 DONE** (the bot line's «Войти в Claude», the element sign-in page `?el=<id>&view=claude`, node account guarded).
-**NEXT ACTION:** 898-6 template /tg → one build, release 1.3.11 (899 + 898) by Roma's run of a release script (pattern
-`logs/894-release-1310.sh`; he runs it in the terminal with «!» — the Pult is blocked from Spain while LaLiga blocks Cloudflare IPs).
-**900 (Roma 3055, a BLOCKER of his server test, rides in 1.3.11 with 898+899):** BotFather opens with /newbot as a draft (`?text=%2Fnewbot`,
-core.telegram.org/api/links) — 900-1..4 done in code (the panel bot page too); intake `new-steps/900-botfather-opens-with-newbot.md`.
-**899-5 (Roma 3058, 2026-12-03 ~00:44: «карточка отправляет меня в терминал. Какая глупость»):** the home's fourth action and the start card
-now link `?create=custom` → the left menu's own «Новый элемент» window (`create-draft-button.client.tsx`); a stale card is put again;
-test start-cards ok, tsc + guards green — the eye proof waits for the core build.
+**898-6 DONE in code:** the core gives `agent.signIn` (c8fb8f22); the custom workshop carries 0826fce (+ the parts map), its dry release
+green and tsc clean — ✗ the node's token got 403 on the template push (`===TEMPLATE_NO_RIGHT===`): the tag goes in Roma's release script
+(my local v0.3.260 tag deleted, never pushed). **1.3.11 READY:** RELEASE.json committed, `logs/898-release-1311.sh` (custom v0.3.260 + pin,
+native v0.1.96 skipped, prebuild, workbench → Fractera → fork); its `--check` stops only at «build the core first»; the core's whole
+prebuild is GREEN (RC=0) on HEAD.
+**NEXT ACTION:** asked Roma «собрать сейчас?» (Telegram, 2026-12-03 ~02:40) → on his yes: `npm run serve:rebuild`, eyes of the home's
+fourth action (the «Новый элемент» window opens) and the Pult → Roma runs `bash logs/898-release-1311.sh` with «!» (no build meanwhile!) →
+after ===RELEASE_DONE===: offer the born elements the template (`npm run template -- offer custom <id>`), the servers' window, 898-7 live.
 **Waiting on Roma:** (a) fractera.ai — did the factory card appear by itself? does a walled element bot answer «привет»? (b) release 899
 now or with 898? (c) the 894-5 rehearsal (Rediska → QR → second phone) on fractera.ai after his answers.
 
