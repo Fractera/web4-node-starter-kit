@@ -4,12 +4,12 @@
   "notes": {
     "en": [
       "A card can take your answer: the agent puts a question with a text field, you type or dictate the answer in the panel or in the Pult, and it reaches the agent with the press.",
-      "The glossary on the home names every bot, app and site of the node: the Pult, the bot factory, the app and bot of a native element, of root and of a custom element, the node's root address and an element's own site.",
+      "The home's glossary names every bot, app and site of the node: the Pult, the bot factory, the apps of native, root and custom elements, the node's root address, an element's own site.",
       "An anonymous A2A call from the internet that is refused for no node key now comes to Telegram as one line instead of two."
     ],
     "ru": [
       "Карточка умеет принять ваш ответ: агент задаёт вопрос с полем, вы пишете или надиктовываете ответ в панели или в Пульте, и он приходит агенту вместе с нажатием.",
-      "Глоссарий на главной называет всех ботов, приложения и сайты узла: Пульт, фабрику ботов, приложение и бот нативного элемента, корня и кастомного элемента, корневой адрес узла и собственный сайт элемента.",
+      "Глоссарий на главной называет всех ботов, приложения и сайты узла: Пульт, фабрику ботов, приложения нативного, корневого и кастомного элемента, корневой адрес узла, сайт элемента.",
       "Анонимный вызов A2A из интернета, отклонённый без ключа узла, теперь приходит в Telegram одной строкой, а не двумя."
     ]
   }
