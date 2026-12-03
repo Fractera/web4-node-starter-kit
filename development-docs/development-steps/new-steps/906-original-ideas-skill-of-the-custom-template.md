@@ -50,3 +50,17 @@ the context and the session as they were.
 A custom element has its OWN space of the node's memory (element instruction: `npm run memory -- remember "<…>" --project <group>/<item>`,
 `recall`), its person's interests (`npm run interests`, skill proactivity) and its diary with the meaning hints before each message.
 The patterns come from these three, with no hop through the main agent.
+
+## Roma 3403 (22:23, the gist verbatim) — a light boast; the browser with the person present
+«В легкой форме очень аккуратно хвастаемся: попробуем сейчас сделать то что другие не могут а мы умеем потому что у нас есть: – граф знаний
+и глубинная память – если есть инструмент для парсинга интернета в реальном времени – дозорные … если есть. … для многих вещей понадобится
+чтение браузера с использованием расширения Chrome например LinkedIn … ты не сможешь прочитать если пользователь не залогинился … Как это
+меняет наш навык?»
+My answer 3404: the boast names ONLY what this element really has (checked first: its memory space and graph, a web-search hand, scouts);
+a missing one — one line offering it. Sources in two classes: **without the person** (its memory and graph, the web search, the scouts —
+always, from the phone too) and **with the person present** (anything behind their sign-in: their LinkedIn feed — they sit at the
+computer, signed in themselves, the Claude in Chrome extension on; the agent only reads, never presses or publishes; the skill asks
+«Ты сейчас за компьютером? Могу прочитать твою ленту, только чтение»; no → it goes on without that source, never waits). The site's own
+rules first (`npm run site-rules`; CLAUDE.md §6 — a claim about a foreign service only from its primary source): before the skill is
+built, LinkedIn's User Agreement is read at its source; if automated reading is forbidden — the lawful ways: the person's own data export
+(«Get a copy of your data») or their screenshots.
