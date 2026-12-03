@@ -22,7 +22,10 @@ status gives an element its model/effort). The skill **original-ideas** lives in
 --deep/--deep-back`, 6d25321 scouts looked for first); root workshop 155bf45.
 **Roma 3415 (verbatim):** «Теперь я хочу чтобы мы залили этот навык вместе лекарством для с прошлой проблемы жду от тебя команду для
 запуска сборки» — his yes to the build. **The build was started detached at ~22:50 after a green prebuild.**
-**Next action after the build:** `bash logs/906-release-1319.sh --check` (custom v0.3.263, native v0.1.98 skip, root v3.0.73, pins,
+**23:00 1.3.19 RELEASED WHOLE** (Roma's press 54a9ae8e): Fractera main = fork main = 6f52d5a2; custom v0.3.263, root v3.0.73; natives
+auth v2.4.52, data v2.2.40, storage v1.1.60, embeddings v0.1.39, cache v0.1.53, stripe v1.3.52, market v0.1.10. Servers card 8a96dbfd
+(answer card) waits Roma — his servers' answers come back into it; on a failure: read the report, fix at once.
+**(done) Next action after the build:** `bash logs/906-release-1319.sh --check` (custom v0.3.263, native v0.1.98 skip, root v3.0.73, pins,
 natives rollout with 5 files, root element instruction, core) → card `npm run ask-person -- --run "bash logs/906-release-1319.sh"`
 «Выпусти Fractera 1.3.19: нажми «Выполнить»» → WATCH it to RELEASE_DONE (a background loop on person-run status) → verify tags and heads
 → the servers card «Обнови fractera.ai и aifa.dev до Fractera 1.3.19» (answer card). Roma then deletes old Редиска, births a new own app
