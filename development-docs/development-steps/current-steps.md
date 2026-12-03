@@ -24,6 +24,7 @@ his). Cards have NO answer field → build it (a textarea in a card's window —
 the answer reaching me with person-done; text answer stored with the card), one build with the glossary (~1 h), then one card per item
 of his list. Until then he answers in the chat. **Asked: «Собрать ядро, как только будет готово?» — his answer is the build's yes.**
 **Waiting on Roma:** that answer; the walled bot's two «привет» around the 1.3.11 server update (asked 3081).
+**Roma 3100 (11:18) «Собирай» — the core build started detached ~11:20, prebuild RC=0; on return: serve:status, then the proofs below.**
 **901 progress (2026-12-03 ~11:50):** plan `new-steps/901/` (d46aeae1; Roma 3093 «901 начинай»). 901-1 glossary 7cc576e4 (7 entries
 en+ru; root has NO /tg — said honestly). 901-2 answer field aa90fe34 (`ask-person --answer`; panel VoiceTextarea, Pult «✍️ Вопрос»;
 the reply rides claimText; tests 32/32). 901-4 report 2e1da5f6 (`reports/feature-the-bot-instructions-…`: custom/native in sync, root
