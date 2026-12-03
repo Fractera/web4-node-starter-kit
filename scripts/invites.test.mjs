@@ -107,5 +107,33 @@ await test('«Взять себе» takes a free element and burns its QR; a sec
   rmSync(root, { recursive: true, force: true })
 })
 
+// 904-6 (Roma 3323): an app of its own — its admin comes back by the ticket, never a node session; the page makes the app account itself
+await test('the admin of an app of its own comes back by its ticket; a wrong or stale ticket opens nothing (negative control)', async () => {
+  const root = fresh()
+  inv.free(root, 'l31ak')
+  assert.equal(inv.issueTicket(root, 'l31ak'), null, 'no ticket before the take')
+  const { code } = inv.code(root, 'l31ak')
+  inv.take(root, code, 'rediska@gmail.com')
+  const t = inv.issueTicket(root, 'l31ak')
+  assert.match(t, /^[A-Za-z0-9_-]{22}$/)
+  assert.equal(inv.byTicket(root, 'l31ak', t), 'rediska@gmail.com')
+  for (const bad of ['', null, 'A'.repeat(22), `${t}x`]) assert.equal(inv.byTicket(root, 'l31ak', bad), null)
+  assert.equal(inv.byTicket(root, 'other', t), null, 'one element only')
+  const t2 = inv.issueTicket(root, 'l31ak')
+  assert.equal(inv.byTicket(root, 'l31ak', t), null, 'a new ticket kills the old one')
+  assert.equal(inv.byTicket(root, 'l31ak', t2), 'rediska@gmail.com')
+  rmSync(root, { recursive: true, force: true })
+})
+await test('the join page: an app of its own asks e-mail and password on the page and never sends to the node\'s sign-up; no «try in a minute» for a reason a retry cannot cure', () => {
+  const page = req('../lib/node/join/page.cjs')
+  const h = page.html()
+  const at = h.indexOf("if(s==='welcome'&&data.own)"), end = h.indexOf("if(s==='welcome'){", at)
+  assert.ok(at > 0 && end > at)
+  const own = h.slice(at, end)
+  assert.ok(own.includes("take(g0,{email:em.value.trim(),password:pw.value})") && !own.includes('signIn.register'), 'the app account is made on the page')
+  assert.ok(h.includes("ticket:tkt()") && h.includes("localStorage.setItem('fractera-join-ticket',d.ticket)"))
+  assert.ok(!h.includes('Попробуйте через минуту.\'') && !/Try again in a minute\.'/.test(h.replace(/'auth-unreachable'[^}]*/g, '')))
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\n===INVITES_OK===')

@@ -27,7 +27,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) return no("json-only", 415)
   if (limited(req)) return no("too-many", 429)
-  const body = (await req.json().catch(() => null)) as { do?: unknown; code?: unknown; lang?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { do?: unknown; code?: unknown; lang?: unknown; ticket?: unknown; email?: unknown; password?: unknown } | null
   const out = await joinAction(req, body)
   return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
 }

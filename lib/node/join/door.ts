@@ -13,6 +13,7 @@ import factory from "@/lib/node/bot-factory.cjs"
 import asks from "@/lib/node/person-asks.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
 import elementAdmin from "@/lib/web4-items/element-admin-role.cjs"
+import elementApp from "@/lib/web4-items/element-app.cjs"
 import bases from "@/lib/auth/sign-in-bases.cjs"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 import { getSession } from "@/lib/auth/get-session"
@@ -63,7 +64,9 @@ function info(id: string, lang: Lang) {
   return { name: elementName(id, lang), node: nodeName(lang), site: (tgMenu.elementSite(ROOT, id) as string | null) ?? null, lang: s.lang, nodeSub: s.nodeSub }
 }
 
-export async function joinAction(req: NextRequest, body: { do?: unknown; code?: unknown; lang?: unknown } | null): Promise<Out> {
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
+
+export async function joinAction(req: NextRequest, body: { do?: unknown; code?: unknown; lang?: unknown; ticket?: unknown; email?: unknown; password?: unknown } | null): Promise<Out> {
   const lang: Lang = body?.lang === "ru" ? "ru" : "en"
   const what = body?.do
   const code = typeof body?.code === "string" ? body.code : ""
@@ -72,9 +75,13 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
   const b = invites.byCode(ROOT, code) as { state: "open" | "taken" | "unknown"; element?: string; by?: string | null }
   if (b.state === "unknown" || !b.element) return { ok: true, state: "unknown" }
   const id = b.element
-  const s = await getSession(req)
+  // 904-6 (fractera.ai, Roma 3323): an APP OF ITS OWN keeps its own people — its admin is never a node account, so its page takes the
+  // e-mail and the password itself (the sign-in creates the account among the app's people) and comes back with the ticket, not a session
+  const own = (elementApp.appOf(id, ROOT) as string) === "own"
+  const s = own ? null : await getSession(req)
   const architect = !!s && (s.roles.includes("architect") || !!s.viaMachine || !!s.viaShowcase)
-  const email = s && !architect && !s.userId.endsWith("@agent") ? s.email : null
+  const byTicket = own && b.state === "taken" ? (invites.byTicket(ROOT, id, body?.ticket) as string | null) : null
+  const email = own ? byTicket : s && !architect && !s.userId.endsWith("@agent") ? s.email : null
   const mine = b.state === "taken" && !!email && !!b.by && email.toLowerCase() === b.by.toLowerCase()
 
   if (b.state === "taken" && !mine) return { ok: true, state: "taken", name: elementName(id, lang) }
@@ -91,17 +98,22 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
       await drainFactory(ROOT).catch(() => null)
       return { ok: true, bot: botOf(id) }
     }
-    return { ok: true, state: "admin", ...info(id, lang), email, bot: botOf(id), factory: (factory.state(ROOT) as { ready: boolean }).ready }
+    return { ok: true, state: "admin", ...info(id, lang), email, own, bot: botOf(id), factory: (factory.state(ROOT) as { ready: boolean }).ready }
   }
   // the code is open
   if (what === "take") {
     if (architect) return { ok: false, reason: "architect", status: 403 }
-    if (!email) return { ok: false, reason: "not-signed-in", status: 401 }
+    const ownEmail = own && typeof body?.email === "string" ? body.email.trim().toLowerCase() : ""
+    const password = own && typeof body?.password === "string" ? body.password : ""
+    if (own && !EMAIL.test(ownEmail)) return { ok: false, reason: "bad-email", status: 400 }
+    if (own && (password.length < 8 || password.length > 200)) return { ok: false, reason: "password-length", status: 400 }
+    const who = own ? ownEmail : email
+    if (!who) return { ok: false, reason: "not-signed-in", status: 401 }
     const role = elementAdmin.adminRoleOf(registry(), id) as string
     if (!role) return { ok: false, reason: "no-admin-role", status: 409 }
-    const t = invites.take(ROOT, code, email) as { ok: boolean; reason?: string }
+    const t = invites.take(ROOT, code, who) as { ok: boolean; reason?: string }
     if (!t.ok) return { ok: false, reason: t.reason ?? "taken", status: 409 }
-    const g = await grantElementAdmin({ email, role, element: id })
+    const g = await grantElementAdmin({ email: who, role, element: id, ...(own ? { password } : {}) })
     if (!g.ok) {
       invites.untake(ROOT, id, code)
       console.log(`[node/invites] ${id}: the sign-in refused the role — ${g.reason}; the invitation lives again`)
@@ -112,10 +124,11 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
     // the birth's admin card of this element, if one still waits, is answered now
     for (const a of (asks.open(ROOT) as { id: string; secret?: { kind?: string; element?: string } }[]).filter((x) => x.secret?.kind === "element-admin" && x.secret.element === id)) asks.drop(ROOT, a.id)
     const nl = noticeLang(ROOT)
-    await sendNotice(ROOT, { kind: "admin", from: "build", who: elementName(id, nl), text: WORDS[nl].took.replace("{email}", email) }).catch(() => null)
-    console.log(`[node/invites] ${id} (${role}): taken by its invitation — ${g.created ? "a new account" : "an existing account"} got the role`)
-    return { ok: true, state: "admin", ...info(id, lang), email, bot: botOf(id), factory: (factory.state(ROOT) as { ready: boolean }).ready }
+    await sendNotice(ROOT, { kind: "admin", from: "build", who: elementName(id, nl), text: WORDS[nl].took.replace("{email}", who) }).catch(() => null)
+    console.log(`[node/invites] ${id} (${role}): taken by its invitation — ${g.created ? "a new account" : "an existing account"} got the role${own ? " (among the app's own people)" : ""}`)
+    return { ok: true, state: "admin", ...info(id, lang), email: who, own, ...(own ? { ticket: invites.issueTicket(ROOT, id) } : {}), bot: botOf(id), factory: (factory.state(ROOT) as { ready: boolean }).ready }
   }
+  if (own) return { ok: true, state: "welcome", own: true, ...info(id, lang) }
   if (architect) return { ok: true, state: "architect", name: elementName(id, lang), signIn: links }
   if (email) return { ok: true, state: "signed", ...info(id, lang), email, signIn: links }
   return { ok: true, state: "welcome", ...info(id, lang), signIn: links }
