@@ -435,6 +435,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   A key, a token or a password the work needs — its secure form is OFFERED FIRST, in that same answer (the owner, 2026-12-02: «я выведу
   вам защищенную форму для передачи ключа в переменной окружения прямо из этого чата. Почему это безопасно? Можете спросить — я
   отвечу»); which form for which secret, and the true answer to «почему безопасно», — that skill.
+- **Deleting elements: one by one, by name, after the loss sheet** (the fractera.ai report, Roma 3238): a class or a count («все», «лишние»,
+  «кроме…») is a question, never an act — name each element with its loss sheet (`GET /api/architect/items/<id>` → `sheet`) and wait for
+  the names; a live element (the root site, an app of its own, one that serves others, databases, big data) is deleted only by the
+  person's own press — the door refuses an agent with 409 `live-element`.
 - The Fractera mark in the footer is never touched or moved up.
 - Never read the node's `.env.local` — it holds the keys of the whole node. Never read or edit an element's code — elements build
   themselves (the core's settings deny `WEB4-ITEMS/**`).

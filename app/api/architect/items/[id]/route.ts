@@ -8,6 +8,7 @@ import { deleteElement, deletionRisk, isBornElement } from "@/lib/web4-items/ele
 import { elementDisplayName } from "@/lib/web4-items/element-name"
 import { sameName } from "@/lib/web4-items/name-match.mjs"
 import { refreshCatalog } from "@/lib/web4-items/catalog-push"
+import losses from "@/lib/web4-items/loss-sheet.cjs"
 
 // УДАЛЕНИЕ РОЖДЁННОГО WEB4 ЭЛЕМЕНТА (325-5, «Удалить насовсем»). GET — что потеряется (коммиты, которых нет в GitHub); DELETE
 // `{ confirm }` — НАЗВАНИЕ элемента для людей (749-1, владелец 2026-11-15: «вместо того чтобы показать его название ты показываешь
@@ -32,16 +33,29 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params
   const g = await gate(req, id)
   if (g) return g
-  return NextResponse.json({ ok: true, address: draftAddress(id), ...deletionRisk(id) }, noStore)
+  // 903-1: the loss sheet — what the deletion takes away, and whether the element is LIVE (then only the person's own press deletes it)
+  return NextResponse.json({ ok: true, address: draftAddress(id), ...deletionRisk(id), sheet: losses.lossSheet(process.cwd(), id) }, noStore)
 }
 
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const g = await gate(req, id)
   if (g) return g
-  const body = (await req.json().catch(() => null)) as { confirm?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { confirm?: unknown; sheet?: unknown } | null
   if (!sameName(body?.confirm, elementDisplayName(id))) {
     return NextResponse.json({ ok: false, error: "confirm-mismatch" }, { status: 409, ...noStore })
+  }
+  // 903-1 (the fractera.ai report, Roma 3238): a LIVE element — the node's root site, an app of its own, one that serves others, holds
+  // databases or a big data space — is deleted only by the person's own press in the panel's window, which showed its loss sheet and
+  // sends back its fingerprint; a call that is not the browser's own (no same-origin fetch mark) or without that sheet gets 409
+  // `live-element` with the sheet, and nothing is touched. A request that names a class («все», «лишние») is a question, never this call.
+  const sheet = losses.lossSheet(process.cwd(), id) as { live: boolean; fingerprint: string }
+  if (sheet.live) {
+    const browser = req.headers.get("sec-fetch-site") === "same-origin"
+    if (!browser || body?.sheet !== sheet.fingerprint) {
+      console.log(`[items/delete] ${id} refused — live-element (${browser ? "the sheet was not the one shown" : "not the person's window"})`)
+      return NextResponse.json({ ok: false, error: "live-element", sheet }, { status: 409, ...noStore })
+    }
   }
   const r = await deleteElement(id)
   revalidatePath("/[lang]", "layout")

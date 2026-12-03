@@ -38,7 +38,7 @@ export type ElementSettingsUi = {
   /** 749-1: `title` carries `{name}` — the element's name for people; 803 (the owner): `label` carries `{name}` too — the word to type, named. */
   /** 750-4: an element the door cannot delete (installed with the node, not born in it) — the line instead of the button. */
   removeRefused: string
-  removeDialog: { title: string; text: string; label: string; confirm: string; deleting: string; cancel: string; mismatch: string; failed: string; riskNever: string; riskAhead: string; riskNone: string }
+  removeDialog: { title: string; text: string; label: string; confirm: string; deleting: string; cancel: string; mismatch: string; failed: string; riskNever: string; riskAhead: string; riskNone: string; sheetLive: string; sheetServes: string; sheetRoot: string; sheetOwn: string; sheetProvides: string; sheetDbs: string; sheetData: string; sheetChanged: string }
   /** 567: включение элемента — признак узла «выключен» с причиной. */
   power: Card
   /** 567-6: «Элемент в сети Web4» на «Настройках сайта». */
@@ -268,6 +268,14 @@ const DICT: Record<string, ElementSettingsUi> = {
       riskNever: "The element was never sent to GitHub: all {n} of its commits will be lost.",
       riskAhead: "{n} commit(s) of the element are not in GitHub — they will be lost.",
       riskNone: "Everything the element has is already in GitHub.",
+      sheetLive: "This element is live. With it goes:",
+      sheetServes: "its address {url}",
+      sheetRoot: "the node's root address — its site disappears",
+      sheetOwn: "an app of its own: its owner, its people and their accounts",
+      sheetProvides: "other elements use it: {list}",
+      sheetDbs: "its databases: {list}",
+      sheetData: "its data: {mb} MB",
+      sheetChanged: "What the element holds has changed since the window opened — open it again and read the list.",
     },
   },
   ru: {
@@ -491,6 +499,14 @@ const DICT: Record<string, ElementSettingsUi> = {
       riskNever: "Элемент ни разу не выгружался в GitHub: все его коммиты ({n}) будут потеряны.",
       riskAhead: "Коммитов, которых нет в GitHub: {n} — они будут потеряны.",
       riskNone: "Всё, что есть у элемента, уже лежит в GitHub.",
+      sheetLive: "Это живой элемент. Вместе с ним пропадёт:",
+      sheetServes: "его адрес {url}",
+      sheetRoot: "корневой адрес узла — его сайт исчезнет",
+      sheetOwn: "самостоятельное приложение: его хозяин, его люди и их аккаунты",
+      sheetProvides: "им пользуются другие элементы: {list}",
+      sheetDbs: "его базы данных: {list}",
+      sheetData: "его данные: {mb} МБ",
+      sheetChanged: "Пока окно было открыто, у элемента что-то изменилось — откройте его заново и прочитайте список.",
     },
   },
 }

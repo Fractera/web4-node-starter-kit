@@ -19,7 +19,8 @@ import type { ElementSettingsUi } from "../_i18n/element-settings.i18n"
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
-type Risk = { commits: number; unexported: number | null }
+type Sheet = { serves: string[]; rootDomain: boolean; dataBytes: number; databases: string[]; app: string; provides: string[]; live: boolean; why: string[]; fingerprint: string }
+type Risk = { commits: number; unexported: number | null; sheet?: Sheet }
 
 export function DeleteElementButton({ lang, id, name, internet, ui, dialogUi }: {
   lang: string
@@ -56,10 +57,12 @@ export function DeleteElementButton({ lang, id, name, internet, ui, dialogUi }: 
       const r = await fetch(`${BASE}/api/architect/items/${id}`, {
         method: "DELETE",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ confirm: typed.trim() }),
+        // 903-1: a live element — the window sends back the fingerprint of the loss sheet it showed
+        body: JSON.stringify({ confirm: typed.trim(), sheet: risk?.sheet?.fingerprint ?? null }),
       })
       const d = (await r.json().catch(() => null)) as { ok?: boolean; steps?: Array<{ step: string; ok: boolean; detail?: string }> } | null
-      if (r.status === 409) { setError(w.mismatch); setBusy(false); return }
+      const err = (d as { error?: string } | null)?.error
+      if (r.status === 409) { setError(err === "live-element" ? w.sheetChanged : w.mismatch); setBusy(false); return }
       if (!d?.ok) {
         const failed = (d?.steps ?? []).filter((s) => !s.ok).map((s) => `${s.step}${s.detail ? ` (${s.detail})` : ""}`).join(", ")
         setError(failed ? `${w.failed} ${failed}` : `${w.failed} ${r.status}`)
@@ -105,6 +108,7 @@ export function DeleteElementButton({ lang, id, name, internet, ui, dialogUi }: 
       >
         <div className="flex flex-col gap-2">
           {riskLine && <p className="text-sm font-medium text-destructive" data-delete-risk>{riskLine}</p>}
+          {risk?.sheet?.live && <LossSheet sheet={risk.sheet} w={w} />}
           {/* ✗ 2026-11-19 (the owner): «форма явно показывает что я должен ввести адрес … Ты должен явно написать введите слово Марина» —
               the word to type is named in the label itself; the address line is gone */}
           <Label htmlFor={`confirm-element-${id}`}>{w.label.replace("{name}", name)}</Label>
@@ -113,5 +117,24 @@ export function DeleteElementButton({ lang, id, name, internet, ui, dialogUi }: 
         </div>
       </AppDialog>
     </>
+  )
+}
+
+// 903-1: what a live element takes with it — read before the name is typed
+function LossSheet({ sheet, w }: { sheet: Sheet; w: ElementSettingsUi["removeDialog"] }) {
+  const lines = [
+    ...(sheet.why.includes("root-site") ? [w.sheetRoot] : sheet.serves.map((u) => w.sheetServes.replace("{url}", u))),
+    ...(sheet.app === "own" ? [w.sheetOwn] : []),
+    ...(sheet.provides.length ? [w.sheetProvides.replace("{list}", sheet.provides.join(", "))] : []),
+    ...(sheet.databases.length ? [w.sheetDbs.replace("{list}", sheet.databases.join(", "))] : []),
+    ...(sheet.dataBytes >= 1048576 ? [w.sheetData.replace("{mb}", String(Math.round(sheet.dataBytes / 1048576)))] : []),
+  ]
+  return (
+    <div className="flex flex-col gap-1 rounded-md border border-destructive/40 p-3 text-sm" data-block="delete-loss-sheet" data-delete-loss-sheet>
+      <p className="font-medium text-destructive">{w.sheetLive}</p>
+      <ul className="flex list-disc flex-col gap-0.5 pl-5 text-muted-foreground" data-block="delete-loss-sheet-list">
+        {lines.map((l) => <li key={l}>{l}</li>)}
+      </ul>
+    </div>
   )
 }
