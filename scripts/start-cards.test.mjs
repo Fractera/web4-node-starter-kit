@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 const req = createRequire(import.meta.url)
 const startCards = req('../lib/node/start-cards.cjs')
 const asks = req('../lib/node/person-asks.cjs')
+const zone = req('../lib/node/person-zone.cjs')
 
 const sent = []
 globalThis.fetch = async (url, opts) => {
@@ -28,7 +29,8 @@ const fresh = () => {
   writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: [{ id: 'auth', kind: 'core' }, { id: 'root', kind: 'user' }] }))
   return root
 }
-const open = (root) => asks.open(root).map((a) => a.check).sort()
+// 902-2: the zone card has its own test below; the start cards' tests read the rest
+const open = (root) => asks.open(root).map((a) => a.check).filter((c) => c !== 'zone').sort()
 const nodeBot = (root) => {
   const d = join(root, 'data', 'services', 'build', 'channel', 'telegram')
   mkdirSync(d, { recursive: true })
@@ -40,12 +42,12 @@ const born = (root) => writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-ite
 await test('a fresh node: a card for the subscription, Telegram and the first element; no factory before the node\'s bot', async () => {
   const root = fresh()
   const r = await startCards.ensureStartCards(root, { auth: () => ({ loggedIn: false }) })
-  assert.deepEqual(r.put.sort(), ['claude', 'element', 'telegram'])
+  assert.deepEqual(r.put.filter((k) => k !== 'zone').sort(), ['claude', 'element', 'telegram'])
   assert.deepEqual(open(root), ['start:claude', 'start:element', 'start:telegram'])
   // again: nothing twice
   const again = await startCards.ensureStartCards(root, { auth: () => ({ loggedIn: false }) })
   assert.deepEqual(again.put, [])
-  assert.equal(asks.open(root).length, 3)
+  assert.equal(asks.open(root).filter((a) => a.check !== 'zone').length, 3)
   rmSync(root, { recursive: true, force: true })
 })
 
@@ -62,8 +64,22 @@ await test('done actions close their cards; the factory card comes once the node
   nodeBot(root)
   born(root)
   const r = await startCards.ensureStartCards(root, { auth: () => ({ loggedIn: true }) })
-  assert.deepEqual(r.closed.sort(), ['claude', 'element', 'telegram'])
+  assert.deepEqual(r.closed.filter((k) => k !== 'zone').sort(), ['claude', 'element', 'telegram'])
   assert.deepEqual(open(root), ['factory'])
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('902-2 a node without the person\'s zone gets one answer card «zone»; once the zone is written the card closes — never twice', async () => {
+  const root = fresh()
+  await startCards.ensureStartCards(root)
+  await startCards.ensureStartCards(root)
+  const cards = asks.open(root).filter((a) => a.check === 'zone')
+  assert.equal(cards.length, 1)
+  assert.equal(cards[0].answer, true)
+  zone.set(root, 'build', 'Europe/Madrid')
+  const r = await startCards.ensureStartCards(root)
+  assert.ok(r.closed.includes('zone'))
+  assert.equal(asks.open(root).some((a) => a.check === 'zone'), false)
   rmSync(root, { recursive: true, force: true })
 })
 

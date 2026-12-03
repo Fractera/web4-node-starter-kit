@@ -22,6 +22,16 @@ import { createRequire } from 'node:module'
 import { basename, dirname, extname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// 902-3: the person's wall time («YYYY-MM-DD HH:MM» in their zone) → this machine's wall time; no zone yet — as said, with a line about it
+function onMachineWall(said) {
+  const zone = createRequire(import.meta.url)(join(dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'node', 'person-zone.cjs'))
+  const z = zone.get(dirname(dirname(fileURLToPath(import.meta.url))), 'build')
+  if (!z) { console.log(`(the person's time zone is unknown — ${said} is taken on this machine's wall, ${zone.machine()}; ask them: npm run zone)`); return said }
+  const out = zone.convert(said, z.tz)
+  if (out && out !== said) console.log(`(the person's ${said} ${z.tz} = ${out} on this machine, ${zone.machine()})`)
+  return out ?? said
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
 const commands = require('../lib/agent-kit/commands.cjs')
@@ -182,7 +192,9 @@ if (cmd === 'remember') {
   if (!text && !files.length) fail('REMEMBER', 'nothing to keep — remember "<the words>" [--file <path>]')
   // 636 (владелец узла 2026-11-03: «сейчас мы говорим о памяти у которой напоминания являются её собственной сутью»): срок — дата, которую
   // посчитал главный агент; память кладёт фразу и запись в свой календарь, а в срок передаёт слова главному агенту (`tell-core`).
-  const at = flags('--remind-at')[0]
+  // 902-3 (Roma 3120): the time the person named is on THEIR wall; the memory reads a bare time on this machine's wall — convert it here
+  const said = flags('--remind-at')[0]
+  const at = said ? onMachineWall(said) : undefined
   const remind = at ? { at, repeat: flags('--repeat')[0] ?? 'once', ...(flags('--remind-text')[0] ? { text: flags('--remind-text')[0] } : {}) } : null
   for (const f of files) if (!existsSync(f) || !statSync(f).isFile()) fail('REMEMBER', `no such file: ${f}`)
   if (!personMemoryOn()) fail('REMEMBER', 'the person switched the node\'s memory off («не запоминай») — nothing is kept until they say «запоминай снова» (npm run memory -- on)')

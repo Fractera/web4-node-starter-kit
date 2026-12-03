@@ -15,6 +15,7 @@ import { grantElementAdmin } from "@/lib/auth/element-admin"
 import { payerDone } from "@/lib/web4-items/market-purchase.mjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
+import zone from "@/lib/node/person-zone.cjs"
 import claudeCli from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/claude-cli.cjs"
 import invites from "@/lib/node/invites.cjs"
 
@@ -139,6 +140,19 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
       console.log(`[node/person-asks] ${id} (${via}) not yet — ${waiting.check} is not done`)
       return { notYet: "start-not-done" as const }
     }
+  }
+  // 902-2: the zone card — the answer is the zone; the node writes it (a zone it knows, else the card stays) and closes the card with no
+  // agent woken (the node checked it itself)
+  if (waiting?.check === "zone") {
+    const r = zone.set(ROOT, "build", String((waiting as Ask & { reply?: string }).reply ?? ""), "person") as { ok: boolean; tz?: string }
+    if (!r.ok) {
+      console.log(`[node/person-asks] ${id} (${via}) not yet — «${(waiting as Ask & { reply?: string }).reply ?? ""}» is not a time zone`)
+      return { notYet: "bad-zone" as const }
+    }
+    const z = asks.done(ROOT, id) as Ask | null
+    const tgz = z ? await asksTg.closed(ROOT, z, "closed").catch((e: unknown) => String(e)) : null
+    console.log(`[node/person-asks] ${id} done (${via}) → the person's zone ${r.tz} · no agent woken · telegram: ${tgz}`)
+    return { woke: "not-needed", who: "build", tg: tgz }
   }
   const tagCheck = typeof waiting?.check === "string" && waiting.check.startsWith("tag:") ? waiting.check : null
   if (tagCheck) {

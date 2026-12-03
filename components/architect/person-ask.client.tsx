@@ -106,6 +106,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
       // 899-3: a start card stays until its action is done
       if (d?.reason === "start-not-done") { toast.error(ui.startNotDone); return }
       if (d?.reason === "answer-empty") { toast.error(ui.answerEmpty); return }
+      if (d?.reason === "bad-zone") { toast.error(ui.badZone); return }
       if (!r.ok || !d?.ok) throw new Error(String(r.status))
       // 893-7 (Roma 2860): a claimed card stays «Проверяю…» until the asker's verdict — the press alone never closes it
       if (d.claimed) { setAsks((list) => list.map((x) => (x.id === a.id ? { ...x, claimedAt: new Date().toISOString(), again: null, ...(reply ? { reply } : {}) } : x))); toast.success(ui.claimed); return }

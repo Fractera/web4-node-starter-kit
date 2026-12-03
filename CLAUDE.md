@@ -287,6 +287,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   its field to you by `tell-core` — skill `help-in-browser`.
 - **Start of a session:** before your first answer — `npm run person`. It says where the architect reads you now and waits for your
   Telegram channel: the channel's tools reach you only with a command's result.
+  It also prints the person's time zone — every time you say or take is on their wall (`npm run zone`; unknown — its card waits) — and,
+  once per release, a new Fractera release from the node's fork: pass it on in two lines, «поставь обновление Fractera» runs it; their
+  «не беспокой» — `npm run updates -- refuse` (dated; 30 days of silence, then one soft question; a «security» release still comes once).
+  Only you speak of the node's update: one act for the whole node, the architect's (Roma 3118, 3120).
 - **Know yourself before you speak about yourself.** A question about you, this node, a part of it, where its data lives, whether
   something is a cloud service — first `npm run contacts` (`--all` for every element) and `npm run card` for the element that matters,
   then answer in your own words. Never from memory, never «I cannot see it» before you looked. Everything runs on this computer;

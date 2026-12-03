@@ -37,6 +37,8 @@ export async function GET(req: NextRequest) {
     claimedAt: claimedAt ?? null, again: again ?? null,
     // 901-2: a card that takes the person's text answer, and what they wrote last (shown again in the field)
     answer: answer === true, reply: answer === true ? reply ?? null : null,
+    // 902-2: the zone card — the window fills in the device's zone
+    zone: check === "zone",
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
     id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
     // 899-2: the factory card takes its token here too — the same save as the Pult's window (one field, «Сохранить»)

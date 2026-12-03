@@ -16,7 +16,7 @@ import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
 export type AskSecret = { kind: "env" | "openai" | "server-root" | "element-admin" | "bot-factory"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
-export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null }
+export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; zone?: boolean }
 
 type Props = {
   ask: Ask
@@ -40,7 +40,8 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
   // 781-5: a request whose button does the act — the core turns the autostart on, and only then the request closes (it wakes the agent)
   const [acting, setActing] = useState(false)
   // 901-2 (Roma 3082): an answer card — the person's text, dictated or typed, goes with the press; the last answer stands in the field
-  const [reply, setReply] = useState(ask.reply ?? "")
+  // 902-2: the zone card starts with this browser's zone — the person checks it and sends
+  const [reply, setReply] = useState(ask.reply ?? (ask.zone && typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "" : ""))
   const act = async () => {
     setActing(true)
     try {

@@ -565,6 +565,10 @@ if (cmd === 'person') {
   // 726-5: a line at the start of a session ONLY when money is red today (a provider refusing for money, a budget reached or not
   // lasting the day) — from the ledger, no model, no network; silence otherwise.
   for (const l of moneyRed()) console.log(`Money is red today — tell the architect in your first answer: ${l}`)
+  // 902-4 (Roma 3118): a new Fractera release in the node's fork — one line, once per release, silent while the person's refusal holds
+  try { const u = require(join(ROOT, 'lib', 'node', 'update-notice.cjs')); const l = u.lineFor(u.check(ROOT), String(p?.lang ?? LANG).startsWith('ru') ? 'ru' : 'en'); if (l) console.log(l) } catch { /* no network — next session */ }
+  // 902-2 (Roma 3120): the person's time zone — its card waits until it is said
+  try { const z = require(join(ROOT, 'lib', 'node', 'person-zone.cjs')); const n = z.now(ROOT, 'build'); console.log(n ? `The person's time zone: ${n.tz}, their clock now ${n.wall} — every time you say or take is on this wall (npm run zone -- convert).` : '===ZONE_UNKNOWN=== the person has not said their time zone: its card waits in the panel and the Pult; until then say times with their zone named (this machine: ' + z.machine() + ').') } catch { /* the zone is a courtesy here */ }
   if (bot && !(await channelUp(tg))) console.log(`Telegram bot @${bot} is yours, but its channel did not start in this session — the architect reads you in the core's terminal ${ORIGIN}/${LANG}/architect/build/terminal: answer there and say that the bot is silent.`)
   else if (bot && chat) console.log(`Telegram bot @${bot} is yours and its channel is up: write to the architect with the reply tool, chat_id ${chat}, language ${p?.lang ?? LANG}.`)
   else if (bot) console.log(`Telegram bot @${bot} is yours, but the architect has not written to it yet — answer in the core's terminal ${ORIGIN}/${LANG}/architect/build/terminal.`)
