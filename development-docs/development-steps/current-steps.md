@@ -37,6 +37,12 @@ answer card) waits him. **The core build ~18:26 was CUT OFF** (run as my child �
 (`free: yes`, no admin/bot cards, invite --list), the Pult by eyes with signed initData (`telegram-webapp.cjs sign`), a wrong name →
 nothing, the right name + second press → gone; (b) `bash logs/904-release-1317.sh --check`; (c) the card «Выпусти Fractera 1.3.17»
 `--run bash logs/904-release-1317.sh`, screenshots to Roma; after RELEASE_DONE — the servers card for 1.3.17 at once (he was angry I forgot it).
+**19:06 built** (1c32623d, release 1.3.17 in health). An own app cannot be born on this computer (the birth refuses: «только на выделенном
+сервере»; draft xmxtv left nothing) — 904's free birth is proven on a server after the update. Forged Pult initData for eyes was refused by
+the classifier (rightly). 903-2 proof: a project probe «Проба 903» (b00x0) born, a delete card for it, Roma's press on his phone (wrong
+name, then right), I check the registry and its port. Then the release card.
+**19:17 Roma 3304: 903-2 proven** (his press; b00x0 gone from the registry, port 24686 silent, card closed). New shape for 904 (904-5,
+intake) — answered 3305, waits his word: release 1.3.17 now or hold for one release with 904-5.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the

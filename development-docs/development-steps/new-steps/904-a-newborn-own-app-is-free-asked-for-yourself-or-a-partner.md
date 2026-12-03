@@ -73,3 +73,19 @@ invitation window), `npm run invite`. What breaks: the birth of an app of its ow
 **Test checklist (run by me, marked):** ☐ `invites.test.mjs` + the new `bornFree` cases (own → free, project → cards, native → none) ·
 ☐ a negative control: `project` still puts the admin card · ☐ `invite -- <id>` on a free own app sends with no `--free` (unit: isFree) ·
 ☐ `invite --mine` unfrees · ☐ the Pult page (eyes) — a free row shows «Свободен» + «Поделиться», tap opens the QR window · ☐ prebuild green.
+
+## Roma 3304 (2026-12-03 19:17, Telegram, verbatim) — the shape after 1.3.17's proof
+«Хорошо эту часть подтверждаю как успешную но создание элементов все ещё содержит критические проблемы: – агент при создании не должен
+долго рассказывать о последовательности активации подписки, администратора, бота. А этого он должен просто сказать создан новый элемент
+например редиска, – на странице пульта как я тебе уже говорил должен находиться Бейдж: свободен – нажимаю на карточку элемента мы должны
+видеть кнопки взять себе и тогда это мгновенно приводит к появлению трёх уведомлений которые сейчас пролетают по умолчанию: стать
+администратором, активировать подписку, создать Telegram Bot. И в этом сценарий Telegram бот уже должен создаваться через фабрику там до
+сих пор висит ручной режим по дефолту у нас фабрика по дефолту ручной режим кастомные решения. Сейчас при нажатии на карточку открывается
+все та же карточка внутри которой две кнопки сайт и Bot.»
+My answer 3305: agree 1 (one line «Создал «X»», no question — the Pult's buttons answer it), 2 (done in 1.3.17), 3 («Взять себе» is not
+built; a free tap opens the QR now — rebuild as «Взять себе» + «Поделиться»); doubt: in 1.3.16 a free element opened the QR, so his
+Редиска is probably not free on the server; strengthen: no factory → the bot card shows only «Сделать фабрику»; «Взять себе» unfrees
+(the old QR burns). Asked: release 1.3.17 now or hold for one release.
+**904-5 (to plan):** the create report's `free:` line → «say one line «Создал «<name>»», nothing more»; the Pult's free element opens a
+window with «Взять себе» (unfree + the three cards: admin, `claude:<id>`, `bot:<id>`) and «Поделиться» (the QR); the bot card without a
+factory → only «Сделать фабрику».
