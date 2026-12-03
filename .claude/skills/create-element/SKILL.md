@@ -110,11 +110,12 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    «answers … from the internet» — otherwise say what the line says (only on this computer, not connected, not answering yet) and
    never send a link that does not open (owner of the node, 2026-10-20); that its agent started with the task (or why not —
    memory, a question in Telegram), who leads it, and how they go on: its terminal, its development documents, its Telegram bot.
-   **An app of its own is born FREE** (core step 904; Roma, 2026-12-03: «мы создали редиску и пока она никому не принадлежит она
-   свободная спросить меня буду ли я для себя её активировать или она будет ожидать партнёра»): the report's line `free: yes` — say it
-   is born and nobody holds it yet, and ask ONE question «для себя или оставим свободной, чтобы поделиться с партнёром?». No sign-in
-   card before the answer. «Для себя» — `npm run invite -- <id> --mine`, then the sign-in card it prints; «для партнёра» — `npm run
-   invite -- <id>` (the QR, the link, «Поделиться»). In the Pult it stands as «Свободен» with one button «Поделиться».
+   **An app of its own is born FREE** (core step 904; Roma, 2026-12-03, Telegram 3304: «агент при создании не должен долго
+   рассказывать о последовательности активации подписки, администратора, бота … должен просто сказать создан новый элемент например
+   редиска»): the report's line `free: yes` — say ONE line «Создал «<name>»», nothing about a subscription, an admin or a bot, no
+   question. The Pult shows it «Свободен»; a tap gives «Взять себе» (the admin, Claude sign-in and bot cards come at once; the bot through
+   the node's factory) and «Поделиться» (the QR, the link). Their word in chat — «возьму себе» `npm run invite -- <id> --mine`,
+   «поделиться» `npm run invite -- <id>`.
    **`--describe` is in the person's language**: the Pult and the header show it as written (✗ 2026-12-03, «Редиска»: an English
    description in a Russian Pult).
 

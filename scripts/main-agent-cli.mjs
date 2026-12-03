@@ -1446,9 +1446,10 @@ if (cmd === 'create') {
   console.log(`the architect continues here: terminal ${terminalOf(id)} · development documents ${ORIGIN}/${LANG}/${addressOf(id)}/build/documents/instruction · a Telegram bot is connected on ${ORIGIN}/${LANG}/${addressOf(id)}/telegram`)
   // 833-5 (the server's main agent, handoff 2026-11-21: «отчёт заканчивается этой строкой, чтобы первая задача не падала молча»): on a
   // server the newborn's agent runs only on its own Claude account — the report's last line says so, with the page to sign in on a computer.
-  // 904-2 (Roma 886 on the fractera.ai server): a newborn app of its own is FREE — one question, no push to sign in.
+  // 904-5 (Roma 3304: «агент при создании не должен долго рассказывать о последовательности активации подписки, администратора, бота …
+  // должен просто сказать создан новый элемент например редиска»): a newborn app of its own is FREE — one line, the Pult does the rest.
   if (require('../lib/node/invites.cjs').isFree(ROOT, id)) {
-    console.log(`free: yes — nobody holds it yet. Ask the person ONE question in their language, e.g. «Активируешь «${nameFile.ownName(id, ROOT) ?? id}» для себя или оставим свободной, чтобы поделиться с партнёром?» — для себя: npm run invite -- ${id} --mine (then its Claude sign-in card); для партнёра: npm run invite -- ${id} (QR, link, share). No sign-in card before the answer.`)
+    console.log(`free: yes — say to the person ONE line in their language, e.g. «Создал «${nameFile.ownName(id, ROOT) ?? id}»» — nothing about a subscription, an admin or a bot, no question: in the Pult it is «Свободен», and tapping it gives «Взять себе» (its admin, Claude sign-in and bot cards come at once) and «Поделиться» (the QR for a partner). A word «возьму себе» in chat — npm run invite -- ${id} --mine; «поделиться» — npm run invite -- ${id}.`)
   } else if (require('../lib/agent-kit/claude-account.cjs').accountOf(ROOT, id) === 'none') {
     console.log(`claude: NO account of its own — its agent runs only on its own (a server's wall or an app of its own); it will not start until the person signs in on a computer: ${ORIGIN}${require('../lib/agent-kit/claude-account.cjs').subscriptionPath(ROOT, id, LANG)} — tell the person`)
   }

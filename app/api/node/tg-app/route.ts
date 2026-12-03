@@ -23,6 +23,7 @@ import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-d
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 import { deleteAction } from "@/lib/node/tg-app/delete-door"
+import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
 import { fileAction, transcribeVoice } from "@/lib/node/person-ask-files"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
@@ -202,6 +203,11 @@ export async function POST(req: NextRequest) {
   }
   // 839 (the owner, 2026-11-22, Telegram 901): an element without a bot gets one from the Pult — state, token, activation, the guide
   // 894-2: a free element's invitation window — its link and QR, a new link, the print sheet
+  // 904-5 (Roma 3304): «Взять себе» on a free element — it is the architect's now; its admin and bot cards come at once
+  if (action === "take") {
+    const t = await (elementAdminAsk as { takeElement: (root: string, id: string, o?: { name?: string | null }) => Promise<{ ok: boolean; reason?: string }> }).takeElement(ROOT, id)
+    return t.ok ? NextResponse.json(t, { headers: HEADERS }) : no(t.reason ?? "not-free", 409)
+  }
   if (action === "invite") {
     const ib = body as { do?: unknown; lang?: unknown; nodeSub?: unknown } | null
     const out = ib?.do === "set" ? setInvite(ROOT, id, ib.lang, ib.nodeSub) : inviteAction(ROOT, id, ib?.do, lang, bot.token)

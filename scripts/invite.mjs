@@ -5,7 +5,7 @@
 //   npm run invite -- --any             ONE message in the architect's chat with up to three buttons «Активировать «<name>»» (random free ones)
 //   npm run invite -- <element>         the same with one button for that element; not free → said why (`--free` makes it free first,
 //                                       when nobody holds it — the architect's own word «отложить» said in chat)
-//   npm run invite -- <element> --mine  904-2: «для себя» — the architect keeps it (no longer free); prints its sign-in card's command
+//   npm run invite -- <element> --mine  904-5: «Взять себе» — the architect keeps it (no longer free); its admin and bot cards come at once
 // Each button opens the Pult on that element's invitation window (the QR, the link, share, print). The node's bot sends it — no model;
 // the message stays (639: a result). No element is named here by its id to the person — the buttons carry names.
 import { createRequire } from 'node:module'
@@ -68,11 +68,9 @@ if (args[0] === '--list') {
   if (!e || e.kind !== 'user') { console.log(`===INVITE_REFUSED=== ${id}: ${e ? 'a native element has no admin of its own' : 'no such element'}`); process.exit(1) }
   // 904-2: «для себя» — the architect keeps the free element; then its own Claude sign-in card (never before this answer)
   if (args.includes('--mine')) {
-    const was = invites.unfree(ROOT, id).was
-    const sub = req(join(ROOT, 'lib', 'agent-kit', 'claude-account.cjs'))
-    const none = sub.accountOf(ROOT, id) === 'none'
-    console.log(`===INVITE_MINE=== «${nameOf(id)}» is the architect's now${was ? '' : ' (it was not free)'}${none ? ` — put its sign-in card: npm run ask-person -- --check claude:${id} "<«Подключите «${nameOf(id)}» свою подписку Claude», the person's language>"` : ' — its Claude account is signed in already'}`)
-    process.exit(0)
+    const t = await req(join(ROOT, 'lib', 'node', 'element-admin-ask.cjs')).takeElement(ROOT, id, { name: nameOf(id) })
+    console.log(t.ok ? `===INVITE_MINE=== «${nameOf(id)}» is the architect's now — its cards wait in the Pult: the admin${t.admin ? '' : ' (not put)'}, the bot${t.bot ? '' : ' (not put — it has one)'}, the sign-in to Claude (drawn by the Pult when it has no account)` : `===INVITE_REFUSED=== «${nameOf(id)}»: ${t.reason}`)
+    process.exit(t.ok ? 0 : 1)
   }
   if (!invites.isFree(ROOT, id)) {
     if (!args.includes('--free')) { console.log(`===INVITE_NOT_FREE=== «${nameOf(id)}» is not free (its admin is set, or it was never deferred). Free it only on the architect's word: npm run invite -- ${id} --free`); process.exit(1) }

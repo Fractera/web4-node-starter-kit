@@ -293,6 +293,12 @@ await t('903-2: the delete card opens its own window (name, loss sheet, the type
   }
   // 904-3: a free element's row — «Свободен» and one «Поделиться»
   assert.ok(page.html('ru').includes('Поделиться') && page.html('ru').includes('Свободен') && page.html('ru').includes("data-element-share"))
+  // 904-5 (Roma 3304): a free element opens with «Взять себе» (the take door) and «Поделиться» (the QR) — never «Сайт» and «Бот»
+  const ru5 = page.html('ru'), fAt = ru5.indexOf("if(e.free){var fd="), fEnd = ru5.indexOf('group.appendChild(fd);return}', fAt)
+  assert.ok(fAt > 0 && ru5.includes('Взять себе') && ru5.slice(fAt, fEnd).includes("call({action:'take',id:e.id})") && ru5.slice(fAt, fEnd).includes("openWin('invite',e.id)"))
+  assert.ok(!ru5.slice(fAt, fEnd).includes('W.site') && !ru5.slice(fAt, fEnd).includes('W.botShort'), 'no «Сайт»/«Бот» on a free element')
+  // the bot's hand road is always folded — the factory is the road in view
+  assert.ok(ru5.includes('fold(outer,W.bsHand,body);') && !ru5.includes('if(d.factory)fold(outer,W.bsHand,body);else outer.appendChild(body);'))
   // 904-3 (Roma 3268): a free element without Claude is «Свободен», never «не вошёл в Claude», and puts no sign-in card (negative: taken — it does)
   const src = page.html('ru'); const pick = (name, next) => src.slice(src.indexOf(`function ${name}(`), src.indexOf(next, src.indexOf(`function ${name}(`)))
   const claudeOut = new Function(`${pick('claudeOut', '\n')}; return claudeOut`)()

@@ -9,10 +9,10 @@ import { join } from 'node:path'
 const req = createRequire(import.meta.url)
 const inv = req('../lib/node/invites.cjs')
 let failed = 0
-const test = (name, fn) => { try { fn(); console.log(`ok   ${name}`) } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e?.stack ?? e}`) } }
+const test = async (name, fn) => { try { await fn(); console.log(`ok   ${name}`) } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e?.stack ?? e}`) } }
 const fresh = () => mkdtempSync(join(tmpdir(), 'invites-'))
 
-test('an element is free only after «Отложить»; it has no code until one is asked', () => {
+await test('an element is free only after «Отложить»; it has no code until one is asked', () => {
   const root = fresh()
   assert.equal(inv.isFree(root, 'rediska'), false)
   assert.equal(inv.code(root, 'rediska').ok, false)
@@ -27,7 +27,7 @@ test('an element is free only after «Отложить»; it has no code until o
   rmSync(root, { recursive: true, force: true })
 })
 
-test('the first person takes it; the same QR again says «taken», never a second grant (negative control)', () => {
+await test('the first person takes it; the same QR again says «taken», never a second grant (negative control)', () => {
   const root = fresh()
   inv.free(root, 'rediska')
   const { code } = inv.code(root, 'rediska')
@@ -41,7 +41,7 @@ test('the first person takes it; the same QR again says «taken», never a secon
   rmSync(root, { recursive: true, force: true })
 })
 
-test('«Выпустить новую»: the old code (and its printed QR) is dead, the new one opens', () => {
+await test('«Выпустить новую»: the old code (and its printed QR) is dead, the new one opens', () => {
   const root = fresh()
   inv.free(root, 'rediska')
   const old = inv.code(root, 'rediska').code
@@ -53,7 +53,7 @@ test('«Выпустить новую»: the old code (and its printed QR) is de
   rmSync(root, { recursive: true, force: true })
 })
 
-test('a grant the sign-in refused gives the same code back; garbage codes open nothing', () => {
+await test('a grant the sign-in refused gives the same code back; garbage codes open nothing', () => {
   const root = fresh()
   inv.free(root, 'rediska')
   const { code } = inv.code(root, 'rediska')
@@ -65,7 +65,7 @@ test('a grant the sign-in refused gives the same code back; garbage codes open n
   rmSync(root, { recursive: true, force: true })
 })
 
-test('free elements stay apart: one code opens only its own element', () => {
+await test('free elements stay apart: one code opens only its own element', () => {
   const root = fresh()
   inv.free(root, 'a1'); inv.free(root, 'b2')
   const a = inv.code(root, 'a1').code
@@ -79,7 +79,7 @@ test('free elements stay apart: one code opens only its own element', () => {
 })
 
 // 904-1 (Roma 886): an app of its own is born FREE — no admin card, no bot card; part of the project keeps both; a native has none
-test('a newborn app of its own is free; part of the project gets the cards (negative control); a native gets nothing', () => {
+await test('a newborn app of its own is free; part of the project gets the cards (negative control); a native gets nothing', () => {
   const { bornAs } = req('../lib/node/element-admin-ask.cjs')
   assert.equal(bornAs('own', false), 'free')
   assert.equal(bornAs('project', false), 'cards')
@@ -90,6 +90,20 @@ test('a newborn app of its own is free; part of the project gets the cards (nega
   assert.equal(inv.isFree(root, 'l31ak'), true, 'invite works with no --free')
   assert.equal(inv.unfree(root, 'l31ak').was, true, '--mine: the architect keeps it')
   assert.equal(inv.isFree(root, 'l31ak'), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+// 904-5 (Roma 3304): «Взять себе» — the free element is the architect's (its QR burns) and its cards are asked; a taken one refuses
+await test('«Взять себе» takes a free element and burns its QR; a second press refuses (negative control)', async () => {
+  const { takeElement } = req('../lib/node/element-admin-ask.cjs')
+  const root = fresh()
+  inv.free(root, 'l31ak')
+  const { code } = inv.code(root, 'l31ak')
+  const t = await takeElement(root, 'l31ak')
+  assert.equal(t.ok, true)
+  assert.equal(inv.isFree(root, 'l31ak'), false)
+  assert.equal(inv.byCode(root, code).state, 'unknown', 'the old QR opens nothing')
+  assert.deepEqual(await takeElement(root, 'l31ak'), { ok: false, reason: 'not-free' })
   rmSync(root, { recursive: true, force: true })
 })
 
