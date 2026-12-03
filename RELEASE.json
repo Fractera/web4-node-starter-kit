@@ -1,18 +1,18 @@
 {
-  "version": "1.3.13",
+  "version": "1.3.14",
   "date": "2026-12-03",
   "notes": {
     "en": [
-      "The node knows your time zone: a card asks it once, filled in from your phone; reminders and times count on your zone, not the server's.",
-      "A new Fractera release is said once at the session's start, with its main points; «не беспокой» keeps silence for 30 days, each refusal dated.",
-      "A security release still comes once in that silence; only the main agent speaks of the node's update.",
-      "If the internet drops at the end of a core build, the bot's «Пульт» button and the build's result come back on their own once you open the Pult or the panel."
+      "A card that asks for your answer takes your voice and your files: in the Pult press «🎙 Voice», speak, press «Stop» — the text appears in the field.",
+      "«📎 File or photo» attaches up to five photos or documents to the answer; a photo is shrunk on the phone, and a photo alone is an answer too.",
+      "The panel's card has the same clip beside its voice field.",
+      "Elements ask the same way: a custom or native element's card can take your text, voice and files, and its agent opens the files itself."
     ],
     "ru": [
-      "Узел знает ваш часовой пояс: карточка спрашивает его один раз и подставляет пояс телефона; напоминания и время считаются по вашему поясу, а не по серверу.",
-      "О новом выпуске Fractera узел говорит один раз в начале сессии, с главным; «не беспокой» — месяц тишины, каждый отказ записан с датой.",
-      "Выпуск с исправлением безопасности приходит и в тишину, один раз; об обновлении узла говорит только главный агент.",
-      "Если интернет пропал в конце сборки ядра, кнопка «Пульт» и итог сборки встанут сами, как только вы откроете Пульт или панель."
+      "Карточка, которая ждёт вашего ответа, принимает голос и файлы: в Пульте нажмите «🎙 Голосом», скажите, нажмите «Стоп» — текст встанет в поле.",
+      "«📎 Файл или фото» прикладывает к ответу до пяти фото или документов; фото ужимается прямо в телефоне, и одно фото тоже считается ответом.",
+      "В панели у карточки та же скрепка рядом с голосовым полем.",
+      "Элементы спрашивают так же: карточка кастомного или нативного элемента принимает ваш текст, голос и файлы, а его агент сам открывает файлы."
     ]
   }
 }
