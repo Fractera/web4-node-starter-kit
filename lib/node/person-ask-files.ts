@@ -5,6 +5,7 @@
 import asks from "@/lib/node/person-asks.cjs"
 import { transcribeAudio } from "@/_tools/voice-input/server/transcribe"
 import keyCard from "@/lib/node/openai-key-card.cjs"
+import { openAiKey } from "@/lib/openai-key"
 
 const ROOT = process.cwd()
 const B64 = /^[A-Za-z0-9+/]+={0,2}$/
@@ -39,7 +40,14 @@ export async function transcribeVoice(body: { audio?: unknown; type?: unknown } 
   const type = typeof body?.type === "string" && /^audio\/[\w.+-]+/.test(body.type) ? body.type.split(";")[0] : "audio/webm"
   const ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : /mpeg|mp3/.test(type) ? "mp3" : /wav/.test(type) ? "wav" : "webm"
   const file = new File([new Uint8Array(data)], `speech.${ext}`, { type })
-  const r = await transcribeAudio(file, lang)
+  // 901-8 (✗ 2026-12-03 15:20: the key saved at 15:19 was not used — the tool reads the process's env, loaded at its start, before the
+  // file): the node's key is read fresh from its file for this one call, as the panel's door does, then the env is put back
+  const key = openAiKey(null)
+  if (!key) { const said = (await keyCard.forRefusal(process.cwd(), "no-key").catch(() => null)) as { reason: string; card?: string } | null; return { ok: false, reason: said?.reason ?? "no-key", status: 409, ...(said?.card ? { card: said.card } : {}) } }
+  const had = process.env.OPENAI_API_KEY
+  process.env.OPENAI_API_KEY = key
+  let r: Awaited<ReturnType<typeof transcribeAudio>>
+  try { r = await transcribeAudio(file, lang) } finally { if (had === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = had }
   if (!r.ok) {
     // 901-7 (Roma 3174): a missing or dead key is said as it is, and its card waits in the panel and the Pult; money at OpenAI — the same
     const said = (await keyCard.forRefusal(process.cwd(), r.reason ?? "").catch(() => null)) as { reason: string; card?: string } | null
