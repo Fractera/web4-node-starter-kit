@@ -71,5 +71,36 @@ t('902-4 after 30 days — one soft question with the count; a second refusal is
   assert.match(readFileSync(join(tmp, 'data', 'main-agent', 'CLAUDE.user.md'), 'utf8'), /2026-12-03, 2027-01-03/)
 })
 
+// 902-6 (Roma 3131): the network came back after a build ended without it — the button and the owed result go on the next sign of it
+await (async () => {
+  const notice = req(join(ROOT, 'lib', 'node', 'tg-build-notice.cjs'))
+  const root = mkdtempSync(join(tmpdir(), 'heal-'))
+  const d = join(root, 'data', 'services', 'build', 'channel', 'telegram')
+  mkdirSync(d, { recursive: true })
+  writeFileSync(join(d, '.env'), 'TELEGRAM_BOT_TOKEN=7000000002:AAHelementelementelementelement1234\n')
+  writeFileSync(join(d, 'access.json'), JSON.stringify({ allowFrom: ['90413601'] }))
+  mkdirSync(join(root, 'logs'), { recursive: true })
+  mkdirSync(join(root, 'data', 'node'), { recursive: true })
+  writeFileSync(join(root, 'logs', 'tg-menu.json'), JSON.stringify({ ok: false, why: 'fetch failed' }))
+  writeFileSync(join(root, 'data', 'node', 'tg-build-owed.json'), JSON.stringify({ text: '✅ Сборка ядра завершена', owed: [{ chat: 90413601, id: 55 }] }))
+  const calls = []
+  const real = globalThis.fetch
+  globalThis.fetch = async (url, o) => { calls.push(String(url).split('/').pop()); return { json: async () => ({ ok: true, result: { message_id: 56 } }) } }
+  try {
+    writeFileSync(join(root, 'data', 'node', 'tg-build.json'), '{}')
+    const busy = await notice.heal(root, { force: true })
+    t('902-6 while a build runs nothing is touched — negative: its own end sets everything', () => { assert.equal(busy.skipped, 'build-running'); assert.equal(calls.length, 0) })
+    rmSync(join(root, 'data', 'node', 'tg-build.json'))
+    const r = await notice.heal(root, { force: true })
+    t('902-6 the owed result is delivered (the old message edited) and forgotten', () => {
+      assert.equal(r.result, 'delivered')
+      assert.ok(calls.includes('editMessageText'))
+      assert.throws(() => readFileSync(join(root, 'data', 'node', 'tg-build-owed.json')))
+    })
+    const again = await notice.heal(root)
+    t('902-6 at most once a minute', () => assert.equal(again.skipped, 'recent'))
+  } finally { globalThis.fetch = real; rmSync(root, { recursive: true, force: true }) }
+})()
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===TIME_UPDATES_FAILED=== ${passed} passed` : `===TIME_UPDATES_OK=== ${passed} passed`)

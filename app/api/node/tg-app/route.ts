@@ -18,6 +18,7 @@ import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
 import { drainFactory, factoryAction } from "@/lib/node/tg-app/factory-door"
 import botFactory from "@/lib/node/bot-factory.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
+import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
@@ -82,6 +83,8 @@ export async function POST(req: NextRequest) {
   const lang = langOf(req)
   const action = typeof body?.action === "string" ? body.action : ""
   if (action === "state") {
+    // 902-6: the Pult opened — the network is there; a button or a build's result that Telegram did not take goes now (no wait for it)
+    void buildNotice.heal(ROOT).catch(() => null)
     // 894-1: a bot made by the factory while someone waits is connected first — read only when a link waits (no Telegram call else)
     await drainFactory(ROOT).catch((e: unknown) => console.log(`[node/bot-factory] read failed — ${String((e as Error)?.message ?? e).slice(0, 160)}`))
     // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait in the Pult (once; nothing when it is there)

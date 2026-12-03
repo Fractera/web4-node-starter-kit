@@ -10,6 +10,7 @@ import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import { closeAsk, knownElement as known, saveSecret, type Ask, type Saved } from "@/lib/node/person-secret-save"
 import mainChannel from "@/lib/node/main-channel.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
+import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
@@ -32,6 +33,8 @@ export async function GET(req: NextRequest) {
   const lang = lang2(req)
   // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait here too (once; nothing when it is there)
   await startCards.ensureStartCards(ROOT).catch(() => null)
+  // 902-6: the panel asks — the network is there; a stuck «идёт сборка» button or result is set again (at most once a minute)
+  void buildNotice.heal(ROOT).catch(() => null)
   const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,
