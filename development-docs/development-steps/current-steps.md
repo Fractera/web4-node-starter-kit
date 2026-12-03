@@ -7,61 +7,32 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step 894 «an admin's landing: an invitation (link + QR) → self sign-up as the element's admin → a bot in one press» —
-intake `new-steps/894-a-bot-in-one-press-managed-bots.md` (Roma 2912–2924 verbatim), PLAN `new-steps/894-plan-an-invitation-qr-a-landing-
-and-a-bot-in-one-press.md` (17:20, 5 substeps, build A after 894-1), mockups `logs/894-mock/{1-invite-window,2-landing-welcome,3-landing-
-admin,4-landing-bot-ready,5-landing-used,6-bot-one-press}.png` (generator: the session scratchpad, not kept). **APPROVED** — Roma 2938
-(17:25, verbatim): «В работу немедленно жду с нетерпением». 894-1 (the factory) IN WORK.
-Roma 2930 (17:17, verbatim): «Ты мне самое главное скажи наша стратегия может существовать в таком виде или нет. Если нету зайчик ли что
-можно сделать, но пришли мне этот ответ только после того как закончишь план» → answered with the plan: YES (the t.me/newbot link).
-✗ Corrected: the intake's 16:50 line «reply keyboard only, no link» was wrong — the link exists (features#managed-bots, Bot API 9.6).
-893 (+882) CLOSED (`completed-steps/893.md`). Recorded, not planned: 882's purchase screens in Telegram, the load rule's «Усыпить» card,
-883–889, 880, 895 (an element's language chosen at birth — Roma 2924), 897 (pictures cost tokens: look once, small — PLAN written,
-waits for Roma's «да», `new-steps/897-plan-pictures-cost-tokens-look-once-small.md`). Roma's purchase test (881) waits until after this.
+**Active:** step 901 «the test plan after 1.3.11: cards with an answer field, and the glossary of bots, apps and sites» — intake
+`new-steps/901-the-test-plan-cards-with-an-answer-and-the-glossary.md` (Roma 3082 verbatim). 898 (all but 898-7 live), 899, 900 —
+released as **Fractera 1.3.11** (9b6c5ab7; template custom v0.3.260), live here (e30a8983) and on fractera.ai (3c93e2de, 09:41);
+dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 883–889, 880; tests: 898-7, 894-5, 881.
 
-## Letter to my next session (2026-12-02 23:18, written at a 38 % window — my own rule from 897: reset at a step boundary past ~40 %)
+## Letter to my next session (2026-12-03 ~09:58, written at a 42 % window — reset at the step boundary)
 
-**Where it stands:** 894 code + 894-6 (factory card at birth) released as **Fractera 1.3.10** (Roma ran `bash logs/894-release-1310.sh`
-himself — the classifier refused MY run of a Fractera push; both mains 2fc623bb; templates custom v0.3.259 / native v0.1.96) and LIVE on
-fractera.ai (b4338de7, built 22:48). **899 DONE** (four actions on the home, the panel's factory token window = `secret: bot-factory`
-derived from `check: factory` in the cards door, `?ask=factory` opens it, start cards `lib/node/start-cards.cjs` + `npm run start-cards`
-at the core's start, root tab only in the full menu) — built here bf7eb54e, eyes `logs/899-home-tall-s.png` sent to Roma (3050).
-**898 APPROVED** (Roma 3043; plan in `new-steps/898-subscription-inactive-sign-in-from-telegram.md`): **898-1 MEASURED** (36780d2b) —
-`auth status` says loggedIn:true for a dead token; only a real call says «OAuth session expired…»; empty home → «Not logged in · Please run
-/login». No polling: detect on failures the node already sees + a «Проверить» press.
+**What I answered Roma (3083):** agree with his plan + my additions (898-7, 894-5 rehearsal, 881 purchase); glossary gets SEVEN entries:
+the bot factory, the native element's app and bot (the core's three parts), the root element's app and bot, the custom element's app
+and bot (`/tg`), «Корневой адрес узла» (NOT «главный сайт» — CLAUDE.md §3: root is an ordinary custom element; the root address goes
+to root by default and can go to any element — said to him), the element's own site or app (each custom element may build one per
+person, its own domain, a subdomain by default). Where: fractera.ai is the main bench (walls, fresh fork, Telegram not blocked from
+Spain); here in parallel I compare myself the bot instructions of root / native / custom templates against the node's width (no time of
+his). Cards have NO answer field → build it (a textarea in a card's window — panel `person-ask*.tsx` and the Pult `page-window.cjs`,
+the answer reaching me with person-done; text answer stored with the card), one build with the glossary (~1 h), then one card per item
+of his list. Until then he answers in the chat. **Asked: «Собрать ядро, как только будет готово?» — his answer is the build's yes.**
+**Waiting on Roma:** that answer; the walled bot's two «привет» around the 1.3.11 server update (asked 3081).
+**NEXT ACTION:** plan 901 in its file (substeps: 901-1 glossary ×7 in en+ru, his words where he gave them, fact-check `element-app`'s
+«env variables / commands» claim; 901-2 the card's answer field — `ask-person -- … --answer` → a textarea in both windows, the door
+saves the text, person-done carries it; 901-3 the cards, one per item; 901-4 the instruction-width comparison report), then build.
+Skills for interface files: interface-design, use-primitives, use-shadcn (the hook demands them).
 
-**898-2 DONE** (`lib/agent-kit/claude-state.cjs`, `TgAgent.claude`, test 10/10 — see the plan's 898-2 section).
-**898-3 DONE** (the kit's `login-runner.cjs`, `globalThis.__web4ClaudeLogin`; test 7/7 with a live wrong code).
-**898-4 DONE** (the card + screen `claude-signin.cjs`, door `claude-login-door.ts`; eyes `logs/eyes/898-*-s.png`).
-**898-5 DONE** (the bot line's «Войти в Claude», the element sign-in page `?el=<id>&view=claude`, node account guarded).
-**898-6 DONE in code:** the core gives `agent.signIn` (c8fb8f22); the custom workshop carries 0826fce (+ the parts map), its dry release
-green and tsc clean — ✗ the node's token got 403 on the template push (`===TEMPLATE_NO_RIGHT===`): the tag goes in Roma's release script
-(my local v0.3.260 tag deleted, never pushed). **1.3.11 READY:** RELEASE.json committed, `logs/898-release-1311.sh` (custom v0.3.260 + pin,
-native v0.1.96 skipped, prebuild, workbench → Fractera → fork); its `--check` stops only at «build the core first»; the core's whole
-prebuild is GREEN (RC=0) on HEAD.
-**BUILT** e30a8983 (Roma «Делай» 3069, built 09:12). Seen 09:19: the home's fourth action opens the menu's «Новый элемент» window by the
-link and by the click (`logs/eyes/899-create-s.png`, `899-click-s.png`, no console errors); `?el=dqtfc&view=claude` 200 with the screen,
-a native without a bot of its own 404, a forged call refused (`no-hash`).
-**1.3.11 RELEASED** (Roma's «Выполнить», run-9e845d04 RC=0): template tag v0.3.260 on GitHub, Fractera main = fork main = workbench =
-9b6c5ab7. Before the server: server-wall re-read for the batch; `check:bundle-requires` OK, `prove:build-wall` OK (75 s). dqtfc TOOK
-v0.3.260 (23a19ff, no conflicts, its prebuild RC=0), recorded fc1bb5f3, deployed — live build 2026-12-03 09:28; reported to Roma (3079).
-**fractera.ai on 1.3.11** (Roma's presses; its merge commit 3c93e2de, built 09:37, up 09:41): the server's Pult carries csCard, «Подписка
-неактивна», BotFather `?text=%2Fnewbot`; a forged `claude-login` → `no-hash`. Card 2206036b closed by me.
-**NEXT ACTION:** Roma's word on the walled bot's two «привет» (before/after) — asked 3081; then 898-7 live on fractera.ai: a walled test
-element signed out → «Войти в Claude» from the phone → its bot answers again.
-**Waiting on Roma:** (a) fractera.ai — did the factory card appear by itself? does a walled element bot answer «привет»? (b) release 899
-now or with 898? (c) the 894-5 rehearsal (Rediska → QR → second phone) on fractera.ai after his answers.
-
-**Roma's words this session (verbatim, newest first):** 3043 «Оба шага отправляй в работу определи приоритет может быть шаг 899 имеет
-больший приоритет? Когда делай его первым»; 3041 (899, in its file); 3038 «Пока идёт установка … заняться этой работой»; 3034 (898, in its
-file); 3020 «Я не буду выпускать новый обновление до тех пор пока ты в это обновлении не положишь эту новую задачу»; 3018 (894-6, in the
-894 plan); 3011 «хочу тестировать на Fractera»; 3003 «Создай сейчас шаг … с картинками» (→ 897 plan, waits his «да»); 2989 (language
-from the core's languages + a share button instead of a switch — done).
-
-**Clues:** the release script needs the build running = HEAD code (it checks app/lib/components/proxy); notes ≤5 lines, ≤200 chars a
-line (check:release); `tail -1` hides an RC — read `RC=` lines; agent kit edits go into `kits/_agent-kit/core/...` then
-`npm run agent-kit:update -- <group>` for all 13 groups ("[item]" quoted); the words guard refuses «block» for a section in comments.
-Screenshots: half size (`sips -Z 800`) before reading (897's rule, my own promise to Roma 3002).
+**Clues:** the release script pattern `logs/898-release-1311.sh` (Roma presses «Выполнить» in the Pult: `ask-person --run … --check
+tag:…`); the node's token cannot push Fractera repos (403) — templates ride in his script; template offers: only dqtfc is custom-born
+(cck60/k9u76 native, a7v66 «starter»); my Chrome is NOT signed in to architect.fractera.ai — server presses are his; zsh: quote URLs
+with «?»; never touch `.env.local` (I slipped once 2026-12-03 with a discarded grep — said so to him). Screenshots half size.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
