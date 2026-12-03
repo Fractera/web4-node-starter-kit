@@ -78,5 +78,20 @@ test('free elements stay apart: one code opens only its own element', () => {
   rmSync(root, { recursive: true, force: true })
 })
 
+// 904-1 (Roma 886): an app of its own is born FREE — no admin card, no bot card; part of the project keeps both; a native has none
+test('a newborn app of its own is free; part of the project gets the cards (negative control); a native gets nothing', () => {
+  const { bornAs } = req('../lib/node/element-admin-ask.cjs')
+  assert.equal(bornAs('own', false), 'free')
+  assert.equal(bornAs('project', false), 'cards')
+  assert.equal(bornAs('project', true), 'none')
+  assert.equal(bornAs('own', true), 'none')
+  const root = fresh()
+  if (bornAs('own', false) === 'free') inv.free(root, 'l31ak')
+  assert.equal(inv.isFree(root, 'l31ak'), true, 'invite works with no --free')
+  assert.equal(inv.unfree(root, 'l31ak').was, true, '--mine: the architect keeps it')
+  assert.equal(inv.isFree(root, 'l31ak'), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\n===INVITES_OK===')

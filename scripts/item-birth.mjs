@@ -413,7 +413,13 @@ async function connectAddress({ wait = true } = {}) {
 // role puts the core's request for its admin — the window at the bottom of every panel page and the Telegram form; «Пропустить» leaves
 // the role to the architect alone (471). A built-in element has no role and no window. The birth never fails on it.
 async function askAdmin() {
-  if (process.argv.includes('--native')) return
+  const born = require('../lib/node/element-admin-ask.cjs').bornAs(app, native)
+  if (born === 'none') return
+  if (born === 'free') { // 904-1: an app of its own waits for a person — the architect or a partner, through its QR
+    const f = require('../lib/node/invites.cjs').free(ROOT, id)
+    stage(f.ok ? 'свободен — никому не принадлежит: для себя или для партнёра (npm run invite)' : `не освобождён (${f.reason}) — npm run invite -- ${id} --free`)
+    return
+  }
   const out = await require('../lib/node/element-admin-ask.cjs').askElementAdmin(ROOT, id, { name: bornName || null }).catch((e) => ({ ok: false, reason: e.message }))
   stage(out.ok
     ? `окно «администратор элемента» ждёт архитектора: ${out.id}${out.telegram ? ' (и в Telegram)' : ''}`
