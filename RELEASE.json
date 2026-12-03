@@ -1,16 +1,16 @@
 {
-  "version": "1.3.12",
+  "version": "1.3.13",
   "date": "2026-12-03",
   "notes": {
     "en": [
-      "A card can take your answer: the agent puts a question with a text field, you type or dictate the answer in the panel or in the Pult, and it reaches the agent with the press.",
-      "The home's glossary names every bot, app and site of the node: the Pult, the bot factory, the apps of native, root and custom elements, the node's root address, an element's own site.",
-      "An anonymous A2A call from the internet that is refused for no node key now comes to Telegram as one line instead of two."
+      "The node knows your time zone: a card asks it once, filled in from your phone; reminders and times count on your zone, not the server's.",
+      "A new Fractera release is said once at the session's start, with its main points; «не беспокой» keeps silence for 30 days, each refusal dated.",
+      "A security release still comes once in that silence; only the main agent speaks of the node's update."
     ],
     "ru": [
-      "Карточка умеет принять ваш ответ: агент задаёт вопрос с полем, вы пишете или надиктовываете ответ в панели или в Пульте, и он приходит агенту вместе с нажатием.",
-      "Глоссарий на главной называет всех ботов, приложения и сайты узла: Пульт, фабрику ботов, приложения нативного, корневого и кастомного элемента, корневой адрес узла, сайт элемента.",
-      "Анонимный вызов A2A из интернета, отклонённый без ключа узла, теперь приходит в Telegram одной строкой, а не двумя."
+      "Узел знает ваш часовой пояс: карточка спрашивает его один раз и подставляет пояс телефона; напоминания и время считаются по вашему поясу, а не по серверу.",
+      "О новом выпуске Fractera узел говорит один раз в начале сессии, с главным; «не беспокой» — месяц тишины, каждый отказ записан с датой.",
+      "Выпуск с исправлением безопасности приходит и в тишину, один раз; об обновлении узла говорит только главный агент."
     ]
   }
 }
