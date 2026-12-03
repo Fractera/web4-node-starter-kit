@@ -90,7 +90,7 @@ release run wakes me at its end). Waits his word; 1.3.19's card 12983865 waits h
 without the skill), custom/root/native guards green. ⚠ Core change STASHED («906 core (after 1.3.19)»: build.mjs strips absent skills in
 templates too — caught root naming original-ideas; the @C law) — stashed so the pending 1.3.19 card 12983865 is not stopped. After
 1.3.19's RELEASE_DONE: `git stash pop`, commit, ask Roma the build, release 1.3.20 = custom v0.3.263 + root v3.0.73 + core.
-Not done in 906: the one-turn deepening («ultrathink» appended by the node) — unmeasured, the skill says it is not offered yet;
+906 max thinking (Roma 3413 «не ленись переписывай навык»): custom workshop — `tell-core --deep <model>` / `--deep-back` (the session door, own key, continue); the CORE part still to add after 1.3.19: the session door's `status` returns the element's own model/effort (resume.readMode) so `--deep-back` restores it exactly;
 LinkedIn's terms not read yet (the skill sends every site to `site-rules` and its own terms).
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
