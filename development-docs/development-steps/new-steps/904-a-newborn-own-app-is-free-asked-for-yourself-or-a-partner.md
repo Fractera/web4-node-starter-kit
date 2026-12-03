@@ -43,3 +43,13 @@ Roma's words (Telegram 886, 17:21 UTC), the gist verbatim: «ты сразу п�
   code — the usual badge and the buttons «Сайт» / «Bot» come back.
 - The main agent's first message after the birth contains the question «для себя или для партнёра» and no sign-in request.
 ```
+
+## Roma's screenshot 3248 (2026-12-03 17:22, the fractera.ai Pult at 17:17) — what it shows
+- «Ждёт подтверждения · 4»: the birth's own card «Кто будет администратором элемента «Редиска»? Введите его e-mail и…» → «Назначить»,
+  and a bot card «Бот для…» → «Настроить» — two acts pushed at a newborn free element.
+- The element row «Редиска»: the red badge «не вошёл в Claude» (the report says «Требуется подписка»; either way not «Свободен»), the
+  line «войти можно отсюда — карточка в «Ждёт подтверждения»», the two buttons «Сайт» and «Бот» with «Нажмите «Бот» — создадим его за
+  две минуты».
+- ✗ also: the element's description is shown in ENGLISH in a Russian Pult («Редиска — the architect's test bench: an app of its own for
+  trying the node's new capabilities.») — the description must reach the Pult in the person's language (a translation or the person's
+  own words at birth). Add to 904's plan.
