@@ -30,6 +30,8 @@ import bases from "@/lib/auth/sign-in-bases.cjs"
 import { elementMemory } from "@/lib/web4-items/machine"
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import claudeState from "@/lib/agent-kit/claude-state.cjs"
+
+import { elementMaySignIn } from "@/lib/node/tg-app/claude-login-door"
 import invites from "@/lib/node/invites.cjs"
 
 const ROOT = process.cwd()
@@ -149,7 +151,7 @@ export type TgOwnLimits = { fiveHour: { used: number; resetsAt: string | null } 
 export type TgNative = { name: string; description: string | null; on: boolean }
 /** 893-9: an element's own card for its Mini App — what its window needs (never another element's, never the node's keys). */
 export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null } | null; claimedAt: string | null; again: string | null }
-export type TgOwnAgent = { agent: TgAgent; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
+export type TgOwnAgent = { agent: TgAgent & { signIn?: string | null }; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
 export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   const live = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === id && s.running)
   const agent = agentOf(id, live)
@@ -167,7 +169,17 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // 893-9 (Roma 2880: «задача не может быть оценена как завершенное если она не имеет те же самые инструменты для кастомных элементов»):
   // the element's own notices for its second carousel
   const own = (noticesStore.open(ROOT) as TgNotice[]).filter((n) => n.from === id).map(({ id: nid, at, from, who, kind, text }) => ({ id: nid, at, from, who, kind, text }))
-  return { agent: { ...agent, email }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: mine, notices: own, natives: nativesOf(lang) }
+  return { agent: { ...agent, email, signIn: signInOf(id, lang) }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: mine, notices: own, natives: nativesOf(lang) }
+}
+
+/** 898-6: the core's sign-in page for this element's own bot (`?el=<id>&view=claude`, that bot's signature) — its Mini App opens it from
+ *  «Подписка неактивна». Null without an HTTPS address, without a bot of its own, or when the account is the node's (the architect's). */
+function signInOf(id: string, lang: Lang): string | null {
+  try {
+    const base = asksTg.httpsBase(ROOT) as string | null
+    if (!base || !asksTg.bot(ROOT, id) || !elementMaySignIn(ROOT, id)) return null
+    return `${base}/api/node/tg-app?el=${encodeURIComponent(id)}&view=claude&lang=${lang}`
+  } catch { return null }
 }
 
 /** 853 (Roma 2026-11-24 via the fractera.ai server's agent, approved 1296): a NATIVE element's Mini App is the core's three parts — its
