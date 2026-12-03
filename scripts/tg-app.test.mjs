@@ -293,6 +293,14 @@ await t('903-2: the delete card opens its own window (name, loss sheet, the type
   }
   // 904-3: a free element's row — «Свободен» and one «Поделиться»
   assert.ok(page.html('ru').includes('Поделиться') && page.html('ru').includes('Свободен') && page.html('ru').includes("data-element-share"))
+  // 904-3 (Roma 3268): a free element without Claude is «Свободен», never «не вошёл в Claude», and puts no sign-in card (negative: taken — it does)
+  const src = page.html('ru'); const pick = (name, next) => src.slice(src.indexOf(`function ${name}(`), src.indexOf(next, src.indexOf(`function ${name}(`)))
+  const claudeOut = new Function(`${pick('claudeOut', '\n')}; return claudeOut`)()
+  assert.equal(claudeOut({ free: true, claude: 'none', agent: {} }), false)
+  assert.equal(claudeOut({ free: false, claude: 'none', agent: {} }), true)
+  const buildTag = new Function('el', 'W', `${pick('buildTag', '\n')}; return buildTag`)((tag, cls, text) => ({ text, setAttribute() {} }), { noClaude: 'не вошёл в Claude' })
+  assert.equal(buildTag({ free: true, claude: 'none' }), null, 'free — the free badge, not «не вошёл в Claude»')
+  assert.equal(buildTag({ free: false, claude: 'none' }).text, 'не вошёл в Claude')
 })
 
 rmSync(tmp, { recursive: true, force: true })
