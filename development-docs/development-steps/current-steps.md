@@ -43,6 +43,10 @@ the classifier (rightly). 903-2 proof: a project probe «Проба 903» (b00x0
 name, then right), I check the registry and its port. Then the release card.
 **19:17 Roma 3304: 903-2 proven** (his press; b00x0 gone from the registry, port 24686 silent, card closed). New shape for 904 (904-5,
 intake) — answered 3305, waits his word: release 1.3.17 now or hold for one release with 904-5.
+**19:45 1.3.17 RELEASED** (Roma's press, 0d535d3a = Fractera main = fork main; card 5503107f closed; servers card def3250d for 1.3.17
+put, the 1.3.16 one dropped). **904-5 committed 4b547687** (written in a worktree during the release, cherry-picked): «Взять себе» +
+«Поделиться» on a free element (take door → `takeElement`: unfree, admin + bot cards; the Pult draws the Claude sign-in), one line at birth,
+the bot's hand road always folded. Asked Roma (3310): build now for 1.3.18? Proof only on a server (own apps are born only there).
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
