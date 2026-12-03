@@ -74,3 +74,14 @@ My answer 3406 — yes, with five rules: (1) a place found with fresh data behin
 (2) the account is the person's own act (registration, password, code — never the agent's; a window, `ask-person`, steps led);
 (3) at most ONE new source per answer, with what only it gives; (4) «забудь» is kept in the element's memory — never offered again;
 (5) before a scout is pointed there — the site's own rules (`npm run site-rules`): official API or reading with the person present only.
+
+## Roma 3407 (22:28, the gist verbatim) — three shelves of sources by how they are read
+«конкретно для икс нужно другую уточнение как раз икс предлагает платный API если у пользователя есть для этого бюджет то некоторые соцсети
+будет эффективнее отслеживать через API это быстрее и по факту дешевле чем платить за искусственный интеллект … икс уходит в группу платных
+апи, YouTube скорее всего достаточно бесплатного … а какие-нибудь другие которые вообще не дают читать посты без регистрации вот там как
+раз … которые ты описал выше»
+My answer 3408: (1) **paid API** (X) — with a budget the scout reads by API, faster and cheaper than a model over pages; the price said
+from X's pricing page at the moment of the offer, never from memory, and a yes; (2) **a free generous API** (YouTube) — at once, a key in
+its window; (3) **no API, posts behind a sign-in** — the person's own account and reading with them present, by the site's rules.
+Strengthened: which network sits on which shelf is a table of the node (data, checked at primary sources, kept up), never the model's
+memory; a scout on an API is a script without a model (the law «repeated work moves to scripts»).
