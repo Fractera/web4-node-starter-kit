@@ -4,11 +4,13 @@
   "notes": {
     "en": [
       "A free element opens in the Pult with «Take it» (its admin, Claude sign-in and bot cards come at once) and «Share» (the QR).",
-      "After a birth the agent says one line; the bot is made by the node's factory, the hand road stays folded."
+      "After a birth the agent says one line; the bot is made by the node's factory, the hand road stays folded.",
+      "The invitation of an app of its own works: the person makes their account in it right on the invitation page."
     ],
     "ru": [
       "Свободный элемент открывается в Пульте кнопками «Взять себе» (сразу карточки администратора, входа в Claude и бота) и «Поделиться» (QR).",
-      "После рождения агент говорит одну строку; бота делает фабрика узла, ручной путь свёрнут."
+      "После рождения агент говорит одну строку; бота делает фабрика узла, ручной путь свёрнут.",
+      "Приглашение в своё приложение работает: человек создаёт аккаунт в нём прямо на странице приглашения."
     ]
   }
 }
