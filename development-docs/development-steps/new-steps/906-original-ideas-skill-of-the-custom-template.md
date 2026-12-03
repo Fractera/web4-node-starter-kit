@@ -34,7 +34,7 @@ first word; a question of fact is not this.» The skill: group own-service-props
    (idea-refine); one step deeper.
 8. The scouts — no scouts: one line once a week at most, «с дозорными идеи были бы точнее — …», the date kept.
 **Open points (honest):** a model switch restarts the element's session (the conversation continues — measured on the core's switch);
-the deep memory is the core's — an element reads its own data, the core's memory only through the main agent; the scout element does not
+the scout element does not
 exist yet — the skill finds it by role, never by a name.
 
 ## Roma 3399 (22:18, verbatim) — no model switch
@@ -45,3 +45,8 @@ My answer 3400: the same model, deeper thinking for one turn, no reset. Way 1 (m
 max, the next ones as before. Way 2: an effort command typed into the live session, if our Claude Code version has one. **To measure
 before the skill is written:** on this node, does «ultrathink» in a relayed message raise the thinking of that turn, and does it leave
 the context and the session as they were.
+
+## Correction 3402 (22:21) — I was wrong about memory
+A custom element has its OWN space of the node's memory (element instruction: `npm run memory -- remember "<…>" --project <group>/<item>`,
+`recall`), its person's interests (`npm run interests`, skill proactivity) and its diary with the meaning hints before each message.
+The patterns come from these three, with no hop through the main agent.
