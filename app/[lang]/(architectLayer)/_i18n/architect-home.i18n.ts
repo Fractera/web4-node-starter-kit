@@ -76,8 +76,8 @@ const DICT: Record<string, ArchitectHomeUi> = {
         },
         {
           title: 'Create your first custom element',
-          text: 'An element is a separate server of your [[node|node]] with its own agent, address and Telegram bot: a site, a shop, an assistant. Tell the [[main agent|main-agent]] what you want — it creates the element, and the element’s own agent builds and runs it for you, so the work grows without you writing code.',
-          path: '/build/terminal',
+          text: 'An element is a separate server of your [[node|node]] with its own agent, address and Telegram bot: a site, a shop, an assistant. Give it a name — the node creates the element, and the element’s own agent builds and runs it for you, so the work grows without you writing code.',
+          path: '?create=custom',
           label: 'Create',
         },
       ],
@@ -156,8 +156,8 @@ const DICT: Record<string, ArchitectHomeUi> = {
         },
         {
           title: 'Создайте первый кастомный элемент',
-          text: 'Элемент — отдельный сервер вашего [[узла|node]] со своим агентом, адресом и Telegram-ботом: сайт, магазин, ассистент. Скажите [[главному агенту|main-agent]], что вы хотите, — он создаст элемент, а собственный агент элемента будет строить и вести его для вас, и дело растёт без вашего кода.',
-          path: '/build/terminal',
+          text: 'Элемент — отдельный сервер вашего [[узла|node]] со своим агентом, адресом и Telegram-ботом: сайт, магазин, ассистент. Назовите его — узел создаст элемент, а собственный агент элемента будет строить и вести его для вас, и дело растёт без вашего кода.',
+          path: '?create=custom',
           label: 'Создать',
         },
       ],

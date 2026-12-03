@@ -88,5 +88,18 @@ await test('«Готово» on a start card: refused while undone, accepted onc
   rmSync(root, { recursive: true, force: true })
 })
 
+await test('899-5: the element card opens the menu\'s «Новый элемент» window; a card an earlier release put with the terminal link is put again', async () => {
+  const root = fresh()
+  await startCards.ensureStartCards(root, { announce: false })
+  const asksMod = asks
+  const card = () => asksMod.open(root).filter((a) => a.check === 'start:element')
+  assert.equal(card().length, 1); assert.match(card()[0].href, /\/architect\?create=custom$/)
+  const old = card()[0]; asksMod.done(root, old.id)
+  asksMod.add(root, { text: old.text, why: old.why, href: '/en/build/terminal', by: 'build', check: 'start:element' })
+  await startCards.ensureStartCards(root, { announce: false })
+  assert.equal(card().length, 1); assert.match(card()[0].href, /create=custom/)
+  rmSync(root, { recursive: true, force: true })
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('===START_CARDS_TEST_OK===')

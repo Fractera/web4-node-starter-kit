@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -16,6 +16,10 @@ import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 // стоит в состоянии «создаю», пока браузер не ушёл (как у удаления, 325-6): мягкое `router.refresh()` меню ненадёжно (замерено в 678).
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+// 899-5 (Roma 3058: «вместо того чтобы отработать то же самую процедуру … кнопка создать новый … карточка отправляет меня в терминал»):
+// the home's fourth action and the start card link to «?create=custom» — this very button opens its window for them. The menu may draw the
+// button twice (the sidebar and the phone's sheet): the first one takes the press, and the address only once per page load.
+let addressTaken = false
 /** Как `NAME_MAX` в `name-file.cjs` — дверь режет так же. */
 const NAME_MAX = 60
 
@@ -44,6 +48,23 @@ export function CreateDraftButton({ lang, words: w, dialogUi, native = false }: 
   const [error, setError] = useState(false)
   const ready = name.trim() !== "" && !busy
   const field = `draft-name-${native ? "native" : "custom"}`
+
+  useEffect(() => {
+    if (native) return
+    const openIt = () => { setName(""); setError(false); setOpen(true) }
+    if (!addressTaken && new URLSearchParams(window.location.search).get("create") === "custom") {
+      addressTaken = true
+      window.history.replaceState(null, "", window.location.pathname)
+      openIt()
+    }
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || !(e.target as Element | null)?.closest?.("a[href*='create=custom']")) return
+      e.preventDefault()
+      openIt()
+    }
+    document.addEventListener("click", onClick, true)
+    return () => document.removeEventListener("click", onClick, true)
+  }, [native])
 
   async function create() {
     if (!ready) return
