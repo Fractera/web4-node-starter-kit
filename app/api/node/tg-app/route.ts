@@ -22,6 +22,7 @@ import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
+import { deleteAction } from "@/lib/node/tg-app/delete-door"
 import { fileAction, transcribeVoice } from "@/lib/node/person-ask-files"
 
 // ПУЛЬТ УЗЛА В TELEGRAM (узел, шаг 771). Владелец, 2026-11-16: «раз уже я больше большую часть времени собираюсь проводить в Telegram»;
@@ -219,6 +220,12 @@ export async function POST(req: NextRequest) {
     const who = typeof b?.id === "string" ? b.id : "build"
     const out = await claudeLoginAction(ROOT, who, b?.do, b?.code)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  // 903-2 (Roma 3265): an element deleted inside Telegram by its typed name — never a trip to the site in the phone
+  if (action === "delete") {
+    const b = body as { do?: unknown; confirm?: unknown; sheet?: unknown; sure?: unknown } | null
+    const out = await deleteAction(ROOT, id, b?.do, b)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : NextResponse.json(out, { status: out.status, headers: HEADERS })
   }
   if (action === "bot") {
     const b = body as { do?: unknown; token?: unknown } | null

@@ -6,6 +6,7 @@
 //   [--action autostart]   781-5: the window's button turns the autostart on (the core writes the LaunchAgent); «Готово» is that press
 //   [--report <file name>]   877-3: a creator report waiting in data/node/creator-reports — «Открыть» shows it, «Отправить» / «Не отправлять»
 //   [--check claude:<id>]   833-6: «Готово» closes the window only when that element's own Claude account is signed in
+//   [--check delete:<id>]   903-2: the window deletes the element inside Telegram by its typed name (never --href to the danger zone)
 //   [--check tag:<custom|native>:<vX.Y.Z>]   893-3: a release card — the node closes it itself when the tag is on GitHub
 //   [--run "bash logs/<file>.sh [args]"]   893-4: «Выполнить» in the Telegram Pult — the node runs exactly this script on the person's press
 //                (its text shown, its sha256 fixed now; no sudo); the command is also the card's copy for the terminal

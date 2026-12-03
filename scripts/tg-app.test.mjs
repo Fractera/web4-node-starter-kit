@@ -271,5 +271,29 @@ await t('893-5: a card is a window — one act button, Telegram\'s Back closes i
   for (const l of ['ru', 'en']) assert.ok(page.html(l).includes(l === 'ru' ? 'Я выполнил — проверить' : 'I did it — check'))
 })
 
+// 903-2 (Roma 3265): a delete card's window deletes inside Telegram by the typed name — never a link to the site
+await t('903-2: the delete card opens its own window (name, loss sheet, the typed name, «Удалить», a live element\'s second press); the card kind is checked (negative: a bad id refused)', () => {
+  const asks = req(join(ROOT, 'lib', 'node', 'person-asks.cjs'))
+  const r = mkdtempSync(join(tmpdir(), 'tg-del-'))
+  const a = asks.add(r, { text: 'Удалить «Редиска»?', check: 'delete:l31ak' })
+  assert.equal(a.check, 'delete:l31ak')
+  assert.equal(a.href, null, 'no link to the site')
+  assert.throws(() => asks.add(r, { text: 'x', check: 'delete:../x' }))
+  rmSync(r, { recursive: true, force: true })
+  // the window's script: kindOf picks «delete» before every other kind and the window draws deleteBox
+  const kindSrc = req(join(ROOT, 'lib', 'node', 'tg-app', 'page-window.cjs')).SOURCE
+  const W = { kinds: {} }
+  const kindOf = new Function('W', `${kindSrc.slice(kindSrc.indexOf('function kindOf'), kindSrc.indexOf('function actOf'))}; return kindOf`)(W)
+  assert.equal(kindOf({ check: 'delete:l31ak', href: '/ru/architect/l31ak/settings/danger-zone' }), 'delete', 'never the link kind')
+  assert.equal(kindOf({ check: 'claude:l31ak' }), 'signin')
+  for (const l of ['ru', 'en']) {
+    const h = page.html(l)
+    assert.ok(h.includes("else if(k==='delete'){box.appendChild(deleteBox(") && h.includes("call({action:'delete',id:id,do:'go',confirm:inp.value,sheet:s.fingerprint,sure:sure})"))
+    assert.ok(h.includes(l === 'ru' ? 'Да, удалить насовсем' : 'Yes, delete for good'))
+  }
+  // 904-3: a free element's row — «Свободен» and one «Поделиться»
+  assert.ok(page.html('ru').includes('Поделиться') && page.html('ru').includes('Свободен') && page.html('ru').includes("data-element-share"))
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===TG_APP_FAILED=== ${passed} passed` : `===TG_APP_OK=== ${passed} passed`)

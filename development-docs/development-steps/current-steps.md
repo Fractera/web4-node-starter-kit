@@ -28,6 +28,9 @@ the run's status (`person-run.cjs` status 12c987c5), GitHub heads = HEAD, `ask-p
 если. Лучше выпускай сейчас лучше эти маленькими шагами»; 3240 «Пока я провожу тесты ты можешь запросто выполнить эту несложную задачу».
 **1.3.16 RELEASED** (Roma's press, d12fdadf = Fractera main = fork main, card closed, told him «можно», 3263). **904 committed
 3888f3da** (not built yet): next — ask Roma for a core build, eyes on a free row in the Pult («Свободен» + «Поделиться»), release 1.3.17.
+**Roma 3265 (18:04):** deleting «Редиска» on fractera.ai the Pult sent him to the site in the phone, not signed in — «это жутко … ты это
+делал или нет». My answer 3266: no — 903-2 not built, my miss not to say it at the release. **Order now: 903-2 FIRST, then one core
+build for 903-2 + 904, eyes, release 1.3.17.**
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
