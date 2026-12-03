@@ -111,7 +111,7 @@ t('S1 «my agent» takes the element from its own key and never sends the node\'
   const own = state.slice(state.indexOf('export function ownAgentOf'), state.indexOf('function contextOf'))
   assert.match(own, /agent\.account === "own"\) \{ try \{ email = masked\(claudeAccount\.ownEmail\(ROOT, id\)/, 'ownAgentOf gives only the element\'s own masked e-mail')
   assert.ok(!/accountNow\(\)/.test(own), 'ownAgentOf never reads the node\'s e-mail')
-  assert.match(own, /agent: \{ \.\.\.agent, email \}/, 'the agent\'s e-mail field is the one set above, never agentOf\'s')
+  assert.match(own, /agent: \{ \.\.\.agent, email(?: \}|, signIn: )/, 'the agent\'s e-mail field is the one set above, never agentOf\'s')
 })
 
 if (failed) { console.log(`===REDTEAM_HOLES_FAILED=== ${failed} failed, ${passed} passed`); process.exit(1) }
