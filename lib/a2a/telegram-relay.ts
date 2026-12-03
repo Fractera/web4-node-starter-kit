@@ -69,7 +69,11 @@ export type RelayCall = {
 // Владелец 2026-10-05 (образец «Агенту roman пришёл вопрос от агента gyr1i»): кто кому — глаголом: спрашивает / отвечает.
 const ASKS: Record<Lang, string> = { en: "asks", ru: "спрашивает" }
 const ANSWERS: Record<Lang, string> = { en: "answers", ru: "отвечает" }
-const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+const INTRUDER: Record<Lang, (domain: string) => string> = {
+  en: (d) => `An A2A call to ${d} from the internet.\nRefused. No key.`,
+  ru: (d) => `Попытка A2A-взаимодействия с ${d} из интернета.\nОтклонено. Нет ключа.`,
+}
+const lowerFirst =(t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 
 const named = (address: string) => {
   const zone = nodeZone()
@@ -102,6 +106,14 @@ export async function relayMessagesFor(call: RelayCall, person: string): Promise
   const L: Lang = base === "ru" ? "ru" : "en"
   let translated = 0
   const messages: { caption: string; file: null; name: string }[] = []
+  // 901 (владелец 2026-12-03, Telegram 3091: «попытка A2A взаимодействие с <domain> из интернет. Отклонено. Нет ключа»): чужой
+  // без ключа узла — одно сообщение, а не пара «unknown вызывает … / root отвечает: Отказ …».
+  if (!call.fromId && call.reason === "UNAUTHENTICATED") {
+    const line = INTRUDER[L](named(call.toAddress))
+    if (builtIn) return { messages: [{ caption: line, file: null, name: "refused.json" }], translated }
+    const tr = await translateTo(line, person, "a notice that an anonymous call from the internet was refused")
+    return { messages: [{ caption: tr && !tr.same ? tr.text : line, file: null, name: "refused.json" }], translated: 1 }
+  }
   for (const [i, p] of lineParts(call, L).entries()) {
     let line: string
     if (builtIn) {

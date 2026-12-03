@@ -29,6 +29,10 @@ of his list. Until then he answers in the chat. **Asked: «Собрать ядр
 saves the text, person-done carries it; 901-3 the cards, one per item; 901-4 the instruction-width comparison report), then build.
 Skills for interface files: interface-design, use-primitives, use-shadcn (the hook demands them).
 
+**Rides in 901's build (Roma 3091, 2026-12-03 11:03):** an anonymous A2A call refused for no node key now reaches Telegram as ONE line
+«Попытка A2A-взаимодействия с <domain> из интернета. / Отклонено. Нет ключа.» (`lib/a2a/telegram-relay.ts`, proven by a tsx run; other
+refusals keep the pair). He said he will not disturb me now — go on with 901.
+
 **Clues:** the release script pattern `logs/898-release-1311.sh` (Roma presses «Выполнить» in the Pult: `ask-person --run … --check
 tag:…`); the node's token cannot push Fractera repos (403) — templates ride in his script; template offers: only dqtfc is custom-born
 (cck60/k9u76 native, a7v66 «starter»); my Chrome is NOT signed in to architect.fractera.ai — server presses are his; zsh: quote URLs
