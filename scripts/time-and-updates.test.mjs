@@ -22,14 +22,14 @@ t('902-1 a wall time in Madrid is the right UTC in winter, in summer and across 
   assert.equal(zone.convert('2026-03-29 04:30', 'Europe/Madrid', 'UTC'), '2026-03-29 02:30')
   assert.equal(zone.convert('9am', 'Europe/Madrid', 'UTC'), null, 'a bad shape is refused')
 })
-t('902-1 a zone is written only when the machine knows it; the architect\'s goes into the person\'s block once — negative: a made-up zone', () => {
+t('902-1 a zone is written only when the machine knows it; the architect\'s goes into the person\'s part once — negative: a made-up zone', () => {
   assert.equal(zone.get(tmp, 'build'), null)
   assert.equal(zone.set(tmp, 'build', 'Mars/Olympus').ok, false)
   assert.equal(zone.set(tmp, 'build', 'Europe/Madrid').tz, 'Europe/Madrid')
   zone.set(tmp, 'build', 'Europe/Kiev')
-  const block = readFileSync(join(tmp, 'data', 'main-agent', 'CLAUDE.user.md'), 'utf8')
-  assert.equal((block.match(/time zone:/g) ?? []).length, 1, 'the line is replaced, never repeated')
-  assert.match(block, /Europe\/Kiev|Europe\/Kyiv/)
+  const part = readFileSync(join(tmp, 'data', 'main-agent', 'CLAUDE.user.md'), 'utf8')
+  assert.equal((part.match(/time zone:/g) ?? []).length, 1, 'the line is replaced, never repeated')
+  assert.match(part, /Europe\/Kiev|Europe\/Kyiv/)
 })
 t('902-1 an element\'s bot without its own zone reads the architect\'s; with its own — its own', () => {
   assert.equal(zone.get(tmp, 'shop').own, false)
