@@ -26,6 +26,11 @@ the run's status (`person-run.cjs` status 12c987c5), GitHub heads = HEAD, `ask-p
 годится … красивый эквалайзер … если расшифровка … не проходит по вине отсутствие ключа OpenAI то об этом нужно прямо сказать и вывести
 карточку»; 3185 «Теперь интерфейс меня устраивает»; 3205 one answer = quick check, fixes after all (my 3206); 3226 «Я не хочу говорить
 если. Лучше выпускай сейчас лучше эти маленькими шагами»; 3240 «Пока я провожу тесты ты можешь запросто выполнить эту несложную задачу».
+**17:50 after a reset:** Roma 3257 «выпускай обновление» — my run of the script was refused by the auto-mode classifier (a push to
+Fractera); asked him (3259) to press «Выполнить». **904 is BUILT but STASHED** (`git stash list` → «904 wip (after 1.3.16)»: bornAs in
+element-admin-ask.cjs, birth frees an own app, create's `free:` line, `invite --mine`, the Pult «Свободен» + «Поделиться», the skill,
+the plan in the intake, invites test 6/6, tg-app 23, person-asks 36 green) — stashed because uncommitted code stops the release script.
+After RELEASE_DONE: `git stash pop`, commit 904, ask Roma for a core build, eyes on a free row, release 1.3.17.
 **Next, in order:** (1) finish 1.3.16 above; (2) 904 (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
