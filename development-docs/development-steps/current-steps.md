@@ -19,9 +19,9 @@ notice + 902-6 button heal), 1.3.14 (5bac5c7e: 901-5/901-7 voice+files in answer
 1.3.15 (8679b89d: 901-8 the saved OpenAI key reaches the running process + the before-a-build line «release small steps»). fractera.ai
 proven on 1.3.14 by its door; Roma updated fractera.ai and aifa.dev to 1.3.15 (3232, his word — not checked by door yet).
 **In flight:** 903-1 (the bulk-delete guard: `lib/web4-items/loss-sheet.cjs`, the door's 409 live-element, the panel window's sheet,
-CLAUDE.md §6 law, test 5/5; refinement 2nd commit — template capabilities are not «serves others») — prebuild RC=0, the core build
-started ~17:25 → then `bash logs/903-release-1316.sh --check` → card «Выпусти Fractera 1.3.16» (`--run`) → after RELEASE_DONE check
-GitHub, tell Roma «можно» (he updates both servers).
+CLAUDE.md §6 law, test 5/5; refinement 2nd commit — template capabilities are not «serves others») — built 6967eda3 (17:28; wire: k9u76 live «serves-others», dqtfc not live),
+`--check` green, the card «Выпусти Fractera 1.3.16» **12c987c5** (`--run bash logs/903-release-1316.sh`) WAITS for Roma → on his person-done:
+the run's status (`person-run.cjs` status 12c987c5), GitHub heads = HEAD, `ask-person -- done 12c987c5`, tell Roma «можно» (both servers).
 **Roma's words today (verbatim, key ones):** 3122 «Попробуй объединить эти шаги в один этап … Работаем»; 3174 «Совершенно никуда не
 годится … красивый эквалайзер … если расшифровка … не проходит по вине отсутствие ключа OpenAI то об этом нужно прямо сказать и вывести
 карточку»; 3185 «Теперь интерфейс меня устраивает»; 3205 one answer = quick check, fixes after all (my 3206); 3226 «Я не хочу говорить
