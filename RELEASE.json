@@ -1,20 +1,20 @@
 {
-  "version": "1.3.10",
-  "date": "2026-12-02",
+  "version": "1.3.11",
+  "date": "2026-12-03",
   "notes": {
     "en": [
-      "«Defer activation» makes an element free with one invitation (a QR, «Share», a print sheet); whoever scans it signs in on the node and becomes its admin, and the link burns.",
-      "The admin gets the element's Telegram bot in one press: the node's bot factory makes it through Telegram's own window, and the bot is theirs.",
-      "A node born from the fork, at home or on a server, shows the card «The node's bot factory» by itself once its own bot works, and keeps it until the factory is made.",
-      "The invitation speaks the person's language, chosen from the languages the node has; npm run invite sends up to three «Activate» buttons to the architect.",
-      "Element templates custom v0.3.259 and native v0.1.96: a card holds the act itself and never points elsewhere."
+      "«Subscription inactive»: when Claude refuses an agent's sign-in, the Pult and its Mini App turn crimson, and «Sign in to Claude» signs in from the phone: a link, the code back, no computer.",
+      "The bot's alarm line about a refused or missing sign-in carries the same button; an element's own bot never signs in the node's account.",
+      "BotFather opens with /newbot already in its input: only «Send», then the name and the username.",
+      "Four actions to start: the factory and the first custom element on the home; the first element is created by the menu's own «New element» window.",
+      "Element template custom v0.3.260: its Mini App home shows «Subscription inactive» and opens the sign-in."
     ],
     "ru": [
-      "«Отложить активацию» делает элемент свободным с одним приглашением (QR, «Поделиться», лист для печати); кто отсканировал, входит в узел и становится администратором, ссылка сгорает.",
-      "Администратор получает Telegram-бота элемента одним нажатием: фабрика ботов узла делает его через окно самого Telegram, и бот принадлежит ему.",
-      "Узел, рождённый из форка дома или на сервере, сам показывает карточку «Фабрика ботов узла», как только заработал его бот, и держит её, пока фабрика не сделана.",
-      "Приглашение говорит на языке человека — из языков, подключённых к узлу; npm run invite присылает архитектору до трёх кнопок «Активировать».",
-      "Шаблоны элементов custom v0.3.259 и native v0.1.96: карточка держит само действие и никуда не отсылает."
+      "«Подписка неактивна»: когда Claude не принимает вход агента, Пульт и его мини-приложение краснеют, а «Войти в Claude» входит с телефона: ссылка, код обратно, без компьютера.",
+      "Тревожная строка бота о непринятом или отсутствующем входе несёт ту же кнопку; бот элемента никогда не входит в аккаунт узла.",
+      "BotFather открывается с уже вставленной /newbot: остаётся «Отправить», потом имя и username.",
+      "Четыре действия для старта: фабрика и первый кастомный элемент на главной; первый элемент создаётся окном «Новый элемент» из меню.",
+      "Шаблон элементов custom v0.3.260: главная его мини-приложения показывает «Подписка неактивна» и открывает вход."
     ]
   }
 }
