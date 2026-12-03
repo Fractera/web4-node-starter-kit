@@ -1,20 +1,12 @@
 {
-  "version": "1.3.14",
+  "version": "1.3.15",
   "date": "2026-12-03",
   "notes": {
     "en": [
-      "A card that asks for your answer takes your voice: in the Pult hold «🎙 Hold to speak» — the sound's bars and the time run — and let go; the text lands in the field.",
-      "«📎 File or photo» attaches up to five photos or documents to the answer; a photo is shrunk on the phone, and a photo alone is an answer too.",
-      "The panel's card has the same clip beside its voice field.",
-      "Elements ask the same way: a custom or native element's card can take your text, voice and files, and its agent opens the files itself.",
-      "A missing or dead OpenAI key is said as it is: the voice tells why and opens the card where the key is typed."
+      "A new OpenAI key works the moment it is saved: voice, translations and the agents' lines no longer keep the old key until a restart."
     ],
     "ru": [
-      "Карточка, которая ждёт ответа, принимает голос: в Пульте удерживайте «🎙 Удерживайте для речи» — бегут столбики звука и время, — отпустите, и текст встанет в поле.",
-      "«📎 Файл или фото» прикладывает к ответу до пяти фото или документов; фото ужимается прямо в телефоне, и одно фото тоже считается ответом.",
-      "В панели у карточки та же скрепка рядом с голосовым полем.",
-      "Элементы спрашивают так же: карточка кастомного или нативного элемента принимает ваш текст, голос и файлы, а его агент сам открывает файлы.",
-      "Нет ключа OpenAI или он истёк — так и сказано: голос называет причину и открывает карточку для ввода ключа."
+      "Новый ключ OpenAI работает с момента сохранения: голос, переводы и строки агентов больше не держат старый ключ до перезапуска."
     ]
   }
 }
