@@ -58,6 +58,10 @@ the servers card for 1.3.18 (drop def3250d if still open). Fact: a Telegram repl
 предупреждаешь что это займёт от 10 до 20 минут если я соглашусь. Пожалуйста сделай так в инструкции для каждого нативного, кастомного
 элемента, для элемента стартового шаблона руут ну и конечно для себя. Жди моё следующее сообщение». Targets: core CLAUDE.md (+ seal),
 the element instruction source (custom, native, root templates — release-template), skills before-a-build / core-build-return.
+**19:55** 904-6 committed 6b8259c5 (own app's invitation: e-mail + password on the join page → the app's account, a ticket for the bot
+step); the build-yes law in core CLAUDE.md (sealed) + element src 16df02aa — the element templates (custom, native, root) still need a
+template release (skill release-template) to carry it; 1.3.18 notes 65a43af0. **Asked Roma 3329 «Ухожу на сборку, 10–20 минут — можно?» —
+NO build before his explicit yes.** Then: prebuild, spawn-free rebuild, `--check`, release card 1.3.18, servers card.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
