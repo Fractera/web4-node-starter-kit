@@ -53,7 +53,11 @@ export async function saveOpenAiSecret(raw: unknown): Promise<{ ok: true; saved:
   const checked = await probeOpenAiKey(value)
   if (checked !== "ok") return { ok: false, reason: checked, status: 400 }
   if (!writeVar("core", "OPENAI_API_KEY", value)) return { ok: false, reason: "not-written", status: 500 }
-  console.log("[node/person-asks] the node's OpenAI key: checked live, written into the core")
+  // 901-8 (✗ Roma 3215, 2026-12-03 15:20: the key was saved and checked, and the voice and the agents' translations still used the dead one):
+  // every reader inside the core's process — the voice tool, the agent kit's translations — takes the process's env first, loaded once at
+  // the start; the new key goes there too, at once, so no rebuild and no restart is ever needed after a key
+  process.env.OPENAI_API_KEY = value
+  console.log("[node/person-asks] the node's OpenAI key: checked live, written into the core and into the running process")
   return { ok: true, saved: { tail: secrets.tail(value) as string | null, restarted: true } }
 }
 
