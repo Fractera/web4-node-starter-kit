@@ -1,20 +1,16 @@
 {
-  "version": "1.3.11",
+  "version": "1.3.12",
   "date": "2026-12-03",
   "notes": {
     "en": [
-      "«Subscription inactive»: when Claude refuses an agent's sign-in, the Pult and its Mini App turn crimson, and «Sign in to Claude» signs in from the phone: a link, the code back, no computer.",
-      "The bot's alarm line about a refused or missing sign-in carries the same button; an element's own bot never signs in the node's account.",
-      "BotFather opens with /newbot already in its input: only «Send», then the name and the username.",
-      "Four actions to start: the factory and the first custom element on the home; the first element is created by the menu's own «New element» window.",
-      "Element template custom v0.3.260: its Mini App home shows «Subscription inactive» and opens the sign-in."
+      "A card can take your answer: the agent puts a question with a text field, you type or dictate the answer in the panel or in the Pult, and it reaches the agent with the press.",
+      "The glossary on the home names every bot, app and site of the node: the Pult, the bot factory, the app and bot of a native element, of root and of a custom element, the node's root address and an element's own site.",
+      "An anonymous A2A call from the internet that is refused for no node key now comes to Telegram as one line instead of two."
     ],
     "ru": [
-      "«Подписка неактивна»: когда Claude не принимает вход агента, Пульт и его мини-приложение краснеют, а «Войти в Claude» входит с телефона: ссылка, код обратно, без компьютера.",
-      "Тревожная строка бота о непринятом или отсутствующем входе несёт ту же кнопку; бот элемента никогда не входит в аккаунт узла.",
-      "BotFather открывается с уже вставленной /newbot: остаётся «Отправить», потом имя и username.",
-      "Четыре действия для старта: фабрика и первый кастомный элемент на главной; первый элемент создаётся окном «Новый элемент» из меню.",
-      "Шаблон элементов custom v0.3.260: главная его мини-приложения показывает «Подписка неактивна» и открывает вход."
+      "Карточка умеет принять ваш ответ: агент задаёт вопрос с полем, вы пишете или надиктовываете ответ в панели или в Пульте, и он приходит агенту вместе с нажатием.",
+      "Глоссарий на главной называет всех ботов, приложения и сайты узла: Пульт, фабрику ботов, приложение и бот нативного элемента, корня и кастомного элемента, корневой адрес узла и собственный сайт элемента.",
+      "Анонимный вызов A2A из интернета, отклонённый без ключа узла, теперь приходит в Telegram одной строкой, а не двумя."
     ]
   }
 }
