@@ -1,6 +1,7 @@
 // @api clear an agent session, switch its model or read its state
 import { NextRequest, NextResponse } from "next/server"
 import { actsFor, callerOf, isNode, refusal } from "@/lib/node/caller"
+import resume from "@/lib/agent-kit/resume.cjs"
 
 // КОМАНДЫ СЕССИИ АГЕНТА (шаг 620; владелец 2026-10-30: «нужна команда очистки контекста … нужна команда для переключения на модель
 // Opus … Sonnet … haiku»). POST `{ service, action: "clear" [, continue: true] }` или `{ service, action: "model", model: "opus" | "sonnet" | "haiku" }` с
@@ -43,7 +44,10 @@ export async function POST(req: NextRequest) {
     const sessions = [...(map?.entries() ?? [])]
       .filter(([key]) => isNode(caller) || key === service)
       .map(([key, s]) => ({ service: key, byPerson: s.byPerson !== false }))
-    return NextResponse.json({ ok: true, service, running: Boolean(live), startedAt: live?.startedAt ?? null, sessions }, { headers: HEADERS })
+    // 906 (the owner, 2026-12-03, Telegram 3413): the session's own model and effort — `tell-core --deep` keeps them, `--deep-back`
+    // restores exactly them (the core's record of the session, `data/services/<id>/session-mode.json`; only the asker's own)
+    const mode = resume.readMode(process.cwd(), service) as { model?: unknown; effort?: unknown } | null
+    return NextResponse.json({ ok: true, service, running: Boolean(live), startedAt: live?.startedAt ?? null, sessions, model: typeof mode?.model === "string" ? mode.model : null, effort: typeof mode?.effort === "string" ? mode.effort : null }, { headers: HEADERS })
   }
   const model = typeof body.model === "string" ? body.model : undefined
   const effort = typeof body.effort === "string" ? body.effort : undefined
