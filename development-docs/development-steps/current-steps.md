@@ -62,6 +62,12 @@ the element instruction source (custom, native, root templates — release-templ
 step); the build-yes law in core CLAUDE.md (sealed) + element src 16df02aa — the element templates (custom, native, root) still need a
 template release (skill release-template) to carry it; 1.3.18 notes 65a43af0. **Asked Roma 3329 «Ухожу на сборку, 10–20 минут — можно?» —
 NO build before his explicit yes.** Then: prebuild, spawn-free rebuild, `--check`, release card 1.3.18, servers card.
+**20:10 the law in the templates (Roma 3334/3336: «потом ты забудешь» — done NOW):** workshops committed — custom 0b369f1, native fdb1383,
+root 3e3edde; dry releases custom v0.3.262 / native v0.1.98 green. One script `logs/904-release-1318-all.sh` (879's pattern): templates +
+root v3.0.72 + pins + natives rollout + root element's instruction + core prebuild + push. `--check` stops: «build the core first» (904-6
+code). ⚠ My first generator run wrote an older wording into WEB4-ITEMS/user/root (uncommitted; the classifier refused my fix) — the
+script regenerates it. Asked Roma the build by the law. After: card `--run bash logs/904-release-1318-all.sh`, then servers card.
+Custom elements already born take v0.3.262 by `template -- offer` (their agents) — say it.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
