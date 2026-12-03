@@ -68,6 +68,8 @@ root v3.0.72 + pins + natives rollout + root element's instruction + core prebui
 code). ⚠ My first generator run wrote an older wording into WEB4-ITEMS/user/root (uncommitted; the classifier refused my fix) — the
 script regenerates it. Roma 3344 «Можно собирать ядро» — prebuild RC=0, build started detached ~20:00. After: card `--run bash logs/904-release-1318-all.sh`, then servers card.
 Custom elements already born take v0.3.262 by `template -- offer` (their agents) — say it.
+**20:07 built** (a4ff8f03, 20:03); `--check` green; the card d634f2df «Выпусти Fractera 1.3.18 и шаблоны» waits Roma. After RELEASE_DONE:
+verify tags + heads, `ask-person -- done d634f2df`, drop def3250d, servers card 1.3.18; then offer v0.3.262 to the born customs.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
