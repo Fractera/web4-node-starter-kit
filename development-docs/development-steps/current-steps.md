@@ -66,7 +66,7 @@ NO build before his explicit yes.** Then: prebuild, spawn-free rebuild, `--check
 root 3e3edde; dry releases custom v0.3.262 / native v0.1.98 green. One script `logs/904-release-1318-all.sh` (879's pattern): templates +
 root v3.0.72 + pins + natives rollout + root element's instruction + core prebuild + push. `--check` stops: «build the core first» (904-6
 code). ⚠ My first generator run wrote an older wording into WEB4-ITEMS/user/root (uncommitted; the classifier refused my fix) — the
-script regenerates it. Asked Roma the build by the law. After: card `--run bash logs/904-release-1318-all.sh`, then servers card.
+script regenerates it. Roma 3344 «Можно собирать ядро» — prebuild RC=0, build started detached ~20:00. After: card `--run bash logs/904-release-1318-all.sh`, then servers card.
 Custom elements already born take v0.3.262 by `template -- offer` (their agents) — say it.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
