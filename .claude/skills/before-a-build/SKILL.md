@@ -60,6 +60,10 @@ Write it into the step's plan as a table before the build; every touched cell ge
 
 - **Now** — the person waits on a live fix, every touched cell is proven or named, nothing ready waits to ride along.
 - **Later** — more substeps or tests are due in the same surface: finish them first, then one build.
+- **A Fractera release is never held back** (the owner, 2026-12-03, Telegram 3226: «Я не хочу говорить если. Лучше выпускай сейчас лучше
+  эти маленькими шагами зато потом ничего не забыть»): a fix proven on this node goes out at once as its own small release (notes, its
+  script, `--check`, the owner's «Выполнить» card). Never keep a server's freshness hanging on a condition the owner must remember
+  («if you type a new key there, tell me»). Batching is for core BUILDS on this node, not for releases.
 - **Ask the architect** (or the administrator of that element) — only when the choice is theirs: the wait costs them, a server update
   needs their hands, money or a publication rides on it. One message: the matrix in words, what is proven, what only the live server
   shows, and your pick with why.
