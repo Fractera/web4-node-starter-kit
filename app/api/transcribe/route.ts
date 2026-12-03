@@ -7,6 +7,7 @@ import { isBornElement } from "@/lib/web4-items/element-delete"
 import { transcribeAudio } from "@/_tools/voice-input/server/transcribe"
 import { openAiRefusal } from "@/lib/i18n/openai-error.i18n"
 import { callerElement, callerOf } from "@/lib/node/caller"
+import keyCard from "@/lib/node/openai-key-card.cjs"
 
 // Дверь расшифровки речи для приложения.
 //
@@ -38,6 +39,8 @@ export async function POST(req: NextRequest) {
     // Отдельный код, а не общая ошибка: клиент по нему показывает подсказку,
     // где ключ добавить, вместо «что-то пошло не так».
     // 🛑 336: клиент читает `reason`, а здесь стояло только `error` — вместо «нет ключа» человек видел «не удалось».
+    // 901-7 (Roma 3174): the node's own key missing — its card waits in the panel and the Pult (an element's own key is its business)
+    if (!item) await keyCard.ensure(process.cwd()).catch(() => null)
     return NextResponse.json({ ok: false, error: "no-key", reason: "no-key" }, { status: 503 })
   }
 
@@ -54,6 +57,8 @@ export async function POST(req: NextRequest) {
     // 726-0: a refusal of OpenAI carries the person's words, chosen HERE for the page's language (`uiLang`; a client carries no
     // dictionary) — the reason itself comes from the node's one reader of OpenAI's errors.
     const uiLang = form?.get("uiLang")
+    // 901-7: a dead node key — the same card, so the person has where to type a working one
+    if (!item && result.reason && keyCard.KEY.has(result.reason)) await keyCard.ensure(process.cwd()).catch(() => null)
     const words = result.reason ? openAiRefusal(typeof uiLang === "string" ? uiLang : "en", result.reason, result.link) : {}
     return NextResponse.json({ ...result, ...words }, { status: result.status || 500 })
   } finally {

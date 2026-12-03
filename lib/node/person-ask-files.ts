@@ -4,12 +4,13 @@
 // node's one transcription (`_tools/voice-input/server/transcribe.ts`), the language the person's.
 import asks from "@/lib/node/person-asks.cjs"
 import { transcribeAudio } from "@/_tools/voice-input/server/transcribe"
+import keyCard from "@/lib/node/openai-key-card.cjs"
 
 const ROOT = process.cwd()
 const B64 = /^[A-Za-z0-9+/]+={0,2}$/
 const AUDIO_MAX = 8 * 1024 * 1024
 
-type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number }
+type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number; card?: string }
 
 function bytes(v: unknown, max: number): Buffer | null {
   if (typeof v !== "string" || !v || v.length > Math.ceil((max * 4) / 3) + 4 || !B64.test(v)) return null
@@ -39,6 +40,11 @@ export async function transcribeVoice(body: { audio?: unknown; type?: unknown } 
   const ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : /mpeg|mp3/.test(type) ? "mp3" : /wav/.test(type) ? "wav" : "webm"
   const file = new File([new Uint8Array(data)], `speech.${ext}`, { type })
   const r = await transcribeAudio(file, lang)
-  if (!r.ok) return { ok: false, reason: r.reason ?? "transcribe-failed", status: r.status }
+  if (!r.ok) {
+    // 901-7 (Roma 3174): a missing or dead key is said as it is, and its card waits in the panel and the Pult; money at OpenAI — the same
+    const said = (await keyCard.forRefusal(process.cwd(), r.reason ?? "").catch(() => null)) as { reason: string; card?: string } | null
+    if (said) return { ok: false, reason: said.reason, status: 409, ...(said.card ? { card: said.card } : {}) }
+    return { ok: false, reason: r.reason ?? "transcribe-failed", status: r.status }
+  }
   return { ok: true, text: r.text }
 }

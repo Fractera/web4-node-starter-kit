@@ -324,6 +324,23 @@ t('901-5 negative: a card without the field, a 6th file, a too big file and a pa
   asks.drop(tmp, a.id)
 })
 
+// 901-7 (Roma 3174): a dead or missing OpenAI key is said as it is and its ONE card waits; money at OpenAI is said; other refusals stay theirs
+await (async () => {
+  const keyCard = req(join(ROOT, 'lib', 'node', 'openai-key-card.cjs'))
+  const k1 = await keyCard.forRefusal(tmp, 'bad-key')
+  const k2 = await keyCard.forRefusal(tmp, 'no-key')
+  const money = await keyCard.forRefusal(tmp, 'no-funds')
+  const other = await keyCard.forRefusal(tmp, 'server')
+  t('901-7 a key refusal puts the OpenAI key card once; money is said; a server error is not a key matter (negative)', () => {
+    assert.equal(k1.reason, 'openai-key')
+    assert.equal(k2.card, k1.card, 'never two cards')
+    assert.equal(asks.open(tmp).filter((a) => a.secret?.kind === 'openai').length, 1)
+    assert.equal(money.reason, 'openai-money')
+    assert.equal(other, null)
+  })
+  asks.drop(tmp, k1.card)
+})()
+
 await (async () => {
   const birth = req(join(ROOT, 'lib', 'node', 'element-admin-ask.cjs'))
   const a = await birth.askElementBot(tmp, 'roma3', { name: 'Рома 3' })

@@ -121,6 +121,8 @@ export async function POST(req: NextRequest) {
   // 901-5 (Roma 3111): an answer card's voice and files — the text of a recording (the node's one transcription), a file attached or taken back
   if (action === "transcribe") {
     const out = await transcribeVoice(body as { audio?: unknown; type?: unknown } | null, lang)
+    // 901-7: a key refusal carries the id of the OpenAI key card — the window opens it with one press
+    if (!out.ok && out.card) return NextResponse.json({ ok: false, reason: out.reason, card: out.card }, { status: out.status, headers: HEADERS })
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   if (action === "attach" || action === "unattach") {
