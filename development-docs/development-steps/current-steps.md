@@ -70,6 +70,10 @@ script regenerates it. Roma 3344 «Можно собирать ядро» — pr
 Custom elements already born take v0.3.262 by `template -- offer` (their agents) — say it.
 **20:07 built** (a4ff8f03, 20:03); `--check` green; the card d634f2df «Выпусти Fractera 1.3.18 и шаблоны» waits Roma. After RELEASE_DONE:
 verify tags + heads, `ask-person -- done d634f2df`, drop def3250d, servers card 1.3.18; then offer v0.3.262 to the born customs.
+**20:50 ✗ I missed it:** the release d634f2df STOPPED at root's prebuild (its skill-process guard: the design pass's skill list 24275 > 24000
+after proactivity + secret-form came in) — custom v0.3.262 and native v0.1.98 ARE on GitHub, no pins, no core push. Roma (3349, furious)
+saw 1.3.17's single «Поделиться» on fractera.ai. New card 560a5b79 `bash logs/904-release-1318-b.sh` (no root). WATCH IT TO THE END
+(Monitor), then servers card. Root v3.0.72: shorten skill descriptions in its workshop so the design list fits, release apart.
 **Next, in order:** (2) 904 build+proof+release (intake `new-steps/904-…`: a newborn own app is FREE — one question «для себя или
 для партнёра», no admin/sign-in/bot cards at birth, badge «Свободен», one «Поделиться», the description in the person's language) —
 plan, build, release; (3) 903-2 the delete card in Telegram (typed name, the core deletes; Telegram signature = the person), 903-3 the
