@@ -7,93 +7,54 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** «the element is the main agent in miniature» (Roma 3478–3488) — APPROVED (card b8152657, 09:09: «Да»; and
-«Проектирование продукта» moves under «Строительство» in the core's panel too). Plan: `new-steps/910/910-main.md` + `910-1.md … 910-8.md`.
-Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`; proof 3 failed at the fresh session and was fixed: `259df484`),
-**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`), **910-4 DONE** (core `ccd901e6`, `db1814ee`), **910-5 DONE** (core `2f684ab9`; 910-9 measured `a34250a8`).
-Workshops LOCAL until the one release of 910-8 (custom `5db982e`, root `be33400`, native `a71a999`). Summaries: `completed-steps/910-1.md`
-… `910-5.md`. Added: **910-9** root's code lags custom (352 files only in custom, 85 differ) — Roma's choice, AFTER the release. Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
-Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
+**Active:** step **912** «the projects tree goes deep as chats, mirrored into the graph, threads on the clock» — APPROVED (Roma 3602
+«Спасибо работаем», card e9f37b3a closed). Plan `new-steps/912/912-main.md` + `912-1.md … 912-6.md`; intake with every word of Roma
+3565–3602 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`, summary `completed-steps/912-1.md`). Step **910** stays open around it:
+910-1 … 910-5, **910-10** (`ba915160`, «Which store» in `use-deep-memory`) and **910-11** (`f61a6f7f`, the four know their tools) DONE;
+910-6 (the instruction) → 910-7 (the Mini App's groups) → 910-8 (the proof and ONE template release for 910 + 912) come AFTER 912.
+**Roma's order 3587 (verbatim):** «…закрываем проблемы не эффективного использования глубинной памяти – строим взаимодействие маршрутов и
+графа – обвязываем это с новым требованием к про активности. – Адаптированный инструкцию к нашим с тобой решением уже подготовил …» →
+deep memory (done) → routes × graph (912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6 with his draft 3569).
+Workshops LOCAL until 910-8 — heads: custom `c3f589a`, native `8eb5e94`, root `77e4ca0`. **910-9** (root lags custom: 352 files) — Roma's
+choice after the release. Waiting a release (his explicit build yes, law 3319): 907, 908, 911 and 910's core part. Recorded: 905, 897, 895, 882, 883–889.
 
-## Letter to my next session (2026-12-04 16:30 Canary, window 49 % — reset at the boundary 910-5 → 910-6)
+## Letter to my next session (2026-12-04 16:52 Canary, window 45 % — reset at the boundary 912-1 → 912-2, a long new piece of work)
 
-**Where I stand:** 910-1 … 910-5 DONE, all committed; the core pushed to `workbench` (`a34250a8` and before); workshops LOCAL: custom
-`5db982e`, root `be33400`, native `a71a999` — they go out only with 910-8's one release. Nothing half done; the working tree holds only
-the node's own state (APP-CONFIG, the registry — never mine to commit). CI `2f684ab9` (run 47363261952) may still run: read it first
-(`gh run list -R aifa-agi/web4-node-starter-kit -b workbench -L 3`); macOS «not acquired by Runner» is GitHub's capacity, not ours.
-**15:26 Roma 3565 (verbatim):** «То сейчас начинаем работать над инструкцией? Просто я хотел бы показать тебе свои мысли хотел бы чтобы ты
-сделал сверку в чем инструкция сильно, а в чем она слаба посравнению с теми мыслями которых я говорю?» → my 3566: send them now, not a
-line of 910-6 is written yet; I compare (strong / weak against his thoughts) FIRST, then write 910-6 with them inside.
-**15:30–15:33 Roma 3567, 3569, 3570, 3571** — his draft of the element's instruction and PROACTIVITY (cases with a timeline, the deep
-projects tree, its graph mirror by functions): verbatim + measured facts in `new-steps/912/912-intake.md`. My answer — the comparison
-and the architecture in Russian, `logs/912-analysis-ru.md`, sent as a file. **Waiting his word** on my pick: 910-6 now with only the
-mechanism-free parts (voice, order, quiz site-only, doubles; from his draft: a systemic error → the creator via the core, a dead end →
-offer max thinking, commands at the first contact, Projects work = data), release 910, then 912 as its own step (912-1 the deep tree in
-the DB + the graph mirror + a guard → 912-2 cases/events + the artifact timeline → 912-3 the clock + branches + React Flow → 912-4
-outside hooks → 912-5 the mission in the instruction WITH its mechanism). Proactivity = a route in every custom element (variant A).
-**Then (3575–3583, all verbatim in `912-intake.md`):** below an item — a flat list of chats like Claude.ai with filter tabs (3577); the
-real problem is finding the thread from a vague phrase; the graph is central, the mirror tool is the main task (3579); **3583 his
-DECISION: «лучше напрямую взаимодействовать с элементом граф»** (not through the deep memory).
-**16:14 Roma 3587 — THE ORDER (verbatim):** «Чини и сразу закрывай эту проблему в четырёх местах а я для того чтобы не потерять то чего мы
-начали попробуем в обратном порядке разложите приоритет того что мы делаем: – закрываем проблемы не эффективного использования глубинной
-памяти – строим взаимодействие маршрутов и графа – обвязываем это с новым требованием к про активности. – Адаптированный инструкцию к
-нашим с тобой решением уже подготовил возможно ты его усилил или усилились после этого» → 1) **910-10 NOW** (`new-steps/910/910-10.md`,
-«Which store» in `use-deep-memory`, me + custom + native + root; text and guards done, the A/B probe running) → 2) 912 routes × graph →
-3) proactivity on them → 4) the instruction LAST (910-6 with his draft 3569 and our decisions). Where 910's release falls — ask with 912's plan.
-**910-10 DONE** (core `ba915160`; workshops LOCAL: custom `ba4c55c`, native `373450c`, root `3b32ac8`; summary `completed-steps/910-10.md`):
-the A/B probe — new loads `use-own-stores, use-deep-memory`, HEAD's text loads NONE. **Next action — the plan of 912** (routes × graph,
-then proactivity): `new-steps/912/912-main.md` + substeps, built on 3577/3583 (a chat list under an item with filter tabs; the mirror
-by functions straight into the element's own graph space; the hook finds the thread by meaning), the core's working pattern
-`lib/agent-kit/skills/to-graph.mjs` + `find.mjs` (threshold 0.45, `:` marks) reused; measure first in 912-1 (query time, a repeated
-insert, 20 paraphrases). Open question to him still: «account» and «Reels / лента» = filter tabs, the chat address `…/instagram/<cuid>`?
-**16:29 Roma 3591 «Продолжай» → the plan of 912 WRITTEN** (`new-steps/912/912-main.md` + `912-1.md … 912-6.md`, commit `43b4f340`; his
-Russian copy `logs/912-plan-ru.md`, sent as a file) — **card e9f37b3a waits** (approve the plan + filters/the address). After «да» →
-912-1 at once (the graph probe `logs/912-graph-probe.mjs`, space `probe-912`). ✗ My mistake today: questions 3574, 3576, 3578 went as
-chat lines — law 3493/911 says a question is a CARD (`ask-person --answer`); said to him in 3593, cards only from now.
-**16:30 Roma 3595** — TMA design screenshots in this step (layout before the code + live after; written into 912-2, 912-3, `122e71db`).
-**16:33 Roma 3598 → 910-11 DONE** (core `f61a6f7f`; workshops LOCAL: custom `c3f589a`, native `8eb5e94`, root `77e4ca0`; summary
-`completed-steps/910-11.md`): the four know their tools; `thread-timeline` born ONCE in the core's `_tools/` (`scope: any`), the template
-takes it by `tool:take`; «ready» ≠ «without a build» (a tool is code; its data needs no build). Workshop heads now: custom `c3f589a`,
-native `8eb5e94`, root `77e4ca0` (they go out only with 910-8's release).
-**912 APPROVED** (Roma 3602 «Спасибо работаем», card closed; his model: the calendar is time's truth, a thread holds `next_entry`).
-**912-1 DONE** (summary `completed-steps/912-1.md`): the graph measured — the decisions are in `912-main.md` §1. **Next: 912-2** —
-the data layer first (tables, `threads.mjs`, `mirror.mjs`, `scripts/projects.mjs find`) in the custom workshop, then the TMA LAYOUT
-as screenshots to Roma BEFORE the screen's code (3595), then the screens. Interface skills before the first `.tsx`.
-**Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
-templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
-marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
-technical report to the person — 3477), «a request comes — the order» (skills_find + shape-the-need, a fork with a pick, one question),
-the quiz for designing a site or an app only (3488), passes only when explicitly needed, doubles removed. Its proof: the probe on three
-requests (a plain question, an idea, a build request) new vs old — the new with no process label and no file names; `coverage` and the
-templates' `check:instruction` green; the instruction + mode files shorter than 329 + 473 lines. Then **910-7** (the Mini App: «Ваш сайт
-• Приложение» above «Проекты», «Строительство» with the chat, «Квиз», «Реверс-инжиниринг», GitHub; «Проекты» data only), then **910-8**
-(the proof — me against a fresh element — and ONE release; its law: a core build only after Roma's explicit yes, 3319). **910-9** (root)
-after the release: the choice (a) catch up file by file, root its own starter, or (b) root born from the custom template — ask Roma with
-both prices; my lean (b), «все кастомные элементы равны», but it changes root's install on every node.
-**Roma's words this session, verbatim:** 3532 «Ладно твоя работа выглядит хорошо продолжаем» (the STOP of 13:28 lifted — he had feared I
-reworked my own instruction: «страх животный … дикое непонимание»; my rollback card hurt him, 3525: «У меня слёзы на глазах от твоего
-издевательства» — dropped, nothing rolled back); 3528 «…ты мне рассказал что это инструкция 43 000 решил сделать из неё 30 разве нет?»
-(answered: 43 200 / 30 400 are the SKILL LISTING sizes; CLAUDE.md 56 132 → 56 683 chars); 3543, 3553 «Продолжай»; 3557 «Мы с тобой ещё
-не обсудили возможную группировку навыков … Можно было бы как минимум в два раза разделить? … сейчас элемент готов не более чем на 50%
-к работе»; **3561 (15:23), his DECISION:** «Я не могу принять ни один из трёх вариантов в том числе твой б но мне нравится вектор
-подумать о том какие навыки существуют действительно редко. И так как мы ещё не закончили пока оставляем вариант ничего не трогаем как
-есть потом я вернусь к навыкам отдельно процессом буду сам вручную разбирать группировать и переписывать проблема очевидно она мне
-видна. Что дальше?» → NO grouping, no name-only, no more ceiling raises; HE will sort the skills himself later.
-Earlier today: 3493 (a question to him = a card with a button that stays), 3496 «Нет я не хочу ради одной этой задачи собирать проекты и
-терять время», card 90815c28 «…Цветные метки — да, оставь только главному агенту», card b8152657 «Да» (the plan of 910).
-**LESSONS (keep):** never offer to undo a day's work as comfort; numbers said with WHAT they measure; «root» to him is the element —
-call myself «главный агент»; I promised «мою инструкцию и мои навыки не трогаю» — keep it, and say BEFORE any change that touches me;
-a description must carry the person's own words and the moment («before you look») or the skill sleeps (910-5's replica-skill);
-`templates` ALWAYS with `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` (without it the LIVE root gets written; the
-classifier then refuses the cleanup — it was Roma's press, card e515720e); never chain a commit after a piped guard (read the RC).
-**Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` (PROBE_OUT=<scratch>), Telegram plugin off, 20 s
-pauses (the 5-hour window ran out once); the old template — `git -C data/workshop/fractera-custom-item-starter worktree add -f --detach
-<scratch> v0.3.263` + `git show bb4c2771^:lib/agent-kit/modes.cjs > lib/agent-kit/modes.pre910.tmp.cjs` with `MODES_FILE=`; delete both
-after. Templates: `npm run instruction:element -- templates --only <custom|native>`, root with ROOT_TEMPLATE_DIR; `node
-scripts/check-skill-process.mjs` in each; the whole prebuild `git add -A . && npm run prebuild`; core `check:skill-classes -- --strict`.
-PASS_MAX/PASS_BUDGET 28 000. Claude Code 2.1.336: budget = window(200 000) × 4 × `skillListingBudgetFraction`; no setting → 30 000.
-A core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (3319); work inside
-WEB4-ITEMS is refused to me (git -C reads are allowed).
+**Where I stand:** everything committed and pushed to `workbench` (core head `5345dfc1` + this letter); nothing half done; the working
+tree holds only the node's own state (APP-CONFIG, the registry — never mine). CI: start one run for the head if none runs
+(`gh workflow run three-os -R aifa-agi/web4-node-starter-kit --ref workbench`; 47377995924 ran for `d6b51840`); macOS «not acquired» or
+a 15-minute fail is GitHub's capacity — read the job before saying so.
+**912's design, decided (the plan's §1 + 912-1):** below an item (Instagram) — a flat list of chats like Claude.ai with FILTER TABS
+(«Все · Reels · Лента» — my marked assumption, he did not correct it); a chat = a THREAD record, never a separate Claude session; threads
+and events in the element's tables (`lib/db/index.ts`, the ONE constant); the mirror by functions into the element's OWN graph space
+`el-<id>.projects` through a queue — the card is the Thread ENTITY's description (replaced in place), chunks only for EVENTS (they
+accumulate); `find` at threshold 0.45; the per-message hook compares the message with the cards' vectors LOCALLY (~0.2 s; the graph takes
+3.5 s); time's truth is the CALENDAR — a thread holds `next_entry`, never a date (Roma 3602); `thread-timeline` and `flow-view` (React
+Flow, lazy) are CORE tools in `_tools/` (`scope: any`), the template takes them by `tool:take` (3598, 3600); a taken tool is code —
+served after a build; its data needs none.
+**Next action — 912-2** (`new-steps/912/912-2.md`): in the custom workshop the data layer first — `tg_threads`, `tg_thread_events` in
+`lib/db/index.ts` (prior art there: `tgdesk_*`), `lib/projects/threads.mjs` (the only writer, every write queues a mirror job),
+`lib/projects/mirror.mjs` (patterns: the core's `lib/agent-kit/skills/to-graph.mjs` + `find.mjs`, marks `tg:<group>:<item>:<cuid>` with `:`),
+`scripts/projects.mjs` (find/show/brief/pull/add/event/state/next; stems like `stemRu` of `lib/agent-kit/memory/recall.cjs` — re-measure
+the «комодом» miss), `projectPlace()` for `projects/<group>/<item>/<cuid>`. THEN the TMA LAYOUT as screenshots to Roma BEFORE the screen's
+code (3595: «я жду от тебя скриншоты дизайна»), his word verbatim into 912-2, THEN the screens (load `interface-design`, `use-primitives`,
+`use-shadcn` before the first `.tsx`). Proof: `node --test` (a spoiled `/` mark → red), the workshop's whole prebuild, a fresh custom
+element of this node for the live part (born for the proofs, deleted with Roma's press).
+**Roma's words of this session, verbatim, beyond the intake:** 3585/3587 → 910-10; 3598 → 910-11 (both in their summaries); 3591
+«Продолжай»; 3602 «Спасибо работаем».
+**LESSONS (keep):** a question to him is a CARD (`npm run ask-person -- "<…>" --answer`), never a chat line (I broke it three times today,
+3574/3576/3578, and said so); before ANY design of storage or search — the stores' cards first (`npm run card -- memory|graph|vectors|data`;
+910-10 exists because I skipped it); he thinks aloud and his decision moves (3579 graph → 3580 deep memory → 3583 graph): record each,
+follow the LAST; «root» to him is the element — call myself «главный агент»; numbers with WHAT they measure; `templates` ALWAYS with
+`ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter`; never chain a commit after a piped guard; a labeled line of a skill source
+keeps the space after `@C` — write `@C- …`; workshop commits need the co-author line too.
+**Clues:** the probe `node logs/910-probe.mjs <dir> build sonnet "<msg>"` (PROBE_OUT=<scratch>; the custom workshop is trusted); an A/B on
+the same folder: save the new files aside, `git checkout HEAD -- <files>`, probe, copy back; the graph probe `logs/912-graph-probe.mjs`
+(space `probe-912`, synthetic, its marks stay); templates: `npm run instruction:element -- templates --only <custom|native>`, root with
+ROOT_TEMPLATE_DIR, `node scripts/check-skill-process.mjs` in each, the whole prebuild `git add -A . && npm run prebuild`; core
+`node scripts/check-skill-classes.mjs --strict` (my listing 38 197 / 38 500 — almost no room: grow skills, never add one); my CLAUDE.md
+edits need `npm run check:instruction -- --seal` (Roma's word first). A core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs
+rebuild` and only after his explicit yes (3319); WEB4-ITEMS is refused to me (git -C reads allowed; `npm run card -- <id>` for facts).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
