@@ -16,7 +16,7 @@ dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 
 
 **908 (Roma 3440, intake+plan `new-steps/908-a-defect-report-that-can-be-fixed.md`) — «до нового выпуска»:** 908-1..3 DONE e78578b1
 (two layers, sections by Mozilla's guidelines + his list, no 1200 cut, the gate, door 256 KB, 413 waits, window/bot lead with the human
-line, `creator -- template|fixed`); creator-channel.test green (6 new cases with negatives). 908-4: the desk k9u76 got its task at ~02:20
+line, `creator -- template|fixed`); creator-channel.test green (6 new cases with negatives). 908-4 DONE by the desk k9u76 (4aa090d, e6ccc8b; drill on a stub), deployed by me 01:38, seen live 01:49: stages, human lines, gated buttons, expanded card ≈ 597 px (logs/eyes/2026-12-04T01-49-02-223Z.png); its door POST localhost:24688/api/appeal-stage {name, stage, verdict, severity, resume, commit} X-Node-Key. Was: the desk k9u76 got its task at ~01:17
 (stages, 4 buttons, card ≤ 600 px with inner scroll, door POST /api/appeal-stage) — check `npm run state -- k9u76` and never go quiet.
 Then: one core build for 907 + 908 after his explicit yes (asked in 3439, he answered with 908 instead — ask again when the desk
 reports), release 1.3.20, fractera.ai updates FIRST (its mailbox door must take 256 KB).
