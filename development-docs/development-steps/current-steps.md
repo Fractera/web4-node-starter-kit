@@ -12,7 +12,11 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 3565–3602 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`, summary `completed-steps/912-1.md`). **912-2 IN WORK** (2026-12-04 17:20):
 the data layer committed in the custom workshop `89b2161` (threads, mirror, words, `npm run projects`, 13 samples green, live probe
 12/13 · 1/8); the screens' MOCKUP sent to Roma (Telegram 3610–3613, files `logs/912-mockup/*.png`, builder `logs/912-mockup/build.py`)
-with the card 73298438 (`--answer`) — NO screen code before his word (3595). Step **910** stays open around it:
+with the card 73298438 (`--answer`) — NO screen code before his word (3595). Uncommitted in the workshop, riding with the screens:
+`tg/_libs/threads.ts` (the server's reader: itemChats, chatOf, nextRun), `projectPlace()` kind `thread`, JSDoc in threads.mjs (types
+green). Skills `0ed5ac6`/`c1893c1`/`9108e93` + core `1b36a149`, BACKLOG `b7ea2055`. The screens' live proof: the workshop's own
+`APP_DB_PATH=<scratch>/dev.db npx next dev -p 8913 -H 127.0.0.1` (owner at the machine passes the tg lock; ready ≈ 1 s, a screen ≈ 5 s).
+Step **910** stays open around it:
 910-1 … 910-5, **910-10** (`ba915160`, «Which store» in `use-deep-memory`) and **910-11** (`f61a6f7f`, the four know their tools) DONE;
 910-6 (the instruction) → 910-7 (the Mini App's groups) → 910-8 (the proof and ONE template release for 910 + 912) come AFTER 912.
 **Roma's order 3587 (verbatim):** «…закрываем проблемы не эффективного использования глубинной памяти – строим взаимодействие маршрутов и
