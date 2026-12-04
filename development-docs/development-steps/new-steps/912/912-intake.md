@@ -88,6 +88,18 @@ Flow. Тогда переход из каждой карточки в чат б�
 родилась они очень понятно и это требует проектирования и соответствующих навыков чтения и поиска по дереву проектов и это большинстве
 своем должны делать функции а не искусственный интеллект или не только искусственный интеллект»
 
+## Roma 3575 (15:46) — how is it stored today; which technique gives the agent speed
+«Подожди а уточни немножко как это сейчас у нас всё хранится в гит? То есть можно открывать где-то проекты проваливаться в соцсети
+находить Instagram открывать название аккаунта, открывать выборку Reels и смотреть все страницы с Reels? Просто дело в том что я не знаю
+какую технику выбрать чтобы обеспечить большую скорость и удобства для агента который может под управлением чата быстро собрать давление
+разным веткам графа затем вызвать необходимые данные с базы данных и достроить целостную картину»
+My 3576 (measured): the deepest today is Проекты → Голос и аудитория → Соцсети → Instagram — its screen: three numbers, «Открыть сайт»
+(the first page tagged), «Перейти в чат»; no account or Reels level, deeper → 404. The node's graph (`lib/fractera/knowledge.ts`) has only
+`graph-insert`, `graph-query` by keywords and `graph-status` — no «children of X». My pick: the tree = a table with a materialized path in
+the element's DB (any branch in one query, no model); the graph = the mirror of links ACROSS branches (one company, person or thing in
+several cases); the DB = the full content (the diary by pointer); the agent = one command (find → show → related → brief → pull), the
+functions glue, the model gets a few hundred tokens. Asked: «Такая связка тебе подходит?»
+
 ## Facts measured for the answer (2026-12-04, the custom workshop `5db982e` and the core `cfb7f2b7`)
 - The Mini App route is already a catch-all (`tg/[...slug]`), but `projectPlace()` (`tg/_libs/projects.ts`) accepts only
   `projects/<section>`, `projects/<group>`, `projects/<group>/<item>` — deeper is null → 404. Sections and groups are folders in git (4
