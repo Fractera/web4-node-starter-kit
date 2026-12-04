@@ -17,15 +17,15 @@ Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's
 
 ## Letter to my next session (2026-12-04 ~14:30, window ~75 % — reset at the boundary 910-3 → 910-4)
 
-**🛑 STOP — Roma, terminal, 2026-12-04 ~13:35, verbatim:** «То есть в рамках работы над новым кастомным элементом ты был вынужден
-переработать собственный инструкции? Ну почему? У меня в принципе устраивало работа главного агента узла! Как раз наоборот я тебе
-говорил что кастомные элемент построению с узлом это полный болван глупый до безобразия. В итоге ты мне сейчас рассказываешь что я
-восьмой час смотрю как ты работаешь над той инструкцией которые я тебе не заказывал более того у меня страх животный от того что ты
-делаешь и дикое непонимание». NO 910-4 and no work at all until his answer. What changed in the main agent today (told him): my
-CLAUDE.md in one commit `4c72c26d` (+21/−18, all on the elements' a2a/f2f/H2H, the element menu line, one law line on skill classes);
-12 skill descriptions shortened in 910-1 (`d22be76d`); the skill listing budget (`259df484`); 911's card law (`75cffbf3`, his 3493).
-Nothing built, released or put on main; rollback of the main agent's part offered in one command.
-**Roma's words this session:** none new — he read four lines in Telegram (3516–3520): the reset, the listing defect, the fix, 910-3 begun.
+**The STOP is lifted — Roma, Telegram 3532 (13:38 Canary), verbatim:** «Ладно твоя работа выглядит хорошо продолжаем». Before it, at
+13:28 (terminal) he feared I had reworked my own instruction for the element («страх животный … дикое непонимание»); my rollback card
+ccd0afa9 hurt him — 3525 «Почему ты мне показал окно в котором ты задаешь мне вопрос про то что ты должен вернуть инструкцию назад. У
+меня слёзы на глазах…» — I DROPPED it, nothing rolled back. 3528: «Единственное что ты должен был сделать с главной инструкцией это
+рассказать о том что руут и кастом не работают с продажей а2а, н2н в них тоже нет… ты мне рассказал что это инструкция 43 000 решил
+сделать из неё 30 разве нет?» — answered from git: CLAUDE.md 56 132 → 56 683 chars (+21/−18, `4c72c26d`); 43 200 / 30 400 are the SKILL
+LISTING sizes, not the instruction. 3530 «список … был избыточным из-за чего некоторые навыки не читались? Полечили так?» — yes.
+**LESSONS (keep):** never offer to undo a day's work as comfort — it reads as «let's break it»; say numbers with WHAT they measure;
+«root» in my words means the element root to him — call myself «главный агент», never «root».
 Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обращаешься ко мне с вопросом или хочешь получить подтверждение должно
 содержать кнопку внизу каждого сообщения и не должны исчезать из ленты…»; 3496 «Нет я не хочу ради одной этой задачи собирать проекты
 и терять время»; card 90815c28 (09:03) «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в
@@ -33,7 +33,7 @@ Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обр�
 **First, on waking:** the CI run of `c851673a` on `workbench` (`gh run list -R aifa-agi/web4-node-starter-kit -b workbench -L 3`): windows
 must be green now (the settings-carry test read git's stderr; reproduced here with `GIT_CONFIG_PARAMETERS="'core.autocrlf=true'"`);
 a further windows-only failure may hide behind it (the chain stopped at the first) — fix it before Roma hears. macOS was only cancelled.
-**Next — ONLY after Roma's word: 910-4 — skill parity, queue 1** (`new-steps/910/910-4.md`): help-in-browser, shape-the-need, research, use-deep-memory,
+**Next (Roma 3532 «продолжаем»): 910-4 — skill parity, queue 1** (`new-steps/910/910-4.md`): help-in-browser, shape-the-need, research, use-deep-memory,
 provider-rules, use-dynamic-pages for the element; root gets know-the-owner; custom the design skills root has. NOTE for its plan:
 «the pass fits 24 000» is now OUR cost ceiling, not Claude Code's — `element-isolate` writes every element a budget that fits its
 listing (`lib/agent-kit/skill-budget.mjs`, floor 30 000); decide by cost: shortening still saves tokens in every session, raising
