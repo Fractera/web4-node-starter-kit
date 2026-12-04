@@ -64,3 +64,43 @@ into 910; 1.3.20 ships 907 + 908 (core only).
   ladder 822 reads cards); the card becomes a description for brothers inside the node, never an offer to the outside.
 - The core's CLAUDE.md lines that say custom elements become a2a agents (§1 «A Web4 node», §2 protocols, §6 the order line, §7
   customer/contractor) change by this owner's word in 910 — sections 1–8 change only by his word, and this is it.
+
+## Roma 3488 (2026-12-04 08:43, Telegram, verbatim) — the quiz belongs to designing the site or app; the Mini App's groups
+«В целом утверждении верно ещё одно уточнение по поводу Quiz. Он нужен только в области проектирования сайта или приложения сейчас
+непонятно к чему он относится я бы в интерфейс Telegram приложения разделил и вынес кнопку с названием Ваш сайт • Прилодение в отдельную
+раскрывающееся группу, выше чем группы которая начинается с вкладки проекта, выпадающем списке показал кнопку открыть сайт, ниже показал
+бы выпадающий список строительства. На вкладке строительства показал бы кнопку перейти в чат которая перенесёт соответствующую метку, а
+также две вкладки: Quiz и реверс-инжиниринг. Там же я думаю должен находиться кнопкой GitHub. Инструкция кастомного элемента должна
+говорить о том, что Quiz это решение используемое только для проектирования сайта или приложение. Проекты внутри Telegram мини приложения
+работает только с данными не имеют ничего общего со строителями процессами и предназначенные для повышения эффективности пользователя при
+взаимодействии с различными задачами благодаря удобному интерфейсу забираю, группировкам и сортировками чатов с задачами, – – Все что
+сказано добавляй список разработки по переделки этого шаблона.»
+
+## THE DEVELOPMENT LIST of 910 (every item Roma named, 3478–3488; the plan's substeps are cut from it after 910-0's map)
+1. **The principle** (3484, his «в целом утверждение верно» 3488): the custom element is the main agent in miniature — one agent, the
+   main agent's skills, instruction structure, voice and interface; it differs only by its nature.
+2. **Skill parity** (3484, 880, 881-tz E1–E4): every core skill classed node-only · shared · element-only; shared ones brought into the
+   element and adapted — the browser first (Chrome tools in a walled element's own Claude home on a server), then all the rest.
+3. **The cure for «потом»** (3484): a shared skill lives once and the generator writes it into the templates; a core skill without its
+   class is refused by a guard.
+4. **Every build skill in the element** (3484): it builds sites and apps like root — «условно Facebook» (3482).
+5. **One agent, no build/work split** in custom and root (3478, 3484); job vs build stays a law of one session; the native template
+   keeps its split.
+6. **No a2a in custom and root** (3486): no selling, orders, working-process session, `workspace-skills`, Web4 switch, `order:save`;
+   i2i doors and the card for brothers stay. a2a and the working processes (generation pipelines on external tools, APIs, models —
+   free and at once to any custom element, outside over a2a) are the native element's. The core's CLAUDE.md lines on a2a for elements
+   change by this word.
+7. **The quiz is for designing the site or app only** (3488): the element instruction says so.
+8. **The Mini App's new group «Ваш сайт • Приложение»** (3488), ABOVE the group that starts with «Проекты»: in its dropdown — the button
+   «Открыть сайт»; below it — the dropdown «Строительство».
+9. **The «Строительство» tab** (3488): the button «Перейти в чат» carrying its tag (⟦came from: Строительство⟧); two tabs — «Quiz» and
+   «Реверс-инжиниринг»; the GitHub button there too.
+10. **«Проекты» in the Mini App work only with data** (3488): nothing to do with building; they raise the person's effectiveness on
+    their tasks — a convenient interface, grouping and sorting the chats with tasks.
+11. **The interface and logic like the node's** (3484): the element's panel and Telegram mirror the core's.
+12. **The Mini App's work and its building fully described** (3482, 3484) — separate tasks after the rework.
+13. **The voice and the Telegram manners** (3476/3477): no process label, no file names or technical report to the person; a report only
+    to whoever gave the task.
+14. **909 folds in** (law «an idea request always loads original-ideas», the depth marks; workshop commits custom 8433501, root 5cca9d1).
+15. **The proof** (880's idea): the same 10–15 requests of a person through the main agent and a fresh element, before and after;
+    green only when the element does as well.
