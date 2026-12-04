@@ -46,6 +46,10 @@ then proactivity): `new-steps/912/912-main.md` + substeps, built on 3577/3583 (a
 by functions straight into the element's own graph space; the hook finds the thread by meaning), the core's working pattern
 `lib/agent-kit/skills/to-graph.mjs` + `find.mjs` (threshold 0.45, `:` marks) reused; measure first in 912-1 (query time, a repeated
 insert, 20 paraphrases). Open question to him still: «account» and «Reels / лента» = filter tabs, the chat address `…/instagram/<cuid>`?
+**16:29 Roma 3591 «Продолжай» → the plan of 912 WRITTEN** (`new-steps/912/912-main.md` + `912-1.md … 912-6.md`, commit `43b4f340`; his
+Russian copy `logs/912-plan-ru.md`, sent as a file) — **card e9f37b3a waits** (approve the plan + filters/the address). After «да» →
+912-1 at once (the graph probe `logs/912-graph-probe.mjs`, space `probe-912`). ✗ My mistake today: questions 3574, 3576, 3578 went as
+chat lines — law 3493/911 says a question is a CARD (`ask-person --answer`); said to him in 3593, cards only from now.
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
