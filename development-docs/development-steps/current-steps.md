@@ -40,6 +40,12 @@ DECISION: «лучше напрямую взаимодействовать с э
 нашим с тобой решением уже подготовил возможно ты его усилил или усилились после этого» → 1) **910-10 NOW** (`new-steps/910/910-10.md`,
 «Which store» in `use-deep-memory`, me + custom + native + root; text and guards done, the A/B probe running) → 2) 912 routes × graph →
 3) proactivity on them → 4) the instruction LAST (910-6 with his draft 3569 and our decisions). Where 910's release falls — ask with 912's plan.
+**910-10 DONE** (core `ba915160`; workshops LOCAL: custom `ba4c55c`, native `373450c`, root `3b32ac8`; summary `completed-steps/910-10.md`):
+the A/B probe — new loads `use-own-stores, use-deep-memory`, HEAD's text loads NONE. **Next action — the plan of 912** (routes × graph,
+then proactivity): `new-steps/912/912-main.md` + substeps, built on 3577/3583 (a chat list under an item with filter tabs; the mirror
+by functions straight into the element's own graph space; the hook finds the thread by meaning), the core's working pattern
+`lib/agent-kit/skills/to-graph.mjs` + `find.mjs` (threshold 0.45, `:` marks) reused; measure first in 912-1 (query time, a repeated
+insert, 20 paraphrases). Open question to him still: «account» and «Reels / лента» = filter tabs, the chat address `…/instagram/<cuid>`?
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
