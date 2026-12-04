@@ -31,7 +31,15 @@ the real clock + a recording stub of the core's doors (`scratchpad/9125/live/stu
 `logs/runtime.json` names the stub's port; `SERVICE_DATA_DIR/domain.json` → an https site for the link); back up and restore the
 workshop's `data/cron.json`, delete its `cron-runs.jsonl`. Owed and said: the Telegram message with its button seen live, the real core
 door, the `--work` alarm live — 910-8's fresh element.
-**Next action — 912-7 IN CODE** (plan checked 21:50, decisions in `912-7.md` «The plan checked against the code»): «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in
+**912-7 IN PROOF (22:05):** core `c50acb10` (the tool `artifact-markdown`, samples 9/9 + red) and the 1.0.1 word fix; the custom workshop —
+staged, NOT committed yet: tables `tg_artifacts` + `tg_artifact_media`, `lib/projects/artifacts.mjs`, `npm run projects -- artifact |
+artifacts | artifact-show | artifact-drop`, `reply --open <artifact>`, the registry generated from the cards (`scripts/artifact-kinds.mjs`
+→ `lib/artifacts/kinds.generated.ts`, git-ignored), `tool:new --artifact --part`, the kit's names refused (tool:new, tool:own), the
+locked picture door `tg/api/artifact`, the open media route refuses artifact pictures, the artifact page + «Артефакты» (0 → dialog, 1 →
+its page, 2+ → list), skills telegram-mini-app 3b-4 and use-tools step 5; samples 20/20 + red. Live (dev server :8913 on the stub data
+layer :8914, `scratchpad/9127/`): the locked door 200 image/jpeg same bytes, the open route 404 for it, a site picture 200 / door 404;
+eyes of all four screens OK. Running: the workshop prebuild, the live Sonnet runs A (JS highlight → a tool + a build said first) and B.
+**Before this — the plan** (decisions in `912-7.md` «The plan checked against the code»): «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in
 the element's storage) taken by the template; own artifact tools by a skill, ids never colliding with the kit's; Roma 3661's test case —
 an artifact of JavaScript with comments → the core's `code-view` (shiki), a new artifact kind is a TOOL and a build said to the person.
 Plan check against the code → code. Then 912-6 (outside channels), then 910-6.
