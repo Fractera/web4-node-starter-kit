@@ -1,4 +1,4 @@
-# 914 — a matter never goes silent: every open file always holds a time on the calendar, set by code (PLAN, waits for the yes)
+# 914 — a matter never goes silent: every open file always holds a time on the calendar, set by code (PLAN — APPROVED)
 
 **Roma 3744 (2026-12-04 22:55), verbatim:** «… что нам гарантирует тот факт что сегодня Юля скажет сломался ящик помоги починить, а
 завтра ей никто не напомнит о том что у неё открыто такая проблема ведь моё понимание про активность это гарантия того что проблема
@@ -9,7 +9,10 @@
 окейздесь не о чем беспокоиться поэтому лучше как говорится перестраховаться и поставить на будущее дату понимаешь? Нет критического
 угрозы если в эту дату произойдёт повторное проверка понимаешь о чем я? Куда нам можно такую дату поставить? Кто её поставить и когда?
 Или это плохая идея? Пок критикуй»
-**My answer 3750** (the critique) and card **12ecf0d0** (the design below — his yes before any code).
+**My answer 3750** (the critique) and card **12ecf0d0** (the design below). **APPROVED — Roma, the card's window (2026-12-04 23:02),
+verbatim: «Прекрасно,»** — for the card's five points: the code sets the check at a file's birth (tomorrow 10:00), the agreed time
+replaces it; fired with no answer it re-arms 1 → 3 → 7 → 30 days; one message with all the files, each with its button; a closed
+file is silent (912-5's gate); «не напоминай про …» — the file goes to «ждёт» (quiet).
 
 ## 1. Retelling and decisions
 The guarantee is the calendar (Roma 3602: «крон первичным»), so the invariant is: **an open file always holds an active entry**.

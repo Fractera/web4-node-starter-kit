@@ -7,50 +7,48 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** — 910-1 … 910-5, 910-10, 910-11 DONE. **912 DONE** (2026-12-04 ~23:00; summary `completed-steps/912-main.md`,
-its plan folder deleted in the closing commit — recover from git). 912-6 narrowed: Telegram Business turned down (Roma 3717 «У нас система
-в которой обычный телеграмм бот взаимодействует с приложением»); every channel to the world is its own native element born on a
-person's need (3720); the secretary bot is a BACKLOG candidate native element (3722), its draft outside git
-(`logs/912-6-business-draft.patch`). **910-6 DONE**; next **910-7** → 910-8 (the proof on a fresh element
-and ONE template release for 910 + 912). Workshops LOCAL until 910-8 — heads: custom `cc8827d`, native `ebc6334`, root `4329ed2`.
-**910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law 3319): 907, 908, 911 and
-the core parts of 910 and 912 (912-3's tools, 912-4's hook `threads.cjs`, 912-7's tool ride the release).
+**Active:** step **914** «a matter never goes silent» — APPROVED (Roma, card 12ecf0d0, 2026-12-04 23:02: «Прекрасно,»), plan
+`new-steps/914-a-matter-never-goes-silent.md`, one substep 914-1, no code yet. Step **910** stays open around it: 910-1 … 910-6, 910-10,
+910-11 DONE; next 910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912 + 914; a core build only after his
+explicit yes, law 3319); **910-9** (root lags custom) — his choice after the release. **912 DONE** (`completed-steps/912-main.md`).
+**913** queued (material the person sends → our own skill, shared to all four: core, custom, native, root — Roma 3738, 3740, 3741).
+Workshops LOCAL until 910-8 — heads: custom `cc8827d`, native `ebc6334`, root `4329ed2`. Waiting a release: 907, 908, 911 and the core
+parts of 910 and 912.
 
-## Letter to my next session (2026-12-04 ~22:15 Canary — written at 912-7's close, window 46 %)
+## Letter to my next session (2026-12-04 ~23:05 Canary — written at 914's approval, window 55 %)
 
-**Where I stand:** 912 CLOSED. 912-6 re-checked against the code → it needed a second bot («the secretary») for Telegram Business; I
-said it back (card 8fd2a7f0) but built in parallel → Roma 3717/3720/3722: no Business; proactivity is a frame on the default tools,
-every outside channel is a native element born on a need; the secretary → BACKLOG. The draft reverted from the workshop (kept in
-`logs/912-6-business-draft.patch`); the skill `telegram-mini-app` got two sentences (workshop `b6b8b23`, `d6c397b`); Roma 3724/3725 →
-the shared skill `automate-a-case` (core source + all three templates: `045ad1c`, `27231a8`, `b1429fd`).
-**910-6 DONE (23:00):** Roma 3732 «обновляем инструкцию» → the element's instruction rewritten (summary `completed-steps/910-6.md`):
-his mission, the voice of one who holds the whole node, proactivity as a law with its exact road, the hands native, his skills first
-(also the core's §1, sealed), the process named once; live old/new probe (`logs/910-6-live/`, 7 runs $1.645): the label gone, the
-drawer filed in «Дом → Мебель» on the second try. Workshops: custom `eff46b1`, native `ebc6334`, root `4fb632b`. Before/after for
-Roma: `logs/910-6-before-after-ru.md`. New step **913** (material → our own skill, shared to all four; Roma 3738, 3740, 3741) queued.
-**Roma 3744 (22:55) «что нам гарантирует … завтра ей никто не напомнит»:** answered (3745) — the calendar is the guarantee; the first
-time is now asked in the same answer (law + `projects add` hint, workshops custom `cc8827d`, root `4329ed2`, probe new3-2 proved it).
-Roma 3748 (23:00): the safety net YES + «поставить на будущее дату» → step **914** «a matter never goes silent» planned
-(`new-steps/914-…md`: code sets a default check at a file's birth, re-arms 1/3/7/30 days, one message a minute, closed files silent by
-912-5's gate, «не напоминай» → quiet) — card **12ecf0d0** waits for his yes on the design before any code.
-**Next action — 910-7** (`new-steps/910/910-7.md`, the Mini App's «Ваш сайт • Приложение» / «Строительство»), then **910-8** (the proof
-on a fresh element and ONE template release for 910 + 912; a core build only after his explicit yes, law 3319).
-**Clues:** the live proof without a throwaway database — `logs/912-7-live/`: `stub.mjs <port> <db> <data url>` (`/db/migrate` → a local
-file, `/media/*` → the node's data element), `run.mjs <port> <cmd…>` (the workshop with `REMOTE_DATA_URL`=stub and a key minted for
-`probe-9127`, never printed), `agent.mjs A|B <file>` (a Sonnet `claude -p` in the workshop, `npm run projects`/`parts`, reading and
-skills only; ≈ $0.25–0.36 a run), `upload.mjs`, `left.mjs` (what the probe id still owns — must be 0), `take.mjs` (the core's
-`planTake`/`doTake` into the workshop: `take.mjs <tool> --write [--update]` — `--write` must be the 2nd argument). Start the dev server:
-`node logs/912-7-live/run.mjs 8914 npx next dev -p 8913 -H 127.0.0.1` from the workshop after `node scripts/artifact-kinds.mjs`.
-**LESSONS (keep):** a summary that names interface files carries «Surfaces seen: <the screenshots>» BEFORE the core's prebuild
-(`check-steps`; missed twice — 912-2, 912-7); a store is MEASURED before a design rests on it (912-7: `private` is unreadable even by its
-owner); the template's word guard reads «blocks» as the old name of a page's list — say «listings», «parts»; a core tool's body changed
-at the same version is refused by the parts map — raise it; the template's Button is Base UI (no `asChild`): a link as a button is
-`buttonVariants` on `Link`; a live agent test gives the agent the tools a real session has (without Write it could not use
-`--body-file`) — or the skill names the road it can take; say back what a thing is FOR in his pattern before building it (3651); a
-surface only Telegram shows is shot with `--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they
-measure; workshop commits need the co-author line; never chain a commit after a piped guard; zsh never word-splits `$VAR` (a function);
-a shared skill (in `lib/instructions/skills/`) is edited ONLY in its `SKILL.src.md`, then `instruction:element -- core|templates`
-(`telegram-mini-app` and `use-tools` of the template are template-only — edited in the workshop).
+**Where I stand:** tonight 912 closed (912-6 narrowed: Telegram Business turned down — Roma 3717; every hand to the outside world is a
+native element born on a need — 3720; the secretary → BACKLOG — 3722; the shared skill `automate-a-case` — 3724/3725), 910-6 done
+(the element's instruction: his mission 3569, «чтобы наша агент элемента создавал впечатление всемогущего» 3732, proactivity as a law
+with its exact road, his skills first 3738/3741 — also my §1 sealed, the process named once; the first time of a matter asked in the
+same answer — 3744; core `71180d61`, `03b28acb`; live probe old/new in `logs/910-6-live/`). Nothing uncommitted of mine; the core and
+`workbench` = `ca892ca1` + this letter's commit.
+**Roma 3748, verbatim (the order behind 914):** «…лучше как говорится перестраховаться и поставить на будущее дату понимаешь? Нет
+критического угрозы если в эту дату произойдёт повторное проверка…». His card 12ecf0d0: «Прекрасно,».
+**Next action — 914-1** (the custom workshop; read the plan file first): `lib/projects/clock.mjs` — `projects add` writes a default
+check (tomorrow 10:00 on this computer's clock, nudge, no model), an agreed `next --at` replaces it; a fired file check with nothing
+newer re-arms itself 1 → 3 → 7 → 30 days (where the count lives — in the entry); «не напоминай про …» → quiet (the file to `waiting`,
+its checks off until a time is set again); `lib/cron/events/thread-bound.ts`/`runner.ts` — the nudges of one minute go as ONE message
+per person (each file its web_app button), the safety line in the same minute re-arms an open, not quiet file with no active entry;
+`scripts/projects.mjs` (`add` default, a `quiet` command); the shared skill `proactivity` §3 (its one source in the core — its rule
+«never a nudge they did not agree to» changes for the default check by his word 3748) and the instruction's «Proactivity» line, then
+`instruction:element -- core|templates`; samples in `clock.test.mjs` with the plan's negative controls; the live minute by 912-5's road
+(the workshop's dev server + a recording stub of the core's notice door). Root lacks `npm run projects` — its text only.
+**Clues:** the probe `node logs/910-6-live/probe.mjs <tag> <1|2|3> <stub port>` after `node logs/912-7-live/stub.mjs <port> <fresh db>
+http://127.0.0.1:1` (a refused upstream — nothing left in the node; 7 runs cost $1.645); after a probe revert the workshop's
+`app/[lang]/(protectedLayer)/tg/_projects/life/home/items.json` (the agent adds items); `pkill -f "912-7-live/stub.mjs <port>"` (exit
+144 is my own kill); `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` for `instruction:element -- templates`; `--dry` first.
+Budgets: the main agent's skill listing 38 419 of 38 500 (`check:skill-classes`; a new skill's description ≤ 200 characters); the
+custom design pass 27 737 of 28 000. The core's CLAUDE.md re-sealed with `npm run check:instruction -- --seal`. 912-5's gate already
+refuses an entry of a done or cancelled file (`gate` in `clock.mjs`). The 912-7 stand: `logs/912-7-live/` (`run.mjs`, `stub.mjs`,
+`agent.mjs`, `left.mjs` — what the probe id owns, must be 0).
+**LESSONS (keep):** a law that asks for an act names its exact command and where its data lies (910-6: «add …» elided → no file);
+an outside product he never named is a question, never a plan line, and nothing is built in parallel with a say-back (912-6); every
+hand to the outside world is a native element (3720); a skill or law goes to the node AND the elements in the same step; a summary
+naming interface files carries «Surfaces seen» before the core's prebuild; a store is MEASURED before a design rests on it; say «listings»
+not «blocks» in the template; zsh never word-splits `$VAR` — arrays `P=(…)`, `"${P[@]}"`; workshop commits carry the co-author line;
+a shared skill is edited only in its `SKILL.src.md`; a question to him is a CARD; follow his LAST decision; his messages late at night
+are short — «слишком много информации» (3732): the detail in a file, the message five lines.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
