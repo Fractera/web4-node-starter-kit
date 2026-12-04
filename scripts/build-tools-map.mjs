@@ -105,6 +105,9 @@ export function readCard(id) {
       version: raw.version,
       parts: raw.parts.map((x) => ({ id: x.id, version: x.version })),
       scope: raw.scope,
+      // 912-7: an ARTIFACT tool draws a file's result from its row (the props every artifact tool takes); the element's registry of
+      // artifact kinds is generated from the cards that say so (custom template: scripts/artifact-kinds.mjs).
+      ...(raw.artifact === true ? { artifact: true } : {}),
       // 733-5: a copy taken from the core or a neighbour keeps where it came from — its body is not edited (733-9).
       ...(raw.source && typeof raw.source === "object" ? { source: raw.source } : {}),
       needs,
