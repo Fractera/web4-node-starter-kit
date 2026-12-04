@@ -11,36 +11,30 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 re-planned by 3614/3624 and approved again by 3630). Plan `new-steps/912/912-main.md` + `912-1.md … 912-7.md`; intake with every word
 of Roma 3565–3661 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE** (summary `completed-steps/912-2.md`), **912-3
 DONE** (workshop `f416d95`, `acdd2c6`; core `c7b36924`; summary `completed-steps/912-3.md`; Roma 3660 «Мне кажется это
-выглядит потрясающе»). Next: **912-4** (a vague phrase finds its thread + `web_app` buttons into the Mini App), then 912-5 → 912-7 →
-912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) → 910-7 → 910-8 (the proof on a
+выглядит потрясающе»). **912-4 DONE** (workshop `ca6fe29`; core «912-4 DONE»; summary `completed-steps/912-4.md`). Next: **912-5**
+(a thread's next step on the clock, the nudge with the link; overdue / today / tomorrow with buttons), then 912-7 → 912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) → 910-7 → 910-8 (the proof on a
 fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory (done) → routes × graph
-(912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads: custom `acdd2c6`, native
+(912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads: custom `ca6fe29`, native
 `c1893c1`, root `9108e93`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law
 3319): 907, 908, 911 and 910's core part (912-3's core part — the tools, the hook, eyes — needs no core build: scripts and tools ride the
-release; the hook is read at every prompt).
+release; the hook is read at every prompt; so is 912-4's `threads.cjs`).
 
-## Letter to my next session (2026-12-04 ~20:50 Canary — 912-4 in the middle, NOT committed)
+## Letter to my next session (2026-12-04 ~21:30 Canary — written at 912-4's close)
 
-**Where I stand:** 912-4 code written, uncommitted. Workshop (custom, local): `lib/projects/mirror.mjs` (CARDS `threads`, `cardTexts`,
-`vectorId`, `flush({vectors})` puts cards BEFORE the graph), `store.mjs` (`vectorsFor`), `telegram.mjs` (new: `sendWithButtons` — web_app
-buttons through the element's own bot), `scripts/projects.mjs` (`reply "<words>" --chat <id> --open <id|group/item>`, vectors in
-`mirror()`), `tg/_libs/threads.ts` (server flush with `remember/forget`), tests `projects.test.mjs` 19/19, skill telegram-mini-app §3b-3
-«Threads». Core: `lib/agent-kit/memory/threads.cjs` (new), `recall.cjs` main runs it in parallel, `scripts/threads-hook.test.mjs` 5/5
-(red control proven) in the prebuild; probes `logs/912-4-sets.mjs`, `912-4-vector-probe.mjs`, `912-4-hook-probe.mjs` (outside git).
-**Decisions (say them in the summary):** the hook NEVER runs the element's script (the plan said `projects.mjs find --hook`; on a server
-the relay runs hooks as the node's user — a wall breach) → it searches the element's OWN vector collection `threads` with the element's
-key minted by `lib/element-key.cjs`; state and date are not in the line (measured: in the vector text they cost 2/21); contract — id
-`t-<file>-<slot 0..4>`, refTable `tg_nodes`, every text's first line the title, slot 0's second line `(place)`.
-**Measured:** POST /vectors with the same id REPLACES; search returns {id, refId, text, score}, ≈ 60 ms (p50 57, p95 67 over 64);
-shapes on the check set: one card text 11/13 → one vector per part 15/21 meaning alone; + words 17/21. Rule v1 (MIN 0.54, words admit 2
-or all-of-one or strong, bonus 0.08, CLOSE 0.12): check 17/21 + 2 soft, 1/12 leak («купить новый телефон»); PROOF-1 19/23 + 2 soft,
-0/8 — but «продолжим токенизацию» named the deal ONLY (post 0.126 behind, a one-word tie). So the check set grew (classes, other words),
-PROOF2 fixed in `logs/912-4-sets.mjs` before v2 runs.
-**Next action:** rule v2 offline on the extended check set (`scratchpad/9124/rule.cjs`: a word tie → ask when the message has ≤ 2
-informative words and two files share all of them; maybe a floor m ≥ 0.40 with one shared word) → freeze → put it in threads.cjs and
-the samples → run PROOF2 once through `node logs/912-4-hook-probe.mjs` → the live agent probe (claude -p sonnet in the workshop, hook
-`recall.cjs probe-9124` via --settings, scratch APP_DB_PATH; A vague+hook, B precise+hook+tools, C/D the same without the hook ≈ $1.2)
-→ both prebuilds → commits (workshop, core) → summary `completed-steps/912-4.md`.
+**Where I stand:** 912-4 DONE everywhere (above); nothing half done. Roma re-logged Claude (/login) mid-step and said «continue»; he
+has not seen 912-4's result yet — the summary went to him in Telegram at the close.
+**What 912-4 taught:** a hook of the core never runs an element's script (a server's relay runs hooks as the node's user) — it reads
+the stores with the element's own key (`lib/element-key.cjs`); the cards' vectors live in the element's collection `threads` (contract
+in `mirror.mjs` and `threads.cjs`); a rule is tuned on the check set, and a proof set that moved the rule is spent — write the hard
+classes into the check set FIRST (one word shared by two files, a come-back verb, a rare word).
+**Next action — 912-5** (`new-steps/912/912-5.md`): `setNext` binds ONE calendar entry to a file (`next_entry`), a new cron event kind
+appends `reminder` to its file at the minute, a done/cancelled file switches its entries off; overdue / today / tomorrow by a function
+answered with 912-4's `reply --open` buttons. Plan check → code. Proof as named there (the nudge seen live needs an element bot — the
+live part may wait for 910-8's fresh element; say so in the plan check).
+**Clues:** the workshop's dev server and the eyes — the 912-3 letter's commands (git log -p of this file); the live store probes —
+`logs/912-4-hook-probe.mjs` (a throwaway element space `probe-9124`, a key minted from the node's data key, drops its vectors after);
+a live agent run — `scratchpad/9124/agent/agents.mjs` (claude -p sonnet in the workshop, the hook given by `--settings`, ≈ $0.2 a
+run); write probe files with Write, never a heredoc (the safety check refuses what it cannot parse).
 **LESSONS (keep):** say back what a thing is FOR in his pattern before building it (3651); a surface only Telegram shows is shot with
 `--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they measure; workshop commits need the co-author
 line; never chain a commit after a piped guard; a proof set that moved the rule is spent — write the next one before running.
