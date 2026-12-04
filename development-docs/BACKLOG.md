@@ -18,6 +18,14 @@ is a note.
 
 ---
 
+- **A candidate native element «Бизнес-чаты Telegram» — the secretary** (Roma 3722, 2026-12-04: «Твоё наблюдение … второго чата оно
+  прекрасная это претендент ещё на один нативный элемент»; 3720: every outside channel is a native element's, born on a person's need).
+  What exists: the measured facts and a draft that never entered git — `logs/912-6-business-draft.patch` (an update → a message, the
+  intake of a chat into a file's branch with an inbox until bound, a resent message skipped, a poisoned one let go after 5 minutes,
+  samples with negative controls) and `completed-steps/912-6.md` (one reader per bot: the Claude plugin drops `business_message`; Bot
+  API 10.5 `setMySettings` turns Business Mode on; Telegram's terms 5.4). Missing: born as a NATIVE element on a person's `need` — its
+  own bot by the factory, its own reader, the person's connection (Premium) with the 5.4 authorization in the window, the delivery into
+  a custom element's file agreed by i2i (never built into the custom template). Cost: one native element of the native template.
 - **Resource control of elements on a server** (dropped from 818 by the owner, Telegram 266: «отправляем в игнор требования контроля
   ресурсов»): a default MemoryMax/TasksMax on each element's serve unit, its limit and use in the Pult's element card, a maximum on the
   core's dashboard, limits on the native elements' doors (answer size, request time) — measured by 817 H3 (no limit, pids 9483).

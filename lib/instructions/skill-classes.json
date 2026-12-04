@@ -35,6 +35,13 @@
    "class": "retired",
    "note": "выключен; работу делает сторож при сборке"
   },
+  "automate-a-case": {
+   "class": "shared",
+   "element": "automate-a-case",
+   "since": "912-6",
+   "note": "Roma 3720, 3724, 3725: a case's frame stays in the element, each hand that reaches the world is a native element born on the need",
+   "source": "own-service-props-skills/automate-a-case"
+  },
   "before-a-build": {
    "class": "shared",
    "element": "before-a-build",
@@ -502,6 +509,11 @@
    "side-of": [
     "answer-element"
    ]
+  },
+  "automate-a-case": {
+   "class": "shared",
+   "core": "automate-a-case",
+   "since": "912-6"
   },
   "before-a-build": {
    "class": "shared",

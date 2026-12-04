@@ -7,33 +7,26 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **912** «the projects tree goes deep as chats, mirrored into the graph, threads on the clock» — APPROVED (Roma 3602,
-re-planned by 3614/3624 and approved again by 3630). Plan `new-steps/912/912-main.md` + `912-1.md … 912-7.md`; intake with every word
-of Roma 3565–3661 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE** (summary `completed-steps/912-2.md`), **912-3
-DONE** (workshop `f416d95`, `acdd2c6`; core `c7b36924`; Roma 3660 «Мне кажется это выглядит потрясающе»). **912-4 DONE** (workshop
-`ca6fe29`; core `56f91ccc`). **912-5 DONE** (workshop `ed93c15`, `c2fefc1`; root `1d1499c`; core `02948800`; summary `completed-steps/912-5.md`).
-**912-7 DONE** (core `c50acb10`, `b2deb26d`; workshop `91700a9`; summary `completed-steps/912-7.md`). Next: **912-6** (outside channels —
-the door for incoming events; Telegram Business when the person connects it), the LAST substep of 912 (its close deletes the plan
-folder in the same commit). Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) →
-910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory
-(done) → routes × graph (912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads:
-custom `91700a9`, native `c1893c1`, root `1d1499c`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release
-(his explicit build yes, law 3319): 907, 908, 911 and 910's core part (912-3's tools, 912-4's hook `threads.cjs` and 912-5's skill need
-no core build: they ride the release or are read at every prompt).
+**Active:** step **910** — 910-1 … 910-5, 910-10, 910-11 DONE. **912 DONE** (2026-12-04 ~23:00; summary `completed-steps/912-main.md`,
+its plan folder deleted in the closing commit — recover from git). 912-6 narrowed: Telegram Business turned down (Roma 3717 «У нас система
+в которой обычный телеграмм бот взаимодействует с приложением»); every channel to the world is its own native element born on a
+person's need (3720); the secretary bot is a BACKLOG candidate native element (3722), its draft outside git
+(`logs/912-6-business-draft.patch`). Next: **910-6** (the instruction; Roma's draft 3569, his comparison request 3565/3567 and 3720
+carried verbatim into `new-steps/910/910-6.md` — the COMPARISON first, before the text) → 910-7 → 910-8 (the proof on a fresh element
+and ONE template release for 910 + 912). Workshops LOCAL until 910-8 — heads: custom `045ad1c`, native `27231a8`, root `b1429fd`.
+**910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law 3319): 907, 908, 911 and
+the core parts of 910 and 912 (912-3's tools, 912-4's hook `threads.cjs`, 912-7's tool ride the release).
 
 ## Letter to my next session (2026-12-04 ~22:15 Canary — written at 912-7's close, window 46 %)
 
-**Where I stand:** 912-7 DONE everywhere — core `c50acb10` (the tool `artifact-markdown`), `b2deb26d` (1.0.1), `76509742` (DONE +
-summary), `ef30723d` (the surfaces line, `use-tools` names the card field `artifact`) — pushed `main:workbench` = `ef30723d`; the custom
-workshop `91700a9` (LOCAL until 910-8). Nothing half done, nothing uncommitted of mine. The summary with four screenshots went to Roma
-in Telegram at ~22:15. The fork's `three-os` workflow is manual (dispatch only): no run for this push; its last run (17:18) — macOS
-«not acquired by Runner» (GitHub's), Windows and Ubuntu green; the next run rides 910-8's release.
-**Roma this session:** re-logged Claude in the terminal (`/login`, the account changed) and wrote «continue» — no word on 912-7 yet.
-If his word on 912-7's screens comes — it goes first, before 912-6.
-**Next action — 912-6** (`new-steps/912/912-6.md`): check its plan against the code FIRST (912-2 … 912-7 landed after it was written —
-the tree, threads, the clock, artifacts), then code; it is the LAST substep of 912: its close deletes `new-steps/912/` in the same commit
-(the plan comes back from git) and writes the step's summary `912-main.md` + the feature report if the group closes. Then 910-6 (the
-instruction, last; owed from 912-7: one line «an artifact is a file's result; a new artifact kind is a tool and a build»).
+**Where I stand:** 912 CLOSED. 912-6 re-checked against the code → it needed a second bot («the secretary») for Telegram Business; I
+said it back (card 8fd2a7f0) but built in parallel → Roma 3717/3720/3722: no Business; proactivity is a frame on the default tools,
+every outside channel is a native element born on a need; the secretary → BACKLOG. The draft reverted from the workshop (kept in
+`logs/912-6-business-draft.patch`); the skill `telegram-mini-app` got two sentences (workshop `b6b8b23`, `d6c397b`); Roma 3724/3725 →
+the shared skill `automate-a-case` (core source + all three templates: `045ad1c`, `27231a8`, `b1429fd`).
+**Next action — 910-6** (`new-steps/910/910-6.md`): the comparison Roma asked for in 3565/3567 FIRST — his draft 3569 against the
+element's instruction (what his has that ours lacks, ours that his lacks, redundant in each, what 912 changes) — sent to him before
+any text; then the instruction (owed lines: «an artifact is a file's result; a new artifact kind is a tool and a build»; 3720).
 **Clues:** the live proof without a throwaway database — `logs/912-7-live/`: `stub.mjs <port> <db> <data url>` (`/db/migrate` → a local
 file, `/media/*` → the node's data element), `run.mjs <port> <cmd…>` (the workshop with `REMOTE_DATA_URL`=stub and a key minted for
 `probe-9127`, never printed), `agent.mjs A|B <file>` (a Sonnet `claude -p` in the workshop, `npm run projects`/`parts`, reading and
@@ -68,6 +61,9 @@ wrong (2722); a person's own act is a window. An element's data never goes to th
 попали в ядро?» — my design error, he was shocked); a «fix» is proven by effect before I tell him (my wrong key fix e72a8aae, reverted);
 after giving an element a task never go quiet — check `npm run state` (2805: «Почему ты молчишь?»: a report sat 70 minutes unread).
 
+**4 Dec night (912-6):** a product he never named (Telegram Business) rode into a plan line from MY reading of his words — «какого черта»
+(3717); it is a question of the say-back, never a plan line, and nothing of it is built until he answers. A channel to the outside
+world is a native element born on a need (3720) — our own law §3, which I forgot.
 **4 Dec lessons:** he wants the foundation, not tips (3484: «верхушки какой-то одной проблемы мне это не интересно»); every skill or
 law I make goes to the node AND to the elements in the same step — «займусь потом» is how the elements fell behind; say his scheme back
 hop by hop before building (3488's Mini App groups); on the phone he cannot paste into a terminal — a card with «Выполнить» (3466).
