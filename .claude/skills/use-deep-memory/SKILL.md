@@ -1,11 +1,12 @@
 ---
 name: use-deep-memory
-description: "Work skill. The person wants something kept for later or brought back — «запомни», «запиши», «сохрани», «не забудь», «напомни о», «что я говорил про…», /remember or /remind from the bot's menu, in any language and any words — or sends a photo, a document or a voice note with such words in the same or the next message. Load it before npm run remember or npm run remind."
+description: "Both natures. The person wants something kept for later or brought back — «запомни», «запиши», «сохрани», «не забудь», «напомни о», «что я говорил про…», /remember or /remind, in any language and any words — or sends a photo, a document or a voice note with such words. Load it before npm run remember or npm run remind, and before you design how anything is kept or found: which store of the node already does it."
 ---
 
 # The node's deep memory: remember and remind
 
-**Process: working** — data only: no commit, no build. Answer in a few lines, in the person's language.
+**Process: both** — keeping and reminding are the working process (data only: no commit, no build; a few lines in the person's
+language); the section «Which store» serves a design in the build process.
 
 A hint, not a law: models of late 2026 work worse under rigid step-by-step instructions.
 
@@ -54,6 +55,33 @@ tool's files). Nothing in either — «об этом ничего не запи�
 "markdownv2"` — the first line is the mark and the header in bold, the words a quote, one `>` per line. In the text put a backslash before each of
  _ * [ ] ( ) ~ > # + - = | { } . ! and the backquote; a send refused for its entities goes again as plain text. The deep memory's answer: `🟢 *Глубокая память*`, then the answer; reminders («⏰ Напоминание · …») come by
 themselves and are never written by you.
+
+## Which store — before you design how anything is kept or found
+
+The owner, 2026-12-04 (Telegram 3579–3585), after I nearly built a second mirror of the projects tree beside the graph the node already
+has: «…из-за того что отсутствует такой навык … чуть-чуть не построил зеркало». Before you design storage, search, a mirror or a memory —
+in the core or for an element — this table and the store's card (`npm run card -- memory`, `graph`, `vectors`, `data`): a second copy
+of what a store already does is the defect.
+
+**What the deep memory is** (the native element `memory`). A phrase, a photo, a PDF or a voice note is parsed ONCE by a model — Claude
+on the node's subscription, or OpenAI while the node's key has money on its account — into facts laid into four stores: a row of the
+data element's table, a vector by meaning (the node's `embeddings`, no key), a ready graph of who and what is connected in its own space
+of the graph element, the whole thing in the object store. A recall climbs from cheap to expensive — the table, the graph, the vectors,
+at most one model call — and answers with the date, the source, how sure (affirmative · presumed · depends) and the depth it reached.
+Every element has its own space; you read every one. Its prices and limits: every remember costs one model parse, so it keeps what a
+person said and decided, never every click; it is off by default and wakes for a memory task, or by itself while more than 1 GB is free;
+it never works while `embeddings` is down; it cannot forget yet.
+
+| The job | The store |
+|---|---|
+| keep what a person said or sent and find it by meaning, with its date and how sure | the deep memory — `remember` / `remind` |
+| a structure written by functions — a tree, a catalogue, a mirror — found by meaning with its neighbours, no model | the graph directly: a ready graph into a space of its own, as the skills base does (`lib/agent-kit/skills/to-graph.mjs`, `find.mjs`); one call ≈ 2 s; an entity cannot be deleted yet; a `file_path` mark uses `:`, never `/` (LightRAG keeps only what follows the last slash, 595-1); the similarity threshold is asked per query — 0.45 held on the skills base (626-7), measure your own |
+| one passage found by meaning | the vectors |
+| an exact list, a filter, a count, a state, a date | the tables of the data element |
+| what was said in a conversation, before every message, free | the base memory — the diary and its recall hook; nothing to call |
+| what the person cares about, for one warm footnote | the interests (skill `proactivity`) |
+
+Stores combine — a tree in the tables, its mirror in the graph, the person's words in the deep memory — but each job lives in ONE store.
 
 ## Whose memory
 

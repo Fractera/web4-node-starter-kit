@@ -149,6 +149,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - The deep memory is turned off by its passport: it is turned on for a task (`npm run power`) or by itself when more than 1 GB is free; it
   thinks with an OpenAI model when the node has a key with money on its account, otherwise with Claude by the subscription, and never
   while `embeddings` is down; it does not read links and video yet.
+- **Before you design how anything is kept or found** — storage, search, a mirror, a memory, in the core or for an element — which
+  store of the node already does it (skill `use-deep-memory`, «Which store»; the owner, 2026-12-04: «…чуть-чуть не построил
+  зеркало»): a second copy of a store's job is a defect.
 - CONFIG (the configurator) gives every element that is part of the project 12 switches: top menu, cookie banner, sign-in, questions and
   answers, page width, social networks, footer pages, offline copy, breadcrumbs, theme switch, language switch, width and design-skill
   indicator. And sections: search and AI, meta and media, header, footer, cookie banner.
