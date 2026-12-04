@@ -35,9 +35,9 @@ Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обр�
 provider-rules, use-dynamic-pages; @C/@N variants), `memory.md` one clause (an element keeps its own work in its own space), Chrome on
 in an element's own Claude home (markOwnHome + test), custom got impeccable + design-taste-frontend, PASS_MAX/PASS_BUDGET 26 000 (my
 decision, the reason in the guard), root WITHOUT know-the-owner (my decision: it is for an app of its own). Probe: 6/6 load their skill,
-old v0.3.263 0/6. Summary `completed-steps/910-4.md`. NOT pushed to workbench yet if this line is still here — push, then CI.
-**WAITS FOR ROMA'S PRESS:** `logs/910-4-root-restore.sh` — the builder wrote the root template into the LIVE `WEB4-ITEMS/user/root`
-(mine 2026-12-04 13:51 + an earlier session's 2026-12-03 19:50); the classifier refused my cleanup; the card with «Выполнить» is his.
+old v0.3.263 0/6. Summary `completed-steps/910-4.md`. Pushed to `workbench` (`db1814ee`), CI run 47359290734.
+**Root restored by Roma's press** (card e515720e, 15:01 Canary): `logs/910-4-root-restore.sh` rc 0 «===ROOT_RESTORED=== root is clean at
+6feec48»; `git -C WEB4-ITEMS/user/root status --short` empty — the template debris (mine 13:51 + 2026-12-03 19:50) is gone.
 ALWAYS `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` for `templates` (910-8: the builder must refuse without it here).
 **Next: 910-5** (`new-steps/910/910-5.md`): queues 2–3 (9 skills) and the drifted pairs into one source. ⚠ The pairs are MY skills
 (before-a-build, self-review, proactivity, repeated-work-to-scripts, use-ai-generation …): BEFORE touching one, tell Roma in plain words
