@@ -7,72 +7,58 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** «the element is the main agent in miniature» — a full rework of the custom element's architecture (Roma 3478–
-3488). Intake, his words verbatim, THE DEVELOPMENT LIST (15 items) and THE PLAN (8 substeps, files 910-1 … 910-8, waits his approval):
-`new-steps/910/910-main.md`.
-Done today and waiting a release: 907 (ce5b4519, 52dd13d4), 908 (e78578b1 + the desk k9u76 4aa090d/e6ccc8b, deployed). Recorded, not
-planned: 905, 897, 895, 882, 883–889; 880/881-tz E1–E4 are absorbed by 910.
-**911 (Roma 3493, 2026-12-04 08:47 — «Сделай это прямо сейчас потом продолжай»):** a question to the person never vanishes — it is a
-card (`ask-person --answer`) with «📲 Открыть». Cause: the reset ritual's line after summary 3489 pushed it out (rule 639). Law applied
-at once in `lib/agent-kit/chat.md` (every agent, next session); the rest — `new-steps/911-a-question-to-the-person-never-vanishes.md`.
-The net in `progress.cjs` (a reply that asks stays; `npm run test:turn-keep`, old code deleted the question — control) is live without
-a build: hooks and chat.md are read at run time. **Roma 3496 (08:53):** «Нет я не хочу ради одной этой задачи собирать проекты и терять
-время. Сделал молодец продолжай основную работу по планированию глубокого рефакторинга элемента кастомного формате кастомного шаблона»
-— no core build now; 1.3.20 waits; back to 910-0.
-**910-0 map DONE (09:25):** `logs/910-0-map.md` (218 lines; generator and data in the session scratchpad `910/`: inv.json, classes.json).
-Core 97 skills: N 16 · S= 5 · S≈ 42 · **S− 15** (missing in the element) · R 19. Measured: the main agent's listing is OVER Claude
-Code's budget (73 visible skills, 41 290 chars of name+description > 40 000 → 19 skills come without descriptions); the custom build
-session ~23 100 of the guard's 24 000. Sent to Roma as a file + a card with 3 questions (H2H cut? passes stay? colour marks main-only?).
-**Roma's answers, card 90815c28 (09:03, verbatim):** «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так
-же, только в тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.» → H2H cut from custom and root with
-a2a; the passes design/texts/study stay as separate sessions, opened only when a task explicitly needs them; colour marks — main only.
-**The plan of 910 is written (09:50):** `new-steps/910/` — 910-1 one source + class guard · 910-2 one agent · 910-3 no a2a/H2H/f2f ·
-910-4/5 skill parity · 910-6 the instruction · 910-7 the Mini App (3488) · 910-8 proof + ONE release. Sent to Roma: a Russian summary
-`logs/910-plan-ru.md` + an approval card. Defect found: the templates' `scripts/parts.mjs` drops the first query word without `--kind` (fix in 910-7).
-**APPROVED** — card b8152657 (09:09): «Да» (and «Проектирование продукта» moves under «Строительство» in the panel too).
-**910-1 DONE** (`d22be76d`, summary `completed-steps/910-1.md`): `lib/instructions/skill-classes.json` (core 97: node 17 · shared 61 ·
-retired 19; template skills 72), the one source `lib/instructions/skills/` (SKILL.src.md with @K/@E/@C/@N; `instruction:element -- core`),
-the guard `check:skill-classes` in prebuild (+ `test:skill-classes`), my listing 41 732 → 37 734. Defect found: the core's prebuild was
-red since 908-3 e78578b1 (`arg('commit')` vs check:git-identity) — fixed; whole prebuild RC=0. Owed: at my NEXT fresh session check the
-system skill listing — the 19 skills (use-chat … use-widgets) must come WITH descriptions; write it into 910-1's summary.
-**910-2 DONE** (core `bb4c2771`; workshops, local until the release: custom `ca2f558`, root `8e3056b`, native `bc80d68`; summary
-`completed-steps/910-2.md`): `sessionMode()` always build — one session for EVERY element (natives had `--work` via task --work too);
-work.md folded into build.md; workspace/messenger groups gone (messenger was never visible); telegram-channel is one source with the
-media rule; the panel's second terminal gone. Probe `logs/910-probe.mjs` (Telegram plugin OFF!) proved it with a negative control.
-Defects found: 909's template commit failed its own check-dev-docs (wrapped quotes — fixed); CI windows: 3 more POSIX mode checks.
-Budget room: root design pass 23 988 of 24 000 (12 left) — 910-4 shortens descriptions BEFORE adding skills.
-Next: 910-3 (no a2a, H2H, f2f in custom and root; the a2a lines of my CLAUDE.md by 3486 — reseal).
+**Active:** step **910** «the element is the main agent in miniature» (Roma 3478–3488) — APPROVED (card b8152657, 09:09: «Да»; and
+«Проектирование продукта» moves under «Строительство» in the core's panel too). Plan: `new-steps/910/910-main.md` + `910-1.md … 910-8.md`.
+Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`), **910-2 DONE** (`bb4c2771`, `567443be`; workshops LOCAL until the one
+release of 910-8: custom `ca2f558`, root `8e3056b`, native `bc80d68`). Summaries: `completed-steps/910-1.md`, `910-2.md`.
+Also done today: **911** (`75cffbf3`): a question to the person is a card (`npm run ask-person -- "…" --answer`, its Telegram message
+stays with «📲 Открыть»); `progress.cjs` keeps a reply that asks; the law in `lib/agent-kit/chat.md`. Roma 3496: «Нет я не хочу ради
+одной этой задачи собирать проекты и терять время» — no core build for it. Waiting a release (Roma's explicit build yes, law 3319):
+907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
 
-## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
+## Letter to my next session (2026-12-04 ~12:55, window 57 % — reset at the boundary 910-2 → 910-3)
 
-**Do now — 910-0, the map (model-free, a file for Roma; he said «Все что сказано добавляй список разработки», and 3489 told him the map
-comes first, then the plan cut from it):**
-1. Skills: every core skill (`ls .claude/skills`, ~95) × the custom template's groups (`data/workshop/fractera-custom-item-starter/.claude/
-   skills/<group>/skills`, ~70) × root (`data/workshop/fractera-root-starter`) × the shared source the core already has
-   (`lib/instructions/element/skills/` — proactivity, repeated-work-to-scripts, secret-form, use-marketplace, written into templates by
-   `npm run instruction:element -- templates`). Class each: node-only · shared (same / drifted / missing in the element) · element-only;
-   mark the mode each element skill is seen in (`lib/agent-kit/modes.cjs` GROUPS + COMMON; vendored = build only).
-2. Instructions: the core's CLAUDE.md sections × `lib/instructions/element/element-instruction.src.md` (+ the template's
-   `.claude/modes/*.md`): what the element lacks, what it has twice, what is a2a/working-process (to cut, Roma 3486).
-3. Interfaces: the core's panel and Pult (`lib/web4-items/item-tree.ts`, `lib/node/tg-app/page.cjs`) × the element's Mini App
-   (`app/[lang]/(protectedLayer)/tg/_data/menu.json` of the custom template) — and Roma's new «Ваш сайт • Приложение» group (item 8–9).
-4. Write it as one Markdown file into logs/, send it to Roma with reply files=[…], ask only where a class is unclear. Then the plan of
-   910 with substeps (skill use-development-steps), agreed before code. Ultracode/subagents only if Roma confirms ultracode in Telegram.
-**Also waiting:** Roma's explicit yes to the core build for **1.3.20 = 907 + 908, core only** (asked in 3439, 3447, 3472, 3489 — «можно
-и после карты»). Then: a release script like `logs/904-release-1317.sh` (core only, version 1.3.20), fractera.ai FIRST (its mailbox door
-must take 256 KB), the card, watch to RELEASE_DONE, the servers card. 909's template commits (custom 8433501, root 5cca9d1) are NOT
-released alone — they fold into 910's template release.
-**Facts measured today:** Claude Code loads `.claude/skills/<group>` plugins only in a TRUSTED folder (plugin_warnings
-«project-scope-suppressed-untrusted»); the custom workshop is trusted now (Roma's «Выполнить», `logs/909-trust-workshop.sh`); the
-behaviour probe is `node logs/909-probe.mjs <dir> <work|build> <model> "<message>"` (the node's own modes.cjs settings and prompt;
-answers of the 909 runs: `logs/909-probe-answers.md`). The skill list budget: Claude Code gives it 1 % of the window (40 000 chars at
-1M, 8 000 at 200k), the template guard caps it at 24 000 (root's design pass 23 988) — skill bodies are unlimited, only descriptions
-count. A walled element on a server has its own Claude home without `claudeInChromeDefaultEnabled` → no Chrome tools (this Mac's
-elements share Roma's home, where it is true). Telegram messages of a person go to the element's BUILD session (bridge.cjs 1157).
-**Clues:** a core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (law
-3319); uncommitted core code stops every release script; work inside WEB4-ITEMS is refused to me; a Telegram reply's quoted message
-never reaches me; watch release cards with a background loop on `require('./lib/node/person-run.cjs').status(root, <card>)`; a deploy's
-end is `logs/deploy-state.json` `running:false` with `results` (not `npm run where`).
+**Roma's words this session, verbatim:** 3493 (08:47) «…те вещи когда ты обращаешься ко мне с вопросом или хочешь получить подтверждение
+должно содержать кнопку внизу каждого сообщения и не должны исчезать из ленты. Сделай это прямо сейчас потом продолжай»; 3496 (above);
+card 90815c28 (09:03): «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в тех случаях,
+когда они явно нужны. Цветные метки — да, оставь только главному агенту.»; card b8152657 (09:09): «Да».
+**First, on waking:** (1) read your system skill listing — the 19 skills use-chat … use-widgets must come WITH descriptions (910-1's
+listing fix, 41 732 → 37 734): write the result into `completed-steps/910-1.md` «Proofs» 3; (2) the CI run on `workbench`:
+`gh run view 47337962800 -R aifa-agi/web4-node-starter-kit` — ubuntu green expected; macOS «not acquired» is GitHub's; windows must be
+green now (bot-factory, invites, hosting-launch, node-window POSIX checks guarded) — anything else red is mine, fixed before Roma hears.
+**Next: 910-3 — no a2a, H2H, f2f in custom and root** (`new-steps/910/910-3.md`). The survey is DONE, do not redo it:
+- THE BOUNDARY: cut what makes the element SELL to outside AGENTS (a2a selling, orders, Lagrix search f2f, H2H, Web4 visibility, the
+  first-contact fee, Nostr tags); KEEP the A2A protocol as the i2i wire (agent card, `/api/a2a`, `lib/a2a/*`, `npm run a2a -- card`,
+  the outbound guard), the core's need-ladder (brothers → marketplace → Lagrix simulated → build), and a person's site selling to people
+  (`use-machine-copy` «A page that sells a service», orders of a shop).
+- f2f: `.claude/skills/build-skills/skills/use-f2f`, `scripts/f2f.mjs`, `package.json` «f2f», `build.md` Steps 1b lines 87–89 (the f2f
+  rung), `use-i2i` line 69, the skills README row — custom AND root.
+- H2H (Roma: «всё убирай»): the branch `app/[lang]/(protectedLayer)/messenger-h2h/` (16 files) and its wiring — `components/messenger/*`
+  kind 'h2h' (shared with H2A — keep H2A), `lib/menu/account-links.ts:56` (hidden since 645-3), `app/api/pages/route.ts:20` roles,
+  `scripts/check-routes.mjs:66–69`, `lib/parts/PARTS.json` paths (check:parts-map), `use-messenger` and `use-element-tree` texts, the
+  tree manifest; the passport `messengers.h2h`. The core's extra Telegram slots h2h/orders/work (552-6, agent kit) — a debt, name it.
+- The passport defaults (custom, root): now `messengers {h2a:true,h2h:true,a2a:true}`, `visibility:"network"` → h2h false, a2a false,
+  visibility `node`; keep the schema fields (`nostr`, `marketplace`) — the core reads them.
+- Texts: `describe-element` (no `visibility: network`, no offer outside), `passport-description` (no Nostr search for strangers),
+  `own-service-props-detection` (no «what you sell»), `a2a-conversation` line 12 (Lagrix/a2a working → the i2i wire), the instruction
+  source §1 @C («You may work for others … a2a … f2f … H2H» — still there) and §6 («Outbound A2A guard» → for i2i; the `messengers`
+  flags line), the templates' glossary «order» line.
+- My CLAUDE.md by Roma's 3486 word (sections 1–8, then `npm run check:instruction -- --seal`): §1 «A Web4 node», §2 «Three protocols», §3
+  capability cards + first-contact fee, §3 the stale element-menu line, §5 «Messenger» + «npm run web4», §6 the order line, §7
+  customer/contractor + «Web4 ready»; ADD «a new core skill is born with its class (skill-classes.json; check:skill-classes)» (910-1's
+  promise); FIX §8 «analytics — `connect-google-analytics`» → the element's skill (the core has none). Core: `npm run web4` refuses a
+  custom element; BACKLOG line «native elements gain a2a for the architect when Lagrix lives» (3486).
+- Then the registry (`use-f2f` cut done), the templates' prebuild ×2, the core's prebuild, a probe with its negative control (old template
+  tag v0.3.263 loads use-a2a for «продай свою услугу агентам других узлов»), commits, the summary.
+**Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; `MODES_FILE=…` for an old
+modes.cjs, `PROBE_OUT=…`; the generator `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter node lib/instructions/element/build.mjs
+templates [--only custom|root|native]` (also `core`, `coverage`); a template's prebuild: `cd data/workshop/<t> && git add -A . && npm run
+prebuild` (guards read the index); `check:skill-classes -- --strict`. Budget room: root design 23 988 of 24 000 (12!), custom main
+23 313; template DESC_MAX 440 — 910-4 shortens descriptions BEFORE adding a skill. The templates' `scripts/parts.mjs` drops the first
+query word without `--kind` (fix in 910-7). The 5-hour usage limit stopped me 09:55–12:40 today — say a long run's cost first.
+**Clues kept:** a core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (law
+3319); uncommitted core code stops every release script; work inside WEB4-ITEMS is refused to me; watch release cards with
+`require('./lib/node/person-run.cjs').status(root, <card>)`; a deploy's end is `logs/deploy-state.json` `running:false` with `results`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
