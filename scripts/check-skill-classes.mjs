@@ -5,8 +5,9 @@
 // - every skill of the core has its class in `lib/instructions/skill-classes.json` (node · shared · retired), and a shared one names its
 //   element skill or the substep that brings it (`missing`) — a skill born without that decision is refused;
 // - a shared skill with ONE source (`lib/instructions/skills`, field `source`) is refused when its core copy was edited on one side;
-// - the main agent's skill listing stays under Claude Code's budget (1 % of a 1M window = 40 000 characters; 1 500 kept for the plugins'
-//   skills): measured 2026-12-04 at 41 290 — 19 skills came to the main agent without their descriptions;
+// - the main agent's skill listing, counted the way Claude Code counts it, stays under our ceiling (it rides in every session), and the
+//   root's own `skillListingBudgetFraction` covers it — 910-1 proof 3: without one a server flag gave the listing 30 000 characters and
+//   15 skills of the core reached the main agent as bare names (`lib/agent-kit/skill-budget.mjs`);
 // - where the template workshops are present (the owner's node), every template skill has its class too, and the copies the one source
 //   writes into them are compared (a refusal with `--strict`, a debt line otherwise — the template release runs it strict).
 // Strict on the owner's node and in a development clone; on an installed node of another person a skill folder that Fractera never
@@ -18,6 +19,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { CLASSES_FILE, SKILLS_SRC, travellingSkills, coreSources, coreCopyOf, elementCopyOf } from '../lib/instructions/element/build.mjs'
+import { budgetOf, folderListing, PLUGIN_RESERVE } from '../lib/agent-kit/skill-budget.mjs'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const req = createRequire(import.meta.url)
@@ -25,6 +27,7 @@ const args = process.argv.slice(2)
 const arg = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null }
 const STRICT_FLAG = args.includes('--strict')
 const CORE_SKILLS = path.resolve(arg('--core-skills') ?? path.join(ROOT, '.claude', 'skills'))
+// Ceilings of cost, not Claude Code's budget: the installers write a budget that fits (910-1); every character rides in every session.
 const MAIN_BUDGET = 38500
 const PASS_BUDGET = 24000
 const lf = (s) => s.replace(/\r\n/g, '\n')
@@ -123,11 +126,20 @@ if (inTemplates.size) {
   for (const [name, e] of Object.entries(reg.element)) if (!inTemplates.has(name) && e.class !== 'cut') (strict ? bad : debts).push(`${name}: in skill-classes.json (element), but no template has it`)
 }
 
-// 4. The main agent's listing under Claude Code's budget.
+// 4. The main agent's listing: under our ceiling, and the root's own budget covers it.
 let offList = {}
 try { offList = JSON.parse(readFileSync(path.join(ROOT, 'lib', 'main-agent', 'root-skills-off.json'), 'utf8')).off ?? {} } catch { /* none off */ }
-const listing = folders.filter((n) => !offList[n]).reduce((s, n) => s + n.length + descOf(path.join(CORE_SKILLS, n, 'SKILL.md')).length, 0)
-if (listing > MAIN_BUDGET) (strict ? bad : debts).push(`the main agent's skill listing is ${listing} characters, over ${MAIN_BUDGET} (Claude Code drops descriptions past 40 000): shorten the longest descriptions`)
+const { chars: listing } = folderListing(CORE_SKILLS, new Set(Object.keys(offList)))
+if (listing > MAIN_BUDGET) (strict ? bad : debts).push(`the main agent's skill listing is ${listing} characters, over ${MAIN_BUDGET} — it rides in every session: shorten the longest descriptions`)
+const localSettings = path.join(ROOT, '.claude', 'settings.local.json')
+let budgetLine = ''
+if (!arg('--core-skills') && existsSync(localSettings)) {
+  let fraction = null
+  try { fraction = JSON.parse(readFileSync(localSettings, 'utf8')).skillListingBudgetFraction ?? null } catch { /* unreadable — as none */ }
+  const budget = typeof fraction === 'number' ? budgetOf(fraction) : 0
+  budgetLine = budget ? `, budget ${budget}` : ', budget: a server flag'
+  if (budget < listing + PLUGIN_RESERVE) (strict ? bad : debts).push(`the root's .claude/settings.local.json gives the skill listing ${budget ? budget : 'no budget of its own (a server flag decides)'}, the listing needs ${listing + PLUGIN_RESERVE} with the plugins: npm run main-agent:install`)
+}
 
 // 5. What is owed, said aloud.
 const missing = Object.entries(reg.core).filter(([, e]) => e.class === 'shared' && !e.element)
@@ -143,4 +155,4 @@ if (bad.length) {
   console.log(`===SKILL_CLASSES_FAILED=== ${bad.length}`)
   process.exit(1)
 }
-console.log(`===SKILL_CLASSES_OK=== core ${folders.length} (node ${count(reg.core, 'node')} · shared ${count(reg.core, 'shared')} · retired ${count(reg.core, 'retired')}), one source ${sourced.size}, template skills ${inTemplates.size || 'not here'}; the main agent's listing ${listing} of ${MAIN_BUDGET}${strict ? '' : ' (another person\'s node: their own skills are theirs)'}`)
+console.log(`===SKILL_CLASSES_OK=== core ${folders.length} (node ${count(reg.core, 'node')} · shared ${count(reg.core, 'shared')} · retired ${count(reg.core, 'retired')}), one source ${sourced.size}, template skills ${inTemplates.size || 'not here'}; the main agent's listing ${listing} of ${MAIN_BUDGET}${budgetLine}${strict ? '' : ' (another person\'s node: their own skills are theirs)'}`)

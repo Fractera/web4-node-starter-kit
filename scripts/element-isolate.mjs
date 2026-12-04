@@ -15,7 +15,8 @@
 //     своей папки, спрашивает человека: правила не видят node-скриптов, а песочницы на Windows нет;
 //   - чужие навыки, плагины и коннекторы выключены (`lib/agent-kit/foreign-off.mjs`, 548-7);
 //   - вендорные навыки (рядом `SOURCE.md`) — `name-only`: их зовут по имени навыки-привратники и инструкция;
-//   - `skillListingBudgetFraction` — столько, чтобы описания всех своих навыков помещались (меньше 1 % не ставится).
+//   - `skillListingBudgetFraction` — всегда: столько, чтобы описания всех своих навыков помещались, не меньше 30 000 знаков
+//     (`lib/agent-kit/skill-budget.mjs`, 910-1: без него бюджет решает флаг сервера Claude Code).
 //   Свои данные элемента (`data/services/<id>`) и журналы узла порог не трогают. О составе узла элемент узнаёт из
 //   `npm run passport -- project` (дверь ядра), не из файлов ядра.
 // Затем ставит папку главного агента (`scripts/main-agent-install.mjs`, 548-4).
@@ -25,6 +26,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { foreignOff, skillField } from '../lib/agent-kit/foreign-off.mjs'
+import { budgetOf, fractionFor } from '../lib/agent-kit/skill-budget.mjs'
 import { installMainAgent } from './main-agent-install.mjs'
 import { createRequire } from 'node:module'
 
@@ -109,9 +111,8 @@ function keepOutOfGit(dir) {
   } catch { /* the board does not count it either (NODE_WRITES) */ }
 }
 
-// Сколько знаков списка помещается в 1 % окна — замерено 548-6: 29 994 знака у переполненного списка (журнал 22:02).
-const BUDGET_AT_ONE_PERCENT = 28_000
-const PLUGIN_SKILLS_CHARS = 1_500
+// 910-1: 548-6 принял 29 994 знака переполненного списка за «1 % окна», а это был флаг сервера; 1 % окна в 200 000 токенов —
+// 8 000 знаков. Доля считается в `lib/agent-kit/skill-budget.mjs` и пишется всегда.
 
 const excludes = [join(ROOT, 'CLAUDE.md'), join(ROOT, 'CLAUDE.md').replace(/\\/g, '/'), `${nodePosix}/CLAUDE.md`, join(ROOT, 'CLAUDE.local.md').replace(/\\/g, '/')]
 const ours = (rule) => rule.includes(nodePosix)
@@ -174,16 +175,13 @@ for (const dir of only ? [] : elements) {
   Object.assign(s, rest)
   s.skillOverrides = { ...(s.skillOverrides ?? {}), ...skillOverrides, ...Object.fromEntries(own.vendor.map((n) => [n, 'name-only'])) }
   s.enabledPlugins = { ...(s.enabledPlugins ?? {}), ...enabledPlugins }
-  const need = (own.chars + PLUGIN_SKILLS_CHARS) / BUDGET_AT_ONE_PERCENT
-  const fraction = Math.min(0.02, Math.max(0.01, Math.ceil(need * 1.08 * 1000) / 100000))
-  if (fraction > 0.01) s.skillListingBudgetFraction = fraction
-  else delete s.skillListingBudgetFraction
+  s.skillListingBudgetFraction = fractionFor(own.chars)
 
   mkdirSync(join(dir, '.claude'), { recursive: true })
   writeFileSync(file, JSON.stringify(s, null, 2) + '\n', 'utf8')
   keepOutOfGit(dir)
   written++
-  report.push(`${id}: список своих навыков ${own.chars} знаков, бюджет ${fraction}`)
+  report.push(`${id}: список своих навыков ${own.chars} знаков, бюджет ${budgetOf(s.skillListingBudgetFraction)} (доля ${s.skillListingBudgetFraction})`)
 }
 if (report.length) console.log(report.join('\n'))
 if (!only) console.log(`===ELEMENT_ISOLATE_OK=== элементов: ${written} · порог: исходники ядра (${coreDirs.length} папок + файлы корня) и ${elements.length - 1} соседей · чужих навыков выключено: ${foreign.userSkills.length}, плагинов: ${foreign.plugins.length}`)

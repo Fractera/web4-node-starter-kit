@@ -6,6 +6,7 @@
 // Что делает установка:
 //   · `.claude/settings.local.json` корня — чужое вон (`lib/agent-kit/foreign-off.mjs`) и навыки корня из `lib/main-agent/root-skills-off.json`
 //     выключены (`skillOverrides: off`); файл локальный, вне git (`.gitignore`), и действует на любую сессию в корне — главный агент и есть она;
+//     там же `skillListingBudgetFraction` — бюджет списка навыков под все их описания (`lib/agent-kit/skill-budget.mjs`, 910-1);
 //   · `.claude/launch-tools.txt` и `.claude/launch-model.txt` корня — инструменты и модель его сессии (мост, `lib/agent-kit/modes.cjs`);
 //   · `data/main-agent/` остаётся папкой его данных: каталоги «Автоматизированного управления» (`OWN-SERVICE-PROPS`), расписание `data/`;
 //     прежние копии (CLAUDE.md, package.json, навыки) оттуда убираются — их источники в git ядра.
@@ -16,6 +17,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { foreignOff } from '../lib/agent-kit/foreign-off.mjs'
+import { budgetOf, folderListing, fractionFor } from '../lib/agent-kit/skill-budget.mjs'
 
 export function installMainAgent(root) {
   const src = join(root, 'lib', 'main-agent')
@@ -47,9 +49,12 @@ export function installMainAgent(root) {
   Object.assign(s, rest)
   s.skillOverrides = { ...(s.skillOverrides ?? {}), ...skillOverrides, ...Object.fromEntries(off.map((n) => [n, 'off'])) }
   s.enabledPlugins = { ...(s.enabledPlugins ?? {}), ...enabledPlugins }
+  // 910-1 (proof 3): without its own fraction the listing got a server flag's 30 000 and 15 skills of the core lost their descriptions.
+  const listing = folderListing(join(root, '.claude', 'skills'), new Set(off))
+  s.skillListingBudgetFraction = fractionFor(listing.chars)
   writeFileSync(file, JSON.stringify(s, null, 2) + '\n', 'utf8')
   const size = readFileSync(join(root, 'CLAUDE.md'), 'utf8').length
-  console.log(`===MAIN_AGENT_INSTALL_OK=== корень ядра: CLAUDE.md ${size} знаков, навыков корня выключено ${off.length}${gone.length ? `, из data/main-agent убрано: ${gone.join(', ')}` : ''}`)
+  console.log(`===MAIN_AGENT_INSTALL_OK=== корень ядра: CLAUDE.md ${size} знаков, навыков корня выключено ${off.length}, список навыков ${listing.chars} знаков → бюджет ${budgetOf(s.skillListingBudgetFraction)}${gone.length ? `, из data/main-agent убрано: ${gone.join(', ')}` : ''}`)
   return true
 }
 

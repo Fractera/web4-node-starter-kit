@@ -143,8 +143,9 @@ sessionKey) and `scripts/check-modes.mjs` · the bridge master `app/[lang]/(arch
   root and native workshops must be trusted the same way before their probes.
 - The wall on servers (skill `server-wall`, memory walled-bot-regression-gate): the Chrome flag and everything an element runs on a server
   — re-read the traps and check a walled element's bot answers before and after.
-- The skill list budget: 24 000 per pass in templates, 40 000 for the main agent (Claude Code: 1 % of a 1M window) — measured today:
-  the main agent is OVER (41 290), the custom build pass at ~23 100.
+- The skill list budget: Claude Code gives window (200 000) × 4 × `skillListingBudgetFraction`, and without that setting a server
+  flag (30 000) — the installers now always write the fraction (`lib/agent-kit/skill-budget.mjs`, 910-1 proof 3). Our ceilings of
+  cost: 24 000 per template pass, 38 500 for the main agent.
 - CLAUDE.md sections 1–8 change only by the owner's word (3486 is that word for the a2a lines) and are sealed with
   `npm run check:instruction -- --seal`; the element instruction's sections 1–10 are sealed per template.
 - A core build and a template release only after Roma's explicit yes (law 3319).
