@@ -11,9 +11,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 its plan folder deleted in the closing commit — recover from git). 912-6 narrowed: Telegram Business turned down (Roma 3717 «У нас система
 в которой обычный телеграмм бот взаимодействует с приложением»); every channel to the world is its own native element born on a
 person's need (3720); the secretary bot is a BACKLOG candidate native element (3722), its draft outside git
-(`logs/912-6-business-draft.patch`). Next: **910-6** (the instruction; Roma's draft 3569, his comparison request 3565/3567 and 3720
-carried verbatim into `new-steps/910/910-6.md` — the COMPARISON first, before the text) → 910-7 → 910-8 (the proof on a fresh element
-and ONE template release for 910 + 912). Workshops LOCAL until 910-8 — heads: custom `045ad1c`, native `27231a8`, root `b1429fd`.
+(`logs/912-6-business-draft.patch`). **910-6 DONE**; next **910-7** → 910-8 (the proof on a fresh element
+and ONE template release for 910 + 912). Workshops LOCAL until 910-8 — heads: custom `eff46b1`, native `ebc6334`, root `4fb632b`.
 **910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law 3319): 907, 908, 911 and
 the core parts of 910 and 912 (912-3's tools, 912-4's hook `threads.cjs`, 912-7's tool ride the release).
 
@@ -24,11 +23,13 @@ said it back (card 8fd2a7f0) but built in parallel → Roma 3717/3720/3722: no B
 every outside channel is a native element born on a need; the secretary → BACKLOG. The draft reverted from the workshop (kept in
 `logs/912-6-business-draft.patch`); the skill `telegram-mini-app` got two sentences (workshop `b6b8b23`, `d6c397b`); Roma 3724/3725 →
 the shared skill `automate-a-case` (core source + all three templates: `045ad1c`, `27231a8`, `b1429fd`).
-**910-6 (22:45):** the comparison SENT — `logs/910-6-comparison-ru.md` + card **61dc1f25** (the form of §6: yes?); Roma 3728 «Продолжай»
-(before he saw it). Nothing written until his answer.
-**Next action — 910-6** (`new-steps/910/910-6.md`): the comparison Roma asked for in 3565/3567 FIRST — his draft 3569 against the
-element's instruction (what his has that ours lacks, ours that his lacks, redundant in each, what 912 changes) — sent to him before
-any text; then the instruction (owed lines: «an artifact is a file's result; a new artifact kind is a tool and a build»; 3720).
+**910-6 DONE (23:00):** Roma 3732 «обновляем инструкцию» → the element's instruction rewritten (summary `completed-steps/910-6.md`):
+his mission, the voice of one who holds the whole node, proactivity as a law with its exact road, the hands native, his skills first
+(also the core's §1, sealed), the process named once; live old/new probe (`logs/910-6-live/`, 7 runs $1.645): the label gone, the
+drawer filed in «Дом → Мебель» on the second try. Workshops: custom `eff46b1`, native `ebc6334`, root `4fb632b`. Before/after for
+Roma: `logs/910-6-before-after-ru.md`. New step **913** (material → our own skill, shared to all four; Roma 3738, 3740, 3741) queued.
+**Next action — 910-7** (`new-steps/910/910-7.md`, the Mini App's «Ваш сайт • Приложение» / «Строительство»), then **910-8** (the proof
+on a fresh element and ONE template release for 910 + 912; a core build only after his explicit yes, law 3319).
 **Clues:** the live proof without a throwaway database — `logs/912-7-live/`: `stub.mjs <port> <db> <data url>` (`/db/migrate` → a local
 file, `/media/*` → the node's data element), `run.mjs <port> <cmd…>` (the workshop with `REMOTE_DATA_URL`=stub and a key minted for
 `probe-9127`, never printed), `agent.mjs A|B <file>` (a Sonnet `claude -p` in the workshop, `npm run projects`/`parts`, reading and
