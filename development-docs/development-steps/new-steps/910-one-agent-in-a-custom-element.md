@@ -46,3 +46,21 @@ job vs build stays a law) → 910-3 the shared skills brought over and adapted (
 content, voice, memory, provider rules) with short descriptions → 910-4 the interface parity → 910-5 the proof: the same requests through
 the main agent and a fresh element, before and after. The Mini App's work and building — separate tasks after. 909's template edits fold
 into 910; 1.3.20 ships 907 + 908 (core only).
+
+## Roma 3486 (2026-12-04 08:36, Telegram, verbatim) — a2a and working processes belong to native elements only
+«Дополнительно зафиксируй что а2а процессов кастомных элементах и в руут мы должны отменить это избыточно, только нативные шаблоны в пользу
+архитектора получит а2а протоколы, элементы сами по себе не будут продавать услуги. Это все тоже нужно вырезать из элемента кастомного и
+оставить в элементе нативном. Поэтому рабочие процессы предполагались процессы в которых нативные элементы будет чаще всего вызывать разные
+инструменты внешние крутить собственные процессы на различных API и на различных моделях и возвращать результат который может быть нужен
+любому из кастомных элементов бесплатно и сразу и любому внешнему ресурсу по протоколу а2а . Вот именно процессы генерации всего этого и
+есть рабочие процесс. Ничего подобного нет в кастовом элементе вернее не должно быть»
+
+**What it means for 910 (my reading, 3487):**
+- A custom element and root: no a2a, no selling, no orders, no working-process session, no `workspace-skills` (`use-a2a`,
+  `order-summary`), no Web4 visibility switch, no `order:save`. Measured: 89 files of the custom template name a2a.
+- A native element (the native template): keeps a2a for the architect and the working processes — its generation pipelines (external
+  tools, APIs, models) whose results any custom element gets free and at once, and outside agents get over a2a.
+- KEPT in a custom element: i2i — its own doors to brothers and its card, which the core reads to name a neighbour (the capability
+  ladder 822 reads cards); the card becomes a description for brothers inside the node, never an offer to the outside.
+- The core's CLAUDE.md lines that say custom elements become a2a agents (§1 «A Web4 node», §2 protocols, §6 the order line, §7
+  customer/contractor) change by this owner's word in 910 — sections 1–8 change only by his word, and this is it.
