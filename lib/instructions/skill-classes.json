@@ -1,0 +1,782 @@
+{
+ "_": "910-1 (Roma 3484: «ты отправлял в узел сразу а про элементы писал займусь потом. Потом не наступала»): the class of every skill of the core and of the three templates. core: node (only the node) · shared (the element needs it too: `element` names its element skill, or `missing` names the substep that brings it; `source` — its one source in lib/instructions/skills, written to both sides by npm run instruction:element -- core / templates; `merge` — paired, to be merged) · retired (a mechanism of the previous line; off for the main agent). element: shared (`core` names its pair) · element (the element's own nature; `side-of` — its side of a node skill) · cut (removed by the named substep). A new entry carries `since` (its step) and a description of at most 200 characters. Guard: npm run check:skill-classes.",
+ "core": {
+  "act-with-the-person": {
+   "class": "shared",
+   "element": "act-for-the-person",
+   "note": "окно/карточка есть у обоих; тексты разошлись"
+  },
+  "adopt-suggested-skill": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "человек называет навык элементу — сейчас умеет только ядро"
+  },
+  "ai-elements": {
+   "class": "shared",
+   "element": "ai-elements",
+   "note": "вендорный, копия"
+  },
+  "ai-sdk": {
+   "class": "shared",
+   "element": "ai-sdk",
+   "note": "вендорный, копия"
+  },
+  "answer-element": {
+   "class": "node",
+   "note": "ядро отвечает элементам",
+   "element-side": "ask-core"
+  },
+  "ask-element": {
+   "class": "node",
+   "note": "ядро спрашивает элемент",
+   "element-side": "answer-the-leader"
+  },
+  "audit-broken-characters": {
+   "class": "retired",
+   "note": "выключен; работу делает сторож при сборке"
+  },
+  "before-a-build": {
+   "class": "shared",
+   "element": "before-a-build",
+   "note": "оба есть, тексты разошлись"
+  },
+  "build-product-with-owner": {
+   "class": "retired",
+   "note": "механизм прежней линейки"
+  },
+  "content-factory": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "поле публикаций: каналы, голоса, цифры — элементу нужен целиком"
+  },
+  "core-build-return": {
+   "class": "node",
+   "note": "сборка ядра"
+  },
+  "core-schedule": {
+   "class": "shared",
+   "element": "schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks",
+   "note": "свои часы у обоих"
+  },
+  "create-element": {
+   "class": "node",
+   "note": "рождать элементы — только ядро",
+   "element-side": "need-capability"
+  },
+  "create-multilingual-content-entry": {
+   "class": "retired",
+   "note": "коллекции прежнего стартера"
+  },
+  "dedicated-server": {
+   "class": "node",
+   "note": "запуск сервера узла"
+  },
+  "design-and-settings-of-elements": {
+   "class": "node",
+   "note": "ядро ведёт дизайн элементов",
+   "element-side": "use-design"
+  },
+  "element-permission": {
+   "class": "node",
+   "note": "ядро решает разрешения"
+  },
+  "element-power": {
+   "class": "shared",
+   "element": "element-power",
+   "note": "ядро включает, элемент просит"
+  },
+  "expand-site-language": {
+   "class": "retired",
+   "note": "выключен у главного агента",
+   "covered-by": "use-languages"
+  },
+  "explain-this-project": {
+   "class": "retired",
+   "note": "заменён инструкцией и contacts/card"
+  },
+  "find-skills": {
+   "class": "retired",
+   "note": "ставит навыки глобально — запрещено"
+  },
+  "fractera-vs-anthropic": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "«почему не ChatGPT» спросят и у бота элемента; в инструкции элемента — один абзац"
+  },
+  "handle-need": {
+   "class": "node",
+   "note": "лестница потребностей",
+   "element-side": "need-capability"
+  },
+  "help-in-browser": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-4",
+   "note": "браузер — первый в 910 (Рома 3484); на сервере у элемента нет флага Chrome"
+  },
+  "helpful-links": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "проверенные внешние сервисы; элементу — при connect-external-service"
+  },
+  "humanizer": {
+   "class": "shared",
+   "element": "humanizer",
+   "note": "вендорный, копия"
+  },
+  "integrator": {
+   "class": "node",
+   "note": "люди рядом с архитектором → элементы"
+  },
+  "interface-design": {
+   "class": "shared",
+   "element": "interface-design",
+   "note": "вендорный, копия"
+  },
+  "know-the-architect": {
+   "class": "shared",
+   "element": "know-the-owner",
+   "note": "портрет своего человека"
+  },
+  "manage-app-settings": {
+   "class": "retired",
+   "note": "выключен у главного агента",
+   "covered-by": "use-site-settings"
+  },
+  "marketplace": {
+   "class": "shared",
+   "element": "use-marketplace",
+   "note": "две стороны маркетплейса"
+  },
+  "money-and-resources": {
+   "class": "node",
+   "note": "журнал платных вызовов узла"
+  },
+  "own-agents": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "поле личной эффективности: здоровье, деньги, учёба"
+  },
+  "persist-env-var-with-rebuild": {
+   "class": "retired",
+   "note": "слот 3000 прежней линейки"
+  },
+  "place-page-in-menu": {
+   "class": "retired",
+   "note": "выключен у главного агента",
+   "covered-by": "use-site-menu"
+  },
+  "proactivity": {
+   "class": "shared",
+   "element": "proactivity",
+   "note": "источник элемента разошёлся с ядром",
+   "source": "own-service-props-skills/proactivity"
+  },
+  "provider-rules": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-4",
+   "note": "навыка у элемента нет"
+  },
+  "release-template": {
+   "class": "node",
+   "note": "релизы шаблонов"
+  },
+  "repeated-work-to-scripts": {
+   "class": "shared",
+   "element": "repeated-work-to-scripts",
+   "note": "разошёлся с ядром",
+   "merge": "910-5"
+  },
+  "report-to-fractera": {
+   "class": "node",
+   "note": "элемент говорит главному агенту"
+  },
+  "research": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-4",
+   "note": "исследование рынка, SDK, API, веб-поиск (E4)"
+  },
+  "review-page": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "оценка страницы против утверждённого дизайна"
+  },
+  "route-to-element": {
+   "class": "node",
+   "note": "маршрут запроса к элементу"
+  },
+  "self-review": {
+   "class": "shared",
+   "element": "self-review",
+   "note": "оба есть, тексты разошлись"
+  },
+  "server-wall": {
+   "class": "node",
+   "note": "стена сервера"
+  },
+  "shadcn": {
+   "class": "shared",
+   "element": "shadcn",
+   "note": "вендорный, копия"
+  },
+  "shape-the-need": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-4",
+   "note": "метод формы запроса; у элемента свои формы: ответ, маршрут, страница, виджет, инструмент, сосед через need"
+  },
+  "skill-creator": {
+   "class": "retired",
+   "note": "только образец"
+  },
+  "study-for-element": {
+   "class": "node",
+   "note": "ядро передаёт разбор",
+   "element-side": "reverse-engineer-anything"
+  },
+  "supervise-element": {
+   "class": "node",
+   "note": "надзор",
+   "element-side": "answer-the-leader"
+  },
+  "translate-pending": {
+   "class": "retired",
+   "note": "выключен у главного агента",
+   "covered-by": "use-languages, проход texts"
+  },
+  "ultracode-session": {
+   "class": "shared",
+   "element": "ultracode-session",
+   "note": "оба есть"
+  },
+  "use-agentic-rag": {
+   "class": "retired",
+   "note": "сервис прежней линейки",
+   "covered-by": "use-own-stores"
+  },
+  "use-ai-generation": {
+   "class": "shared",
+   "element": "use-ai-generation",
+   "note": "оба есть"
+  },
+  "use-aio": {
+   "class": "shared",
+   "element": "use-machine-copy",
+   "note": "другое имя"
+  },
+  "use-app-config": {
+   "class": "shared",
+   "element": "use-site-settings",
+   "note": "другое имя"
+  },
+  "use-auth": {
+   "class": "shared",
+   "element": "use-auth",
+   "note": "у главного агента выключен"
+  },
+  "use-auth-providers": {
+   "class": "shared",
+   "element": "own-domain-sign-in",
+   "note": "у главного агента выключен"
+  },
+  "use-browser": {
+   "class": "shared",
+   "element": "use-eyes",
+   "note": "другое имя"
+  },
+  "use-channels": {
+   "class": "retired",
+   "note": "сервис прежней линейки"
+  },
+  "use-chat": {
+   "class": "shared",
+   "element": "use-messenger",
+   "note": "привратник ai-elements"
+  },
+  "use-code-shape": {
+   "class": "shared",
+   "element": "use-element-tree",
+   "note": "18 сторожей ядра против дерева элемента"
+  },
+  "use-data": {
+   "class": "shared",
+   "element": "use-own-stores",
+   "note": "дверь данных"
+  },
+  "use-database": {
+   "class": "shared",
+   "element": "use-own-stores",
+   "note": "таблицы"
+  },
+  "use-deep-memory": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-4",
+   "note": "«запомни / напомни» есть у всех, навыка у элемента нет"
+  },
+  "use-deploy": {
+   "class": "shared",
+   "element": "deploy-element",
+   "note": "другое имя"
+  },
+  "use-development-steps": {
+   "class": "shared",
+   "element": "use-development-docs",
+   "note": "другое имя"
+  },
+  "use-domain": {
+   "class": "shared",
+   "element": "connect-own-domain",
+   "note": "другое имя"
+  },
+  "use-dynamic-pages": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-4",
+   "note": "страницы с данными по запросу, админ-списки — «условно Facebook» (3482)"
+  },
+  "use-dynamic-workflows": {
+   "class": "retired",
+   "note": "волны агентов; только в ultracode"
+  },
+  "use-i2i-a2a-f2f": {
+   "class": "shared",
+   "element": "use-i2i",
+   "note": "у элемента остаётся только i2i"
+  },
+  "use-links": {
+   "class": "shared",
+   "element": "soft-navigation",
+   "note": "ссылки и переходы"
+  },
+  "use-map": {
+   "class": "retired",
+   "note": "сервис прежней линейки"
+  },
+  "use-migration": {
+   "class": "retired",
+   "note": "переезд в слот 3000"
+  },
+  "use-multi-lang": {
+   "class": "shared",
+   "element": "use-languages",
+   "note": "другое имя"
+  },
+  "use-object-storage": {
+   "class": "shared",
+   "element": "use-own-stores",
+   "note": "у главного агента выключен"
+  },
+  "use-page-tree": {
+   "class": "shared",
+   "element": "use-page-tree",
+   "note": "оба есть"
+  },
+  "use-personal-data": {
+   "class": "shared",
+   "element": "use-personal-data",
+   "note": "оба есть"
+  },
+  "use-platform-config": {
+   "class": "shared",
+   "element": "use-site-settings",
+   "note": "другое имя"
+  },
+  "use-primitives": {
+   "class": "shared",
+   "element": "use-typography",
+   "note": "одна модалка, токены цвета — у элемента разбросано"
+  },
+  "use-products-config": {
+   "class": "retired",
+   "note": "четвёртый конфиг прежней линейки"
+  },
+  "use-pwa": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "устанавливаемый сайт; у главного агента выключен"
+  },
+  "use-roles": {
+   "class": "shared",
+   "element": "use-auth",
+   "note": "роли"
+  },
+  "use-route-parameters": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "один адрес или адрес на запись — для приложений с записями"
+  },
+  "use-routes": {
+   "class": "shared",
+   "element": "use-element-tree",
+   "note": "маршруты"
+  },
+  "use-sections": {
+   "class": "node",
+   "note": "the core's catalogue of section kinds; an element's sections are its own code (.claude/modes/build-design.md)"
+  },
+  "use-seo": {
+   "class": "shared",
+   "element": "page-snippet",
+   "note": "поиск"
+  },
+  "use-shadcn": {
+   "class": "shared",
+   "element": "use-shadcn",
+   "note": "оба есть"
+  },
+  "use-static-pages": {
+   "class": "shared",
+   "element": "use-page-tree",
+   "note": "статика"
+  },
+  "use-telegram": {
+   "class": "retired",
+   "note": "Telegram Desk прежней линейки"
+  },
+  "use-testing": {
+   "class": "shared",
+   "element": "use-tests-before-dev-finish",
+   "note": "другое имя"
+  },
+  "use-tools": {
+   "class": "shared",
+   "element": "use-tools",
+   "note": "оба есть"
+  },
+  "use-translations": {
+   "class": "shared",
+   "element": "use-languages",
+   "note": "переводы"
+  },
+  "use-use-cases": {
+   "class": "retired",
+   "note": "режим cases прежней линейки"
+  },
+  "use-vector-memory": {
+   "class": "shared",
+   "element": "use-own-stores",
+   "note": "у главного агента выключен"
+  },
+  "use-widgets": {
+   "class": "shared",
+   "element": "build-widget",
+   "note": "другое имя"
+  },
+  "why-i-am-alive": {
+   "class": "shared",
+   "element": null,
+   "missing": "910-5",
+   "note": "душа общая; философский вопрос придёт и боту элемента"
+  }
+ },
+ "element": {
+  "a2a-conversation": {
+   "class": "element",
+   "rewrite": "910-3"
+  },
+  "act-for-the-person": {
+   "class": "shared",
+   "core": "act-with-the-person"
+  },
+  "add-door": {
+   "class": "element"
+  },
+  "ai-elements": {
+   "class": "shared",
+   "core": "ai-elements"
+  },
+  "ai-sdk": {
+   "class": "shared",
+   "core": "ai-sdk"
+  },
+  "answer-the-leader": {
+   "class": "element",
+   "side-of": [
+    "ask-element",
+    "supervise-element"
+   ]
+  },
+  "ask-core": {
+   "class": "element",
+   "side-of": [
+    "answer-element"
+   ]
+  },
+  "before-a-build": {
+   "class": "shared",
+   "core": "before-a-build"
+  },
+  "build-widget": {
+   "class": "shared",
+   "core": "use-widgets"
+  },
+  "connect-external-service": {
+   "class": "element"
+  },
+  "connect-google-analytics": {
+   "class": "element"
+  },
+  "connect-own-domain": {
+   "class": "shared",
+   "core": "use-domain"
+  },
+  "copy-editing": {
+   "class": "element"
+  },
+  "copywriting": {
+   "class": "element"
+  },
+  "deploy-element": {
+   "class": "shared",
+   "core": "use-deploy"
+  },
+  "describe-element": {
+   "class": "element"
+  },
+  "design-taste-frontend": {
+   "class": "element"
+  },
+  "element-power": {
+   "class": "shared",
+   "core": "element-power"
+  },
+  "frontend-design": {
+   "class": "element"
+  },
+  "frontend-design-deslop": {
+   "class": "element"
+  },
+  "github-element": {
+   "class": "element"
+  },
+  "humanizer": {
+   "class": "shared",
+   "core": "humanizer"
+  },
+  "impeccable": {
+   "class": "element"
+  },
+  "interface-design": {
+   "class": "shared",
+   "core": "interface-design"
+  },
+  "know-the-owner": {
+   "class": "shared",
+   "core": "know-the-architect"
+  },
+  "need-capability": {
+   "class": "element",
+   "side-of": [
+    "create-element",
+    "handle-need"
+   ]
+  },
+  "node-elements-detection": {
+   "class": "element"
+  },
+  "order-summary": {
+   "class": "cut",
+   "by": "910-3"
+  },
+  "original-ideas": {
+   "class": "element"
+  },
+  "own-domain-sign-in": {
+   "class": "shared",
+   "core": "use-auth-providers"
+  },
+  "own-service-props-detection": {
+   "class": "element"
+  },
+  "page-snippet": {
+   "class": "shared",
+   "core": "use-seo"
+  },
+  "passport-description": {
+   "class": "element"
+  },
+  "proactivity": {
+   "class": "shared",
+   "core": "proactivity"
+  },
+  "product-clone": {
+   "class": "element"
+  },
+  "product-quiz": {
+   "class": "element"
+  },
+  "repeated-work-to-scripts": {
+   "class": "shared",
+   "core": "repeated-work-to-scripts"
+  },
+  "reverse-engineer-anything": {
+   "class": "element",
+   "side-of": [
+    "study-for-element"
+   ]
+  },
+  "schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks": {
+   "class": "shared",
+   "core": "core-schedule"
+  },
+  "secret-form": {
+   "class": "element"
+  },
+  "self-review": {
+   "class": "shared",
+   "core": "self-review"
+  },
+  "shadcn": {
+   "class": "shared",
+   "core": "shadcn"
+  },
+  "soft-navigation": {
+   "class": "shared",
+   "core": "use-links"
+  },
+  "take-card-payment": {
+   "class": "element"
+  },
+  "telegram-channel": {
+   "class": "element"
+  },
+  "telegram-mini-app": {
+   "class": "element"
+  },
+  "ultracode-session": {
+   "class": "shared",
+   "core": "ultracode-session"
+  },
+  "use-a2a": {
+   "class": "cut",
+   "by": "910-3"
+  },
+  "use-ai-generation": {
+   "class": "shared",
+   "core": "use-ai-generation"
+  },
+  "use-auth": {
+   "class": "shared",
+   "core": "use-auth",
+   "also": [
+    "use-roles"
+   ]
+  },
+  "use-design": {
+   "class": "element",
+   "side-of": [
+    "design-and-settings-of-elements"
+   ]
+  },
+  "use-development-docs": {
+   "class": "shared",
+   "core": "use-development-steps"
+  },
+  "use-element-tree": {
+   "class": "shared",
+   "core": "use-code-shape",
+   "also": [
+    "use-routes"
+   ]
+  },
+  "use-eyes": {
+   "class": "shared",
+   "core": "use-browser"
+  },
+  "use-f2f": {
+   "class": "cut",
+   "by": "910-3"
+  },
+  "use-h2a": {
+   "class": "element",
+   "fold": "910-2"
+  },
+  "use-h2h": {
+   "class": "cut",
+   "by": "910-3"
+  },
+  "use-highlight": {
+   "class": "element"
+  },
+  "use-i2i": {
+   "class": "shared",
+   "core": "use-i2i-a2a-f2f"
+  },
+  "use-languages": {
+   "class": "shared",
+   "core": "use-multi-lang",
+   "also": [
+    "use-translations"
+   ]
+  },
+  "use-machine-copy": {
+   "class": "shared",
+   "core": "use-aio"
+  },
+  "use-marketplace": {
+   "class": "shared",
+   "core": "marketplace"
+  },
+  "use-messenger": {
+   "class": "shared",
+   "core": "use-chat"
+  },
+  "use-own-stores": {
+   "class": "shared",
+   "core": "use-data",
+   "also": [
+    "use-database",
+    "use-object-storage",
+    "use-vector-memory"
+   ]
+  },
+  "use-page-tree": {
+   "class": "shared",
+   "core": "use-page-tree",
+   "also": [
+    "use-static-pages"
+   ]
+  },
+  "use-personal-data": {
+   "class": "shared",
+   "core": "use-personal-data"
+  },
+  "use-shadcn": {
+   "class": "shared",
+   "core": "use-shadcn"
+  },
+  "use-site-menu": {
+   "class": "element"
+  },
+  "use-site-settings": {
+   "class": "shared",
+   "core": "use-app-config",
+   "also": [
+    "use-platform-config"
+   ]
+  },
+  "use-tests-before-dev-finish": {
+   "class": "shared",
+   "core": "use-testing"
+  },
+  "use-tools": {
+   "class": "shared",
+   "core": "use-tools"
+  },
+  "use-typography": {
+   "class": "shared",
+   "core": "use-primitives"
+  }
+ }
+}

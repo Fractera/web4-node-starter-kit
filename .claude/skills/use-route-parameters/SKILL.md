@@ -1,14 +1,10 @@
 ---
 name: use-route-parameters
 description: >
-  One address, or one address per record — the decision hidden inside almost every request about
-  "a page for X", and the conversation that must happen before you build either. Load it whenever the
-  owner asks for "a client page", "a page for each post", "a card for a user", "show one order", when
-  he asks why there are numbers or words in an address, and — most important — whenever anything is
-  being REMOVED from an address that already has a parameter in it. He will almost never use the words
-  "dynamic route": that is the whole problem, and recognising the request behind his words is your job,
-  not his. Not to be confused with `use-dynamic-pages`, which is about dynamic DATA on one fixed
-  address; this is about the ADDRESS itself.
+  One address, or one address per record — the decision inside almost every request for "a page for X". Load it when the owner asks
+  for "a client page", "a page for each post", "a card for a user", "show one order", asks why an address holds numbers or words, and
+  whenever anything is REMOVED from an address that has a parameter. Not use-dynamic-pages (dynamic DATA on one fixed address): this
+  is about the ADDRESS itself.
 ---
 
 # use-route-parameters

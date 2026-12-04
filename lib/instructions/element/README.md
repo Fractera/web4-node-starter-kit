@@ -5,9 +5,14 @@ Sections 1–10 are common and sealed: each repository carries `scripts/check-in
 `scripts/instruction.seal`, and its `prebuild` refuses a changed common part. Section 11 «This element» is the element's own; section 12
 «Evolution» holds its entries. Line labels of the source pick the variant: `@C` custom · `@N` native · `@Y` the element has `npm run
 need` · `@R` it does not yet · `@T` every element · `@C+Y` both labels at once (a custom element with `npm run need`; step 752).
-Skills travel with the instruction from `skills/`: a folder with its own `SKILL.md` goes to Build skills (`use-marketplace`, step
-862-6); a folder without one is a group — `skills/<group>/<name>/` goes to `.claude/skills/<group>/skills/<name>/`
-(`own-service-props-skills/repeated-work-to-scripts`, on in every mode; step 879-2).
+Skills travel with the instruction from the ONE source of shared skills, `lib/instructions/skills/` (here, in `element/skills`, until
+step 910-1): a folder with its own `SKILL.md` goes to Build skills (`use-marketplace`, step 862-6); a folder without one is a group —
+`skills/<group>/<name>/` goes to `.claude/skills/<group>/skills/<name>/` (`own-service-props-skills/repeated-work-to-scripts`, on in
+every mode; step 879-2). A `SKILL.src.md` is one text for the core and the elements with line labels — `@K` the core's copy, `@E` every
+element's, `@C` custom, `@N` native — written as `SKILL.md` into the templates and elements, and into the core's `.claude/skills/<core
+name>/` by `npm run instruction:element -- core` (the core name: field `source` of `lib/instructions/skill-classes.json`). The class of
+every skill of the core and the templates lives in that file; `npm run check:skill-classes` (the core's prebuild) refuses a skill
+without its class and a one-source copy edited on one side (step 910-1).
 
 It moved here from the federal development folder in federal step 621-4 (2026-10-30); the federal folder is no longer used.
 

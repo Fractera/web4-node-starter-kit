@@ -1,6 +1,6 @@
 ---
 name: use-development-steps
-description: "Build process. How the node's development survives the end of a session, and how a step is planned, carried, proven and closed — in the core, a template workshop or an element. Load it at the start of every session of development; the moment the owner gives any task, however small; when a substep is finished; when the context runs out; when a step or a group of steps closes; before creating any folder of your own to track work; and every time something happens in the work: the owner decides, an expensive fact is measured, a commit is made, a defect is found on the way, a long operation is about to start. The rule that changes behaviour: nothing is compacted — the state is written to current-steps.md in words, at once, and the session restarts clean."
+description: "Build process. How development survives the end of a session, and how a step is planned, carried, proven and closed — in the core, a template workshop or an element. Load it at the start of every development session, when the owner gives any task, when a substep is finished, when the context runs out, when a step closes, before creating a folder to track work, and on every event: a decision, a measured fact, a commit, a defect, a long operation."
 ---
 
 # use-development-steps

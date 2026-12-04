@@ -1,14 +1,10 @@
 ---
 name: use-ai-generation
 description: >
-  WHEN this project calls a model, and what our law says louder than the AI SDK's own skill. Load it
-  before writing anything that generates, extracts, classifies, summarises or decides with a model;
-  before adding a tool the model may call; before touching one of the twelve files that still call
-  `v1/chat/completions` by hand; and the moment the `ai-sdk` skill offers the AI Gateway, a model
-  identifier, or a provider install. The foreign skill owns HOW the SDK works; this one owns WHEN it
-  is used here, where the key comes from, and which of its suggestions are forbidden in this project.
-  Four collisions, each resolved in our favour with the reason, so the foreign skill can be followed
-  everywhere else with a clear head.
+  WHEN this project calls a model, and what our law says louder than the AI SDK's own skill. Load it before writing anything that
+  generates, extracts, classifies, summarises or decides with a model; before adding a tool the model may call; before touching a file
+  that calls `v1/chat/completions` by hand; and when `ai-sdk` offers the AI Gateway, a model identifier or a provider install: where
+  the key comes from and which suggestions are forbidden.
 ---
 
 # use-ai-generation

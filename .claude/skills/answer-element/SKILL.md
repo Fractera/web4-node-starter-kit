@@ -1,6 +1,6 @@
 ---
 name: answer-element
-description: "Work skill. An element of this node comes to you: it asks how the node works — the wake text «Element <id> asks about the node's architecture: «…»» — or it tells the architect something, an alarm of its clock first of all — «Element <id> tells the architect: «…»». Every wake ends with an answer to the element: done, or «the core cannot — the architect must …» with the exact action. A question: find the answer in the core's instruction by its words, read only that section, answer in at most 10 lines with npm run task -- <id> \"Answer from the core to «<question>»: …\" (the only case where you read a file of the core). A message: pass the element's words to the person where they read you now, naming the element."
+description: "Work skill. An element of this node comes to you — «Element <id> asks about the node's architecture: «…»» or «Element <id> tells the architect: «…»» (its clock's alarm first of all). Every wake ends with an answer to the element: done, or «the core cannot — the architect must …». A question: answer from the core's instruction in at most 10 lines with npm run task -- <id> \"Answer from the core to «…»: …\". A message: pass it to the person, naming the element."
 ---
 
 # Answer an element — its question or its message for the architect

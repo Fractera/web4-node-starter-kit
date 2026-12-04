@@ -32,7 +32,9 @@ const LITERAL = [
   /\bGIT_(AUTHOR|COMMITTER)_(NAME|EMAIL)\b/,
   /panel@fractera\.local|node@fractera\.local|node@localhost|node@fractera\.invalid/,
 ]
-const VERB = /["'](commit|merge|stash|rebase|cherry-pick|revert)["'](?!\s*:)/
+// 910-1 (✗ found 2026-12-04: 908-3's `arg('commit')` — the flag `--commit` of `npm run creator -- fixed` — failed the core's prebuild):
+// a name read as a command-line flag (`arg(…)`, `flag(…)`, `has(…)`) is not a git verb.
+const VERB = /(?<!\b(?:arg|flag|has)\()["'](commit|merge|stash|rebase|cherry-pick|revert)["'](?!\s*:)/
 
 const list = spawnSync('git', ['-C', ROOT, 'ls-files', '--cached', '--others', '--exclude-standard', '--', 'lib', 'scripts', 'app', 'components'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 if (list.status !== 0) { console.error(`check:git-identity: git ls-files failed — ${list.stderr}`); process.exit(1) }

@@ -1,6 +1,6 @@
 ---
 name: design-and-settings-of-elements
-description: "Both natures. The look of an element (design skills tested on a test home page, the approved design, colours and fonts) and its site settings (name, search, languages, menus, cookie banner, switches, the CONFIG link): where each is changed — the core's «Build → Design» and «Build → Site settings» of the element — and how the whole design path runs from the architect's Telegram with `npm run design`. Load it when the person asks to choose or test design skills, to make or compare test pages, to approve a design, to change colours, a font, the title, the menu, «hide sign-in», «turn on the footer», sends a screenshot or a link of a site whose style they like, asks where an element's design or settings are, or asks for a page or a section of one (a hero, pricing, questions, a comparison) and where such sections live."
+description: "Both natures. An element's look (design skills tested on a test page, the approved design, colours, fonts) and its site settings (name, search, languages, menus, cookie banner, switches): where each is changed and how the design path runs from Telegram (`npm run design`). Load it when the person asks to choose, test or approve a design, to change colours, a font, the title, the menu, «hide sign-in», sends a site whose style they like, or asks for a page section."
 ---
 
 # Design and settings of elements

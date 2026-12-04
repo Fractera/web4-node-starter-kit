@@ -1,6 +1,6 @@
 ---
 name: review-page
-description: "Build process. Review a finished page of an element against its approved design: screenshots and the element's page guard without a model first, then a verdict in the owner's three grades with named sections — 1 «replace X → Y», 2 «move X and Z», 3 «looks great» — recorded next to the owner's verdict. Load it when the owner asks to assess, review or check a page of an element, a landing after an element agent's work («look at what the agent built», «grade this page»), and before any verdict on whether a page's sections are right. The rule that changes behaviour: a review by a model costs tokens and runs only after the owner's yes with a price counted for this page; the instrument (screenshots, the guard) is free and runs first."
+description: "Build process. Review a finished page of an element against its approved design: screenshots and the element's page guard first (free), then a verdict in the owner's three grades — 1 «replace X → Y», 2 «move X and Z», 3 «looks great». Load it when the owner asks to assess, review or grade a page or a landing an element's agent built. A review by a model runs only after the owner's yes, with its price for this page."
 ---
 
 # review-page

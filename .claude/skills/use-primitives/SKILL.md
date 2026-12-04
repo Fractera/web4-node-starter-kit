@@ -1,14 +1,10 @@
 ---
 name: use-primitives
 description: >
-  The UI primitives — one owner per kind of thing, and gates that refuse hand-rolled copies. Load it
-  before writing a heading, a modal, a side panel, a button, an empty state, or anything that "just
-  needs a div"; also when a gate refuses your markup and the message names a primitive you have not
-  met. The point of the layer: shadcn/ui with ONE owner per kind of thing, and every colour taken as a
-  TOKEN — so the owner repaints his whole project from the panel in a single move. An element with a
-  literal colour does not break, it silently leaves that system. There is exactly one modal here, a
-  hand-built one is refused by a gate, headings never carry raw classes, and a size never shrinks as
-  the screen grows. Each rule replaced a real mess, not a preference.
+  The UI primitives — shadcn/ui with one owner per kind of thing, every colour a TOKEN, gates that refuse hand-rolled copies. Load it
+  before writing a heading, a modal, a side panel, a button, an empty state or anything that "just needs a div", and when a gate
+  refuses your markup naming a primitive you have not met. One modal (AppDialog), headings without raw classes, no size that shrinks
+  as the screen grows.
 ---
 
 # use-primitives

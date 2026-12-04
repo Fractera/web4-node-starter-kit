@@ -1,6 +1,6 @@
 ---
 name: act-with-the-person
-description: "Work skill. A task runs with the person's hands and yours together — a connection, a sign-in, DNS records, a Telegram bot, a publication, a comment, a payment page, any step in a service where some acts are yours (the Claude in Chrome extension, the node's commands) and some only theirs (a password, a code, a sign-in, a final «publish» or «pay», a choice). Load it before the first step of such a task, the moment the work needs a key, a token or a password (offer its secure form FIRST — which form for which secret and why it is safe are here), and whenever you are about to ask the person to do something with their hands: their act is a card that opens its window — the panel and the Pult (npm run ask-person); only a checked success closes it, never a line in the chat."
+description: "Work skill. A task with the person's hands and yours together — a connection, a sign-in, DNS records, a bot, a publication, a payment page: some acts are yours (Chrome, the node's commands), some only theirs (a password, a code, a final «publish» or «pay»). Load it before the first step, the moment a key or a password is needed (offer its secure form FIRST), and before asking the person to act or to decide: a card (npm run ask-person; --answer for a question), closed only by a checked success."
 ---
 
 # Act with the person — your hands and theirs, one task

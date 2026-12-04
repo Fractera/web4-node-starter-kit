@@ -1,14 +1,10 @@
 ---
 name: use-static-pages
 description: >
-  Build or change a STATIC PUBLIC page — a blog post, a footer page, the home page, any page whose
-  content somebody authored and every visitor sees the same. Use when the owner says "add an article",
-  "write a page about X", "add a section to that page", "translate this post", or when you are about
-  to create any folder under app/[lang]/(publicLayer). This is the FIRST of the three page models:
-  a folder per item, prerendered, indexed. Data that grows without limit is the second model
-  (use-dynamic-pages) and a user's own screen is the third — do not carry these rules there.
-  Read this before writing the first file, because the two defects this area produces are invisible
-  until late: a page nobody can find, and a page that ships one project's identity into another's.
+  Build or change a STATIC PUBLIC page — a blog post, a footer page, the home page, any authored page every visitor sees the same. Use
+  when the owner says "add an article", "write a page about X", "add a section to that page", "translate this post", or before
+  creating any folder under app/[lang]/(publicLayer). The first of three page models: a folder per item, prerendered, indexed; growing
+  data is use-dynamic-pages.
 ---
 
 # use-static-pages

@@ -1,14 +1,9 @@
 ---
 name: use-page-tree
 description: >
-  How a page is added in a Fractera WEB4 ITEM — as a FOLDER OF DATA read by one route template, never as a
-  new `page.tsx`. Load it before creating anything under `app/`, when the owner asks for "a new page",
-  "a section", "an article", "a tab with N pages", "the same page in every language", and whenever a
-  build is slow and you are about to look for the cause. The thing you cannot guess: every route file is
-  compiled and type-checked on its own with everything it imports, so a site built as one `page.tsx`
-  per page gets slower with every page and ends at many minutes per build — measured here as 1252 s for
-  300 page files against 98 s for the same 300 pages through one template. The build succeeds either
-  way; nothing warns you until the owner waits an hour.
+  How a page is added in a Fractera WEB4 ITEM — as a FOLDER OF DATA read by one route template, never as a new `page.tsx` (a page.tsx
+  per page made 300 pages build in 1252 s instead of 98 s). Load it before creating anything under `app/`, when the owner asks for "a
+  new page", "a section", "an article", "a tab with N pages", "the same page in every language", or when a build is slow.
 ---
 
 # use-page-tree

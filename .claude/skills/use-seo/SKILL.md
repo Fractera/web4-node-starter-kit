@@ -1,14 +1,10 @@
 ---
 name: use-seo
 description: >
-  The SEARCH surface of a public page — the part a visitor never sees and a search engine judges the
-  site by. Load it whenever you create a public route, change an address, touch metadata, add a
-  section to the sitemap, or the owner says "the page is not in Google", "the wrong text shows up in
-  the preview", "the picture is missing when I paste the link", "add hreflang", "set up robots".
-  Every rule here was bought with a defect that looked like nothing: the page opens, the build is
-  green, the gate passes — and whole languages are missing from results, or the page exists for
-  nobody because no sitemap names it. Read it BEFORE the first file: a canonical address chosen
-  wrong is not a cosmetic mistake, it is the page asking not to be indexed.
+  The SEARCH surface of a public page — what a search engine judges the site by. Load it whenever you create a public route, change an
+  address, touch metadata or the sitemap, or the owner says "the page is not in Google", "the wrong text in the preview", "the picture
+  is missing when I paste the link", "add hreflang", "set up robots". Read it BEFORE the first file: a wrong canonical asks the page
+  not to be indexed.
 ---
 
 # use-seo
