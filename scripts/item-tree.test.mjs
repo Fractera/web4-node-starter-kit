@@ -71,11 +71,14 @@ await t('other native elements have no «Рабочий процесс»: config
   assert.ok(!opens(tree, 'workflow', CTX.stripe))
 })
 
-await t('a custom element keeps its working process as it was: terminal and Процесс, never providers or backup', () => {
-  for (const p of ['workflow', 'workflow/terminal', 'workflow/process', 'workflow/process/subscriptions', 'workflow/process/cron']) {
+// 910-2 (Roma 3478, 3484): one agent session per element — the working process keeps its data screens (the Mini App, Процесс), and its
+// second terminal is gone (`workflow/terminal` moved to the element's one `terminal`).
+await t('a custom element keeps its working process: the Mini App and Процесс, never a second terminal, providers or backup', () => {
+  for (const p of ['workflow', 'workflow/process', 'workflow/process/subscriptions', 'workflow/process/cron']) {
     assert.ok(opens(tree, p, CTX.custom), `custom does not open ${p}`)
   }
-  for (const p of ['workflow/providers', 'workflow/backup']) assert.ok(!opens(tree, p, CTX.custom), `custom opens ${p}`)
+  for (const p of ['workflow/terminal', 'workflow/providers', 'workflow/backup']) assert.ok(!opens(tree, p, CTX.custom), `custom opens ${p}`)
+  assert.equal(tree.movedPage(['workflow', 'terminal']), 'terminal', 'the old address of the second terminal leads to the one terminal')
 })
 
 await t('negative control: the same tree without `orAuth` on «Рабочий процесс» hides the providers from auth', async () => {

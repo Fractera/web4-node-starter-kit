@@ -28,8 +28,9 @@ t('only the named fields of the domain pass — a secret beside them never does 
   assert.deepEqual(Object.keys(JSON.parse(d)).sort(), ['architectHostname', 'authHostname', 'authRouted', 'hostname', 'zone'])
   assert.deepEqual(read(join(win.windowDir(r), 'runtime.json')), { port: 24680, hostname: 'localhost' })
   if (process.platform === 'win32') return // 873-1: no such modes there, and the window is read across the wall, which is Linux only
-  for (const f of ['domain.json', 'runtime.json']) assert.equal(statSync(join(win.windowDir(r), f)).mode & 0o777, 0o644)
-  assert.equal(statSync(win.windowDir(r)).mode & 0o777, 0o755)
+  // CI three-os, windows-latest (✗ 2026-12-04, run 47306114361): Windows keeps no POSIX mode bits — checked on POSIX only.
+  if (process.platform !== 'win32') for (const f of ['domain.json', 'runtime.json']) assert.equal(statSync(join(win.windowDir(r), f)).mode & 0o777, 0o644)
+  if (process.platform !== 'win32') assert.equal(statSync(win.windowDir(r)).mode & 0o777, 0o755)
 })
 
 t('no domain → {} and the core not started → its fixed port: both files always exist (the walls refuse a missing one)', () => {

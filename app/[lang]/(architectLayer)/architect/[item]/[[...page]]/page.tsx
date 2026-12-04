@@ -143,8 +143,7 @@ const PASSPORT_TASK: Record<'en' | 'ru', string> = {
 const AGENT_PAGES: Record<string, AgentKitPage | undefined> = {
   // 797: подписка, терминал и бот — наверху дерева, одна страница бота.
   'subscription': 'claude-code', 'terminal': 'terminal', 'telegram': 'telegram',
-  // 552-4б: сессия рабочего процесса — свой терминал в «Рабочем процессе».
-  'workflow/terminal': 'terminal-work',
+  // 910-2: терминала рабочего процесса больше нет — у элемента одна сессия (адрес `workflow/terminal` ведёт в `terminal`).
 }
 
 // 552-6 (владелец 2026-10-20: «поднимем четыре телеграмма … такой же подключение телеграмма но подставим эти названия»): ещё три бота

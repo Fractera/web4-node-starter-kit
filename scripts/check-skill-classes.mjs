@@ -119,7 +119,8 @@ for (const [tpl, folder] of Object.entries(WORKSHOPS)) {
 }
 if (inTemplates.size) {
   for (const [name, e] of Object.entries(reg.core)) if (e.class === 'shared' && e.element && !inTemplates.has(e.element)) bad.push(`${name}: shared with «${e.element}», which no template has`)
-  for (const name of Object.keys(reg.element)) if (!inTemplates.has(name)) (strict ? bad : debts).push(`${name}: in skill-classes.json (element), but no template has it`)
+  // a `cut` entry no template has any more is done — it stays as the record of the cut
+  for (const [name, e] of Object.entries(reg.element)) if (!inTemplates.has(name) && e.class !== 'cut') (strict ? bad : debts).push(`${name}: in skill-classes.json (element), but no template has it`)
 }
 
 // 4. The main agent's listing under Claude Code's budget.

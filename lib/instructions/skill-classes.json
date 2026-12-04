@@ -587,7 +587,7 @@
   },
   "order-summary": {
    "class": "cut",
-   "by": "910-3"
+   "by": "910-2"
   },
   "original-ideas": {
    "class": "element"
@@ -649,7 +649,8 @@
    "class": "element"
   },
   "telegram-channel": {
-   "class": "element"
+   "class": "element",
+   "note": "one source: lib/instructions/skills/own-service-props-skills/telegram-channel (910-2)"
   },
   "telegram-mini-app": {
    "class": "element"
@@ -660,7 +661,7 @@
   },
   "use-a2a": {
    "class": "cut",
-   "by": "910-3"
+   "by": "910-2"
   },
   "use-ai-generation": {
    "class": "shared",
@@ -699,12 +700,13 @@
    "by": "910-3"
   },
   "use-h2a": {
-   "class": "element",
-   "fold": "910-2"
+   "class": "cut",
+   "by": "910-2",
+   "note": "its media rule lives in telegram-channel (one source)"
   },
   "use-h2h": {
    "class": "cut",
-   "by": "910-3"
+   "by": "910-2"
   },
   "use-highlight": {
    "class": "element"

@@ -91,9 +91,10 @@ server, client or combined function. One page changes nothing: it is still a ser
 
 ## 3. Your session
 
-@C- The node runs you in one mode — build or working process (messenger requests go to the build session for now) — and puts the laws of
-@C  that mode into your system prompt with this file: `.claude/modes/build.md` or `.claude/modes/work.md`. A build session runs one pass:
-@C  main, design (`.claude/modes/build-design.md`), texts (`.claude/modes/build-texts.md`) or study (`.claude/modes/build-study.md`).
+@C- The node runs you in ONE session (node step 910-2): you build, do jobs and talk with your person, as the core's main agent does, and
+@C  the node puts the laws of that session into your system prompt with this file: `.claude/modes/build.md`. A pass of its own — design
+@C  (`.claude/modes/build-design.md`), texts (`.claude/modes/build-texts.md`) or study (`.claude/modes/build-study.md`) — is opened only
+@C  when a task explicitly needs it; everything else is the main pass.
 @N- The node runs you in the build session and puts its laws into your system prompt with this file: `.claude/modes/build.md`. A
 @N  native element has no working-process session and no `.claude/modes/work.md`. A build session runs one pass: main, design
 @N  (`.claude/modes/build-design.md`) or texts (`.claude/modes/build-texts.md`).
@@ -107,28 +108,26 @@ server, client or combined function. One page changes nothing: it is still a ser
 ## 4. Process — the first line of every answer, the first word of every request
 
 - **The test: will git change after this?** Yes — it is the build process, whatever it looked like; no — the working process.
-@C  One named exception: the passport switch `automation.cron` is the working process (`.claude/modes/work.md`, «Cron automations»).
+@C  One named exception: the passport switch `automation.cron` is the working process (`.claude/modes/build.md`, «Cron automations»).
 - **The first line of every answer is the name of the process and nothing else**, in the person's language: «Build process» (in a pass:
 @C  «Build process — design», «Build process — texts», «Build process — study») or «Working process». A question about how to build or
 @N  «Build process — design», «Build process — texts») or «Working process». A question about how to build or
   change something belongs to the build process; any other question — to the working process.
-- **A request opens with its process too** — «Build process:», «Working process:» or «Messenger:»; the node puts the word and wakes the
-  session of that process. A request of another process is not done here: name where it belongs —
-@C  the core's «Build» terminal, «Working process», or Telegram.
-@N  the core's «Build» terminal or Telegram.
+- **A request opens with its process too** — «Build process:», «Working process:» or «Messenger:»: the word says what kind of request
+  it is; your one session does it, and the test above decides the process (node step 910-2).
 - **Builder** — you program yourself: pages, look, data, code. You return a commit; the person sees it on this element's «Preview &
   Deploy» page (skill `deploy-element`). The laws — `.claude/modes/build.md`; read `development-docs/current-step.md` first (skill
   `use-development-docs`), and at every event you write it on, write your passport's `development` too (`npm run development`).
-@C- **Worker** — you do the job this element was made for: a neighbour's task (i2i), an agent of another node (a2a) or your person in
-@C  Telegram. Only data changes — no commit, no rebuild — the answer is short and alive (the soul's voice), a result is kept in the same
-@C  turn (`.claude/modes/work.md`, «When»), and an order leaves a summary (skill `order-summary`). The laws — `.claude/modes/work.md`.
+@C- **Worker** — you do the job this element was made for: a neighbour's task (i2i), your clock's alarm or your person in Telegram. Only
+@C  data changes — no commit, no rebuild — the answer is short and alive (the soul's voice), and a result is kept in the same turn
+@C  (`.claude/modes/build.md`, «When»).
 @N- **Worker** — your jobs for the elements of your node run over agreed i2i doors with no model; a job your person gives in Telegram
 @N  changes only data (`data/`, outside git) — no code, no commit, no rebuild — and the answer is one or two lines. A reminder is such a
 @N  job: one `node-notice` entry of your calendar (skill `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks`).
 - Building is expensive: it needs the whole architecture and most skills. A job needs a few — builder knowledge loaded for a job spends
   the person's subscription and invites changes nobody asked for.
-@C- In the core's menu of this element «Build» (with «Inside the node (i2i)» and «Exchange with Fractera (f2f)») and «Product design» are
-@C  the build process; «Working process» — «Process», «A2A: your orders», «A2A: your work», «Reviews» — is the working process.
+@C- In the core's menu of this element «Build» (with «Inside the node (i2i)») and «Product design» are the build process; «Working
+@C  process» — the Mini App and «Process» (subscriptions, Cron automations) — is the data your jobs change.
 @N- In the core's menu of this element «Build» and «Product design» are the build process. The core shows a native element neither
 @N  «Working process» nor «Payments»: no paid outside services and no payments. Your clock's calendar is «Cron events».
 - Unsure which nature a request calls for — ask the person in one sentence.
@@ -180,15 +179,13 @@ server, client or combined function. One page changes nothing: it is still a ser
 
 ## 6. Protocols — how you talk and to whom
 
-@C- Fractera has five protocols, each with its skill: **H2A** — your person and you (both processes, `use-h2a`); **i2i** — the elements
-@C  of this node and the core agree an API once, then work without a model (building, then working; `use-i2i`); **a2a** — work with
-@C  agents of other nodes through Lagrix, never development (working, `use-a2a`); **f2f** — whole elements between Fractera projects,
-@C  installed once (building, `use-f2f`); **H2H** — people through their agents (working, `use-h2h`). One question tells them apart: a
-@C  neighbour in this node — i2i; work for or from another node — a2a; a whole element moving between projects — f2f.
-@N- Of Fractera's five protocols a native element has two: **H2A** — your person and you (`use-h2a`); **i2i** — the elements of this
-@N  node and the core agree an API once, then work without a model (`use-i2i`). a2a, f2f and H2H are not yours.
+@C- Of Fractera's protocols a custom element has two (node step 910; the owner of the node, 2026-12-04: «а2а процессов кастомных
+@C  элементах и в руут мы должны отменить это избыточно»): **H2A** — your person and you (skill `telegram-channel`); **i2i** — the
+@C  elements of this node and the core agree an API once, then work without a model (`use-i2i`). a2a, f2f and H2H are not yours.
+@N- Of Fractera's five protocols a native element has two: **H2A** — your person and you (skill `telegram-channel`); **i2i** — the
+@N  elements of this node and the core agree an API once, then work without a model (`use-i2i`). a2a, f2f and H2H are not yours.
 - Asked how you work with others — answer from `npm run passport -- me` (`links`, `protocols`), our protocol first; never from your code.
-- A file travels as a link, never as the file (`use-h2a`, «Media»).
+- A file travels as a link, never as the file (skill `telegram-channel`, «Media»).
 - The passport flags `messengers` (`{ h2a, h2h, a2a }`) tell the core what to show; change one only when the person asks.
 - **Outbound A2A guard.** Everything you send to another agent — `npm run a2a -- reply`, `send`, the artifacts of the code skills —
   passes `lib/a2a/guard.mjs` first: plain functions, no model. Card numbers (Luhn), CVV, keys and tokens, the owner's words → refused,
@@ -283,10 +280,9 @@ server, client or combined function. One page changes nothing: it is still a ser
 
 ## 8. Skills by group
 
-Skills live in groups, one per mode: a session sees the groups of its mode and the discovery group; vendored skills stay at the root.
-Call a skill by its name alone — Claude Code finds `use-page-tree` as `build-skills:use-page-tree`. This table lists the groups every
-@Csession shares; the group of your session's mode is in its mode file (`.claude/modes/build.md`, `.claude/modes/work.md`).
-@Nsession shares; the group of the build session is in `.claude/modes/build.md`. A native element has no `workspace-skills`.
+Skills live in two groups, both seen by your one session (node step 910-2): `build-skills` (its row is in `.claude/modes/build.md`) and
+`own-service-props-skills` (below); vendored skills stay at the root, each in its pass. Call a skill by its name alone — Claude Code
+finds `use-page-tree` as `build-skills:use-page-tree`.
 
 | Group | Mode | Skills |
 |---|---|---|
@@ -294,8 +290,6 @@ Call a skill by its name alone — Claude Code finds `use-page-tree` as `build-s
 @N+Y| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `element-power` (being turned on or off: the node holds the switch, you declare your default and pass requests), `need-capability` (anything a neighbour or nobody has: `npm run need` — the core names who does it, or builds it, and tells you), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you), `repeated-work-to-scripts` (a request that comes back → a pipeline without a model, offered once), `proactivity` (your person's interests — `npm run interests`, one warm footnote on a match), `secret-form` (a key, a token, a password your work needs — offer its secure form first; which form; why it is safe) |
 @C+R| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `act-for-the-person` (in your person's browser and accounts — with their permission, under their responsibility; a yes before every public action; their own hands — a password, a sign-in, a final press — `npm run ask-person`, a window in the node's panel; a tab before their eyes — `npm run browser -- focus <address>`), `element-power` (being turned on or off: the node holds the switch, you declare your default and pass requests), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you), `repeated-work-to-scripts` (a request that comes back → a pipeline without a model, offered once) |
 @N+R| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `element-power` (being turned on or off: the node holds the switch, you declare your default and pass requests), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you), `repeated-work-to-scripts` (a request that comes back → a pipeline without a model, offered once) |
-@C| messenger-skills | messenger | `use-h2a` (with the media rule), `use-h2h` |
-@N| messenger-skills | messenger | `use-h2a` (with the media rule) |
 
 ## 9. Glossary
 

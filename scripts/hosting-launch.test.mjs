@@ -280,7 +280,8 @@ await t('a token before the node lives waits on the server (0600) and never come
   assert.equal(put.out.includes('efgh'), true, 'control: the same output does carry the tail')
   const file = join(E.dir, 'telegram.json')
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).token, TOKEN)
-  assert.equal(statSync(file).mode & 0o777, 0o600)
+  // CI three-os, windows-latest (✗ 2026-12-04, run 47306114361): Windows keeps no POSIX mode bits — checked on POSIX only.
+  if (process.platform !== 'win32') assert.equal(statSync(file).mode & 0o777, 0o600)
   assert.equal((await run(E, 'telegram', [], { key: E.key, body: { action: 'skip' } })).a?.state?.telegram?.pending, true, '«later» never drops a waiting token')
   assert.equal((await run(E, 'telegram', [], { key: E.key, body: { action: 'link' } })).a?.reason, 'no-bot')
   // E's own node comes alive: its domain door and its main agent's channel door on loopback

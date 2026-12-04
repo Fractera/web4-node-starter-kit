@@ -92,6 +92,8 @@ export const MOVED_PAGES: Record<string, string> = {
   "workflow/a2a-work": "workflow",
   "workflow/a2a-work/capabilities": "workflow",
   "workflow/reviews": "workflow",
+  // 910-2 (Roma 3478, 3484): one agent session per element — the working-process terminal is the element's one terminal.
+  "workflow/terminal": "terminal",
   // 706-8: Web3-платёж закомментирован до запуска Lagrix — его адрес ведёт к платёжным элементам Web2.
   "settings/payments/web3": "settings/payments/web2",
   "web3-store": "build",
@@ -352,7 +354,6 @@ export const ITEM_TREE: TreePage[] = [
     pages: [
       // 552-4б: сессия агента рабочего процесса — задачи агентов других узлов; отдельная от «Строительства», закрывается сама.
       // 745: только у кастомного — у нативного своей сессии рабочих задач нет (551-1).
-      { slug: "terminal", custom: true, words: w("Terminal", "The agent session of the working process: tasks from agents of other nodes run here, and it closes itself when the work is done.", "Терминал", "Сессия агента рабочего процесса: здесь идут задачи агентов других узлов, и она закрывается сама, когда работа сделана.") },
       // 790 (владелец 2026-11-18, Telegram 748: «все что делаем и строим в Telegram отображается в рабочих процессах на левом меню»):
       // мини-приложение элемента — тот же рабочий процесс с телефона. Его меню (`tg/_data/menu.json` элемента) — дети этого пункта в
       // левом меню (`draft-menu.tsx`), экран — тот же `/<lang>/tg/<slug>` элемента в рамке телефона (`lib/web4-items/element-tg-menu.ts`).

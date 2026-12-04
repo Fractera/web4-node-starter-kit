@@ -23,7 +23,8 @@ await test('an element is free only after «Отложить»; it has no code u
   assert.equal(c.ok, true)
   assert.match(c.code, /^[A-Za-z0-9_-]{22}$/)
   assert.equal(inv.code(root, 'rediska').code, c.code, 'the same live code until a new one is asked')
-  assert.equal(statSync(inv.file(root)).mode & 0o777, 0o600)
+  // CI three-os, windows-latest (✗ 2026-12-04, run 47306114361): Windows keeps no POSIX mode bits — checked on POSIX only.
+  if (process.platform !== 'win32') assert.equal(statSync(inv.file(root)).mode & 0o777, 0o600)
   rmSync(root, { recursive: true, force: true })
 })
 

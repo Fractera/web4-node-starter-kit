@@ -31,7 +31,8 @@ function soulAhead(dir) {
     rmSync(out, { recursive: true, force: true })
   }
 }
-const MODES = ['build', 'work', 'messenger']
+// 910-2 (Roma 3478, 3484): one session per element — a work or messenger request goes into it (lib/agent-kit/modes.cjs, sessionMode).
+const MODES = ['build']
 const problems = []
 const dirs = (p) => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [])
 
@@ -71,8 +72,9 @@ for (const { name, dir } of elements) {
   // 552-5: законы режима доходят до своей сессии и только до неё — тот же вызов, что у моста, во временную папку.
   if (modes.modeFile(dir, 'build') || modes.modeFile(dir, 'work')) {
     const out = mkdtempSync(join(tmpdir(), 'check-modes-'))
-    const pairs = [['build', '## Steps', '## Cron automations'], ['work', '## Cron automations', '## Steps']]
-    for (const [mode, own, foreign] of native ? pairs.slice(0, 1) : pairs) {
+    // 910-2: the one session's laws carry «## Steps» and, on the new template, «## Cron automations» too (work.md folded into build.md).
+    const pairs = [['build', '## Steps', null]]
+    for (const [mode, own, foreign] of pairs) {
       // 591: файл подсказки теперь есть и без файла режима (в нём душа) — нет ли законов режима, спрашивается у самого файла режима.
       if (!modes.modeFile(dir, mode)) { problems.push(`${name} ${mode}: нет файла .claude/modes/${mode}.md — законы режима не дойдут`); continue }
       const args = modes.promptArgs(dir, mode, out, `${name}-${mode}`)
@@ -81,7 +83,7 @@ for (const { name, dir } of elements) {
       const head = [modes.soulText(), modes.sessionNote(mode)].filter(Boolean).join('\n\n')
       if (!text.startsWith(head)) problems.push(`${name} ${mode}: подсказка не начинается с души узла и фразы сессии`)
       if (!text.includes(own)) problems.push(`${name} ${mode}: в подсказке нет «${own}»`)
-      if (text.includes(foreign)) problems.push(`${name} ${mode}: в подсказке чужой раздел «${foreign}»`)
+      if (foreign && text.includes(foreign)) problems.push(`${name} ${mode}: в подсказке чужой раздел «${foreign}»`)
       // 597-1: the node's hard commands reach a session with a person and never a working-process session (it has no person).
       const commandsIn = text.includes(COMMANDS_HEAD)
       if (mode === 'build' && !commandsIn) problems.push(`${name} build: в подсказке нет команд узла (lib/agent-kit/commands.json)`)
