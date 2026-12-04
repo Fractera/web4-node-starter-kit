@@ -247,3 +247,11 @@ My 3631: realistic — an inline button `web_app` opens the Mini App at an HTTPS
 and the bot» (core.telegram.org/bots/api, InlineKeyboardButton, read 2026-12-04); buttons by a phrase → 912-4, «overdue / today /
 tomorrow» → 912-5; «＋ Добавить» on every level — my decision (uniform with his 826), his word can remove it.
 
+## Roma 3633 (18:05) — «С тобой полностью согласен всё запускаю в работу» (the «＋» decision and the plan)
+
+## Roma 3635 (18:23) — every level loads lazily, ten at a time
+«Хотел бы тебе сразу предложить и напомнить что скорее всего записи будет очень много поэтому каждая вкладка с файлами должна иметь
+серверную пагинацию или так как мы используем мобильную версию скорее всего еда ленивая загрузка например по 10 записей?»
+My 3636: yes — the server sorts and gives a page of ten, the next ten come when the list's end is reached; the three numbers still count
+the whole level.
+
