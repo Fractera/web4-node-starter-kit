@@ -8,44 +8,42 @@ history of this file is git (`git log -p -- development-docs/development-steps/c
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
 **Active:** step **912** «the projects tree goes deep as chats, mirrored into the graph, threads on the clock» — APPROVED (Roma 3602,
-re-planned by 3614/3624 and approved again by 3630 «Да это именно то что я ожидаю увидеть»). Plan `new-steps/912/912-main.md` +
-`912-1.md … 912-7.md`; intake with every word of Roma 3565–3635 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE**
-(workshop `89b2161`, `0ed5ac6`, `2ee2f4b`, `47175b9`; native `c1893c1`, root `9108e93`; core `1b36a149`; summary `completed-steps/912-2.md`).
-Next: **912-3 ∥ 912-4**, then 912-5 → 912-7 → 912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the
-instruction) → 910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912) come AFTER 912.
-**Roma's order 3587:** deep memory (done) → routes × graph (912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6).
-Workshops LOCAL until 910-8 — heads: custom `47175b9`, native `c1893c1`, root `9108e93`. **910-9** (root lags custom) — Roma's choice
-after the release. Waiting a release (his explicit build yes, law 3319): 907, 908, 911 and 910's core part.
+re-planned by 3614/3624 and approved again by 3630). Plan `new-steps/912/912-main.md` + `912-1.md … 912-7.md`; intake with every word
+of Roma 3565–3661 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE** (summary `completed-steps/912-2.md`), **912-3
+DONE** (workshop `f416d95`, `acdd2c6`; the core's «912-3 DONE» commit; summary `completed-steps/912-3.md`; Roma 3660 «Мне кажется это
+выглядит потрясающе»). Next: **912-4** (a vague phrase finds its thread + `web_app` buttons into the Mini App), then 912-5 → 912-7 →
+912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) → 910-7 → 910-8 (the proof on a
+fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory (done) → routes × graph
+(912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads: custom `acdd2c6`, native
+`c1893c1`, root `9108e93`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law
+3319): 907, 908, 911 and 910's core part (912-3's core part — the tools, the hook, eyes — needs no core build: scripts and tools ride the
+release; the hook is read at every prompt).
 
-## Letter to my next session (2026-12-04 ~18:55 Canary, window ≈ 70 % — reset at the boundary 912-2 → 912-3)
+## Letter to my next session (2026-12-04 ~19:25 Canary — written at 912-3's close)
 
-**Where I stand:** 912-2 DONE and committed everywhere (above); its live screenshots sent to Roma with this turn's summary. Nothing half
-done; the workshop tree clean after `47175b9`; the core has only the node's own state uncommitted (APP-CONFIG, the registry — never mine).
-**Roma's design (his words verbatim in the intake, 3614 → 3635):** below an item a tree of ANY depth — folders by name, files (chats)
-with a date; ONE screen per level: three numbers (records · with tasks · tasks today) with spinners while the island loads, sorts
-«Новые · Активные · Срочные» (rules provisional, «обсудим позже»), ten rows a page; only a FILE has «Перейти в чат» and «Артефакты»; a
-file page is a timeline, a React Flow or an artifact; every step has a status (planned · in progress · done) and folds open into
-task · got · result — proactivity shows there; artifacts are tools (the kit: Markdown with pictures). «＋ Добавить» on every level —
-my decision, he agreed (3633). The chat answers with web_app buttons into the Mini App (3630 → 912-4, «overdue yesterday» → 912-5).
-**Next action — 912-3** (`new-steps/912/912-3.md`): the file's timeline as the core's tool `thread-timeline` (`_tools/`, scope any, its
-card first) with `flow-view` (React Flow `@xyflow/react`, lazy, only for a branch deeper than one level) as its part; statuses with
-icons (clock · arc in the accent · check) and a fold-open button per step showing task · got · result — the approved look is the
-mockup `logs/912-mockup/m2-4b-file.png` (3626; his 3630 yes); the template takes it with `npm run tool:take` and `TgFile` draws it;
-«Перейти в чат» carries the file's brief (`tg/api/context` + the core's `came-from.cjs` → `npm run projects -- brief <id>`, ≤ 600 chars;
-the core hook is core code — its build only after his explicit yes). Load interface-design, use-primitives, use-shadcn before the first
-.tsx. 912-4 may go in parallel (the hook line + buttons by a phrase).
-**Clues:** the screens' live proof = the workshop's dev server: seed with `APP_DB_PATH=<scratch>/dev.db node scripts/projects.mjs …`,
-start `APP_DB_PATH=… REMOTE_DATA_URL= GRAPH_URL= npx next dev -p 8913 -H 127.0.0.1` from the workshop and WAIT for «Ready» before curl
-(a no-wait loop races it); `next dev` bypasses sign-in for everyone — a guest's refusal is proven only on a production element (910-8);
-add test entries to the workshop's `data/cron.json` (git-ignored) and restore it. Shoot with `npm run eyes -- <url> --width 390
---height 844 --dark --top [--full] [--no-js = the loading state] [--click "Добавить"]`. Mockups: `logs/912-mockup/build2.py` (the live
-element dqtfc's real markup + CSS served on 127.0.0.1:8912). The graph probe: `node logs/912-2-graph-probe.mjs <scratch> <new space>`
-(a NEW space each run — old marks crowd top_k). A new door: a line in `scripts/check-routes.mjs` ALLOWED + `private` in
-`OWN-SERVICE-PROPS/A2A-CARD.json`; before the prebuild `npm run widgets:ids` and `npm run build:parts-map`; the prebuild only after
-`git add -A .`. zsh: no word-splitting of `$P` (use a function), `${PIPESTATUS}` is bash — read RC without a pipe.
-**LESSONS (keep):** a question to him is a CARD; the stores' cards before any design of storage or search; his decision moves (3577 tabs
-→ 3614 depth) — follow the LAST and say it back hop by hop; a mockup is the live markup, never a drawing «по мотивам»; numbers with WHAT
-they measure; workshop commits need the co-author line; never chain a commit after a piped guard.
+**Where I stand:** 912-3 DONE everywhere (above); nothing half done; the workshop tree clean after `acdd2c6`; the core has only the
+node's own state uncommitted (APP-CONFIG, the registry — never mine). Roma is in Telegram, warm («потрясающе», 3660).
+**What 912-3 taught (his shape, verbatim in the intake):** «Перейти в чат» lives at the bottom of EVERY opened step, none on top (3650);
+a step is a FORK POINT — the talk from a step is that step's branch, `--parent`, each waiting sub-task on its own clock (3570 → 3651:
+«Какая в этом задача?» — I had built the button, not its purpose); one step open at a time (3655); a deep fork = one gray card
+«Схема ветки», the diagram over the whole screen (3656, laid left to right so a phone holds it). 3661 → 912-7: the artifact skills must
+pass his test «an artifact with highlighted JavaScript and comments» — take the core's `code-view`, say «this step needs a build».
+**Next action — 912-4** (`new-steps/912/912-4.md`, with Roma 3630's buttons): the per-message hook line `⟦threads: …⟧` from the
+element's local `find` (≤ 0.2 s, never the graph's 3.5 s before every message), the one-question rule, and the agent's answer with
+inline `web_app` buttons into the Mini App (one clearly → one; close → two; «Available only in private chats», Bot API). Plan check →
+interface skills → code. Proof as named there.
+**Clues:** the screens' live proof = the workshop's dev server (`APP_DB_PATH=<scratch>/dev.db SERVICE_DATA_DIR=<scratch>/svc
+REMOTE_DATA_URL= GRAPH_URL= npx next dev -p 8913 -H 127.0.0.1`, wait with `curl --retry 60 --retry-delay 2 --retry-connrefused`); seed by
+the tree's own functions (`logs`-free: a seed script in the scratchpad importing `lib/projects/threads.mjs`); calendar test entries into
+the workshop's `data/cron.json` — back it up and restore, stop the server before they fire. Shoot the Mini App with `npm run eyes -- <url>
+--width 390 --height 844 --dark --top --full --telegram [--click '<css>']`. A tool's body is pinned by its version in the map: before
+the first commit, iterate by restoring `lib/parts/PARTS.json` from HEAD and rebuilding; take into the workshop by the core's
+`planTake/doTake` (node -e, source = the core). A live agent probe: `claude -p --model sonnet --strict-mcp-config
+--no-session-persistence --setting-sources project,local --allowedTools "Bash(npm run projects:*)" …` in the workshop with the scratch
+`APP_DB_PATH` (≈ $0.33). zsh: no `${PIPESTATUS}`; read RC without a pipe; the core's prebuild ≈ 2 min.
+**LESSONS (keep):** say back what a thing is FOR in his pattern before building it (3651); a surface only Telegram shows is shot with
+`--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they measure; workshop commits need the co-author
+line; never chain a commit after a piped guard.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 

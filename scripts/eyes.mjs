@@ -19,6 +19,8 @@
 // скриншотом: ✗ измерено 2026-11-04 — страницы пульта сами прокручиваются к содержимому, и полосы над шапкой уходят за край) ·
 // --no-js (722-6, владелец 2026-11-11: «все должно работать с выключенным JavaScript вот меню это именно то что нужно тестировать»):
 // страница без JavaScript — видно то, что получает человек и поисковик без скриптов; клики по островкам в этом режиме ничего не делают.
+// --telegram (912-3, Roma, Telegram 3650: «на твоих рисунках исчезла кнопка в чат»): the page believes it runs inside Telegram's WebView
+// (`window.TelegramWebviewProxy`, whose events go nowhere) — a Mini App shows what only Telegram shows, its «Перейти в чат» first.
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,7 +32,7 @@ const many = (name) => args.flatMap((a, i) => (a === `--${name}` && args[i + 1] 
 const one = (name, fallback) => many(name)[0] ?? fallback
 
 if (!url) {
-  console.log('Использование: npm run eyes -- <адрес> [--click "<текст или css>"] [--measure "<css>"] [--width 1440] [--height 900] [--dark] [--full] [--no-js]')
+  console.log('Использование: npm run eyes -- <адрес> [--click "<текст или css>"] [--measure "<css>"] [--width 1440] [--height 900] [--dark] [--full] [--no-js] [--telegram]')
   process.exit(2)
 }
 
@@ -65,6 +67,7 @@ const context = await browser.newContext({ viewport: { width, height }, colorSch
 // cookie выбора `fractera-theme` (тот же, что пишет переключатель, `shared-prefs.ts`) в ту тему, что названа в строке ===EYES===.
 // 788 (2026-11-18): a bench page from a file (`file://`, e.g. `npm run tg-app:preview`) has no origin for a cookie — its theme is the scheme.
 if (/^https?:/i.test(url)) await context.addCookies([{ name: 'fractera-theme', value: dark ? 'dark' : 'light', url: new URL(url).origin }])
+if (args.includes('--telegram')) await context.addInitScript(() => { window.TelegramWebviewProxy = { postEvent() {} } })
 const page = await context.newPage()
 const problems = []
 page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text().slice(0, 200)}`) })

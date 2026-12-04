@@ -22,7 +22,7 @@ and a shift too big; one screenshot would have shown both.
 ## 2. The tool
 
 ```
-npm run eyes -- <address> [--click "<text or css>"]… [--measure "<css>"]… [--top] [--width 390] [--dark] [--full] [--out <file.png>]
+npm run eyes -- <address> [--click "<text or css>"]… [--measure "<css>"]… [--top] [--width 390] [--dark] [--full] [--out <file.png>] [--telegram]
 ```
 
 It prints the browser, the answer and the title, the screenshot path (`logs/eyes/<time>.png`), every console and page error, and for each
@@ -48,6 +48,8 @@ It prints the browser, the answer and the title, the screenshot path (`logs/eyes
 ## 4. Reading a page like a person
 
 - Both themes (`--dark`) and a narrow window (`--width 390`) for anything a visitor sees.
+- An element's Telegram Mini App — `--telegram`: the page believes it runs inside Telegram's WebView and draws what only Telegram shows
+  («Перейти в чат»); without it the shot lacks the very button the person asked for (912-3, Roma 3650).
 - Open what the person opens: `--click "Личный кабинет"` before measuring a drawer; measure the title AND the close button.
 - Count elements rather than words: «privacy» also lives in structured data and class names.
 - Scripts off for public pages is a wire check: `curl` the served markup (`use-aio`).

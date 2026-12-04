@@ -255,3 +255,41 @@ tomorrow» → 912-5; «＋ Добавить» on every level — my decision (u
 My 3636: yes — the server sorts and gives a page of ten, the next ten come when the list's end is reached; the three numbers still count
 the whole level.
 
+
+## Roma 3650 (2026-12-04 19:04) — 912-3: the chat button inside every step, none on top
+«Вот ты мне щас показываешь ленту хронологии, как ты понимаешь что предполагается при том что я открываю каждую вкладку хронологии увидеть
+внизу кнопку в чат как я тебе говорил я проваливаюсь в чат с предварительно установленным сообщением которое позволяет сразу же понять где
+я находился и мой следующий вопрос как раз будет решать в контексте предисловие. Но сейчас твоих рисункахисчезла кнопка в чат. И да
+действительно раньше эту кнопку была не на своем месте и ты молодец что оставил только кнопку артефакта но кнопка в чат все же должна
+существовать у каждого шага»
+Done: «Перейти в чат» at the bottom of every opened step (branch steps too), the top one removed; `npm run eyes -- … --telegram` shoots
+what only Telegram shows.
+
+## Roma 3651 (19:05) — «Какая в этом задача?»
+«Ты вообще понял о чем я говорю? Какая в этом задача? Почему я решил что именно в каждом шаге должна быть такая вкладка?»
+My 3654 (from his 3570): a step is a FORK POINT — his words after a press on a step continue THAT step: what the talk creates is its
+branch (company A by mail, company B in Telegram), each sub-task on its own clock, the answers back into the branch; the preset message
+is the history up to that point. Built: the core's hook tells the agent `event <thread> … --parent <step>`; the element skill 3b-2 too.
+
+## Roma 3655 (19:08) — one opened step at a time
+«Почти всё верно только давай добавим правило: если одна вкладка шага открыта то другая вкладка шага закрывается в остальном все
+замечательно в работу мы уже скоро заканчиваем?»
+
+## Roma 3656 (19:09) — the fork: a big gray card, the diagram over the whole area
+«И ещё ты показал открытую вкладку React Flow на развилке. Я представлял себе это немножко по-другому твой интерфейс перегружен. Мне
+кажется тебе надо показать большую серую карточку с логотипом что-то бла-бла-бла много веток чат. А уже при нажатии и вместо того чтобы в
+этом маленьком квадрате открывать React Flow ты откроешь его на всю область предназначенная для этого тела»
+Done: at a fork deeper than one level — one gray card «Схема ветки · N веток · M шагов ›» instead of nested rows; its press opens the
+diagram in a full-screen panel (Sheet, bottom, 100dvh), the tree laid left to right so a phone holds it whole.
+
+## Roma 3660 (19:15) — the screens of 912-3 approved
+«Мне кажется это выглядит потрясающе» — on the timeline with one opened step, «Перейти в чат» inside it, the gray card «Схема ветки» and
+the full-screen diagram laid left to right (3657–3659).
+
+## Roma 3661 (19:20) — for 912-7: the skills that teach an element to make artifacts as tools
+«Навыки которые научат элемент создавать такие инструменты как артефакты, они должны быть описаны верно то есть в одном из тестах я могу
+тебе сказать где нужен артефакт который будет показывать например подсветку кода например Java скрипт с комментариями. Должен понимаешь ты
+будешь делать окей ты тоже должен существовать и понятно что надо объяснить пользователю что этот шаг потребует сборке»
+Routed to 912-7 (queued, not interrupting): a test case — «an artifact showing JavaScript with comments, highlighted»; the element must
+know a new artifact kind is a TOOL it takes or makes, and tell the person that this step needs a build. Fact for it: the core already
+has the tool `code-view` (shiki, scope any) — a code artifact takes it, never builds a second highlighter.
