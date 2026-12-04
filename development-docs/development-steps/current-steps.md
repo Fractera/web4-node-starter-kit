@@ -14,6 +14,13 @@ dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 
 
 ## Letter to my next session (2026-12-04 ~00:47, written at a 58 % window)
 
+**908 (Roma 3440, intake+plan `new-steps/908-a-defect-report-that-can-be-fixed.md`) — «до нового выпуска»:** 908-1..3 DONE e78578b1
+(two layers, sections by Mozilla's guidelines + his list, no 1200 cut, the gate, door 256 KB, 413 waits, window/bot lead with the human
+line, `creator -- template|fixed`); creator-channel.test green (6 new cases with negatives). 908-4: the desk k9u76 got its task at ~02:20
+(stages, 4 buttons, card ≤ 600 px with inner scroll, door POST /api/appeal-stage) — check `npm run state -- k9u76` and never go quiet.
+Then: one core build for 907 + 908 after his explicit yes (asked in 3439, he answered with 908 instead — ask again when the desk
+reports), release 1.3.20, fractera.ai updates FIRST (its mailbox door must take 256 KB).
+
 **Where I stand.** Released 2026-12-03: 1.3.16–1.3.19. **1.3.19** (6f52d5a2) = the fix of 1.3.18's server failure (natives carry
 secret-form/proactivity/use-marketplace: auth v2.4.52 … market v0.1.10; the return restores every env file; a rollout stops on a loose
 file; templates name only their own skills) + «Взять себе»/«Поделиться» + the own app's invitation (e-mail+password on its page) + the
