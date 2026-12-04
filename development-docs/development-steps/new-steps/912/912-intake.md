@@ -128,6 +128,39 @@ links. Not the file system even for static pages (grep finds a word, not a meani
 in the list is a thread in the DB, NOT a separate Claude session (one agent; a switch costs one short brief, not a fresh start). Asked:
 below Instagram a flat list of chats, «account» and «Reels / feed» are filter tabs, not levels — the address `…/instagram/<cuid>`?
 
+## Roma 3579 (16:05) — the graph is not optional; the mirror is the main task
+«Да почему ты опять хочешь проигнорировать существование проекте граф? Развитие не является самым прямым значением? Поиск по хуку это
+поиск по прямому совпадению. Ты же знаешь прекрасно что если человек пере формулирует это другими словами нужен семантический поиск я
+тебе уже третий или четвёртый раз говорю я не понимаю причину твоего отказ возможно она осмысленные и правильно возможно ты просто не
+понимаешь процедуру как информации из дерева файлов в маршрутах дублируются в граф и в этом наверно основная задача? Так это просто
+промежуточная задача промежуточные инструмент который должен ловить изменения в маршруте создавать из него сжатое описание и обновлять
+граф?»
+My 3581: he is right — I kept the graph in a corner as «links only», while its card says it finds BY MEANING (vectors from the
+`embeddings` element) and returns the neighbours; yes, the main task is the mirror tool (catch every change: the static part at build
+with `tg:projects`, the dynamic part through one DB function; compress by functions + one sentence of the agent; update the graph; a daily
+sweep against the DB; the thread search asks the graph). Measured from the graph's card: every call is a separate process, ~2 s → the
+mirror writes through a background queue, the hook does not search when the person came from a chat.
+
+## Roma 3580 (16:06) — the deep memory already is the answer
+«Конечно в итоге у нас же есть уже готовые решения глубинная память насколько я понимаю достаточно просто сказать запомни а потом
+сказать вспомни то что запомни мне кажется одно это уже найдёт решение. В конечном итоге я именно для этого создавал глубину память»
+My 3582: right — force 4 (what exists is reused); the memory's card: remember is parsed once by Claude into facts laid into the table,
+the vectors and its own graph space; recall climbs table → graph → vectors → at most one model call, with the date and the source; the
+element already has `npm run memory -- remember … --project <group>/<item>`. So 912's semantic layer IS the deep memory; ours is small:
+the places (the chat list under an item with filters, in the element's DB), the discipline (every meaningful step remembered with its
+full path `--project social/instagram/<cuid>`), the hook (no came-from tag → recall → candidate threads), the artifact timeline from the
+thread's events. Limits said: every remember costs a Claude parse (decisions and results, not clicks; the structure by functions — 3571);
+the deep memory is off by default (the per-message hook must not depend on it). To check in 912-1: a recall without the model step, and
+whether each fact comes back with its project path.
+
+## Roma 3583 (16:07) — DECISION: directly with the graph element, not through the deep memory
+«С другой стороны глубины памяти имеет слишком много избыточных инструментов и конечно лучше напрямую взаимодействовать с элементом граф»
+My 3584: agreed. The mirror — functions write ready entities and links (section, group, item, chat, event) into the element's own graph
+space through a background queue; the thread search — a graph query with the person's words (a function picks the keywords, the graph's
+own vectors give the meaning, no model); the deep memory stays for «запомни» / «напомни». 912-1 measures on the live graph: the query time
+(~2 s by its card), a repeated insert of the same entity, and the quality of finding a thread by paraphrases on a set of 20 phrases
+(«STO», «токенизация доли») the way the interests were measured.
+
 ## Facts measured for the answer (2026-12-04, the custom workshop `5db982e` and the core `cfb7f2b7`)
 - The Mini App route is already a catch-all (`tg/[...slug]`), but `projectPlace()` (`tg/_libs/projects.ts`) accepts only
   `projects/<section>`, `projects/<group>`, `projects/<group>/<item>` — deeper is null → 404. Sections and groups are folders in git (4
