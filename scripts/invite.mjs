@@ -69,7 +69,7 @@ if (args[0] === '--list') {
   // 904-2: «для себя» — the architect keeps the free element; then its own Claude sign-in card (never before this answer)
   if (args.includes('--mine')) {
     const t = await req(join(ROOT, 'lib', 'node', 'element-admin-ask.cjs')).takeElement(ROOT, id, { name: nameOf(id) })
-    console.log(t.ok ? `===INVITE_MINE=== «${nameOf(id)}» is the architect's now — its cards wait in the Pult: the admin${t.admin ? '' : ' (not put)'}, the bot${t.bot ? '' : ' (not put — it has one)'}, the sign-in to Claude (drawn by the Pult when it has no account)` : `===INVITE_REFUSED=== «${nameOf(id)}»: ${t.reason}`)
+    console.log(t.ok ? `===INVITE_MINE=== «${nameOf(id)}» is the architect's now — its cards wait in the Pult: the bot${t.bot ? '' : ' (not put — it has one)'}, the sign-in to Claude with the same account (drawn by the Pult when it has no account); no admin card — it is his` : `===INVITE_REFUSED=== «${nameOf(id)}»: ${t.reason}`)
     process.exit(t.ok ? 0 : 1)
   }
   if (!invites.isFree(ROOT, id)) {

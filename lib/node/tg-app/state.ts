@@ -54,7 +54,7 @@ export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string |
 /** 898-2: the state of the Claude account the agent runs on — noted by the node where it saw a refused call, cleared by a good turn
  *  (`lib/agent-kit/claude-state.cjs`). `until` — a limit's reset. Never a word of the session. */
 export type TgClaude = { state: "ok" | "none" | "inactive" | "limit"; until: string | null; at: string | null }
-export type TgElement = { build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean }
+export type TgElement = { build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean; shared: boolean }
 /** 840-2 (the owner, Telegram 942: «на каждом элементе сразу видно его учетную запись … контекстного окна … расход подписки»). */
 export type TgGlance = { account: string | null; context: number | null; fiveHour: number | null }
 /**
@@ -322,6 +322,8 @@ function elementsOf(lang: Lang, builds: TgBuilds, procs: Map<string, string> | n
       quiz: quizGlance(e.id),
       // 894-2 (Roma 2966): a free element — «Отложить активацию» — waits for a person; the Pult shows it with its badge at the bottom
       free: e.kind === "user" && (invites.isFree(ROOT, e.id) as boolean),
+      // 907-1: taken by another person by its invitation («Поделиться») — theirs; else the architect's, signed in with his same Claude account
+      shared: e.kind === "user" && invites.takenBy(ROOT, e.id) !== null,
     }
   }).map((x) => ({ ...x, botLink: x.agent.bot ? `https://t.me/${x.agent.bot}` : null }))
 }

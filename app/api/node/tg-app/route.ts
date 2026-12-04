@@ -203,7 +203,7 @@ export async function POST(req: NextRequest) {
   }
   // 839 (the owner, 2026-11-22, Telegram 901): an element without a bot gets one from the Pult — state, token, activation, the guide
   // 894-2: a free element's invitation window — its link and QR, a new link, the print sheet
-  // 904-5 (Roma 3304): «Взять себе» on a free element — it is the architect's now; its admin and bot cards come at once
+  // 904-5 (Roma 3304), 907-1: «Взять себе» on a free element — it is the architect's now; its bot card comes (no admin card — it is his)
   if (action === "take") {
     const t = await (elementAdminAsk as { takeElement: (root: string, id: string, o?: { name?: string | null }) => Promise<{ ok: boolean; reason?: string }> }).takeElement(ROOT, id)
     return t.ok ? NextResponse.json(t, { headers: HEADERS }) : no(t.reason ?? "not-free", 409)

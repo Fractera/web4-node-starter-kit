@@ -28,7 +28,7 @@ updated at least fractera.ai: he made «Сосиска» there, «Взять с�
    under `auth/_agent-kit/`) sends a LINK to /subscription — replace by an inline button opening the Pult's sign-in window for that
    element (`?open=claude:<id>` — see `asksTg.pultOpenUrl(ROOT, lang, 'claude', id)` style used by invite.mjs).
    Never copy the core's Claude credentials into an element (law 837-0e, the wall).
-Then: tests (invites.test, tg-app.test), commit, ASK Roma «Ухожу на сборку, 10–20 минут — можно?», build by spawn-free, a release
+**907 code DONE (2026-12-04 ~01:10, commit below):** takeElement puts only the bot card; Pult card `sameAccountAsk` (state `shared`); the element bot's no-account reply = web_app button `?el=<id>&view=claude` (master kits/_agent-kit/core + agent-kit:update [item], auth); invites/tg-app/stop-line tests green. NOT yet: a test of signInKeyboard in the bot. Then: ASK Roma «Ухожу на сборку, 10–20 минут — можно?», build by spawn-free, a release
 script like `logs/906-release-1319.sh` but core only (copy `logs/904-release-1317.sh`, sed the version to 1.3.20), card, watch, servers card.
 **Also open:** 905 intake (pins:verify on clean clones; the instruction travels whole) — the next update; born customs take new templates
 by `template -- offer`; LinkedIn's terms unread (original-ideas sends sites to site-rules).
