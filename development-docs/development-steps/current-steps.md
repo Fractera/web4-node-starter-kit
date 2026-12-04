@@ -10,12 +10,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active:** step **910** «the element is the main agent in miniature» (Roma 3478–3488) — APPROVED (card b8152657, 09:09: «Да»; and
 «Проектирование продукта» moves under «Строительство» in the core's panel too). Plan: `new-steps/910/910-main.md` + `910-1.md … 910-8.md`.
 Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`; proof 3 failed at the fresh session and was fixed: `259df484`),
-**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`; workshops custom `db536bf`, root `389ca7b`, native `5ad7642`).
-Workshops LOCAL until the one release of 910-8 (custom `db536bf`, root `389ca7b`, native `5ad7642`). Summaries: `completed-steps/910-1.md`,
-`910-2.md`, `910-3.md`. Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
+**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`), **910-4 DONE** (core `ccd901e6` + its summary commit).
+Workshops LOCAL until the one release of 910-8 (custom `0d234e7`, root `c81a600`, native `e7b9175`). Summaries: `completed-steps/910-1.md`
+… `910-4.md`. Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
 Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
 
-## Letter to my next session (2026-12-04 ~14:30, window ~75 % — reset at the boundary 910-3 → 910-4)
+## Letter to my next session (2026-12-04 15:20 Canary — 910-4 done, 910-5 next)
 
 **The STOP is lifted — Roma, Telegram 3532 (13:38 Canary), verbatim:** «Ладно твоя работа выглядит хорошо продолжаем». Before it, at
 13:28 (terminal) he feared I had reworked my own instruction for the element («страх животный … дикое непонимание»); my rollback card
@@ -31,25 +31,18 @@ Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обр�
 и терять время»; card 90815c28 (09:03) «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в
 тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.»; card b8152657 (09:09) «Да».
 **CI `e46cb955` (run 47344018960):** ubuntu ✓, windows ✓ (the `c851673a` fix holds), macOS «not acquired by Runner» — GitHub's capacity.
-**910-4 IN PROGRESS (uncommitted, 14:30 Canary):** six element skills written in the one source (`lib/instructions/skills/own-service-props-skills/
-{help-in-browser,shape-the-need,research,use-deep-memory,provider-rules}/SKILL.src.md`, `skills/use-dynamic-pages/` + `.row`), @C/@N
-variants (native has no `npm run memory`, no study pass, no act-for-the-person); classes (6 `missing` → `element`, 6 element entries
-`since 910-4`); the element source's group row +5 names; `memory.md` one clause: an element keeps its own work in its own space;
-custom got `impeccable` + `design-taste-frontend` (copied from root, rows in build.md and README); PASS_MAX 24 000 → 26 000 in the three
-templates' `check-skill-process` + core PASS_BUDGET (my decision: 24 000 was the wrong belief of 717-4, the node writes ≥ 30 000);
-Chrome on by default in an element's OWN Claude home (`markOwnHome`, kits source + 13 copies by `agent-kit:update -- <group>`;
-`walled-channel.test.mjs` +1 assertion +1 negative, spoil-and-restore seen). Root does NOT get know-the-owner (it is for an app of its
-own; root is always part of the project) — my decision, say it. Templates written; root and native prebuild RC=0; custom after the probe.
-**DEFECT (mine):** `build.mjs templates` without `ROOT_TEMPLATE_DIR` writes root into the LIVE `WEB4-ITEMS/user/root` — I did it at 13:51
-(the same debris from 2026-12-03 19:50 was already there: proactivity, repeated-work-to-scripts, secret-form). The auto-mode classifier
-refused my cleanup (git checkout + rm) — it is Roma's decision: a card with the restore script at the end of 910-4. ALWAYS
-`ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter`.
-**Next (Roma 3532 «продолжаем»): 910-4 — skill parity, queue 1** (`new-steps/910/910-4.md`): help-in-browser, shape-the-need, research, use-deep-memory,
-provider-rules, use-dynamic-pages for the element; root gets know-the-owner; custom the design skills root has. NOTE for its plan:
-«the pass fits 24 000» is now OUR cost ceiling, not Claude Code's — `element-isolate` writes every element a budget that fits its
-listing (`lib/agent-kit/skill-budget.mjs`, floor 30 000); decide by cost: shortening still saves tokens in every session, raising
-PASS_BUDGET is legal. Each new skill: one source (`lib/instructions/skills/`, labels @K/@E/@C/@N), class in skill-classes.json,
-description ≤ 200, then `build.mjs templates`, the templates' prebuild ×3, the probe with a negative control.
+**910-4 DONE (15:20 Canary):** six element skills from the one source (help-in-browser, shape-the-need, research, use-deep-memory,
+provider-rules, use-dynamic-pages; @C/@N variants), `memory.md` one clause (an element keeps its own work in its own space), Chrome on
+in an element's own Claude home (markOwnHome + test), custom got impeccable + design-taste-frontend, PASS_MAX/PASS_BUDGET 26 000 (my
+decision, the reason in the guard), root WITHOUT know-the-owner (my decision: it is for an app of its own). Probe: 6/6 load their skill,
+old v0.3.263 0/6. Summary `completed-steps/910-4.md`. NOT pushed to workbench yet if this line is still here — push, then CI.
+**WAITS FOR ROMA'S PRESS:** `logs/910-4-root-restore.sh` — the builder wrote the root template into the LIVE `WEB4-ITEMS/user/root`
+(mine 2026-12-04 13:51 + an earlier session's 2026-12-03 19:50); the classifier refused my cleanup; the card with «Выполнить» is his.
+ALWAYS `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` for `templates` (910-8: the builder must refuse without it here).
+**Next: 910-5** (`new-steps/910/910-5.md`): queues 2–3 (9 skills) and the drifted pairs into one source. ⚠ The pairs are MY skills
+(before-a-build, self-review, proactivity, repeated-work-to-scripts, use-ai-generation …): BEFORE touching one, tell Roma in plain words
+which of mine change and how — or keep the core's copies byte-identical (910-1's proactivity way, «core: nothing to change»). Lesson 3528.
+The subscription's 5-hour window ran out once in the 910-4 probe — run probes with 20 s pauses from the start.
 **Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; the old template as a
 worktree (`git -C <workshop> worktree add -f --detach <scratch> v0.3.263`) and the pre-910 modes as `lib/agent-kit/modes.pre910.tmp.cjs`
 (`git show bb4c2771^:lib/agent-kit/modes.cjs`; it must sit beside the real one — relative requires) with `MODES_FILE=`; delete both

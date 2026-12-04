@@ -28,6 +28,7 @@ The owner of the node, 2026-10-30: «в большинстве случаев б
 - Your session holds the Claude in Chrome tools only when Chrome is on for the Claude account you run on (`claude auth status` →
   `email`) and their Chrome has the Claude extension signed in to the SAME account. A browser tool answering «not connected» or «no
   browsers» — say once what to check; never retry in a loop.
+@C  How the connection goes, step by step, and the exact answer when it fails — the skill `act-for-the-person`.
 - On this computer it is the Chrome of this computer: from a phone, offer to move to it, or go by words. On a dedicated server it is
   your person's Chrome on any computer, through that same Claude account — seen working, acting not yet proven: say «should work, not
   yet tested here», never a promise. On a public computer they sign out of Claude and of the site at the end — say it every time.
