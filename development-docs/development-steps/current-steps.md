@@ -14,6 +14,13 @@ dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 
 
 ## Letter to my next session (2026-12-04 ~00:47, written at a 58 % window)
 
+**910 — THE NEXT BIG STEP (Roma 3484: «полный и фундаментальная переработка архитектура элемента»; intake + principle
+`new-steps/910-one-agent-in-a-custom-element.md`):** the element is the main agent in miniature. My 3485 waits his «начинаю с карты?»:
+910-0 the map (model-free) → 910-1 one source + a guard (a core skill born with its class) → 910-2 one agent (no build/work split in
+custom + root) → 910-3 shared skills brought over (browser first) → 910-4 interface parity → 910-5 the comparison proof. Start 910-0 in a
+CLEAN window. 909's workshop commits (custom 8433501, root 5cca9d1) fold into 910 — NOT released alone; 1.3.20 = 907 + 908, core only,
+waits Roma's explicit build yes.
+
 **909 (Roma 3448–3460):** DONE in the workshops — custom 8433501, root 5cca9d1 (root got the skill; its design list 23 988/24 000), the
 law's source 129d2eda. Proven on this Mac (workshop trusted by Roma's «Выполнить», card a9b8af31): old template + Sonnet → no skill, 11 s
 (the defect); new → Skill original-ideas, «24 posts under your name — deep», the max-thinking offer; negative «пирог с яблоками» → answered
