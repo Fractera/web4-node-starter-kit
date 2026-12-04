@@ -12,29 +12,30 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 released as **Fractera 1.3.11** (9b6c5ab7; template custom v0.3.260), live here (e30a8983) and on fractera.ai (3c93e2de, 09:41);
 dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 883–889, 880; tests: 898-7, 894-5, 881.
 
-## Letter to my next session (2026-12-03 ~22:50, written at a 55 % window, before the 1.3.19 build)
+## Letter to my next session (2026-12-04 ~00:47, written at a 58 % window)
 
-**Where I stand.** Released today: 1.3.16, 1.3.17, 1.3.18 (03dfbad4, templates custom v0.3.262 / native v0.1.98 / root v3.0.72).
-**1.3.18 FAILED on both servers** (natives' CLAUDE.md named secret-form/proactivity never committed; the return left vectors with a
-foreign key, 503) — both servers returned to their previous core by themselves. Fixed: 904-7 b159d19b (env return, loose-file stop in
-rollout, OPENAI line), 906 7715f401 (generator strips absent skills in templates; the @C law «weigh the depth»; the session door's
-status gives an element its model/effort). The skill **original-ideas** lives in the custom workshop (2fbbeaa, a857718 `tell-core
---deep/--deep-back`, 6d25321 scouts looked for first); root workshop 155bf45.
-**Roma 3415 (verbatim):** «Теперь я хочу чтобы мы залили этот навык вместе лекарством для с прошлой проблемы жду от тебя команду для
-запуска сборки» — his yes to the build. **The build was started detached at ~22:50 after a green prebuild.**
-**23:00 1.3.19 RELEASED WHOLE** (Roma's press 54a9ae8e): Fractera main = fork main = 6f52d5a2; custom v0.3.263, root v3.0.73; natives
-auth v2.4.52, data v2.2.40, storage v1.1.60, embeddings v0.1.39, cache v0.1.53, stripe v1.3.52, market v0.1.10. Servers card 8a96dbfd
-(answer card) waits Roma — his servers' answers come back into it; on a failure: read the report, fix at once.
-**(done) Next action after the build:** `bash logs/906-release-1319.sh --check` (custom v0.3.263, native v0.1.98 skip, root v3.0.73, pins,
-natives rollout with 5 files, root element instruction, core) → card `npm run ask-person -- --run "bash logs/906-release-1319.sh"`
-«Выпусти Fractera 1.3.19: нажми «Выполнить»» → WATCH it to RELEASE_DONE (a background loop on person-run status) → verify tags and heads
-→ the servers card «Обнови fractera.ai и aifa.dev до Fractera 1.3.19» (answer card). Roma then deletes old Редиска, births a new own app
-on the server: «Свободен» → «Взять себе»/«Поделиться», the invitation's own form.
-**Open, said to Roma:** born custom elements do not take new templates by themselves (offer); 905 intake (pins:verify on clean clones,
-the instruction travels whole) — next update; LinkedIn's terms unread; the deep mode not proven live.
-**Clues:** a core build ONLY by `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, only after Roma's explicit yes (the law 3319);
-uncommitted core code stops every release script — stash or commit before a card; `git -C WEB4-ITEMS/...` and writing into an element
-folder are refused by the classifier — such work rides inside Roma's release script; a Telegram reply's quote never reaches me.
+**Where I stand.** Released 2026-12-03: 1.3.16–1.3.19. **1.3.19** (6f52d5a2) = the fix of 1.3.18's server failure (natives carry
+secret-form/proactivity/use-marketplace: auth v2.4.52 … market v0.1.10; the return restores every env file; a rollout stops on a loose
+file; templates name only their own skills) + «Взять себе»/«Поделиться» + the own app's invitation (e-mail+password on its page) + the
+skill **original-ideas** (custom v0.3.263; root v3.0.73 has the law without the skill). Servers card **8a96dbfd** (answer card) — Roma
+updated at least fractera.ai: he made «Сосиска» there, «Взять себе» shows, the factory made its bot ✓.
+**Roma 3434 (verbatim): «Хорошо молодец в работу»** — his yes to **907** (intake `new-steps/907-take-it-is-the-architects-element.md`):
+1. «Взять себе» by the architect = his element: NO admin card; the Claude sign-in card «Войди в Claude тем же аккаунтом» (the Pult's
+   sign-in window, 898-4), the bot card (the factory) — two cards, not three. Where: `lib/node/element-admin-ask.cjs` `takeElement`
+   (today it asks admin + bot; the Pult draws the sign-in itself via `claudeOut` once the element is not free) — drop the admin ask
+   there; the sign-in words «тем же аккаунтом» in the Pult's no-Claude card for a taken own app.
+2. The element bot's `noAccount` reply (`app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/telegram.cjs:967` and its copy
+   under `auth/_agent-kit/`) sends a LINK to /subscription — replace by an inline button opening the Pult's sign-in window for that
+   element (`?open=claude:<id>` — see `asksTg.pultOpenUrl(ROOT, lang, 'claude', id)` style used by invite.mjs).
+   Never copy the core's Claude credentials into an element (law 837-0e, the wall).
+Then: tests (invites.test, tg-app.test), commit, ASK Roma «Ухожу на сборку, 10–20 минут — можно?», build by spawn-free, a release
+script like `logs/906-release-1319.sh` but core only (copy `logs/904-release-1317.sh`, sed the version to 1.3.20), card, watch, servers card.
+**Also open:** 905 intake (pins:verify on clean clones; the instruction travels whole) — the next update; born customs take new templates
+by `template -- offer`; LinkedIn's terms unread (original-ideas sends sites to site-rules).
+**Clues:** a core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (law 3319);
+uncommitted core code stops every release script; work inside an element folder (WEB4-ITEMS) is refused to me — it rides inside Roma's
+release script; a Telegram reply's quoted message never reaches me; watch every release card to RELEASE_DONE with a background loop on
+`require('./lib/node/person-run.cjs').status(root, <card>)`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
