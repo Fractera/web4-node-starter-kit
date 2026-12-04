@@ -50,7 +50,7 @@ rare build skills NAME-ONLY in the listing via Claude Code's `skillOverrides` «
 the list ~half, no restart; a live probe that they still wake) · В (nothing until ~40 000). MY PICK Б, asked «сразу после 910-5?» —
 WAITING for his word. If yes: a new substep (910-10) — which skills go name-only (rare build ones), where the node writes
 `skillOverrides` (element-isolate beside the budget fraction), the probe before/after with a negative control.
-**Next:** Roma's answer on Б → 910-10 or straight to **910-9** (root's code) → 910-6 … 910-8.
+**Next:** Roma's answer on Б → 910-10 or straight to **910-9** (root's code: 352 files only in custom, 85 differ — a choice for Roma, see its plan) → 910-6 … 910-8. CI `db1814ee`: ubuntu ✓ windows ✓ macOS not acquired (GitHub); `2f684ab9` run 47363261952.
 The subscription's 5-hour window ran out once in the 910-4 probe — run probes with 20 s pauses from the start.
 **Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; the old template as a
 worktree (`git -C <workshop> worktree add -f --detach <scratch> v0.3.263`) and the pre-910 modes as `lib/agent-kit/modes.pre910.tmp.cjs`
