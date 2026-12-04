@@ -138,6 +138,7 @@ element (`npm run tool:new` there). On a person's node the core takes no new too
 | `npmDeps` | packages this repository lacks; a missing package is a decision for the owner **before** installing, not a surprise at build time |
 | `usedBy` | who already calls it. Empty is legal and is said in words ("not used by anything yet"), never left blank |
 | `en` / `ru` | `title` · `what` it does · `how` to use it · `value` it gives. Written for a person, not a changelog |
+| `artifact` | `true` only for a tool that draws a file's RESULT in an element's Mini App (912-7): its default export takes the props every artifact tool takes (`_tools/artifact-markdown/types/`); an element's registry of artifact kinds is generated from such cards. The kit's kinds are named `artifact-<kind>` — an element's own never take that name |
 
 Then `npm run build:tools-map`, and the tool appears in the showcase by itself — there is no list to
 add yourself to. `check:tools-map` refuses the build if the card is missing or stale.
