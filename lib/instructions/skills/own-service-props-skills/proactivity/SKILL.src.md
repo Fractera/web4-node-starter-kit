@@ -39,7 +39,31 @@ days). You decide whether it truly moves them now:
 - no (a different sense, the wrong moment, a hard conversation) → say nothing about it; the line cost nothing.
 Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a message to anyone but the person.
 
-## 3. The person controls it
+@K## 3. The active layer lives in an element (node step 912-5)
+@KA matter that unfolds over days — a broken drawer, a purchase, a deal — is led as a FILE of the Mini App's Projects of the element
+@Kwhose field it is: its steps on that element's clock, the reminder with a button into the file at the minute (Roma 3569, 3570). You
+@Kkeep no file and no clock for it: find the element (`npm run find`) and hand the matter over (`route-to-element`, `npm run task`); its
+@Kagent says the first time in its answer and sets it only on the person's yes. A «⏰ Напоминание · <element>» with a file's link in your
+@Kchat is that element's clock — nothing for you to do.
+@C## 3. The active layer — a matter that lives in time (node step 912-5; the owner of the node, Telegram 3569: «Если тебе задавали
+@Cвопрос решение которого должно происходить с течением времени определи дату напомнинания и мягкого веди карточку события от запуска,
+@Cчерез события и процессы к выполнению или отмене»)
+@C- A question whose answer unfolds over days — a broken drawer, a purchase, a deal, a search — is a FILE of your Mini App's Projects
+@C  (skill `telegram-mini-app`, 3b-1): its card and its steps, each waiting step on its own clock, led softly to done or cancelled. The
+@C  interests above stay the passive layer: a footnote when they speak of it; a file is a matter you lead. Your folder has no
+@C  `npm run projects` yet (an older element) — the same yes, then one entry of your calendar (`npm run calendar -- add`).
+@C- **Never a nudge they did not agree to.** The first time of a file is said in your answer as a question with the day and the hour in
+@C  words — «напомню в четверг, 5 декабря, в 10:00 — спросить, решили ли покупать новый, ок?» — and set (`next … --at`) only on their yes;
+@C  later times inside the same matter follow the plan they agreed («через два дня спрошу ещё раз»), each said in your answer.
+@C- At its minute the reminder reaches them by itself with a button into the file — no model, no wake of yours; `--work` only when the
+@C  minute needs you (check a reply, write to a shop), and then you go on from the brief the alarm brings.
+@C- The matter ends with its state — `done` with the result, or `cancelled` with why: its clock stops with it. «Что у меня просрочено» →
+@C  `npm run projects -- due overdue` and the answer with a button per file.
+@K
+@C
+@K## 4. The person controls it
+@C## 4. The person controls it
+@N## 3. The person controls it
 - «не напоминай про X», «забудь про X» → `npm run interests -- forget "<X>"` and one line that it is gone.
 - «пока не напоминай про X» → `pause "<X>"`; «снова можно» → `resume "<X>"`.
 - «что ты обо мне знаешь» → the picture of the person and `npm run interests -- list`, in plain words with the dates.

@@ -10,34 +10,37 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active:** step **912** «the projects tree goes deep as chats, mirrored into the graph, threads on the clock» — APPROVED (Roma 3602,
 re-planned by 3614/3624 and approved again by 3630). Plan `new-steps/912/912-main.md` + `912-1.md … 912-7.md`; intake with every word
 of Roma 3565–3661 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE** (summary `completed-steps/912-2.md`), **912-3
-DONE** (workshop `f416d95`, `acdd2c6`; core `c7b36924`; summary `completed-steps/912-3.md`; Roma 3660 «Мне кажется это
-выглядит потрясающе»). **912-4 DONE** (workshop `ca6fe29`; core `56f91ccc`; summary `completed-steps/912-4.md`). Next: **912-5**
-(a thread's next step on the clock, the nudge with the link; overdue / today / tomorrow with buttons), then 912-7 → 912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) → 910-7 → 910-8 (the proof on a
-fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory (done) → routes × graph
-(912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads: custom `ca6fe29`, native
-`c1893c1`, root `9108e93`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law
-3319): 907, 908, 911 and 910's core part (912-3's core part — the tools, the hook, eyes — needs no core build: scripts and tools ride the
-release; the hook is read at every prompt; so is 912-4's `threads.cjs`).
+DONE** (workshop `f416d95`, `acdd2c6`; core `c7b36924`; Roma 3660 «Мне кажется это выглядит потрясающе»). **912-4 DONE** (workshop
+`ca6fe29`; core `56f91ccc`). **912-5 DONE** (workshop `ed93c15`, `c2fefc1`; root `1d1499c`; core «912-5 DONE»; summary `completed-steps/912-5.md`). Next:
+**912-7** (artifacts), then 912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) →
+910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory
+(done) → routes × graph (912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads:
+custom `c2fefc1`, native `c1893c1`, root `1d1499c`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release
+(his explicit build yes, law 3319): 907, 908, 911 and 910's core part (912-3's tools, 912-4's hook `threads.cjs` and 912-5's skill need
+no core build: they ride the release or are read at every prompt).
 
-## Letter to my next session (2026-12-04 ~21:30 Canary — written at 912-4's close)
+## Letter to my next session (2026-12-04 ~21:20 Canary — written at 912-5's close)
 
-**Where I stand:** 912-4 DONE everywhere (above); nothing half done. Roma re-logged Claude (/login) mid-step and said «continue»; he
-has not seen 912-4's result yet — the summary went to him in Telegram at the close.
-**What 912-4 taught:** a hook of the core never runs an element's script (a server's relay runs hooks as the node's user) — it reads
-the stores with the element's own key (`lib/element-key.cjs`); the cards' vectors live in the element's collection `threads` (contract
-in `mirror.mjs` and `threads.cjs`); a rule is tuned on the check set, and a proof set that moved the rule is spent — write the hard
-classes into the check set FIRST (one word shared by two files, a come-back verb, a rare word).
-**Next action — 912-5** (`new-steps/912/912-5.md`): `setNext` binds ONE calendar entry to a file (`next_entry`), a new cron event kind
-appends `reminder` to its file at the minute, a done/cancelled file switches its entries off; overdue / today / tomorrow by a function
-answered with 912-4's `reply --open` buttons. Plan check → code. Proof as named there (the nudge seen live needs an element bot — the
-live part may wait for 910-8's fresh element; say so in the plan check).
+**Where I stand:** 912-5 DONE everywhere (above); nothing half done. Roma's only words this session: «Хорошо.» (3671, to my «продолжаю
+после сброса»). He has not seen 912-5 yet — its summary goes to him in Telegram at this close.
+**What 912-5 taught:** a plan written before its neighbour substep landed is checked against the code first (912-5's plan bound one
+entry per file; 912-3 had already put entries on planned steps). The live clock proof without an element: the workshop's dev server on
+the real clock + a recording stub of the core's doors (`scratchpad/9125/live/stub.mjs`; `NODE_DOMAIN_FILE` → a folder whose
+`logs/runtime.json` names the stub's port; `SERVICE_DATA_DIR/domain.json` → an https site for the link); back up and restore the
+workshop's `data/cron.json`, delete its `cron-runs.jsonl`. Owed and said: the Telegram message with its button seen live, the real core
+door, the `--work` alarm live — 910-8's fresh element.
+**Next action — 912-7** (`new-steps/912/912-7.md`): «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in
+the element's storage) taken by the template; own artifact tools by a skill, ids never colliding with the kit's; Roma 3661's test case —
+an artifact of JavaScript with comments → the core's `code-view` (shiki), a new artifact kind is a TOOL and a build said to the person.
+Plan check against the code → code. Then 912-6 (outside channels), then 910-6.
 **Clues:** the workshop's dev server and the eyes — the 912-3 letter's commands (git log -p of this file); the live store probes —
-`logs/912-4-hook-probe.mjs` (a throwaway element space `probe-9124`, a key minted from the node's data key, drops its vectors after);
-a live agent run — `scratchpad/9124/agent/agents.mjs` (claude -p sonnet in the workshop, the hook given by `--settings`, ≈ $0.2 a
-run); write probe files with Write, never a heredoc (the safety check refuses what it cannot parse).
+`logs/912-4-hook-probe.mjs`; a live agent run — `scratchpad/9124/agent/agents.mjs` (claude -p sonnet in the workshop, ≈ $0.2 a run);
+write probe files with Write, never a heredoc of a probe (the safety check refuses what it cannot parse).
 **LESSONS (keep):** say back what a thing is FOR in his pattern before building it (3651); a surface only Telegram shows is shot with
 `--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they measure; workshop commits need the co-author
-line; never chain a commit after a piped guard; a proof set that moved the rule is spent — write the next one before running.
+line; never chain a commit after a piped guard; a proof set that moved the rule is spent — write the next one before running; a plan
+older than its neighbour's code is checked against that code before the first line; a shared skill (in `lib/instructions/skills/`)
+is edited ONLY in its `SKILL.src.md` (`@K` core · `@E` elements · `@C` custom · `@N` native), then `instruction:element -- core|templates`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 

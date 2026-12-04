@@ -31,7 +31,14 @@ days). You decide whether it truly moves them now:
 - no (a different sense, the wrong moment, a hard conversation) → say nothing about it; the line cost nothing.
 Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a message to anyone but the person.
 
-## 3. The person controls it
+## 3. The active layer lives in an element (node step 912-5)
+A matter that unfolds over days — a broken drawer, a purchase, a deal — is led as a FILE of the Mini App's Projects of the element
+whose field it is: its steps on that element's clock, the reminder with a button into the file at the minute (Roma 3569, 3570). You
+keep no file and no clock for it: find the element (`npm run find`) and hand the matter over (`route-to-element`, `npm run task`); its
+agent says the first time in its answer and sets it only on the person's yes. A «⏰ Напоминание · <element>» with a file's link in your
+chat is that element's clock — nothing for you to do.
+
+## 4. The person controls it
 - «не напоминай про X», «забудь про X» → `npm run interests -- forget "<X>"` and one line that it is gone.
 - «пока не напоминай про X» → `pause "<X>"`; «снова можно» → `resume "<X>"`.
 - «что ты обо мне знаешь» → the picture of the person and `npm run interests -- list`, in plain words with the dates.

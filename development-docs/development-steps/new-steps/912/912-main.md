@@ -73,7 +73,7 @@ before the agent reads the message. Then a thread's next step moves on the eleme
 3. **912-3** The file: the timeline with statuses and events folded open (`thread-timeline`), React Flow when it branches
    (`flow-view`, lazy); «Перейти в чат» carries the file's brief.
 4. **912-4** A vague phrase finds its file: the per-message hook line and the agent's one-question rule.
-5. **912-5** Proactivity: a planned event holds its Cron entry; at its minute the nudge with the link; the status moves.
+5. **912-5** DONE — Proactivity: a planned event holds its Cron entry; at its minute the nudge with the link; the status moves.
 6. **912-6** Outside hooks: the door for incoming events; Telegram Business as the first channel — when the person connects it.
 7. **912-7** Artifacts: «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in the element's storage)
    taken by the template; own artifact tools by a skill, their ids never collide with the kit's.
