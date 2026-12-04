@@ -29,7 +29,7 @@ const STRICT_FLAG = args.includes('--strict')
 const CORE_SKILLS = path.resolve(arg('--core-skills') ?? path.join(ROOT, '.claude', 'skills'))
 // Ceilings of cost, not Claude Code's budget: the installers write a budget that fits (910-1); every character rides in every session.
 const MAIN_BUDGET = 38500
-const PASS_BUDGET = 26000
+const PASS_BUDGET = 28000
 const lf = (s) => s.replace(/\r\n/g, '\n')
 
 let sp = null

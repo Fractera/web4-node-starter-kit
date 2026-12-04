@@ -8,8 +8,7 @@
   },
   "adopt-suggested-skill": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "adopt-suggested-skill",
    "note": "человек называет навык элементу — сейчас умеет только ядро"
   },
   "ai-elements": {
@@ -47,8 +46,7 @@
   },
   "content-factory": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "content-factory",
    "note": "поле публикаций: каналы, голоса, цифры — элементу нужен целиком"
   },
   "core-build-return": {
@@ -102,8 +100,7 @@
   },
   "fractera-vs-anthropic": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "fractera-vs-anthropic",
    "note": "«почему не ChatGPT» спросят и у бота элемента; в инструкции элемента — один абзац"
   },
   "handle-need": {
@@ -118,8 +115,7 @@
   },
   "helpful-links": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "helpful-links",
    "note": "проверенные внешние сервисы; элементу — при connect-external-service"
   },
   "humanizer": {
@@ -157,8 +153,7 @@
   },
   "own-agents": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "own-agents",
    "note": "поле личной эффективности: здоровье, деньги, учёба"
   },
   "persist-env-var-with-rebuild": {
@@ -188,8 +183,7 @@
   "repeated-work-to-scripts": {
    "class": "shared",
    "element": "repeated-work-to-scripts",
-   "note": "разошёлся с ядром",
-   "merge": "910-5"
+   "note": "разошёлся с ядром; 910-5: stays a pair (the main agent's text is not rewritten)"
   },
   "report-to-fractera": {
    "class": "node",
@@ -202,8 +196,7 @@
   },
   "review-page": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "review-page",
    "note": "оценка страницы против утверждённого дизайна"
   },
   "route-to-element": {
@@ -395,8 +388,7 @@
   },
   "use-pwa": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "use-pwa",
    "note": "устанавливаемый сайт; у главного агента выключен"
   },
   "use-roles": {
@@ -406,8 +398,7 @@
   },
   "use-route-parameters": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "use-route-parameters",
    "note": "один адрес или адрес на запись — для приложений с записями"
   },
   "use-routes": {
@@ -469,8 +460,7 @@
   },
   "why-i-am-alive": {
    "class": "shared",
-   "element": null,
-   "missing": "910-5",
+   "element": "why-i-am-alive",
    "note": "душа общая; философский вопрос придёт и боту элемента"
   }
  },
@@ -485,6 +475,12 @@
   },
   "add-door": {
    "class": "element"
+  },
+  "adopt-suggested-skill": {
+   "class": "shared",
+   "core": "adopt-suggested-skill",
+   "since": "910-5",
+   "note": "the core judges a skill the person names; the element installs the checked copy"
   },
   "ai-elements": {
    "class": "shared",
@@ -525,6 +521,12 @@
    "class": "shared",
    "core": "use-domain"
   },
+  "content-factory": {
+   "class": "shared",
+   "core": "content-factory",
+   "since": "910-5",
+   "note": "publishing from inside the element: channels, voice, numbers, topics"
+  },
   "copy-editing": {
    "class": "element"
   },
@@ -545,6 +547,12 @@
    "class": "shared",
    "core": "element-power"
   },
+  "fractera-vs-anthropic": {
+   "class": "shared",
+   "core": "fractera-vs-anthropic",
+   "since": "910-5",
+   "note": "why the element and not a chat, said from one element"
+  },
   "frontend-design": {
    "class": "element"
   },
@@ -559,6 +567,12 @@
    "core": "help-in-browser",
    "since": "910-4",
    "note": "the person stuck in a foreign interface of its work — the element acts in their Chrome"
+  },
+  "helpful-links": {
+   "class": "shared",
+   "core": "helpful-links",
+   "since": "910-5",
+   "note": "the core's checked links, asked by recommend (native: ask-core)"
   },
   "humanizer": {
    "class": "shared",
@@ -591,6 +605,12 @@
   },
   "original-ideas": {
    "class": "element"
+  },
+  "own-agents": {
+   "class": "shared",
+   "core": "own-agents",
+   "since": "910-5",
+   "note": "a person's own life inside the element's field; another field goes to the core"
   },
   "own-domain-sign-in": {
    "class": "shared",
@@ -637,6 +657,12 @@
    "side-of": [
     "study-for-element"
    ]
+  },
+  "review-page": {
+   "class": "shared",
+   "core": "review-page",
+   "since": "910-5",
+   "note": "the element grades its own page against its approved design"
   },
   "schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks": {
    "class": "shared",
@@ -784,6 +810,18 @@
    "class": "shared",
    "core": "use-personal-data"
   },
+  "use-pwa": {
+   "class": "shared",
+   "core": "use-pwa",
+   "since": "910-5",
+   "note": "the element's site installed like an app"
+  },
+  "use-route-parameters": {
+   "class": "shared",
+   "core": "use-route-parameters",
+   "since": "910-5",
+   "note": "one address or one per record in the element's closed route list"
+  },
   "use-shadcn": {
    "class": "shared",
    "core": "use-shadcn"
@@ -809,6 +847,12 @@
   "use-typography": {
    "class": "shared",
    "core": "use-primitives"
+  },
+  "why-i-am-alive": {
+   "class": "shared",
+   "core": "why-i-am-alive",
+   "since": "910-5",
+   "note": "the philosophical question, from one hand of the node"
   }
  }
 }

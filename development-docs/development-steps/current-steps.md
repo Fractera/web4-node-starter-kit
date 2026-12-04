@@ -10,9 +10,9 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active:** step **910** «the element is the main agent in miniature» (Roma 3478–3488) — APPROVED (card b8152657, 09:09: «Да»; and
 «Проектирование продукта» moves under «Строительство» in the core's panel too). Plan: `new-steps/910/910-main.md` + `910-1.md … 910-8.md`.
 Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`; proof 3 failed at the fresh session and was fixed: `259df484`),
-**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`), **910-4 DONE** (core `ccd901e6` + its summary commit).
-Workshops LOCAL until the one release of 910-8 (custom `0d234e7`, root `c81a600`, native `e7b9175`). Summaries: `completed-steps/910-1.md`
-… `910-4.md`. Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
+**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`), **910-4 DONE** (core `ccd901e6`, `db1814ee`), **910-5 DONE** (core: the commit of its summary).
+Workshops LOCAL until the one release of 910-8 (custom `5db982e`, root `be33400`, native `a71a999`). Summaries: `completed-steps/910-1.md`
+… `910-5.md`. Added: **910-9** root's code catches up with custom (before 910-8). Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
 Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
 
 ## Letter to my next session (2026-12-04 15:20 Canary — 910-4 done, 910-5 next)
@@ -39,9 +39,18 @@ old v0.3.263 0/6. Summary `completed-steps/910-4.md`. Pushed to `workbench` (`db
 **Root restored by Roma's press** (card e515720e, 15:01 Canary): `logs/910-4-root-restore.sh` rc 0 «===ROOT_RESTORED=== root is clean at
 6feec48»; `git -C WEB4-ITEMS/user/root status --short` empty — the template debris (mine 13:51 + 2026-12-03 19:50) is gone.
 ALWAYS `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` for `templates` (910-8: the builder must refuse without it here).
-**Next: 910-5** (`new-steps/910/910-5.md`): queues 2–3 (9 skills) and the drifted pairs into one source. ⚠ The pairs are MY skills
-(before-a-build, self-review, proactivity, repeated-work-to-scripts, use-ai-generation …): BEFORE touching one, tell Roma in plain words
-which of mine change and how — or keep the core's copies byte-identical (910-1's proactivity way, «core: nothing to change»). Lesson 3528.
+**910-5 DONE (16:00 Canary):** nine element skills (content-factory, own-agents, adopt-suggested-skill, fractera-vs-anthropic,
+helpful-links, why-i-am-alive, use-route-parameters, review-page, use-pwa); probe 6/6 after one description fix, v0.3.263 0/3; no shared
+skill owed; pairs NOT merged (told Roma 3554); PASS 28 000 = the LAST raise. Summary `completed-steps/910-5.md`.
+**Roma 3557 (15:12), verbatim:** «Мы с тобой ещё не обсудили возможную группировку навыков например строительные навыки которые так редко
+будут использоваться если пользователи занимаются проектами и наоборот. Можно было бы как минимум в два раза разделить? Или все же ты
+против потому что у резать я думаю это не лучший вариант у нас по моим планам ещё будет много дополненийя думаю что сейчас элемент готов
+не более чем на 50% к работе». My answer 3558: fork А (two groups, a restart on a switch — brings back 910-2's split) · Б (one session,
+rare build skills NAME-ONLY in the listing via Claude Code's `skillOverrides` «name-only», their purpose already in build.md's row —
+the list ~half, no restart; a live probe that they still wake) · В (nothing until ~40 000). MY PICK Б, asked «сразу после 910-5?» —
+WAITING for his word. If yes: a new substep (910-10) — which skills go name-only (rare build ones), where the node writes
+`skillOverrides` (element-isolate beside the budget fraction), the probe before/after with a negative control.
+**Next:** Roma's answer on Б → 910-10 or straight to **910-9** (root's code) → 910-6 … 910-8.
 The subscription's 5-hour window ran out once in the 910-4 probe — run probes with 20 s pauses from the start.
 **Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; the old template as a
 worktree (`git -C <workshop> worktree add -f --detach <scratch> v0.3.263`) and the pre-910 modes as `lib/agent-kit/modes.pre910.tmp.cjs`
