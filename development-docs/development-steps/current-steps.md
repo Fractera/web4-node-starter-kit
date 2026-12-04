@@ -29,7 +29,13 @@ a2a; the passes design/texts/study stay as separate sessions, opened only when a
 **The plan of 910 is written (09:50):** `new-steps/910/` — 910-1 one source + class guard · 910-2 one agent · 910-3 no a2a/H2H/f2f ·
 910-4/5 skill parity · 910-6 the instruction · 910-7 the Mini App (3488) · 910-8 proof + ONE release. Sent to Roma: a Russian summary
 `logs/910-plan-ru.md` + an approval card. Defect found: the templates' `scripts/parts.mjs` drops the first query word without `--kind` (fix in 910-7).
-**APPROVED** — card b8152657 (09:09): «Да» (and «Проектирование продукта» moves under «Строительство» in the panel too). Now: 910-1.
+**APPROVED** — card b8152657 (09:09): «Да» (and «Проектирование продукта» moves under «Строительство» in the panel too).
+**910-1 DONE** (`d22be76d`, summary `completed-steps/910-1.md`): `lib/instructions/skill-classes.json` (core 97: node 17 · shared 61 ·
+retired 19; template skills 72), the one source `lib/instructions/skills/` (SKILL.src.md with @K/@E/@C/@N; `instruction:element -- core`),
+the guard `check:skill-classes` in prebuild (+ `test:skill-classes`), my listing 41 732 → 37 734. Defect found: the core's prebuild was
+red since 908-3 e78578b1 (`arg('commit')` vs check:git-identity) — fixed; whole prebuild RC=0. Owed: at my NEXT fresh session check the
+system skill listing — the 19 skills (use-chat … use-widgets) must come WITH descriptions; write it into 910-1's summary.
+Next: 910-2 (one agent in custom and root).
 
 ## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
 
