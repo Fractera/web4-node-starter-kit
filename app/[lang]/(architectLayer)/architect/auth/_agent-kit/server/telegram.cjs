@@ -372,6 +372,8 @@ function clearPoisonAsElement(service, configDir) {
  * An element's OWN Claude home (`data/services/<id>/claude`) is marked before every session of it (the bridge, `spawnAgent`), so a session
  * woken from Telegram has nothing to stand on before its MCP servers — its channel — start:
  * - 839-11 — Claude Code's first-run screens: `hasCompletedOnboarding` and a `theme` when it has none (preferences only);
+ * - 910-4 (Roma 3484: «Фокус в управлении браузером») — Chrome on by default (`claudeInChromeDefaultEnabled`) when the person never chose:
+ *   a preference like the theme; a `false` they set is kept, and the browser still connects only on their «Connect» in the extension;
  * - 839-12 (Roma, Telegram 1051, 2026-11-22 23:04: «придётся сделать нормальное обновление»; the server's main agent, 1054: etuf1 stood
  *   on «Adding a new directory: …/data/services/etuf1 … Is this a directory you created or one you trust? … Your answer holds for this
  *   session») — trust of the element's OWN two folders only: its folder and its data folder (the session's `--add-dir`; its channel's
@@ -413,6 +415,7 @@ function markOwnHome(service, configDir, folders = []) {
     "if(!ok){process.stdout.write(e&&e.code==='EACCES'?'unreadable':'unparsed');process.exit(0)}}" +
     "if(!j||typeof j!=='object'||Array.isArray(j))j={};const did=[];" +
     "if(j.hasCompletedOnboarding!==true){j.hasCompletedOnboarding=true;did.push('onboarding')}if(!j.theme){j.theme='dark';did.push('theme')}" +
+    "if(j.claudeInChromeDefaultEnabled===undefined){j.claudeInChromeDefaultEnabled=true;did.push('chrome')}" +
     "if(!j.projects||typeof j.projects!=='object')j.projects={};" +
     "for(const d of dirs){const p=j.projects[d]&&typeof j.projects[d]==='object'?j.projects[d]:{};" +
     "if(p.hasTrustDialogAccepted!==true){j.projects[d]=Object.assign({},p,{hasTrustDialogAccepted:true});did.push('trust')}}" +
@@ -430,6 +433,7 @@ function markOwnHome(service, configDir, folders = []) {
     const did = out.slice(out.indexOf('marked:') + 7)
     const said = []
     if (/onboarding|theme/.test(did)) said.push('приветствие Claude Code отмечено пройденным (тема, без согласий за человека)')
+    if (/chrome/.test(did)) said.push('Chrome включён по умолчанию — браузер своего человека агент увидит, когда расширение войдёт в тот же аккаунт')
     if (/trust/.test(did)) said.push('его папка и папка данных отмечены доверенными')
     return said.join('; ')
   } catch (e) {

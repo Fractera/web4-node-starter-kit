@@ -372,6 +372,8 @@ function clearPoisonAsElement(service, configDir) {
  * An element's OWN Claude home (`data/services/<id>/claude`) is marked before every session of it (the bridge, `spawnAgent`), so a session
  * woken from Telegram has nothing to stand on before its MCP servers — its channel — start:
  * - 839-11 — Claude Code's first-run screens: `hasCompletedOnboarding` and a `theme` when it has none (preferences only);
+ * - 910-4 (Roma 3484: «Фокус в управлении браузером») — Chrome on by default (`claudeInChromeDefaultEnabled`) when the person never chose:
+ *   a preference like the theme; a `false` they set is kept, and the browser still connects only on their «Connect» in the extension;
  * - 839-12 (Roma, Telegram 1051, 2026-11-22 23:04: «придётся сделать нормальное обновление»; the server's main agent, 1054: etuf1 stood
  *   on «Adding a new directory: …/data/services/etuf1 … Is this a directory you created or one you trust? … Your answer holds for this
  *   session») — trust of the element's OWN two folders only: its folder and its data folder (the session's `--add-dir`; its channel's
@@ -413,6 +415,7 @@ function markOwnHome(service, configDir, folders = []) {
     "if(!ok){process.stdout.write(e&&e.code==='EACCES'?'unreadable':'unparsed');process.exit(0)}}" +
     "if(!j||typeof j!=='object'||Array.isArray(j))j={};const did=[];" +
     "if(j.hasCompletedOnboarding!==true){j.hasCompletedOnboarding=true;did.push('onboarding')}if(!j.theme){j.theme='dark';did.push('theme')}" +
+    "if(j.claudeInChromeDefaultEnabled===undefined){j.claudeInChromeDefaultEnabled=true;did.push('chrome')}" +
     "if(!j.projects||typeof j.projects!=='object')j.projects={};" +
     "for(const d of dirs){const p=j.projects[d]&&typeof j.projects[d]==='object'?j.projects[d]:{};" +
     "if(p.hasTrustDialogAccepted!==true){j.projects[d]=Object.assign({},p,{hasTrustDialogAccepted:true});did.push('trust')}}" +
@@ -430,6 +433,7 @@ function markOwnHome(service, configDir, folders = []) {
     const did = out.slice(out.indexOf('marked:') + 7)
     const said = []
     if (/onboarding|theme/.test(did)) said.push('приветствие Claude Code отмечено пройденным (тема, без согласий за человека)')
+    if (/chrome/.test(did)) said.push('Chrome включён по умолчанию — браузер своего человека агент увидит, когда расширение войдёт в тот же аккаунт')
     if (/trust/.test(did)) said.push('его папка и папка данных отмечены доверенными')
     return said.join('; ')
   } catch (e) {
@@ -582,7 +586,7 @@ function statusBody(text) {
 /** Состояние словами: подписка не подключена → сначала она; иначе — активен ли терминал. */
 async function statusMessage(service) {
   const m = { ...FALLBACK, ...readJson(messagesFile(service), {}) }
-  if (accountMissing(service)) return { text: failedWords(await askTable(service), personName(service), 'no-account', service), trouble: true }
+  if (accountMissing(service)) { const t = await askTable(service); return { text: failedWords(t, personName(service), 'no-account', service, null, { button: true }), trouble: true, ...signInKeyboard(t, 'no-account', service) } }
   if ((await claudeSignedIn(service)) === false) return { text: m.noSubscription, trouble: true }
   return { text: running(service) ? m.active : m.inactive, trouble: false }
 }
@@ -714,10 +718,10 @@ async function idleTick(service) {
         // 614-1: «включён — пишите ему» — только когда встал канал; не встал — сессия уже закрыта, человеку «Извините…».
         const ch = out.ok && typeof out.channelReady === 'function' ? await out.channelReady() : null
         if (ch && !ch.up) out = { ok: false, reason: ch.reason === 'channel' ? 'channel' : 'session-ended', waited: ch.waited }
-        const said = out.ok ? `${(t.onNow ?? ASK.en.onNow)(a)}${modeLine(out, t)}` : out.reason === 'memory' ? t.memory(a, out.freeMb, out.perSessionMb, out.top) : out.reason === 'channel' ? (t.channelFailed ?? ASK.en.channelFailed)(a, out.waited) : failedWords(t, a, out.reason, service)
+        const said = out.ok ? `${(t.onNow ?? ASK.en.onNow)(a)}${modeLine(out, t)}` : out.reason === 'memory' ? t.memory(a, out.freeMb, out.perSessionMb, out.top) : out.reason === 'channel' ? (t.channelFailed ?? ASK.en.channelFailed)(a, out.waited) : failedWords(t, a, out.reason, service, null, { button: true })
         // 639: «включён — пишите ему» исчезает; беда (память, канал) остаётся — она ждёт действия человека.
         if (out.ok) await sendVanishing(token, { chat_id: msg.chat.id, text: said, disable_web_page_preview: true })
-        else await sendKept(token, { chat_id: msg.chat.id, text: said, disable_web_page_preview: true })
+        else await sendKept(token, { chat_id: msg.chat.id, text: said, disable_web_page_preview: true, ...(out.reason === 'memory' || out.reason === 'channel' ? {} : signInKeyboard(t, out.reason, service)) })
         continue
       }
       const who = [msg.from.first_name, msg.from.last_name].filter(Boolean).join(' ') || msg.from.username || sender
@@ -729,7 +733,7 @@ async function idleTick(service) {
     answered.add(msg.chat.id)
     // 639: «подписка не подключена» ждёт действия человека — остаётся; состояние терминала — исчезает
     const status = await statusMessage(service)
-    await (status.trouble ? sendKept : sendVanishing)(token, { chat_id: msg.chat.id, ...statusBody(status.text), disable_web_page_preview: true })
+    await (status.trouble ? sendKept : sendVanishing)(token, { chat_id: msg.chat.id, ...statusBody(status.text), disable_web_page_preview: true, ...(status.reply_markup ? { reply_markup: status.reply_markup } : {}) })
   }
 }
 
@@ -843,9 +847,32 @@ function sectionPaths(service) {
 // 894-3: an element a person took by its invitation (`data/node/invites.json`, read as a file — a computed require does not build here,
 // ✗ 552-6) is talked to by that person, who has no main bot to write to — its words never send them there.
 const takenByInvite = (service) => readJson(path.join(/* turbopackIgnore: true */ ROOT, 'data', 'node', 'invites.json'), {})?.elements?.[String(service).split('--')[0]]?.state === 'taken'
-function failedWords(t, a, reason, service, via) {
-  if (reason === 'no-account') return ((takenByInvite(service) ? t.noAccountAdmin ?? ASK.en.noAccountAdmin : null) ?? t.noAccount ?? ASK.en.noAccount)(a, `${coreOrigin()}/${personLang(via || service)}${sectionPaths(service).subscription}`)
+// 907-2 (Roma 3431: the bot sent a link to the panel — a phone's browser, not signed in): with an HTTPS address the words name a button,
+// and the button opens the core's sign-in page of THIS element, signed by its own bot (`?el=<id>&view=claude`, 898-5); without one — the link.
+function failedWords(t, a, reason, service, via, { button = false } = {}) {
+  if (reason === 'no-account') {
+    if (button && signInUrl(service, via)) return ((takenByInvite(service) ? t.noAccountAdminBtn ?? ASK.en.noAccountAdminBtn : null) ?? t.noAccountBtn ?? ASK.en.noAccountBtn)(a)
+    return ((takenByInvite(service) ? t.noAccountAdmin ?? ASK.en.noAccountAdmin : null) ?? t.noAccount ?? ASK.en.noAccount)(a, `${coreOrigin()}/${personLang(via || service)}${sectionPaths(service).subscription}`)
+  }
   return t.failed(a, String(reason ?? 'unknown'))
+}
+
+/** 907-2: the sign-in page of element `service` for its own bot's web_app button; null without an HTTPS address of the core. */
+function signInUrl(service, via) {
+  const id = String(service).split('--')[0]
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(id) || id === MAIN_AGENT) return null
+  let base = coreOrigin()
+  if (!base.startsWith('https://')) {
+    const tun = readJson(path.join(/* turbopackIgnore: true */ ROOT, 'logs', 'tunnel.json'), null)
+    base = tun && typeof tun.url === 'string' && tun.url.startsWith('https://') && !tun.dead ? tun.url.replace(/\/+$/, '') : null
+  }
+  return base ? `${base}/api/node/tg-app?el=${id}&view=claude&lang=${personLang(via || service)}` : null
+}
+
+/** 907-2: `{ reply_markup }` with the sign-in button for a `no-account` reply, else nothing — spread into the message. */
+function signInKeyboard(t, reason, service, via) {
+  const url = reason === 'no-account' ? signInUrl(service, via) : null
+  return url ? { reply_markup: { inline_keyboard: [[{ text: t.signInBtn ?? ASK.en.signInBtn, web_app: { url } }]] } } : {}
 }
 
 /** Адрес ядра, который человек откроет с телефона: `architect.<зона>`, без своей зоны — эта машина. */
@@ -903,6 +930,10 @@ const ASK = {
     failed: (a, r) => `Agent ${a} did not turn on: ${r}. Press «Turn on» again.`,
     noAccount: (a, link) => `On the server agent ${a} works only on its own Claude account — it has none yet. Sign in to Claude on the element's page «Claude Code subscription»: ${link}\nThen press «Turn on». Until then, write to me in the main bot — I will do it myself.`,
     noAccountAdmin: (a, link) => `Agent ${a} works on your own Claude subscription — connect it once on the element's page «Claude Code subscription»: ${link}\nThen write to me here again.`,
+    // 907-2: the same, with the sign-in button under the message (no link to the panel)
+    noAccountBtn: (a) => `Agent ${a} works only on its own Claude account — it has none yet. Sign in with the button below, right from the phone: the same Claude account as yours will do — one subscription, its own sign-in.\nThen press «Turn on».`,
+    noAccountAdminBtn: (a) => `Agent ${a} works on your own Claude subscription — connect it once with the button below, right from the phone.\nThen write to me here again.`,
+    signInBtn: 'Sign in to Claude',
     declineText: (a) => `The owner of ${a} chose not to turn its agent on now.`,
     toast: 'Turning on…',
     moved: '↓ More questions came — the updated question is below.',
@@ -966,6 +997,9 @@ const ASK = {
     // 832-4 (the owner, Telegram 625: «Агент marina не включился: no-account. Нажмите «Включить» ещё раз» — the press can never help)
     noAccount: (a, link) => `Агент ${a} на сервере работает только на своём аккаунте Claude — его ещё нет. Войдите в Claude на странице элемента «Подписка Claude Code»: ${link}\nПосле входа нажмите «Включить». А пока всё, что нужно, пишите мне в главный бот — сделаю сам.`,
     noAccountAdmin: (a, link) => `Агент ${a} работает на вашей подписке Claude — подключите её один раз на странице элемента «Подписка Claude Code»: ${link}\nПотом снова напишите мне здесь.`,
+    noAccountBtn: (a) => `Агент ${a} работает только на своём аккаунте Claude — его ещё нет. Войдите кнопкой ниже, прямо с телефона: подойдёт тот же аккаунт Claude, что у вас, — подписка одна, вход у агента свой.\nПосле входа нажмите «Включить».`,
+    noAccountAdminBtn: (a) => `Агент ${a} работает на вашей подписке Claude — подключите её один раз кнопкой ниже, прямо с телефона.\nПотом снова напишите мне здесь.`,
+    signInBtn: 'Войти в Claude',
     declineText: (a) => `Хозяин ${a} не стал сейчас включать его агента.`,
     toast: 'Включаю…',
     moved: '↓ Пришли ещё вопросы — обновлённый вопрос ниже.',
@@ -1727,4 +1761,6 @@ module.exports = {
   personName,
   // 666: the effort after Opus, ultracode, the closing words — `onButton` and `askEffort` exported for the probe with a stub Bot API.
   EFFORTS, onButton, askEffort, tellClosed, tellUltraMissing,
+  // 907-2: the no-account reply and its sign-in button — exported for the probe
+  ASK, failedWords, signInKeyboard,
 }

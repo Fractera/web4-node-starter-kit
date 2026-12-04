@@ -2,7 +2,7 @@
   "_": "Параметры установки комплекта агента. Пишет npm run agent-kit:add, читают мост и сторож. Руками не править: правьте мастер и повторите npm run agent-kit:update.",
   "service": "[item]",
   "workspace": "born-items",
-  "version": "1918cd2cc16ab5fa",
+  "version": "2f39175d8974713f",
   "pages": [],
   "doors": [
     "session",

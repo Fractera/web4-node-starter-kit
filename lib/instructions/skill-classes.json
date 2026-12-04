@@ -113,8 +113,7 @@
   },
   "help-in-browser": {
    "class": "shared",
-   "element": null,
-   "missing": "910-4",
+   "element": "help-in-browser",
    "note": "браузер — первый в 910 (Рома 3484); на сервере у элемента нет флага Chrome"
   },
   "helpful-links": {
@@ -179,8 +178,7 @@
   },
   "provider-rules": {
    "class": "shared",
-   "element": null,
-   "missing": "910-4",
+   "element": "provider-rules",
    "note": "навыка у элемента нет"
   },
   "release-template": {
@@ -199,8 +197,7 @@
   },
   "research": {
    "class": "shared",
-   "element": null,
-   "missing": "910-4",
+   "element": "research",
    "note": "исследование рынка, SDK, API, веб-поиск (E4)"
   },
   "review-page": {
@@ -229,8 +226,7 @@
   },
   "shape-the-need": {
    "class": "shared",
-   "element": null,
-   "missing": "910-4",
+   "element": "shape-the-need",
    "note": "метод формы запроса; у элемента свои формы: ответ, маршрут, страница, виджет, инструмент, сосед через need"
   },
   "skill-creator": {
@@ -318,8 +314,7 @@
   },
   "use-deep-memory": {
    "class": "shared",
-   "element": null,
-   "missing": "910-4",
+   "element": "use-deep-memory",
    "note": "«запомни / напомни» есть у всех, навыка у элемента нет"
   },
   "use-deploy": {
@@ -339,8 +334,7 @@
   },
   "use-dynamic-pages": {
    "class": "shared",
-   "element": null,
-   "missing": "910-4",
+   "element": "use-dynamic-pages",
    "note": "страницы с данными по запросу, админ-списки — «условно Facebook» (3482)"
   },
   "use-dynamic-workflows": {
@@ -560,6 +554,12 @@
   "github-element": {
    "class": "element"
   },
+  "help-in-browser": {
+   "class": "shared",
+   "core": "help-in-browser",
+   "since": "910-4",
+   "note": "the person stuck in a foreign interface of its work — the element acts in their Chrome"
+  },
   "humanizer": {
    "class": "shared",
    "core": "humanizer"
@@ -616,9 +616,21 @@
   "product-quiz": {
    "class": "element"
   },
+  "provider-rules": {
+   "class": "shared",
+   "core": "provider-rules",
+   "since": "910-4",
+   "note": "the rule, the price, the lawful way — Anthropic and the platforms"
+  },
   "repeated-work-to-scripts": {
    "class": "shared",
    "core": "repeated-work-to-scripts"
+  },
+  "research": {
+   "class": "shared",
+   "core": "research",
+   "since": "910-4",
+   "note": "an outside product, SDK or API for its work: primary sources, a live probe, the record kept"
   },
   "reverse-engineer-anything": {
    "class": "element",
@@ -640,6 +652,12 @@
   "shadcn": {
    "class": "shared",
    "core": "shadcn"
+  },
+  "shape-the-need": {
+   "class": "shared",
+   "core": "shape-the-need",
+   "since": "910-4",
+   "note": "the method from inside the element: answer, route, clock, neighbour"
   },
   "soft-navigation": {
    "class": "shared",
@@ -674,6 +692,12 @@
     "use-roles"
    ]
   },
+  "use-deep-memory": {
+   "class": "shared",
+   "core": "use-deep-memory",
+   "since": "910-4",
+   "note": "its own space of the node memory (npm run memory); a native passes to the main agent"
+  },
   "use-design": {
    "class": "element",
    "side-of": [
@@ -683,6 +707,12 @@
   "use-development-docs": {
    "class": "shared",
    "core": "use-development-steps"
+  },
+  "use-dynamic-pages": {
+   "class": "shared",
+   "core": "use-dynamic-pages",
+   "since": "910-4",
+   "note": "a page with data read at request time: static shell, dynamic widget, the door is the lock"
   },
   "use-element-tree": {
    "class": "shared",

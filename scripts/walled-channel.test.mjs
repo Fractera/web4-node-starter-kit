@@ -125,11 +125,16 @@ t('839-11/12: behind the wall the element marks its own home — onboarding, the
   assert.equal(o.file.hasCompletedOnboarding, true); assert.equal(o.file.theme, 'dark')
   assert.equal(o.file.oauthAccount.emailAddress, 'm@x.test')
   assert.equal(o.file.projects[o.folder]?.hasTrustDialogAccepted, true); assert.equal(o.file.projects[o.data]?.hasTrustDialogAccepted, true)
+  assert.equal(o.file.claudeInChromeDefaultEnabled, true, '910-4: Chrome on by default in the own home of the element'); assert.match(o.said, /Chrome/)
   assert.ok(o.calls[0].prog === 'node' && o.calls[1].prog === 'node', 'the marks are written by the element, not the node')
   assert.match(o.said, /отмечено/); assert.match(o.said, /доверенными/)
   assert.equal(o.again, '', 'a second session finds everything marked and writes nothing')
   assert.equal(o.install.cmd, process.execPath); assert.equal(o.calls[2].env.CLAUDE_CONFIG_DIR.endsWith('claude'), true)
   assert.equal(Object.keys(o.file.projects).some((k) => !k.endsWith('shop')), false, 'only its own two folders — never the repository root')
+})
+t('910-4 negative: a person who turned Chrome off in their own home keeps it off — the node only fills a preference never chosen', () => {
+  const o = markRun('walled', { file: JSON.stringify({ oauthAccount: { emailAddress: 'm@x.test' }, projects: {}, claudeInChromeDefaultEnabled: false }) })
+  assert.equal(o.file.claudeInChromeDefaultEnabled, false); assert.doesNotMatch(o.said, /Chrome/)
 })
 t('negative: walled, but the helper cannot run it as the element — the node never writes the element\'s file itself', () => {
   const o = markRun('refused')

@@ -30,9 +30,20 @@ Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обр�
 содержать кнопку внизу каждого сообщения и не должны исчезать из ленты…»; 3496 «Нет я не хочу ради одной этой задачи собирать проекты
 и терять время»; card 90815c28 (09:03) «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в
 тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.»; card b8152657 (09:09) «Да».
-**First, on waking:** the CI run of `c851673a` on `workbench` (`gh run list -R aifa-agi/web4-node-starter-kit -b workbench -L 3`): windows
-must be green now (the settings-carry test read git's stderr; reproduced here with `GIT_CONFIG_PARAMETERS="'core.autocrlf=true'"`);
-a further windows-only failure may hide behind it (the chain stopped at the first) — fix it before Roma hears. macOS was only cancelled.
+**CI `e46cb955` (run 47344018960):** ubuntu ✓, windows ✓ (the `c851673a` fix holds), macOS «not acquired by Runner» — GitHub's capacity.
+**910-4 IN PROGRESS (uncommitted, 14:30 Canary):** six element skills written in the one source (`lib/instructions/skills/own-service-props-skills/
+{help-in-browser,shape-the-need,research,use-deep-memory,provider-rules}/SKILL.src.md`, `skills/use-dynamic-pages/` + `.row`), @C/@N
+variants (native has no `npm run memory`, no study pass, no act-for-the-person); classes (6 `missing` → `element`, 6 element entries
+`since 910-4`); the element source's group row +5 names; `memory.md` one clause: an element keeps its own work in its own space;
+custom got `impeccable` + `design-taste-frontend` (copied from root, rows in build.md and README); PASS_MAX 24 000 → 26 000 in the three
+templates' `check-skill-process` + core PASS_BUDGET (my decision: 24 000 was the wrong belief of 717-4, the node writes ≥ 30 000);
+Chrome on by default in an element's OWN Claude home (`markOwnHome`, kits source + 13 copies by `agent-kit:update -- <group>`;
+`walled-channel.test.mjs` +1 assertion +1 negative, spoil-and-restore seen). Root does NOT get know-the-owner (it is for an app of its
+own; root is always part of the project) — my decision, say it. Templates written; root and native prebuild RC=0; custom after the probe.
+**DEFECT (mine):** `build.mjs templates` without `ROOT_TEMPLATE_DIR` writes root into the LIVE `WEB4-ITEMS/user/root` — I did it at 13:51
+(the same debris from 2026-12-03 19:50 was already there: proactivity, repeated-work-to-scripts, secret-form). The auto-mode classifier
+refused my cleanup (git checkout + rm) — it is Roma's decision: a card with the restore script at the end of 910-4. ALWAYS
+`ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter`.
 **Next (Roma 3532 «продолжаем»): 910-4 — skill parity, queue 1** (`new-steps/910/910-4.md`): help-in-browser, shape-the-need, research, use-deep-memory,
 provider-rules, use-dynamic-pages for the element; root gets know-the-owner; custom the design skills root has. NOTE for its plan:
 «the pass fits 24 000» is now OUR cost ceiling, not Claude Code's — `element-isolate` writes every element a budget that fits its
