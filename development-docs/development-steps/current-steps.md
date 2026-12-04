@@ -9,7 +9,10 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Active:** step **912** «the projects tree goes deep as chats, mirrored into the graph, threads on the clock» — APPROVED (Roma 3602
 «Спасибо работаем», card e9f37b3a closed). Plan `new-steps/912/912-main.md` + `912-1.md … 912-6.md`; intake with every word of Roma
-3565–3602 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`, summary `completed-steps/912-1.md`). Step **910** stays open around it:
+3565–3602 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`, summary `completed-steps/912-1.md`). **912-2 IN WORK** (2026-12-04 17:20):
+the data layer committed in the custom workshop `89b2161` (threads, mirror, words, `npm run projects`, 13 samples green, live probe
+12/13 · 1/8); the screens' MOCKUP sent to Roma (Telegram 3610–3613, files `logs/912-mockup/*.png`, builder `logs/912-mockup/build.py`)
+with the card 73298438 (`--answer`) — NO screen code before his word (3595). Step **910** stays open around it:
 910-1 … 910-5, **910-10** (`ba915160`, «Which store» in `use-deep-memory`) and **910-11** (`f61a6f7f`, the four know their tools) DONE;
 910-6 (the instruction) → 910-7 (the Mini App's groups) → 910-8 (the proof and ONE template release for 910 + 912) come AFTER 912.
 **Roma's order 3587 (verbatim):** «…закрываем проблемы не эффективного использования глубинной памяти – строим взаимодействие маршрутов и
@@ -82,6 +85,11 @@ hop by hop before building (3488's Mini App groups); on the phone he cannot past
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
 
 ## Measured — do not measure again (evergreen only)
+
+- The thread search on the live graph, 912-2 (`logs/912-2-graph-probe.mjs`, space `probe-9122b`): the graph alone 10/13 paraphrases,
+  bare «STO» → nothing even when the thread says STO, «с комодом» → the Lanzarote hotel; merged with the words layer 12/13 (miss: an
+  English paraphrase of a Russian thread), outside 1/8 («рецепт борща» → graph noise, g2+w0 like true English hits — no clean cut);
+  a card change re-sent with the same anchor: +0 chunks, a new event +1; the query answer's mark is `file_path` (`origin` = «node»).
 
 - The graph (LightRAG 1.5.7, MiniLM-L12) on this node, 912-1: a query ≈ 3.5 s (p50 3529 ms, p95 3632 ms — a process per call); a
   repeated insert REPLACES an entity's description, CHUNKS accumulate; threshold 0.45: 11/12 paraphrases, 1/8 leaks (0.4: 11/12, 2/8;
