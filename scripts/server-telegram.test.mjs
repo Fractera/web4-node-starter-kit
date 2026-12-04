@@ -118,4 +118,37 @@ await t('824 (Telegram 515–517): the starter set by the bridge is seen by ever
   }
 })
 
+// 907-2 (Roma 3431): the element bot's «no Claude account» reply carries a button into its own sign-in page, never a link to the panel
+t('907-2 no-account: a button signed by the element\'s own bot, words with no link; a taken element hears «your subscription»', () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = req('node:fs')
+  const { join } = req('node:path')
+  const tmp = mkdtempSync(join(req('node:os').tmpdir(), 'tg907-'))
+  const cwd = process.cwd()
+  const file = req.resolve('../app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/telegram.cjs')
+  const fresh = () => { delete req.cache[file]; return req(file) }
+  try {
+    process.chdir(tmp)
+    let b = fresh()
+    // negative first: no HTTPS address — no button, the old words with the link
+    assert.deepEqual(b.signInKeyboard(b.ASK.ru, 'no-account', 'jgxq7'), {})
+    assert.match(b.failedWords(b.ASK.ru, 'Сосиска', 'no-account', 'jgxq7', null, { button: true }), /http:\/\/localhost/)
+    mkdirSync(join(tmp, 'logs'), { recursive: true })
+    writeFileSync(join(tmp, 'logs', 'domain.json'), JSON.stringify({ zone: 'fractera.ai' }))
+    b = fresh()
+    const k = b.signInKeyboard(b.ASK.ru, 'no-account', 'jgxq7')
+    const btn = k.reply_markup.inline_keyboard[0][0]
+    assert.equal(btn.text, 'Войти в Claude')
+    assert.match(btn.web_app.url, /^https:\/\/architect\.fractera\.ai\/api\/node\/tg-app\?el=jgxq7&view=claude&lang=[a-z]{2}$/)
+    const w = b.failedWords(b.ASK.ru, 'Сосиска', 'no-account', 'jgxq7', null, { button: true })
+    assert.match(w, /кнопкой ниже/); assert.match(w, /тот же аккаунт Claude/); assert.ok(!/https?:/.test(w), w)
+    assert.deepEqual(b.signInKeyboard(b.ASK.ru, 'memory', 'jgxq7'), {}, 'negative: another reason — no button')
+    assert.deepEqual(b.signInKeyboard(b.ASK.ru, 'no-account', 'build'), {}, 'negative: the main agent — no element page')
+    mkdirSync(join(tmp, 'data', 'node'), { recursive: true })
+    writeFileSync(join(tmp, 'data', 'node', 'invites.json'), JSON.stringify({ elements: { jgxq7: { state: 'taken' } } }))
+    assert.match(b.failedWords(b.ASK.ru, 'Сосиска', 'no-account', 'jgxq7', null, { button: true }), /на вашей подписке Claude — подключите её один раз кнопкой ниже/)
+  } finally {
+    process.chdir(cwd); delete req.cache[file]; rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
 console.log(process.exitCode ? `===SERVER_TELEGRAM_FAILED=== ${passed} passed` : `===SERVER_TELEGRAM_OK=== ${passed} passed`)

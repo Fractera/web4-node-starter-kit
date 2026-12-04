@@ -1757,4 +1757,6 @@ module.exports = {
   personName,
   // 666: the effort after Opus, ultracode, the closing words — `onButton` and `askEffort` exported for the probe with a stub Bot API.
   EFFORTS, onButton, askEffort, tellClosed, tellUltraMissing,
+  // 907-2: the no-account reply and its sign-in button — exported for the probe
+  ASK, failedWords, signInKeyboard,
 }
