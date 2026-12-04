@@ -9,53 +9,37 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Active:** step **910** «the element is the main agent in miniature» (Roma 3478–3488) — APPROVED (card b8152657, 09:09: «Да»; and
 «Проектирование продукта» moves under «Строительство» in the core's panel too). Plan: `new-steps/910/910-main.md` + `910-1.md … 910-8.md`.
-Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`), **910-2 DONE** (`bb4c2771`, `567443be`; workshops LOCAL until the one
-release of 910-8: custom `ca2f558`, root `8e3056b`, native `bc80d68`). Summaries: `completed-steps/910-1.md`, `910-2.md`.
-Also done today: **911** (`75cffbf3`): a question to the person is a card (`npm run ask-person -- "…" --answer`, its Telegram message
-stays with «📲 Открыть»); `progress.cjs` keeps a reply that asks; the law in `lib/agent-kit/chat.md`. Roma 3496: «Нет я не хочу ради
-одной этой задачи собирать проекты и терять время» — no core build for it. Waiting a release (Roma's explicit build yes, law 3319):
-907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
+Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`; proof 3 failed at the fresh session and was fixed: `259df484`),
+**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`; workshops custom `db536bf`, root `389ca7b`, native `5ad7642`).
+Workshops LOCAL until the one release of 910-8 (custom `db536bf`, root `389ca7b`, native `5ad7642`). Summaries: `completed-steps/910-1.md`,
+`910-2.md`, `910-3.md`. Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
+Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
 
-## Letter to my next session (2026-12-04 ~12:55, window 57 % — reset at the boundary 910-2 → 910-3)
+## Letter to my next session (2026-12-04 ~14:30, window ~75 % — reset at the boundary 910-3 → 910-4)
 
-**Roma's words this session, verbatim:** 3493 (08:47) «…те вещи когда ты обращаешься ко мне с вопросом или хочешь получить подтверждение
-должно содержать кнопку внизу каждого сообщения и не должны исчезать из ленты. Сделай это прямо сейчас потом продолжай»; 3496 (above);
-card 90815c28 (09:03): «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в тех случаях,
-когда они явно нужны. Цветные метки — да, оставь только главному агенту.»; card b8152657 (09:09): «Да».
-**First, on waking:** (1) read your system skill listing — the 19 skills use-chat … use-widgets must come WITH descriptions (910-1's
-listing fix, 41 732 → 37 734): write the result into `completed-steps/910-1.md` «Proofs» 3; (2) the CI run on `workbench`:
-`gh run view 47337962800 -R aifa-agi/web4-node-starter-kit` — ubuntu green expected; macOS «not acquired» is GitHub's; windows must be
-green now (bot-factory, invites, hosting-launch, node-window POSIX checks guarded) — anything else red is mine, fixed before Roma hears.
-**Next: 910-3 — no a2a, H2H, f2f in custom and root** (`new-steps/910/910-3.md`). The survey is DONE, do not redo it:
-- THE BOUNDARY: cut what makes the element SELL to outside AGENTS (a2a selling, orders, Lagrix search f2f, H2H, Web4 visibility, the
-  first-contact fee, Nostr tags); KEEP the A2A protocol as the i2i wire (agent card, `/api/a2a`, `lib/a2a/*`, `npm run a2a -- card`,
-  the outbound guard), the core's need-ladder (brothers → marketplace → Lagrix simulated → build), and a person's site selling to people
-  (`use-machine-copy` «A page that sells a service», orders of a shop).
-- f2f: `.claude/skills/build-skills/skills/use-f2f`, `scripts/f2f.mjs`, `package.json` «f2f», `build.md` Steps 1b lines 87–89 (the f2f
-  rung), `use-i2i` line 69, the skills README row — custom AND root.
-- H2H (Roma: «всё убирай»): the branch `app/[lang]/(protectedLayer)/messenger-h2h/` (16 files) and its wiring — `components/messenger/*`
-  kind 'h2h' (shared with H2A — keep H2A), `lib/menu/account-links.ts:56` (hidden since 645-3), `app/api/pages/route.ts:20` roles,
-  `scripts/check-routes.mjs:66–69`, `lib/parts/PARTS.json` paths (check:parts-map), `use-messenger` and `use-element-tree` texts, the
-  tree manifest; the passport `messengers.h2h`. The core's extra Telegram slots h2h/orders/work (552-6, agent kit) — a debt, name it.
-- The passport defaults (custom, root): now `messengers {h2a:true,h2h:true,a2a:true}`, `visibility:"network"` → h2h false, a2a false,
-  visibility `node`; keep the schema fields (`nostr`, `marketplace`) — the core reads them.
-- Texts: `describe-element` (no `visibility: network`, no offer outside), `passport-description` (no Nostr search for strangers),
-  `own-service-props-detection` (no «what you sell»), `a2a-conversation` line 12 (Lagrix/a2a working → the i2i wire), the instruction
-  source §1 @C («You may work for others … a2a … f2f … H2H» — still there) and §6 («Outbound A2A guard» → for i2i; the `messengers`
-  flags line), the templates' glossary «order» line.
-- My CLAUDE.md by Roma's 3486 word (sections 1–8, then `npm run check:instruction -- --seal`): §1 «A Web4 node», §2 «Three protocols», §3
-  capability cards + first-contact fee, §3 the stale element-menu line, §5 «Messenger» + «npm run web4», §6 the order line, §7
-  customer/contractor + «Web4 ready»; ADD «a new core skill is born with its class (skill-classes.json; check:skill-classes)» (910-1's
-  promise); FIX §8 «analytics — `connect-google-analytics`» → the element's skill (the core has none). Core: `npm run web4` refuses a
-  custom element; BACKLOG line «native elements gain a2a for the architect when Lagrix lives» (3486).
-- Then the registry (`use-f2f` cut done), the templates' prebuild ×2, the core's prebuild, a probe with its negative control (old template
-  tag v0.3.263 loads use-a2a for «продай свою услугу агентам других узлов»), commits, the summary.
-**Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; `MODES_FILE=…` for an old
-modes.cjs, `PROBE_OUT=…`; the generator `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter node lib/instructions/element/build.mjs
-templates [--only custom|root|native]` (also `core`, `coverage`); a template's prebuild: `cd data/workshop/<t> && git add -A . && npm run
-prebuild` (guards read the index); `check:skill-classes -- --strict`. Budget room: root design 23 988 of 24 000 (12!), custom main
-23 313; template DESC_MAX 440 — 910-4 shortens descriptions BEFORE adding a skill. The templates' `scripts/parts.mjs` drops the first
-query word without `--kind` (fix in 910-7). The 5-hour usage limit stopped me 09:55–12:40 today — say a long run's cost first.
+**Roma's words this session:** none new — he read four lines in Telegram (3516–3520): the reset, the listing defect, the fix, 910-3 begun.
+Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обращаешься ко мне с вопросом или хочешь получить подтверждение должно
+содержать кнопку внизу каждого сообщения и не должны исчезать из ленты…»; 3496 «Нет я не хочу ради одной этой задачи собирать проекты
+и терять время»; card 90815c28 (09:03) «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в
+тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.»; card b8152657 (09:09) «Да».
+**First, on waking:** the CI run of `c851673a` on `workbench` (`gh run list -R aifa-agi/web4-node-starter-kit -b workbench -L 3`): windows
+must be green now (the settings-carry test read git's stderr; reproduced here with `GIT_CONFIG_PARAMETERS="'core.autocrlf=true'"`);
+a further windows-only failure may hide behind it (the chain stopped at the first) — fix it before Roma hears. macOS was only cancelled.
+**Next: 910-4 — skill parity, queue 1** (`new-steps/910/910-4.md`): help-in-browser, shape-the-need, research, use-deep-memory,
+provider-rules, use-dynamic-pages for the element; root gets know-the-owner; custom the design skills root has. NOTE for its plan:
+«the pass fits 24 000» is now OUR cost ceiling, not Claude Code's — `element-isolate` writes every element a budget that fits its
+listing (`lib/agent-kit/skill-budget.mjs`, floor 30 000); decide by cost: shortening still saves tokens in every session, raising
+PASS_BUDGET is legal. Each new skill: one source (`lib/instructions/skills/`, labels @K/@E/@C/@N), class in skill-classes.json,
+description ≤ 200, then `build.mjs templates`, the templates' prebuild ×3, the probe with a negative control.
+**Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; the old template as a
+worktree (`git -C <workshop> worktree add -f --detach <scratch> v0.3.263`) and the pre-910 modes as `lib/agent-kit/modes.pre910.tmp.cjs`
+(`git show bb4c2771^:lib/agent-kit/modes.cjs`; it must sit beside the real one — relative requires) with `MODES_FILE=`; delete both
+after. The listing probe (Claude Code's own debug line + the model's view): `scratchpad/listing-probe/probe.mjs` pattern — `claude -p
+--model haiku --settings '{telegram off, disableAllHooks}' --strict-mcp-config --debug-file …`, grep «Skill listing over budget».
+Claude Code 2.1.336 facts: budget = window(200 000) × 4 × `skillListingBudgetFraction`; without it a server flag (30 000); over it
+whole descriptions drop, recently used kept first; `skillOverrides` value `name-only` exists. NEVER try a mutating node command on a
+real element before reading its kind (I flipped k9u76, a native, and reverted it — 910-3 «Mistakes»). zsh does not split `$a`:
+`${=a}`. A template's prebuild: `cd data/workshop/<t> && git add -A . && npm run prebuild`; `check:skill-classes -- --strict`.
 **Clues kept:** a core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (law
 3319); uncommitted core code stops every release script; work inside WEB4-ITEMS is refused to me; watch release cards with
 `require('./lib/node/person-run.cjs').status(root, <card>)`; a deploy's end is `logs/deploy-state.json` `running:false` with `results`.
