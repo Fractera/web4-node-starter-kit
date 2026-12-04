@@ -31,7 +31,7 @@ the real clock + a recording stub of the core's doors (`scratchpad/9125/live/stu
 `logs/runtime.json` names the stub's port; `SERVICE_DATA_DIR/domain.json` → an https site for the link); back up and restore the
 workshop's `data/cron.json`, delete its `cron-runs.jsonl`. Owed and said: the Telegram message with its button seen live, the real core
 door, the `--work` alarm live — 910-8's fresh element.
-**Next action — 912-7** (`new-steps/912/912-7.md`): «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in
+**Next action — 912-7 IN CODE** (plan checked 21:50, decisions in `912-7.md` «The plan checked against the code»): «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in
 the element's storage) taken by the template; own artifact tools by a skill, ids never colliding with the kit's; Roma 3661's test case —
 an artifact of JavaScript with comments → the core's `code-view` (shiki), a new artifact kind is a TOOL and a build said to the person.
 Plan check against the code → code. Then 912-6 (outside channels), then 910-6.
@@ -70,6 +70,10 @@ hop by hop before building (3488's Mini App groups); on the phone he cannot past
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
 
 ## Measured — do not measure again (evergreen only)
+
+- The storage and an element's picture, 912-7 (`logs/912-7-media-probe.mjs`): `visibility=private` is unreadable even by its owner
+  (`/media/<id>/file` 404, no other door); the default `public` is read ONLY by the owner's key (another element 404, no key 401, not
+  in another's list) — and the element's open route `/api/media/<id>/file` serves it to anyone holding the id.
 
 - The thread search on the live graph, 912-2 (`logs/912-2-graph-probe.mjs`, space `probe-9122b`): the graph alone 10/13 paraphrases,
   bare «STO» → nothing even when the thread says STO, «с комодом» → the Lanzarote hotel; merged with the words layer 12/13 (miss: an
