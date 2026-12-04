@@ -13,8 +13,9 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 the data layer committed in the custom workshop `89b2161` (threads, mirror, words, `npm run projects`, 13 samples green, live probe
 12/13 · 1/8); the screens' MOCKUP sent to Roma (Telegram 3610–3613, files `logs/912-mockup/*.png`, builder `logs/912-mockup/build.py`)
 with the card 73298438 — REJECTED by Roma 3614 (a tree of any depth, one screen for every level, files hold the conveyor and
-artifacts; verbatim in the intake); my reading + mockup v2 sent 3618–3623, card dafac5de («＋ Добавить» or agent only) — the re-plan
-of 912-2 waits for his word. NO screen code before it (3595). Uncommitted in the workshop, riding with the screens:
+artifacts; verbatim in the intake); my reading + mockup v2 sent 3618–3623; 3624 «Целом все правильно» + the timeline's statuses and
+folding (mockup 4b sent 3626). 912 RE-PLANNED (912-main §4–§5, 912-2 rewritten for the tree, 912-7 artifacts new; plan sent 3629) —
+card ab833079 waits: the plan's yes + «＋ Добавить» on every level or the agent only. NO code before it. Uncommitted in the workshop, riding with the screens:
 `tg/_libs/threads.ts` (the server's reader: itemChats, chatOf, nextRun), `projectPlace()` kind `thread`, JSDoc in threads.mjs (types
 green). Skills `0ed5ac6`/`c1893c1`/`9108e93` + core `1b36a149`, BACKLOG `b7ea2055`. The screens' live proof: the workshop's own
 `APP_DB_PATH=<scratch>/dev.db npx next dev -p 8913 -H 127.0.0.1` (owner at the machine passes the tg lock; ready ≈ 1 s, a screen ≈ 5 s).
