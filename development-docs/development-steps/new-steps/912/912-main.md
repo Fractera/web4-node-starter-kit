@@ -106,4 +106,7 @@ Also: Roma 3595 (TMA screenshots before and after, 912-2/912-3), 3598 (`thread-t
 hold the conveyor and «Перейти в чат» / «Артефакты», events with statuses folding open, artifacts as tools. My reading 3618 + the
 mockup v2 (3619–3626) — his «Целом все правильно» (3624) accepted it; card dafac5de («＋ Добавить» on every level?) waits. The
 re-shaped §4–§5 above go to him for the plan's yes before the code.
+**APPROVED — Roma 3630 (2026-12-04 18:03), verbatim:** «Да это именно то что я ожидаю увидеть.» (the re-plan 3629; card ab833079
+dropped — answered in the chat). «＋ Добавить» on every level — my decision, said in 3631. His question «the chat offers buttons into
+the Mini App, «просроченные вчера» too?» → yes: 912-4 (buttons by a phrase), 912-5 (overdue / today / tomorrow by a function).
 

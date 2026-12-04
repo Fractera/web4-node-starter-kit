@@ -238,3 +238,12 @@ It replaces the filter tabs of 3577 and my mockup (3610–3613, card 73298438); 
 проактивность так вот та самая про активность она как раз на этом этапе и проявят проявляет себя? Пожалуйста исправь предпоследнее скрины
 добавь к нему решение в раскрытом виде покажи чтобы было видно все режимы»
 
+## Roma 3630 (2026-12-04 18:03) — the plan approved; the chat answers with buttons into the Mini App
+«Да это именно то что я ожидаю увидеть. Мне кажется это очень эффективно инструмент о чем человек бы не говорил своей жизни какие бы не
+ставил планы в идеологии и интерактивности создаются такой интерфейс в которому можно вернуться достаточно в чате сказать что-то и чат
+предложит одну или несколько кнопок для того чтобы сразу же перейтина соответствующую вкладку мини Telegram приложения? Это реалистично? В
+том числе пользователь может спросить какие задания у меня были просроченные вчера также чат покажут кнопки верно?»
+My 3631: realistic — an inline button `web_app` opens the Mini App at an HTTPS address, «Available only in private chats between a user
+and the bot» (core.telegram.org/bots/api, InlineKeyboardButton, read 2026-12-04); buttons by a phrase → 912-4, «overdue / today /
+tomorrow» → 912-5; «＋ Добавить» on every level — my decision (uniform with his 826), his word can remove it.
+
