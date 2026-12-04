@@ -4,9 +4,14 @@
 //   npm run creator                          status: on or off, the node ID, the reports waiting
 //   npm run creator -- on | off              the architect's switch
 //   npm run creator -- allow                 the architect allowed sending (the first report's window: «Готово» = allow)
-//   npm run creator -- report --component <c> --class <error class> --summary "<short>" [--timeline …] [--expected …] [--got …]
-//                                            [--why …] [--result …] [--fix …] [--element <id>]  the main agent's report (by: main-agent);
-//                                            on a fingerprint the node already queued and not sent, it ENRICHES that report (877-2)
+//   npm run creator -- template [ru|en]      908-1: the empty full report — one `## <title>` per section of the standard
+//   npm run creator -- report --component <c> --class <error class> --file <report.md> [--element <id>]  the main agent's report
+//                                            (by: main-agent): the filled template; the gate (908-2) refuses a missing or thin section
+//                                            and names it. Single sections still go as flags: --human --summary --symptom --timeline
+//                                            --expected --got --influenced --accompanied --watch --why --guesses --fix --result.
+//                                            On a fingerprint the node already queued and not sent, it ENRICHES that report (877-2)
+//   npm run creator -- fixed <fingerprint> --commit <sha> [--step <n>]   908-4 «Выпустить решение» on the creator's node: the fix rides in
+//                                            the release (lib/node/creator-fixed.json); every sender sees its report closed after «Обновить»
 //   npm run creator -- show                  the text of every waiting report, as the creator's chat will read it
 //   npm run creator -- send                  one attempt to post the waiting reports to Fractera's door (855-4)
 //   npm run creator -- inbox on | off        Fractera's node only: the mailbox keeps signed reports until the creator's node pulls them (878-2)
@@ -62,18 +67,33 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     cc.setOn(ROOT, cmd === 'on')
     console.log(`===CREATOR_${cmd.toUpperCase()}===`)
   } else if (cmd === 'report') {
-    const r = cc.report(ROOT, { component: arg('component'), errorClass: arg('class'), summary: arg('summary'), timeline: arg('timeline'), expected: arg('expected'), got: arg('got'), why: arg('why'), result: arg('result'), fix: arg('fix'), element: arg('element'), by: 'main-agent' }, nodeFacts())
+    // 908-1: the full report comes as a file — a shell argument made the agent write short (Roma 3440)
+    let fromFile = {}
+    if (arg('file')) {
+      const p = cc.parseMarkdown(readFileSync(arg('file'), 'utf8'))
+      if (p.unknown) { console.log(`===CREATOR_REFUSED=== unknown section(s): ${p.unknown.map((h) => `«${h}»`).join(', ')} — use the headings of npm run creator -- template`); process.exit(1) }
+      fromFile = p.sections
+    }
+    const flags = Object.fromEntries(cc.SECTIONS.map((x) => [x.id, arg(x.id)]).filter(([, v]) => v != null))
+    const r = cc.report(ROOT, { ...fromFile, ...flags, component: arg('component'), errorClass: arg('class'), element: arg('element'), by: 'main-agent' }, nodeFacts())
     // 877-3: a report the main agent queued itself waits for the person the same way (the window and the bot); an enriched one is already shown
     if (r.queued) await cc.toPerson(ROOT, r.queued)
     console.log(r.enriched ? `===CREATOR_ENRICHED=== ${r.fingerprint} — the waiting report now carries your words; the person decides in its window` : r.queued ? `===CREATOR_QUEUED=== ${r.fingerprint} — waits for the person's «Отправить» in the panel` : r.folded ? `===CREATOR_FOLDED=== ${r.folded} (×${r.count} today)` : r.off ? '===CREATOR_OFF=== the architect switched the channel off — nothing queued' : `===CREATOR_REFUSED=== ${r.refused}`)
+    if (r.missing) console.log(`===CREATOR_THIN=== not queued — write these sections fully and run again: ${r.missing.join('; ')}`)
     if (r.refused) process.exit(1)
   } else if (cmd === 'send') {
     const r = await cc.flush(ROOT)
     console.log(`===CREATOR_SEND=== sent ${r.sent} · refused ${r.refused} · still waiting ${r.waiting}`)
+  } else if (cmd === 'fixed') {
+    const rec = cc.markFixed(ROOT, rest[0], { commit: arg('commit'), step: arg('step') })
+    console.log(rec ? `===CREATOR_FIXED=== ${rest[0]} → ${rec.commit}${rec.step ? ` (step ${rec.step})` : ''} — commit lib/node/creator-fixed.json with the release` : '===CREATOR_USAGE=== fixed <16-hex fingerprint> --commit <sha> [--step <n>]')
+    if (!rec) process.exit(1)
+  } else if (cmd === 'template') {
+    process.stdout.write(cc.template(rest[0] === 'en' ? 'en' : 'ru'))
   } else if (cmd === 'show') {
     for (const f of cc.waiting(ROOT)) console.log(`── ${f}\n${cc.text(JSON.parse(readFileSync(join(ROOT, 'data', 'node', 'creator-reports', f), 'utf8')).report)}\n`)
   } else {
-    console.log('===CREATOR_USAGE=== status | on | off | allow | report --component … --class … --summary … | show | send | inbox on|off|status | whoami')
+    console.log('===CREATOR_USAGE=== status | on | off | allow | template [ru|en] | report --component … --class … --file <report.md> | show | send | inbox on|off|status | whoami')
     process.exit(1)
   }
 }

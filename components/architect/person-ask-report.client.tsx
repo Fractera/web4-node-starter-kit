@@ -24,6 +24,8 @@ type Props = { ask: Ask; ui: PersonAskUi; dialogUi: AppDialogUi; lang: string; o
 export function PersonAskReport({ ask, ui, dialogUi, lang, onSaved, onHold }: Props) {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState<string | null>(null)
+  // 908-3 (Roma 3440): the human layer leads the window; the full report by the standard follows, scrolled by the dialog's body
+  const [human, setHuman] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>("read")
   const [reason, setReason] = useState("")
   const [dropping, setDropping] = useState(false)
@@ -44,7 +46,8 @@ export function PersonAskReport({ ask, ui, dialogUi, lang, onSaved, onHold }: Pr
     setOpen(true)
     if (text) return
     const r = await fetch(`/api/node/creator-report?name=${encodeURIComponent(ask.report ?? "")}&lang=${lang}`, { cache: "no-store", credentials: "include" }).catch(() => null)
-    const d = r ? ((await r.json().catch(() => null)) as { ok?: boolean; text?: string; reason?: string } | null) : null
+    const d = r ? ((await r.json().catch(() => null)) as { ok?: boolean; text?: string; human?: string; reason?: string } | null) : null
+    setHuman(d?.ok && d.human ? d.human : null)
     setText(d?.ok && d.text ? d.text : ui.report.failed.replace("{reason}", d?.reason ?? (r ? String(r.status) : "—")))
   }
   const post = async (action: "send" | "drop") => {
@@ -108,8 +111,11 @@ export function PersonAskReport({ ask, ui, dialogUi, lang, onSaved, onHold }: Pr
       <AppDialog open={open} onOpenChange={onOpenChange} title={ui.report.title} ui={dialogUi} size="md" footer={footer}>
         {phase === "read"
           ? (
-            <div className="whitespace-pre-wrap text-sm text-pretty" data-block="person-ask-report" data-person-ask-report-text>
-              {text ?? ui.report.loading}
+            <div className="flex flex-col gap-4" data-block="person-ask-report">
+              {human && <p className="text-base font-medium text-pretty" data-person-ask-report-human>{human}</p>}
+              <div className="whitespace-pre-wrap text-sm text-pretty opacity-80" data-person-ask-report-text>
+                {text ?? ui.report.loading}
+              </div>
             </div>
           )
           : (

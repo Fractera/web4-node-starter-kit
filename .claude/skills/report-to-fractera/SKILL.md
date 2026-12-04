@@ -24,11 +24,23 @@ Before a word to the person, look — model-free where you can:
 
 - You noticed it yourself — one line to the person: what you saw, why you think it is Fractera's, «подготовить отчёт разработчику?».
   Their words «сообщи разработчику Fractera» (in any form) are the yes.
-- Write it in the person's language, the human part first:
-  `npm run creator -- report --component <the native element's id or the core's part> --class <a short class: recall-miss,
-  excess-cost, wrong-answer…> --summary "<what happened, one line>" --expected "<…>" --got "<…>" --why "<why this is fixed in
-  Fractera's core, not on this node>" --result "<what the fix gives every node>" --fix "<how you would fix it>" [--element <id>]`
-- The node shows it to the person: the bot's 📮 message and the window «Открыть отчёт» → «Отправить» / «Не отправлять». Tell them in
+- Write it by the standard (step 908, Roma 3440: «описание должно создаваться и проходить все сторожи … может быть сколько угодно
+  объемным») — Mozilla's Bugzilla «Bug writing guidelines» with Roma's list — in the person's language, as a file, never as short flags:
+  1. `npm run creator -- template ru > <scratchpad>/report.md` — one `## <title>` per section.
+  2. Fill every section. **Для человека** — 1–3 plain sentences (40–400 characters): what breaks for a person, no code words; it is
+     the only text the window and every notification show. **Кратко** — one unique line a developer can search by. **Как проблема
+     себя обнаружила** — what was seen, where, when. **Что предшествовало — шаги воспроизведения** — numbered, exact commands and
+     presses, the shortest path that repeats it. **Что должно было получиться / Что получилось на самом деле** — each a fact.
+     **Что на это повлияло — среда** — core commit, template versions, the element, this computer or a server, what was changed
+     before. **Что сопровождало** — the proving log lines and errors, whole, not whole logs. **На что обратить внимание** — what the
+     developer may miss. **Почему это важно и системно, а не дело самого узла** — the proof from §1. **Догадки** — kept apart from
+     the facts. **Как бы я исправил**, **Что исправление даст всем узлам**.
+  3. `npm run creator -- report --component <the native element's id or the core's part> --class <a short class: recall-miss,
+     excess-cost, wrong-answer…> --file <scratchpad>/report.md [--element <id>]`
+  The gate refuses a missing or thin section (`===CREATOR_THIN===` names each) — write it fully and run again; a report has no length
+  limit but 200 KB, so nothing is ever cut — never shorten to fit.
+- The node shows it to the person: the bot's 📮 message and the window carry the human line; «Открыть отчёт» shows it first and the
+  full text under it → «Отправить» / «Не отправлять». Tell them in
   one line that the window waits. You never send it, never press for them, never call the door. The architect or the node's
   administrator may press it.
 - After «Отправить» the window itself answers (step 878): «Сервер создателя получил ваше обращение» — Fractera's mailbox kept it, and

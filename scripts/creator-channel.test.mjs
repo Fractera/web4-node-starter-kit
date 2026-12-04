@@ -70,7 +70,8 @@ t('negative: a report without its component, class or summary is refused', () =>
 t('Roma\'s shape of the text', () => {
   const s = cc.text(env.report, 'ru')
   assert.match(s, /^Я Fractera с ID: fr-[0-9a-f]{16}, мой сайт: https:\/\/example\.org, обнаружил потенциальную системную ошибку/)
-  assert.match(s, /Описание коротко: The build stopped/)
+  assert.match(s, /Кратко:\nThe build stopped/)
+  assert.equal(cc.humanText(env.report, 'ru'), `Узел ${env.report.node.id} (https://example.org): The build stopped at check:static`, '908-1: an old report without `human` — its summary')
 })
 
 t('855-5: a failed build on an ordinary node queues one report; on the creator\'s own node it is skipped (negative)', () => {
@@ -173,6 +174,57 @@ await (async () => {
 })().catch((e) => { failed += 1; console.log(`  ✗ 878-2/878-3: ${e.message}`) })
 rmSync(fractera, { recursive: true, force: true })
 
+// 908 (Roma 3440): a thin report never reaches the person; a long one arrives whole; Markdown sections by the template; 413 waits
+t('908-2: a thin main-agent report is refused with the missing sections named; nothing is queued (negative first)', () => {
+  const n = mkdtempSync(join(tmpdir(), 'creator-908-'))
+  const r = cc.report(n, { component: 'memory', errorClass: 'recall-miss', summary: 'a phrase is not found', why: 'x', by: 'main-agent' }, {})
+  assert.equal(r.refused, 'thin')
+  for (const id of ['human', 'symptom', 'timeline', 'expected', 'got', 'why']) assert.ok(r.missing.some((m) => m.includes(`(${id},`)), `${id} named: ${r.missing}`)
+  assert.equal(cc.waiting(n).length, 0)
+  rmSync(n, { recursive: true, force: true })
+})
+t('908-1: a 20 000-character section arrives whole (no 1200 cut), signed; a report over 200 KB is refused (negative)', () => {
+  const n = mkdtempSync(join(tmpdir(), 'creator-908b-'))
+  const long = `${'The recall answered nothing for a phrase kept the same day. '.repeat(330)}END-OF-SECTION`
+  assert.ok(long.length > 19_000)
+  const full = { human: 'The deep memory does not find a phrase it kept an hour ago when asked in other words.', summary: 'recall misses a phrase kept today', symptom: long, timeline: 'npm run remember -- "…" at 10:00, then npm run remind -- "<other words>" at 11:00 — nothing found.', expected: 'the kept phrase with its date', got: '«nothing found» with score 0.31', why: 'the memory is a native element every node runs; the miss comes from its threshold, not from this node\'s data or settings.', by: 'main-agent' }
+  const r = cc.report(n, { component: 'memory', errorClass: 'recall-miss', ...full }, {})
+  assert.ok(r.queued, JSON.stringify(r))
+  const env2 = JSON.parse(readFileSync(r.queued, 'utf8'))
+  assert.ok(env2.report.symptom.endsWith('END-OF-SECTION'), 'the section arrived whole')
+  assert.equal(cc.verify(env2), true)
+  const huge = cc.report(n, { component: 'memory', errorClass: 'huge', ...full, symptom: 'word '.repeat(7_800), accompanied: 'line '.repeat(7_800), watch: 'look '.repeat(7_800), guesses: 'mayb '.repeat(7_800), fix: 'mend '.repeat(7_800), result: 'gain '.repeat(7_800) }, {})
+  assert.match(String(huge.refused), /too big/)
+  rmSync(n, { recursive: true, force: true })
+})
+t('908-1: the Markdown template parses back into its sections; an unknown heading is named, never dropped silently (negative)', () => {
+  const md = cc.template('ru').replace('## Для человека\n', '## Для человека\nКоротко для человека.\n').replace('## Кратко\n', '## Кратко\nСуть.\n')
+  const p = cc.parseMarkdown(md)
+  assert.equal(p.sections.human, 'Коротко для человека.'); assert.equal(p.sections.summary, 'Суть.')
+  assert.equal(cc.parseMarkdown(cc.template('en')).sections.why, '')
+  assert.deepEqual(cc.parseMarkdown('## Something else\ntext').unknown, ['Something else'])
+})
+await (async () => {
+  const n = mkdtempSync(join(tmpdir(), 'creator-908c-'))
+  const q = cc.report(n, { component: 'core-build', errorClass: 'build-failed', summary: 'x', by: 'trigger' }, {})
+  const nm = q.queued.split(/[\\/]/).pop()
+  const s413 = await cc.sendOne(n, nm, { fetchImpl: async () => ({ status: 413 }) })
+  assert.equal(s413.to, null, '413 — the receiving door is older: the report waits'); assert.equal(cc.waiting(n).length, 1)
+  assert.equal((await cc.sendOne(n, nm, { fetchImpl: async () => ({ status: 400 }) })).to, 'refused', 'negative: 400 is still a refusal')
+  rmSync(n, { recursive: true, force: true })
+  console.log('  ✓ 908-1: a 413 keeps the report waiting for the receiver\'s update; a 400 is refused (negative)')
+})().catch((e) => { failed += 1; console.log(`  ✗ 908-1 413: ${e.message}`) })
+
+t('908-4: «Выпустить решение» marks a fingerprint fixed and the sender sees it closed; a bad fingerprint or commit writes nothing (negative)', () => {
+  const n = mkdtempSync(join(tmpdir(), 'creator-908d-'))
+  mkdirSync(join(n, 'lib', 'node'), { recursive: true })
+  assert.equal(cc.markFixed(n, '../../x', { commit: 'abc1234' }), null)
+  assert.equal(cc.markFixed(n, '0123456789abcdef', { commit: 'not a sha' }), null)
+  assert.equal(cc.markFixed(n, '0123456789abcdef', { commit: 'abc1234', step: '908' }).commit, 'abc1234')
+  assert.equal(JSON.parse(readFileSync(join(n, 'lib', 'node', 'creator-fixed.json'), 'utf8'))['0123456789abcdef'].step, '908')
+  rmSync(n, { recursive: true, force: true })
+})
+
 // 877-2/877-3 (Roma 2316): the main agent ENRICHES a waiting trigger report; one report — one decision: «Отправить» or «Не отправлять»
 await (async () => {
   const rd = createRequire(import.meta.url)('node:fs').readdirSync
@@ -181,13 +233,14 @@ await (async () => {
   const q = cc.report(n, { component: 'node-update', errorClass: 'update-failed', summary: 'guards: quiz-plan-copies', by: 'trigger' }, facts)
   assert.ok(q.queued, JSON.stringify(q))
   const name = q.queued.split(/[\\/]/).pop()
-  const e = cc.report(n, { component: 'node-update', errorClass: 'update-failed', summary: 'guards: quiz-plan-copies', why: 'a stale workshop of the server stops every update', result: 'no node stops on an old template copy', fix: 'compare workshops on the creator node only', by: 'main-agent' }, facts)
+  const e = cc.report(n, { component: 'node-update', errorClass: 'update-failed', summary: 'guards: quiz-plan-copies', human: 'Every node update stops on a stale template copy kept in the server\'s workshop; the node goes back to its old core.', symptom: 'npm run node:update ended with UPDATE_FAILED; the guard quiz-plan-copies named three files of the workshop as stale.', timeline: 'The architect pressed «Обновить» on the server; the fork was pulled, the prebuild ran, the guard stopped it before the build.', expected: 'the new core built and running', got: 'the update failed; the previous core runs again', why: 'a stale workshop of the server stops every update — every server that ever released a template carries one, so it is the core\'s defect, not this node\'s', result: 'no node stops on an old template copy', fix: 'compare workshops on the creator node only', by: 'main-agent' }, facts)
   assert.ok(e.enriched, `877-2: the agent's words enrich the waiting report, never fold: ${JSON.stringify(e)}`)
   assert.equal(cc.waiting(n).length, 1, 'still one report')
   const one = cc.readOne(n, name, 'ru')
   assert.ok(cc.verify(JSON.parse(readFileSync(join(n, 'data', 'node', 'creator-reports', name), 'utf8'))), 'the enriched report is signed again')
-  assert.ok(one.text.indexOf('Почему это чинится в ядре') < one.text.indexOf('Описание коротко'), '877-3: the human part leads the text')
-  assert.match(one.text, /Что это даст всем узлам: no node stops/); assert.match(one.text, /Как это применится: исправление выходит релизом Fractera/)
+  assert.ok(one.text.indexOf('Для человека') < one.text.indexOf('Кратко') && one.text.indexOf('Кратко') < one.text.indexOf('Почему это важно'), '908-1: the human layer leads, then the standard\'s order')
+  assert.match(one.human, /stale template copy/, '908-1: the human layer for the window')
+  assert.match(one.text, /Что исправление даст всем узлам:\nno node stops/); assert.match(one.text, /Как это применится: исправление выходит релизом Fractera/)
   assert.equal(cc.readOne(n, '../../data/node/identity/node.key'), null, 'negative: never a path, only a name of the queue')
   // «Не отправлять» — nothing posted, the report in dropped/
   let posted = 0

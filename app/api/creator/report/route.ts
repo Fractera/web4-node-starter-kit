@@ -11,7 +11,8 @@ export const dynamic = "force-dynamic"
 
 const ROOT = process.cwd()
 const HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
-const MAX = 32 * 1024
+// 908-1 (Roma 3440): a full report by the standard is long — 256 KB (the sender bounds a report at 200 KB)
+const MAX = 256 * 1024
 
 export async function POST(req: NextRequest) {
   if (!inbox.config(ROOT)) return new NextResponse(null, { status: 404, headers: HEADERS })

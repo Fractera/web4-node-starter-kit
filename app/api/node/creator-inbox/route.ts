@@ -30,6 +30,7 @@ export async function POST(req: NextRequest) {
   }
   if (body.action === "ack") return NextResponse.json({ ok: true, acked: out.body.acked ?? 0 }, { headers: HEADERS })
   const lang = body.lang === "en" ? "en" : "ru"
-  const appeals = (out.body.appeals ?? []).map((a) => ({ ...a, text: channel.text(a.report, lang) }))
+  // 908-4: the human layer for the notification and the card, the full text for the card opened
+  const appeals = (out.body.appeals ?? []).map((a) => ({ ...a, human: channel.humanText(a.report, lang), text: channel.text(a.report, lang) }))
   return NextResponse.json({ ok: true, appeals, waiting: out.body.waiting ?? appeals.length }, { headers: HEADERS })
 }
