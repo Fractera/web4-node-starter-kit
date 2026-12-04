@@ -29,7 +29,8 @@ export async function POST(req: NextRequest) {
   try {
     web4.setVisibility(id, body.on ? "network" : "node", process.cwd())
   } catch (e) {
-    return NextResponse.json({ ok: false, reason: e instanceof Error ? e.message : String(e) }, { status: 404 })
+    const reason = e instanceof Error ? e.message : String(e)
+    return NextResponse.json({ ok: false, reason }, { status: reason.startsWith("custom-not-in-web4") ? 409 : 404 })
   }
   revalidatePath("/[lang]", "layout")
   return NextResponse.json({ ok: true, id, on: web4.visibilityOf(id, process.cwd()) === "network" }, { headers: { "Cache-Control": "no-store" } })

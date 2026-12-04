@@ -24,6 +24,8 @@ try {
   const before = web4.setVisibility(id, action === 'on' ? 'network' : 'node', ROOT)
   console.log(`===WEB4_${action.toUpperCase()}=== ${id} visibility ${before ?? '—'} → ${action === 'on' ? 'network' : 'node'}`)
 } catch (e) {
-  console.log(`===WEB4_FAILED=== ${e instanceof Error ? e.message : String(e)}`)
+  const why = e instanceof Error ? e.message : String(e)
+  if (why.startsWith('custom-not-in-web4')) { console.log(`===WEB4_REFUSED=== ${id}: ${why.replace(/^custom-not-in-web4: /, '')}`); process.exit(1) }
+  console.log(`===WEB4_FAILED=== ${why}`)
   process.exit(1)
 }

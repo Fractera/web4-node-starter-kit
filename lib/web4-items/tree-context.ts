@@ -15,9 +15,10 @@ import { getService } from "@/lib/microservices/registry"
 // «Messenger» помечен в дереве `project: false`; H2A и H2H у части проекта считаются выключенными — Telegram-бот элемента виден в
 // «Строительстве» (правило 472, `unless: "h2a"`). Ответ читается из реестра на каждый запрос.
 
-/** Флаги мессенджеров, которые узел учитывает: у части проекта H2A и H2H выключены, A2A — как в паспорте. */
+/** Флаги мессенджеров, которые узел учитывает: у части проекта H2A и H2H выключены, A2A — как в паспорте; у кастомного элемента
+ *  (и root) A2A и H2H выключены всегда, что бы ни говорил старый паспорт (910-3, Roma 3486). */
 export function effectiveMessengers(id: string): TreeContext["messengers"] {
-  const m = elementMessengers(id)
+  const m = isNativeElement(id) ? elementMessengers(id) : { ...elementMessengers(id), h2h: false, a2a: false }
   return elementApp.appOf(id, process.cwd()) === "project" ? { ...m, h2a: false, h2h: false } : m
 }
 

@@ -25,3 +25,8 @@ is a note.
   A→B→A A's second state has no probe — red before 818 too; fix the test or the runner.
 
 - 2026-11-24 — Windows: `scripts/telegram-ready.mjs` cannot install Bun on the GitHub Windows runner («the installer ended with code 0», no bun) — migration 825-8 stays not done there; the three-os run was red from 2026-11-22 for it. Prove on a Windows machine, then fix the installer path.
+
+- 2026-12-04 — **native elements gain a2a for the architect when Lagrix lives** (Roma 3486: «только нативные шаблоны в пользу архитектора
+  получит а2а протоколы»). Custom elements and root lost a2a, f2f and H2H in 910-3; the native template keeps `messengers.a2a: false` and
+  `visibility: node` until then. Also owed from 910-3: the core's extra Telegram slots of an element (`h2h`, `orders`, `work`, 552-6,
+  `components/agent-kit` → `telegram-slots`) still exist in the agent kit — not a custom element's any more; cut them with the kit.
