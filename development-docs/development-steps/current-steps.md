@@ -21,6 +21,9 @@ Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's
 `5db982e`, root `be33400`, native `a71a999` — they go out only with 910-8's one release. Nothing half done; the working tree holds only
 the node's own state (APP-CONFIG, the registry — never mine to commit). CI `2f684ab9` (run 47363261952) may still run: read it first
 (`gh run list -R aifa-agi/web4-node-starter-kit -b workbench -L 3`); macOS «not acquired by Runner» is GitHub's capacity, not ours.
+**15:26 Roma 3565 (verbatim):** «То сейчас начинаем работать над инструкцией? Просто я хотел бы показать тебе свои мысли хотел бы чтобы ты
+сделал сверку в чем инструкция сильно, а в чем она слаба посравнению с теми мыслями которых я говорю?» → my 3566: send them now, not a
+line of 910-6 is written yet; I compare (strong / weak against his thoughts) FIRST, then write 910-6 with them inside.
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
