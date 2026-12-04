@@ -10,60 +10,52 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Active:** step **910** «the element is the main agent in miniature» (Roma 3478–3488) — APPROVED (card b8152657, 09:09: «Да»; and
 «Проектирование продукта» moves under «Строительство» in the core's panel too). Plan: `new-steps/910/910-main.md` + `910-1.md … 910-8.md`.
 Map: `logs/910-0-map.md`. **910-1 DONE** (`d22be76d`, `58c40297`; proof 3 failed at the fresh session and was fixed: `259df484`),
-**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`), **910-4 DONE** (core `ccd901e6`, `db1814ee`), **910-5 DONE** (core: the commit of its summary).
+**910-2 DONE** (`bb4c2771`, `567443be`), **910-3 DONE** (core `4c72c26d`), **910-4 DONE** (core `ccd901e6`, `db1814ee`), **910-5 DONE** (core `2f684ab9`; 910-9 measured `a34250a8`).
 Workshops LOCAL until the one release of 910-8 (custom `5db982e`, root `be33400`, native `a71a999`). Summaries: `completed-steps/910-1.md`
-… `910-5.md`. Added: **910-9** root's code catches up with custom (before 910-8). Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
+… `910-5.md`. Added: **910-9** root's code lags custom (352 files only in custom, 85 differ) — Roma's choice, AFTER the release. Also done today: **911** (`75cffbf3`, a question to the person is a card); the CI fix of Windows (`c851673a`).
 Waiting a release (Roma's explicit build yes, law 3319): 907, 908, 911 and 910's core part. Recorded, not planned: 905, 897, 895, 882, 883–889.
 
-## Letter to my next session (2026-12-04 15:20 Canary — 910-4 done, 910-5 next)
+## Letter to my next session (2026-12-04 16:30 Canary, window 49 % — reset at the boundary 910-5 → 910-6)
 
-**The STOP is lifted — Roma, Telegram 3532 (13:38 Canary), verbatim:** «Ладно твоя работа выглядит хорошо продолжаем». Before it, at
-13:28 (terminal) he feared I had reworked my own instruction for the element («страх животный … дикое непонимание»); my rollback card
-ccd0afa9 hurt him — 3525 «Почему ты мне показал окно в котором ты задаешь мне вопрос про то что ты должен вернуть инструкцию назад. У
-меня слёзы на глазах…» — I DROPPED it, nothing rolled back. 3528: «Единственное что ты должен был сделать с главной инструкцией это
-рассказать о том что руут и кастом не работают с продажей а2а, н2н в них тоже нет… ты мне рассказал что это инструкция 43 000 решил
-сделать из неё 30 разве нет?» — answered from git: CLAUDE.md 56 132 → 56 683 chars (+21/−18, `4c72c26d`); 43 200 / 30 400 are the SKILL
-LISTING sizes, not the instruction. 3530 «список … был избыточным из-за чего некоторые навыки не читались? Полечили так?» — yes.
-**LESSONS (keep):** never offer to undo a day's work as comfort — it reads as «let's break it»; say numbers with WHAT they measure;
-«root» in my words means the element root to him — call myself «главный агент», never «root».
-Earlier today, verbatim: 3493 (08:47) «…те вещи когда ты обращаешься ко мне с вопросом или хочешь получить подтверждение должно
-содержать кнопку внизу каждого сообщения и не должны исчезать из ленты…»; 3496 «Нет я не хочу ради одной этой задачи собирать проекты
-и терять время»; card 90815c28 (09:03) «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так же, только в
-тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.»; card b8152657 (09:09) «Да».
-**CI `e46cb955` (run 47344018960):** ubuntu ✓, windows ✓ (the `c851673a` fix holds), macOS «not acquired by Runner» — GitHub's capacity.
-**910-4 DONE (15:20 Canary):** six element skills from the one source (help-in-browser, shape-the-need, research, use-deep-memory,
-provider-rules, use-dynamic-pages; @C/@N variants), `memory.md` one clause (an element keeps its own work in its own space), Chrome on
-in an element's own Claude home (markOwnHome + test), custom got impeccable + design-taste-frontend, PASS_MAX/PASS_BUDGET 26 000 (my
-decision, the reason in the guard), root WITHOUT know-the-owner (my decision: it is for an app of its own). Probe: 6/6 load their skill,
-old v0.3.263 0/6. Summary `completed-steps/910-4.md`. Pushed to `workbench` (`db1814ee`), CI run 47359290734.
-**Root restored by Roma's press** (card e515720e, 15:01 Canary): `logs/910-4-root-restore.sh` rc 0 «===ROOT_RESTORED=== root is clean at
-6feec48»; `git -C WEB4-ITEMS/user/root status --short` empty — the template debris (mine 13:51 + 2026-12-03 19:50) is gone.
-ALWAYS `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` for `templates` (910-8: the builder must refuse without it here).
-**910-5 DONE (16:00 Canary):** nine element skills (content-factory, own-agents, adopt-suggested-skill, fractera-vs-anthropic,
-helpful-links, why-i-am-alive, use-route-parameters, review-page, use-pwa); probe 6/6 after one description fix, v0.3.263 0/3; no shared
-skill owed; pairs NOT merged (told Roma 3554); PASS 28 000 = the LAST raise. Summary `completed-steps/910-5.md`.
-**Roma 3557 (15:12), verbatim:** «Мы с тобой ещё не обсудили возможную группировку навыков например строительные навыки которые так редко
-будут использоваться если пользователи занимаются проектами и наоборот. Можно было бы как минимум в два раза разделить? Или все же ты
-против потому что у резать я думаю это не лучший вариант у нас по моим планам ещё будет много дополненийя думаю что сейчас элемент готов
-не более чем на 50% к работе». My answer 3558: fork А (two groups, a restart on a switch — brings back 910-2's split) · Б (one session,
-rare build skills NAME-ONLY in the listing via Claude Code's `skillOverrides` «name-only», their purpose already in build.md's row —
-the list ~half, no restart; a live probe that they still wake) · В (nothing until ~40 000). MY PICK Б, asked «сразу после 910-5?» —
-WAITING for his word. If yes: a new substep (910-10) — which skills go name-only (rare build ones), where the node writes
-`skillOverrides` (element-isolate beside the budget fraction), the probe before/after with a negative control.
-**Next:** Roma's answer on Б → 910-10 or straight to **910-9** (root's code: 352 files only in custom, 85 differ — a choice for Roma, see its plan) → 910-6 … 910-8. CI `db1814ee`: ubuntu ✓ windows ✓ macOS not acquired (GitHub); `2f684ab9` run 47363261952.
-The subscription's 5-hour window ran out once in the 910-4 probe — run probes with 20 s pauses from the start.
-**Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` — Telegram plugin OFF; the old template as a
-worktree (`git -C <workshop> worktree add -f --detach <scratch> v0.3.263`) and the pre-910 modes as `lib/agent-kit/modes.pre910.tmp.cjs`
-(`git show bb4c2771^:lib/agent-kit/modes.cjs`; it must sit beside the real one — relative requires) with `MODES_FILE=`; delete both
-after. The listing probe (Claude Code's own debug line + the model's view): `scratchpad/listing-probe/probe.mjs` pattern — `claude -p
---model haiku --settings '{telegram off, disableAllHooks}' --strict-mcp-config --debug-file …`, grep «Skill listing over budget».
-Claude Code 2.1.336 facts: budget = window(200 000) × 4 × `skillListingBudgetFraction`; without it a server flag (30 000); over it
-whole descriptions drop, recently used kept first; `skillOverrides` value `name-only` exists. NEVER try a mutating node command on a
-real element before reading its kind (I flipped k9u76, a native, and reverted it — 910-3 «Mistakes»). zsh does not split `$a`:
-`${=a}`. A template's prebuild: `cd data/workshop/<t> && git add -A . && npm run prebuild`; `check:skill-classes -- --strict`.
-**Clues kept:** a core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (law
-3319); uncommitted core code stops every release script; work inside WEB4-ITEMS is refused to me; watch release cards with
-`require('./lib/node/person-run.cjs').status(root, <card>)`; a deploy's end is `logs/deploy-state.json` `running:false` with `results`.
+**Where I stand:** 910-1 … 910-5 DONE, all committed; the core pushed to `workbench` (`a34250a8` and before); workshops LOCAL: custom
+`5db982e`, root `be33400`, native `a71a999` — they go out only with 910-8's one release. Nothing half done; the working tree holds only
+the node's own state (APP-CONFIG, the registry — never mine to commit). CI `2f684ab9` (run 47363261952) may still run: read it first
+(`gh run list -R aifa-agi/web4-node-starter-kit -b workbench -L 3`); macOS «not acquired by Runner» is GitHub's capacity, not ours.
+**Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
+templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
+marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
+technical report to the person — 3477), «a request comes — the order» (skills_find + shape-the-need, a fork with a pick, one question),
+the quiz for designing a site or an app only (3488), passes only when explicitly needed, doubles removed. Its proof: the probe on three
+requests (a plain question, an idea, a build request) new vs old — the new with no process label and no file names; `coverage` and the
+templates' `check:instruction` green; the instruction + mode files shorter than 329 + 473 lines. Then **910-7** (the Mini App: «Ваш сайт
+• Приложение» above «Проекты», «Строительство» with the chat, «Квиз», «Реверс-инжиниринг», GitHub; «Проекты» data only), then **910-8**
+(the proof — me against a fresh element — and ONE release; its law: a core build only after Roma's explicit yes, 3319). **910-9** (root)
+after the release: the choice (a) catch up file by file, root its own starter, or (b) root born from the custom template — ask Roma with
+both prices; my lean (b), «все кастомные элементы равны», but it changes root's install on every node.
+**Roma's words this session, verbatim:** 3532 «Ладно твоя работа выглядит хорошо продолжаем» (the STOP of 13:28 lifted — he had feared I
+reworked my own instruction: «страх животный … дикое непонимание»; my rollback card hurt him, 3525: «У меня слёзы на глазах от твоего
+издевательства» — dropped, nothing rolled back); 3528 «…ты мне рассказал что это инструкция 43 000 решил сделать из неё 30 разве нет?»
+(answered: 43 200 / 30 400 are the SKILL LISTING sizes; CLAUDE.md 56 132 → 56 683 chars); 3543, 3553 «Продолжай»; 3557 «Мы с тобой ещё
+не обсудили возможную группировку навыков … Можно было бы как минимум в два раза разделить? … сейчас элемент готов не более чем на 50%
+к работе»; **3561 (15:23), his DECISION:** «Я не могу принять ни один из трёх вариантов в том числе твой б но мне нравится вектор
+подумать о том какие навыки существуют действительно редко. И так как мы ещё не закончили пока оставляем вариант ничего не трогаем как
+есть потом я вернусь к навыкам отдельно процессом буду сам вручную разбирать группировать и переписывать проблема очевидно она мне
+видна. Что дальше?» → NO grouping, no name-only, no more ceiling raises; HE will sort the skills himself later.
+Earlier today: 3493 (a question to him = a card with a button that stays), 3496 «Нет я не хочу ради одной этой задачи собирать проекты и
+терять время», card 90815c28 «…Цветные метки — да, оставь только главному агенту», card b8152657 «Да» (the plan of 910).
+**LESSONS (keep):** never offer to undo a day's work as comfort; numbers said with WHAT they measure; «root» to him is the element —
+call myself «главный агент»; I promised «мою инструкцию и мои навыки не трогаю» — keep it, and say BEFORE any change that touches me;
+a description must carry the person's own words and the moment («before you look») or the skill sleeps (910-5's replica-skill);
+`templates` ALWAYS with `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` (without it the LIVE root gets written; the
+classifier then refuses the cleanup — it was Roma's press, card e515720e); never chain a commit after a piped guard (read the RC).
+**Clues:** the probe `node logs/910-probe.mjs <dir> <work|build> <model> "<msg>"` (PROBE_OUT=<scratch>), Telegram plugin off, 20 s
+pauses (the 5-hour window ran out once); the old template — `git -C data/workshop/fractera-custom-item-starter worktree add -f --detach
+<scratch> v0.3.263` + `git show bb4c2771^:lib/agent-kit/modes.cjs > lib/agent-kit/modes.pre910.tmp.cjs` with `MODES_FILE=`; delete both
+after. Templates: `npm run instruction:element -- templates --only <custom|native>`, root with ROOT_TEMPLATE_DIR; `node
+scripts/check-skill-process.mjs` in each; the whole prebuild `git add -A . && npm run prebuild`; core `check:skill-classes -- --strict`.
+PASS_MAX/PASS_BUDGET 28 000. Claude Code 2.1.336: budget = window(200 000) × 4 × `skillListingBudgetFraction`; no setting → 30 000.
+A core build ONLY via `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` and only after Roma's explicit yes (3319); work inside
+WEB4-ITEMS is refused to me (git -C reads are allowed).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
