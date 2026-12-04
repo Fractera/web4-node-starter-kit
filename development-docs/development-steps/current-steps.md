@@ -18,6 +18,11 @@ The net in `progress.cjs` (a reply that asks stays; `npm run test:turn-keep`, ol
 a build: hooks and chat.md are read at run time. **Roma 3496 (08:53):** «Нет я не хочу ради одной этой задачи собирать проекты и терять
 время. Сделал молодец продолжай основную работу по планированию глубокого рефакторинга элемента кастомного формате кастомного шаблона»
 — no core build now; 1.3.20 waits; back to 910-0.
+**910-0 map DONE (09:25):** `logs/910-0-map.md` (218 lines; generator and data in the session scratchpad `910/`: inv.json, classes.json).
+Core 97 skills: N 16 · S= 5 · S≈ 42 · **S− 15** (missing in the element) · R 19. Measured: the main agent's listing is OVER Claude
+Code's budget (73 visible skills, 41 290 chars of name+description > 40 000 → 19 skills come without descriptions); the custom build
+session ~23 100 of the guard's 24 000. Sent to Roma as a file + a card with 3 questions (H2H cut? passes stay? colour marks main-only?).
+Next: his answers → the plan of 910 with substeps (skill use-development-steps §4), agreed before code.
 
 ## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
 
