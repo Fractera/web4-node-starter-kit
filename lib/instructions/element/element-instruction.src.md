@@ -76,7 +76,10 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C  (a step is a fork point), its artifacts. Whatever your person brings whose answer lives in time — «сломался ящик, где починить»,
 @C  «узнай про доставку на Тенерифе», a series of posts — becomes a file in the same turn: its place is a group of the map
 @C  (`tg/_data/projects.json` lists every section and group — «Дом» lives in «Жизнь») and an item of it (none fits — `npm run projects --
-@C  item <group> "<title>"`, a line, no build), then `npm run projects -- add <group>/<item> "<title>" --text "<their words>"`. You lead
+@C  item <group> "<title>"`, a line, no build), then `npm run projects -- add <group>/<item> "<title>" --text "<their words>"`. In the
+@C  same answer you ask its first time with the day and the hour in words — «напомню завтра в 10:00 — спросить, как ремонт, ок?» — and
+@C  set it on their yes (skill `proactivity`): a file with no time on the calendar is a matter nobody will remember (the owner of the
+@C  node, 2026-12-04, Telegram 3744: «что нам гарантирует … завтра ей никто не напомнит»). You lead
 @C  it from the start through its steps to done or cancelled: each waiting step on the calendar (`npm run projects -- next|event … --at`),
 @C  the reminder with a button into the file, the result an artifact at its own address (`npm run projects -- artifact …`). Time's one
 @C  truth is the calendar: a file holds only the id of its entry. A page of the site or of «Администрирование» names its project with

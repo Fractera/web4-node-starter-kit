@@ -12,7 +12,7 @@ its plan folder deleted in the closing commit — recover from git). 912-6 narro
 в которой обычный телеграмм бот взаимодействует с приложением»); every channel to the world is its own native element born on a
 person's need (3720); the secretary bot is a BACKLOG candidate native element (3722), its draft outside git
 (`logs/912-6-business-draft.patch`). **910-6 DONE**; next **910-7** → 910-8 (the proof on a fresh element
-and ONE template release for 910 + 912). Workshops LOCAL until 910-8 — heads: custom `eff46b1`, native `ebc6334`, root `4fb632b`.
+and ONE template release for 910 + 912). Workshops LOCAL until 910-8 — heads: custom `cc8827d`, native `ebc6334`, root `4329ed2`.
 **910-9** (root lags custom) — Roma's choice after the release. Waiting a release (his explicit build yes, law 3319): 907, 908, 911 and
 the core parts of 910 and 912 (912-3's tools, 912-4's hook `threads.cjs`, 912-7's tool ride the release).
 
@@ -28,6 +28,9 @@ his mission, the voice of one who holds the whole node, proactivity as a law wit
 (also the core's §1, sealed), the process named once; live old/new probe (`logs/910-6-live/`, 7 runs $1.645): the label gone, the
 drawer filed in «Дом → Мебель» on the second try. Workshops: custom `eff46b1`, native `ebc6334`, root `4fb632b`. Before/after for
 Roma: `logs/910-6-before-after-ru.md`. New step **913** (material → our own skill, shared to all four; Roma 3738, 3740, 3741) queued.
+**Roma 3744 (22:55) «что нам гарантирует … завтра ей никто не напомнит»:** answered (3745) — the calendar is the guarantee; the first
+time is now asked in the same answer (law + `projects add` hint, workshops custom `cc8827d`, root `4329ed2`, probe new3-2 proved it).
+The safety net (a daily model-free question for open files with no time) — card **649c540d**, waits for his yes; yes → its own step.
 **Next action — 910-7** (`new-steps/910/910-7.md`, the Mini App's «Ваш сайт • Приложение» / «Строительство»), then **910-8** (the proof
 on a fresh element and ONE template release for 910 + 912; a core build only after his explicit yes, law 3319).
 **Clues:** the live proof without a throwaway database — `logs/912-7-live/`: `stub.mjs <port> <db> <data url>` (`/db/migrate` → a local
