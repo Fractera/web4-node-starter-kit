@@ -24,6 +24,8 @@ said it back (card 8fd2a7f0) but built in parallel → Roma 3717/3720/3722: no B
 every outside channel is a native element born on a need; the secretary → BACKLOG. The draft reverted from the workshop (kept in
 `logs/912-6-business-draft.patch`); the skill `telegram-mini-app` got two sentences (workshop `b6b8b23`, `d6c397b`); Roma 3724/3725 →
 the shared skill `automate-a-case` (core source + all three templates: `045ad1c`, `27231a8`, `b1429fd`).
+**910-6 (22:45):** the comparison SENT — `logs/910-6-comparison-ru.md` + card **61dc1f25** (the form of §6: yes?); Roma 3728 «Продолжай»
+(before he saw it). Nothing written until his answer.
 **Next action — 910-6** (`new-steps/910/910-6.md`): the comparison Roma asked for in 3565/3567 FIRST — his draft 3569 against the
 element's instruction (what his has that ours lacks, ours that his lacks, redundant in each, what 912 changes) — sent to him before
 any text; then the instruction (owed lines: «an artifact is a file's result; a new artifact kind is a tool and a build»; 3720).
