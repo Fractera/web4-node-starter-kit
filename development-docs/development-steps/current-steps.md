@@ -21,31 +21,35 @@ custom `91700a9`, native `c1893c1`, root `1d1499c`. **910-9** (root lags custom)
 (his explicit build yes, law 3319): 907, 908, 911 and 910's core part (912-3's tools, 912-4's hook `threads.cjs` and 912-5's skill need
 no core build: they ride the release or are read at every prompt).
 
-## Letter to my next session (2026-12-04 ~21:20 Canary — written at 912-5's close)
+## Letter to my next session (2026-12-04 ~22:15 Canary — written at 912-7's close, window 46 %)
 
-**Where I stand:** 912-5 DONE everywhere (above); nothing half done; his summary with the screenshot went at 21:25 (3674–3675).
-**Roma 3676 (21:26), verbatim:** «Красиво , это правильно – продолжай получается что до двух уровней ты можешь показывать в рамках общей
-упрощенный схемы без реакт Flow. Это хорошо продолжай» — 912-5 accepted; his two levels = the main line + its branches inline (912-3),
-deeper → «Схема ветки». I reset the window (36 %) to start 912-7 clean, as said to him.
-**What 912-5 taught:** a plan written before its neighbour substep landed is checked against the code first (912-5's plan bound one
-entry per file; 912-3 had already put entries on planned steps). The live clock proof without an element: the workshop's dev server on
-the real clock + a recording stub of the core's doors (`scratchpad/9125/live/stub.mjs`; `NODE_DOMAIN_FILE` → a folder whose
-`logs/runtime.json` names the stub's port; `SERVICE_DATA_DIR/domain.json` → an https site for the link); back up and restore the
-workshop's `data/cron.json`, delete its `cron-runs.jsonl`. Owed and said: the Telegram message with its button seen live, the real core
-door, the `--work` alarm live — 910-8's fresh element.
-**912-7 DONE (22:10)** — summary `completed-steps/912-7.md`. The live proof's road for a picture in the node's real storage without a
-throwaway database: a stub data layer (`/db/migrate` → a local file, `/media/*` → the data element) + a minted key for `probe-9127`
-(`scratchpad/9127/stub.mjs`, `run.mjs`, `agent.mjs`); clean up with `artifact-drop` and check the id owns 0 files.
-**Next action — 912-6** (`new-steps/912/912-6.md`): check its plan against the code first (912-2…912-7 landed since it was written),
-then code; then 910-6 (the instruction, with one line on artifacts: a new kind is a tool and a build).
-**Clues:** the workshop's dev server and the eyes — the 912-3 letter's commands (git log -p of this file); the live store probes —
-`logs/912-4-hook-probe.mjs`; a live agent run — `scratchpad/9124/agent/agents.mjs` (claude -p sonnet in the workshop, ≈ $0.2 a run);
-write probe files with Write, never a heredoc of a probe (the safety check refuses what it cannot parse).
-**LESSONS (keep):** say back what a thing is FOR in his pattern before building it (3651); a surface only Telegram shows is shot with
-`--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they measure; workshop commits need the co-author
-line; never chain a commit after a piped guard; a proof set that moved the rule is spent — write the next one before running; a plan
-older than its neighbour's code is checked against that code before the first line; a shared skill (in `lib/instructions/skills/`)
-is edited ONLY in its `SKILL.src.md` (`@K` core · `@E` elements · `@C` custom · `@N` native), then `instruction:element -- core|templates`.
+**Where I stand:** 912-7 DONE everywhere — core `c50acb10` (the tool `artifact-markdown`), `b2deb26d` (1.0.1), `76509742` (DONE +
+summary), `ef30723d` (the surfaces line, `use-tools` names the card field `artifact`) — pushed `main:workbench` = `ef30723d`; the custom
+workshop `91700a9` (LOCAL until 910-8). Nothing half done, nothing uncommitted of mine. The summary with four screenshots went to Roma
+in Telegram at ~22:15. The fork's `three-os` workflow is manual (dispatch only): no run for this push; its last run (17:18) — macOS
+«not acquired by Runner» (GitHub's), Windows and Ubuntu green; the next run rides 910-8's release.
+**Roma this session:** re-logged Claude in the terminal (`/login`, the account changed) and wrote «continue» — no word on 912-7 yet.
+If his word on 912-7's screens comes — it goes first, before 912-6.
+**Next action — 912-6** (`new-steps/912/912-6.md`): check its plan against the code FIRST (912-2 … 912-7 landed after it was written —
+the tree, threads, the clock, artifacts), then code; it is the LAST substep of 912: its close deletes `new-steps/912/` in the same commit
+(the plan comes back from git) and writes the step's summary `912-main.md` + the feature report if the group closes. Then 910-6 (the
+instruction, last; owed from 912-7: one line «an artifact is a file's result; a new artifact kind is a tool and a build»).
+**Clues:** the live proof without a throwaway database — `logs/912-7-live/`: `stub.mjs <port> <db> <data url>` (`/db/migrate` → a local
+file, `/media/*` → the node's data element), `run.mjs <port> <cmd…>` (the workshop with `REMOTE_DATA_URL`=stub and a key minted for
+`probe-9127`, never printed), `agent.mjs A|B <file>` (a Sonnet `claude -p` in the workshop, `npm run projects`/`parts`, reading and
+skills only; ≈ $0.25–0.36 a run), `upload.mjs`, `left.mjs` (what the probe id still owns — must be 0), `take.mjs` (the core's
+`planTake`/`doTake` into the workshop: `take.mjs <tool> --write [--update]` — `--write` must be the 2nd argument). Start the dev server:
+`node logs/912-7-live/run.mjs 8914 npx next dev -p 8913 -H 127.0.0.1` from the workshop after `node scripts/artifact-kinds.mjs`.
+**LESSONS (keep):** a summary that names interface files carries «Surfaces seen: <the screenshots>» BEFORE the core's prebuild
+(`check-steps`; missed twice — 912-2, 912-7); a store is MEASURED before a design rests on it (912-7: `private` is unreadable even by its
+owner); the template's word guard reads «blocks» as the old name of a page's list — say «listings», «parts»; a core tool's body changed
+at the same version is refused by the parts map — raise it; the template's Button is Base UI (no `asChild`): a link as a button is
+`buttonVariants` on `Link`; a live agent test gives the agent the tools a real session has (without Write it could not use
+`--body-file`) — or the skill names the road it can take; say back what a thing is FOR in his pattern before building it (3651); a
+surface only Telegram shows is shot with `--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they
+measure; workshop commits need the co-author line; never chain a commit after a piped guard; zsh never word-splits `$VAR` (a function);
+a shared skill (in `lib/instructions/skills/`) is edited ONLY in its `SKILL.src.md`, then `instruction:element -- core|templates`
+(`telegram-mini-app` and `use-tools` of the template are template-only — edited in the workshop).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
