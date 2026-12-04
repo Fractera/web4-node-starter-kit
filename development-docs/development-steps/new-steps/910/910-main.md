@@ -104,3 +104,78 @@ into 910; 1.3.20 ships 907 + 908 (core only).
 14. **909 folds in** (law «an idea request always loads original-ideas», the depth marks; workshop commits custom 8433501, root 5cca9d1).
 15. **The proof** (880's idea): the same 10–15 requests of a person through the main agent and a fresh element, before and after;
     green only when the element does as well.
+
+---
+
+# THE PLAN (written 2026-12-04 ~09:40 after the map `logs/910-0-map.md`; waits Roma's approval before the first line of code)
+
+## 1. Retelling and decisions
+The custom element (and root, built from the same rules) becomes the main agent in miniature: one agent in one session, the main
+agent's skills from ONE source, the same instruction structure, voice and interface; it differs only where its nature differs (it
+owns no elements, does not build the core, asks the core for a capability). a2a, H2H, f2f, orders and the working-process session leave
+custom and root (natives keep them). The Mini App gets «Ваш сайт • Приложение» with «Строительство»; «Проекты» work with data only.
+**Roma's answers, card 90815c28 (2026-12-04 09:03, verbatim):** «По первому пункту полностью согласен, всё убирай. По поводу текстов и
+дизайна — так же, только в тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.»
+- I assume that «так же, только в тех случаях, когда они явно нужны» means: the passes design / texts / study stay as separate sessions
+  (590-5), but are opened only when a task explicitly needs them — never as a routine step of every build.
+- I assume that «leave a2a in the native element» (3486) is recorded now and BUILT when Lagrix lives (a2a is simulated today): the
+  native template keeps saying «a2a is not yours» until then (BACKLOG line).
+- My decisions (one line why each): one source = the instruction generator's way (variant lines), because it already carries the
+  instruction and 4 skills into three templates; one template release at the END (910-8), because each release costs a pin, a rollout
+  and a server window; proofs before it run on the workshop clones with the behaviour probe `logs/909-probe.mjs`.
+
+## 2. Reused (paths that open)
+`logs/910-0-map.md` + its data (scratchpad `910/inv.json`, `classes.json`) · `lib/instructions/element/build.mjs` (variant labels
+@C/@N/@Y/@R, `skills/` travelling to templates — 862-6, 879-2/3) · `lib/agent-kit/modes.cjs` (GROUPS, COMMON, PASSES, modeSettings,
+sessionKey) and `scripts/check-modes.mjs` · the bridge master `app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs`
+(+ 13 copies by `npm run agent-kit:update`) · `lib/agent-kit/mount.cjs` · `scripts/main-agent-cli.mjs` (task --work) ·
+`lib/main-agent/root-skills-off.json` · `lib/web4-items/item-tree.ts` · the custom template's `tg/_data/menu.json` + `npm run check:tg-menu`
+· the template guard of the skill list `scripts/check-skill-process.mjs` (PASS_MAX 24000, in the templates) · skill `release-template`
+(`npm run template -- clone|release|pin|rollout`) · the behaviour probe `node logs/909-probe.mjs <dir> <work|build> <model> "<message>"`
+(answers of 909: `logs/909-probe-answers.md`) · `npm run eyes` for the Mini App screens.
+
+## 3. Known limits (what breaks if ignored)
+- ANTI-PATTERNS «Guards read the git index» — a new skill file is invisible to the guards until `git add`; a tag is never moved.
+- «A transition hung on one entry point» — closing the live `<id>--work` sessions of existing elements is ONE migration in
+  `lib/migrations/` (`check:migrations`), not a line in one script.
+- «A module a door imports takes only relative require» — modes.cjs and the bridge copies (`check:agent-kits`).
+- «Waking an agent whose folder Claude Code does not trust» — the probe needs the trusted workshop (custom is trusted, `logs/909-trust-workshop.sh`);
+  root and native workshops must be trusted the same way before their probes.
+- The wall on servers (skill `server-wall`, memory walled-bot-regression-gate): the Chrome flag and everything an element runs on a server
+  — re-read the traps and check a walled element's bot answers before and after.
+- The skill list budget: 24 000 per pass in templates, 40 000 for the main agent (Claude Code: 1 % of a 1M window) — measured today:
+  the main agent is OVER (41 290), the custom build pass at ~23 100.
+- CLAUDE.md sections 1–8 change only by the owner's word (3486 is that word for the a2a lines) and are sealed with
+  `npm run check:instruction -- --seal`; the element instruction's sections 1–10 are sealed per template.
+- A core build and a template release only after Roma's explicit yes (law 3319).
+
+## 4. Observable results (what can be SHOWN)
+1. `npm run check:skill-classes` names the class of every skill on both sides and refuses an unclassified or one-sided one.
+2. My skill listing shows every description again (under 40 000); the element's pass fits 24 000 with the new skills.
+3. A «Working process: …» request and a clock alarm go into the element's ONE session — no `<id>--work` is born.
+4. A fresh custom element asked to sell its service to other agents answers that it does not sell outside; i2i still works.
+5. The same 10–15 requests through me and a fresh element: the element loads the same kind of skill and answers as well.
+6. The Mini App shows «Ваш сайт • Приложение» above «Проекты», with «Строительство» (chat, Quiz, Reverse engineering, GitHub).
+
+## 5. Substeps (each one result, sliced through all its layers) — files `910-1.md` … `910-8.md`
+1. **910-1** One source of skills and the class guard; my listing back under the budget.
+2. **910-2** One agent in custom and root: no working-process session, no messenger group.
+3. **910-3** No a2a, H2H, f2f in custom and root; the a2a lines of my CLAUDE.md by 3486.
+4. **910-4** Skill parity, queue 1: browser, shape-the-need, research, deep memory, provider rules, dynamic pages.
+5. **910-5** Skill parity, queues 2–3 and the drifted pairs moved into the one source.
+6. **910-6** The element's instruction: the main agent's voice and order, the quiz for the site only, no doubles.
+7. **910-7** The interfaces: «Ваш сайт • Приложение» and «Строительство» in the Mini App, parity with the Pult and the panel.
+8. **910-8** The proof (before/after, me vs a fresh element) and ONE release: templates, rollout, the core.
+
+## 6. Order, dependencies, address
+910-1 → 910-2 → 910-3 → (910-4 → 910-5) ∥ 910-6 → 910-7 → 910-8. Address: the core (`main`, pushed to the fork's `workbench`; `main`
+moves only with the release); the workshop clones `data/workshop/fractera-{custom-item,root,native-item}-starter` (their `main`, pushed
+with the release; 909's commits — custom 8433501, root 5cca9d1 — and native fdb1383 ride in it).
+
+## 7. Acceptance of the plan (the checklist of use-development-steps §4)
+- [x] the owner's words verbatim (3478–3488, 3486, card 90815c28) · [x] assumptions marked · [x] reuse by path · [x] limits with what
+  breaks · [x] observable results · [x] 8 substeps, each one result · [x] order and address · [x] every substep in its file with two
+  proofs named in advance, one with a negative control · [ ] the owner's approval — below.
+
+## 8. The owner's approval
+(waits)

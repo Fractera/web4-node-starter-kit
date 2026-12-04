@@ -8,7 +8,8 @@ history of this file is git (`git log -p -- development-docs/development-steps/c
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
 **Active:** step **910** «the element is the main agent in miniature» — a full rework of the custom element's architecture (Roma 3478–
-3488). Intake, principle, his words verbatim and THE DEVELOPMENT LIST (15 items): `new-steps/910-one-agent-in-a-custom-element.md`.
+3488). Intake, his words verbatim, THE DEVELOPMENT LIST (15 items) and THE PLAN (8 substeps, files 910-1 … 910-8, waits his approval):
+`new-steps/910/910-main.md`.
 Done today and waiting a release: 907 (ce5b4519, 52dd13d4), 908 (e78578b1 + the desk k9u76 4aa090d/e6ccc8b, deployed). Recorded, not
 planned: 905, 897, 895, 882, 883–889; 880/881-tz E1–E4 are absorbed by 910.
 **911 (Roma 3493, 2026-12-04 08:47 — «Сделай это прямо сейчас потом продолжай»):** a question to the person never vanishes — it is a
@@ -22,7 +23,13 @@ a build: hooks and chat.md are read at run time. **Roma 3496 (08:53):** «Нет
 Core 97 skills: N 16 · S= 5 · S≈ 42 · **S− 15** (missing in the element) · R 19. Measured: the main agent's listing is OVER Claude
 Code's budget (73 visible skills, 41 290 chars of name+description > 40 000 → 19 skills come without descriptions); the custom build
 session ~23 100 of the guard's 24 000. Sent to Roma as a file + a card with 3 questions (H2H cut? passes stay? colour marks main-only?).
-Next: his answers → the plan of 910 with substeps (skill use-development-steps §4), agreed before code.
+**Roma's answers, card 90815c28 (09:03, verbatim):** «По первому пункту полностью согласен, всё убирай. По поводу текстов и дизайна — так
+же, только в тех случаях, когда они явно нужны. Цветные метки — да, оставь только главному агенту.» → H2H cut from custom and root with
+a2a; the passes design/texts/study stay as separate sessions, opened only when a task explicitly needs them; colour marks — main only.
+**The plan of 910 is written (09:50):** `new-steps/910/` — 910-1 one source + class guard · 910-2 one agent · 910-3 no a2a/H2H/f2f ·
+910-4/5 skill parity · 910-6 the instruction · 910-7 the Mini App (3488) · 910-8 proof + ONE release. Sent to Roma: a Russian summary
+`logs/910-plan-ru.md` + an approval card. Defect found: the templates' `scripts/parts.mjs` drops the first query word without `--kind` (fix in 910-7).
+Next: his approval verbatim into 910-main.md §8, then 910-1.
 
 ## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
 
