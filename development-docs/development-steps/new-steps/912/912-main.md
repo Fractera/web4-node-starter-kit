@@ -1,0 +1,83 @@
+# 912 — the projects tree goes deep as chats, mirrored into the graph by functions, and the threads move on the clock (PLAN)
+
+Intake with Roma's words verbatim (3565–3587) and the measured facts: `912-intake.md`. His order 3587: 1) the deep memory — done as
+910-10 · **2) routes × graph** · **3) proactivity on them** · 4) the instruction LAST (910-6 with his draft 3569 and our decisions).
+
+## 1. Retelling and decisions
+Below an item of the Mini App's Projects (Instagram) lives a flat list of CHATS, like Claude.ai's, filtered by tabs (Reels / Лента).
+A chat is a THREAD: its card (title, place, state, last event, next step, a two-sentence summary), its events (append only, a branch is
+an event with a parent), its page with a timeline (newest on top). The structure is the element's DB; every change is mirrored by
+functions into the element's OWN graph space, and a vague phrase of the person («продолжим токенизацию») finds its thread by meaning
+before the agent reads the message. Then a thread's next step moves on the element's clock.
+- Roma's decisions used: 3577 (a chat list with filter tabs below an item; the problem is finding the thread), 3571 + 3579 (the mirror
+  by functions is the main task; «не только искусственный интеллект»), **3583 «лучше напрямую взаимодействовать с элементом граф»**.
+- I assume that «account» and «Reels / Лента» are filter tabs over the list, not levels: a chat's address is
+  `/<lang>/tg/projects/<group>/<item>/<cuid>` and stays when its tags change (asked in 3578, not answered yet — the approval asks again).
+- My decisions, one line why each:
+  - a chat is a thread record, never a separate Claude session — a switch costs one brief, not a fresh start (said in 3578);
+  - the threads and events in the element's tables, the graph only their mirror — an exact list or filter is SQL; meaning with
+    neighbours is the graph (910-10 «Which store»);
+  - the mirror writes through a queue flushed by the element's own server — a graph call is a separate process of ≈ 2 s;
+  - a thread's place is a filter facet + its item; new tabs need no build;
+  - items stay in `items.json` in 912 (they work; their move to the DB is recorded as a debt) — 912 keeps to its result;
+  - the thread search rides the core's per-message hook next to the interests line, calling the element's OWN script;
+  - the timeline is a TOOL `_tools/thread-timeline/` (list view; React Flow view only for deep branches) — nothing like it exists
+    (`parts_find`: «nothing ready»).
+
+## 2. Reused (paths that open)
+- The graph from code, proven on the skills base: `lib/agent-kit/skills/to-graph.mjs` (rows → a ready graph, `file_path` marks with
+  `:` — LightRAG keeps only what follows the last `/`, 595-1) and `find.mjs` (mode `mix`, `threshold` 0.45 measured 626-7, keywords by
+  a function); the element's client `lib/fractera/knowledge.ts` (`learn`, `ask`, `knowledgeStatus`) — custom workshop.
+- The Mini App: `tg/_libs/projects.ts` (`projects()`, `projectPlace()` — today stops at `<group>/<item>`), `tg/_libs/projects-catalog.mjs`,
+  `tg/_widgets/dynamic/widget-dynamic-tg-projects/` (`screens.tsx` ItemScreen, `sort-tabs.client.tsx`, `rows.ts`), `tg/_components/`
+  (`tg-list`, `tg-row`, `tg-to-chat` + the door `tg/api/context`, `tg/_libs/chat-line.ts`).
+- The core's per-message hooks: `lib/agent-kit/came-from.cjs` (the section line, fresh 30 min, `HREF` up to 6 segments) and
+  `lib/agent-kit/memory/recall.cjs` (recall by meaning, the interests line in parallel, a 4 s budget).
+- The element's tables: ONE constant in `lib/db/index.ts` (prior art there: `tgdesk_*` — happened vs told time, bundles, store refs by
+  kind); the calendar `data/cron.json` + `lib/cron/` (`node-notice`, `agent-task`, a new kind = `lib/cron/events/`).
+- The probe `logs/910-probe.mjs`; `npm run eyes` for the screens; React Flow `@xyflow/react` 13.0.3, MIT.
+
+## 3. Known limits (what breaks if ignored)
+- The graph: ≈ 2 s a call (one process each); an entity cannot be deleted (a cancelled thread is a state, a probe leaves its marks);
+  a `/` in `file_path` truncates the mark; a repeated insert of the same entity — replace or append — NOT measured yet (912-1 decides).
+- `came-from.cjs` accepts a Mini App address of at most 6 segments `[a-z0-9-]{1,60}` after `/tg` — a cuid fits; a longer path is dropped.
+- The Mini App is locked to the element's admin role and the architect (`proxy.ts`); its `tg/api/*` doors too — the thread doors the same.
+- Personal data (Юля's drawer is a family matter): threads live in the DB, never in git (skill `use-personal-data`); the mirror holds a
+  summary in the element's own space on this computer.
+- «Behaviour nobody ordered is never built»: the queue flush and the daily sweep are ordered by 3579 — named, nothing else ticks.
+- A message to a third party on the person's behalf — only their yes (912-6), the provider's rules first.
+- ANTI-PATTERNS «Guards read the git index» — `git add` before every template prebuild; the hook change is core code — a core build only
+  after Roma's explicit yes (3319), once, at the end.
+- The custom design pass has ≈ 600 characters of skill listing left (27 386 / 28 000): no new skill — `telegram-mini-app` and
+  `proactivity` grow.
+
+## 4. Observable results
+1. Under Instagram a list of chats with tabs «Все · Reels · Лента»; a new chat shows without a build.
+2. `npm run projects -- find "STO"` names the tokenization DEAL thread with its place and state; a nonsense phrase names nothing.
+3. A thread page: the timeline newest on top with a branch; a two-level branch drawn by React Flow.
+4. «Перейти в чат» on a card → the agent continues that thread with no question; «продолжим токенизацию» with two such threads → one
+   question with two buttons.
+5. A thread's next step fires: the nudge with the page's link arrives in Telegram, the timeline shows it.
+
+## 5. Substeps — files `912-1.md` … `912-6.md`
+1. **912-1** Measure the graph and fix the mirror's form: query time, a repeated insert, 20 paraphrases → the threshold.
+2. **912-2** Threads in the DB, mirrored by functions; the chat list with filter tabs; `projects find` by meaning.
+3. **912-3** The thread page: the timeline tool, branches, React Flow; «Перейти в чат» carries the thread and its brief.
+4. **912-4** A vague phrase finds its thread: the per-message hook line and the agent's one-question rule.
+5. **912-5** Proactivity: a thread's next step on the clock, the nudge with the link, the event on the timeline.
+6. **912-6** Outside hooks: the door for incoming events; Telegram Business as the first channel — when the person connects it.
+Then **910-6** — the instruction, last (Roma 3587), with his draft 3569 and these decisions; then **910-7** (the Mini App's «Ваш сайт •
+Приложение» / «Строительство») and **910-8** (the proof and ONE template release for 910 + 912).
+
+## 6. Order, dependencies, address
+912-1 → 912-2 → (912-3 ∥ 912-4) → 912-5 → 912-6 → 910-6 → 910-7 → 910-8. The custom workshop `data/workshop/fractera-custom-item-starter`
+(its `main`, local until the release; root gets it with 910-9's choice; native has no Projects tree); the core `main` → `workbench`
+(the hook, the probe); the live proofs on a fresh custom element of this node, born for them and deleted after with Roma's press.
+
+## 7. Acceptance (use-development-steps §4)
+- [x] the owner's words verbatim (`912-intake.md`) · [x] the assumption marked (filters, the address) · [x] reuse by path · [x] limits
+  with what breaks · [x] observable results · [x] 6 substeps, each one result · [x] order and address · [x] every substep in its file
+  with two proofs named in advance, one a negative control · [ ] the owner's approval — below.
+
+## 8. The owner's approval
+(waits)
