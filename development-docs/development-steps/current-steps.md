@@ -31,6 +31,15 @@ mechanism-free parts (voice, order, quiz site-only, doubles; from his draft: a s
 offer max thinking, commands at the first contact, Projects work = data), release 910, then 912 as its own step (912-1 the deep tree in
 the DB + the graph mirror + a guard → 912-2 cases/events + the artifact timeline → 912-3 the clock + branches + React Flow → 912-4
 outside hooks → 912-5 the mission in the instruction WITH its mechanism). Proactivity = a route in every custom element (variant A).
+**Then (3575–3583, all verbatim in `912-intake.md`):** below an item — a flat list of chats like Claude.ai with filter tabs (3577); the
+real problem is finding the thread from a vague phrase; the graph is central, the mirror tool is the main task (3579); **3583 his
+DECISION: «лучше напрямую взаимодействовать с элементом граф»** (not through the deep memory).
+**16:14 Roma 3587 — THE ORDER (verbatim):** «Чини и сразу закрывай эту проблему в четырёх местах а я для того чтобы не потерять то чего мы
+начали попробуем в обратном порядке разложите приоритет того что мы делаем: – закрываем проблемы не эффективного использования глубинной
+памяти – строим взаимодействие маршрутов и графа – обвязываем это с новым требованием к про активности. – Адаптированный инструкцию к
+нашим с тобой решением уже подготовил возможно ты его усилил или усилились после этого» → 1) **910-10 NOW** (`new-steps/910/910-10.md`,
+«Which store» in `use-deep-memory`, me + custom + native + root; text and guards done, the A/B probe running) → 2) 912 routes × graph →
+3) proactivity on them → 4) the instruction LAST (910-6 with his draft 3569 and our decisions). Where 910's release falls — ask with 912's plan.
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
