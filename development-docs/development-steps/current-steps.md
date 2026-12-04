@@ -19,31 +19,31 @@ fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's o
 3319): 907, 908, 911 and 910's core part (912-3's core part — the tools, the hook, eyes — needs no core build: scripts and tools ride the
 release; the hook is read at every prompt).
 
-## Letter to my next session (2026-12-04 ~19:25 Canary — written at 912-3's close)
+## Letter to my next session (2026-12-04 ~20:50 Canary — 912-4 in the middle, NOT committed)
 
-**Where I stand:** 912-3 DONE everywhere (above); nothing half done; the workshop tree clean after `acdd2c6`; the core has only the
-node's own state uncommitted (APP-CONFIG, the registry — never mine). Roma is in Telegram, warm («потрясающе», 3660).
-**What 912-3 taught (his shape, verbatim in the intake):** «Перейти в чат» lives at the bottom of EVERY opened step, none on top (3650);
-a step is a FORK POINT — the talk from a step is that step's branch, `--parent`, each waiting sub-task on its own clock (3570 → 3651:
-«Какая в этом задача?» — I had built the button, not its purpose); one step open at a time (3655); a deep fork = one gray card
-«Схема ветки», the diagram over the whole screen (3656, laid left to right so a phone holds it). 3661 → 912-7: the artifact skills must
-pass his test «an artifact with highlighted JavaScript and comments» — take the core's `code-view`, say «this step needs a build».
-**Next action — 912-4** (`new-steps/912/912-4.md`, with Roma 3630's buttons): the per-message hook line `⟦threads: …⟧` from the
-element's local `find` (≤ 0.2 s, never the graph's 3.5 s before every message), the one-question rule, and the agent's answer with
-inline `web_app` buttons into the Mini App (one clearly → one; close → two; «Available only in private chats», Bot API). Plan check →
-interface skills → code. Proof as named there.
-**Clues:** the screens' live proof = the workshop's dev server (`APP_DB_PATH=<scratch>/dev.db SERVICE_DATA_DIR=<scratch>/svc
-REMOTE_DATA_URL= GRAPH_URL= npx next dev -p 8913 -H 127.0.0.1`, wait with `curl --retry 60 --retry-delay 2 --retry-connrefused`); seed by
-the tree's own functions (`logs`-free: a seed script in the scratchpad importing `lib/projects/threads.mjs`); calendar test entries into
-the workshop's `data/cron.json` — back it up and restore, stop the server before they fire. Shoot the Mini App with `npm run eyes -- <url>
---width 390 --height 844 --dark --top --full --telegram [--click '<css>']`. A tool's body is pinned by its version in the map: before
-the first commit, iterate by restoring `lib/parts/PARTS.json` from HEAD and rebuilding; take into the workshop by the core's
-`planTake/doTake` (node -e, source = the core). A live agent probe: `claude -p --model sonnet --strict-mcp-config
---no-session-persistence --setting-sources project,local --allowedTools "Bash(npm run projects:*)" …` in the workshop with the scratch
-`APP_DB_PATH` (≈ $0.33). zsh: no `${PIPESTATUS}`; read RC without a pipe; the core's prebuild ≈ 2 min.
+**Where I stand:** 912-4 code written, uncommitted. Workshop (custom, local): `lib/projects/mirror.mjs` (CARDS `threads`, `cardTexts`,
+`vectorId`, `flush({vectors})` puts cards BEFORE the graph), `store.mjs` (`vectorsFor`), `telegram.mjs` (new: `sendWithButtons` — web_app
+buttons through the element's own bot), `scripts/projects.mjs` (`reply "<words>" --chat <id> --open <id|group/item>`, vectors in
+`mirror()`), `tg/_libs/threads.ts` (server flush with `remember/forget`), tests `projects.test.mjs` 19/19, skill telegram-mini-app §3b-3
+«Threads». Core: `lib/agent-kit/memory/threads.cjs` (new), `recall.cjs` main runs it in parallel, `scripts/threads-hook.test.mjs` 5/5
+(red control proven) in the prebuild; probes `logs/912-4-sets.mjs`, `912-4-vector-probe.mjs`, `912-4-hook-probe.mjs` (outside git).
+**Decisions (say them in the summary):** the hook NEVER runs the element's script (the plan said `projects.mjs find --hook`; on a server
+the relay runs hooks as the node's user — a wall breach) → it searches the element's OWN vector collection `threads` with the element's
+key minted by `lib/element-key.cjs`; state and date are not in the line (measured: in the vector text they cost 2/21); contract — id
+`t-<file>-<slot 0..4>`, refTable `tg_nodes`, every text's first line the title, slot 0's second line `(place)`.
+**Measured:** POST /vectors with the same id REPLACES; search returns {id, refId, text, score}, ≈ 60 ms (p50 57, p95 67 over 64);
+shapes on the check set: one card text 11/13 → one vector per part 15/21 meaning alone; + words 17/21. Rule v1 (MIN 0.54, words admit 2
+or all-of-one or strong, bonus 0.08, CLOSE 0.12): check 17/21 + 2 soft, 1/12 leak («купить новый телефон»); PROOF-1 19/23 + 2 soft,
+0/8 — but «продолжим токенизацию» named the deal ONLY (post 0.126 behind, a one-word tie). So the check set grew (classes, other words),
+PROOF2 fixed in `logs/912-4-sets.mjs` before v2 runs.
+**Next action:** rule v2 offline on the extended check set (`scratchpad/9124/rule.cjs`: a word tie → ask when the message has ≤ 2
+informative words and two files share all of them; maybe a floor m ≥ 0.40 with one shared word) → freeze → put it in threads.cjs and
+the samples → run PROOF2 once through `node logs/912-4-hook-probe.mjs` → the live agent probe (claude -p sonnet in the workshop, hook
+`recall.cjs probe-9124` via --settings, scratch APP_DB_PATH; A vague+hook, B precise+hook+tools, C/D the same without the hook ≈ $1.2)
+→ both prebuilds → commits (workshop, core) → summary `completed-steps/912-4.md`.
 **LESSONS (keep):** say back what a thing is FOR in his pattern before building it (3651); a surface only Telegram shows is shot with
 `--telegram`; a question to him is a CARD; follow his LAST decision; numbers with WHAT they measure; workshop commits need the co-author
-line; never chain a commit after a piped guard.
+line; never chain a commit after a piped guard; a proof set that moved the rule is spent — write the next one before running.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
