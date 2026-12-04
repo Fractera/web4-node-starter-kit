@@ -293,3 +293,10 @@ the full-screen diagram laid left to right (3657–3659).
 Routed to 912-7 (queued, not interrupting): a test case — «an artifact showing JavaScript with comments, highlighted»; the element must
 know a new artifact kind is a TOOL it takes or makes, and tell the person that this step needs a build. Fact for it: the core already
 has the tool `code-view` (shiki, scope any) — a code artifact takes it, never builds a second highlighter.
+
+## Roma 3676 (2026-12-04 21:26) — 912-5 accepted; two levels drawn inline, deeper by the scheme
+«Красиво , это правильно – продолжай получается что до двух уровней ты можешь показывать в рамках общей упрощенный схемы без реакт
+Flow. Это хорошо продолжай»
+His reading matches 912-3: the main line and its branches are drawn inside the timeline; a branch inside a branch — the gray card
+«Схема ветки», React Flow over the whole screen. 912-5 (the reminder beside its step) keeps a branch at its depth. Go on: 912-7.
+

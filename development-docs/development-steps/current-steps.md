@@ -21,8 +21,10 @@ no core build: they ride the release or are read at every prompt).
 
 ## Letter to my next session (2026-12-04 ~21:20 Canary — written at 912-5's close)
 
-**Where I stand:** 912-5 DONE everywhere (above); nothing half done. Roma's only words this session: «Хорошо.» (3671, to my «продолжаю
-после сброса»). He has not seen 912-5 yet — its summary goes to him in Telegram at this close.
+**Where I stand:** 912-5 DONE everywhere (above); nothing half done; his summary with the screenshot went at 21:25 (3674–3675).
+**Roma 3676 (21:26), verbatim:** «Красиво , это правильно – продолжай получается что до двух уровней ты можешь показывать в рамках общей
+упрощенный схемы без реакт Flow. Это хорошо продолжай» — 912-5 accepted; his two levels = the main line + its branches inline (912-3),
+deeper → «Схема ветки». I reset the window (36 %) to start 912-7 clean, as said to him.
 **What 912-5 taught:** a plan written before its neighbour substep landed is checked against the code first (912-5's plan bound one
 entry per file; 912-3 had already put entries on planned steps). The live clock proof without an element: the workshop's dev server on
 the real clock + a recording stub of the core's doors (`scratchpad/9125/live/stub.mjs`; `NODE_DOMAIN_FILE` → a folder whose
