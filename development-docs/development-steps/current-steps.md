@@ -11,7 +11,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 re-planned by 3614/3624 and approved again by 3630). Plan `new-steps/912/912-main.md` + `912-1.md … 912-7.md`; intake with every word
 of Roma 3565–3661 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE** (summary `completed-steps/912-2.md`), **912-3
 DONE** (workshop `f416d95`, `acdd2c6`; core `c7b36924`; Roma 3660 «Мне кажется это выглядит потрясающе»). **912-4 DONE** (workshop
-`ca6fe29`; core `56f91ccc`). **912-5 DONE** (workshop `ed93c15`, `c2fefc1`; root `1d1499c`; core «912-5 DONE»; summary `completed-steps/912-5.md`). Next:
+`ca6fe29`; core `56f91ccc`). **912-5 DONE** (workshop `ed93c15`, `c2fefc1`; root `1d1499c`; core `02948800`; summary `completed-steps/912-5.md`). Next:
 **912-7** (artifacts), then 912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) →
 910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory
 (done) → routes × graph (912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads:
