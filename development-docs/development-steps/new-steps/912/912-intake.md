@@ -100,6 +100,34 @@ the element's DB (any branch in one query, no model); the graph = the mirror of 
 several cases); the DB = the full content (the diary by pointer); the agent = one command (find → show → related → brief → pull), the
 functions glue, the model gets a few hundred tokens. Asked: «Такая связка тебе подходит?»
 
+## Roma 3577 (16:00) — below an item: a list of chats with filter tabs; the real problem is FINDING the thread
+«Коротко как это выглядит в интерфейсе запомни реализации например на вкладке Instagram ниже этого уровня только список чатов точно та же
+как и у Claude.ai только там нету разделения по тематикам.
+Чтобы фильтровать на этом уровне например Reels от ленты добавляются студенты фильтрацией. Если непонятно спроси отдельно возможно и
+плохо объясню. Но
+
+Когда ты говоришь о том что дерево это таблица я не уверен правильно я тебя понимаю но ведь у нас это динамический маршруты а значит
+агент искусственного интеллекта не сможет просто взять и посмотреть файловую систему максимум что он там увидит это /social/[[slug]]
+значит для того чтобы увидеть реальное содержимое динамического маршрута и ему придётся делать вызовы база данным верно? И вот об этом и
+речь как сделать так чтобы агент мог быстро посмотреть и найти ответ на вопрос где мы вообще обсуждаем такенизацию активов.
+
+Другими словами пользователь говорит привет хочу продолжить с тобой работать над токентзацией активов , напомни мне на чем остановились.
+
+Как ты определишь о чем он говорит о написании поста о свершении сделки?
+
+Возможно если бы это были статические страницы ты бы предпочёл свои собственные нативный поиск по файловой системе так? Но здесь все
+сложнее об этом я говорю.
+
+Скажи честно ты меня об этом ключе понимал или я тебя немножко с другой стороны посветил проблему?»
+My 3578: honestly — half (I answered how to store a branch; he lit the entry problem: a vague phrase → which thread). The design: every
+chat-thread has a CARD in the element's DB (title, place, state, last event with its date, next step, a two-sentence summary the agent
+updates at the end of a turn) embedded by the node's own vectors; the memory hook (no model, like today's recall, 0.12–0.19 s) puts the
+three nearest cards in one line before the agent reads the message; one clearly nearer or the person came from its chat → continue; two
+close → one question with two buttons; none → a new thread and where it goes; open beats closed, fresh beats old; the graph adds the
+links. Not the file system even for static pages (grep finds a word, not a meaning; reading the hits costs; working data in git). A chat
+in the list is a thread in the DB, NOT a separate Claude session (one agent; a switch costs one short brief, not a fresh start). Asked:
+below Instagram a flat list of chats, «account» and «Reels / feed» are filter tabs, not levels — the address `…/instagram/<cuid>`?
+
 ## Facts measured for the answer (2026-12-04, the custom workshop `5db982e` and the core `cfb7f2b7`)
 - The Mini App route is already a catch-all (`tg/[...slug]`), but `projectPlace()` (`tg/_libs/projects.ts`) accepts only
   `projects/<section>`, `projects/<group>`, `projects/<group>/<item>` — deeper is null → 404. Sections and groups are folders in git (4
