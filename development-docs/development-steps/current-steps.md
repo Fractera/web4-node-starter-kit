@@ -30,7 +30,9 @@ drawer filed in «Дом → Мебель» on the second try. Workshops: custom
 Roma: `logs/910-6-before-after-ru.md`. New step **913** (material → our own skill, shared to all four; Roma 3738, 3740, 3741) queued.
 **Roma 3744 (22:55) «что нам гарантирует … завтра ей никто не напомнит»:** answered (3745) — the calendar is the guarantee; the first
 time is now asked in the same answer (law + `projects add` hint, workshops custom `cc8827d`, root `4329ed2`, probe new3-2 proved it).
-The safety net (a daily model-free question for open files with no time) — card **649c540d**, waits for his yes; yes → its own step.
+Roma 3748 (23:00): the safety net YES + «поставить на будущее дату» → step **914** «a matter never goes silent» planned
+(`new-steps/914-…md`: code sets a default check at a file's birth, re-arms 1/3/7/30 days, one message a minute, closed files silent by
+912-5's gate, «не напоминай» → quiet) — card **12ecf0d0** waits for his yes on the design before any code.
 **Next action — 910-7** (`new-steps/910/910-7.md`, the Mini App's «Ваш сайт • Приложение» / «Строительство»), then **910-8** (the proof
 on a fresh element and ONE template release for 910 + 912; a core build only after his explicit yes, law 3319).
 **Clues:** the live proof without a throwaway database — `logs/912-7-live/`: `stub.mjs <port> <db> <data url>` (`/db/migrate` → a local
