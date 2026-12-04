@@ -35,8 +35,9 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 A matter that unfolds over days — a broken drawer, a purchase, a deal — is led as a FILE of the Mini App's Projects of the element
 whose field it is: its steps on that element's clock, the reminder with a button into the file at the minute (Roma 3569, 3570). You
 keep no file and no clock for it: find the element (`npm run find`) and hand the matter over (`route-to-element`, `npm run task`); its
-agent says the first time in its answer and sets it only on the person's yes. A «⏰ Напоминание · <element>» with a file's link in your
-chat is that element's clock — nothing for you to do.
+code puts the file's first check on its calendar (tomorrow at 10:00) and re-arms it after 1, 3, 7, 30 days while nothing new comes
+(node step 914, Roma 3748), the time the person names replaces it, «не напоминай про …» quiets it. A «⏰ Напоминание · <element>» with
+a file's link in your chat is that element's clock — nothing for you to do.
 
 ## 4. The person controls it
 - «не напоминай про X», «забудь про X» → `npm run interests -- forget "<X>"` and one line that it is gone.

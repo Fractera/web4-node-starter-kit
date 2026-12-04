@@ -7,48 +7,34 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **914** «a matter never goes silent» — APPROVED (Roma, card 12ecf0d0, 2026-12-04 23:02: «Прекрасно,»), plan
-`new-steps/914-a-matter-never-goes-silent.md`, one substep 914-1, no code yet. Step **910** stays open around it: 910-1 … 910-6, 910-10,
-910-11 DONE; next 910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912 + 914; a core build only after his
-explicit yes, law 3319); **910-9** (root lags custom) — his choice after the release. **912 DONE** (`completed-steps/912-main.md`).
+**Active:** step **910** — 910-1 … 910-6, 910-10, 910-11 DONE; next **910-7** (the Mini App's interfaces, plan `new-steps/910/910-7.md`)
+→ 910-8 (the proof on a fresh element and ONE template release for 910 + 912 + 914; a core build only after his explicit yes, law 3319);
+**910-9** (root lags custom) — his choice after the release. **914 DONE** tonight (`completed-steps/914-main.md`), **912 DONE**.
 **913** queued (material the person sends → our own skill, shared to all four: core, custom, native, root — Roma 3738, 3740, 3741).
-Workshops LOCAL until 910-8 — heads: custom `cc8827d`, native `ebc6334`, root `4329ed2`. Waiting a release: 907, 908, 911 and the core
-parts of 910 and 912.
+Workshops LOCAL until 910-8 — heads: custom `e1d9f0e`, native `ebc6334`, root `4b71fa7`. Waiting a release: 907, 908, 911 and the core
+parts of 910, 912 and 914.
 
-## Letter to my next session (2026-12-04 ~23:05 Canary — written at 914's approval, window 55 %)
+## Letter to my next session (2026-12-04 ~23:50 Canary — written at 914's close)
 
-**Where I stand:** tonight 912 closed (912-6 narrowed: Telegram Business turned down — Roma 3717; every hand to the outside world is a
-native element born on a need — 3720; the secretary → BACKLOG — 3722; the shared skill `automate-a-case` — 3724/3725), 910-6 done
-(the element's instruction: his mission 3569, «чтобы наша агент элемента создавал впечатление всемогущего» 3732, proactivity as a law
-with its exact road, his skills first 3738/3741 — also my §1 sealed, the process named once; the first time of a matter asked in the
-same answer — 3744; core `71180d61`, `03b28acb`; live probe old/new in `logs/910-6-live/`). Nothing uncommitted of mine; the core and
-`workbench` = `ca892ca1` + this letter's commit.
-**Roma 3748, verbatim (the order behind 914):** «…лучше как говорится перестраховаться и поставить на будущее дату понимаешь? Нет
-критического угрозы если в эту дату произойдёт повторное проверка…». His card 12ecf0d0: «Прекрасно,».
-**Next action — 914-1** (the custom workshop; read the plan file first): `lib/projects/clock.mjs` — `projects add` writes a default
-check (tomorrow 10:00 on this computer's clock, nudge, no model), an agreed `next --at` replaces it; a fired file check with nothing
-newer re-arms itself 1 → 3 → 7 → 30 days (where the count lives — in the entry); «не напоминай про …» → quiet (the file to `waiting`,
-its checks off until a time is set again); `lib/cron/events/thread-bound.ts`/`runner.ts` — the nudges of one minute go as ONE message
-per person (each file its web_app button), the safety line in the same minute re-arms an open, not quiet file with no active entry;
-`scripts/projects.mjs` (`add` default, a `quiet` command); the shared skill `proactivity` §3 (its one source in the core — its rule
-«never a nudge they did not agree to» changes for the default check by his word 3748) and the instruction's «Proactivity» line, then
-`instruction:element -- core|templates`; samples in `clock.test.mjs` with the plan's negative controls; the live minute by 912-5's road
-(the workshop's dev server + a recording stub of the core's notice door). Root lacks `npm run projects` — its text only.
-**Clues:** the probe `node logs/910-6-live/probe.mjs <tag> <1|2|3> <stub port>` after `node logs/912-7-live/stub.mjs <port> <fresh db>
-http://127.0.0.1:1` (a refused upstream — nothing left in the node; 7 runs cost $1.645); after a probe revert the workshop's
-`app/[lang]/(protectedLayer)/tg/_projects/life/home/items.json` (the agent adds items); `pkill -f "912-7-live/stub.mjs <port>"` (exit
-144 is my own kill); `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter` for `instruction:element -- templates`; `--dry` first.
-Budgets: the main agent's skill listing 38 419 of 38 500 (`check:skill-classes`; a new skill's description ≤ 200 characters); the
-custom design pass 27 737 of 28 000. The core's CLAUDE.md re-sealed with `npm run check:instruction -- --seal`. 912-5's gate already
-refuses an entry of a done or cancelled file (`gate` in `clock.mjs`). The 912-7 stand: `logs/912-7-live/` (`run.mjs`, `stub.mjs`,
-`agent.mjs`, `left.mjs` — what the probe id owns, must be 0).
-**LESSONS (keep):** a law that asks for an act names its exact command and where its data lies (910-6: «add …» elided → no file);
-an outside product he never named is a question, never a plan line, and nothing is built in parallel with a say-back (912-6); every
-hand to the outside world is a native element (3720); a skill or law goes to the node AND the elements in the same step; a summary
-naming interface files carries «Surfaces seen» before the core's prebuild; a store is MEASURED before a design rests on it; say «listings»
-not «blocks» in the template; zsh never word-splits `$VAR` — arrays `P=(…)`, `"${P[@]}"`; workshop commits carry the co-author line;
-a shared skill is edited only in its `SKILL.src.md`; a question to him is a CARD; follow his LAST decision; his messages late at night
-are short — «слишком много информации» (3732): the detail in a file, the message five lines.
+**Where I stand:** 914 closed in one window (Roma 3744, 3748; his «Прекрасно,» on card 12ecf0d0): every file that is not closed always
+holds a time — `add` arms tomorrow 10:00, the minute re-arms 1 → 3 → 7 → 30, one message a minute, `quiet <id>` for «не напоминай»;
+samples 18/18 + 19/19 with a red control, a live minute on the stand (`logs/914-live/README.md` — reuse it in 910-8). He asked at 23:15
+«Ты продолжаешь или нет?» — answered (3757); the result sent at the close. Nothing uncommitted of mine; the core = this letter's commit.
+**Next action — 910-7** (read `new-steps/910/910-7.md` first): the Mini App's group «Ваш сайт • Приложение» above «Проекты»,
+«Строительство» with «Перейти в чат» (⟦came from: Строительство⟧), the tabs «Квиз» and «Реверс-инжиниринг», GitHub; «Проекты» data
+only (`check:tg-menu` refuses a building item); parity with the Pult; the panel's «Проектирование продукта» under «Строительство».
+It is interface work: load `interface-design`, `use-primitives`, `use-shadcn` before the first .tsx (the hook refuses otherwise);
+say his scheme back hop by hop before building (3488) and show screenshots at 390 px (`npm run eyes`).
+**Clues:** `instruction:element -- templates` needs `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter`, `--dry` first;
+budgets — the main agent's skill listing 38 419 of 38 500 (a new skill's description ≤ 200 characters), the custom design pass 27 054
+of 28 000; the core's CLAUDE.md is sealed (`check:instruction -- --seal` after an owner-approved edit); workshop tsc has 5 stale errors in
+`.next/types/validator.ts` — count only the changed files.
+**LESSONS (keep):** a law that asks for an act names its exact command and where its data lies (910-6); an outside product he never
+named is a question, never a plan line (912-6); every hand to the outside world is a native element (3720); a skill or law goes to the
+node AND the elements in the same step; a summary naming interface files carries «Surfaces seen»; a store is MEASURED before a design
+rests on it; a sample on a fixed clock has every row born on that clock (914: the real clock made every check look answered); zsh never
+word-splits `$VAR` — arrays; workshop commits carry the co-author line; a shared skill is edited only in its `SKILL.src.md`; a
+question to him is a CARD; follow his LAST decision; late at night five lines (3732).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
