@@ -901,11 +901,11 @@
         "en": "Markdown artifact",
         "ru": "Артефакт Markdown"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "parts": [],
       "scope": "any",
       "what": {
-        "en": "Draws the result of a case as a document: headings, paragraphs, lists with task boxes, quotes, tables, plain code blocks, links and pictures of the element's own storage. The kit's first artifact kind — the page a file of the Mini App's Projects opens under «Артефакты».",
+        "en": "Draws the result of a case as a document: headings, paragraphs, lists with task boxes, quotes, tables, plain code listings, links and pictures of the element's own storage. The kit's first artifact kind — the page a file of the Mini App's Projects opens under «Артефакты».",
         "ru": "Рисует итог дела документом: заголовки, абзацы, списки с галочками задач, цитаты, таблицы, простые блоки кода, ссылки и картинки из собственного хранилища элемента. Первый вид артефакта в комплекте — страница, которую файл Проектов мини-приложения открывает под «Артефакты»."
       },
       "how": "Its default export takes the props every artifact tool takes: { artifact: { id, tool, version, title, body, updatedAt }, lang, mediaUrl?, className? }. The body is Markdown (GitHub flavour, remark-gfm); a picture is written as ![words](media:<the storage's id>) and drawn from mediaUrl(id) — the element's own locked door, so the tool never knows the storage. Raw HTML is dropped, an address other than http(s), mail, phone, this site's own path or media: becomes empty, a picture of another site is never loaded — its words stay. Text goes through the project's primitives (H2–H4, P, Table, Checkbox, Separator), so the owner's palette and type scale reach it. Not used by anything yet but the custom template's Projects.",
@@ -937,7 +937,7 @@
         "components/ui/typography",
         "lib/utils"
       ],
-      "bodyHash": "05f6abf79fcb58be"
+      "bodyHash": "2abf80ef47f400ed"
     },
     {
       "id": "tool-block-task",

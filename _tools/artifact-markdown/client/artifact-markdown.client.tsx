@@ -1,6 +1,6 @@
 "use client"
 // @part tool-artifact-markdown — an artifact of Markdown with pictures, drawn with the project's own text primitives: headings, paragraphs,
-// lists with task boxes, quotes, tables, plain code blocks, links and pictures of the element's own storage (node step 912-7; Roma,
+// lists with task boxes, quotes, tables, plain code listings, links and pictures of the element's own storage (node step 912-7; Roma,
 // Telegram 3614: «в комплекте ты сделаешь Марк Даун артефакт с возможностью установки изображения»). The kit's first artifact kind: it
 // knows nothing of where it stands — the artifact (its body) and the door for its pictures come in as props, the same props every
 // artifact tool takes (types/artifact-markdown.ts). Raw HTML is dropped, a `javascript:` link opens nothing, a picture of another site is
