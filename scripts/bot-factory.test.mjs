@@ -82,7 +82,9 @@ await test('a real bot: the node switches management on itself, keeps the token 
   assert.deepEqual(r, { ok: true, username: 'node_factory_bot', tail: TOKEN.slice(-4) })
   assert.equal(JSON.stringify(r).includes(TOKEN), false)
   const file = factory.files.factoryFile(root)
-  assert.equal(statSync(file).mode & 0o777, 0o600)
+  // ✗ CI three-os, windows-latest, 4 red runs 2026-12-03 19:24 … 2026-12-04 04:23 («8 !== 384»): Windows keeps no POSIX mode bits —
+  // the 0600 promise is checked where the node lives on POSIX (macOS, Linux servers).
+  if (process.platform !== 'win32') assert.equal(statSync(file).mode & 0o777, 0o600)
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).token, TOKEN)
   assert.deepEqual(factory.state(root), { ready: true, username: 'node_factory_bot', id: 77 })
   assert.equal(JSON.stringify(factory.state(root)).includes(TOKEN), false)
