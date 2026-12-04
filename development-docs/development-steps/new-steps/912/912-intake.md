@@ -161,6 +161,14 @@ own vectors give the meaning, no model); the deep memory stays for «запом�
 (~2 s by its card), a repeated insert of the same entity, and the quality of finding a thread by paraphrases on a set of 20 phrases
 («STO», «токенизация доли») the way the interests were measured.
 
+## Roma 3600 (16:39) — React Flow: a tool or an element?
+«Наверное там же нужно родить в том числе и React Flow для сценариев где больше одной ветки? Ну React Flow более тяжелый? Или он для
+него нужен собственный элемент чтобы например кто угодно отправлял туда данные и во Frame получал его?»
+My 3601: a core tool of its own, `flow-view`, a part of `thread-timeline`, loaded lazily; not an element (a server of ≈ 150 MB for a
+picture the phone draws; the person's thread on another server; an iframe in the Telegram WebView; «distribution is by copy»).
+
+## Roma 3602 (16:41) — the yes, and «cron is primary, proactivity secondary» — verbatim in `912-main.md` §8.
+
 ## Facts measured for the answer (2026-12-04, the custom workshop `5db982e` and the core `cfb7f2b7`)
 - The Mini App route is already a catch-all (`tg/[...slug]`), but `projectPlace()` (`tg/_libs/projects.ts`) accepts only
   `projects/<section>`, `projects/<group>`, `projects/<group>/<item>` — deeper is null → 404. Sections and groups are folders in git (4

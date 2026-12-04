@@ -80,4 +80,14 @@ Then **910-6** — the instruction, last (Roma 3587), with his draft 3569 and th
   with two proofs named in advance, one a negative control · [ ] the owner's approval — below.
 
 ## 8. The owner's approval
-(waits)
+Card e9f37b3a (16:29, the plan + «filters or levels?») was answered in the chat — **Roma 3602 (2026-12-04 16:41), verbatim:** «Спасибо
+работаем. Я хочу уточнить но возможно это сейчас очень рано но все же скажу правильно ли мы друг друга понимаем: про активность это
+инструмент который всегда связан с Cron и точно то же как база данных первичных а глубинная память вторично, точно также крон первичным
+а про активность вторично? И нужно ли сейчас это где-то учитывать или кранах?» → «работаем» taken as the yes (said back to him in 3603;
+the card closed); the filters stay my marked assumption until he corrects it.
+**His model, adopted (3603):** time's truth is the CALENDAR (only it fires at a minute, no model); a case's state is the TABLES; the
+proactivity — meaning, history, the next step in words — and the graph mirror are secondary. So a thread keeps no date of its own: it
+holds `next_entry`, the id of ITS calendar entry, and the entry names its thread (912-2 schema, 912-5); two truths about one moment
+are how a reminder gets missed.
+Also: Roma 3595 (TMA screenshots before and after, 912-2/912-3), 3598 (`thread-timeline` a core tool taken by `tool:take`), 3600
+(React Flow — the core tool `flow-view`, not an element).
