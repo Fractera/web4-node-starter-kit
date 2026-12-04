@@ -50,6 +50,11 @@ insert, 20 paraphrases). Open question to him still: «account» and «Reels / �
 Russian copy `logs/912-plan-ru.md`, sent as a file) — **card e9f37b3a waits** (approve the plan + filters/the address). After «да» →
 912-1 at once (the graph probe `logs/912-graph-probe.mjs`, space `probe-912`). ✗ My mistake today: questions 3574, 3576, 3578 went as
 chat lines — law 3493/911 says a question is a CARD (`ask-person --answer`); said to him in 3593, cards only from now.
+**16:30 Roma 3595** — TMA design screenshots in this step (layout before the code + live after; written into 912-2, 912-3, `122e71db`).
+**16:33 Roma 3598 → 910-11 DONE** (core `f61a6f7f`; workshops LOCAL: custom `c3f589a`, native `8eb5e94`, root `77e4ca0`; summary
+`completed-steps/910-11.md`): the four know their tools; `thread-timeline` born ONCE in the core's `_tools/` (`scope: any`), the template
+takes it by `tool:take`; «ready» ≠ «without a build» (a tool is code; its data needs no build). Workshop heads now: custom `c3f589a`,
+native `8eb5e94`, root `77e4ca0` (they go out only with 910-8's release).
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
