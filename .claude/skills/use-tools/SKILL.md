@@ -78,7 +78,7 @@ page's dictionary holds only field labels.
 
 ## 🔒 Прочитай соседний инструмент прежде, чем писать свой
 
-Пять готовых лежат рядом (`_tools/`), и первый шаг всегда один: **открой ближайший по смыслу и
+Готовые лежат рядом (`_tools/`, список — `_tools/TOOLS.json`), и первый шаг всегда один: **открой ближайший по смыслу и
 прочитай целиком.** Берётся устройство — из каких частей собран, где договор, как объявлены слова,
 как он сообщает об отказе; берётся вид — ритм, размеры, состояния. Не берётся его логика: она про
 другой предмет.
@@ -107,32 +107,22 @@ exist in this repository** (corrected 2026-08-31). It is the panel's, and the pa
 your repository. Exactly the failure the removed "two homes" law caused, in the same skill: an agent
 reading it either hunts for something absent or decides the rule is not for him.
 
-## Two homes on purpose — and only one of them is yours
+## One source in the core, copies by command (node steps 733, 735)
 
-🔒 **THE MIRROR IS THE PLATFORM'S BUSINESS, NOT YOURS.** Some tools also exist in the panel, outside
-your repository, and the section below explains why that duplication is deliberate. Read it as
-background, not as an instruction: **you can neither see nor edit the panel's copy**, and the same
-correction was already made once in `CLAUDE.md`, where a federal law about "two homes" stood in the
-guest's document until 2026-08-24. Your side of it is one sentence — a tool lives in `_tools/<id>/`,
-in your repository, and that is what makes it yours.
+The core's `_tools/` is the ONE source of the core's tools: `scope: any` — any element may take it; `scope: panel` — the core's own
+screens only. An element never reads a tool over the network at runtime and never rebuilds one from memory: it takes a COPY with
+`npm run tool:take -- <id>` (`--dry` first) — the core copies the tool and the parts of its recipe the element lacks, each with its
+`source` and `bodyHash`. The copy's body is never edited: the element extends it in its own file beside it, or makes it its own with
+`npm run tool:own -- <id>`; when the core holds a newer version, `npm run tool:take -- <id> --update` replaces an unedited copy. A
+template takes its tools once, at its release (the custom template carries `voice-input` and `terminal-paste` that way), so every
+element born after it has them.
 
-The same tool is copied on both sides: `bridges/app/_tools/` (panel) and the app's `_tools/`.
-Deleting one of the two breaks something real:
+**Ready is not «without a build».** A taken tool is code: the element serves it after its next build — a template's release, an
+element's deploy. What needs no build is the DATA a tool shows: a new row appears at once.
 
-- **Panel-only** would make the app depend on the panel at runtime — and the owner's right to
-  detach and run alone dies with it.
-- **App-only** would put the panel's own forms inside the user's repository, where he can delete
-  them and break the panel he is using.
-
-Copies drift. That is the price, and it is paid deliberately. What keeps it survivable: each copy
-carries a header naming its mirror and listing what differs and why. Typically the dialog primitive
-(the panel's shadcn vs the app's shared dialog), where languages come from (a prop vs the app's own
-config), and which door does the work. Behaviour stays common.
-
-**Distribution is by copy, never by network call.** The app does not read tools from the panel at
-runtime — it installs a copy into its own `tools/<id>/` and edits it as its own code. A tool is
-almost always adjusted to the task; reading it over the network would mean either forbidding edits
-or drifting silently between what is installed and what runs.
+**Where a new tool is born:** a tool many elements need is born HERE, in the core's `_tools/<id>/`, card first, `scope: any` — on the
+owner's node, where the core is developed; it reaches people's nodes with a Fractera release. A tool one element needs is born in that
+element (`npm run tool:new` there). On a person's node the core takes no new tools (CLAUDE.md §6).
 
 ## What a tool must carry to count as one
 

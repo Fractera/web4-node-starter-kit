@@ -21,8 +21,8 @@ before the agent reads the message. Then a thread's next step moves on the eleme
   - a thread's place is a filter facet + its item; new tabs need no build;
   - items stay in `items.json` in 912 (they work; their move to the DB is recorded as a debt) — 912 keeps to its result;
   - the thread search rides the core's per-message hook next to the interests line, calling the element's OWN script;
-  - the timeline is a TOOL `_tools/thread-timeline/` (list view; React Flow view only for deep branches) — nothing like it exists
-    (`parts_find`: «nothing ready»).
+  - the timeline is a TOOL born once in the core's `_tools/thread-timeline/` (`scope: any`; list view; React Flow only for deep
+    branches) and TAKEN into the template by `npm run tool:take` like voice input (Roma 3598) — nothing like it exists (`parts_find`).
 
 ## 2. Reused (paths that open)
 - The graph from code, proven on the skills base: `lib/agent-kit/skills/to-graph.mjs` (rows → a ready graph, `file_path` marks with

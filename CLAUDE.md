@@ -159,8 +159,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - Design is every element's own: in its «Build → Design» tab the person picks design skills of third-party developers, each builds a
   test page, and the approved one becomes the element's tokens; then its agent builds every other page in that design, its sections its
   own code. There is no shared design and no shared catalogue of sections (skill `design-and-settings-of-elements`).
-- The core's tools — 11 (`_tools/TOOLS.json`): image and video crop, voice input, code view, translations dialog, chat, social profile links from a phrase,
-  fact draft, task for a block, paste window, terminal drawer.
+- The core's tools — 12 (`_tools/TOOLS.json`): image and video crop, voice input, code view, translations dialog, chat, social profile links from a phrase,
+  fact draft, task for a block, paste window, terminal drawer, shell kit; an element takes a copy with `npm run tool:take` and serves it
+  after its next build (skill `use-tools`).
 - Sign-in is a native element that works like the core: every element, when it needs one, gets a private area through 14 roles plus guest
   access.
 - Default sign-in — email and password, without email verification and without password recovery. Google and the Resend magic link are
