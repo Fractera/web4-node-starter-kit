@@ -11,6 +11,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 3488). Intake, principle, his words verbatim and THE DEVELOPMENT LIST (15 items): `new-steps/910-one-agent-in-a-custom-element.md`.
 Done today and waiting a release: 907 (ce5b4519, 52dd13d4), 908 (e78578b1 + the desk k9u76 4aa090d/e6ccc8b, deployed). Recorded, not
 planned: 905, 897, 895, 882, 883–889; 880/881-tz E1–E4 are absorbed by 910.
+**911 (Roma 3493, 2026-12-04 08:47 — «Сделай это прямо сейчас потом продолжай»):** a question to the person never vanishes — it is a
+card (`ask-person --answer`) with «📲 Открыть». Cause: the reset ritual's line after summary 3489 pushed it out (rule 639). Law applied
+at once in `lib/agent-kit/chat.md` (every agent, next session); the rest — `new-steps/911-a-question-to-the-person-never-vanishes.md`.
+The net in `progress.cjs` (a reply that asks stays; `npm run test:turn-keep`, old code deleted the question — control) is live without
+a build: hooks and chat.md are read at run time. **Roma 3496 (08:53):** «Нет я не хочу ради одной этой задачи собирать проекты и терять
+время. Сделал молодец продолжай основную работу по планированию глубокого рефакторинга элемента кастомного формате кастомного шаблона»
+— no core build now; 1.3.20 waits; back to 910-0.
 
 ## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
 

@@ -48,7 +48,9 @@ Then three moves, without asking the person:
    verbatim · what is half done and where it lies (uncommitted files, a running build) · the next action, exactly · the clues to keep
    (what was measured, what failed and why, the rules learned). It replaces the old letter; it is not a chronicle.
 2. **Commit it** — a letter only in the working tree dies with a crash.
-3. **`npm run session -- clear --continue`**, one line to the person («окно N %, письмо записано — продолжу после сброса»). When the turn
+3. **`npm run session -- clear --continue`**, one line to the person («окно N %, письмо записано — продолжу после сброса») — as the last
+   line INSIDE your summary of the turn, never as a reply after it: a later reply pushes the summary out (✗ 911, Roma's 3489 lost); a
+   question still open goes as a card before the reset (`ask-person --answer`, `lib/agent-kit/chat.md`). When the turn
    ends the node clears the window and wakes the fresh session with `⟦node · context-reset · …⟧`: it reads the letter first and goes on.
 
 ## 3. A task that arrives in the middle of a step is ROUTED, not done at once

@@ -80,6 +80,7 @@
     "test:wake-button": "node scripts/wake-button.test.mjs",
     "test:admitted-channel": "node scripts/admitted-channel.test.mjs",
     "test:journal-since": "node scripts/journal-since.test.mjs",
+    "test:turn-keep": "node scripts/turn-keep.test.mjs",
     "test:github-news": "node scripts/github-news.test.mjs",
     "test:close-once": "node scripts/close-once.test.mjs",
     "pages": "node scripts/pages.mjs",
