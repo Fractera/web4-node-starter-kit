@@ -24,6 +24,13 @@ the node's own state (APP-CONFIG, the registry — never mine to commit). CI `2f
 **15:26 Roma 3565 (verbatim):** «То сейчас начинаем работать над инструкцией? Просто я хотел бы показать тебе свои мысли хотел бы чтобы ты
 сделал сверку в чем инструкция сильно, а в чем она слаба посравнению с теми мыслями которых я говорю?» → my 3566: send them now, not a
 line of 910-6 is written yet; I compare (strong / weak against his thoughts) FIRST, then write 910-6 with them inside.
+**15:30–15:33 Roma 3567, 3569, 3570, 3571** — his draft of the element's instruction and PROACTIVITY (cases with a timeline, the deep
+projects tree, its graph mirror by functions): verbatim + measured facts in `new-steps/912/912-intake.md`. My answer — the comparison
+and the architecture in Russian, `logs/912-analysis-ru.md`, sent as a file. **Waiting his word** on my pick: 910-6 now with only the
+mechanism-free parts (voice, order, quiz site-only, doubles; from his draft: a systemic error → the creator via the core, a dead end →
+offer max thinking, commands at the first contact, Projects work = data), release 910, then 912 as its own step (912-1 the deep tree in
+the DB + the graph mirror + a guard → 912-2 cases/events + the artifact timeline → 912-3 the clock + branches + React Flow → 912-4
+outside hooks → 912-5 the mission in the instruction WITH its mechanism). Proactivity = a route in every custom element (variant A).
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
