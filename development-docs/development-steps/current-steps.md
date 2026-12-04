@@ -11,11 +11,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 re-planned by 3614/3624 and approved again by 3630). Plan `new-steps/912/912-main.md` + `912-1.md … 912-7.md`; intake with every word
 of Roma 3565–3661 verbatim: `912-intake.md`. **912-1 DONE** (`5345dfc1`), **912-2 DONE** (summary `completed-steps/912-2.md`), **912-3
 DONE** (workshop `f416d95`, `acdd2c6`; core `c7b36924`; Roma 3660 «Мне кажется это выглядит потрясающе»). **912-4 DONE** (workshop
-`ca6fe29`; core `56f91ccc`). **912-5 DONE** (workshop `ed93c15`, `c2fefc1`; root `1d1499c`; core `02948800`; summary `completed-steps/912-5.md`). Next:
-**912-7** (artifacts), then 912-6. Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) →
+`ca6fe29`; core `56f91ccc`). **912-5 DONE** (workshop `ed93c15`, `c2fefc1`; root `1d1499c`; core `02948800`; summary `completed-steps/912-5.md`).
+**912-7 DONE** (core `c50acb10`, `b2deb26d`; workshop `91700a9`; summary `completed-steps/912-7.md`). Next: **912-6** (outside channels —
+the door for incoming events; Telegram Business when the person connects it), the LAST substep of 912 (its close deletes the plan
+folder in the same commit). Step **910** stays open around it: 910-1 … 910-5, 910-10, 910-11 DONE; 910-6 (the instruction) →
 910-7 → 910-8 (the proof on a fresh element and ONE template release for 910 + 912) come AFTER 912. **Roma's order 3587:** deep memory
 (done) → routes × graph (912-2…912-4) → proactivity (912-5, 912-6) → the instruction LAST (910-6). Workshops LOCAL until 910-8 — heads:
-custom `c2fefc1`, native `c1893c1`, root `1d1499c`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release
+custom `91700a9`, native `c1893c1`, root `1d1499c`. **910-9** (root lags custom) — Roma's choice after the release. Waiting a release
 (his explicit build yes, law 3319): 907, 908, 911 and 910's core part (912-3's tools, 912-4's hook `threads.cjs` and 912-5's skill need
 no core build: they ride the release or are read at every prompt).
 
@@ -31,18 +33,11 @@ the real clock + a recording stub of the core's doors (`scratchpad/9125/live/stu
 `logs/runtime.json` names the stub's port; `SERVICE_DATA_DIR/domain.json` → an https site for the link); back up and restore the
 workshop's `data/cron.json`, delete its `cron-runs.jsonl`. Owed and said: the Telegram message with its button seen live, the real core
 door, the `--work` alarm live — 910-8's fresh element.
-**912-7 IN PROOF (22:05):** core `c50acb10` (the tool `artifact-markdown`, samples 9/9 + red) and the 1.0.1 word fix; the custom workshop —
-staged, NOT committed yet: tables `tg_artifacts` + `tg_artifact_media`, `lib/projects/artifacts.mjs`, `npm run projects -- artifact |
-artifacts | artifact-show | artifact-drop`, `reply --open <artifact>`, the registry generated from the cards (`scripts/artifact-kinds.mjs`
-→ `lib/artifacts/kinds.generated.ts`, git-ignored), `tool:new --artifact --part`, the kit's names refused (tool:new, tool:own), the
-locked picture door `tg/api/artifact`, the open media route refuses artifact pictures, the artifact page + «Артефакты» (0 → dialog, 1 →
-its page, 2+ → list), skills telegram-mini-app 3b-4 and use-tools step 5; samples 20/20 + red. Live (dev server :8913 on the stub data
-layer :8914, `scratchpad/9127/`): the locked door 200 image/jpeg same bytes, the open route 404 for it, a site picture 200 / door 404;
-eyes of all four screens OK. Running: the workshop prebuild, the live Sonnet runs A (JS highlight → a tool + a build said first) and B.
-**Before this — the plan** (decisions in `912-7.md` «The plan checked against the code»): «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in
-the element's storage) taken by the template; own artifact tools by a skill, ids never colliding with the kit's; Roma 3661's test case —
-an artifact of JavaScript with comments → the core's `code-view` (shiki), a new artifact kind is a TOOL and a build said to the person.
-Plan check against the code → code. Then 912-6 (outside channels), then 910-6.
+**912-7 DONE (22:10)** — summary `completed-steps/912-7.md`. The live proof's road for a picture in the node's real storage without a
+throwaway database: a stub data layer (`/db/migrate` → a local file, `/media/*` → the data element) + a minted key for `probe-9127`
+(`scratchpad/9127/stub.mjs`, `run.mjs`, `agent.mjs`); clean up with `artifact-drop` and check the id owns 0 files.
+**Next action — 912-6** (`new-steps/912/912-6.md`): check its plan against the code first (912-2…912-7 landed since it was written),
+then code; then 910-6 (the instruction, with one line on artifacts: a new kind is a tool and a build).
 **Clues:** the workshop's dev server and the eyes — the 912-3 letter's commands (git log -p of this file); the live store probes —
 `logs/912-4-hook-probe.mjs`; a live agent run — `scratchpad/9124/agent/agents.mjs` (claude -p sonnet in the workshop, ≈ $0.2 a run);
 write probe files with Write, never a heredoc of a probe (the safety check refuses what it cannot parse).
