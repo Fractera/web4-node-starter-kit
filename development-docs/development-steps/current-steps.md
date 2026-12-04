@@ -14,15 +14,11 @@ dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 
 
 ## Letter to my next session (2026-12-04 ~00:47, written at a 58 % window)
 
-**909 (Roma 3448–3460, intake `new-steps/909-an-idea-request-always-loads-its-skill.md`; his yes 3460 «Давай попробуем твою версию … глубже
-продумай»):** edits UNCOMMITTED in both workshops (custom, root) + `lib/instructions/element/element-instruction.src.md` (the law) —
-law «always load original-ideas», the skill's step 0 by marks, description 140 chars (root's design list 23 988/24 000), both mode files
-«Before the first word in the … — is there a skill for it?», root got the skill; template guards green. Behaviour probe
-`scratchpad/probe909/probe.mjs <dir> work sonnet "<msg>"` — baseline reproduced the defect (no skill, 10 s) BUT the workshop is
-untrusted → group skills are not loaded at all (plugin_warnings project-scope-suppressed-untrusted); trust is Roma's act (classifier
-refused mine) — card 1076d3f3 «again» with a node one-liner. After trust: rerun baseline (git stash) and new, then commit + releases.
-Roma 3462: parity of main-agent skills in elements — found 4 gaps (3464, waits his «берём все четыре?»): Chrome flag absent in a walled
-element's own Claude home on servers; know-the-owner build-only; vendored humanizer/copywriting off in work; no provider-rules in elements.
+**909 (Roma 3448–3460):** DONE in the workshops — custom 8433501, root 5cca9d1 (root got the skill; its design list 23 988/24 000), the
+law's source 129d2eda. Proven on this Mac (workshop trusted by Roma's «Выполнить», card a9b8af31): old template + Sonnet → no skill, 11 s
+(the defect); new → Skill original-ideas, «24 posts under your name — deep», the max-thinking offer; negative «пирог с яблоками» → answered
+at once, 8 s; build session + Opus → loads it too. Releases ride 1.3.20 (custom + root templates, core). Probe script: the scratchpad's
+probe909/probe.mjs (not kept in the core yet). Roma 3462 parity: 4 gaps proposed in 3464 — waits his «берём все четыре?».
 
 **908 (Roma 3440, intake+plan `new-steps/908-a-defect-report-that-can-be-fixed.md`) — «до нового выпуска»:** 908-1..3 DONE e78578b1
 (two layers, sections by Mozilla's guidelines + his list, no 1200 cut, the gate, door 256 KB, 413 waits, window/bot lead with the human
