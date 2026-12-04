@@ -29,7 +29,7 @@ a2a; the passes design/texts/study stay as separate sessions, opened only when a
 **The plan of 910 is written (09:50):** `new-steps/910/` — 910-1 one source + class guard · 910-2 one agent · 910-3 no a2a/H2H/f2f ·
 910-4/5 skill parity · 910-6 the instruction · 910-7 the Mini App (3488) · 910-8 proof + ONE release. Sent to Roma: a Russian summary
 `logs/910-plan-ru.md` + an approval card. Defect found: the templates' `scripts/parts.mjs` drops the first query word without `--kind` (fix in 910-7).
-Next: his approval verbatim into 910-main.md §8, then 910-1.
+**APPROVED** — card b8152657 (09:09): «Да» (and «Проектирование продукта» moves under «Строительство» in the panel too). Now: 910-1.
 
 ## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
 

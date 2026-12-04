@@ -178,4 +178,6 @@ with the release; 909's commits — custom 8433501, root 5cca9d1 — and native 
   proofs named in advance, one with a negative control · [ ] the owner's approval — below.
 
 ## 8. The owner's approval
-(waits)
+**Roma, card b8152657 (2026-12-04 09:09 UTC), to «План 910 … Утверждаешь? И один выбор: «Проектирование продукта» в панели ядра тоже
+переносим под «Строительство», как в Mini App? Мой выбор — да.» — verbatim:** «Да». The plan is approved, and «Product design» moves under
+«Build» in the core's panel too (910-7).
