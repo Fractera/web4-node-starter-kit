@@ -54,26 +54,34 @@ before the agent reads the message. Then a thread's next step moves on the eleme
 - The custom design pass has ≈ 600 characters of skill listing left (27 386 / 28 000): no new skill — `telegram-mini-app` and
   `proactivity` grow.
 
-## 4. Observable results
-1. Under Instagram a list of chats with tabs «Все · Reels · Лента»; a new chat shows without a build.
-2. `npm run projects -- find "STO"` names the tokenization DEAL thread with its place and state; a nonsense phrase names nothing.
-3. A thread page: the timeline newest on top with a branch; a two-level branch drawn by React Flow.
-4. «Перейти в чат» on a card → the agent continues that thread with no question; «продолжим токенизацию» with two such threads → one
+## 4. Observable results (re-shaped by Roma 3614 and 3624)
+1. Below Instagram a tree of any depth (an account → Reels → its files); every level is ONE screen: three numbers on top (records ·
+   with tasks · tasks today) with spinners while its island loads, sorts «Новые · Активные · Срочные», the list — folders by name,
+   files with a date; a new folder or file shows without a build.
+2. `npm run projects -- find "STO"` names the tokenization deal with its path and state; a phrase from nowhere names nothing.
+3. A file: «Перейти в чат» and «Артефакты»; its timeline newest on top — every event with its status (planned · in progress · done)
+   and folding open (task · received · result); a branch deeper than one level drawn by React Flow.
+4. «Перейти в чат» on a file → the agent continues that file with no question; «продолжим токенизацию» with two such files → one
    question with two buttons.
-5. A thread's next step fires: the nudge with the page's link arrives in Telegram, the timeline shows it.
+5. A planned step fires at its Cron minute: the nudge with the file's link arrives in Telegram, the step moves to «в процессе».
+6. «Артефакты» shows the file's result drawn by its tool (the kit: Markdown with pictures), or stays on the dialog when there is none.
 
-## 5. Substeps — files `912-1.md` … `912-6.md`
-1. **912-1** Measure the graph and fix the mirror's form: query time, a repeated insert, 20 paraphrases → the threshold.
-2. **912-2** Threads in the DB, mirrored by functions; the chat list with filter tabs; `projects find` by meaning.
-3. **912-3** The thread page: the timeline tool, branches, React Flow; «Перейти в чат» carries the thread and its brief.
-4. **912-4** A vague phrase finds its thread: the per-message hook line and the agent's one-question rule.
-5. **912-5** Proactivity: a thread's next step on the clock, the nudge with the link, the event on the timeline.
+## 5. Substeps — files `912-1.md` … `912-7.md`
+1. **912-1** DONE — the graph measured, the mirror's form fixed.
+2. **912-2** The tree of any depth below an item in the element's tables, mirrored by functions; one screen for every level loaded by
+   its island through one door; the three numbers on every level of Projects; `projects find` by meaning and words.
+3. **912-3** The file: the timeline with statuses and events folded open (`thread-timeline`), React Flow when it branches
+   (`flow-view`, lazy); «Перейти в чат» carries the file's brief.
+4. **912-4** A vague phrase finds its file: the per-message hook line and the agent's one-question rule.
+5. **912-5** Proactivity: a planned event holds its Cron entry; at its minute the nudge with the link; the status moves.
 6. **912-6** Outside hooks: the door for incoming events; Telegram Business as the first channel — when the person connects it.
+7. **912-7** Artifacts: «Артефакты» on a file; the core's tool `artifact-markdown` (Markdown with pictures in the element's storage)
+   taken by the template; own artifact tools by a skill, their ids never collide with the kit's.
 Then **910-6** — the instruction, last (Roma 3587), with his draft 3569 and these decisions; then **910-7** (the Mini App's «Ваш сайт •
 Приложение» / «Строительство») and **910-8** (the proof and ONE template release for 910 + 912).
 
 ## 6. Order, dependencies, address
-912-1 → 912-2 → (912-3 ∥ 912-4) → 912-5 → 912-6 → 910-6 → 910-7 → 910-8. The custom workshop `data/workshop/fractera-custom-item-starter`
+912-1 → 912-2 → (912-3 ∥ 912-4) → 912-5 → 912-7 → 912-6 → 910-6 → 910-7 → 910-8. The custom workshop `data/workshop/fractera-custom-item-starter`
 (its `main`, local until the release; root gets it with 910-9's choice; native has no Projects tree); the core `main` → `workbench`
 (the hook, the probe); the live proofs on a fresh custom element of this node, born for them and deleted after with Roma's press.
 
@@ -94,3 +102,8 @@ holds `next_entry`, the id of ITS calendar entry, and the entry names its thread
 are how a reminder gets missed.
 Also: Roma 3595 (TMA screenshots before and after, 912-2/912-3), 3598 (`thread-timeline` a core tool taken by `tool:take`), 3600
 (React Flow — the core tool `flow-view`, not an element).
+**Roma 3614 (17:39) and 3624 (17:52)** replaced the screens — verbatim in the intake: a tree of any depth, one screen per level, files
+hold the conveyor and «Перейти в чат» / «Артефакты», events with statuses folding open, artifacts as tools. My reading 3618 + the
+mockup v2 (3619–3626) — his «Целом все правильно» (3624) accepted it; card dafac5de («＋ Добавить» on every level?) waits. The
+re-shaped §4–§5 above go to him for the plan's yes before the code.
+
