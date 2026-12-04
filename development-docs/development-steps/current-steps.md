@@ -55,6 +55,10 @@ chat lines — law 3493/911 says a question is a CARD (`ask-person --answer`); s
 `completed-steps/910-11.md`): the four know their tools; `thread-timeline` born ONCE in the core's `_tools/` (`scope: any`), the template
 takes it by `tool:take`; «ready» ≠ «without a build» (a tool is code; its data needs no build). Workshop heads now: custom `c3f589a`,
 native `8eb5e94`, root `77e4ca0` (they go out only with 910-8's release).
+**912 APPROVED** (Roma 3602 «Спасибо работаем», card closed; his model: the calendar is time's truth, a thread holds `next_entry`).
+**912-1 DONE** (summary `completed-steps/912-1.md`): the graph measured — the decisions are in `912-main.md` §1. **Next: 912-2** —
+the data layer first (tables, `threads.mjs`, `mirror.mjs`, `scripts/projects.mjs find`) in the custom workshop, then the TMA LAYOUT
+as screenshots to Roma BEFORE the screen's code (3595), then the screens. Interface skills before the first `.tsx`.
 **Next action — 910-6** (`new-steps/910/910-6.md`): the element's instruction (`lib/instructions/element/element-instruction.src.md` and the
 templates' `.claude/modes/build.md`) speaks and acts in my order — the answer first, living words, a feeling with an emoji, no colour
 marks (card 90815c28), the process named once when work starts (never «Build process» as the first line of every answer, never a
@@ -117,6 +121,10 @@ hop by hop before building (3488's Mini App groups); on the phone he cannot past
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
 
 ## Measured — do not measure again (evergreen only)
+
+- The graph (LightRAG 1.5.7, MiniLM-L12) on this node, 912-1: a query ≈ 3.5 s (p50 3529 ms, p95 3632 ms — a process per call); a
+  repeated insert REPLACES an entity's description, CHUNKS accumulate; threshold 0.45: 11/12 paraphrases, 1/8 leaks (0.4: 11/12, 2/8;
+  0.5: 10/12, 0/8); `graph-status` with the node data key lists no named spaces — count in `data/services/graph/spaces/<space>/`.
 
 - The Claude in Chrome extension has NO «activate tab»; several browsers are connected to this account — prefer eyes/Playwright.
 - macOS has no `timeout`: a command wrapped in it never runs (RC=127) — read the real exit code of every check.

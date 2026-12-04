@@ -17,7 +17,10 @@ before the agent reads the message. Then a thread's next step moves on the eleme
   - a chat is a thread record, never a separate Claude session — a switch costs one brief, not a fresh start (said in 3578);
   - the threads and events in the element's tables, the graph only their mirror — an exact list or filter is SQL; meaning with
     neighbours is the graph (910-10 «Which store»);
-  - the mirror writes through a queue flushed by the element's own server — a graph call is a separate process of ≈ 2 s;
+  - the mirror writes through a queue flushed by the element's own server — a graph query MEASURED 3.5 s (912-1: p50 3529 ms);
+  - 912-1's verdicts: the card is the Thread ENTITY's description (a repeated insert replaces it in place); chunks only for events
+    (they accumulate — measured); `find` at threshold 0.45 (11/12 inside, 1/8 outside); the per-message hook compares the message
+    with the cards' vectors LOCALLY (the graph's own model, ≈ 0.2 s like the base recall) — never 3.5 s before every message;
   - a thread's place is a filter facet + its item; new tabs need no build;
   - items stay in `items.json` in 912 (they work; their move to the DB is recorded as a debt) — 912 keeps to its result;
   - the thread search rides the core's per-message hook next to the interests line, calling the element's OWN script;
