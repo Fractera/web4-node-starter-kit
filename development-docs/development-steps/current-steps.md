@@ -14,6 +14,16 @@ dqtfc took v0.3.260. Recorded, not planned: 897 (waits his «да»), 895, 882, 
 
 ## Letter to my next session (2026-12-04 ~00:47, written at a 58 % window)
 
+**909 (Roma 3448–3460, intake `new-steps/909-an-idea-request-always-loads-its-skill.md`; his yes 3460 «Давай попробуем твою версию … глубже
+продумай»):** edits UNCOMMITTED in both workshops (custom, root) + `lib/instructions/element/element-instruction.src.md` (the law) —
+law «always load original-ideas», the skill's step 0 by marks, description 140 chars (root's design list 23 988/24 000), both mode files
+«Before the first word in the … — is there a skill for it?», root got the skill; template guards green. Behaviour probe
+`scratchpad/probe909/probe.mjs <dir> work sonnet "<msg>"` — baseline reproduced the defect (no skill, 10 s) BUT the workshop is
+untrusted → group skills are not loaded at all (plugin_warnings project-scope-suppressed-untrusted); trust is Roma's act (classifier
+refused mine) — card 1076d3f3 «again» with a node one-liner. After trust: rerun baseline (git stash) and new, then commit + releases.
+Roma 3462: parity of main-agent skills in elements — found 4 gaps (3464, waits his «берём все четыре?»): Chrome flag absent in a walled
+element's own Claude home on servers; know-the-owner build-only; vendored humanizer/copywriting off in work; no provider-rules in elements.
+
 **908 (Roma 3440, intake+plan `new-steps/908-a-defect-report-that-can-be-fixed.md`) — «до нового выпуска»:** 908-1..3 DONE e78578b1
 (two layers, sections by Mozilla's guidelines + his list, no 1200 cut, the gate, door 256 KB, 413 waits, window/bot lead with the human
 line, `creator -- template|fixed`); creator-channel.test green (6 new cases with negatives). 908-4 DONE by the desk k9u76 (4aa090d, e6ccc8b; drill on a stub), deployed by me 01:38, seen live 01:49: stages, human lines, gated buttons, expanded card ≈ 597 px (logs/eyes/2026-12-04T01-49-02-223Z.png); its door POST localhost:24688/api/appeal-stage {name, stage, verdict, severity, resume, commit} X-Node-Key. Was: the desk k9u76 got its task at ~01:17
