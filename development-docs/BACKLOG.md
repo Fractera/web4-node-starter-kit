@@ -30,3 +30,10 @@ is a note.
   получит а2а протоколы»). Custom elements and root lost a2a, f2f and H2H in 910-3; the native template keeps `messengers.a2a: false` and
   `visibility: node` until then. Also owed from 910-3: the core's extra Telegram slots of an element (`h2h`, `orders`, `work`, 552-6,
   `components/agent-kit` → `telegram-slots`) still exist in the agent kit — not a custom element's any more; cut them with the kit.
+
+- 2026-12-04 — **the Mini App's items move from `items.json` to the element's tables** (912-2's decision: items stay in git files in
+  912 because they work; the person's «＋ Добавить» and `npm run projects -- item` write a file of the repository that waits for the
+  element's next commit). What works: items read at run time, no build (`npm run test:tg-projects`). Missing: one store for the map —
+  the chats already live in `tg_threads`; an item written to a file is personal data in git and never reaches a server without a push.
+  Cost: a table `tg_items`, a one-time move of every element's `items.json` (a template patch + `template offer`), the door `tg/api/items`
+  and `projects item` on the table.
