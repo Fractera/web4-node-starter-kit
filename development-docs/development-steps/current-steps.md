@@ -35,7 +35,13 @@ retired 19; template skills 72), the one source `lib/instructions/skills/` (SKIL
 the guard `check:skill-classes` in prebuild (+ `test:skill-classes`), my listing 41 732 → 37 734. Defect found: the core's prebuild was
 red since 908-3 e78578b1 (`arg('commit')` vs check:git-identity) — fixed; whole prebuild RC=0. Owed: at my NEXT fresh session check the
 system skill listing — the 19 skills (use-chat … use-widgets) must come WITH descriptions; write it into 910-1's summary.
-Next: 910-2 (one agent in custom and root).
+**910-2 DONE** (core `bb4c2771`; workshops, local until the release: custom `ca2f558`, root `8e3056b`, native `bc80d68`; summary
+`completed-steps/910-2.md`): `sessionMode()` always build — one session for EVERY element (natives had `--work` via task --work too);
+work.md folded into build.md; workspace/messenger groups gone (messenger was never visible); telegram-channel is one source with the
+media rule; the panel's second terminal gone. Probe `logs/910-probe.mjs` (Telegram plugin OFF!) proved it with a negative control.
+Defects found: 909's template commit failed its own check-dev-docs (wrapped quotes — fixed); CI windows: 3 more POSIX mode checks.
+Budget room: root design pass 23 988 of 24 000 (12 left) — 910-4 shortens descriptions BEFORE adding skills.
+Next: 910-3 (no a2a, H2H, f2f in custom and root; the a2a lines of my CLAUDE.md by 3486 — reseal).
 
 ## Letter to my next session (2026-12-04 ~08:50, written at the end of a long window)
 
