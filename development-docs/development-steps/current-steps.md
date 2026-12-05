@@ -76,45 +76,43 @@ script must add the custom template patch v0.3.265 + its pin (natives: nothing n
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
 
-## State at 2026-12-06 00:28 Canary (step 915 in progress — read this before the letter below)
-- Roma said «заканчивай» (3933) = yes to the 915 plan. Core commits, NOT pushed, NOT built (Roma 3946: «Сборку не запускай»):
-  d670c886 (915-1..3: birth-clone.mjs, installer bears/migrates root, registry root birth:item-template + guard birth-pin, pin moves
-  root's line, offer takes root from the retired template, root out of build.mjs/check-skill-classes, root-birth.test 14/14) and
-  b42a2079 (aifa.dev's report: screen + login status read without spaces, 13 kit copies, tests with negative control).
-- Custom template workshop (data/workshop/fractera-custom-item-starter), local commits d1f8687…cf9c700, NOT released: 915-7 face
-  «hello, agentic world» (Nunito, rings, checklist, CTA three states, Roma's genie picture mirrored on night #020834 from 1280 px,
-  lead variant 2, drawer without Terminal, strip text «Создайте на этой странице личный сайт или приложение для бизнеса»).
-- aifa.dev round 2 (Roma 3962): memory 401 no-access = the template's memory.mjs never sent X-Element-Key (workshop b7baeac,
-  memory-key.test with negative control); Chrome dialog = Claude Code's one-time Chrome intro, the node now marks
-  hasCompletedClaudeInChromeOnboarding with Chrome on (core 295d559d; inferred from aifa's two wakes, not proven on 2.1.323); core
-  53ed3a77 logs a status miss. Answer: logs/2026-12-06-for-aifa-dev.md. Roma 3960: never discuss the root template with servers.
-- Waiting: aifa.dev's «согласен». Then: prebuild WHOLE, template release v0.3.266 + pin (moves root's line), core release on Roma's word,
-  ask before any build. Open: 915-4 this node's root (installer migration + offer to root's agent, price first), dark header on the
-  face page (asked, no answer), 915-6 archive fractera-root-starter after both servers update.
+## Letter to my next session (2026-12-06 ~00:50 Canary — written at 55 % of the window)
 
-## Letter to my next session (2026-12-05 ~21:50 Canary — written at 72 % of the window, before step 915)
+**Where I stand.** Step 915 (root is born from the custom template, Roma 3849; his «заканчивай» 3933 = yes to the plan) is CODED and
+committed in the core, NOT pushed, NOT built. Roma 3946: «Сборку не запускай» — no core build without his explicit yes.
+- Core commits (main, local): d670c886 (915-1..3: lib/web4-items/birth-clone.mjs one birth for create + installer; services-install
+  bears root when `birth: "item-template"` and no folder, a live root only gets `born` from its folder — first commit «born from …»,
+  else origin repo + describe tag, migrated:'915'; registry root = custom repo/pin + birth + app project; guard check:microservices
+  birth-pin; `template -- pin custom` moves root's line in the same commit; `offer custom root` accepts born.from fractera-root-starter
+  (RETIRED_INTO_CUSTOM, base fetched to refs/retired/…); root removed from build.mjs TEMPLATES and check-skill-classes WORKSHOPS;
+  scripts/root-birth.test.mjs 14/14 in prebuild), b42a2079 + 53ed3a77 + 295d559d (aifa.dev: screen and sign-in status read without
+  spaces, a status miss logs the shell's tail, Chrome's one-time intro marked seen with Chrome on — inferred from aifa's two wakes,
+  NOT proven on CLI 2.1.323), current-steps commits.
+- Custom template workshop data/workshop/fractera-custom-item-starter, main ahead of origin by 11 local commits (d1f8687 … b7baeac),
+  NOT released: 915-7 first screen «hello, agentic world» (widget-static-hello-agentic: Nunito dep, rings, checklist, CTA island with
+  three states via /api/agent-kit doors, Roma's genie picture genie.webp mirrored q90 untouched pixels, still, from 1280 px, bottom on
+  the hint line; stage night #020834 + class dark; lead variant 2 «Возьмите телефон, откройте Telegram и говорите с агентом так, будто
+  вам подвластны все технологии мира», point 1 «Пишите текстом или просто говорите голосом»); drawer without Terminal; owner strip text
+  «Создайте на этой странице личный сайт или приложение для бизнеса» (no «Дизайн и бриф»); memory.mjs sends X-Element-Key
+  (memory-key.test with negative control) — fixes 401 no-access for EVERY custom element.
+- aifa.dev's main agent said «согласен» (Roma 3968) to all fixes; its own after-release plan: update node, offer template to htw6m and
+  r5o5m, check recall OK, report whether a new element's channel rises without the Chrome dialog.
 
-**Where I stand:** released today 1.3.20 → 1.3.23 (Fractera main = the fork's main = ba550fe2; custom v0.3.265, native v0.1.99, root
-v3.0.74; natives auth v2.4.53 … market v0.1.11). The servers are updating NOW by Roma's hands (card 694a9f4d; fractera.ai first, then
-aifa.dev). fractera.ai's agent will check: no l31ak in `invite --list`, `test -r` of the core's .env.local as an element → 1, vectors 200,
-card 6056cbf7's window = the form. Roma forwards its answer → I close 910-8 and 910-12 with summaries (all proofs are in the Active block
-above and in `logs/910-8-*`; the 910-8 table: `node logs/910-8-table.mjs`).
-**Next action — step 915** (`new-steps/915-root-is-born-from-the-custom-template.md`, Roma 3849 verbatim): retire the root starter template,
-root is born from the standard custom template (the name stays). Do the inventory (21 files in the core name it — list there), answer the 5
-questions of the intake, write the plan with substeps (skill use-development-steps §4) and put it to Roma as ONE card before any code. He
-said «включаю режим размышления и перепроверять» — he thinks too; be thorough: launch of a new node, a dedicated server, node:update,
-services-install, the live root here and on both servers (their own work and site), the guards (check-skill-classes WORKSHOPS.root,
-build.mjs TEMPLATES.root), release scripts. Tell him in one line that the plan is coming.
-**Also open (told Roma 3846):** offer v0.3.265 to the 4 born customs cck60, a7v66, k9u76, dqtfc (4 agent sessions — his choice, price
-first); 913 queued; 908-4/5 not started; the Marketplace element's no-wall line for free starters (its agent's task); closing summaries for
-907, 908-1..3, 911 (released in 1.3.20); one pass over ~100 old plans in new-steps (offered).
-**Clues:** a template's strict guard reads EVERY workshop (root's too) — keep root's workshop in sync until 915 retires it; zsh never splits
-`$VAR` (use bash for the release scripts); a Telegram send in a script needs «639: остаётся/исчезает» in its line; `ask-person` text ≤ 400;
-the prebuild stops at its first failure — after a fix run it WHOLE again; prove on an installed NON-OWNER copy (logs/launch.json started,
-node_modules linked) — 1.3.21's test failed on every non-owner node; my reload proof caught a var read before its line.
-**LESSONS of today (keep):** Roma 3808 — never «a separate step» for a found defect: one batch, one build; 3812/3813 — build HIS scheme
-(the sign-in form IN Telegram, copy the link, the key back into the same form), never my shortcut; 3832 — no release without his explicit
-word, even when ready; a server agent's review is a gift: take every point, answer each by letter.
+**Next action.** Card 3c880553 «Выпускать?» waits Roma (his answer wakes me). On his yes: (1) template — npm run template -- release
+custom v0.3.266 (the WHOLE prebuild runs; npm ci in the workshop if needed), then npm run template -- pin custom v0.3.266 (moves
+root's registry line too; check check:microservices green); (2) core — the whole prebuild RC=0, then the release to Fractera and the
+fork by the usual release script (memory origin-is-fork-not-fractera, prebuild-before-fractera-push, server-window-after-release-done);
+(3) ask «Ухожу на сборку … можно?» before any build of THIS node. Then 915-4 here: services:install --only root marks root born
+(no rebuild expected: version string stays tag+commit), then offer custom root to root's agent — price first, his yes.
+**Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
+offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
+**Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
+относительно этого шаблона» — never discuss the root template with servers. 3921 «джин должен быть статической». 3916 the image
+must never be altered (I ruined it by clearing alpha — never touch pixels again). 3926 genie bottom on the hint line, may leave the
+screen on the left, none on tablets/phones.
+**Clues:** the workshop slip — `git checkout <tag> --` with no path detaches HEAD (use git show tag:path); zsh does not split
+`set -- $s` (use ${p%%:*}); eyes waits for networkidle — an unread fetch body keeps it busy; the 1 Dec memory-agent fix for the same
+401 lives only in this node's memory folder (never released).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
