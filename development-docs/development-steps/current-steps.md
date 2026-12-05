@@ -18,9 +18,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   RELEASE.json 1.3.20 (1f2c230c), the rollout's `--remove` (9a1d3cea, proof `logs/910-8-remove.test.sh`: the natives kept
   messenger-skills and their skill guard went red — measured on the native template's v0.1.98), the script `logs/910-release-1320.sh`
   (`--check` stops only on «build the core first»). Root moves to v3.0.74 after it by `services:install -- --only root`.
-- **THE BUILD:** Roma «Да» in card 54419730 (07:57 Canary, closed). The build starts detached ~08:05 (`node scripts/spawn-free.mjs
-  scripts/serve.mjs rebuild`) after a fresh prebuild. After it: `npm run serve:status`, health commit = HEAD, then → `bash logs/910-release-1320.sh --check` → run →
-  RELEASE_DONE → root by services:install → the servers' window → offer the 4 born customs (cck60, a7v66, k9u76, dqtfc) with its price.
+- **BUILT and RELEASED (08:05–08:20):** the core build good (health 436b972c); `===RELEASE_DONE===` Fractera 1.3.20, Fractera main =
+  the fork's main = b7cca2e6; templates custom v0.3.264, native v0.1.99, root v3.0.74; natives auth v2.4.53, data v2.2.41, storage
+  v1.1.61, embeddings v0.1.40, cache v0.1.54, stripe v1.3.53, market v0.1.11 (product-quiz and use-element-tree's tree-manifest.json left
+  out of the rollout: auth's own edits conflict — its agent merges). Left with their own work: memory (the generator's files lie
+  uncommitted there — its agent commits), vectors, config, graph, root (v3.0.69 + 5 own commits → «Обновить», its agent merges v3.0.74),
+  the 4 born customs (offer, with the price). `prove:build-wall` RC=0 on b7cca2e6.
+- **WAITS:** Roma's server update — card 694a9f4d (fractera.ai first, a walled bot's «привет» before and after, then aifa.dev).
 **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
