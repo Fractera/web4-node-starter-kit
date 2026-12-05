@@ -55,6 +55,9 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   test green, check:env-writers + spoil, check:skill-classes. Full prebuild RC=0 (HEAD after 6d893a69); custom v0.3.265 dry OK;
   `logs/910-release-1323.sh` (custom v0.3.265 + pin + core; natives nothing new; root not released) — `--check` stops only on «build
   the core first». Roma 3837 «Вперед» (to «делаю все шесть») — NOT the build's yes: the card asks it.
+- **RELEASED 1.3.23 (21:31):** built 62f5f1ef (health = HEAD); `===RELEASE_DONE===` Fractera main = the fork's main = ba550fe2, custom v0.3.265
+  pinned. WAITS: Roma updates fractera.ai then aifa.dev (card 694a9f4d, same buttons); fractera.ai's own checks after: invite --list
+  without l31ak, test -r → 1, vectors 200, card 6056cbf7's window. Then: offer v0.3.265 to the 4 born customs (price first); 910-8 summary.
 - **THE BUILD (21:22):** Roma «go» in card b863b53c (21:20) — the build, the release and the instruction line (CLAUDE.md §3, committed,
   sealed). The build starts detached; after it: serve:status, health = HEAD, `bash logs/910-release-1323.sh --check`, then the run.
   Was: Then: build detached → `--check` → run → RELEASE_DONE
