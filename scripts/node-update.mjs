@@ -47,6 +47,7 @@ const records = require('../lib/deploy/node-records.cjs')
 // itself, the return of the whole node and the person's one word — loaded NOW, before a `git reset` could put older files under this run.
 const check = require('../lib/deploy/node-check.cjs')
 const ret = require('../lib/deploy/node-return.cjs')
+const envWrite = require('../lib/env-file-write.cjs')
 const notice = require('../lib/node/tg-build-notice.cjs')
 // 873-3: an update cut in the middle — found, decided and taken over (lib/deploy/update-cut.cjs); the lid and the agents of a return
 const cut = require('../lib/deploy/update-cut.cjs')
@@ -571,6 +572,9 @@ async function returnWhole(what, { coreStartedNew = false } = {}) {
 }
 
 // ── 3. разбор несохранённого — до любой правки ───────────────────────────────────────────────────────────────────────────────
+// 910-8 B (fractera.ai's review, Telegram 3835): a node the old env writer left at 0644 is closed here, and said; a file that will not
+// close is said in red (lib/env-file-write.cjs closeCoreEnvs)
+{ const c = envWrite.closeCoreEnvs(ROOT); if (c.closed.length) say(`  · ключи ядра снова закрыты (0600): ${c.closed.join(', ')} — их читали другие пользователи машины`); for (const n of c.failed) say(`  ✗ ${n}: не закрывается до 0600 — ключи ядра видны элементам за стеной`) }
 stage('local', 'разбираю несохранённое')
 const lockOnly = !entries.some((e) => e.path === 'package.json')
 const own = []

@@ -42,6 +42,7 @@ import { spawnSync, spawn } from 'node:child_process'
 import { randomBytes, createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import paths from '../lib/web4-items/paths.cjs'
+const envWrite = createRequire(import.meta.url)('../lib/env-file-write.cjs')
 import elementProps from '../lib/web4-items/element-props.cjs'
 import { addressOf } from '../lib/web4-items/address-file.mjs'
 import { elementLanguages } from '../lib/web4-items/element-languages.mjs'
@@ -1286,7 +1287,9 @@ if (newNodeVars.size > 0) {
     else text += `${k}=${v}\n`
   }
   mkdirSync(dirname(NODE_ENV_FILE), { recursive: true })
-  writeFileSync(NODE_ENV_FILE, text, 'utf8')
+  // 910-8 B: the core's env keeps 0600 — written through the one atomic writer, closed again after (fractera.ai, Telegram 3802, 3835)
+  envWrite.writeEnvAtomic(NODE_ENV_FILE, text, { coreDir: ROOT })
+  envWrite.closeCoreEnvs(ROOT)
   say(`\n  .env.local узла: обновлено переменных — ${newNodeVars.size}`)
 }
 

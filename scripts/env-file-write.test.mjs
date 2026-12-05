@@ -3,7 +3,7 @@ import { chmodSync, mkdtempSync, rmSync, statSync, writeFileSync, renameSync } f
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-const { writeEnvAtomic } = createRequire(import.meta.url)('../lib/env-file-write.cjs')
+const { writeEnvAtomic, closeCoreEnvs } = createRequire(import.meta.url)('../lib/env-file-write.cjs')
 let failed = 0
 const check = (name, ok) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); if (!ok) failed++ }
 if (process.platform === 'win32') { console.log('===ENV_FILE_WRITE_TEST_OK=== (Windows keeps no POSIX modes)'); process.exit(0) }
@@ -22,6 +22,12 @@ check('a new env file of the core is born 0600', (statSync(f).mode & 0o777) === 
 const e = join(el, '.env.local'); writeFileSync(e, 'ELEMENT_KEY=k\n'); chmodSync(e, 0o660)
 writeEnvAtomic(e, 'ELEMENT_KEY=k2\n', { coreDir: core })
 check("an element's env keeps its own mode (behind the wall it is read through the ACL)", (statSync(e).mode & 0o777) === 0o660)
+// 910-8 B: a node the old writer already left at 0644 is closed again; a closed one is left as it is (negative control)
+writeFileSync(f, 'DATA_SECRET=d\n'); chmodSync(f, 0o644); writeFileSync(join(core, '.env.local.example'), 'X=\n'); chmodSync(join(core, '.env.local.example'), 0o600)
+const c1 = closeCoreEnvs(core)
+check('closeCoreEnvs closes a 0644 .env.local to 0600 and names it', (statSync(f).mode & 0o777) === 0o600 && c1.closed.join() === '.env.local')
+const c2 = closeCoreEnvs(core)
+check('negative control: nothing open — nothing closed, nothing named', c2.closed.length === 0 && c2.failed.length === 0)
 process.umask(prev); rmSync(core, { recursive: true, force: true }); rmSync(el, { recursive: true, force: true })
 console.log(failed ? `===ENV_FILE_WRITE_TEST_FAILED=== ${failed}` : '===ENV_FILE_WRITE_TEST_OK===')
 process.exit(failed ? 1 : 0)

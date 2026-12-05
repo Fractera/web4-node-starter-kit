@@ -328,7 +328,9 @@ const pm2 = (args) => spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', args, { cwd: ROOT, e
     const address = await connectAddress({ wait: false })
     stage(address.note)
     await askAdmin()
-    say(`===BIRTH_OK=== ${id} port ${port} off url ${address.url}`)
+    // 910-8 B (fractera.ai, Telegram 3802: the core's .env.local went 0644 during a native birth, 09:45:59): closed again at its end
+{ const c = require('../lib/env-file-write.cjs').closeCoreEnvs(ROOT); if (c.closed.length) say(`  ключи ядра снова закрыты (0600): ${c.closed.join(', ')}`) }
+say(`===BIRTH_OK=== ${id} port ${port} off url ${address.url}`)
     process.exit(0)
   }
 }

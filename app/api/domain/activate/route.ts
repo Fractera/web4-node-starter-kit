@@ -1,5 +1,6 @@
 // @api connect or disconnect the node's main domain through its tunnel
 import { NextResponse, type NextRequest } from "next/server"
+import envWrite from "@/lib/env-file-write.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
 import { architectExists } from "@/lib/auth/architect-exists"
 import { revalidatePath } from "next/cache"
@@ -63,7 +64,7 @@ function putEnv(name: string, value: string) {
   const text = re.test(existing)
     ? existing.replace(re, `${name}=${value}`)
     : `${existing}${existing.endsWith("\n") || existing === "" ? "" : "\n"}${name}=${value}\n`
-  writeFileSync(ENV_FILE, text, "utf8")
+  envWrite.writeEnvAtomic(ENV_FILE, text, { coreDir: process.cwd() }) // 910-8 B: the core env keeps 0600
 }
 
 function nodeService(): string {
@@ -81,7 +82,7 @@ function dropEnv(name: string) {
   if (!existsSync(ENV_FILE)) return
   const text = readFileSync(ENV_FILE, "utf8")
   const next = text.replace(new RegExp(`^${name}=.*(?:\r?\n|$)`, "m"), "")
-  if (next !== text) writeFileSync(ENV_FILE, next, "utf8")
+  if (next !== text) envWrite.writeEnvAtomic(ENV_FILE, next, { coreDir: process.cwd() }) // 910-8 B: the core env keeps 0600
 }
 
 /** 775: the elements whose baked panel or sign-in address still names the zone — they rebuild with this computer's addresses. */

@@ -1,5 +1,6 @@
 // @api accept the Cloudflare API token and remember it on the node
 import { NextResponse, type NextRequest } from "next/server"
+import envWrite from "@/lib/env-file-write.cjs"
 import { readFileSync, writeFileSync, existsSync } from "node:fs"
 import { join } from "node:path"
 import { verifyToken, listZones, accountOfZone, findTunnel, getIngress, workersAccess } from "@/lib/domain/cloudflare"
@@ -45,7 +46,7 @@ function putEnv(name: string, value: string) {
   const text = re.test(existing)
     ? existing.replace(re, `${name}=${value}`)
     : `${existing}${existing.endsWith("\n") || existing === "" ? "" : "\n"}${name}=${value}\n`
-  writeFileSync(ENV_FILE, text, "utf8")
+  envWrite.writeEnvAtomic(ENV_FILE, text, { coreDir: process.cwd() }) // 910-8 B: the core env keeps 0600
 }
 
 export async function POST(req: NextRequest) {
