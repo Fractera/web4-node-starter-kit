@@ -112,7 +112,13 @@ function create(deps) {
     const mark2 = r.buffer.length
     try { r.proc.write(`${deps.bin()} auth status --json\r`) } catch { /* closed */ }
     const st = await until(r, mark2, statusOf, ms.status)
-    if (!st || !st.loggedIn) { end(service, 'the status does not show a sign-in'); return { ok: false, reason: 'not-signed-in' } }
+    if (!st || !st.loggedIn) {
+      // aifa.dev's question (Roma's Telegram 3956: «проверены на выводе CLI 2.1.323?»): the next miss names what the shell printed — its last
+      // characters with the spaces kept as the screen gave them and any e-mail hidden, so the cause is read, never guessed.
+      const tail = plain(r.buffer.slice(mark2)).slice(-240).replace(/[^\s"@]+@[^\s"]+/g, '<email>').replace(/[\r\n]+/g, '⏎')
+      end(service, `the status does not show a sign-in · ${st ? 'loggedIn false' : 'no loggedIn in the answer'} · the shell printed: «${tail}»`)
+      return { ok: false, reason: 'not-signed-in' }
+    }
     try { deps.onSignedIn?.(service) } catch { /* the state is cleared by the next good turn anyway */ }
     end(service, 'signed in')
     return { ok: true, email: st.email }
