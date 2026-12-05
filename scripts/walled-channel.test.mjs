@@ -126,6 +126,7 @@ t('839-11/12: behind the wall the element marks its own home — onboarding, the
   assert.equal(o.file.oauthAccount.emailAddress, 'm@x.test')
   assert.equal(o.file.projects[o.folder]?.hasTrustDialogAccepted, true); assert.equal(o.file.projects[o.data]?.hasTrustDialogAccepted, true)
   assert.equal(o.file.claudeInChromeDefaultEnabled, true, '910-4: Chrome on by default in the own home of the element'); assert.match(o.said, /Chrome/)
+  assert.equal(o.file.hasCompletedClaudeInChromeOnboarding, true, 'aifa.dev 2026-12-05: Chrome\'s one-time introduction marked seen — the first session does not stand on it'); assert.match(o.said, /знакомство/)
   assert.ok(o.calls[0].prog === 'node' && o.calls[1].prog === 'node', 'the marks are written by the element, not the node')
   assert.match(o.said, /отмечено/); assert.match(o.said, /доверенными/)
   assert.equal(o.again, '', 'a second session finds everything marked and writes nothing')
@@ -135,6 +136,7 @@ t('839-11/12: behind the wall the element marks its own home — onboarding, the
 t('910-4 negative: a person who turned Chrome off in their own home keeps it off — the node only fills a preference never chosen', () => {
   const o = markRun('walled', { file: JSON.stringify({ oauthAccount: { emailAddress: 'm@x.test' }, projects: {}, claudeInChromeDefaultEnabled: false }) })
   assert.equal(o.file.claudeInChromeDefaultEnabled, false); assert.doesNotMatch(o.said, /Chrome/)
+  assert.equal(o.file.hasCompletedClaudeInChromeOnboarding, undefined, 'Chrome off — its introduction is left to Claude Code'); assert.doesNotMatch(o.said, /знакомство/)
 })
 t('negative: walled, but the helper cannot run it as the element — the node never writes the element\'s file itself', () => {
   const o = markRun('refused')
