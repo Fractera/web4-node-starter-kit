@@ -74,3 +74,8 @@ Facts measured:
   tag (one commit, passport id root, `born` in the registry); negative control — the same test against HEAD before 915 clones
   fractera-root-starter. (b) a live root migrated keeps every own commit (git log) and answers 200. (c) prebuild RC=0.
 - 915-6 Release 1.3.24 (after Roma's word), servers by his hands; their roots get the offer on his yes; then the root repo archived.
+- 915-7 (Roma 3862, 2026-12-05 21:56 UTC — rides in the same release): the custom template's home is the first screen «hello, agentic
+  world» (rounded Nunito, «agentic» accented, rings of dots, a checklist, «Sign in to Claude Code to begin» → the element's own
+  `/admin/agent/subscription`), tokens only; it replaces the empty «awaiting design» home of 706-5 (Roma 2026-11-09) by his newer word;
+  the page stays `awaitingDesign` (noindex) and a pinned prototype replaces it. Workshop commit d1f8687 (local, not released); guards of
+  its layer green, eyes: light/dark 1440, phone 390, no console errors. Since root is born from the custom template, this is root's face.
