@@ -7,11 +7,20 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** — 910-1 … 910-7, 910-10, 910-11 DONE; **910-8 IN WORK** (2026-12-05 00:30 Canary): the proof runs — 12
-requests × core/new/old, Sonnet, `logs/910-8-probe.mjs` + driver `logs/910-8-run.sh` (skips saved runs; requests `logs/910-8-requests.tsv`),
-results `logs/910-8-live/<who>-<label>.json`, ≈ $0.06–0.25 a run; the old copy and the pre-910 core (a `git worktree` — remove it
-after) in the scratchpad `910-8/`. Templates in sync with the one source, `check:skill-classes --strict` green (00:45). Then the
-table `logs/910-proof.md`, ONE release (a core build only after his explicit yes, law 3319); **910-9** (root lags custom) — his choice after the release.
+**Active:** step **910** — 910-1 … 910-7, 910-10, 910-11 DONE; **910-8 IN WORK** (2026-12-05, Canary):
+- **The proof DONE** (00:30–01:40): 12 requests × core/new/old on Sonnet (`logs/910-8-probe.mjs`, `910-8-run.sh`, `910-8-table.mjs`,
+  results `logs/910-8-live/`; $5.66 in all; 7 runs cut by the 5-hour limit at ~01:00 and rerun after Roma's /login to a second account).
+  New = me on all 12 (skills on 8 rows vs my 6, 1046 vs 1240 characters); old worse on 6 (mail, reminder, key wrong, skill, chatgpt,
+  price). Defect fixed: «Build process 🛠» in English on a say-back → the label in the person's language, none on a say-back (src +
+  workshops custom f793a36, native b3b3228, root 6125385; core 0d3ded9b; rerun: plain Russian). Findings for Roma, not fixed: I tried to
+  curl-scrape a search engine (my own law forbids it); neither of us filed «ищу отель» as a matter; the element's say-back has jargon.
+- **The release READY:** templates dry green (custom v0.3.264, native v0.1.99, root prebuild RC=0), core prebuild RC=0 on 1f2c230c,
+  RELEASE.json 1.3.20 (1f2c230c), the rollout's `--remove` (9a1d3cea, proof `logs/910-8-remove.test.sh`: the natives kept
+  messenger-skills and their skill guard went red — measured on the native template's v0.1.98), the script `logs/910-release-1320.sh`
+  (`--check` stops only on «build the core first»). Root moves to v3.0.74 after it by `services:install -- --only root`.
+- **WAITS:** Roma's yes to the build — card 54419730 (01:29 UTC). Then: build → `bash logs/910-release-1320.sh --check` → run →
+  RELEASE_DONE → root by services:install → the servers' window → offer the 4 born customs (cck60, a7v66, k9u76, dqtfc) with its price.
+**910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
