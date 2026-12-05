@@ -1,12 +1,14 @@
 {
-  "version": "1.3.21",
+  "version": "1.3.22",
   "date": "2026-12-05",
   "notes": {
     "en": [
+      "The update to 1.3.21 passes on every node: the skill guard's own test no longer depends on whose node it runs on.",
       "An update no longer fails because a forgotten copy of a template lies on the node: such a copy is reported as a debt.",
       "A deleted element disappears from the free invitations, and its old QR code says the invitation is invalid."
     ],
     "ru": [
+      "Обновление до 1.3.21 проходит на любом узле: тест стража навыков больше не зависит от того, чей это узел.",
       "Обновление больше не падает из-за забытой копии шаблона на узле: такая копия называется долгом, а не ошибкой.",
       "Удалённый элемент исчезает из свободных приглашений, а его старый QR-код говорит, что приглашение недействительно."
     ]
