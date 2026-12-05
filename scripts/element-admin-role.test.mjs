@@ -66,6 +66,22 @@ t('a deleted entry frees its number for the next birth; all 980 taken — no num
   assert.deepEqual(role.ensureAdminRoles({ services: [...full.services, custom('late')] }), [])
 })
 
+t('910-8: a native never takes an admin role — born on the node (born.from the native template) or a starter the caller knows as native', () => {
+  const born = { id: 'qdrbl', kind: 'user', born: { from: 'fractera-native-item-starter' }, adminRole: 'elementAdmin004' }
+  const mine = { id: 'shop1', kind: 'user', born: { from: 'fractera-custom-item-starter' } }
+  const bought = { id: 'tts1', kind: 'user', born: { from: 'starter' } }
+  const r = { services: [born, mine, bought] }
+  const changed = role.ensureAdminRoles(r, { isNative: (id) => id === 'tts1' })
+  assert.equal(born.adminRole, undefined, 'the born native loses the role it was handed')
+  assert.equal(bought.adminRole, undefined, 'a native starter gets none')
+  assert.equal(mine.adminRole, 'elementAdmin001', 'the custom element takes the first free role')
+  assert.deepEqual(changed.sort(), ['qdrbl', 'shop1'])
+  // negative control: the rule before 910-8 (kind user alone) handed the born native a role
+  const old = (e) => !!e && e.kind === 'user'
+  assert.equal(old(born), true)
+  assert.equal(role.takesRole(born), false)
+})
+
 t('no element is named in the module (all elements equal — CLAUDE.md §3)', () => {
   const code = readFileSync(join(ROOT, 'lib', 'web4-items', 'element-admin-role.cjs'), 'utf8').replace(/\/\/.*$/gm, '')
   assert.doesNotMatch(code, /['"`](root|auth|data|storage|config)['"`]/)

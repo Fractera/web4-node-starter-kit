@@ -228,7 +228,9 @@ function githubToken(id) {
 // 778 (владелец 2026-11-17: «elementAdmin001…elementAdmin980 … жёстко пришить»): у каждого своего элемента — номер его роли админа в
 // реестре. Новорождённый берёт его при рождении (item-birth); старший без номера получает здесь, по порядку реестра. Встроенным — нет.
 {
-  const got = elementAdmin.ensureAdminRoles(registry)
+  // 910-8: a native — born on the node or bought as a starter — never takes a custom element's admin role (its admin is the architect)
+  const nativeById = (id) => { try { const e = registry.services.find((x) => x?.id === id); return JSON.parse(readFileSync(join(paths.entryDir(e), 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), 'utf8'))?.elementType === 'native' } catch { return false } }
+  const got = elementAdmin.ensureAdminRoles(registry, { isNative: nativeById })
   if (got.length) say(`  роли админов элементов: ${got.map((id) => `${id} → ${elementAdmin.adminRoleOf(registry, id) || 'нет'}`).join(', ')}`)
 }
 
