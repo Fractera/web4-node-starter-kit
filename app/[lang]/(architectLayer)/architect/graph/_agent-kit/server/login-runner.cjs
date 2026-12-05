@@ -30,10 +30,12 @@ function outcomeOf(text) {
 
 /** `claude auth status --json` in the screen: { loggedIn, email } once its JSON is printed, else null. */
 function statusOf(text) {
-  const t = plain(text).replace(/\s+/g, ' ')
-  const m = /"loggedIn"\s*:\s*(true|false)/.exec(t)
+  // ✗ 2026-12-05 (aifa.dev, CLI 2.1.323 behind the wall: «the status does not show a sign-in» while `claude auth status --json` as the
+  // element said loggedIn true): the shell's screen may break or glue the JSON's words — it is read with every space taken out.
+  const t = plain(text).replace(/\s+/g, '')
+  const m = /"loggedIn":(true|false)/.exec(t)
   if (!m) return null
-  const e = /"email"\s*:\s*"([^"\s@]+@[^"\s]+)"/.exec(t)
+  const e = /"email":"([^"@]+@[^"]+)"/.exec(t)
   return { loggedIn: m[1] === 'true', email: e ? e[1] : null }
 }
 

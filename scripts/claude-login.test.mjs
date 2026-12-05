@@ -132,5 +132,12 @@ if (process.argv.includes('--live')) {
   rmSync(home, { recursive: true, force: true })
 }
 
+// ✗ 2026-12-05 (aifa.dev behind the wall, CLI 2.1.323: «the status does not show a sign-in» while loggedIn was true): the screen glues or breaks words
+await t('the status JSON with its words glued or broken across lines is still read; a false stays false', async () => {
+  assert.deepEqual(runner.statusOf('{"loggedIn":true,"authMethod":"claude.ai","email":"p@example.com"}'), { loggedIn: true, email: 'p@example.com' })
+  assert.deepEqual(runner.statusOf('{\r\n  "logg\r\nedIn": tr\r\nue,\r\n  "email": "p@exam\r\nple.com"\r\n}'), { loggedIn: true, email: 'p@example.com' })
+  assert.equal(runner.statusOf('{"loggedIn":false}').loggedIn, false)
+  assert.equal(runner.statusOf('claude auth status --json'), null)
+})
 console.log(process.exitCode ? '===CLAUDE_LOGIN_TEST_FAILED===' : `===CLAUDE_LOGIN_TEST_OK=== ${passed} passed`)
 process.exit(process.exitCode ?? 0) // a live pty left by a failed check must not hold the run

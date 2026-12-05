@@ -111,4 +111,20 @@ await t('the new wording of the trust question («Is this a directory …», «Y
 await t('negative: a screen with «Yes, add it» but no trust question is not one', () => {
   assert.equal(screen.trustOnScreen(ink('Yes, add it') + ink('Enter to confirm · Esc to cancel')), false)
 })
+// ✗ 2026-12-05 (aifa.dev, Roma's Telegram 3949): behind the wall the screen comes with no spaces at all — the Chrome dialog read «Entertoconfirm»
+const glued = (line) => `\x1b[2K${line.replace(/ /g, '')}\r\n`
+await t('a dialog of Claude Code with no spaces on the screen (behind the wall) is a question', () => {
+  assert.equal(screen.questionOnScreen(glued('Claude in Chrome') + glued('❯ 1. Yes') + glued('Enter to confirm · Esc to cancel')), true)
+})
+await t('a permission with no spaces is a permission, a running turn with no spaces is a turn, «Not logged in» glued is said', () => {
+  assert.equal(screen.promptOnScreen(glued('Do you want to proceed?') + glued('❯ 1. Yes') + glued("2. Yes, and don't ask again")), true)
+  assert.equal(screen.turnOnScreen(glued('✻ Thinking… (esc to interrupt)')), true)
+  assert.equal(screen.loginOnScreen(glued('Not logged in · Please run /login')), 'none')
+})
+await t('negative: a glued screen with no dialog is no question, no turn, no account word', () => {
+  const plainText = glued('Here is the plan for the page') + glued('> ')
+  assert.equal(screen.questionOnScreen(plainText), false)
+  assert.equal(screen.turnOnScreen(plainText), false)
+  assert.equal(screen.loginOnScreen(plainText), null)
+})
 console.log(process.exitCode ? `===SCREEN_TRUST_FAILED=== ${passed} passed` : `===SCREEN_TRUST_OK=== ${passed} passed`)

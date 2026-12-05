@@ -28,9 +28,11 @@ function trustOnScreen(stream) {
 }
 
 /** Висит ли на хвосте экрана вопрос-разрешение Claude Code. */
+// ✗ 2026-12-05 (aifa.dev's main agent, Roma's Telegram 3949): behind the wall the screen comes WITHOUT spaces («Entertoconfirm») — every
+// question is matched with the spaces taken out, as the folder-trust question already was (547).
 function promptOnScreen(stream) {
-  const tail = plainScreen(String(stream).slice(-4000))
-  return /Do you want to /.test(tail) && /(tell Claude what to do differently|Yes, and don't ask again|1\. ?Yes)/.test(tail)
+  const tail = plainScreen(String(stream).slice(-4000)).replace(/\s+/g, '')
+  return /Doyouwantto/.test(tail) && /(tellClaudewhattododifferently|Yes,anddon'taskagain|1\.?Yes)/.test(tail)
 }
 
 /**
@@ -39,8 +41,8 @@ function promptOnScreen(stream) {
  */
 function questionOnScreen(stream) {
   if (promptOnScreen(stream) || trustOnScreen(stream)) return true
-  const tail = plainScreen(String(stream).slice(-3000))
-  return /Enter to confirm/.test(tail) && /Esc to (cancel|exit|go back)/.test(tail)
+  const tail = plainScreen(String(stream).slice(-3000)).replace(/\s+/g, '')
+  return /Entertoconfirm/.test(tail) && /Escto(cancel|exit|goback)/.test(tail)
 }
 
 /**
@@ -48,7 +50,7 @@ function questionOnScreen(stream) {
  * raw stream still holds the last spinner frame for a while after the turn ends.
  */
 function turnOnScreen(stream) {
-  return /esc to interrupt/i.test(plainScreen(String(stream).slice(-1500)))
+  return /esctointerrupt/i.test(plainScreen(String(stream).slice(-1500)).replace(/\s+/g, ''))
 }
 /** The words of the question on the screen, one short line — for the main agent, never a guess. */
 function questionLine(stream) {
@@ -63,9 +65,9 @@ function questionLine(stream) {
  * in a scratch home (898-1). Null — the screen says nothing of the account.
  */
 function loginOnScreen(stream) {
-  const tail = plainScreen(String(stream).slice(-3000))
-  if (/OAuth session expired|could not be refreshed|Failed to authenticate/i.test(tail)) return 'inactive'
-  if (/Not logged in|Please run \/login|Select login method/i.test(tail)) return 'none'
+  const tail = plainScreen(String(stream).slice(-3000)).replace(/\s+/g, '')
+  if (/OAuthsessionexpired|couldnotberefreshed|Failedtoauthenticate/i.test(tail)) return 'inactive'
+  if (/Notloggedin|Pleaserun\/login|Selectloginmethod/i.test(tail)) return 'none'
   return null
 }
 
