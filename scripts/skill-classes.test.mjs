@@ -46,7 +46,7 @@ try {
   const r4 = shop('--as-other-node')
   check('a template copy on another person\'s node is a debt, never a failure', r4.code === 0 && r4.out.includes('not the owner\'s, not checked'), r4.out)
   const r5 = shop('--as-owner-node')
-  check('one workshop of three: «no template has it» is not judged', r5.code === 0 && r5.out.includes('only 1 of 3 template workshops') && !r5.out.includes('which no template has'), r5.out)
+  check('one workshop of two (root retired, 915): «no template has it» is not judged', r5.code === 0 && r5.out.includes('only 1 of 2 template workshops') && !r5.out.includes('which no template has'), r5.out)
 } finally { for (const d of [...dirs, NO_SHOPS]) rmSync(d, { recursive: true, force: true }) }
 
 console.log(failed ? `===SKILL_CLASSES_TEST_FAILED=== ${failed}` : '===SKILL_CLASSES_TEST_OK===')
