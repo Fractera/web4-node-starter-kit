@@ -31,7 +31,7 @@ const W = {
 const text = (W[lang] ?? W.en)(name)
 let sent = 0
 for (const chat of bot.chats) {
-  const r = await fetch(`https://api.telegram.org/bot${bot.token}/sendMessage`, { // 639: stays — the person has to act on it
+  const r = await fetch(`https://api.telegram.org/bot${bot.token}/sendMessage`, { // 639: остаётся — the person has to act on it
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chat, text, reply_markup: markup, link_preview_options: { is_disabled: true } }), signal: AbortSignal.timeout(10_000),
   }).catch(() => null)
