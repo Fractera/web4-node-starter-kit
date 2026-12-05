@@ -205,6 +205,7 @@
     "look": "node scripts/main-agent-cli.mjs look",
     "element:retire": "node scripts/element-retire.mjs",
     "design": "node scripts/design.mjs",
+    "claude-signin": "node scripts/claude-signin.mjs",
     "commands": "node scripts/node-commands.mjs commands",
     "remember": "node scripts/node-commands.mjs remember",
     "remind": "node scripts/node-commands.mjs remind",

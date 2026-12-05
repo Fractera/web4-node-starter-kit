@@ -44,6 +44,11 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
 - **Let the node check what it can**: a template release → `--check tag:<custom|native>:<vX.Y.Z>` (the card closes by itself when the
   tag is on GitHub); an element's Claude sign-in → `--check claude:<id>`. A key, an admin, the autostart, a payment close by their own
   success already.
+- **A sign-in to Claude is the FORM in Telegram, never a browser page** (step 910-8; the owner, 2026-12-05, Telegram 3813: «в Telegram
+  приложении ты должен рисовать такую же точно форму какая существует у нас веб браузере … я в Telegram копирую код и ухожу из Telegram в
+  браузер … возвращаюсь с ключом обратно в Telegram и вставляю в Telegram»): `npm run claude-signin -- <id | build>` sends the button into
+  it, or `ask-person --check claude:<id>` with no `--href` — that card's window IS the form. ✗ that morning a server's agent gave him
+  «Открыть страницу» to the panel's page: the browser form lost its step on the way back.
 - **«Выполнить» from the phone** (step 893-4; the owner, 2026-12-02, Telegram 2872: «это очень ограничивает свободу … Mac mini»): a
   command of yours they would paste with «!» goes as `--run "bash logs/<file>.sh [plain args]"` — write the script into the core's `logs/`
   first. The Pult's window shows the script and runs exactly it on their signed tap, the output live; a changed file is refused, `sudo`
