@@ -54,7 +54,9 @@ t('a built-in element that somehow holds a role loses it (its admin is the archi
   const r = reg({ id: 'auth', kind: 'core', adminRole: 'elementAdmin001' }, custom('a'))
   role.ensureAdminRoles(r)
   assert.equal('adminRole' in r.services[0], false)
-  assert.equal(role.adminRoleOf(r, 'a'), 'elementAdmin001')
+  // 910-8 E: the number it held is retired — whoever was given elementAdmin001 never becomes the admin of «a» by it
+  assert.deepEqual(r.retiredAdminRoles, [1])
+  assert.equal(role.adminRoleOf(r, 'a'), 'elementAdmin002')
 })
 
 t('a deleted entry frees its number for the next birth; all 980 taken — no number', () => {
@@ -76,6 +78,11 @@ t('910-8: a native never takes an admin role — born on the node (born.from the
   assert.equal(bought.adminRole, undefined, 'a native starter gets none')
   assert.equal(mine.adminRole, 'elementAdmin001', 'the custom element takes the first free role')
   assert.deepEqual(changed.sort(), ['qdrbl', 'shop1'])
+  // 910-8 E: the number taken off the native is retired — the next custom element never gets 004 (whoever holds it stays nobody's admin)
+  assert.deepEqual(r.retiredAdminRoles, [4])
+  const r2 = { services: [...r.services, { id: 'late', kind: 'user', born: { from: 'fractera-custom-item-starter' } }], retiredAdminRoles: r.retiredAdminRoles }
+  role.ensureAdminRoles(r2)
+  assert.notEqual(r2.services.at(-1).adminRole, 'elementAdmin004')
   // negative control: the rule before 910-8 (kind user alone) handed the born native a role
   const old = (e) => !!e && e.kind === 'user'
   assert.equal(old(born), true)

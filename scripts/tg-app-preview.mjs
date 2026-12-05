@@ -24,7 +24,9 @@ const percent = ctxArg === 'none' ? null : Math.max(0, Number(ctxArg) || 0)
 const state = {
   context: percent === null ? null : { used: percent * 10_000, window: 1_000_000, percent, model: 'claude-opus-5-5', at: now },
   builds: { running: false, current: null, queue: [], done: [] },
-  asks: [],
+  // 910-8 D: `--ask-claude` — fractera.ai's card 6056cbf7 of 2026-12-05: a sign-in card with BOTH check claude:<id> and an href to the
+  // panel's page; its window must draw the Telegram form, never «Открыть страницу»
+  asks: process.argv.includes('--ask-claude') ? [{ id: '6056cbf7', at: now, by: 'build', byName: ru ? 'главный агент' : 'the main agent', text: ru ? 'Войди своим аккаунтом Claude в элементе «Озвучивание текста»: так его агент работает на твоей подписке и начнёт разбор квиза' : 'Sign in with your Claude account in «Text to speech»', why: ru ? 'вход в аккаунт Claude делает только сам человек; за стеной у элемента свой вход — так задумано' : null, check: 'claude:ubs3w', href: 'https://architect.fractera.ai/ru/ubs3w/subscription' }] : [],
   main: { ...agent({ mode: 'waiting', effort: 'max' }), claude: { state: ['none', 'inactive'].includes(claudeArg) ? claudeArg : 'ok', until: null, at: now }, channel: { bot: true, state: 'hears', why: null, since: now }, autostart: true },
   elements: [
     { build: null, serve: null, claude: 'node', subscription: null, id: 'root', name: ru ? 'Главный сайт' : 'Main site', native: false, required: false, on: true, offReason: null, live: false, step: ru ? 'Шаг 4 — страница тарифов (в работе)' : 'Step 4 — the pricing page (in progress)', turn: { event: 'turn-end', at: now, last: ru ? 'собрал раздел цен' : 'built the prices section' }, agent: agent({ bot: 'example_root_bot' }),
