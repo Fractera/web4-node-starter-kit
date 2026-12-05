@@ -25,9 +25,15 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   uncommitted there — its agent commits), vectors, config, graph, root (v3.0.69 + 5 own commits → «Обновить», its agent merges v3.0.74),
   the 4 born customs (offer, with the price). `prove:build-wall` RC=0 on b7cca2e6.
 - **WAITS:** Roma's server update — card 694a9f4d (fractera.ai first, a walled bot's «привет» before and after, then aifa.dev).
-- **1.3.21 READY (core only):** fractera.ai's report (Telegram 3794) fixed — the class guard judges workshops only on the owner's node
-  (b39bcd36), a deleted element's invitation dies (6d22c78f); prebuild RC=0; RELEASE.json 1.3.21; `logs/910-release-1321.sh`. Roma «Давай»
-  (card aa9a2a76, 08:39) — the build starts detached ~08:41. Then: build detached → `--check` → run → servers again.
+- **1.3.21 RELEASED** (68874587, built here 08:45) — fractera.ai's guard and invites fixes. **1.3.22 RELEASED** (cca5f565, scripts only,
+  no build): my 1.3.21 test case failed on every non-owner node (Roma 3801/3803 «Совесть не мучает?») — each case now sets its mode.
+- **1.3.23 READY, waits the build yes (card 749eeefc):** the core's `.env.local` went 0644 through `lib/env-file.ts` (tmp+rename under
+  umask 022) — readable to walled elements (fractera.ai file 2, Telegram 3802); fixed by `lib/env-file-write.cjs` (a7a20cc3, test with a
+  negative control, wired in prebuild 5cb7f368); RELEASE.json 1.3.23, `logs/910-release-1323.sh`, prebuild RC=0.
+- **OPEN from fractera.ai (3801/3802):** embeddings 401 → vectors 503 after every rollback (904-7 not enough, on 1.3.19); a born native's
+  subscription from the phone; a bought third-party starter's agent beside its token; a home computer has no wall (warn before a
+  third-party starter); qdrbl's admin role; the instruction line «a native born or bought on a node is kind user» (his word).
+- **Servers:** fractera.ai and aifa.dev to 1.3.22 now (card 694a9f4d), then 1.3.23 after its build.
 **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
