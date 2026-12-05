@@ -76,26 +76,29 @@ script must add the custom template patch v0.3.265 + its pin (natives: nothing n
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
 
-## Letter to my next session (2026-12-05 ~00:20 Canary — written at 910-7's close)
+## Letter to my next session (2026-12-05 ~21:50 Canary — written at 72 % of the window, before step 915)
 
-**Where I stand:** 910-7 closed (`completed-steps/910-7.md`): the say-back on card 5ca52c05 — his «Похоже это то что я ожидаю но
-можешь показать скрин скриншоты»; the screens sent (3767–3770); his 3771 «Для Quiz … какой версии мы разрабатываем» → the version being
-built went into the head of «Строительство» (3773/3775); his «Ок» 3774 and «Отлично» 3777. Nothing uncommitted of mine; the core = this
-letter's commit. The stand (dev 25601 in the custom workshop) may still run — stop it: `pkill -f "next dev -p 25601"`.
-**Next action — 910-8** (read `new-steps/910/910-8.md` first): the proof on a FRESH element (the same requests through me and it, before
-and after; the «Перейти в чат» bot line and the session log of «Строительство» — not provable on the stand) and ONE release of the
-templates for 910 + 912 + 914 (skill `release-template`, `before-a-build`), then the core build — ask him «Ухожу на сборку, 10–20 минут —
-можно?» and wait for the explicit yes (3319). Weigh the cases first; reuse `logs/914-live/README.md` for a live minute.
-**Clues:** `instruction:element -- templates` needs `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter`, `--dry` first;
-budgets — the main agent's skill listing 38 419 of 38 500 (a new skill's description ≤ 200 characters), the custom design pass 27 727
-of 28 000 (910-7); the core's CLAUDE.md is sealed (`check:instruction -- --seal` after an owner-approved edit); workshop tsc has 5 stale errors in
-`.next/types/validator.ts` — count only the changed files.
-**LESSONS (keep):** a law that asks for an act names its exact command and where its data lies (910-6); an outside product he never
-named is a question, never a plan line (912-6); every hand to the outside world is a native element (3720); a skill or law goes to the
-node AND the elements in the same step; a summary naming interface files carries «Surfaces seen»; a store is MEASURED before a design
-rests on it; a sample for a surface carries EVERY state it has (910-7: a quiz without versions hid the version block — 3771); a sample on a fixed clock has every row born on that clock (914: the real clock made every check look answered); zsh never
-word-splits `$VAR` — arrays; workshop commits carry the co-author line; a shared skill is edited only in its `SKILL.src.md`; a
-question to him is a CARD; follow his LAST decision; late at night five lines (3732).
+**Where I stand:** released today 1.3.20 → 1.3.23 (Fractera main = the fork's main = ba550fe2; custom v0.3.265, native v0.1.99, root
+v3.0.74; natives auth v2.4.53 … market v0.1.11). The servers are updating NOW by Roma's hands (card 694a9f4d; fractera.ai first, then
+aifa.dev). fractera.ai's agent will check: no l31ak in `invite --list`, `test -r` of the core's .env.local as an element → 1, vectors 200,
+card 6056cbf7's window = the form. Roma forwards its answer → I close 910-8 and 910-12 with summaries (all proofs are in the Active block
+above and in `logs/910-8-*`; the 910-8 table: `node logs/910-8-table.mjs`).
+**Next action — step 915** (`new-steps/915-root-is-born-from-the-custom-template.md`, Roma 3849 verbatim): retire the root starter template,
+root is born from the standard custom template (the name stays). Do the inventory (21 files in the core name it — list there), answer the 5
+questions of the intake, write the plan with substeps (skill use-development-steps §4) and put it to Roma as ONE card before any code. He
+said «включаю режим размышления и перепроверять» — he thinks too; be thorough: launch of a new node, a dedicated server, node:update,
+services-install, the live root here and on both servers (their own work and site), the guards (check-skill-classes WORKSHOPS.root,
+build.mjs TEMPLATES.root), release scripts. Tell him in one line that the plan is coming.
+**Also open (told Roma 3846):** offer v0.3.265 to the 4 born customs cck60, a7v66, k9u76, dqtfc (4 agent sessions — his choice, price
+first); 913 queued; 908-4/5 not started; the Marketplace element's no-wall line for free starters (its agent's task); closing summaries for
+907, 908-1..3, 911 (released in 1.3.20); one pass over ~100 old plans in new-steps (offered).
+**Clues:** a template's strict guard reads EVERY workshop (root's too) — keep root's workshop in sync until 915 retires it; zsh never splits
+`$VAR` (use bash for the release scripts); a Telegram send in a script needs «639: остаётся/исчезает» in its line; `ask-person` text ≤ 400;
+the prebuild stops at its first failure — after a fix run it WHOLE again; prove on an installed NON-OWNER copy (logs/launch.json started,
+node_modules linked) — 1.3.21's test failed on every non-owner node; my reload proof caught a var read before its line.
+**LESSONS of today (keep):** Roma 3808 — never «a separate step» for a found defect: one batch, one build; 3812/3813 — build HIS scheme
+(the sign-in form IN Telegram, copy the link, the key back into the same form), never my shortcut; 3832 — no release without his explicit
+word, even when ready; a server agent's review is a gift: take every point, answer each by letter.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
