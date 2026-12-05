@@ -81,7 +81,8 @@ const w = (enTitle: string, enLead: string, ruTitle: string, ruLead: string): Re
 // Прежний адрес → новый: ссылки и закладки не ломаются. Сначала точное совпадение, затем начало пути (`movedPage`).
 // 451-2: вкладки i2i и f2f переехали в «Строительство»; 528-1: они — подразделы `build/i2i`, `build/f2f`; H2H и H2A — в Messenger;
 // A2A — в «Рабочий процесс» («A2A ваша работа», витрина — «Карточки возможностей»); «Процесс» — в «Рабочий процесс»;
-// «Документы» — в «Строительство»; 556-12: «Проектирование продукта» — снова свой раздел между «Рабочим процессом» и «Строительством».
+// «Документы» — в «Строительство»; 556-12: «Проектирование продукта» — свой раздел; 910-7 (Roma, карточка b8152657, 2026-12-04: «Да»):
+// снова подраздел «Строительства» `build/product-design`, как «Строительство» в Mini App элемента.
 export const MOVED_PAGES: Record<string, string> = {
   "connectors/catalog": "build/i2i/catalog",
   "connectors/api": "build/i2i/api",
@@ -109,10 +110,10 @@ export const MOVED_PAGES: Record<string, string> = {
   "build/publish": "build/f2f",
   "h2a/native-chat": "telegram",
   // 538: два пункта переезда свёрнуты в «Реверс-инжиниринг».
-  "build/product-design/from-nextjs": "product-design/reverse-engineering",
-  "build/product-design/from-framework": "product-design/reverse-engineering",
-  "product-design/from-nextjs": "product-design/reverse-engineering",
-  "product-design/from-framework": "product-design/reverse-engineering",
+  "build/product-design/from-nextjs": "build/product-design/reverse-engineering",
+  "build/product-design/from-framework": "build/product-design/reverse-engineering",
+  "product-design/from-nextjs": "build/product-design/reverse-engineering",
+  "product-design/from-framework": "build/product-design/reverse-engineering",
   // 606: страницы старой группы `architect/root` (снята) ведут в дерево; у других элементов таких адресов нет. Текст из `?paste=` при
   // переадресации теряется — источник ссылок на терминал root исправлен в 606-1 (`terminalServiceOf`).
   "claude-code": "subscription",
@@ -129,7 +130,7 @@ export const MOVED_PAGES: Record<string, string> = {
   "messenger/h2a": "telegram",
   "messenger/h2a/native": "telegram",
   "messenger/settings": "telegram",
-  "reverse-engineering": "product-design/reverse-engineering",
+  "reverse-engineering": "build/product-design/reverse-engineering",
   "external-github": "build/github",
   // 706-1: «Блоки» сняты вместе с элементом Blocks (владелец 2026-11-09); прежние адреса ведут в «Дизайн».
   "blocks": "build/design",
@@ -146,7 +147,8 @@ const MOVED_PREFIXES: [string, string][] = [
   ["connectors", "workflow/a2a-work"],
   ["process", "workflow/process"],
   ["documents", "build/documents"],
-  ["build/product-design", "product-design"],
+  // 910-7: «Проектирование продукта» вернулось под «Строительство» — прежние адреса раздела ведут туда.
+  ["product-design", "build/product-design"],
   // 745 (владелец 2026-11-15): «Резервное копирование» элементов памяти — в «Рабочем процессе»; прежние адреса ведут туда.
   ["backup", "workflow/backup"],
 ]
@@ -438,18 +440,6 @@ export const ITEM_TREE: TreePage[] = [
       },
     ],
   },
-  // 556-12 (владелец 2026-10-23): «Вынеси проектирование продукта на внешний слой каждого элемента чтобы он был в 1 линии … живой
-  // сайт – рабочий процесс – проектирование продукта – строительство». С 528-1 до этого раздел жил внутри «Строительства».
-  {
-    slug: "product-design",
-    words: w("Product design", "What the element should become, before its code.", "Проектирование продукта", "Каким должен стать элемент — до его кода."),
-    pages: [
-      { slug: "quiz", words: w("Product quiz", "Questions that shape the element.", "Продуктовый квиз", "Вопросы, из которых складывается элемент.") },
-      // 538 (владелец 2026-10-19): «замену двух этих записей на надпись Реверс инжиниринг» — «Переезд из другого Next.js» и
-      // «Переезд из другого фреймворка» свёрнуты в один пункт; прежние адреса переадресуются (`MOVED_PAGES`).
-      { slug: "reverse-engineering", words: w("Reverse engineering", "Study how a finished site or SDK works, then build your own in this element.", "Реверс-инжиниринг", "Разберите, как устроен готовый сайт или SDK, чтобы построить своё в этом элементе.") },
-    ],
-  },
   {
     slug: "build",
     words: w("Build", "Everything the element's agent needs to build it.", "Строительство", "Всё, что нужно агенту элемента, чтобы его строить."),
@@ -459,6 +449,19 @@ export const ITEM_TREE: TreePage[] = [
       // Владелец 2026-10-01: «кнопку развёртывания мы находим внизу а это очень важная кнопка … подними её вверх и установи сразу
       // под кнопкой терминал».
       { slug: "deployments", words: w("Preview & Deploy", "See a new version before visitors do, deploy it, or go back to a working one.", "Предпросмотр и развёртывание", "Посмотреть новую версию до посетителей, развернуть её или вернуться к работающей.") },
+      // 556-12 (владелец 2026-10-23) вынес «Проектирование продукта» на внешний слой элемента; 910-7 (Roma, карточка b8152657,
+      // 2026-12-04: «Да» на «“Проектирование продукта” в панели ядра тоже переносим под “Строительство”, как в Mini App?»): снова
+      // подраздел «Строительства» — квиз и реверс-инжиниринг там же, где в Mini App элемента. Прежние адреса ведут сюда (`MOVED_PREFIXES`).
+      {
+        slug: "product-design",
+        words: w("Product design", "What the element should become, before its code.", "Проектирование продукта", "Каким должен стать элемент — до его кода."),
+        pages: [
+          { slug: "quiz", words: w("Product quiz", "Questions that shape the element.", "Продуктовый квиз", "Вопросы, из которых складывается элемент.") },
+          // 538 (владелец 2026-10-19): «замену двух этих записей на надпись Реверс инжиниринг» — «Переезд из другого Next.js» и
+          // «Переезд из другого фреймворка» свёрнуты в один пункт; прежние адреса переадресуются (`MOVED_PAGES`).
+          { slug: "reverse-engineering", words: w("Reverse engineering", "Study how a finished site or SDK works, then build your own in this element.", "Реверс-инжиниринг", "Разберите, как устроен готовый сайт или SDK, чтобы построить своё в этом элементе.") },
+        ],
+      },
       // 725-8 (владелец 2026-11-12: «Очевидно что каждый элемент должен получить такую же карточку так как использовать инструмент
       // критически важно»): инструменты элемента — карточки, показ, правка и новый инструмент через один терминал его агента.
       { slug: "tools", words: w("Tools", "The element's ready working pieces — what each solves, where it is used, a look at it — and a new tool ordered by voice or text.", "Инструменты", "Готовые рабочие части элемента — что решает каждая, где используется, как выглядит — и новый инструмент, заказанный голосом или текстом.") },

@@ -553,7 +553,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   // 536-1 (владелец 2026-10-18): «Продуктовый квиз» — живое описание продукта из `development-docs/product/` элемента; страница
   // только читает, меняет квиз агент элемента в разговоре. 556-10: «Начать квиз», «Продолжить квиз» и 💬 открывают справа терминал
   // агента элемента (`_tools/terminal-drawer`); Telegram со страницы снят.
-  const productQuiz = key === 'product-design/quiz'
+  const productQuiz = key === 'build/product-design/quiz'
     ? <ProductQuizIsland item={item} lang={lang} words={productQuizUi(lang)}
         task={{ ui: quizTaskUi(lang), terminalWords: agentTerminalWords(lang), dialogUi: appDialogUi(lang), keyHref: openAiKeyHref(item, lang) }} />
     : null
@@ -564,7 +564,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const tools = key === 'build/tools'
     ? <ToolsTab item={item} service={item} place="element" lang={lang} {...toolsTabProps(lang, item)} />
     : null
-  const reverseEngineering = key === 'product-design/reverse-engineering'
+  const reverseEngineering = key === 'build/product-design/reverse-engineering'
     ? <ReverseEngineering item={item} lang={lang} words={reverseEngineeringUi(lang)}
         kit={{ terminalWords: agentTerminalWords(lang), dialogUi: appDialogUi(lang), keyHref: openAiKeyHref(item, lang) }} />
     : null

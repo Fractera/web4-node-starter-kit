@@ -195,7 +195,7 @@ export function elementAppOf(id: string, lang: Lang = "en"): TgElementApp | null
   // leading to the quiz page on the node's HTTPS address (the Mini App law 848: navigation to the project's real pages)
   const glance = quizGlance(id)
   const base = (asksTg as { httpsBase: (root: string) => string | null }).httpsBase(ROOT)
-  const quiz = glance ? { ...glance, href: base ? `${base}/${lang}/${addressOf(id) ?? id}/product-design/quiz` : null } : null
+  const quiz = glance ? { ...glance, href: base ? `${base}/${lang}/${addressOf(id) ?? id}/build/product-design/quiz` : null } : null
   return { id, name: elementName(id, lang), site: siteOf(id), live: own.live, agent: own.agent, context: own.context, limits: own.limits, quiz }
 }
 

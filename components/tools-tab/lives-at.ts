@@ -22,7 +22,7 @@ export const LIVES_AT: Record<string, string> = {
   "element-orders": "workflow/a2a-orders",
   "element-preview": "preview",
   "node-wallet": "dashboard",
-  "product-quiz": "product-design/quiz",
-  "terminal-drawer": "product-design/quiz",
-  "reverse-engineering": "product-design/reverse-engineering",
+  "product-quiz": "build/product-design/quiz",
+  "terminal-drawer": "build/product-design/quiz",
+  "reverse-engineering": "build/product-design/reverse-engineering",
 }

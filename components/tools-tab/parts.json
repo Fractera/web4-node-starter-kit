@@ -12,7 +12,7 @@
    "parts": [
     {
      "id": "tool-demo",
-     "version": "1.0.5"
+     "version": "1.0.6"
     },
     {
      "id": "tool-terminal-drawer",
@@ -73,7 +73,7 @@
     "en": "Tool look",
     "ru": "Показ инструмента"
    },
-   "version": "1.0.5",
+   "version": "1.0.6",
    "parts": [
     {
      "id": "app-dialog",

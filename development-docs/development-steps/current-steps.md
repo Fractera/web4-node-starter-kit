@@ -7,32 +7,30 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** — 910-1 … 910-6, 910-10, 910-11 DONE; next **910-7** (the Mini App's interfaces, plan `new-steps/910/910-7.md`)
-→ 910-8 (the proof on a fresh element and ONE template release for 910 + 912 + 914; a core build only after his explicit yes, law 3319);
-**910-9** (root lags custom) — his choice after the release. **914 DONE** tonight (`completed-steps/914-main.md`), **912 DONE**.
-**913** queued (material the person sends → our own skill, shared to all four: core, custom, native, root — Roma 3738, 3740, 3741).
-Workshops LOCAL until 910-8 — heads: custom `e1d9f0e`, native `ebc6334`, root `4b71fa7`. Waiting a release: 907, 908, 911 and the core
-parts of 910, 912 and 914.
+**Active:** step **910** — 910-1 … 910-7, 910-10, 910-11 DONE; next **910-8** (the proof on a fresh element and ONE template release
+for 910 + 912 + 914; a core build only after his explicit yes, law 3319); **910-9** (root lags custom) — his choice after the release.
+**914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
+Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
+parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
 
-## Letter to my next session (2026-12-04 ~23:50 Canary — written at 914's close)
+## Letter to my next session (2026-12-05 ~00:20 Canary — written at 910-7's close)
 
-**Where I stand:** 914 closed in one window (Roma 3744, 3748; his «Прекрасно,» on card 12ecf0d0): every file that is not closed always
-holds a time — `add` arms tomorrow 10:00, the minute re-arms 1 → 3 → 7 → 30, one message a minute, `quiet <id>` for «не напоминай»;
-samples 18/18 + 19/19 with a red control, a live minute on the stand (`logs/914-live/README.md` — reuse it in 910-8). He asked at 23:15
-«Ты продолжаешь или нет?» — answered (3757); the result sent at the close. Nothing uncommitted of mine; the core = this letter's commit.
-**Next action — 910-7** (read `new-steps/910/910-7.md` first): the Mini App's group «Ваш сайт • Приложение» above «Проекты»,
-«Строительство» with «Перейти в чат» (⟦came from: Строительство⟧), the tabs «Квиз» and «Реверс-инжиниринг», GitHub; «Проекты» data
-only (`check:tg-menu` refuses a building item); parity with the Pult; the panel's «Проектирование продукта» under «Строительство».
-It is interface work: load `interface-design`, `use-primitives`, `use-shadcn` before the first .tsx (the hook refuses otherwise);
-say his scheme back hop by hop before building (3488) and show screenshots at 390 px (`npm run eyes`).
+**Where I stand:** 910-7 closed (`completed-steps/910-7.md`): the say-back on card 5ca52c05 — his «Похоже это то что я ожидаю но
+можешь показать скрин скриншоты»; the screens sent (3767–3770); his 3771 «Для Quiz … какой версии мы разрабатываем» → the version being
+built went into the head of «Строительство» (3773/3775); his «Ок» 3774 and «Отлично» 3777. Nothing uncommitted of mine; the core = this
+letter's commit. The stand (dev 25601 in the custom workshop) may still run — stop it: `pkill -f "next dev -p 25601"`.
+**Next action — 910-8** (read `new-steps/910/910-8.md` first): the proof on a FRESH element (the same requests through me and it, before
+and after; the «Перейти в чат» bot line and the session log of «Строительство» — not provable on the stand) and ONE release of the
+templates for 910 + 912 + 914 (skill `release-template`, `before-a-build`), then the core build — ask him «Ухожу на сборку, 10–20 минут —
+можно?» and wait for the explicit yes (3319). Weigh the cases first; reuse `logs/914-live/README.md` for a live minute.
 **Clues:** `instruction:element -- templates` needs `ROOT_TEMPLATE_DIR=$PWD/data/workshop/fractera-root-starter`, `--dry` first;
-budgets — the main agent's skill listing 38 419 of 38 500 (a new skill's description ≤ 200 characters), the custom design pass 27 054
-of 28 000; the core's CLAUDE.md is sealed (`check:instruction -- --seal` after an owner-approved edit); workshop tsc has 5 stale errors in
+budgets — the main agent's skill listing 38 419 of 38 500 (a new skill's description ≤ 200 characters), the custom design pass 27 727
+of 28 000 (910-7); the core's CLAUDE.md is sealed (`check:instruction -- --seal` after an owner-approved edit); workshop tsc has 5 stale errors in
 `.next/types/validator.ts` — count only the changed files.
 **LESSONS (keep):** a law that asks for an act names its exact command and where its data lies (910-6); an outside product he never
 named is a question, never a plan line (912-6); every hand to the outside world is a native element (3720); a skill or law goes to the
 node AND the elements in the same step; a summary naming interface files carries «Surfaces seen»; a store is MEASURED before a design
-rests on it; a sample on a fixed clock has every row born on that clock (914: the real clock made every check look answered); zsh never
+rests on it; a sample for a surface carries EVERY state it has (910-7: a quiz without versions hid the version block — 3771); a sample on a fixed clock has every row born on that clock (914: the real clock made every check look answered); zsh never
 word-splits `$VAR` — arrays; workshop commits carry the co-author line; a shared skill is edited only in its `SKILL.src.md`; a
 question to him is a CARD; follow his LAST decision; late at night five lines (3732).
 

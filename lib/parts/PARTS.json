@@ -1109,7 +1109,7 @@
         "en": "Tool look",
         "ru": "Показ инструмента"
       },
-      "version": "1.0.5",
+      "version": "1.0.6",
       "parts": [
         {
           "id": "app-dialog",
@@ -1152,7 +1152,7 @@
         "components/ui/typography",
         "lib/parts/tools-catalog"
       ],
-      "bodyHash": "a937aef0d51c6972"
+      "bodyHash": "84c81ec792a81a8d"
     },
     {
       "id": "tool-fact-draft",
@@ -1903,7 +1903,7 @@
       "parts": [
         {
           "id": "tool-demo",
-          "version": "1.0.5"
+          "version": "1.0.6"
         },
         {
           "id": "tool-terminal-drawer",
