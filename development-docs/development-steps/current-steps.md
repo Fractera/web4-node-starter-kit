@@ -76,6 +76,19 @@ script must add the custom template patch v0.3.265 + its pin (natives: nothing n
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
 
+## State at 2026-12-06 00:28 Canary (step 915 in progress — read this before the letter below)
+- Roma said «заканчивай» (3933) = yes to the 915 plan. Core commits, NOT pushed, NOT built (Roma 3946: «Сборку не запускай»):
+  d670c886 (915-1..3: birth-clone.mjs, installer bears/migrates root, registry root birth:item-template + guard birth-pin, pin moves
+  root's line, offer takes root from the retired template, root out of build.mjs/check-skill-classes, root-birth.test 14/14) and
+  b42a2079 (aifa.dev's report: screen + login status read without spaces, 13 kit copies, tests with negative control).
+- Custom template workshop (data/workshop/fractera-custom-item-starter), local commits d1f8687…cf9c700, NOT released: 915-7 face
+  «hello, agentic world» (Nunito, rings, checklist, CTA three states, Roma's genie picture mirrored on night #020834 from 1280 px,
+  lead variant 2, drawer without Terminal, strip text «Создайте на этой странице личный сайт или приложение для бизнеса»).
+- Waiting: aifa.dev's «согласен» on logs/2026-12-05-for-aifa-dev.md (sent to Roma 3954) + the Chrome dialog's exact text (to answer it
+  or set its key at birth). Then: prebuild WHOLE, template release v0.3.266 + pin (moves root's line), core release on Roma's word,
+  ask before any build. Open: 915-4 this node's root (installer migration + offer to root's agent, price first), dark header on the
+  face page (asked, no answer), 915-6 archive fractera-root-starter after both servers update.
+
 ## Letter to my next session (2026-12-05 ~21:50 Canary — written at 72 % of the window, before step 915)
 
 **Where I stand:** released today 1.3.20 → 1.3.23 (Fractera main = the fork's main = ba550fe2; custom v0.3.265, native v0.1.99, root
