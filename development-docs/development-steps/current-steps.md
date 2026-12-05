@@ -44,6 +44,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
     no admin role for natives (element-admin-role.cjs + services-install isNative); the payer window's no-wall line (market-purchase).
   - DROPPED (not his scheme): the chat-code road, the login-screen hand-over. RELEASE.json still says 1.3.23 notes of the leak — add the
     form, the mend, the role, the warning before the build.
+- **GREEN (20:52):** full prebuild RC=0 on 42a86136 (after two fixes: the stop-line test's pinned words d5433baf, claude-signin's 639
+  mark 42a86136); `prove:build-wall` RC=0 on 42a86136; RELEASE.json 1.3.23 (ba658fdd).
 - **WAITS:** fractera.ai's main agent confirms `logs/for-fractera-1.3.23-plan.md` (sent 20:37, Roma forwards; Roma: «подтвердит ли сервер
   Fractera что это ровно то что он ожидает после этого работаем»). Then: RELEASE.json notes, the build card (+ the instruction line «a
   native born or bought on a node is kind user behind the wall» — his word), build detached, `logs/910-release-1323.sh`, servers once.
