@@ -34,6 +34,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   subscription from the phone; a bought third-party starter's agent beside its token; a home computer has no wall (warn before a
   third-party starter); qdrbl's admin role; the instruction line «a native born or bought on a node is kind user» (his word).
 - **Servers:** fractera.ai and aifa.dev to 1.3.22 now (card 694a9f4d), then 1.3.23 after its build.
+- **NEXT ACTION (Roma 3808, 20:22 UTC, angry, verbatim core): «Ты сам подтверждаешь что это проблема и сам говоришь что решать это сейчас не
+  будешь … бесконечно после каждой запятой вызывать сборку мне это не нужно … сделай мне нормально. Вход в подписку должен быть через
+  телефон а не через браузер … браузер открыл модальный окно в котором я должен был скопировать строку … когда у меня появляется ответ
+  предыдущее окно уже обновилось … войти в подписку дефакто невозможно»; «размышления … на максимальном уровне». So: ONE batch, ONE build —
+  every open item above fixed and proven together (1.3.23 leak + rollback embeddings 503 + the phone sign-in to a Claude subscription with
+  no browser copy-paste + qdrbl's role + the third-party starter warnings), the instruction line asked in the same card; then one build,
+  one release, the servers once. First: study the current phone sign-in flow (step 898 plan, claude-auth door, terminal-auth.mjs).
 **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
