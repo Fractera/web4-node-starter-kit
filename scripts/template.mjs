@@ -14,7 +14,7 @@
 //        the core's pin (WEB4-ITEMS-REGISTRY/item-template.json | native-template.json): the working file and one commit of that file
 //        alone, through a separate index — someone's staged work and the node's state never ride along.
 //   rollout <custom|native> <vX.Y.Z> <path…> [--elements a,b] [--skip a,b] [--keep-own-rows <old tag>] [--also <path,…>]
-//           [--message "…"] [--dry]
+//           [--remove <path,…>] [--message "…"] [--dry]
 //        copy the paths from the template's tag into every element of that kind (by the registry and the passport's elementType, or
 //        --elements), run the element's dependency-free guards, commit ONLY those paths (the node's state stays uncommitted), tag the
 //        next patch, push main + tag, then pin the new versions in the registry: the working lines and one commit of HEAD's file.
@@ -188,8 +188,12 @@ if (cmd === 'pin') {
 if (cmd === 'rollout') {
   const [version, ...paths] = positional
   const also = (flag('--also') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  // 910-8: `--remove <path,…>` — a file or folder the template DROPPED leaves every element in the same commit (`git rm`); a dry run
+  // and a broken guard put it back. ✗ 910-8 (measured on the native template's v0.1.98): the natives kept messenger-skills/use-h2a, which
+  // the regenerated instruction no longer names, and both the old and the new check-skill-process went red on it.
+  const remove = (flag('--remove') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
   // No template path but --also: publish what the elements changed themselves (an instruction from `npm run instruction:element`).
-  if (!/^v\d+\.\d+\.\d+$/.test(version ?? '') || (!paths.length && !also.length)) fail('USAGE', 'rollout <custom|native> <vX.Y.Z> [<path…>] [--elements a,b] [--keep-own-rows <old tag>] [--also a,b] [--regen <script,…>] [--merge-base <tag>] [--message "…"] [--dry]')
+  if (!/^v\d+\.\d+\.\d+$/.test(version ?? '') || (!paths.length && !also.length && !remove.length)) fail('USAGE', 'rollout <custom|native> <vX.Y.Z> [<path…>] [--elements a,b] [--keep-own-rows <old tag>] [--also a,b] [--remove a,b] [--regen <script,…>] [--merge-base <tag>] [--message "…"] [--dry]')
   if (!gitOk(shop, ['rev-parse', `${version}^{commit}`])) fail('FAIL', `the workshop has no tag ${version} — npm run template -- clone ${kind}`)
   const keepFrom = flag('--keep-own-rows')
   // 761-16d: `--append-section "## Heading"` brings one new section of a Markdown file into an element that lacks it, keeping the
@@ -292,17 +296,28 @@ if (cmd === 'rollout') {
       }
     }
     const alsoChanged = also.filter((p) => git(dir, ['status', '--porcelain', '--', p]))
-    const all = [...changed, ...alsoChanged]
+    const removed = []
+    for (const r of remove) {
+      const tracked = git(dir, ['ls-files', '--', r]).split('\n').map((l) => l.trim()).filter(Boolean)
+      if (!tracked.length) continue
+      git(dir, ['rm', '-r', '-q', '--', r])
+      removed.push(...tracked)
+    }
+    const all = [...changed, ...alsoChanged, ...removed]
     if (!all.length) { console.log(`· ${s.id} ${at}: already current`); continue }
     // a file the rollout created has no HEAD to come back to: it is removed; the others come back from HEAD
     const restore = () => {
       const back = changed.filter((p) => !created.includes(p))
       if (back.length) git(dir, ['checkout', 'HEAD', '--', ...back])
       for (const p of created) { rmSync(join(dir, p), { force: true }); dropEmptyParents(dir, p) }
+      // 910-8: a removed file comes back from HEAD (its index entry is back by the reset before every restore)
+      if (removed.length) git(dir, ['checkout', 'HEAD', '--', ...removed])
     }
     // 778: a generated file that was clean before the rollout comes back from HEAD too (a dry run, a broken guard).
     const restoreGen = () => { const gen = cleanBefore.filter((p) => git(dir, ['status', '--porcelain', '--', p])); if (gen.length) git(dir, ['checkout', 'HEAD', '--', ...gen]) }
-    git(dir, ['add', '--', ...all])
+    // a removed file is already staged by `git rm` — `git add` would refuse its path (it is in neither the tree nor the index)
+    const toAdd = [...changed, ...alsoChanged]
+    if (toAdd.length) git(dir, ['add', '--', ...toAdd])
     // 904-7 (aifa.dev's report 2026-12-03, Roma 3374: 1.3.18 failed on 7 native elements — their CLAUDE.md names «secret-form» and
     // «proactivity», which were never committed): the guards read the working tree, so a skill file lying there uncommitted made them green
     // here while the commit went out without it. A file under .claude/ or scripts/ that is not in the commit stops the rollout by name.

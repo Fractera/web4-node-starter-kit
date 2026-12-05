@@ -27,8 +27,10 @@ and wait for the owner's «yes» before the first commit.
    main:workbench`. The fork's `main` moves only with a release: Fractera's `main` first, then the same commit (`.githooks/pre-push`).
 5. Existing elements do not change by themselves. To bring files in: `npm run template -- rollout <kind> <vX.Y.Z> <path…> --dry`, read
    the list, then without `--dry`. `--keep-own-rows <previous tag>` keeps an element's own rows of a Markdown table (anti-patterns);
-   `--also <path>` adds a file the element itself already changed; `--elements a,b` narrows it. Each element gets one commit of only
-   those paths, its next patch tag, a push, and its pin; the node's state in the element stays uncommitted.
+   `--also <path>` adds a file the element itself already changed; `--remove <path,…>` takes out a file or folder the template DROPPED
+   (a skill group, a script — ✗ 910-8: the natives kept `messenger-skills`, which their regenerated instruction no longer names, and
+   their skill guard went red); `--elements a,b` narrows it. Each element gets one commit of only those paths, its next patch tag, a
+   push, and its pin; the node's state in the element stays uncommitted.
 6. `npm run node:readiness` — every repository of the node, one line each; a `✗` names its reason.
 
 ## A born element takes the pinned template itself (859)
