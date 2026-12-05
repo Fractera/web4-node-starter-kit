@@ -1,9 +1,10 @@
 import "server-only"
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import paths from "@/lib/web4-items/paths.cjs"
 import { getService } from "@/lib/microservices/registry"
 import secrets from "@/lib/node/person-secrets.cjs"
+import envWrite from "@/lib/env-file-write.cjs"
 
 // ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ ЯДРА И ЭЛЕМЕНТА (шаг 336-1). Слово владельца 2026-09-29: «разработать вкладку переменных окружений
 // таким образом чтобы каждое поле также было возможно прокрутить до нужного места»; о ключе OpenAI: «если в ядре уже есть
@@ -128,9 +129,8 @@ function writeLine(dir: string, name: string, value: string): boolean {
   const i = lines.findIndex((l) => l.startsWith(`${name}=`))
   if (i >= 0) lines[i] = `${name}=${value}`
   else lines.push(`${name}=${value}`)
-  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`
-  writeFileSync(tmp, lines.join(eol) + eol, "utf8")
-  renameSync(tmp, file)
+  // 910-8: the file keeps its mode, a new one in the core's folder is 0600 (lib/env-file-write.cjs)
+  envWrite.writeEnvAtomic(file, lines.join(eol) + eol, { coreDir: process.cwd() })
   return true
 }
 
