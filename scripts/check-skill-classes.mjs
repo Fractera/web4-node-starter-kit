@@ -37,6 +37,12 @@ try { sp = req(path.join(ROOT, 'lib', 'agent-kit', 'system-part.cjs')) } catch {
 const owner = (() => { try { return Boolean(sp?.knownOwner(ROOT)) } catch { return false } })()
 const installed = (() => { try { return Boolean(sp?.onNode(ROOT)) } catch { return false } })()
 const strict = STRICT_FLAG || owner || !installed
+// 910-8 (fractera.ai's main agent, 2026-12-05, Telegram 3794): the update to 1.3.20 failed there with 26 «shared with …, which no template
+// has» — a forgotten copy of ONE template in data/workshop (v0.1.91, since 25.11) made the guard take the server for the owner's workshop.
+// The workshops are checked only where the guard is strict (the owner's node, a development clone); on another person's node a workshop
+// copy is a debt line. «No template has it» needs all three workshops. `--workshops <dir>` and `--as-other-node` are for its test.
+const WORKSHOP_ROOT = path.resolve(arg('--workshops') ?? path.join(ROOT, 'data', 'workshop'))
+const shopsChecked = strict && !args.includes('--as-other-node')
 
 const reg = JSON.parse(readFileSync(CLASSES_FILE, 'utf8'))
 const bad = []
@@ -84,10 +90,13 @@ const inTemplates = new Set()
 const passLines = []
 let modes = null
 try { modes = req(path.join(ROOT, 'lib', 'agent-kit', 'modes.cjs')) } catch { /* no modes — no pass budget */ }
+let shopsFound = 0
 for (const [tpl, folder] of Object.entries(WORKSHOPS)) {
-  const dir = path.join(ROOT, 'data', 'workshop', folder)
+  const dir = path.join(WORKSHOP_ROOT, folder)
   const base = path.join(dir, '.claude', 'skills')
   if (!existsSync(base)) continue
+  if (!shopsChecked) { debts.push(`${tpl}: a template workshop lies on this node (${path.relative(ROOT, dir)}) — not the owner's, not checked; it may be removed`); continue }
+  shopsFound++
   const skills = []
   for (const a of readdirSync(base)) {
     const p = path.join(base, a)
@@ -120,7 +129,8 @@ for (const [tpl, folder] of Object.entries(WORKSHOPS)) {
     for (const [p, n] of sums) if (n > PASS_BUDGET) debts.push(`${tpl}: the ${p} pass lists ≈${n} characters of skills, over ${PASS_BUDGET}`)
   }
 }
-if (inTemplates.size) {
+if (inTemplates.size && shopsFound < Object.keys(WORKSHOPS).length) debts.push(`only ${shopsFound} of ${Object.keys(WORKSHOPS).length} template workshops here — «no template has it» is not judged`)
+else if (inTemplates.size) {
   for (const [name, e] of Object.entries(reg.core)) if (e.class === 'shared' && e.element && !inTemplates.has(e.element)) bad.push(`${name}: shared with «${e.element}», which no template has`)
   // a `cut` entry no template has any more is done — it stays as the record of the cut
   for (const [name, e] of Object.entries(reg.element)) if (!inTemplates.has(name) && e.class !== 'cut') (strict ? bad : debts).push(`${name}: in skill-classes.json (element), but no template has it`)

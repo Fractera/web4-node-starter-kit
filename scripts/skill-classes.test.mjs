@@ -35,6 +35,16 @@ try {
   appendFileSync(join(c, 'proactivity', 'SKILL.md'), '\nAn edit made in the core only.\n')
   const r3 = run(c)
   check('a one-source skill edited on one side is refused (negative control)', r3.code === 1 && r3.out.includes('proactivity: the core\'s copy differs from its one source'), r3.out)
+
+  // 910-8 (fractera.ai 2026-12-05): a forgotten copy of ONE template on a node is not the owner's workshop
+  const w = mkdtempSync(join(tmpdir(), 'shops-')); dirs.push(w)
+  mkdirSync(join(w, 'fractera-native-item-starter', '.claude', 'skills', 'build-skills', 'skills', 'use-i2i'), { recursive: true })
+  writeFileSync(join(w, 'fractera-native-item-starter', '.claude', 'skills', 'build-skills', 'skills', 'use-i2i', 'SKILL.md'), '---\nname: use-i2i\ndescription: probe\n---\n')
+  const shop = (...extra) => { const r = spawnSync(process.execPath, [GUARD, '--workshops', w, ...extra], { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') } }
+  const r4 = shop('--as-other-node')
+  check('a template copy on another person\'s node is a debt, never a failure', r4.code === 0 && r4.out.includes('not the owner\'s, not checked'), r4.out)
+  const r5 = shop()
+  check('one workshop of three: «no template has it» is not judged', r5.code === 0 && r5.out.includes('only 1 of 3 template workshops') && !r5.out.includes('which no template has'), r5.out)
 } finally { for (const d of dirs) rmSync(d, { recursive: true, force: true }) }
 
 console.log(failed ? `===SKILL_CLASSES_TEST_FAILED=== ${failed}` : '===SKILL_CLASSES_TEST_OK===')
