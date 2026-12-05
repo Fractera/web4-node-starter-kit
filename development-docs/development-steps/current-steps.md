@@ -49,8 +49,15 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 - **WAITS:** fractera.ai's main agent confirms `logs/for-fractera-1.3.23-plan.md` (sent 20:37, Roma forwards; Roma: «подтвердит ли сервер
   Fractera что это ровно то что он ожидает после этого работаем»). Then: RELEASE.json notes, the build card (+ the instruction line «a
   native born or bought on a node is kind user behind the wall» — his word), build detached, `logs/910-release-1323.sh`, servers once.
-**910-12** (Roma 3826, «доведи до конца»: the closing offer after a problem's answer, the real-world steps of a matter) — intake
-`new-steps/910/910-12.md`, his choice in card 162f947d: ride in 1.3.23 (my pick) or a step after. **910-9** (root lags custom) — his choice after the release.
+**910-12 DONE IN CODE (21:10, Roma 3829 «Обновляй инструкцию и навык … Узла? И кастомного элемента?», «Про элемент руут сейчас вообще
+забудь … его место навсегда займёт стандартный кастомный шаблон»; 3832 «я тебе не дал ещё право на выпуск … Прямо сейчас ты решаешь проблему
+с расширением проактивности и только!»):** the bridge (answer → ONE offer «хочешь, возьму это в дело…» → yes a matter / «спасибо» an
+interest) and the real-world steps in the one source `proactivity` (@K node, @C custom; natives have no §3), one sentence in the element
+law (src), one bullet in my CLAUDE.md §4 (sealed 0edfce3d). Commits LOCAL: core d0740c4e, custom e8986e3, root e4e25be (root only to keep
+the strict guard green — no root release, his word). Proof: probes `logs/910-8-live/{core,new}-{wardrobe,fact}.json` — both end the
+wardrobe with the offer, neither offers on «сколько весит кубометр ДСП» (control); the 910-8 hotel row before had no offer. 1.3.23's
+script must add the custom template patch v0.3.265 + its pin (natives: nothing new). NO release, NO push until Roma forwards fractera.ai.
+**910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
