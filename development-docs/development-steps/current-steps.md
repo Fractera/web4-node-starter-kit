@@ -7,8 +7,11 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** — 910-1 … 910-7, 910-10, 910-11 DONE; next **910-8** (the proof on a fresh element and ONE template release
-for 910 + 912 + 914; a core build only after his explicit yes, law 3319); **910-9** (root lags custom) — his choice after the release.
+**Active:** step **910** — 910-1 … 910-7, 910-10, 910-11 DONE; **910-8 IN WORK** (2026-12-05 00:30 Canary): the proof runs — 12
+requests × core/new/old, Sonnet, `logs/910-8-probe.mjs` + driver `logs/910-8-run.sh` (skips saved runs; requests `logs/910-8-requests.tsv`),
+results `logs/910-8-live/<who>-<label>.json`, ≈ $0.06–0.25 a run; the old copy and the pre-910 core (a `git worktree` — remove it
+after) in the scratchpad `910-8/`. Templates in sync with the one source, `check:skill-classes --strict` green (00:45). Then the
+table `logs/910-proof.md`, ONE release (a core build only after his explicit yes, law 3319); **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
