@@ -30,5 +30,23 @@ test('an element with no env file in its props: its .env.local is recorded and c
   rmSync(root, { recursive: true, force: true })
 })
 
+test('910-8 C: an element process the update started is started again from the restored files — delete + start, never restart', () => {
+  const at = Date.parse('2026-12-05T08:00:00Z')
+  const apps = {
+    'fractera-svc-embeddings': { status: 'online', since: at + 60_000 },   // started by the update — kept the update's env
+    'fractera-svc-vectors': { status: 'online', since: at - 60_000 },      // untouched since before the update
+    'fractera-svc-auth': { status: 'online', since: at + 90_000 },         // the return itself just started it (moved)
+    'fractera-web4': { status: 'online', since: at + 60_000 },             // the core — not an element
+  }
+  const calls = []
+  const run = (root, args) => { calls.push(args.join(' ')); return { status: 0 } }
+  const again = ret.freshAfterRecord('/nowhere', { at: new Date(at).toISOString() }, () => {}, ['auth'], { appsFn: () => apps, run })
+  assert.deepEqual(again, ['fractera-svc-embeddings'])
+  assert.deepEqual(calls, ['delete fractera-svc-embeddings', 'start ecosystem.config.cjs --only fractera-svc-embeddings'])
+  assert.ok(!calls.some((c) => c.startsWith('restart')), 'never restart — it keeps the env pm2 holds')
+  // negative control: without a record time nothing is touched
+  assert.deepEqual(ret.freshAfterRecord('/nowhere', {}, () => {}, [], { appsFn: () => apps, run }), [])
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\n===NODE_RETURN_ENV_OK===')
