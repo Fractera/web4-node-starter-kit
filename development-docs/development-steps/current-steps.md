@@ -84,8 +84,11 @@ parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
 - Custom template workshop (data/workshop/fractera-custom-item-starter), local commits d1f8687…cf9c700, NOT released: 915-7 face
   «hello, agentic world» (Nunito, rings, checklist, CTA three states, Roma's genie picture mirrored on night #020834 from 1280 px,
   lead variant 2, drawer without Terminal, strip text «Создайте на этой странице личный сайт или приложение для бизнеса»).
-- Waiting: aifa.dev's «согласен» on logs/2026-12-05-for-aifa-dev.md (sent to Roma 3954) + the Chrome dialog's exact text (to answer it
-  or set its key at birth). Then: prebuild WHOLE, template release v0.3.266 + pin (moves root's line), core release on Roma's word,
+- aifa.dev round 2 (Roma 3962): memory 401 no-access = the template's memory.mjs never sent X-Element-Key (workshop b7baeac,
+  memory-key.test with negative control); Chrome dialog = Claude Code's one-time Chrome intro, the node now marks
+  hasCompletedClaudeInChromeOnboarding with Chrome on (core 295d559d; inferred from aifa's two wakes, not proven on 2.1.323); core
+  53ed3a77 logs a status miss. Answer: logs/2026-12-06-for-aifa-dev.md. Roma 3960: never discuss the root template with servers.
+- Waiting: aifa.dev's «согласен». Then: prebuild WHOLE, template release v0.3.266 + pin (moves root's line), core release on Roma's word,
   ask before any build. Open: 915-4 this node's root (installer migration + offer to root's agent, price first), dark header on the
   face page (asked, no answer), 915-6 archive fractera-root-starter after both servers update.
 
