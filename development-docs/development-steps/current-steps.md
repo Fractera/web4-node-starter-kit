@@ -34,13 +34,19 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   subscription from the phone; a bought third-party starter's agent beside its token; a home computer has no wall (warn before a
   third-party starter); qdrbl's admin role; the instruction line «a native born or bought on a node is kind user» (his word).
 - **Servers:** fractera.ai and aifa.dev to 1.3.22 now (card 694a9f4d), then 1.3.23 after its build.
-- **NEXT ACTION (Roma 3808, 20:22 UTC, angry, verbatim core): «Ты сам подтверждаешь что это проблема и сам говоришь что решать это сейчас не
-  будешь … бесконечно после каждой запятой вызывать сборку мне это не нужно … сделай мне нормально. Вход в подписку должен быть через
-  телефон а не через браузер … браузер открыл модальный окно в котором я должен был скопировать строку … когда у меня появляется ответ
-  предыдущее окно уже обновилось … войти в подписку дефакто невозможно»; «размышления … на максимальном уровне». So: ONE batch, ONE build —
-  every open item above fixed and proven together (1.3.23 leak + rollback embeddings 503 + the phone sign-in to a Claude subscription with
-  no browser copy-paste + qdrbl's role + the third-party starter warnings), the instruction line asked in the same card; then one build,
-  one release, the servers once. First: study the current phone sign-in flow (step 898 plan, claude-auth door, terminal-auth.mjs).
+- **THE BATCH 1.3.23 (Roma 3808 «один заход»; his scheme 3813 verbatim: «в Telegram приложении ты должен рисовать такую же точно форму
+  какая существует у нас веб браузере … я в Telegram копирую код и ухожу из Telegram в браузер … возвращаюсь с ключом … вставляю в
+  Telegram»; 3812 «Я тебя не просил никакого решения с браузером!!!»; 3824 «Форма прекрасная»). Committed, proven:
+  - the form (8e85871e): claude-signin.cjs — the link to copy, no web_app_open_link, auto start (the same live link), remembered 10 min
+    (localStorage 'fr-claude-signin' — a literal: the Pult's start reads it first), a card with check claude:<id> draws it (page-window
+    askWin); `npm run claude-signin -- <id>`; act-with-the-person line. Proofs: eyes logs/eyes/910-8-form-ru.png, logs/910-8-form-reload.mjs.
+  - the key leak (a7a20cc3, 5cb7f368): lib/env-file-write.cjs; the embeddings mend at a return (lib/deploy/embed-mend.mjs, node-update);
+    no admin role for natives (element-admin-role.cjs + services-install isNative); the payer window's no-wall line (market-purchase).
+  - DROPPED (not his scheme): the chat-code road, the login-screen hand-over. RELEASE.json still says 1.3.23 notes of the leak — add the
+    form, the mend, the role, the warning before the build.
+- **WAITS:** fractera.ai's main agent confirms `logs/for-fractera-1.3.23-plan.md` (sent 20:37, Roma forwards; Roma: «подтвердит ли сервер
+  Fractera что это ровно то что он ожидает после этого работаем»). Then: RELEASE.json notes, the build card (+ the instruction line «a
+  native born or bought on a node is kind user behind the wall» — his word), build detached, `logs/910-release-1323.sh`, servers once.
 **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
