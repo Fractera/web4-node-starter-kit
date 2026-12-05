@@ -40,9 +40,9 @@ const strict = STRICT_FLAG || owner || !installed
 // 910-8 (fractera.ai's main agent, 2026-12-05, Telegram 3794): the update to 1.3.20 failed there with 26 «shared with …, which no template
 // has» — a forgotten copy of ONE template in data/workshop (v0.1.91, since 25.11) made the guard take the server for the owner's workshop.
 // The workshops are checked only where the guard is strict (the owner's node, a development clone); on another person's node a workshop
-// copy is a debt line. «No template has it» needs all three workshops. `--workshops <dir>` and `--as-other-node` are for its test.
+// copy is a debt line. «No template has it» needs all three workshops. `--workshops <dir>`, `--as-other-node`, `--as-owner-node` — its test (✗ 1.3.21 on fractera.ai: a case without a forced mode read the server as another person's node).
 const WORKSHOP_ROOT = path.resolve(arg('--workshops') ?? path.join(ROOT, 'data', 'workshop'))
-const shopsChecked = strict && !args.includes('--as-other-node')
+const shopsChecked = args.includes('--as-owner-node') || (strict && !args.includes('--as-other-node'))
 
 const reg = JSON.parse(readFileSync(CLASSES_FILE, 'utf8'))
 const bad = []

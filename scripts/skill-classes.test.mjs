@@ -17,7 +17,9 @@ const copy = () => {
   for (const n of readdirSync(SKILLS)) if (existsSync(join(SKILLS, n, 'SKILL.md'))) { mkdirSync(join(dir, n)); copyFileSync(join(SKILLS, n, 'SKILL.md'), join(dir, n, 'SKILL.md')) }
   return dir
 }
-const run = (dir) => { const r = spawnSync(process.execPath, [GUARD, '--strict', '--core-skills', dir], { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') } }
+// 910-8: an empty workshop folder of its own — a node's leftover template copy never decides this test (✗ 1.3.21 on fractera.ai)
+const NO_SHOPS = mkdtempSync(join(tmpdir(), 'no-shops-'))
+const run = (dir) => { const r = spawnSync(process.execPath, [GUARD, '--strict', '--core-skills', dir, '--workshops', NO_SHOPS], { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') } }
 
 const dirs = []
 try {
@@ -43,9 +45,9 @@ try {
   const shop = (...extra) => { const r = spawnSync(process.execPath, [GUARD, '--workshops', w, ...extra], { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') } }
   const r4 = shop('--as-other-node')
   check('a template copy on another person\'s node is a debt, never a failure', r4.code === 0 && r4.out.includes('not the owner\'s, not checked'), r4.out)
-  const r5 = shop()
+  const r5 = shop('--as-owner-node')
   check('one workshop of three: «no template has it» is not judged', r5.code === 0 && r5.out.includes('only 1 of 3 template workshops') && !r5.out.includes('which no template has'), r5.out)
-} finally { for (const d of dirs) rmSync(d, { recursive: true, force: true }) }
+} finally { for (const d of [...dirs, NO_SHOPS]) rmSync(d, { recursive: true, force: true }) }
 
 console.log(failed ? `===SKILL_CLASSES_TEST_FAILED=== ${failed}` : '===SKILL_CLASSES_TEST_OK===')
 process.exit(failed ? 1 : 0)
