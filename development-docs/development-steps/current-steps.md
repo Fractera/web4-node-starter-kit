@@ -18,7 +18,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   RELEASE.json 1.3.20 (1f2c230c), the rollout's `--remove` (9a1d3cea, proof `logs/910-8-remove.test.sh`: the natives kept
   messenger-skills and their skill guard went red — measured on the native template's v0.1.98), the script `logs/910-release-1320.sh`
   (`--check` stops only on «build the core first»). Root moves to v3.0.74 after it by `services:install -- --only root`.
-- **WAITS:** Roma's yes to the build — card 54419730 (01:29 UTC). Then: build → `bash logs/910-release-1320.sh --check` → run →
+- **THE BUILD:** Roma «Да» in card 54419730 (07:57 Canary, closed). The build starts detached ~08:05 (`node scripts/spawn-free.mjs
+  scripts/serve.mjs rebuild`) after a fresh prebuild. After it: `npm run serve:status`, health commit = HEAD, then → `bash logs/910-release-1320.sh --check` → run →
   RELEASE_DONE → root by services:install → the servers' window → offer the 4 born customs (cck60, a7v66, k9u76, dqtfc) with its price.
 **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
