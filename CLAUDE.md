@@ -127,6 +127,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   state, a variant of the instruction.
 - Native elements come with the core at the first start and serve the core and the other elements: sign-in, database, object store,
   vector store, embeddings (the node's vectors), LightRAG graph, Redis cache, deep memory, CONFIG, Stripe.
+- **A native born or bought on a node stands behind the wall with its own key** (the owner, 2026-12-05, card b863b53c «go»): registry
+  `kind: user`, its own `ELEMENT_KEY`, no `DATA_SECRET`, no element admin role — trust goes by origin; only Fractera's preinstalled natives
+  live in the node's body (`kind: core`).
 - Custom elements are created by the person — for autonomous products.
 - **Heavy shared tools are native elements** (the owner, 2026-11-21: «инструмент генерации картинки … музыкального клипа … видео
   монтажа … рассылки … все это должно уходить в группу нативных элементов»): a capability many elements use is born native
