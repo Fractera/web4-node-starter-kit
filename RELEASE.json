@@ -1,16 +1,20 @@
 {
-  "version": "1.3.19",
-  "date": "2026-12-03",
+  "version": "1.3.20",
+  "date": "2026-12-05",
   "notes": {
     "en": [
-      "The update to 1.3.18 passes: every native element carries the skills its instruction names (secret-form, proactivity).",
-      "A failed update returns every element's environment too — the vector store no longer stays with another key.",
-      "Custom elements get the skill original-ideas: a deep request for ideas weighs its depth, offers thinking at max on the same model, and builds on the person's patterns, scouts and the web."
+      "Every custom element is now the main agent in miniature: one agent builds, does jobs and talks with you, with the main agent's skills and voice.",
+      "Custom elements no longer sell services outside the node. Agent-to-agent work belongs to native elements; elements still talk to each other inside the node.",
+      "The element's Mini App gets «Your site • App» with «Building»: the site, the chat, the quiz, reverse engineering and GitHub in one place.",
+      "Projects in the Mini App go deep as chats, and every open matter holds a time on the calendar: it is checked again after 1, 3, 7 and 30 days.",
+      "«Take it» makes the element the architect's own, a question to you arrives as a card with a button, and a defect report reaches Fractera whole."
     ],
     "ru": [
-      "Обновление проходит: у каждого нативного элемента есть навыки, которые называет его инструкция (secret-form, proactivity).",
-      "Неудачное обновление возвращает и окружение каждого элемента: векторное хранилище больше не остаётся с чужим ключом.",
-      "Кастомные элементы получают навык original-ideas: на глубокий запрос идей — оценка глубины, размышления по максимуму на той же модели, паттерны человека, дозорные и веб."
+      "Каждый кастомный элемент теперь главный агент в миниатюре: один агент строит, выполняет задачи и говорит с вами, с навыками и голосом главного агента.",
+      "Кастомные элементы больше не продают услуги наружу. Работа агент-агент остаётся за нативными элементами, а внутри узла элементы по-прежнему говорят друг с другом.",
+      "В Mini App элемента появилось «Ваш сайт • Приложение» со «Строительством»: сайт, чат, квиз, реверс-инжиниринг и GitHub в одном месте.",
+      "Проекты в Mini App уходят вглубь как чаты, и у каждого открытого дела есть время в календаре: проверка повторяется через 1, 3, 7 и 30 дней.",
+      "«Взять себе» делает элемент вашим, вопрос к вам приходит карточкой с кнопкой, а отчёт о дефекте доходит до Fractera целиком."
     ]
   }
 }
