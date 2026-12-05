@@ -22,6 +22,8 @@ import { createRequire } from 'node:module'
 import { machineArgs } from '../lib/deploy/git-identity.mjs'
 import { nodePlace } from '../lib/hosting/place.mjs'
 import { ownAppAllowed } from '../lib/hosting/home-rules.mjs'
+// 915-1: the clone of the tag, the passport and the first commit — one source with the installer's birth of root.
+import { bornMessage, cloneTemplate, firstCommit, passportFile, stampPassport } from '../lib/web4-items/birth-clone.mjs'
 
 const require = createRequire(import.meta.url)
 const { REGISTRY_FILE, itemDir, entryDir } = require('../lib/web4-items/paths.cjs')
@@ -123,7 +125,7 @@ const clone = repoUrl
   ? git(['clone', '--quiet', repoUrl, dir], ROOT)
   : starter
     ? (() => { try { cpSync(starterDir, dir, { recursive: true, verbatimSymlinks: true }); return { rc: 0, out: '' } } catch (e) { return { rc: 1, out: String(e?.message ?? e) } } })()
-    : git(['clone', '--quiet', '--depth', '1', '--branch', template.version, template.repo, dir], ROOT)
+    : (() => { const r = cloneTemplate(template, dir, ROOT); return { rc: r.ok ? 0 : 1, out: r.reason ?? '' } })()
 if (clone.rc !== 0) fail(`${repoUrl ? 'репозиторий' : starter ? 'стартер' : 'шаблон'} не скачан: ${clone.out.trim().split('\n').slice(-1)[0]}`, dir)
 stage(repoUrl ? 'репозиторий скачан' : starter ? `стартер скопирован (${starter.slug} ${starter.tag}, sha256 ${String(starter.sha256 ?? '').slice(0, 12)}…)` : 'шаблон скачан')
 
@@ -139,26 +141,20 @@ if (repoUrl) {
 // 4. Паспорт. 434-3 (владелец 2026-10-07: «делай перенос в шаблон»): шаблон v0.3.71 несёт паспорт ПАПКОЙ (417 —
 // `OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json`, описание — `shortDescription`); прежний файл в корне (`summary`) остаётся для
 // старых тегов и импортированных проектов. Читатель обеих раскладок — `lib/web4-items/element-props.cjs`.
-const folderPassport = join(dir, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json')
-const propsFile = existsSync(folderPassport) ? folderPassport : join(dir, 'OWN-SERVICE-PROPS.json')
-if (!existsSync(propsFile)) fail('в шаблоне нет паспорта (OWN-SERVICE-PROPS/ или OWN-SERVICE-PROPS.json) — элементу не у кого спросить своё имя', dir)
-const props = JSON.parse(readFileSync(propsFile, 'utf8'))
-props.id = id
+const propsFile = passportFile(dir)
+if (!propsFile) fail('в шаблоне нет паспорта (OWN-SERVICE-PROPS/ или OWN-SERVICE-PROPS.json) — элементу не у кого спросить своё имя', dir)
 // 682 (владелец 2026-11-08: «элемент обязательно должен получить own-service-props … в самом начале после рождения с нормальным пусть и
 // предварительно но достаточно полным описанием его роли в системе. Потому что если этого не сделать то после перезагрузки … не поймёт что
 // это за мусор»): имя и предварительное описание роли — от главного агента (`create --name`, `--describe`); нет — как прежде.
 const argOf = (k) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : null }
 const bornName = (argOf('--name') ?? '').replace(/\s+/g, ' ').trim().slice(0, 60)
 const bornDescribe = (argOf('--describe') ?? '').replace(/\s+/g, ' ').trim().slice(0, 600)
-props.name = bornName || id
 // 325-1: СВОЁ ОПИСАНИЕ, А НЕ ШАБЛОННОЕ. ✗ Замерено: рождённый `as8kp` описывал себя словами шаблона («The template of a node
 // element…»). Первичная запись говорит, кто это и откуда; что элемент умеет, пишет его агент (Настройки → Описание, 325-2).
 const bornWords = bornDescribe
   ? `${bornDescribe} (Preliminary — written by the core's main agent at birth on ${new Date().toISOString().slice(0, 10)}, from ${origin.from} ${origin.version}; the element's agent refines it.)`
   : `WEB4 element ${id}, born from ${origin.from} ${origin.version} on ${new Date().toISOString().slice(0, 10)}. Its capabilities are written by its agent from Settings → Capabilities description.`
-if (propsFile === folderPassport) props.shortDescription = bornWords
-else props.summary = bornWords
-writeFileSync(propsFile, JSON.stringify(props, null, 2) + '\n', 'utf8')
+const props = stampPassport(dir, { id, name: bornName || id, words: bornWords })
 
 // 4а. СТАРТОВЫЙ ВЕКТОР (701-2; владелец 2026-11-08: «ты должен дописать в инструкцию агенту элемента послание которые создаст базовое
 // понимание того что он должен делать … стартовый вектор»). Вектор главного агента (`create --vector-file`) ложится в §11 «This element»
@@ -241,10 +237,15 @@ const ident = machineArgs()
 // 367-4: у репозитория человека история его — один коммит с файлами узла поверх неё; у шаблона — своя история с нуля.
 const historySteps = repoUrl
   ? [['add', '-A'], [...ident, 'commit', '--quiet', '-m', 'Fractera: element files (passport, launcher, agent instruction)']]
-  : [['init', '--quiet', '-b', 'main'], ['add', '-A'], [...ident, 'commit', '--quiet', '-m', `born from ${origin.from} ${origin.version}`]]
-for (const step of historySteps) {
-  const r = git(step, dir)
-  if (r.rc !== 0) fail(`своя история не заведена (git ${step.filter((a) => !a.startsWith('user.')).join(' ')}): ${r.out.trim().split('\n').slice(-1)[0]}`, dir)
+  : null
+if (historySteps) {
+  for (const step of historySteps) {
+    const r = git(step, dir)
+    if (r.rc !== 0) fail(`своя история не заведена (git ${step.filter((a) => !a.startsWith('user.')).join(' ')}): ${r.out.trim().split('\n').slice(-1)[0]}`, dir)
+  }
+} else {
+  const r = firstCommit(dir, bornMessage(origin.from, origin.version))
+  if (!r.ok) fail(`своя история не заведена (${r.reason})`, dir)
 }
 stage(`своя история: ${git(['rev-parse', '--short', 'HEAD'], dir).out.trim()}, паспорт — «${id}»`)
 // 367-5 (владелец: «сразу записываешь … этого AGI ITEM его собственный репозиторий»): адрес — в данные GitHub элемента (страница

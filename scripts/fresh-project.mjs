@@ -107,7 +107,7 @@ a single question they cannot answer.
   Right after it — the node's bot factory (step 894-6): the node puts its card «Фабрика ботов узла» itself once its bot answers; one bot
   made by hand in BotFather, its token into the card, and every element's bot comes in one press (`npm run bot-factory -- state`). Proof:
   `===BOT_FACTORY=== ready`.
-- **1-5 — the first task.** The person writes what they want to build, on the home page or to the bot (\`/api/node/first-task\`). Proof:
+- **1-5 — the first task.** The person writes what they want to build to the bot or in the terminal (the home of root is the custom template's first screen since 915; any element may still offer \`/api/node/first-task\`). Proof:
   the main agent answers and the task is routed (\`npm run find\` → an element, or \`npm run create\`). Any question about the
   architecture — skill \`explain-this-project\`.
 

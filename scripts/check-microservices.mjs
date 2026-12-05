@@ -112,6 +112,16 @@ for (const [i, s] of reg.services.entries()) {
       'Ветка здесь запрещена: следуя за ней, два гостя с одной командой получают разные узлы.')
   }
 
+  // ── 5а. birth-pin (915-3; Roma 3849: root is born from the standard custom template). An element the installer BEARS from the custom
+  // pin names it with `birth: "item-template"` and carries the pin's repo and version — one pin, `npm run template -- pin custom` moves
+  // both in one commit. Порча: поставить root версию, отличную от WEB4-ITEMS-REGISTRY/item-template.json, или другое значение birth.
+  if ('birth' in s) {
+    let itemPin = null
+    try { itemPin = JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'item-template.json'), 'utf8')) } catch { /* no pin */ }
+    if (s.birth !== 'item-template') fail('birth-pin', `${where}: birth знает одно значение — "item-template", получено «${s.birth}»`)
+    else if (!itemPin || s.repo !== itemPin.repo || s.version !== itemPin.version) fail('birth-pin', `${where}: рождается из закрепления кастомного шаблона — repo и version обязаны совпадать с item-template.json (${itemPin?.repo} ${itemPin?.version}); получено ${s.repo} ${s.version}. Двигает их вместе npm run template -- pin custom`)
+  }
+
   // ── 6. port-range. Порча: поставить 3001 или 50505.
   if (s.port !== null && s.port !== undefined) {
     if (Number.isInteger(s.port) && serverPort.PORT_SKIP.has(s.port)) {

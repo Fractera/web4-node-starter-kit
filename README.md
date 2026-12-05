@@ -374,7 +374,7 @@ The other repositories of the project and what they do:
 | `Fractera/fractera-config-starter` | project settings, menu, node mode (built-in `config`) |
 | `Fractera/fractera-redis-cache-starter` | the fast store for counters and queues (built-in `cache`) |
 | `Fractera/fractera-stripe-starter` | card payments through the owner's Stripe account (built-in `stripe`) |
-| `Fractera/fractera-root-starter` | the repository of the custom element `root`, an ordinary custom element |
+| `Fractera/fractera-root-starter` | retired (915): the old template of `root`, kept read-only for nodes that have not updated; root is born from the custom template |
 | `Fractera/fractera-custom-item-starter` | the template every new custom element is born from |
 | `Fractera/fractera-native-item-starter` | the template of native elements |
 

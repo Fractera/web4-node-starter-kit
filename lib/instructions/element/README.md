@@ -1,6 +1,6 @@
 # lib/instructions/element — the sealed instruction of every element
 
-One source, `element-instruction.src.md`, gives `CLAUDE.md` to the three templates (custom, native, root) and to every element of the node.
+One source, `element-instruction.src.md`, gives `CLAUDE.md` to the two templates (custom, native) and to every element of the node (root among them: since 915 it is born from the custom template).
 Sections 1–10 are common and sealed: each repository carries `scripts/check-instruction.mjs` (copied from this folder) and
 `scripts/instruction.seal`, and its `prebuild` refuses a changed common part. Section 11 «This element» is the element's own; section 12
 «Evolution» holds its entries. Line labels of the source pick the variant: `@C` custom · `@N` native · `@Y` the element has `npm run
@@ -24,7 +24,7 @@ Only by the owner's word: sections 1–10 are fixed, and a change reaches every 
 2. `npm run instruction:element -- coverage` — every name the templates' current `CLAUDE.md` gives is still in the new text.
 3. The templates: `npm run template -- clone <custom|native>` (working clones in `data/workshop/`), then
    `npm run instruction:element -- templates --dry`, then without `--dry`; commit in each workshop clone and release it
-   (`npm run template -- release …`, `pin …`) — skill `release-template`. Root's own folder is the root template.
+   (`npm run template -- release …`, `pin …`) — skill `release-template`. There is no root template since 915: root is an ordinary custom element.
 4. The elements: `npm run instruction:element -- element WEB4-ITEMS/<core|user>/<folder> --dry`, then without `--dry` — the common part
    plus the element's own section 11, word for word. Check it:
    `node lib/instructions/element/verify-elements.mjs WEB4-ITEMS core/<folder> …` → `===ELEMENTS_OK===`.

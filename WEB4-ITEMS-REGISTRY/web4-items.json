@@ -199,17 +199,19 @@
     },
     {
       "id": "root",
-      "repo": "https://github.com/Fractera/fractera-root-starter.git",
-      "version": "v3.0.74",
+      "repo": "https://github.com/Fractera/fractera-custom-item-starter.git",
+      "version": "v0.3.265",
+      "birth": "item-template",
       "port": 24683,
       "provides": [
         "site"
       ],
       "required": false,
-      "note": "Сайт узла: что видит посетитель в корне домена. Заменяется другим репозиторием с тем же договором (OWN-SERVICE-PROPS.json), убрать нельзя.",
+      "note": "Сайт в корне домена узла — обычный кастомный элемент (915, Roma 3849): установщик рождает его из закреплённого кастомного шаблона (item-template.json), дальше он живёт как любой рождённый элемент; живой root прежнего шаблона остаётся рождённым из него и берёт кастомный шаблон через npm run template -- offer custom root.",
       "kind": "user",
       "address": "root",
-      "adminRole": "elementAdmin001"
+      "adminRole": "elementAdmin001",
+      "app": "project"
     }
   ]
 }

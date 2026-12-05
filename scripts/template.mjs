@@ -63,6 +63,8 @@ const nextPatch = (v) => { const m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(v); return m 
 if (!cmd || !KINDS[kind]) fail('USAGE', 'npm run template -- clone|status|release|pin|rollout|offer|taken <custom|native> …')
 const pinFile = join(ROOT, 'WEB4-ITEMS-REGISTRY', KINDS[kind])
 const pin = readJson(pinFile, null)
+// 915-4: retired templates whose live elements take the custom template by `offer` (the history is shared) — the name → its repository.
+const RETIRED_INTO_CUSTOM = { 'fractera-root-starter': 'https://github.com/Fractera/fractera-root-starter.git' }
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
 
@@ -91,18 +93,23 @@ function fs_rmdirIfEmpty(p) { if (readdirSync(p).length) throw new Error('not em
 
 // Commit ONE file of the core through a separate index: HEAD's tree plus this blob — nothing else staged rides along.
 function commitOne(rel, content, message) {
+  return commitFiles([[rel, content]], message)
+}
+
+/** 915-3: several files of the core in one commit through a separate index — someone's staged work and the node's state never ride along. */
+function commitFiles(files, message) {
   if (gitOk(ROOT, ['symbolic-ref', 'HEAD']) !== 'refs/heads/main') fail('FAIL', 'the core is not on main')
-  const blob = execFileSync('git', ['-C', ROOT, 'hash-object', '-w', '--stdin', '--path', rel], { input: content, encoding: 'utf8', windowsHide: true }).trim()
+  const blobs = files.map(([rel, content]) => [rel, execFileSync('git', ['-C', ROOT, 'hash-object', '-w', '--stdin', '--path', rel], { input: content, encoding: 'utf8', windowsHide: true }).trim()])
   const tmp = mkdtempSync(join(tmpdir(), 'pin-'))
   const env = { GIT_INDEX_FILE: join(tmp, 'index') }
   git(ROOT, ['read-tree', 'HEAD'], env)
-  git(ROOT, ['update-index', '--cacheinfo', `100644,${blob},${rel}`], env)
+  for (const [rel, blob] of blobs) git(ROOT, ['update-index', '--cacheinfo', `100644,${blob},${rel}`], env)
   const tree = git(ROOT, ['write-tree'], env)
   rmSync(tmp, { recursive: true, force: true })
   const head = git(ROOT, ['rev-parse', 'HEAD'])
   const commit = git(ROOT, ['commit-tree', tree, '-p', head, '-m', message])
   git(ROOT, ['update-ref', 'refs/heads/main', commit, head])
-  git(ROOT, ['update-index', '--cacheinfo', `100644,${blob},${rel}`]) // the shared index follows HEAD for this one path only
+  for (const [rel, blob] of blobs) git(ROOT, ['update-index', '--cacheinfo', `100644,${blob},${rel}`]) // the shared index follows HEAD for these paths only
   return commit
 }
 
@@ -179,8 +186,20 @@ if (cmd === 'pin') {
     fail('PROTOCOL', `${String(e.stderr || '').trim().split('\n').slice(-4).join(' | ').slice(0, 600)} — fix the template (or the core's tool), release the next patch, pin that`)
   }
   if (DRY) { console.log(`===TEMPLATE_DRY_OK=== would pin ${kind} ${pin.version} → ${version}: one file (${rel}) in one commit`); process.exit(0) }
+  // 915-3: an element the registry bears from this pin (`birth: "item-template"` — root) carries the same repo and version: one pin, the
+  // registry's line follows it in the same commit (the guard check:microservices, rule birth-pin, holds them equal).
+  const regRel = 'WEB4-ITEMS-REGISTRY/web4-items.json'
+  const follow = (text) => {
+    const j = JSON.parse(text.replace(/^\uFEFF/, ''))
+    let n = 0
+    for (const e of j.services ?? []) if (kind === 'custom' && e.birth === 'item-template') { e.version = version; e.repo = pin.repo; n++ }
+    return n ? JSON.stringify(j, null, 2) + '\n' : null
+  }
+  const regHead = follow(git(ROOT, ['show', `HEAD:${regRel}`]))
+  const regWork = follow(readFileSync(join(ROOT, regRel), 'utf8'))
   writeFileSync(pinFile, next)
-  const commit = commitOne(rel, next, `Pin the ${kind} element template at ${version} (npm run template -- pin)`)
+  if (regWork) writeFileSync(join(ROOT, regRel), regWork)
+  const commit = commitFiles([[rel, next], ...(regHead ? [[regRel, regHead]] : [])], `Pin the ${kind} element template at ${version} (npm run template -- pin)`)
   console.log(`===TEMPLATE_PINNED=== ${kind} ${pin.version} → ${version} in ${commit.slice(0, 7)} — push the core: git push origin main`)
   process.exit(0)
 }
@@ -362,7 +381,11 @@ if (cmd === 'offer' || cmd === 'taken') {
   const entry = (readJson(join(ROOT, registryRel), { services: [] }).services ?? []).find((x) => x.id === id)
   if (!entry) fail('FAIL', `no element «${id}» in the registry`)
   if (!entry.born) fail('FAIL', `${id} is not born on this node — a preinstalled element takes a template by its Update button or a rollout`)
-  if (entry.born.from !== pin.from) fail('FAIL', `${id} was born from ${entry.born.from}, not from the ${kind} template ${pin.from}`)
+  // 915-4 (Roma 3849): the root template is retired into the custom one — they share their history (the custom template grew from root,
+  // merge-base root v1.7.30). A live element born from it takes the custom template by the same merge, its base fetched from the retired
+  // repository: a path it never changed since its tag takes the custom file, a path it changed is merged three ways.
+  const retired = kind === 'custom' && !entry.templateTaken ? RETIRED_INTO_CUSTOM[entry.born.from] : null
+  if (entry.born.from !== pin.from && !retired) fail('FAIL', `${id} was born from ${entry.born.from}, not from the ${kind} template ${pin.from}`)
   if (cmd === 'taken') {
     const tag = positional[1]
     if (!/^v\d+\.\d+\.\d+$/.test(tag ?? '') || !gitOk(shop, ['rev-parse', `${tag}^{commit}`])) fail('USAGE', `taken ${kind} ${id} <a tag of the workshop>`)
@@ -376,21 +399,29 @@ if (cmd === 'offer' || cmd === 'taken') {
   const base = entry.templateTaken?.version ?? entry.born.version
   const target = pin.version
   if (!gitOk(shop, ['rev-parse', `${target}^{commit}`])) fail('FAIL', `the workshop has no tag ${target} — npm run template -- clone ${kind}`)
-  if (!gitOk(shop, ['rev-parse', `${base}^{commit}`])) fail('FAIL', `the workshop has no tag ${base} (the one ${id} took last)`)
+  // the retired template's tag comes into the workshop under its own name space, never as a tag of the custom template
+  const baseRef = retired ? `refs/retired/${entry.born.from}/${base}` : base
+  if (retired && !gitOk(shop, ['rev-parse', `${baseRef}^{commit}`])) {
+    try { git(shop, ['fetch', '--quiet', '--no-tags', retired, `refs/tags/${base}:${baseRef}`]) } catch { /* said below */ }
+  }
+  if (!gitOk(shop, ['rev-parse', `${baseRef}^{commit}`])) fail('FAIL', `the workshop has no ${retired ? `tag ${base} of ${retired}` : `tag ${base}`} (the one ${id} took last)`)
   if (base === target) { console.log(`===TEMPLATE_OFFER_NONE=== ${id} already took ${target}`); process.exit(0) }
-  const changed = git(shop, ['diff', '--name-only', base, target]).split('\n').filter(Boolean)
-  const subjects = git(shop, ['log', '--format=- %s', `${base}..${target}`]).split('\n').filter(Boolean).slice(0, 12).map((l) => l.slice(0, 160))
+  const changed = git(shop, ['diff', '--name-only', baseRef, target]).split('\n').filter(Boolean)
+  const subjects = git(shop, ['log', '--format=- %s', `${baseRef}..${target}`]).split('\n').filter(Boolean).slice(0, 12).map((l) => l.slice(0, 160))
   const text = [
-    `Build process: take the ${kind} template's pinned release ${target} into your folder — you were born from it and last took ${base}; the core never writes into a born element, so this merge is yours (core step 859).`,
+    retired
+      ? `Build process: you stand on the retired template ${entry.born.from} ${base}; Fractera retired it into the ${kind} template, which grew from it (core step 915, the owner's word: root is born from the standard custom template). Take the ${kind} template's pinned release ${target} into your folder — your own pages, data and commits stay; the core never writes into a born element, so this merge is yours.`
+      : `Build process: take the ${kind} template's pinned release ${target} into your folder — you were born from it and last took ${base}; the core never writes into a born element, so this merge is yours (core step 859).`,
     `${changed.length} path(s) changed between them. What the releases bring:`,
     ...subjects,
-    `How: git fetch ${pin.repo} tag ${base} tag ${target} --no-tags; then for every path of \`git diff --name-only ${base} ${target}\`: a path you never changed since ${base} — take the template's file; a path you changed — git merge-file (yours, base = ${base}, theirs = ${target}); a new file — add it; a deleted one — delete it unless you use it. Your own commits and your own work stay; resolve a conflict in your favour where it is your product, in the template's where it is the node's machinery, and name each one.`,
+    retired ? `The base is the retired template's tag: git fetch ${retired} tag ${base} --no-tags (you already have it if your origin is that repository); the files only the retired template had (its home first screen, its first-task door, its voice tool) leave unless you changed them — the ${kind} template's home is its own first screen.` : '',
+    `How: git fetch ${pin.repo}${retired ? '' : ` tag ${base}`} tag ${target} --no-tags; then for every path of \`git diff --name-only ${base} ${target}\`: a path you never changed since ${base} — take the template's file; a path you changed — git merge-file (yours, base = ${base}, theirs = ${target}); a new file — add it; a deleted one — delete it unless you use it. Your own commits and your own work stay; resolve a conflict in your favour where it is your product, in the template's where it is the node's machinery, and name each one.`,
     // ✗ 2026-11-25 fractera.ai (its agent, «for-mac-quiz-visibility» §1): a template carrying the quiz tree (852) reached the marketplace,
     // but its tree stayed as text in current-step.md and quiz.json had no `tree` — the Pult and the bots saw no quiz. A changed skill asks
     // the element to bring its own data to the skill's form in the same merge.
     `A changed skill applies to your data now: read each skill this release changes; if it changes the form of your data (the product quiz's \`tree\` in development-docs/product/quiz.json is one), bring your existing data to that form in the same work — e.g. a quiz tree kept elsewhere moves into quiz.json \`tree\` with its numbers and marks as they are, then \`npm run quiz:tree\` must pass — and commit it separately «Bring <what> to the form of <skill>».`,
-    `Then run your prebuild (RC=0), commit in English «Take the ${kind} template ${target}», do NOT deploy. Report with npm run reply-core in at most 6 lines: the commit hash, the prebuild result, the conflicts and how you resolved them.`,
-  ].join('\n')
+    `Then run your prebuild (RC=0), commit in English «Take the ${kind} template ${target}», do NOT deploy.${retired ? ` After your report the core records it (npm run template -- taken ${kind} ${id} ${target}) and your born origin stays ${entry.born.from} ${base}.` : ''} Report with npm run reply-core in at most 6 lines: the commit hash, the prebuild result, the conflicts and how you resolved them.`,
+  ].filter(Boolean).join('\n')
   if (DRY) { console.log(text); console.log(`===TEMPLATE_DRY_OK=== offer ${id}: ${base} → ${target}, ${changed.length} path(s); nobody woken`); process.exit(0) }
   try {
     const out = execFileSync(process.execPath, [join(ROOT, 'scripts', 'main-agent-cli.mjs'), 'task', id, text], { cwd: ROOT, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })

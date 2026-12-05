@@ -20,7 +20,7 @@ Open without the dialog: the owner at the machine (loopback), the quick tunnel, 
 ## Where it lives
 
 ```
-components/auth/access-gate.client.tsx   the lock — ONE file, the same in the site (fractera-root-starter) and the core
+components/auth/access-gate.client.tsx   the lock — ONE file, the same in the site element (the custom template, root born from it since 915) and the core
 components/auth/access-gate.i18n.ts      its words (en, ru)
 components/dialog/app-dialog.*           the shared dialog it uses
 lib/runtime-urls.ts                      signInRedirectUrl, apexFrom (KNOWN_PREFIXES knows `architect` — step 285)

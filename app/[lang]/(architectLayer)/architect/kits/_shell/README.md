@@ -20,7 +20,7 @@ has the sign-in button and the footer has the series of buttons: languages, scre
 ## Where it lives
 
 ```
-<site>/components/shell/              THE SOURCE — the site element (fractera-root-starter), never a copy
+<site>/components/shell/              THE SOURCE — the site element (root, born from the custom template since 915), never a copy
   project-header.tsx project-footer.tsx     the view; reads NO config, draws a ShellData object
   shell-menu / shell-account / shell-toggles / language-switcher (.client)   the islands
   theme-provider.client.tsx shared-prefs.ts safe-storage.ts               theme and the shared choice

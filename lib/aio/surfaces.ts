@@ -60,7 +60,7 @@ export function publicSurfaces(lang: string): Surface[] {
     },
   ]
 
-  // 280-2b: the public pages moved into the site element (fractera-root-starter). The core
+  // 280-2b: the public pages moved into the site element (root; since 915 born from the custom template). The core
   // describes only its own home here; the site's own llms.txt describes its pages.
 
   return surfaces

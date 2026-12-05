@@ -755,6 +755,26 @@ for (const entry of registry.services) {
     }
     say(`  восстановлен из ${entry.github}`)
   }
+  // 🔒 915-2 (Roma 3849: «больше у нас не будет четырёх стартовых шаблонов … root … заменяем его стандартным кастомным шаблоном»): an
+  // element the fork's registry names with `birth: "item-template"` is BORN here, never cloned by a tag — from the one pin of the custom
+  // template (`WEB4-ITEMS-REGISTRY/item-template.json`), by the same function as `npm run create` (lib/web4-items/birth-clone.mjs). A
+  // live one from before (a clone of the retired root template, its agent's work in it) keeps its folder: it only becomes born from
+  // where it came — its first commit «born from …», else its origin's repository at its last tag — and takes the custom template by
+  // `npm run template -- offer custom <id>`, merged by its own agent. `born` is the node's field: an update never takes it away.
+  if (entry.birth === 'item-template' && !entry.born) {
+    const { bearOrMigrate } = await import('../lib/web4-items/birth-clone.mjs')
+    // git inside the folder through `run`: on a dedicated server the folder is the element's own user's (811)
+    const b = bearOrMigrate({ entry, dir, cwd: ROOT, templateFile: join(ROOT, 'WEB4-ITEMS-REGISTRY', 'item-template.json'), readGit: (args) => run('git', args, dir).out })
+    if (!b.ok) {
+      say(`  ОШИБКА: ${b.reason}`)
+      failed += 1
+      continue
+    }
+    entry.born = b.born
+    say(b.action === 'born'
+      ? `  рождён при установке из ${b.born.from} ${b.born.version} — своя история ${b.commit}`
+      : `  живой элемент на ${b.born.from} ${b.born.version} — теперь рождённый: его папку и работу не трогаю; шаблон — npm run template -- offer custom ${entry.id}`)
+  }
   if (entry.born) {
     if (!existsSync(join(dir, '.git'))) {
       say('  ОШИБКА: папки рождённого элемента нет — его код существовал только здесь, восстановить его неоткуда')

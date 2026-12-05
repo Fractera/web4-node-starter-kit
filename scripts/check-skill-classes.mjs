@@ -84,7 +84,8 @@ for (const [, , folder] of travellingSkills()) {
 }
 
 // 3. The template workshops (the owner's node): every skill classed, cuts and lagging copies said aloud.
-const WORKSHOPS = { custom: 'fractera-custom-item-starter', root: 'fractera-root-starter', native: 'fractera-native-item-starter' }
+// 915: two templates — the root template is retired (root is born from the custom one).
+const WORKSHOPS = { custom: 'fractera-custom-item-starter', native: 'fractera-native-item-starter' }
 const ELEMENT_CLASSES = ['shared', 'element', 'cut']
 const inTemplates = new Set()
 const passLines = []

@@ -96,7 +96,7 @@ const idOf = (dir) => {
   return dir.split(/[\\/]/).pop()
 }
 
-// 837-1 (✗ measured on the server 2026-11-22: root's template does not ignore this file — the deployments board called it «правок
+// 837-1 (✗ measured on the server 2026-11-22: the retired root template did not ignore this file — the deployments board called it «правок
 // кода: 1», and an agent's `git add -A` would carry this machine's paths into the element's repository): the node's own file is kept
 // out of the element's git by the element's LOCAL exclude list — no commit in the element, whatever its template ignores.
 const LOCAL_ONLY = '.claude/settings.local.json'
