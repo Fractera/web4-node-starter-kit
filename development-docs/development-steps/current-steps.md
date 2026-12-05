@@ -98,11 +98,11 @@ committed in the core, NOT pushed, NOT built. Roma 3946: «Сборку не з�
 - aifa.dev's main agent said «согласен» (Roma 3968) to all fixes; its own after-release plan: update node, offer template to htw6m and
   r5o5m, check recall OK, report whether a new element's channel rises without the Chrome dialog.
 
-**Next action (00:05, Roma's answer in card 3c880553: «без сборки узла выпускать отдельно смысла нету … Проходим оба процесса так?» =
-yes to the release AND this node's build).** RELEASE.json 1.3.24 committed bc7d034e; script `logs/915-release-1324.sh` (copy of 1323's:
-custom v0.3.266 + pin + core prebuild + workbench/Fractera/fork). Order: core prebuild RC=0 (log logs/915-prebuild-1324.log) → build
-detached (serve:rebuild) → health = HEAD → `bash logs/915-release-1324.sh --check` → run → RELEASE_DONE → card for Roma's servers.
-Then 915-4 here: services:install --only root marks root born, then offer custom root to root's agent — price first, his yes.
+**Next action (BUILD STARTED ~00:40 Canary, Roma's yes in card 3c880553 «Проходим оба процесса»).** Done: RELEASE.json 1.3.24 bc7d034e;
+skill-classes.test fixed b5af284d (expected 3 workshops); core prebuild RC=0 (logs/915-prebuild-1324.log); custom v0.3.266 RELEASED on
+GitHub (b7baeac); pinned c3fa3a4a (root's line moved, check:microservices OK). After the build returns: serve:status, health = HEAD,
+`bash logs/915-release-1324.sh --check`, then `bash logs/915-release-1324.sh` (skips the tag and the pin, prebuild again, pushes) →
+RELEASE_DONE → card for Roma's servers (fractera.ai first, same buttons). Then 915-4: services:install --only root, offer custom root.
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
