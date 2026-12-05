@@ -36,6 +36,7 @@ import { createRequire } from 'node:module'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { machineEnv } from '../lib/deploy/git-identity.mjs'
+import { mendEmbeddings } from '../lib/deploy/embed-mend.mjs'
 
 const require = createRequire(import.meta.url)
 // 642-4: причина отказа простыми словами.
@@ -558,6 +559,9 @@ async function returnWhole(what, { coreStartedNew = false } = {}) {
   say(`\n── возврат всего узла: «${what}» не прошёл — код, зависимости и сборка ядра, элементы и реестр возвращаются к записи до обновления`)
   const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, newIds, coreBuilt, coreStartedNew, modules: modulesCopied, say, settle: SETTLE })
   for (const l of r.failures) say(`  ✗ ${l}`)
+  // 910-8 (fractera.ai, Telegram 3801): the vector store answered 503 after a return — embeddings' live process held another key than
+  // the node; the return ends by asking embeddings with the node's key, and a refusal is mended here (lib/deploy/embed-mend.mjs)
+  try { const m = await mendEmbeddings(ROOT); if (m) { say(`  ${m.mended ? '·' : '✗'} ${m.line}`); if (!m.mended) r.failures.push(m.line) } } catch (e) { say(`  ✗ embeddings не проверен после возврата: ${e.message}`) }
   for (const l of r.notes) say(`  · ${l}`)
   say(r.returned ? `узел вернулся как был и проверил себя: ядро и ${answering(r.look)} элементов отвечают как до обновления` : '🔴 узел вернулся НЕ полностью — строки выше')
   await endWith('failed', {
