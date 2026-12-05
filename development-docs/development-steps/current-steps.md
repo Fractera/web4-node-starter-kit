@@ -113,6 +113,9 @@ screen on the left, none on tablets/phones.
 **Clues:** the workshop slip — `git checkout <tag> --` with no path detaches HEAD (use git show tag:path); zsh does not split
 `set -- $s` (use ${p%%:*}); eyes waits for networkidle — an unread fetch body keeps it busy; the 1 Dec memory-agent fix for the same
 401 lives only in this node's memory folder (never released).
+**LESSONS of 5 Dec (keep):** Roma 3808 — a found defect rides in the same batch and build, never «a separate step»; 3812/3813 — build
+HIS scheme, never my shortcut; 3832 — no release without his explicit word, even when ready; a server agent's review is a gift: answer
+each point by letter; «Кошмар» (3895) — a drawn clipart figure is below his bar: say the honest score before he sees it.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
