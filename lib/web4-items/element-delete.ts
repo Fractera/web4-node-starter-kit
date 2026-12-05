@@ -14,6 +14,7 @@ import { closeAgents } from "@/lib/web4-items/agent-close.mjs"
 import supervision from "@/lib/web4-items/supervision.cjs"
 import elementAdmin from "@/lib/web4-items/element-admin-role.cjs"
 import { stripElementAdminRole } from "@/lib/auth/element-admin"
+import invites from "@/lib/node/invites.cjs"
 
 // УДАЛЕНИЕ РОЖДЁННОГО WEB4 ЭЛЕМЕНТА НАСОВСЕМ (узел, шаг 325-5). Решение владельца 2026-09-27: «Удалить насовсем».
 //
@@ -193,6 +194,14 @@ export async function deleteElement(id: string): Promise<{ ok: boolean; steps: S
     steps.push({ step: "registry", ok: true })
   } catch (e) {
     steps.push({ step: "registry", ok: false, detail: String(e) })
+  }
+
+  // 910-8 (fractera.ai 2026-12-05, Telegram 3794: the deleted «Редиска» l31ak stayed «free» in `invite --list`): its invitation dies with it —
+  // the record goes, so its QR answers «приглашение недействительно».
+  try {
+    steps.push({ step: "invite", ok: true, detail: invites.unfree(ROOT, id).was ? "removed" : "none" })
+  } catch (e) {
+    steps.push({ step: "invite", ok: false, detail: String(e) })
   }
 
   // 750-2: сервер — nginx переписывается без имени удалённого (тот же путь, что у нового имени, 737-16; отсоединённо: минуты).

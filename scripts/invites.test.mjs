@@ -1,7 +1,7 @@
 // FREE ELEMENTS AND THEIR ONE INVITATION (node step 894-2): `lib/node/invites.cjs` on a temporary root — deferral, one live code, the
 // first person takes it and the code burns, a new code kills the old one, a refused grant gives the code back. No network, no node file.
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, statSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -134,6 +134,22 @@ await test('the join page: an app of its own asks e-mail and password on the pag
   assert.ok(own.includes("take(g0,{email:em.value.trim(),password:pw.value})") && !own.includes('signIn.register'), 'the app account is made on the page')
   assert.ok(h.includes("ticket:tkt()") && h.includes("localStorage.setItem('fractera-join-ticket',d.ticket)"))
   assert.ok(!h.includes('Попробуйте через минуту.\'') && !/Try again in a minute\.'/.test(h.replace(/'auth-unreachable'[^}]*/g, '')))
+})
+
+await test('a deleted element is no invitation: gone from the list, its code «unknown» (910-8, fractera.ai l31ak)', () => {
+  const root = fresh()
+  const reg = (ids) => { mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true }); writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: ids.map((id) => ({ id })) })) }
+  reg(['rediska', 'keep'])
+  inv.free(root, 'rediska'); inv.free(root, 'keep')
+  const c = inv.code(root, 'rediska').code
+  // negative control: while the registry has it, it stays free and its code opens it
+  assert.deepEqual(inv.freeList(root), ['rediska', 'keep'])
+  assert.equal(inv.byCode(root, c).state, 'open')
+  reg(['keep'])
+  assert.deepEqual(inv.freeList(root), ['keep'])
+  assert.equal(inv.byCode(root, c).state, 'unknown')
+  assert.equal(inv.isFree(root, 'rediska'), false)
+  rmSync(root, { recursive: true, force: true })
 })
 
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
