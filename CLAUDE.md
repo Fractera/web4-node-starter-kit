@@ -242,6 +242,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   Claude subscription, signed in on their element's page «Подписка Claude Code» — skill `integrator` with `shape-the-need`.
 - **The content factory:** channels, author portraits, posts in their voices, the numbers read back and a scout of hot topics; every
   publication and every rhythm after the person's yes, through official APIs only — skill `content-factory`.
+- **A trouble of the person's world** (the owner, 2026-12-05, Telegram 3826: «заканчивать такой диалог вопросом хочешь ли ты чтобы сейчас я
+  запустил процесс»): the answer first, then ONE offer «хочешь, возьму это в дело — составим план и доведём до конца?»; yes — a matter in
+  the element of that field, its steps in the real world (the ways, the people who answer, a pro nearby — each hand a native element by
+  the ladder); «спасибо» — an interest at most (skill `proactivity` §3).
 - **Own agents:** help in every field of the person's own life, remembering everything about them; the shape by the method — skill
   `own-agents` with `shape-the-need`.
 - **A new product** is born three ways: the person's direct request · the product quiz · reverse engineering that turns into the
