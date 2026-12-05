@@ -26,8 +26,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   the 4 born customs (offer, with the price). `prove:build-wall` RC=0 on b7cca2e6.
 - **WAITS:** Roma's server update — card 694a9f4d (fractera.ai first, a walled bot's «привет» before and after, then aifa.dev).
 - **1.3.21 READY (core only):** fractera.ai's report (Telegram 3794) fixed — the class guard judges workshops only on the owner's node
-  (b39bcd36), a deleted element's invitation dies (6d22c78f); prebuild RC=0; RELEASE.json 1.3.21; `logs/910-release-1321.sh`. Waits
-  Roma's yes to the build (card aa9a2a76), after the servers are on 1.3.20. Then: build detached → `--check` → run → servers again.
+  (b39bcd36), a deleted element's invitation dies (6d22c78f); prebuild RC=0; RELEASE.json 1.3.21; `logs/910-release-1321.sh`. Roma «Давай»
+  (card aa9a2a76, 08:39) — the build starts detached ~08:41. Then: build detached → `--check` → run → servers again.
 **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
