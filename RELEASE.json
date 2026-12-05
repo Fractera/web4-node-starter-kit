@@ -1,20 +1,18 @@
 {
-  "version": "1.3.23",
-  "date": "2026-12-05",
+  "version": "1.3.24",
+  "date": "2026-12-06",
   "notes": {
     "en": [
-      "Sign in to Claude right in Telegram: the web panel's form — copy the link, paste the key back; it waits for you even if Telegram reloads.",
-      "The node's keys stay closed: writing a key or giving birth to an element no longer makes the core's key file readable to walled elements.",
-      "When an update returns the node, the vector store is checked and mended by itself if embeddings kept another key.",
-      "After answering a trouble of yours, the agent offers to take it on and lead it to the end: a plan, the steps, the real world.",
-      "A native element never gets a custom element's admin role; buying a starter on a computer without a wall says what it means."
+      "A new element opens with its own first screen: «hello, agentic world», and one button that leads you to Claude, the bot or Telegram.",
+      "Deep memory answers every custom element again: the element's own key now travels with its request.",
+      "The root site is born from the same standard template as every other element.",
+      "An agent behind the wall rises with Chrome on: the one-time introduction no longer stops it, and a missed sign-in says what the shell printed."
     ],
     "ru": [
-      "Вход в Claude прямо в Telegram: форма как в веб-панели — скопировали ссылку, вставили ключ; она дождётся, даже если Telegram перезагрузится.",
-      "Ключи узла остаются закрытыми: запись ключа или рождение элемента больше не открывает файл ключей ядра элементам за стеной.",
-      "Когда обновление возвращает узел, векторное хранилище проверяется и чинится само, если embeddings остался с другим ключом.",
-      "Ответив на вашу бытовую проблему, агент предлагает взять её в дело и довести до конца: план, шаги, реальный мир.",
-      "Нативный элемент не получает роль админа кастомного; покупка стартера на компьютере без стены объясняет, что это значит."
+      "Новый элемент открывается своим первым экраном: «hello, agentic world» и одна кнопка — к Claude, к боту или в Telegram.",
+      "Глубокая память снова отвечает каждому кастомному элементу: его собственный ключ теперь идёт с запросом.",
+      "Корневой сайт рождается из того же стандартного шаблона, что и все остальные элементы.",
+      "Агент за стеной поднимается с включённым Chrome: разовое знакомство больше его не останавливает, а сбой входа показывает, что ответила оболочка."
     ]
   }
 }
