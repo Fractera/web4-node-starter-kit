@@ -49,7 +49,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 - **WAITS:** fractera.ai's main agent confirms `logs/for-fractera-1.3.23-plan.md` (sent 20:37, Roma forwards; Roma: «подтвердит ли сервер
   Fractera что это ровно то что он ожидает после этого работаем»). Then: RELEASE.json notes, the build card (+ the instruction line «a
   native born or bought on a node is kind user behind the wall» — his word), build detached, `logs/910-release-1323.sh`, servers once.
-**910-9** (root lags custom) — his choice after the release.
+**910-12** (Roma 3826, «доведи до конца»: the closing offer after a problem's answer, the real-world steps of a matter) — intake
+`new-steps/910/910-12.md`, his choice in card 162f947d: ride in 1.3.23 (my pick) or a step after. **910-9** (root lags custom) — his choice after the release.
 **914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
 Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
 parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
