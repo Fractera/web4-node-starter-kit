@@ -51,7 +51,8 @@ the stand: «Через 3 дня» moved entry sproshu-…-1000 in place to 2026
 no next entry, entry off; CLI quiet + refusals. Screens sent (4060–4063), card c9ac4385 asks the release word. Committed: core
 77faf141 (RELEASE.json line 4 names the card and the buttons), workshop 87d1205 (template prebuild RC=0); `--check` OK at 11:20 —
 his yes on c9ac4385 → `bash logs/917-release-1325.sh` for real. **Roma's word 4065 (11:08): «Я в целом все подтверждаю … дату следующего
-контакта … по твоему собственному усмотрению … запускаем в работу»; 4068–4069 resent 918 (kept, linked). The release STARTED 11:15**
+контакта … по твоему собственному усмотрению … запускаем в работу»; 4068–4069 resent 918 (kept, linked). The release STARTED 11:15** — custom
+v0.3.267 on GitHub and pinned (d684d5d); the core prebuild stopped on check-steps (916/918 intake names: 3 words, need 6–8 — renamed);
 (log /private/tmp/claude-501/s/345680714340/scratchpad/917-release-1325.log; a stop → read it, rerun: the script skips what is done). Roma (4058) asked «расширяешь макет геометками?» — yes, only the place line (4059).
 **Next action.** (1) DONE — the workshop committed d3d4139 (zsh: `git status --porcelain -z | … | xargs -0 git add --`, drop `D ` lines).
 (2) Screens sent to Roma before the reset (4049+): the four tabs, a step with its place and «На карте». Wait his word on them; then (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
@@ -61,7 +62,7 @@ logs/915-release-1324.sh for 1.3.25 WITHOUT a build (RELEASE.json 1.3.25 notes: 
 card, marks, video in a step) — check its build guard: the core's app/lib did not change (only _tools, lib/instructions, lib/parts) —
 if the guard compares `lib`, decide with Roma (ask «Ухожу на сборку?» only if a build is truly needed). (4) Offer v0.3.267 to a born
 custom here (price first) and prove the video and «Рядом» live on a phone with Roma. (5) Answer 918 (intake new-steps/918-reminders-
-by-place.md): value, competitors, can we build now, what to watch — the source of a background point is the crux (Mini App only while
+by-place-that-never-expire.md; draft in this session's scratchpad 918-answer.txt): value, competitors, can we build now, what to watch — the source of a background point is the crux (Mini App only while
 open; the plugin drops live location; options: a native «Места» with its OWN bot reading live location edits, or OS geofences in a phone
 companion; the 15-min timer costs battery and is behaviour only by his word — his word given, price said).
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
