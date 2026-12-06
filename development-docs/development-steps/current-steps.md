@@ -60,8 +60,9 @@ market`; its report → summaries 920-8 and 920-11, then its template release ri
 prebuild RC=0, no deploy); its agent closed. Summaries 920-8.md and 920-11.md written.
 **Next action, in order:** (1) 920-8, 920-11 — code done, eyes in 920-10. (2) **920-9 DONE** (Roma 4213 by voice, the Pult blocked by the football: «я тебе голосом даю команду разрешение. Но сборку не
 начинай потому что у меня две ошибки на сервере когда закончишь работать над этим заказом перед сборкой их надо будет исправить») — core
-CLAUDE.md §3 sealed d40488caddb0, native 5176817. **NO BUILD until the two server errors are fixed** — Roma forwards them; fix, commit,
-then 920-10. (3) **920-10** releases: native
+CLAUDE.md §3 sealed d40488caddb0, native 5176817. **The two server errors (aifa.dev, Telegram 4216, 4217) — CODE DONE:** 921 (custom workshop 945c6a4: near.test #7 on the machine's
+clock + scripts/test-zones.mjs in the prebuild, RC=0) and 883 (core: the project's identity from CONFIG — project-identity.mjs, app-config,
+the signal door, instrumentation; APP-CONFIG in git = {}). Both ride the one build of 920-10; ASK Roma before it. (3) **920-10** releases: native
 template release + pin, custom template release + pin, Exa tag v0.1.3 (the store's frozen archive changes — the entry goes to fractera.ai
 by Roma's forwarding, the way of v0.1.1: data/main-agent/outbox/, handout archive for a7v66), the core prebuild → ASK Roma «Ухожу на
 сборку, 10–20 минут — можно?» → build → live proofs: /api/node/elements?id= `app`; a custom element's `ask-person --secret EXA_API_KEY

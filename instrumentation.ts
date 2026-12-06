@@ -14,6 +14,26 @@ export async function register() {
   await checkCutBuild()
   await checkLostSessions()
   await askFactoryAtBirth()
+  void takeProjectIdentity()
+}
+
+// 883 (Roma, Telegram 2573; the cause found by aifa.dev 2026-12-06, Telegram 4216): the project's identity is CONFIG's, as on every element —
+// asked once at the start and the core's door `/api/settings/changed` subscribed to CONFIG's signal. Not awaited: a silent CONFIG never
+// slows the core's start; its last copy stays, and the next node signal asks and subscribes again.
+async function takeProjectIdentity() {
+  try {
+    const { pullProjectIdentity, subscribeCore } = await import("./lib/web4-items/project-identity.mjs")
+    const fs = await import("node:fs")
+    const path = await import("node:path")
+    const root = process.cwd()
+    let port = Number(process.env.PORT)
+    if (!port) { try { port = Number(JSON.parse(fs.readFileSync(path.join(root, "logs", "runtime.json"), "utf8")).port) } catch { port = 0 } }
+    const pulled = await pullProjectIdentity(root, { timeoutMs: 5000 })
+    const sub = await subscribeCore(root, port, { timeoutMs: 5000 })
+    console.log(`[settings] CONFIG: ${pulled.ok ? `имя проекта ${pulled.changed ? "взято" : "то же"}` : pulled.reason}; сигнал ${sub.ok ? "подписан" : sub.reason}`)
+  } catch (e) {
+    console.log(`[settings] CONFIG: ${e instanceof Error ? e.message : String(e)}`)
+  }
 }
 
 // 707-2 (владелец 2026-11-09: подниматься и после неудачи): старт ядра — один из концов сборки. Осталась запись сборки

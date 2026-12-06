@@ -1,9 +1,10 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { cache } from "react";
-import { AppConfig, DEFAULT_APP_CONFIG } from "./app-config.defaults";
+import { AppConfig, DEFAULT_APP_CONFIG, resolveBrandName } from "./app-config.defaults";
 import { appConfigSchema } from "./app-config.schema";
 import { validateConfig } from "./config-validate";
+import { projectIdentity } from "@/lib/web4-items/project-identity.mjs";
 
 // Server-only loader for the live site config. The config is a REAL JSON file on disk
 // (APP-CONFIG/app-config.json at the project working dir = /opt/fractera/app), edited via
@@ -99,10 +100,17 @@ function normalize(cfg: AppConfig): AppConfig {
 //
 // Ветка `i18n` в типе не объявлена и живёт в файле — её сохраняет `loose` у схемы:
 // незнакомый ключ проходит как есть, потому что панель бывает новее слота.
+// 883 (Roma, Telegram 2573; the cause found by aifa.dev 2026-12-06, Telegram 4216): the project's identity comes from CONFIG, as on
+// every element — its last copy (`lib/web4-items/project-identity.mjs`) lies over the core's own file; the core keeps its own `url`.
 export const getAppConfig = cache((): AppConfig => {
+  let own: unknown = {};
   try {
-    const raw = readFileSync(CONFIG_PATH, "utf8");
-    const merged = deepMerge(DEFAULT_APP_CONFIG, JSON.parse(raw));
+    own = JSON.parse(readFileSync(CONFIG_PATH, "utf8"));
+  } catch {
+    /* no file of its own — the defaults and CONFIG's identity */
+  }
+  try {
+    const merged = deepMerge(deepMerge(DEFAULT_APP_CONFIG, own), projectIdentity(process.cwd()) ?? {});
     return normalize(validateConfig(appConfigSchema, merged, DEFAULT_APP_CONFIG, "APP-CONFIG"));
   } catch {
     return DEFAULT_APP_CONFIG;
@@ -149,7 +157,13 @@ export function configValueForLang(path: string, lang: string): string {
   const translated = cfg.i18n?.[path]?.[lang];
   if (typeof translated === "string" && translated.trim() !== "") return translated;
   const base = atPath(cfg, path);
-  return typeof base === "string" ? base : "";
+  const value = typeof base === "string" ? base : "";
+  // 883 (aifa.dev 2026-12-06: «одного short_name мало: шаблон заголовка по умолчанию «%s | Fractera» перебивает имя»): a title template
+  // and a site name still on Fractera's defaults follow the project's own name, so one name changed in CONFIG renames every title.
+  const brand = resolveBrandName(cfg);
+  if (brand && path === "seo.titleTemplate" && value === DEFAULT_APP_CONFIG.seo.titleTemplate) return `%s | ${brand}`;
+  if (brand && path === "og.siteName" && value === DEFAULT_APP_CONFIG.og.siteName) return brand;
+  return value;
 }
 
 /**

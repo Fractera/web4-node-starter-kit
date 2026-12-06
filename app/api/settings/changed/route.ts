@@ -6,10 +6,17 @@
 import { NextRequest, NextResponse } from "next/server"
 import { callerOf, isNode } from "@/lib/node/caller"
 import { revalidatePath } from "next/cache"
+import { pullProjectIdentity, subscribeCore } from "@/lib/web4-items/project-identity.mjs"
 
+// 883 (Roma 2573; aifa.dev 2026-12-06, Telegram 4216): CONFIG signals here too after the architect saves (the core subscribes at its
+// start) — the project's identity is asked again before the pages are redrawn. Every signal also renews the subscription, so a CONFIG
+// that was not up when the core started still learns the core's door.
 export async function POST(req: NextRequest) {
   if (!isNode(callerOf(req.headers, { header: "x-settings-key" }))) return NextResponse.json({ ok: false, reason: "bad-key" }, { status: 401 })
+  const root = process.cwd()
+  const pulled = await pullProjectIdentity(root, { timeoutMs: 5000 })
+  await subscribeCore(root, Number(process.env.PORT) || Number(new URL(req.url).port), { timeoutMs: 5000 }).catch(() => null)
   revalidatePath("/", "layout")
-  console.log("[settings] сигнал узла: страницы ядра перерисованы")
-  return NextResponse.json({ ok: true, changed: true })
+  console.log(`[settings] сигнал узла: ${pulled.ok ? `имя проекта из CONFIG ${pulled.changed ? "обновлено" : "то же"}` : `CONFIG не ответил (${pulled.reason})`}; страницы ядра перерисованы`)
+  return NextResponse.json({ ok: true, changed: true, identity: pulled.ok ? (pulled.changed ? "changed" : "same") : pulled.reason })
 }
