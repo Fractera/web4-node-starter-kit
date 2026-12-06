@@ -84,6 +84,17 @@ element lives without the core». Advice in the window: a separate key for every
    the payer contract (skill `serve-callers`)», on Roma's word.
 10. **Releases** — native template, custom template, the client «Маркетплейс» template (36d1da5), Exa's new version (v1.6 to fractera.ai with its core update), core prebuild → the core build after Roma's explicit yes →
    RELEASE.json → the servers. One build for all of it (with 919's three fixes riding).
+   **Done before the build (2026-12-06, Roma 4225):** native v0.1.100, custom v0.3.269, Exa v0.1.3 released (CI green); pins 45f7db2d,
+   59fb63bd; natives rolled 3b69933c + 3450cb6d (CI green ×7); the tool a93709f4. **The case matrix of the one core build:**
+   | Cell | What rides | Proof |
+   |---|---|---|
+   | this computer, the architect's page | 883 identity from CONFIG | a name changed in CONFIG shows without a rebuild, and back (eyes) |
+   | this computer, an element's keyed call | 920 the elements door `app`, money by caller | `/api/node/elements?id=` names `app`; `npm run money -- --for` |
+   | this computer, the person in Telegram | 920 the window «on behalf of», 56162cf2 deletion card | `ask-person --secret EXA_API_KEY --for a7v66` from a custom element → the form names a7v66, the cell 0640 |
+   | this computer, the payer's window | 920-8 the fixed note | eyes on the window (ru) |
+   | Windows | 919 path fixes | three-os CI of the release push |
+   | a server (aifa.dev, CET) | 883, 921 (custom v0.3.269 by offer to r5o5m) | after the update: the architect's page shows its project; r5o5m's prebuild passes, deployed, first screen seen |
+   | a server, a walled native (a bought Exa) | 920 the caller's cell | after the update: a walled element's bot answers (memory walled-bot gate) — no bought Exa on the servers yet: named, not run |
 
 11. **[CODE DONE — core 54eaa75d, native 1c91dbb, Exa fe7f3b2, client 36d1da5, completed-steps/920-11.md; eyes in 10] The a2a design flag** (Roma 4202: «важно в описании элементы где-то хранить предназначено для поддержания этого протокола или нет и
    это одно из архитектурных потребностей … конкретно элемент мы явно указываем что этот протокол не поддерживается»; «Да» 4208). Passport

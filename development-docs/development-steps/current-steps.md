@@ -45,7 +45,11 @@ README «## Callers» + the regenerated CLAUDE.md and seal. CI green: native 517
 Exa note for fractera.ai: data/main-agent/outbox/for-fractera-ai-exa-v0.1.3.md (Roma forwards). NOT rolled (HEAD ahead of the pin by
 their agents' own commits, as for weeks): vectors, config, graph, memory; the natives lack before-a-build (element-power: auth, data,
 storage) — the generator leaves them out. market: readiness names 2 product docs its index lacks (its agent's).
-**NOW: deploying the 7** (`node scripts/deploy-elements.mjs …`, logs/920-10-deploy-natives.log) → core prebuild → ask the build.
+**DEPLOYED the 7** (21:11–21:22 UTC, each built beside the running one, RC=0): auth, data, storage, embeddings, market answer
+/api/health 200 with today's builtAt; cache, stripe built but OFF by default (registry `off.byDefault`, since 15 Nov) — expected.
+**Core prebuild RC=0** (logs/920-10-core-prebuild.log: SKILL_ROWS, PROJECT_IDENTITY, MARKET_PURCHASE, WORDS, INSTRUCTION).
+**NOW: card ebb1c65d asks Roma «Ухожу на сборку ядра, 10–20 минут — можно?»** — his yes (chat is enough: the Pult is blocked by
+football) → skill core-build-return → `npm run serve:rebuild` → the live matrix (plan 920 §10) → RELEASE.json 1.3.27.
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
