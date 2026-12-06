@@ -33,11 +33,17 @@ eyes; then the screenshots to him.
 dqtfc offered v0.3.260 → v0.3.267 at 12:42 Canary (286 paths, its agent merges; after its report: `npm run template -- taken custom
 dqtfc v0.3.267`, then deploy + eyes). **918-1 card 3a358456** (12:44): the scratch bot @fr_geo_probe_fbe267_bot by the factory link;
 `node logs/918-1-geo-probe.mjs take | read | report | kill` (outside git; no process runs — Telegram keeps the points 24 h).
-**Next action.** (0) the promise above. (1) **918, the second part** — `new-steps/918-reminders-by-place-that-never-expire.md`, section «The answer sent … and
-the plan»: 7 substeps; card **5f4e038b** (stages 1 + 2 as one step) still open — his «Хорошо» (4077) + «план детальный» (4078) read as a
-go for the plan; the native element «Места» (substep 6) is built only after his explicit yes on that card. Substep 1 FIRST: measure
-Telegram live location to a scratch bot (factory, one press of his) while he walks 15 min — a card, his hands. (2) The servers (above).
-(3) The live proof of the video in a step and «Рядом» on his phone — the stand had no storage, the video is NOT proven.
+**12:50 the promise KEPT** (Telegram 4091–4094, three screenshots logs/eyes/918-proof-*.png): on dqtfc (v0.3.267 deployed, 34911c3)
+the test matter mxbs28m437d46eec (team/partners) — the video plays (readyState 4, 1.88 of 4 s; media 200 video/mp4 28524 B, a bogus id
+404, a guest through the domain 401); «Отметить место здесь» posted check+request location, POST place 200, «На карте» appeared;
+«Рядом» 370 m from a near point, 1 053 km from Madrid. Telegram's side was my stub (`logs/918-proof-near.mjs`, the web-events protocol).
+DEFECT of 917 found: «Рядом» opens its window on the FIRST press (Radix mousedown + onClick of the re-rendered trigger) — rides in 918.
+dqtfc's own note: `projects brief` shows no video mark in a step's line. Card 7e76764f now says «можно обновлять».
+**Roma 4088 (11:50 UTC) — verbatim in the 918 plan:** my stages 1+2 were NOT agreed; his scheme is server-only (a point only while the
+Mini App is open, «сам виноват» otherwise; the catch-up at every opening; 150 m; no model — free); battery and 20 geofences unacceptable.
+Cards 5f4e038b and 3a358456 DROPPED; the 918 plan rewritten (6 substeps, no «Места», no live location). **Card 4662ea21** asks his yes
+on the say-back — no 918 code before it.
+**Next action.** (1) His answer on 4662ea21 → 918-1 (the table and `near`), then 2–6 in the workshop. (2) The servers (card 7e76764f).
 **Roma's words to keep (6 Dec):** 4065 «дату следующего контакта … по твоему собственному усмотрению возможно ты спросишь об этом в чате» —
 the agent sets the next contact itself; the card's buttons are the rare case. 4056 — an approved mock's LOOK is the approval, not only
 its content: carry both, compare screenshots to the mock before sending.

@@ -39,30 +39,44 @@ Apple Core Location — no app monitors more than 20 conditions at once; Apple E
 place. No skill: the checked catalog 0, the open skills.sh 0 («geofence location reminder»). My pick sent on card 5f4e038b: stages 1 + 2
 as one step; a phone app with OS geofences only if stage 2 proves its worth. Roma's «Хорошо» (4077) — confirm the card's answer first.
 
+## Roma, Telegram 4088 (2026-12-06 11:50 UTC, verbatim) — the card 5f4e038b was MY opinion, not agreed; his own scheme
+«Мы же с тобой не согласовали это было просто твоё мнение я хочу альтернативные решения? Я тебе предложил сделать решение которое будет
+полностью управляться сервером Fractera. В чем его недостатки? В том что если пользователь выключил Telegram мини приложение его положение
+узнать невозможно так? С другой стороны оно требует меньше зависимости от устройства? Но из информации о твоем решении я предположил что
+ограничение в 20 напоминаний это не просто мало это капля в море и поэтому решение с такими маленьким количеством зависимости ещё хуже
+плюс ты говоришь что это будет убивать батарейку это вообще неприемлемо. Я отталкиваюсь от мысли: хотите получить от архитектуры
+максимум? Просто используйте её. Я отталкиваюсь от того что если ты пришёл в ресторан и достал и не включил Fractera, если ты не получил
+уведомление о том что здесь нельзя заказывать еду то сам виноват. Лучше бы ты достал телефон хотя бы раз. Ну и следующее если человек
+доставал телефон например час то нужно считать что пропущено несколько таймеров которые отвечают за ориентацию в низкой области. Значит
+сразу же запускаем процесс так как был уведомление пропущено ищем соответствующие геопозицию на текущий момент связанные с ней
+Напоминания. И да я с тобой полностью согласен о том что нужно добавить какую-то очень маленький радиус например 150 м который нужно
+вызывать часто например каждые 5 минут чаще всего в этом диапазоне не будет никакихзаписи и так как это будет делаться без
+искусственного интеллекта, если это будет делаться без искусственного интеллекта нам это ничего не стоит так?»
+Consequences (12:55 Canary): cards 5f4e038b and 3a358456 dropped; the live-location measurement and the native element «Места» are OUT
+(battery); no phone app (20 geofences). His scheme, said back on a card (his yes awaited before code): the element's server holds any
+number of place reminders; a point only while the Mini App is open; radius classes 150 m · 1 km · 5 km · 10 km; at every opening all
+missed checks run at once (his catch-up) — a 5-minute timer without a new point has nothing to check; one reminder once per visit (12 h
+outside its radius); no model — free. My decisions, one line each: the point at an opening is taken silently only while an armed place
+reminder exists and is NOT kept when «где я был» is off; the reminder message goes by the element's own bot with the file's button.
+**Found on the live proof (dqtfc, 12:50):** 917's «Рядом» opens its window on the FIRST press — Radix activates a tab on mousedown, and
+the same click reaches the re-rendered trigger whose `onClick` is the active press (`sorts.client.tsx` TgSortTabs); rides in 918's release.
+
 Substeps (each: plan → code → proof by two planes → commit; the template in its workshop, released with Roma's word):
-1. **Measure the source first (the crux, model-free):** a scratch bot from the node's bot factory; Roma shares his live location «until
-   I turn it off» to it while walking 15 minutes; a scratch getUpdates loop (allowed_updates message + edited_message) logs every point:
-   how often edits come moving and standing, the accuracy field, what happens when the app is closed. Kill the scratch bot after. This
-   decides stage 2's shape — never build it on an assumption.
-2. **Stage 1 — the next contact BY PLACE (custom template):** a table of the element's own `tg_place_reminders` (id, thread, step, name,
-   lat, lon, radius_m, words, kind note|plan, state armed|fired|off, fired_at, created_at) — the calendar stays time's one truth, a place
-   is not time; `npm run projects -- near <file> "<words>" --place "<their name>" [--radius 150|1000|15000] [--step <id>]` (the point from
-   the step's place, the track at the step's time or «Отметить место здесь»; a city — a wide radius around it); `quiet` and done/cancelled
-   switch them off (lib/projects/next.mjs quietFile grows by one call); a fired reminder is a `reminder` event of the file with its place.
-3. **Stage 1 — the trigger without a timer:** every point the place door already gets (an opening in mode «open», «Рядом», a mark) →
-   `nearReminders(point)` (distanceM of places.mjs): armed ones within their radius, not fired this visit (a visit — no point inside the
-   radius for 12 h) → the element's own bot sends the words with the file's button (lib/projects/telegram.mjs sendWithButtons, like the
-   calendar's nudge) and the file gets the reminder event. Test with negative controls: outside the radius, fired this visit, a quiet file.
-4. **The card's third face (tool thread-timeline 1.4.0 in the core, taken by the template):** `next.place` — «Следующий контакт · когда
+1. **The table and the command (custom template):** `tg_place_reminders` (id, thread, event, name, lat, lon, radius_m, words, kind
+   note|plan, state armed|off, inside_at, fired_at, fired_n, created_at, updated_at) — the calendar stays time's one truth, a place is not
+   time; `npm run projects -- near <file> "<words>" --place "<their name>" [--radius 150|1000|5000|10000] [--step <id> | --point
+   <lat,lon>] [--kind note|plan]` (the point: the step's own place, the track at its time, or the file's last placed event); `near-list`,
+   `near-off <id>`; `quiet` and done/cancelled switch them off (next.mjs quietFile grows by one call).
+2. **The check at every point — his catch-up, no timer:** the place door's every point (an opening, «Рядом», a mark) → `dueReminders`
+   (pure: armed, within radius, a new visit = no point inside for 12 h) → the element's bot sends the words with the file's button
+   (sendWithButtons) and the file gets a `reminder` event with the place; the Mini App takes a silent point at its opening only while an
+   armed reminder exists (`GET tg/api/place` says so), kept in the track only in mode «open». Negative controls: outside the radius, the
+   same visit, a quiet file, no armed reminder (no point asked).
+3. **The card's third face (tool thread-timeline 1.4.0 in the core, taken by the template):** `next.place` — «Следующий контакт · когда
    будешь рядом» with the place's name and radius instead of a date; «Другое время» turns it into a time, «Не напоминать» switches it off.
-5. **The skill (proactivity, @C):** regret about a planned step left undone at a place («жаль, не успел в Лувр») or a «never again here»
-   about a place → the place reminder is set by the agent itself, said in one line («напомню, когда снова будешь рядом с Лувром»); the
-   track's consent is the existing mode «где я был» — offered once, never assumed.
-6. **Stage 2 — the background point: a native element «Места»** (`npm run create -- --native`, a hand to the outside world — law 3720):
-   its code owns a location bot of its own (no Claude plugin on it — the plugin drops location and a bot has one poller); the person's
-   live location stream lands there (only the latest point + a short track, retention 30 days — Roma's word on the number); custom
-   elements register watches over an agreed i2i door (lat, lon, radius → «Места» calls the element's door `place-entered` once per
-   visit), so no element polls and no timer ticks. Price said before the build: one resident process (measure its MB) and the phone's
-   battery while the share is on.
-7. Template prebuild + core release with Roma's word; the live proof with Roma: a marked place, he walks in, the reminder comes.
-Questions only Roma decides: the scratch bot (factory, one press) for substep 1; the track's retention (my pick 30 days).
+4. **The skill (proactivity, @C):** regret about a planned step left undone at a place («жаль, не успел в Лувр») or a «never again here»
+   → the agent sets the place reminder itself, said in one line («напомню, когда снова будешь рядом с Лувром»); the location permission is
+   asked once, by a press in the Mini App, never assumed.
+5. **917's defect:** a second press opens «Считать расстояние» — the trigger remembers whether it was active at pointerdown.
+6. Template prebuild + core release with Roma's word; the live proof with Roma: a marked place, he opens the Mini App there, the reminder
+   comes.
