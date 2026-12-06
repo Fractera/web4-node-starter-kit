@@ -64,7 +64,7 @@ element lives without the core». Advice in the window: a separate key for every
    on the window and the form.
 5. **[DONE — core 4366dbb7 + a797f37e, completed-steps/920-5.md] The ledger learns «for whom»** — core `lib/usage-ledger.cjs` FIELDS += `for`, `payer` (the kit's byte copy, `check:openai-calls`);
    `npm run money` groups by caller; skill `money-and-resources`. Proof: ledger test; money with two callers.
-6. **The caller's side** — custom template: skill line «a native answered `no_caller_key` → `npm run ask-person -- … --secret <NAME>
+6. **[DONE — workshops custom f940eaf, native 70778bc, core aa47a239, completed-steps/920-6.md] The caller's side** — custom template: skill line «a native answered `no_caller_key` → `npm run ask-person -- … --secret <NAME>
    --for <native> --where <url>`, never the key in a chat or in code»; its `ask-person` passes `--for`. Proof: the template's test; live in 7.
 7. **Exa onto the standard** (Roma's exception 868 — my starter): search through `paidCall` (`payer: caller`,
    `fallback: owner-for-project`), history and keep per caller, the memory digest per caller (measure first how the memory starter
