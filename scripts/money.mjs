@@ -3,6 +3,7 @@
 //   npm run money                 today (UTC): by consumer and provider — calls, refusals with their reasons, tokens
 //   npm run money -- --day 2026-11-12
 //   npm run money -- --who i18n/translate      only one consumer, with its last lines
+//   npm run money -- --for <element id>        920-5: only the calls a native made FOR that element (whose key paid, what it cost)
 //   npm run money -- --days                    the days the ledger holds
 //   npm run money -- --json                    the same as data, for a page or another script
 //   npm run money -- --balances                726-4: today's burn against the daily budget, and what each provider tells about
@@ -61,17 +62,20 @@ if (args.includes('--days')) {
 
 const day = opt('--day') || new Date().toISOString().slice(0, 10)
 const who = opt('--who')
-const lines = readAll(day).filter((l) => !who || l.who === who)
+const forWhom = opt('--for')
+const lines = readAll(day).filter((l) => (!who || l.who === who) && (!forWhom || l.for === forWhom))
 
 const groups = new Map()
 for (const l of lines) {
-  const k = `${l.element ?? ''}\u0000${l.who ?? '?'}\u0000${l.provider ?? '?'}`
-  const g = groups.get(k) ?? { element: l.element ?? null, who: l.who ?? '?', provider: l.provider ?? '?', calls: 0, ok: 0, refused: {}, tokensIn: 0, tokensOut: 0, models: new Set(), last: null }
+  // 920-5: a native's paid call for a caller is its own row — for whom and whose key paid (own | owner), with its cost
+  const k = `${l.element ?? ''}\u0000${l.who ?? '?'}\u0000${l.provider ?? '?'}\u0000${l.for ?? ''}\u0000${l.payer ?? ''}`
+  const g = groups.get(k) ?? { element: l.element ?? null, who: l.who ?? '?', provider: l.provider ?? '?', for: l.for ?? null, payer: l.payer ?? null, calls: 0, ok: 0, refused: {}, tokensIn: 0, tokensOut: 0, costMicros: 0, models: new Set(), last: null }
   g.calls++
   if (l.ok) g.ok++
   else { const r = `${l.reason ?? 'unknown'}${l.code ? ` (${l.code})` : ''}`; g.refused[r] = (g.refused[r] ?? 0) + 1 }
   g.tokensIn += l.tokensIn ?? 0
   g.tokensOut += l.tokensOut ?? 0
+  g.costMicros += l.costMicros ?? 0
   if (l.model) g.models.add(l.model)
   g.last = l
   groups.set(k, g)
@@ -84,14 +88,16 @@ if (json) {
 }
 
 if (!rows.length) {
-  console.log(`${day}: no paid call${who ? ` by ${who}` : ''} in the ledger`)
+  console.log(`${day}: no paid call${who ? ` by ${who}` : ''}${forWhom ? ` for ${forWhom}` : ''} in the ledger`)
   process.exit(0)
 }
-console.log(`${day} (UTC) — ${lines.length} paid calls${who ? ` by ${who}` : ''}:`)
+console.log(`${day} (UTC) — ${lines.length} paid calls${who ? ` by ${who}` : ''}${forWhom ? ` for ${forWhom}` : ''}:`)
 for (const r of rows) {
   const refused = Object.entries(r.refused).map(([k, n]) => `${n}× ${k}`).join(', ')
   const tokens = r.tokensIn || r.tokensOut ? ` · tokens ${r.tokensIn} in / ${r.tokensOut} out` : ''
-  console.log(`  ${r.element ? `element ${r.element} · ` : ''}${r.who} → ${r.provider}${r.models.size ? ` (${[...r.models].join(', ')})` : ''}: ${r.calls} calls, ${r.ok} answered${refused ? `, refused: ${refused}` : ''}${tokens}`)
+  const forLine = r.for ? ` · for ${r.for} (${r.payer === 'own' ? 'its own key' : r.payer === 'owner' ? 'the owner\'s key' : 'key ?'})` : ''
+  const cost = r.costMicros ? ` · ${(r.costMicros / 1e6).toFixed(4)} USD` : ''
+  console.log(`  ${r.element ? `element ${r.element} · ` : ''}${r.who} → ${r.provider}${r.models.size ? ` (${[...r.models].join(', ')})` : ''}: ${r.calls} calls, ${r.ok} answered${refused ? `, refused: ${refused}` : ''}${tokens}${forLine}${cost}`)
   if (r.last && !r.last.ok && r.last.message) console.log(`      last refusal ${r.last.at}: ${r.last.message}`)
 }
 if (who) for (const l of lines.slice(-5)) console.log(`  ${l.at} ${l.ok ? 'ok' : `refused ${l.reason}${l.code ? ` ${l.code}` : ''}`}${l.tokensIn ? ` ${l.tokensIn}/${l.tokensOut ?? 0} tokens` : ''}${l.ms ? ` ${l.ms} ms` : ''}`)

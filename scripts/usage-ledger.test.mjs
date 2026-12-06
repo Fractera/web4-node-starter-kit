@@ -42,6 +42,13 @@ try {
   const line = JSON.parse(readFileSync(join(paid, "usage", `${day}.jsonl`), "utf8").trim().split("\n").pop())
   if (line.for !== "abc12" || line.payer !== "own" || line.costMicros !== 7000) bad.push(`a paid call lost for/payer/costMicros: ${JSON.stringify(line)}`)
   if ("key" in line || "prompt" in line || JSON.stringify(line).includes("sk-secret-value")) bad.push(`a line kept a key or a prompt: ${JSON.stringify(line)}`)
+  // 920-5: npm run money shows that call as its own row — for whom, whose key, the cost — and --for narrows to one caller
+  const nat = money().rows.find((r) => r.element === "nat1" && r.who === "search")
+  if (!nat || nat.for !== "abc12" || nat.payer !== "own" || nat.costMicros !== 7000) bad.push(`npm run money lost for/payer/cost: ${JSON.stringify(nat)}`)
+  const only = JSON.parse(execFileSync(process.execPath, [join(ROOT, "scripts", "money.mjs"), "--json", "--day", day, "--for", "abc12"], { cwd: node, env: env({}), encoding: "utf8" })).rows
+  if (only.length !== 1 || only[0].for !== "abc12") bad.push(`money --for abc12 should give that caller's row only: ${JSON.stringify(only)}`)
+  const none = JSON.parse(execFileSync(process.execPath, [join(ROOT, "scripts", "money.mjs"), "--json", "--day", day, "--for", "zz9"], { cwd: node, env: env({}), encoding: "utf8" })).rows
+  if (none.length !== 0) bad.push(`money --for an element with no calls should be empty: ${JSON.stringify(none)}`)
 } finally {
   rmSync(node, { recursive: true, force: true })
 }

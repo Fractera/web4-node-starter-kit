@@ -13,7 +13,9 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
 ## Where the facts are
 
 - `npm run money` — today (UTC) by consumer and provider: calls, answered, refused with the provider's own reason and code, tokens.
-  `--day <YYYY-MM-DD>`, `--who <consumer>`, `--days`, `--json`. The core's ledger only (`data/node/usage/`).
+  `--day <YYYY-MM-DD>`, `--who <consumer>`, `--days`, `--json`. Every ledger of the node — the core's and each element's
+  (`data/services/<id>/usage/`). A native's paid call for a caller is its own row: for whom, whose key paid (its own or the owner's)
+  and its cost (920-5); `--for <element id>` — only what natives spent for that element.
 - `npm run money -- --balances` — today's burn against the daily budget, and what each provider tells about money. A few HTTP calls,
   no model, free; run it when the person agrees or asks, and say so.
 - The page «Dashboard → Все подписки» (`/<lang>/architect/dashboard/subscriptions`) — every service × every element that uses it, the
