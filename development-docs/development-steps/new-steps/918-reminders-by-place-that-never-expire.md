@@ -61,7 +61,23 @@ reminder exists and is NOT kept when «где я был» is off; the reminder m
 **Found on the live proof (dqtfc, 12:50):** 917's «Рядом» opens its window on the FIRST press — Radix activates a tab on mousedown, and
 the same click reaches the re-rendered trigger whose `onClick` is the active press (`sorts.client.tsx` TgSortTabs); rides in 918's release.
 
+## Roma's yes and the defect riding with it (Telegram 4098, 4100 — 2026-12-06 12:10–12:11 UTC, verbatim)
+4098 (with a screenshot of «Тест для Ромы» on aifa.dev: the agent card, «bo…@gmail.com», 5 hours 100 %): «Строим так и сразу закрываем ещё
+один дефект смотри что случилось: в Telegram мини пульт приложения для элемента кастомного возможно и любого другого у нас нету
+возможности войти в подписку. То есть когда мы только устанавливаем у нас всплывает карточка с кнопкой войти в подписку. Но если вдруг я
+хочу сменить аккаунт у меня этого инструмента нетупоэтому нам нужна кнопка сменить подписку». 4100: «Сама функциональность у нас существует
+нужно просто подключиться к ней да? Противном случае я не могу сейчас использовать элемента у него кончилось подписка. Я хочу сменить
+аккаунт. Показалось бы в этом блоке которые я тебе показал и нужна эта кнопка согласен?» Card 4662ea21 closed by «Строим так».
+Measured 12:13 (Claude Code 2.1.337, a scratch home with a dummy credential): `claude auth login` over a signed-in home starts a new sign-in
+and leaves the old credential untouched until a code is accepted — «change» needs no logout. The core already serves the form for any
+state (`view=claude` renders csScreen at once; claudeLoginAction refuses nothing for a signed-in account); the gap is only the button:
+the template's agent card shows «Войти» only when the account is out, the core's native Mini App and the Pult the same.
+
 Substeps (each: plan → code → proof by two planes → commit; the template in its workshop, released with Roma's word):
+0. **«Сменить аккаунт Claude» (4098, 4100):** the template's agent card (expanded, under «Модель» and «Усилие») when the core gives
+   `signIn` and the account works (own, ok or limit) → the core's `view=claude` form; the core's native Mini App (element-page.cjs) and
+   the Pult's main-agent card (page.cjs) the same, opening csScreen. Proof: eyes on the stand / the core page — the button, the form with
+   a link; negative control: a node-account element shows no button (`signIn` null).
 1. **The table and the command (custom template):** `tg_place_reminders` (id, thread, event, name, lat, lon, radius_m, words, kind
    note|plan, state armed|off, inside_at, fired_at, fired_n, created_at, updated_at) — the calendar stays time's one truth, a place is not
    time; `npm run projects -- near <file> "<words>" --place "<their name>" [--radius 150|1000|5000|10000] [--step <id> | --point
