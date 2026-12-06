@@ -16,8 +16,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 01ac1ea2; the core built and running 967da222). It carries all of 918 + 915-8b: 918-0 change Claude account, 918-1 place reminders
 (table, near.mjs, `projects near|near-list|near-off`), 918-2 the check at every Mini App point, 918-3 the card's third face (timeline
 1.4.1), 918-4 proactivity §3, 918-5 «Рядом» second press, 918-8 cards' standard form, 918-9 the Geo screen, 915-8b the agent's typewriter.
-Summaries written: completed-steps/918-1,2,3,4,9.md (918-0, 918-5, 918-8 and 918-main still owed; 916 and 917 plans still in new-steps —
-released in 1.3.25 but never closed: owed summaries + plan deletion).
+Summaries written: completed-steps/918-0,1,2,3,4,5,8,9.md (d96e1691); only 918-main owed, after the live proof 918-6. **916 and 917
+CLOSED** (a0ba60eb: 916-main, 917-main, plans deleted).
 **Waiting for Roma (cards, only he closes them):** 1176db20 servers update to 1.3.26 (fractera.ai, then aifa.dev, by the main bot «поставь
 обновление Fractera»; check the version yourself after his answer); 1ed8f74c the build yes (answered in chat «Запускай сборку» 4139);
 d697dc19 the first screen (he wrote «Да это идеально» 4129 in chat); 7e76764f the old 1.3.25 servers card.
@@ -28,7 +28,7 @@ d697dc19 the first screen (he wrote «Да это идеально» 4129 in cha
 **Next action, in order:** (1) CI: three-os was RED on windows since 1.3.24 at `root-birth.test` case 3 (a Windows origin path with backslashes gave `template`); fixed in 9483e6c7 (`repoName()` in birth-clone.mjs, its test), check branch `new-step-919-windows-ci` in the fork, run 47666095706 (15:18 UTC) — green → it rides in the next release; red → the next failure in the log. (2) After Roma's servers answer: check both servers' version.
 (3) The live proof 918-6 on dqtfc «Рома 2» with Roma: its agent takes v0.3.268 (template update) and deploys; Roma marks a place in a
 matter, opens the Mini App there → the bot's message with the button; and «жаль, не успел …» in its bot → the agent sets a plan
-(`near … --kind plan`). (4) Close 918: 918-0/5/8/main summaries, delete the plan file in the same commit; close 916, 917 the same way.
+(`near … --kind plan`). (4) Close 918: 918-main, delete its plan file in the same commit.
 **Clues of today:** a core build runs the core's whole prebuild — run `npm run prebuild` BEFORE every serve:rebuild (two builds died:
 TOOLS_PROTOCOL wants the template released+pinned first; check-steps wants «Surfaces seen: logs/eyes/<…>.png» on the SAME line of a
 summary that names .tsx files). Release order when a tool changed: template release → pin → core prebuild → core build →
