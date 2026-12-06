@@ -30,3 +30,39 @@ is a matter's NEXT CONTACT BY PLACE instead of by time — the card «Следу
 Лувром» in place of a date), its «Другое время» / «Не напоминать» keep their meaning; the place is 917's (a step's place from the
 person's words or the track, `tg_places`); the Louvre is a planned step left undone with its place, the restaurant a decided step
 «никогда не заказывать здесь» with its place. Still the crux: the background point (the Mini App gives a point only while open).
+
+## The answer sent (Telegram 4076, 2026-12-06 11:25) and the plan Roma asked for before the reset (4078: «сделать план детальный и
+## потом после обновления контекста вернёмся ко второй части сразу же»)
+Primary sources read for the answer: Bot API — a live location's `live_period` 60…86400 s or `0x7FFFFFFF` («can be edited
+indefinitely»), each move arrives as `edited_message`; Android geofencing — 100 geofences per app, radius 100–150 m for best results;
+Apple Core Location — no app monitors more than 20 conditions at once; Apple EventKit `EKAlarm.proximity` — iPhone reminders can fire by
+place. No skill: the checked catalog 0, the open skills.sh 0 («geofence location reminder»). My pick sent on card 5f4e038b: stages 1 + 2
+as one step; a phone app with OS geofences only if stage 2 proves its worth. Roma's «Хорошо» (4077) — confirm the card's answer first.
+
+Substeps (each: plan → code → proof by two planes → commit; the template in its workshop, released with Roma's word):
+1. **Measure the source first (the crux, model-free):** a scratch bot from the node's bot factory; Roma shares his live location «until
+   I turn it off» to it while walking 15 minutes; a scratch getUpdates loop (allowed_updates message + edited_message) logs every point:
+   how often edits come moving and standing, the accuracy field, what happens when the app is closed. Kill the scratch bot after. This
+   decides stage 2's shape — never build it on an assumption.
+2. **Stage 1 — the next contact BY PLACE (custom template):** a table of the element's own `tg_place_reminders` (id, thread, step, name,
+   lat, lon, radius_m, words, kind note|plan, state armed|fired|off, fired_at, created_at) — the calendar stays time's one truth, a place
+   is not time; `npm run projects -- near <file> "<words>" --place "<their name>" [--radius 150|1000|15000] [--step <id>]` (the point from
+   the step's place, the track at the step's time or «Отметить место здесь»; a city — a wide radius around it); `quiet` and done/cancelled
+   switch them off (lib/projects/next.mjs quietFile grows by one call); a fired reminder is a `reminder` event of the file with its place.
+3. **Stage 1 — the trigger without a timer:** every point the place door already gets (an opening in mode «open», «Рядом», a mark) →
+   `nearReminders(point)` (distanceM of places.mjs): armed ones within their radius, not fired this visit (a visit — no point inside the
+   radius for 12 h) → the element's own bot sends the words with the file's button (lib/projects/telegram.mjs sendWithButtons, like the
+   calendar's nudge) and the file gets the reminder event. Test with negative controls: outside the radius, fired this visit, a quiet file.
+4. **The card's third face (tool thread-timeline 1.4.0 in the core, taken by the template):** `next.place` — «Следующий контакт · когда
+   будешь рядом» with the place's name and radius instead of a date; «Другое время» turns it into a time, «Не напоминать» switches it off.
+5. **The skill (proactivity, @C):** regret about a planned step left undone at a place («жаль, не успел в Лувр») or a «never again here»
+   about a place → the place reminder is set by the agent itself, said in one line («напомню, когда снова будешь рядом с Лувром»); the
+   track's consent is the existing mode «где я был» — offered once, never assumed.
+6. **Stage 2 — the background point: a native element «Места»** (`npm run create -- --native`, a hand to the outside world — law 3720):
+   its code owns a location bot of its own (no Claude plugin on it — the plugin drops location and a bot has one poller); the person's
+   live location stream lands there (only the latest point + a short track, retention 30 days — Roma's word on the number); custom
+   elements register watches over an agreed i2i door (lat, lon, radius → «Места» calls the element's door `place-entered` once per
+   visit), so no element polls and no timer ticks. Price said before the build: one resident process (measure its MB) and the phone's
+   battery while the share is on.
+7. Template prebuild + core release with Roma's word; the live proof with Roma: a marked place, he walks in, the reminder comes.
+Questions only Roma decides: the scratch bot (factory, one press) for substep 1; the track's retention (my pick 30 days).
