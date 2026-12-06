@@ -42,7 +42,10 @@ unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --a
 `checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
 (2) 918-2 DONE e8ecd2c (tests 11/11; live: due counted, nothing written without delivery — the delivered path proven only by unit
 tests until 918-6 on dqtfc). Stand data: test note mxbvfl4kbef29677 at 28.0997,-15.452 on file mxbqfng672f2a5a6 — off it at the end.
-(4) NOW — Roma's yes came (Telegram 4139, 14:53 UTC: «Запускай сборку»; card 1ed8f74c still open — only he closes it). The core build
+(4a) 14:57 the first build FAILED at TOOLS_PROTOCOL (pin still v0.3.267) — my order error; the previous build back, dqtfc returned.
+Then: custom v0.3.268 RELEASED on GitHub (127ac85), pinned in the core 01ac1ea2, tools protocol 16/16. The second build starts ~15:05
+detached. ON RETURN: serve:status, `bash logs/918-release-1326.sh` (steps 1–2 see the tag and the pin done and skip), servers card.
+(4) Roma's yes came (Telegram 4139, 14:53 UTC: «Запускай сборку»; card 1ed8f74c still open — only he closes it). The core build
 started ~14:56 UTC detached (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). ON RETURN: `npm run serve:status`, then
 `bash logs/918-release-1326.sh` (its --check must pass first: the build running here = HEAD), then the servers card after
 ===RELEASE_DONE===, then the live proof on dqtfc. Restart the workshop stand if needed (`npx next dev -p 25601`, log in scratchpad).
