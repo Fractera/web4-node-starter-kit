@@ -25,9 +25,7 @@ d697dc19 the first screen (he wrote «Да это идеально» 4129 in cha
 текста просто позволяет эти буквам проявиться на том же самом месте … Увеличить … на 30% размер шрифта в описании на широком экране»;
 4124 «горизонтальную палочку нижней подчёркивания … больше на 20% чем шрифт текста»; 4129 «Да это идеально»; 4132 «Нет всё-таки
 продолжай сейчас»; 4139 «Запускай сборку».
-**Next action, in order:** (1) CI: Fractera's three-os workflow is RED on windows-latest since 1.3.25 — `===ROOT_BIRTH_FAILED=== 1`
-(run 47643079161, 11:44 UTC; also the 12:01 schedule run); find the cause (`gh run view <id> -R Fractera/web4-node-starter-kit
---log-failed`), fix in the next commit, check the 1.3.26 run 47665796902+. (2) After Roma's servers answer: check both servers' version.
+**Next action, in order:** (1) CI: three-os was RED on windows since 1.3.24 at `root-birth.test` case 3 (a Windows origin path with backslashes gave `template`); fixed in 9483e6c7 (`repoName()` in birth-clone.mjs, its test), check branch `new-step-919-windows-ci` in the fork, run 47666095706 (15:18 UTC) — green → it rides in the next release; red → the next failure in the log. (2) After Roma's servers answer: check both servers' version.
 (3) The live proof 918-6 on dqtfc «Рома 2» with Roma: its agent takes v0.3.268 (template update) and deploys; Roma marks a place in a
 matter, opens the Mini App there → the bot's message with the button; and «жаль, не успел …» in its bot → the agent sets a plan
 (`near … --kind plan`). (4) Close 918: 918-0/5/8/main summaries, delete the plan file in the same commit; close 916, 917 the same way.
