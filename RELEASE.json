@@ -1,18 +1,20 @@
 {
-  "version": "1.3.24",
+  "version": "1.3.25",
   "date": "2026-12-06",
   "notes": {
     "en": [
-      "A new element opens with its own first screen: «hello, agentic world», and one button that leads you to Claude, the bot or Telegram.",
-      "Deep memory answers every custom element again: the element's own key now travels with its request.",
-      "The root site is born from the same standard template as every other element.",
-      "An agent behind the wall rises with Chrome on: the one-time introduction no longer stops it, and a missed sign-in says what the shell printed."
+      "Projects in the Mini App: four orders on every screen: Current (the default), Latest, Popular and Nearby; the empty directions wait under «All directions».",
+      "Every step of a matter has its place: from your words or your nearest point in time. «On the map» opens Google Maps or sends the place to your chat.",
+      "«Nearby» counts from a matter's first or last event; with «Keep where I was at every opening» on, the Mini App keeps your point each time you open it.",
+      "A living matter: a mark on every row (red overdue, orange in progress, green done), the next contact on top, and a step's photo or video kept with it.",
+      "New custom elements get all of this at birth; an existing one takes it with its template update."
     ],
     "ru": [
-      "Новый элемент открывается своим первым экраном: «hello, agentic world» и одна кнопка — к Claude, к боту или в Telegram.",
-      "Глубокая память снова отвечает каждому кастомному элементу: его собственный ключ теперь идёт с запросом.",
-      "Корневой сайт рождается из того же стандартного шаблона, что и все остальные элементы.",
-      "Агент за стеной поднимается с включённым Chrome: разовое знакомство больше его не останавливает, а сбой входа показывает, что ответила оболочка."
+      "Проекты в Mini App: четыре порядка на каждом экране — «Актуальные» (по умолчанию), «Последние», «Популярные» и «Рядом»; пустые направления ждут под «Все направления».",
+      "У каждого шага дела есть место: из ваших слов или ваша ближайшая по времени точка. «На карте» открывает Google Карты или присылает место в чат.",
+      "«Рядом» считает от первого или от последнего события дела; с включённым «Записывать, где я был, при каждом открытии» Mini App хранит вашу точку при каждом открытии.",
+      "Живое дело: метка на каждой строке (красная — просрочено, оранжевая — в работе, зелёная — готово), следующий контакт сверху, фото или видео шага рядом с ним.",
+      "Новые кастомные элементы получают всё это при рождении, существующие — обновлением своего шаблона."
     ]
   }
 }
