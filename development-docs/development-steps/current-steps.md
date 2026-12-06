@@ -23,7 +23,17 @@ architect.fractera.ai (guest, no update strip) — I never sign in for him; card
 element's bot, «поставь обновление Fractera» to the server's main bot, «привет» again; fractera.ai, then aifa.dev. On his answer:
 `curl -s https://architect.<zone>/api/health` → release 1.3.25, then the walled bots' before/after in the proofs. He tests 916/917 live
 («может быть … ещё конфликты вернуться»): an element there takes v0.3.267 by its «Обновить»; his test element was htw6m on aifa.dev.
-**Next action.** (1) **918, the second part** — `new-steps/918-reminders-by-place-that-never-expire.md`, section «The answer sent … and
+**12:31 Canary, Roma on card 7e76764f (verbatim):** «А что ты уже собрал? Уже все на гит? То есть все скриншоты которые ты мне
+нарисовал они уже реализованы верно? Они уже будут работать я прямо сейчас могу делать это на сервере? Потому что если ты ошибаешься я
+потеряю час времени это очень много для меня сегодня». My answer (Telegram 4086, card again): GitHub all there; the stand proved the
+card, its buttons, marks, tabs; NOT proven — a step's video, «Рядом» on a phone, any live element on v0.3.267, the phone update path
+(1.3.23 went by panel buttons); server update fine now, the live 916/917 test waits — **I PROMISED to prove the video and «Рядом»
+myself first and send screenshots**: on dqtfc «Рома 2» (the template's test bench) — `npm run template -- offer custom dqtfc`, deploy,
+eyes; then the screenshots to him.
+dqtfc offered v0.3.260 → v0.3.267 at 12:42 Canary (286 paths, its agent merges; after its report: `npm run template -- taken custom
+dqtfc v0.3.267`, then deploy + eyes). **918-1 card 3a358456** (12:44): the scratch bot @fr_geo_probe_fbe267_bot by the factory link;
+`node logs/918-1-geo-probe.mjs take | read | report | kill` (outside git; no process runs — Telegram keeps the points 24 h).
+**Next action.** (0) the promise above. (1) **918, the second part** — `new-steps/918-reminders-by-place-that-never-expire.md`, section «The answer sent … and
 the plan»: 7 substeps; card **5f4e038b** (stages 1 + 2 as one step) still open — his «Хорошо» (4077) + «план детальный» (4078) read as a
 go for the plan; the native element «Места» (substep 6) is built only after his explicit yes on that card. Substep 1 FIRST: measure
 Telegram live location to a scratch bot (factory, one press of his) while he walks 15 min — a card, his hands. (2) The servers (above).
