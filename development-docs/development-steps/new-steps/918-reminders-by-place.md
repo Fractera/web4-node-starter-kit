@@ -23,3 +23,10 @@
   Mini App (point on open, the «open» mode of 917).
 - The law «behaviour nobody ordered — timers, polling — only by the architect's word»: Roma's word here IS the order, but the price
   (battery, privacy, a resident process) must be said; OS geofences beat 15-minute timers.
+
+## Resent (Roma, Telegram 4068–4069, 2026-12-06 11:10 UTC) — «хочу понять что ты его зафиксировал … и оно не конфликтует с текущей разработкой»
+The same words as 4047, kept above. No conflict with 916/917 — they are its foundation, and the plan links to them: a reminder by place
+is a matter's NEXT CONTACT BY PLACE instead of by time — the card «Следующий контакт» of 917-8 gets a third face («когда будешь рядом с
+Лувром» in place of a date), its «Другое время» / «Не напоминать» keep their meaning; the place is 917's (a step's place from the
+person's words or the track, `tg_places`); the Louvre is a planned step left undone with its place, the restaurant a decided step
+«никогда не заказывать здесь» with its place. Still the crux: the background point (the Mini App gives a point only while open).
