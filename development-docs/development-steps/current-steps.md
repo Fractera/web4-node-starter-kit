@@ -7,110 +7,48 @@ long or irreversible operation (before it), a changed next action. A section tha
 history of this file is git (`git log -p -- development-docs/development-steps/current-steps.md`; the last long version before this trim
 is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-development-steps`.
 
-**Active:** step **910** — 910-1 … 910-7, 910-10, 910-11 DONE; **910-8 IN WORK** (2026-12-05, Canary):
-- **The proof DONE** (00:30–01:40): 12 requests × core/new/old on Sonnet (`logs/910-8-probe.mjs`, `910-8-run.sh`, `910-8-table.mjs`,
-  results `logs/910-8-live/`; $5.66 in all; 7 runs cut by the 5-hour limit at ~01:00 and rerun after Roma's /login to a second account).
-  New = me on all 12 (skills on 8 rows vs my 6, 1046 vs 1240 characters); old worse on 6 (mail, reminder, key wrong, skill, chatgpt,
-  price). Defect fixed: «Build process 🛠» in English on a say-back → the label in the person's language, none on a say-back (src +
-  workshops custom f793a36, native b3b3228, root 6125385; core 0d3ded9b; rerun: plain Russian). Findings for Roma, not fixed: I tried to
-  curl-scrape a search engine (my own law forbids it); neither of us filed «ищу отель» as a matter; the element's say-back has jargon.
-- **The release READY:** templates dry green (custom v0.3.264, native v0.1.99, root prebuild RC=0), core prebuild RC=0 on 1f2c230c,
-  RELEASE.json 1.3.20 (1f2c230c), the rollout's `--remove` (9a1d3cea, proof `logs/910-8-remove.test.sh`: the natives kept
-  messenger-skills and their skill guard went red — measured on the native template's v0.1.98), the script `logs/910-release-1320.sh`
-  (`--check` stops only on «build the core first»). Root moves to v3.0.74 after it by `services:install -- --only root`.
-- **BUILT and RELEASED (08:05–08:20):** the core build good (health 436b972c); `===RELEASE_DONE===` Fractera 1.3.20, Fractera main =
-  the fork's main = b7cca2e6; templates custom v0.3.264, native v0.1.99, root v3.0.74; natives auth v2.4.53, data v2.2.41, storage
-  v1.1.61, embeddings v0.1.40, cache v0.1.54, stripe v1.3.53, market v0.1.11 (product-quiz and use-element-tree's tree-manifest.json left
-  out of the rollout: auth's own edits conflict — its agent merges). Left with their own work: memory (the generator's files lie
-  uncommitted there — its agent commits), vectors, config, graph, root (v3.0.69 + 5 own commits → «Обновить», its agent merges v3.0.74),
-  the 4 born customs (offer, with the price). `prove:build-wall` RC=0 on b7cca2e6.
-- **WAITS:** Roma's server update — card 694a9f4d (fractera.ai first, a walled bot's «привет» before and after, then aifa.dev).
-- **1.3.21 RELEASED** (68874587, built here 08:45) — fractera.ai's guard and invites fixes. **1.3.22 RELEASED** (cca5f565, scripts only,
-  no build): my 1.3.21 test case failed on every non-owner node (Roma 3801/3803 «Совесть не мучает?») — each case now sets its mode.
-- **1.3.23 READY, waits the build yes (card 749eeefc):** the core's `.env.local` went 0644 through `lib/env-file.ts` (tmp+rename under
-  umask 022) — readable to walled elements (fractera.ai file 2, Telegram 3802); fixed by `lib/env-file-write.cjs` (a7a20cc3, test with a
-  negative control, wired in prebuild 5cb7f368); RELEASE.json 1.3.23, `logs/910-release-1323.sh`, prebuild RC=0.
-- **OPEN from fractera.ai (3801/3802):** embeddings 401 → vectors 503 after every rollback (904-7 not enough, on 1.3.19); a born native's
-  subscription from the phone; a bought third-party starter's agent beside its token; a home computer has no wall (warn before a
-  third-party starter); qdrbl's admin role; the instruction line «a native born or bought on a node is kind user» (his word).
-- **Servers:** fractera.ai and aifa.dev to 1.3.22 now (card 694a9f4d), then 1.3.23 after its build.
-- **THE BATCH 1.3.23 (Roma 3808 «один заход»; his scheme 3813 verbatim: «в Telegram приложении ты должен рисовать такую же точно форму
-  какая существует у нас веб браузере … я в Telegram копирую код и ухожу из Telegram в браузер … возвращаюсь с ключом … вставляю в
-  Telegram»; 3812 «Я тебя не просил никакого решения с браузером!!!»; 3824 «Форма прекрасная»). Committed, proven:
-  - the form (8e85871e): claude-signin.cjs — the link to copy, no web_app_open_link, auto start (the same live link), remembered 10 min
-    (localStorage 'fr-claude-signin' — a literal: the Pult's start reads it first), a card with check claude:<id> draws it (page-window
-    askWin); `npm run claude-signin -- <id>`; act-with-the-person line. Proofs: eyes logs/eyes/910-8-form-ru.png, logs/910-8-form-reload.mjs.
-  - the key leak (a7a20cc3, 5cb7f368): lib/env-file-write.cjs; the embeddings mend at a return (lib/deploy/embed-mend.mjs, node-update);
-    no admin role for natives (element-admin-role.cjs + services-install isNative); the payer window's no-wall line (market-purchase).
-  - DROPPED (not his scheme): the chat-code road, the login-screen hand-over. RELEASE.json still says 1.3.23 notes of the leak — add the
-    form, the mend, the role, the warning before the build.
-- **GREEN (20:52):** full prebuild RC=0 on 42a86136 (after two fixes: the stop-line test's pinned words d5433baf, claude-signin's 639
-  mark 42a86136); `prove:build-wall` RC=0 on 42a86136; RELEASE.json 1.3.23 (ba658fdd).
-- **fractera.ai's review (3835, forwarded 21:09) — A-F DONE:** B c8a019ff (closeCoreEnvs at the update's start, a birth's end, an install;
-  services-install + domain doors through writeEnvAtomic; check:env-writers + --spoil in prebuild); C 02a659f8 (freshAfterRecord: every
-  fractera-svc-* started after the record → delete + start; ensureOnline the same); D-F 6d893a69 (retiredAdminRoles; the bench
-  --ask-claude = card 6056cbf7 → the window is the form, logs/eyes/910-8-card-6056cbf7.png; tsconfig exclude logs). A — answered: the
-  only tmp+rename env writer is lib/env-file.ts; the native-birth caller not proven in code; B closes it from every side. This Mac's
-  .env.local was 0644 too (no wall here). Proof on an installed NON-OWNER copy (logs/launch.json started, no owner key): every changed
-  test green, check:env-writers + spoil, check:skill-classes. Full prebuild RC=0 (HEAD after 6d893a69); custom v0.3.265 dry OK;
-  `logs/910-release-1323.sh` (custom v0.3.265 + pin + core; natives nothing new; root not released) — `--check` stops only on «build
-  the core first». Roma 3837 «Вперед» (to «делаю все шесть») — NOT the build's yes: the card asks it.
-- **RELEASED 1.3.23 (21:31):** built 62f5f1ef (health = HEAD); `===RELEASE_DONE===` Fractera main = the fork's main = ba550fe2, custom v0.3.265
-  pinned. WAITS: Roma updates fractera.ai then aifa.dev (card 694a9f4d, same buttons); fractera.ai's own checks after: invite --list
-  without l31ak, test -r → 1, vectors 200, card 6056cbf7's window. Then: offer v0.3.265 to the 4 born customs (price first); 910-8 summary.
-- **THE BUILD (21:22):** Roma «go» in card b863b53c (21:20) — the build, the release and the instruction line (CLAUDE.md §3, committed,
-  sealed). The build starts detached; after it: serve:status, health = HEAD, `bash logs/910-release-1323.sh --check`, then the run.
-  Was: Then: build detached → `--check` → run → RELEASE_DONE
-  → servers once (fractera.ai first: its checks — invite --list without l31ak, test -r → 1, vectors 200, card 6056cbf7's window).
+**Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
+from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-**910-12 DONE IN CODE (21:10, Roma 3829 «Обновляй инструкцию и навык … Узла? И кастомного элемента?», «Про элемент руут сейчас вообще
-забудь … его место навсегда займёт стандартный кастомный шаблон»; 3832 «я тебе не дал ещё право на выпуск … Прямо сейчас ты решаешь проблему
-с расширением проактивности и только!»):** the bridge (answer → ONE offer «хочешь, возьму это в дело…» → yes a matter / «спасибо» an
-interest) and the real-world steps in the one source `proactivity` (@K node, @C custom; natives have no §3), one sentence in the element
-law (src), one bullet in my CLAUDE.md §4 (sealed 0edfce3d). Commits LOCAL: core d0740c4e, custom e8986e3, root e4e25be (root only to keep
-the strict guard green — no root release, his word). Proof: probes `logs/910-8-live/{core,new}-{wardrobe,fact}.json` — both end the
-wardrobe with the offer, neither offers on «сколько весит кубометр ДСП» (control); the 910-8 hotel row before had no offer. 1.3.23's
-script must add the custom template patch v0.3.265 + its pin (natives: nothing new). NO release, NO push until Roma forwards fractera.ai.
-**910-9** (root lags custom) — his choice after the release.
-**914 DONE**, **912 DONE**. **913** queued (material the person sends → our own skill, shared to all four — Roma 3738, 3740, 3741).
-Workshops LOCAL until 910-8 — heads: custom `6afc91c`, native `1ed60c5`, root `c10dc4d`. Waiting a release: 907, 908, 911 and the core
-parts of 910, 912 and 914 (910-7: the panel's `build/product-design`).
+## Letter to my next session (2026-12-06 ~10:45 Canary — written at 59 % of the window, after `session -- clear --continue`)
 
-## Letter to my next session (2026-12-06 ~00:50 Canary — written at 55 % of the window)
+**Where I stand.** Fractera **1.3.24 RELEASED** (built 50f05386 here; Fractera main = the fork's main = 50f05386; custom v0.3.266 pinned,
+root's line with it). Servers NOT updated yet: card **d3c847c8** waits Roma (fractera.ai first: a walled bot's «привет» before and after,
+«Проверить снова», «Обновить сборку ядра», then aifa.dev).
+Steps **916 «живое дело»** and **917 «Места + четыре вкладки»** are CODED in the custom workshop and the core, NOT released. Roma's word
+covers releasing them together as ONE template release (his «Превосходно! В работу» 4043 to my card «916 выпускаю вместе … Подтверждаешь?»;
+memory improve-means-release-and-push: an ordered improvement includes the template release and push).
+- Core commits (local, not pushed): 2f37b7bf (916 tool 1.1.0 + skill), 73224158 (917 tool 1.2.0: step.place + placeAction; skill «every step
+  has a place»), plus current-steps/intake commits. RELEASE.json still says 1.3.24 — the core changes are the tool's source and skill src
+  (no core build needed: the core's pages do not use thread-timeline) → a core release 1.3.25 WITHOUT a build, after the template.
+- Workshop custom: 165487a (916) + 917 UNCOMMITTED at the moment of this letter (commit it first if the last prebuild was green — see
+  «Next action»): lib/projects/places.mjs (+test, in prebuild and test:projects: tg_places track, tg_event_places, tg_settings mode
+  press|open, nearest point in time ±3 h, placeOfMatter first|last, distanceM, sendPlace/placeMessage in telegram.mjs), sort-order.ts
+  (4 orders: actual default, last, popular, near — one rule for server and islands), threads.ts placesStats/statsOf/distancesOf/near,
+  doors: level (?near=lat,lon&from=first|last, stats), NEW tg/api/place (point, mark, mode, send — in check-routes ALLOWED and the
+  A2A card's private doors), tg-location.client.ts (raw web events web_app_check_location/web_app_request_location — fields read from
+  telegram-web-app.js; browser geolocation outside Telegram), tg-bridge dispatches `tg-event` and keeps a point at opening in mode open,
+  sorts.client.tsx (TgSortTabs icons, the active labelled; TgOrderedRows draws hairlines by order), near.client.tsx (useNear, TgNearLine,
+  TgNearDialog: RadioGroup first/last + Switch «где я был»), step-place.client.tsx (map menu: Google Maps via web_app_open_link,
+  «Прислать место в чат» → sendVenue/sendLocation through the element's own bot to the ticket's Telegram id; «Отметить место здесь»),
+  index/screens/level use the 4 tabs, «Все направления» chips on the home, components/ui/radio-group.tsx (shadcn add — it wrote
+  `import { cn } from "cn"` and the dep `cn`: fixed to @/lib/utils, `npm uninstall cn`), projects.mjs --place/--media now in FLAGS
+  (916 bug: a --media path leaked into the step text), `projects -- places [mode press|open]`, brief/pull print 📍 per step.
+- Stand: `next dev -p 25601` in the workshop may still run (stop: pkill -f "next dev -p 25601"); test data in the workshop's data/ (ignored).
+  Eyes: logs/eyes/917-{home917,group917,item917,item-popular,file-place}.png, 916-*.png, mocks 917-tabs-mock.png, 917-nearby-mock.png.
 
-**Where I stand.** Step 915 (root is born from the custom template, Roma 3849; his «заканчивай» 3933 = yes to the plan) is CODED and
-committed in the core, NOT pushed, NOT built. Roma 3946: «Сборку не запускай» — no core build without his explicit yes.
-- Core commits (main, local): d670c886 (915-1..3: lib/web4-items/birth-clone.mjs one birth for create + installer; services-install
-  bears root when `birth: "item-template"` and no folder, a live root only gets `born` from its folder — first commit «born from …»,
-  else origin repo + describe tag, migrated:'915'; registry root = custom repo/pin + birth + app project; guard check:microservices
-  birth-pin; `template -- pin custom` moves root's line in the same commit; `offer custom root` accepts born.from fractera-root-starter
-  (RETIRED_INTO_CUSTOM, base fetched to refs/retired/…); root removed from build.mjs TEMPLATES and check-skill-classes WORKSHOPS;
-  scripts/root-birth.test.mjs 14/14 in prebuild), b42a2079 + 53ed3a77 + 295d559d (aifa.dev: screen and sign-in status read without
-  spaces, a status miss logs the shell's tail, Chrome's one-time intro marked seen with Chrome on — inferred from aifa's two wakes,
-  NOT proven on CLI 2.1.323), current-steps commits.
-- Custom template workshop data/workshop/fractera-custom-item-starter, main ahead of origin by 11 local commits (d1f8687 … b7baeac),
-  NOT released: 915-7 first screen «hello, agentic world» (widget-static-hello-agentic: Nunito dep, rings, checklist, CTA island with
-  three states via /api/agent-kit doors, Roma's genie picture genie.webp mirrored q90 untouched pixels, still, from 1280 px, bottom on
-  the hint line; stage night #020834 + class dark; lead variant 2 «Возьмите телефон, откройте Telegram и говорите с агентом так, будто
-  вам подвластны все технологии мира», point 1 «Пишите текстом или просто говорите голосом»); drawer without Terminal; owner strip text
-  «Создайте на этой странице личный сайт или приложение для бизнеса» (no «Дизайн и бриф»); memory.mjs sends X-Element-Key
-  (memory-key.test with negative control) — fixes 401 no-access for EVERY custom element.
-- aifa.dev's main agent said «согласен» (Roma 3968) to all fixes; its own after-release plan: update node, offer template to htw6m and
-  r5o5m, check recall OK, report whether a new element's channel rises without the Chrome dialog.
-
-**1.3.24 RELEASED (00:05 Canary 6 Dec):** built 50f05386 (health = HEAD); `===RELEASE_DONE===` Fractera main = the fork's main = 50f05386,
-custom v0.3.266 pinned (root's line with it). Servers NOT asked yet.
-**Step 916 «a living matter» — CODED AND COMMITTED, waits Roma's release word.** Core 2f37b7bf (thread-timeline tool 1.1.0: next-contact
-card, red when unanswered + «when I ask again», step media via mediaSrc; skill proactivity @C + element law line). Workshop custom 165487a
-(marks.mjs + test: overdue = newest event a `reminder` (asked, unanswered) or a once-minute passed — the clock re-arms checks (914), so a
-passed minute alone rarely stays; placesMarks, door marks, pills A, tool taken from the core by lib/parts/take.mjs --update, --media →
-tg_event_media, artifact door serves step video with Range). Template prebuild RC=0, core guards green. Eyes logs/eyes/916-*.png
-(late card with «Спрошу снова»). NOT proven: video through a real storage (no storage on the stand; the data element's Range support
-unknown) — prove on a live element after release. Next: release custom v0.3.267 + pin (no core build), offer to a born custom here, add a
-matter with a real video, eyes in Telegram width; core release 1.3.25 later (no build: the tool's source and the skill src).
-**917 «Места» PROPOSED** (Roma 4026-4027; intake new-steps/917-places-where-every-event-happened.md, commit 9f712231): one
-native track «when → where», events placed by time; card 0d59d98c asks the mode. Cards waiting: a3f7b29c (release 916), d3c847c8.
-Servers: card d3c847c8 (Roma updates fractera.ai then aifa.dev to 1.3.24 — his «Ок» 3456353c).
+**Next action.** (1) Read the last prebuild: `tail -2 /private/tmp/claude-501/s/483305258283/917-prebuild.log` (RC line); green → commit
+the workshop with explicit paths (zsh: use `git status --porcelain -z | … | xargs -0 git add --`); red → fix, rerun. (2) Show Roma the live
+screens (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
+(item level: the drawer 0 m, the paint 3062 m from=first) but not on a phone; the video through a real storage not proven. (3) Release:
+`npm run template -- release custom v0.3.267` (whole prebuild) → `pin custom v0.3.267` → core prebuild → a release script like
+logs/915-release-1324.sh for 1.3.25 WITHOUT a build (RELEASE.json 1.3.25 notes: the four orders, places and «Рядом», the next contact
+card, marks, video in a step) — check its build guard: the core's app/lib did not change (only _tools, lib/instructions, lib/parts) —
+if the guard compares `lib`, decide with Roma (ask «Ухожу на сборку?» only if a build is truly needed). (4) Offer v0.3.267 to a born
+custom here (price first) and prove the video and «Рядом» live on a phone with Roma. (5) Answer 918 (intake new-steps/918-reminders-
+by-place.md): value, competitors, can we build now, what to watch — the source of a background point is the crux (Mini App only while
+open; the plugin drops live location; options: a native «Места» with its OWN bot reading live location edits, or OS geofences in a phone
+companion; the 15-min timer costs battery and is behaviour only by his word — his word given, price said).
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
@@ -120,6 +58,11 @@ screen on the left, none on tablets/phones.
 **Clues:** the workshop slip — `git checkout <tag> --` with no path detaches HEAD (use git show tag:path); zsh does not split
 `set -- $s` (use ${p%%:*}); eyes waits for networkidle — an unread fetch body keeps it busy; the 1 Dec memory-agent fix for the same
 401 lives only in this node's memory folder (never released).
+**Clues of 6 Dec:** a taken tool copy is never edited — change the core's `_tools/<id>`, raise its version, `npm run build:tools-map` then
+`build:parts-map` in the core, then `planTake/doTake` from `lib/parts/take.mjs` with update into the workshop (done for 1.1.0 and 1.2.0);
+a new Mini App door needs a line in the workshop's scripts/check-routes.mjs ALLOWED and in OWN-SERVICE-PROPS/A2A-CARD.json private doors;
+the dev stand caches the server shell — restart it to see dictionary changes; the clock re-arms a passed check (914), so «overdue» =
+the newest event is a `reminder` (asked, unanswered).
 **LESSONS of 5 Dec (keep):** Roma 3808 — a found defect rides in the same batch and build, never «a separate step»; 3812/3813 — build
 HIS scheme, never my shortcut; 3832 — no release without his explicit word, even when ready; a server agent's review is a gift: answer
 each point by letter; «Кошмар» (3895) — a drawn clipart figure is below his bar: say the honest score before he sees it.
