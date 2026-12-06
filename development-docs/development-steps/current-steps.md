@@ -15,7 +15,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Where I stand.** Fractera 1.3.25 is the release on GitHub (da41856b; custom v0.3.267). Since then an UNRELEASED batch: the core's commits
 on `workbench` (92cc8319 account change, e1b0b9cc cards' form, 9d3b3bca voice-control 1.1.3 + the state commits), the template's on the
 workshop's LOCAL main, not pushed (c74a3f7 «Рядом» second press, 9b2d948 brief media mark, 86c6842 account change, d91a296 cards' form,
-bf8c5a1 voice-control 1.1.3 taken, 2ed0fe8 915-8 typewriter, a10df94 drawer without «4»). Release = both + 918 + 915-8 with Roma's word.
+bf8c5a1 voice-control 1.1.3 taken, 2ed0fe8 915-8 typewriter, a10df94 drawer without «4», **b4a875f 918-1** place reminders (table,
+near.mjs, `projects near|near-list|near-off`, tests 8/8), **46984a9 915-8b** the agent's typewriter). Release = both + 918 + 915-8 with Roma's word.
 Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 and 8 done; 5 done = the second-press fix).
 **Proven today on dqtfc «Рома 2»** (template v0.3.267 taken by its agent, 34911c3, deployed): a step's video plays, «Отметить место»,
 «Рядом» 370 m / 1 053 km, «Не напоминать» — screenshots sent (Telegram 4091). Its test matter mxbs28m437d46eec is quiet.
@@ -28,12 +29,15 @@ Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 a
 - 4103 «Geo»: a section like Cron, «провалимся внутрь … малый средний большой и огромный радиус»; the mock (Telegram 4106–4110,
   logs/eyes/918-geo-mock-*.png, `logs/918-geo-mock.mjs`) → **4113: «Я полностью поддерживаю»** (card 2295b7ad closed); same message:
   the drawer's «4» removed (done); a cached total of projects only if it costs nothing (not done — said why).
-- 4112: the first screen's lead (915-8, done: phone larger Nunito; wide typewriter, 27 phrases) → sent 4115–4118; **card d697dc19 waits**.
+- 4112: the first screen's lead (915-8) → 4123 (13:01 UTC): «шрифт … похожий на код … пишет не человек а именно компьютер или агент …
+  текст изначально появился бледно серый почти не читаемый … набор текста просто позволяет эти буквам проявиться на том же самом месте …
+  на мобильной версии четыре строки это хорошо но принцип тот же самый. Увеличить … на 30% размер шрифта в описании на широком экране»;
+  4124: «горизонтальную палочку нижней подчёркивания … больше на 20% чем шрифт текста» → 915-8b done (46984a9), videos sent 4126–4128,
+  **card d697dc19 re-asked (again) — waits**. Proof script: `logs/915-8-typewriter-proof.mjs <url> <w> <h> <s> <out>`.
 **Next action — the 918 build, in the workshop (stand `next dev -p 25601` running; stop: pkill -f "next dev -p 25601"):**
-(1) 918-1: `tg_place_reminders` in THREAD_TABLES (lib/projects/threads.mjs) + lib/projects/near.mjs (pure: radius classes 150 · 1000 ·
-5000 · 10000, `dueReminders(list, point, now)` — armed, within radius, a new visit = 12 h since `inside_at`) + `npm run projects -- near
-<file> "<words>" --place "<name>" [--radius] [--step <id> | --point lat,lon] [--kind note|plan]`, `near-list`, `near-off`; quietFile
-switches them off; unit test with negative controls into `test:projects`.
+(1) 918-1 DONE b4a875f: note (outlives done/cancelled) · plan = the matter's next contact by place (placeNext in next.mjs drops the
+unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --at/--clear/done/cancelled end it; quiet ends all);
+`checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
 (2) 918-2: the check in `tg/api/place` POST (every point) + a silent point at the opening only while an armed reminder exists; the
 element's bot sends the words with the file's button (lib/projects/telegram.mjs sendWithButtons); a `reminder` event in the file.
 (3) The Geo screen exactly as the mock: a `geo` slug in tg/_data/menu.json (after Cron), its home row (pink tile `--tg-tile-pink`,
