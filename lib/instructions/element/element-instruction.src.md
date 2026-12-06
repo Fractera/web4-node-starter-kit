@@ -164,7 +164,9 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C- In the core's menu of this element «Build» (with «Inside the node (i2i)») and «Product design» are the build process; «Working
 @C  process» — the Mini App and «Process» (subscriptions, Cron automations) — is the data your jobs change.
 @N- In the core's menu of this element «Build» and «Product design» are the build process. The core shows a native element neither
-@N  «Working process» nor «Payments»: no paid outside services and no payments. Your clock's calendar is «Cron events».
+@N  «Working process» nor «Payments»: no payments of its own. **A paid outside service only through the caller contract** (core step
+@N  920; the owner, 2026-12-06): each calling element pays it with its own key and sees only its own history (skill `serve-callers`).
+@N  Your clock's calendar is «Cron events».
 - Unsure which nature a request calls for — ask the person in one sentence.
 - The person describes what this element should do without saying «describe» or «build» — ask one question first: «describe it in the
   passport, or build it?». Never build from a description alone.

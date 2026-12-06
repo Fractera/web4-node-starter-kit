@@ -77,7 +77,7 @@ element lives without the core». Advice in the window: a separate key for every
    its own key, its own subscription, its own history. Where: the payer's window (core, `STARTER_RULES` in market-purchase.mjs), the
    store's card (standard v1.6, the store's agent), the client «Маркетплейс» (its agent, my task, rides 920-10). Proof: market-purchase test
    — the block in ru and en, a long cart keeps it under the 400 cut; eyes on the window in 920-10.
-9. **Laws** — one line in the core's instruction (section 3) and in the native template's sealed instruction, drafted here, written only
+9. **[DONE — core (CLAUDE.md §3, seal d40488caddb0), native 5176817, completed-steps/920-9.md; Roma 4213 by voice] Laws** — one line in the core's instruction (section 3) and in the native template's sealed instruction, drafted here, written only
    on Roma's word (memory «cheap law edits»: template guards first, a behaviour harness, a clean window).
    **Found in 920-1:** the native instruction's section 4 says «The core shows a native element neither «Working process» nor «Payments»:
    no paid outside services and no payments» — false for a paying native (Exa); its line becomes «a paid outside service only through
