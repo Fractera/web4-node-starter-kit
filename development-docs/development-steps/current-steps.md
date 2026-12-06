@@ -21,6 +21,7 @@ CLOSED** (a0ba60eb: 916-main, 917-main, plans deleted).
 **Waiting for Roma (cards, only he closes them):** 1176db20 servers update to 1.3.26 (fractera.ai, then aifa.dev, by the main bot «поставь
 обновление Fractera»; check the version yourself after his answer); 1ed8f74c the build yes (answered in chat «Запускай сборку» 4139);
 d697dc19 the first screen (he wrote «Да это идеально» 4129 in chat); 7e76764f the old 1.3.25 servers card.
+**17:25 Roma started both servers' update to 1.3.26 (4162)** — check both versions when he says done. **4169** «как с точки зрения правильной поисковой оптимизации надо показать эти тексты … Я бы добавил это всё»: measured — lead and points are static HTML, the 27 phrases are client-only (aria-hidden), the face page is noindex (`awaitingDesign`); my pick (card d9ccd53d --answer): keep the face noindex (duplicates on every node), the texts as visible HTML on fractera.ai's own landing — a task for that element's agent.
 **Roma's words this session (verbatim):** 4123 «шрифт … похожий на код … текст изначально появился бледно серый почти не читаемый … набор
 текста просто позволяет эти буквам проявиться на том же самом месте … Увеличить … на 30% размер шрифта в описании на широком экране»;
 4124 «горизонтальную палочку нижней подчёркивания … больше на 20% чем шрифт текста»; 4129 «Да это идеально»; 4132 «Нет всё-таки
