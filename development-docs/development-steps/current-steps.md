@@ -100,19 +100,16 @@ committed in the core, NOT pushed, NOT built. Roma 3946: «Сборку не з�
 
 **1.3.24 RELEASED (00:05 Canary 6 Dec):** built 50f05386 (health = HEAD); `===RELEASE_DONE===` Fractera main = the fork's main = 50f05386,
 custom v0.3.266 pinned (root's line with it). Servers NOT asked yet.
-**Step 916 «a living matter» — PROPOSED, waits Roma's yes (card e721d7c5).** His live test on aifa.dev (Telegram 3983-3994, 3997): the
-drawer matter got ONE card (his last two lines glued, «Вы сказали»), no video, no summary, the planned check at 10:00 is on the calendar
-but the timeline draws only events. His scheme: (1) circles left of every Projects row at every depth — red overdue · orange active ·
-green done · grey 0 when empty, summed up the tree, counted by code from the calendar; (2) the top of an open file is ALWAYS the next
-contact (big date+time, distinct look, drawn by code from `next_entry`, never by the agent); (3) a first card «С чего началось» with the
-person's video playable in it; (4) the second card «Что решили» — the whole summary (skill proactivity @C: on yes write intake, decision,
-plan). Mockups (not code): scratchpad mock/circles.png, mock/file.png, sent 3998-4000. Template code (custom v0.3.267) + element build.
-Where: tg/_widgets/dynamic/widget-dynamic-tg-projects (rows.ts groupRow aside, numbers), _libs/threads.ts (soonest, next_entry),
-_tools/thread-timeline (TimelineStep soon), scripts/projects.mjs (add --text only). His question open: core 1.3.24 to servers now or with this.
-Roma 4004: the timeline mock — «нравится»; the left circles shift the title — NO. Variants without the shift (mock/variants.png, 4005):
-A right pills · B a badge on the icon's corner (red if overdue, else orange) + the hint line in words · C quiet Vercel dots right; my pick
-B; waits his choice. Skills: catalog none; open skills.sh vercel-labs web-design-guidelines (947K installs, a review checklist — ideas
-only: tabular-nums, min-w-0 truncate, numerals).
+**Step 916 «a living matter» — IN WORK (Roma 4007 «А», 4008 «В работу»; plan new-steps/916-a-living-matter.md).** Coded in the custom
+workshop, UNCOMMITTED: lib/projects/marks.mjs (+test, in prebuild), threads.ts placesMarks/marks on level rows/lateOf/step media, door
+level ?at=projects|section|group → marks, artifact door serves step media (video by Range), marks.client.tsx (pills A on the right),
+_tools/thread-timeline: timeline-next.tsx (top card, red when late), mediaSrc, step.media; projects.mjs --media on add/event
+(tg_event_media table); skill proactivity @C (core src) + element law line 81 (element-instruction.src.md, rendered into the workshop).
+Stand: `next dev -p 25601` in the workshop (stop it after), test files there (data/ ignored). Eyes: logs/eyes/916-{life,home,late,drawer}.png
+sent 4017-4021. NOT proven: a video through the storage (no storage on the stand) — prove on a live element after the release (Range
+of the data element unknown). Finding: `next … --at` today 01:57 at 01:55 wrote 2026-12-07 01:57 — check why. Next: template prebuild →
+commit workshop + core src → Roma's yes → release v0.3.267 + pin → offer to elements, prove video live.
+Servers: card d3c847c8 (Roma updates fractera.ai then aifa.dev to 1.3.24 — his «Ок» 3456353c).
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
