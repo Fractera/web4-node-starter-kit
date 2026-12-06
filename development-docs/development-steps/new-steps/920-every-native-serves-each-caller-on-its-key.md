@@ -70,7 +70,7 @@ element lives without the core». Advice in the window: a separate key for every
    `fallback: owner-for-project`), history and keep per caller, the memory digest per caller (measure first how the memory starter
    scopes a sub-space; no scope → the digest stops mixing callers), its card, README, ledger lines; both holes closed. Proof: Exa tests
    (A/B, own app refused, the ledger line); live on this node — two elements search, each sees only its own, `npm run money` two lines.
-8. **One fixed block «Как стартер работает в проекте»** (Roma 4200 «маркетплейс вообще не должен претерпеть никаких изменений», then 4202
+8. **[CODE DONE — core 54eaa75d, client 36d1da5, completed-steps/920-8.md; eyes in 10] One fixed block «Как стартер работает в проекте»** (Roma 4200 «маркетплейс вообще не должен претерпеть никаких изменений», then 4202
    «если речь идёт только о справочной информации то ты сделал все правильно … мы можем это сделать фиксированным блоком по информации
    потому что абсолютно любой элемент который попадёт в Маркетплейс будет причинён таким же правилам»; my say-back 4206, his «Да» 4208).
    The same words for every starter: installed once, serves every element of the project; an outside service is paid by each element with
@@ -82,10 +82,10 @@ element lives without the core». Advice in the window: a separate key for every
    **Found in 920-1:** the native instruction's section 4 says «The core shows a native element neither «Working process» nor «Payments»:
    no paid outside services and no payments» — false for a paying native (Exa); its line becomes «a paid outside service only through
    the payer contract (skill `serve-callers`)», on Roma's word.
-10. **Releases** — native template, custom template, Exa's new version, core prebuild → the core build after Roma's explicit yes →
+10. **Releases** — native template, custom template, the client «Маркетплейс» template (36d1da5), Exa's new version (v1.6 to fractera.ai with its core update), core prebuild → the core build after Roma's explicit yes →
    RELEASE.json → the servers. One build for all of it (with 919's three fixes riding).
 
-11. **The a2a design flag** (Roma 4202: «важно в описании элементы где-то хранить предназначено для поддержания этого протокола или нет и
+11. **[CODE DONE — core 54eaa75d, native 1c91dbb, Exa fe7f3b2, client 36d1da5, completed-steps/920-11.md; eyes in 10] The a2a design flag** (Roma 4202: «важно в описании элементы где-то хранить предназначено для поддержания этого протокола или нет и
    это одно из архитектурных потребностей … конкретно элемент мы явно указываем что этот протокол не поддерживается»; «Да» 4208). Passport
    `network: { a2a: true|false, why }` — the author's declaration «built to serve outside agents (Lagrix)», beside `visibility` (where it
    is now, the architect's switch). The native template's passport carries `a2a: false` by default; the core's passport guard: malformed →
