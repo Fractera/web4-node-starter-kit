@@ -58,7 +58,7 @@ seen); native workshop 1c91dbb (template passport `network: false` + README row)
 market`; its report → summaries 920-8 and 920-11, then its template release rides 920-10.
 **The client `market` reported 19:15:** commit 36d1da5 (the Alert on «Рекомендации» and «Корзина», the a2a line per row, its tests + control,
 prebuild RC=0, no deploy); its agent closed. Summaries 920-8.md and 920-11.md written.
-**Next action, in order:** (1) 920-8, 920-11 — code done, eyes in 920-10. (2) **920-9** the laws, ON ROMA'S WORD with the
+**Next action, in order:** (1) 920-8, 920-11 — code done, eyes in 920-10. (2) **920-9** — the law text is in card 25d47071 (Roma decides; reported in Telegram 4212): the laws, ON ROMA'S WORD with the
 text shown first: one line in the core CLAUDE.md §3 (a native's paid call is paid by its caller's own key; an app of its own never on the
 owner's key) and the native instruction's §4 «no paid outside services» → «a paid outside service only through the payer contract (skill
 serve-callers)» (lib/instructions/element/element-instruction.src.md, @N line; memory cheap-law-edits). (3) **920-10** releases: native
