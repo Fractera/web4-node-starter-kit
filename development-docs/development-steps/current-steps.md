@@ -42,8 +42,12 @@ unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --a
 `checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
 (2) 918-2 DONE e8ecd2c (tests 11/11; live: due counted, nothing written without delivery — the delivered path proven only by unit
 tests until 918-6 on dqtfc). Stand data: test note mxbvfl4kbef29677 at 28.0997,-15.452 on file mxbqfng672f2a5a6 — off it at the end.
-(4) NOW: the template's `npm run prebuild` in the workshop (log: scratchpad prebuild-918.log), then the core's prebuild, then a card
-to Roma for the release word (never a build without his explicit yes). The stand was restarted 13:5x with its log in the scratchpad
+(4) NOW — waiting for Roma's yes on the build card. Done: the template prebuild RC=0 (tree clean); the core prebuild stops only at
+TOOLS_PROTOCOL (the pin is still v0.3.267: thread-timeline 1.3.1, voice-control 1.1.1 — the release's pin fixes it, the script runs the
+core prebuild after the pin); RELEASE.json 1.3.26 committed (check:release OK); `logs/918-release-1326.sh --check` passes everything
+but «the code differs from the build running here (50f05386) — build the core first». On his yes: `npm run serve:rebuild` (skill
+core-build-return), then `bash logs/918-release-1326.sh` (template v0.3.268 → pin → core prebuild → workbench, Fractera, fork), then the
+servers card (fractera.ai, aifa.dev) only after ===RELEASE_DONE===, then the live proof on dqtfc (its agent takes v0.3.268). The stand was restarted 13:5x with its log in the scratchpad
 (stand.log): a dev stand keeps an old module after a take — restart it before judging words (measured on 918-3).
 (3) 918-9 the Geo screen DONE 31cea1f (screenshots sent to Roma; stand test reminders: mxbxzpjjbefece13, mxbxzpo95adc572d,
 mxbxzpt78fe1a92d too — off them at the end). Shared parts born: tg/_components/tg-numbers.tsx, tg-pill-tabs.client.tsx,
