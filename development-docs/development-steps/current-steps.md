@@ -16,7 +16,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 on `workbench` (92cc8319 account change, e1b0b9cc cards' form, 9d3b3bca voice-control 1.1.3 + the state commits), the template's on the
 workshop's LOCAL main, not pushed (c74a3f7 «Рядом» second press, 9b2d948 brief media mark, 86c6842 account change, d91a296 cards' form,
 bf8c5a1 voice-control 1.1.3 taken, 2ed0fe8 915-8 typewriter, a10df94 drawer without «4», **b4a875f 918-1** place reminders (table,
-near.mjs, `projects near|near-list|near-off`), **46984a9 915-8b** the agent's typewriter, **e8ecd2c 918-2** the check at every point, **31cea1f 918-9** the Geo screen + home row + drawer). Release = both + 918 + 915-8 with Roma's word.
+near.mjs, `projects near|near-list|near-off`), **46984a9 915-8b** the agent's typewriter, **e8ecd2c 918-2** the check at every point, **31cea1f 918-9** the Geo screen + home row + drawer, **642fd71 918-3** the card's
+third face (tool 1.4.1 taken), **127ac85 918-4** proactivity §3). Core since 1.3.25: + **33717ba1** thread-timeline 1.4.1, **1fbff77b**
+the proactivity source. ALL 918 CODE IS DONE — left: 918-6 (prebuilds → Roma's word → release → servers → live proof on dqtfc). Release = both + 918 + 915-8 with Roma's word.
 Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 and 8 done; 5 done = the second-press fix).
 **Proven today on dqtfc «Рома 2»** (template v0.3.267 taken by its agent, 34911c3, deployed): a step's video plays, «Отметить место»,
 «Рядом» 370 m / 1 053 km, «Не напоминать» — screenshots sent (Telegram 4091). Its test matter mxbs28m437d46eec is quiet.
@@ -40,6 +42,9 @@ unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --a
 `checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
 (2) 918-2 DONE e8ecd2c (tests 11/11; live: due counted, nothing written without delivery — the delivered path proven only by unit
 tests until 918-6 on dqtfc). Stand data: test note mxbvfl4kbef29677 at 28.0997,-15.452 on file mxbqfng672f2a5a6 — off it at the end.
+(4) NOW: the template's `npm run prebuild` in the workshop (log: scratchpad prebuild-918.log), then the core's prebuild, then a card
+to Roma for the release word (never a build without his explicit yes). The stand was restarted 13:5x with its log in the scratchpad
+(stand.log): a dev stand keeps an old module after a take — restart it before judging words (measured on 918-3).
 (3) 918-9 the Geo screen DONE 31cea1f (screenshots sent to Roma; stand test reminders: mxbxzpjjbefece13, mxbxzpo95adc572d,
 mxbxzpt78fe1a92d too — off them at the end). Shared parts born: tg/_components/tg-numbers.tsx, tg-pill-tabs.client.tsx,
 tg-geo-hint.client.tsx; lib/projects/geo.mjs (pure). Proof scripts: logs/918-proof-near.mjs (--load, --no-access, place door bodies).
