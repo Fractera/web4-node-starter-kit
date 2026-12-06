@@ -34,7 +34,23 @@ noindex, texts on fractera.ai's landing) — 4172 «Хорошо вопрос н
 отвечает за это. Сам платит своими деньгами сам держит подписку. Я тебе никогда не говорил что каждый элемент ставит себе свой собственный
 нативный элемент из маркетплейса? В моем понимании маркетплейс вообще не должен претерпеть никаких изменений» → 920-8 REMOVED (my own
 addition, nothing written); answered in Telegram 4201 (one Exa per project, each element its own key — his 4172 scheme, in code 920-1..7).
-**Next action, in order:** (1) 920-8 — removed, the marketplace is not touched. (2) **920-9** the laws, ON ROMA'S WORD with the
+**Roma 4202 (18:44 UTC, verbatim):** «Подожди если речь идёт только о справочной информации то ты сделал все правильно. И речь здесь скорее
+всего идёт как ты правильно сказал именно маркетплейсе мы можем это сделать фиксированным блоком по информации потому что абсолютно любой
+элемент который попадёт в Маркетплейс будет причинён таким же правилам. И ещё я бы расширил требования на текущий момент у нас a2a ответ
+невозможен и к счастью конкретно в этом элементе он и не предполагается. Например элемент который монтирует видео может его продавать и
+тогда будут возможно некоторые элементы которые поддерживают этот протокол a2a Абду те которые не поддерживают. В обновлении MarketPlace мы
+должны явно это указывать их конкретно элемент мы явно указываем что этот протокол не поддерживается. Возможно некоторые пользователи будут
+специально выбирать элементы для того чтобы зарабатывать в сети. Но это позже понимаешь о чем говорю поэтому важно в описании элементы
+где-то хранить предназначено для поддержания этого протокола или нет и это одно из архитектурных потребностей. Скажи как ты поняла как мы
+это сделаем?» 4204: «Продолжай». **My say-back — Telegram 4206; card 5347909c («так делаем?») waits.** The shape said back: (920-8 back)
+one FIXED block «как стартер работает в проекте» (once per project, serves every element; each element pays outside services with its own
+key, own subscription, own history) on the store card, in the client «Маркетплейс», in the payer's window; (920-11 new) a passport field
+«designed for a2a: yes/no + why», set by the author, required by a native-template guard; Exa = no (exa.ai/terms 4.2(e) no resale); the
+store reads it from the starter's tag and shows «Сеть a2a: поддерживается / не поддерживается», the client too; later Lagrix takes only
+«yes». Who: me — the block text and the field in store standard v1.6, the field + guard in the native template, Exa, the payer's window;
+the client — its agent on my task; the store — fractera.ai's agent, standard forwarded by Roma. All rides 920-10's one build.
+**Next action, in order:** (1) on the card's «да» — write 920-8 and 920-11 into the plan (his words, substeps), then code; a correction —
+say back again. (2) **920-9** the laws, ON ROMA'S WORD with the
 text shown first: one line in the core CLAUDE.md §3 (a native's paid call is paid by its caller's own key; an app of its own never on the
 owner's key) and the native instruction's §4 «no paid outside services» → «a paid outside service only through the payer contract (skill
 serve-callers)» (lib/instructions/element/element-instruction.src.md, @N line; memory cheap-law-edits). (3) **920-10** releases: native
