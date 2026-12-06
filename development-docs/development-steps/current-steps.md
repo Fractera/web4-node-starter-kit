@@ -21,8 +21,7 @@ memory improve-means-release-and-push: an ordered improvement includes the templ
 - Core commits (local, not pushed): 2f37b7bf (916 tool 1.1.0 + skill), 73224158 (917 tool 1.2.0: step.place + placeAction; skill «every step
   has a place»), plus current-steps/intake commits. RELEASE.json still says 1.3.24 — the core changes are the tool's source and skill src
   (no core build needed: the core's pages do not use thread-timeline) → a core release 1.3.25 WITHOUT a build, after the template.
-- Workshop custom: 165487a (916) + 917 UNCOMMITTED at the moment of this letter (commit it first if the last prebuild was green — see
-  «Next action»): lib/projects/places.mjs (+test, in prebuild and test:projects: tg_places track, tg_event_places, tg_settings mode
+- Workshop custom: 165487a (916) + d3d4139 (917, template prebuild RC=0 at 10:44; the stand stopped): lib/projects/places.mjs (+test, in prebuild and test:projects: tg_places track, tg_event_places, tg_settings mode
   press|open, nearest point in time ±3 h, placeOfMatter first|last, distanceM, sendPlace/placeMessage in telegram.mjs), sort-order.ts
   (4 orders: actual default, last, popular, near — one rule for server and islands), threads.ts placesStats/statsOf/distancesOf/near,
   doors: level (?near=lat,lon&from=first|last, stats), NEW tg/api/place (point, mark, mode, send — in check-routes ALLOWED and the
@@ -37,9 +36,8 @@ memory improve-means-release-and-push: an ordered improvement includes the templ
 - Stand: `next dev -p 25601` in the workshop may still run (stop: pkill -f "next dev -p 25601"); test data in the workshop's data/ (ignored).
   Eyes: logs/eyes/917-{home917,group917,item917,item-popular,file-place}.png, 916-*.png, mocks 917-tabs-mock.png, 917-nearby-mock.png.
 
-**Next action.** (1) Read the last prebuild: `tail -2 /private/tmp/claude-501/s/483305258283/917-prebuild.log` (RC line); green → commit
-the workshop with explicit paths (zsh: use `git status --porcelain -z | … | xargs -0 git add --`); red → fix, rerun. (2) Show Roma the live
-screens (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
+**Next action.** (1) DONE — the workshop committed d3d4139 (zsh: `git status --porcelain -z | … | xargs -0 git add --`, drop `D ` lines).
+(2) Screens sent to Roma before the reset (4049+): the four tabs, a step with its place and «На карте». Wait his word on them; then (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
 (item level: the drawer 0 m, the paint 3062 m from=first) but not on a phone; the video through a real storage not proven. (3) Release:
 `npm run template -- release custom v0.3.267` (whole prebuild) → `pin custom v0.3.267` → core prebuild → a release script like
 logs/915-release-1324.sh for 1.3.25 WITHOUT a build (RELEASE.json 1.3.25 notes: the four orders, places and «Рядом», the next contact
