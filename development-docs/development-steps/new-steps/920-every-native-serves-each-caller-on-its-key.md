@@ -46,7 +46,7 @@ Honest limit: whoever calls the provider holds the key — the native's code see
 element lives without the core». Advice in the window: a separate key for every native.
 
 ## Substeps (each: plan → code → proof by two planes → commit)
-1. **The contract in words** — native template: README section «Callers: who calls, whose key pays, whose history», the build skill
+1. **[IN PROGRESS 2026-12-06] The contract in words** — native template: README section «Callers: who calls, whose key pays, whose history», the build skill
    `serve-callers`, the A2A card door fields above; `check:a2a-card` validates them. Proof: card samples accepted / refused (a door with
    `payer: caller` and no `secrets` → refused).
 2. **The skeleton** — native template `lib/callers/`: `paidCall(caller, { provider, endpoint, secret, run, cost })` (the key by the order
@@ -74,6 +74,9 @@ element lives without the core». Advice in the window: a separate key for every
    <провайдер>» from the card's `payer`. Proof: market-offer test; eyes on the window.
 9. **Laws** — one line in the core's instruction (section 3) and in the native template's sealed instruction, drafted here, written only
    on Roma's word (memory «cheap law edits»: template guards first, a behaviour harness, a clean window).
+   **Found in 920-1:** the native instruction's section 4 says «The core shows a native element neither «Working process» nor «Payments»:
+   no paid outside services and no payments» — false for a paying native (Exa); its line becomes «a paid outside service only through
+   the payer contract (skill `serve-callers`)», on Roma's word.
 10. **Releases** — native template, custom template, Exa's new version, core prebuild → the core build after Roma's explicit yes →
    RELEASE.json → the servers. One build for all of it (with 919's three fixes riding).
 

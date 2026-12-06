@@ -36,9 +36,9 @@ Declared in `capabilities.extensions[]` as `{ uri, description, required: false,
 | Key | Meaning |
 |---|---|
 | `visibility` | `node` (neighbours only) or `network` (may be announced to other nodes) |
-| `doors` | concrete doors per skill: `{ skill, protocol: http|mcp, method, path, key, input, output, errors, callers }` — input/output are JSON examples |
+| `doors` | concrete doors per skill: `{ skill, protocol: http|mcp, method, path, key, input, output, errors, callers, spends? }` — input/output are JSON examples; `spends` — the env NAMES of the integrations a paying door spends (920-1) |
 | `consumes` | what the element needs from neighbours: `{ skill, from, why }` — «what I need for this» |
-| `process` | what it does by itself: `{ kind: signal|schedule|subscription, what }` |
+| `process` | what it does by itself: `{ kind: signal|schedule|subscription, what }`; an outside service — `{ kind: integration, what, service, env, docs?, payer?, keys?, fallback? }`: `env` is the NAME of the key's variable, never the key; `payer` `caller` (each caller its own key, `keys` — the https page where it is got; `fallback` `refuse` by default or `owner-for-project`) or `owner` (the owner pays, for the project's own callers only) — 920-1 |
 | `catalog` | `null` or `{ find, get, contribute }` doors of its catalog (levels 3–4) |
 | `private` | doors that exist in code and are not offered (health, callbacks) |
 | `a2aEndpoint` | path of the element's A2A JSON-RPC endpoint (v1.0: `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`); published as `supportedInterfaces` |
@@ -46,6 +46,15 @@ Declared in `capabilities.extensions[]` as `{ uri, description, required: false,
 
 Levels of the node and the operations find · get · contribute are described in the step plan; contribute writes into another
 element's catalog and the receiver checks it, records origin and version, and answers accepted · pending · refused.
+
+## Whose key pays — the payer contract (node step 920-1)
+
+Roma, 2026-12-06 (Telegram 4172): «каждый кастомный элемент сам платил за свои поиски». A native element that calls a paid provider for
+its callers says so in its card: who calls comes from the key (never a field of the request), whose key pays from `payer`, what each
+door spends from `spends`. A caller of another owner never runs on the owner's key — Exa's terms (https://exa.ai/terms) 1.1 «non-sublicensable»
+and 4.2(e) «resell, lease or sublicense … to any third party» say the same of every API licence we use. The rule lives here once
+(`payerProblems` in `passport.mjs`, samples `scripts/passport-payer.test.mjs`); the native template's README section «Callers» and its
+skill `serve-callers` tell an author how to build it.
 
 ## Power — `power` in `OWN-SERVICE-PROPS.json` (node step 663-1)
 

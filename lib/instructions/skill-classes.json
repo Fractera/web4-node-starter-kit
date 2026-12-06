@@ -687,6 +687,11 @@
    "class": "shared",
    "core": "self-review"
   },
+  "serve-callers": {
+   "class": "element",
+   "since": "920-1",
+   "note": "a native's paying door: who calls from the key, whose key pays (card payer, spends), the cost back, history per caller"
+  },
   "shadcn": {
    "class": "shared",
    "core": "shadcn"
