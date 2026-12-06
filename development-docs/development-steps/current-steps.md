@@ -49,8 +49,15 @@ key, own subscription, own history) on the store card, in the client «Марк�
 store reads it from the starter's tag and shows «Сеть a2a: поддерживается / не поддерживается», the client too; later Lagrix takes only
 «yes». Who: me — the block text and the field in store standard v1.6, the field + guard in the native template, Exa, the payer's window;
 the client — its agent on my task; the store — fractera.ai's agent, standard forwarded by Roma. All rides 920-10's one build.
-**Next action, in order:** (1) on the card's «да» — write 920-8 and 920-11 into the plan (his words, substeps), then code; a correction —
-say back again. (2) **920-9** the laws, ON ROMA'S WORD with the
+**Roma 4208 (19:04 UTC): «Да»** to the say-back (card 5347909c closed). **Done since:** core 54eaa75d (920-8 STARTER_RULES in the payer's
+window, a long cart named by count; 920-11 passport `network { a2a, why }` — element-props passes it, passport.mjs networkProblems:
+malformed → problem, a native without → warning (14 natives warn here, the old 20 violations unchanged), marketAnswerV2 keeps `a2a`, the
+CLI prints it; store-contract-v1.6.md; tests passport-network (+ in prebuild), market-purchase, fractera-market — green, red controls
+seen); native workshop 1c91dbb (template passport `network: false` + README row); Exa workshop fe7f3b2 (`network: false`, exa.ai/terms
+4.2(e)). **The client `market` got its build task 19:2x** (the fixed block + the a2a line per row; no deploy) — check `npm run state --
+market`; its report → summaries 920-8 and 920-11, then its template release rides 920-10.
+**Next action, in order:** (1) wait for the client's reply-core (never silent: `npm run state -- market`), then write completed-steps
+920-8.md and 920-11.md (core 54eaa75d, native 1c91dbb, Exa fe7f3b2, the client's hash). (2) **920-9** the laws, ON ROMA'S WORD with the
 text shown first: one line in the core CLAUDE.md §3 (a native's paid call is paid by its caller's own key; an app of its own never on the
 owner's key) and the native instruction's §4 «no paid outside services» → «a paid outside service only through the payer contract (skill
 serve-callers)» (lib/instructions/element/element-instruction.src.md, @N line; memory cheap-law-edits). (3) **920-10** releases: native
