@@ -48,7 +48,7 @@ two elements search, each sees its own history, `npm run money -- --for`; eyes o
 shows on the architect's page without a rebuild, and back; eyes on the client's pages. (6) RELEASE.json 1.3.27 (919, the deletion fix,
 920, 883, 921) → Fractera first, then the fork's main → the servers (Roma's window after ===RELEASE_DONE===); then aifa.dev offers custom
 v0.3.269 to r5o5m (Yulia), its agent merges, aifa.dev deploys and looks at its first screen. (7) Close 918 after 918-6 (with Roma).
-**Open:** on Roma's word, a step — the element's calendar reads the MACHINE's clock (lib/cron/pen.mjs, runner.ts): on a server whose zone
+**CI:** the fork runs three-os on `main` and check branches only (not workbench); the last main run 967da222 failed (Windows, fixed by 919 — a74b4b9a green on the check branch) — check the run of the 1.3.27 release push. **Open:** on Roma's word, a step — the element's calendar reads the MACHINE's clock (lib/cron/pen.mjs, runner.ts): on a server whose zone
 differs from the person's, «10:00» fires on the machine's 10:00. Cards waiting: 1176db20, d9ccd53d, 0fc8defa, 7e76764f, 1ed8f74c,
 d697dc19 (stale; only Roma closes).
 **Clues of today:** the words guard (`migrate-sections --check`) refuses «block» meaning a section — even inside a quote: write «note»;
