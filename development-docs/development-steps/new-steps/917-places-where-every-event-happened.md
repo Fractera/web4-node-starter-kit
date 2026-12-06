@@ -47,3 +47,22 @@ contact; finished hidden) · 🕘 Последние (by the last event, finishe
 события», default last, remembered). The active tab shows its label. «Все» goes; empty directions reachable by «Все направления» on the
 Projects home; the item and folder levels' «Новые · Активные · Срочные» become the same four. The three numbers unchanged.
 Card 60977dfc waits his yes; 916 is released together with 917 (one template release).
+
+## Roma's «Превосходно! В работу» (4043, 10:22 UTC) — the plan, and a correction measured in code
+- Correction (sent 4044): the official Telegram plugin (telegram@claude-plugins-official 0.0.7, `server.ts`) handles only
+  message:text/photo/document/voice/audio/video/video_note/sticker and callback_query — no location, no edited_message; the node's idle
+  poller asks `allowed_updates: ['message', 'callback_query']` and answers only state. Live location in the bot chat cannot reach us; the
+  plugin is foreign. Points come only from the Mini App's LocationManager.
+- Modes (my pick taken under his go): default — a point when the person presses «Рядом» or «Отметить место»; on their word — a point at
+  every opening of the Mini App (permission granted, no prompt). Events placed by time from the nearest point. Names from the person's
+  words (`--place`); reverse geocoding = an outside maps hand, asked by `need` later.
+
+## Substeps
+1. Four tabs everywhere (🔥 Актуальные default · 🕘 Последние · 📈 Популярные · 📍 Рядом), the active labelled; «Все направления» on the
+   Projects home; item/folder sorts replaced. Server sorting for rows at every level.
+2. The track in the element's own DB (`tg_places`); door POST `tg/api/place` from the Mini App; the mode switch.
+3. Events placed by time (nearest point, a window); `--place "<name>"` on add/event; a step shows its place.
+4. «Рядом»: the point at the press, distances to the first/last event place, the AppDialog choice remembered.
+5. «📍 На карте»: Google Maps URL by openLink; «Прислать место в чат» — the element's door → its bot's sendLocation.
+6. The skill: the agent's reply about a meeting or a shop carries «Отметить место»; the mode is offered once.
+7. Template prebuild, stand eyes, released together with 916.
