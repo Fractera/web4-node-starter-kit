@@ -95,6 +95,20 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @C  location reaches only the Mini App («📍 Рядом», «Отметить место здесь» in an opened step). Once, when places matter to them, offer
 @C  «записывать, где я был, при каждом открытии мини-приложения?» — their yes: `npm run projects -- places mode open`; the place is
 @C  their private data, it stays in your element. «Где мы обсуждали SEO?» — `find`, then `brief`/`pull` of the files: each step's place.
+@C- **A reminder by place — it never expires by time** (node step 918; the owner of the node, Telegram 4047: «больше никогда в этом
+@C  ресторане не заказывать ужин … О вы снова в Париже на этот раз мы точно сможем попасть в Лувр»; 4088: «если ты не получил
+@C  уведомление … то сам виноват»). You set it yourself, in the same turn, and say it in one line. A regret about a planned step left
+@C  undone at a place («жаль, не успел в Лувр») → `npm run projects -- near <id> "<what they will read there, in their words>" --place
+@C  "<the place>" --kind plan --radius <circle>`: that place is the matter's next contact now, its time gives way («напомню, когда снова
+@C  будешь рядом с Лувром»). A «never again here» or any word that belongs to a place («тут хороший мастер», «паэлья здесь ужасная») →
+@C  `near … --kind note`: a note outlives its matter — close the file done when the decision is its result, the note stays. The circle
+@C  by the place: 150 m a door (a restaurant, a shop), 1 km a quarter, 5 km a district, 10 km a city («снова в Париже»). The point: the
+@C  step's own place (`--step <id>`: marked, or the track at its time), else the file's last step where something happened, or `--point
+@C  <lat,lon>` when you know the place for sure (the Louvre); none of them — ask them once to open that step at the place and press
+@C  «📍 Отметить место». The location is asked only by their own press in the Mini App, never assumed: without it nothing fires, and you
+@C  say so. It fires by itself when they open the Mini App inside the circle — once per visit, one message from your bot with a button
+@C  into the matter, no model; «Geo» in the Mini App lists them all by distance. «не напоминай про <место>» → `npm run projects --
+@C  near-off <id>` (`near-list` finds it); «Не напоминать» on the matter silences its time and its places together.
 @C- **A file that is not closed always holds a time — code keeps it, never you** (node step 914; the owner of the node, 2026-12-04,
 @C  Telegram 3748: «лучше как говорится перестраховаться и поставить на будущее дату»). `npm run projects -- add` puts its first check
 @C  on the calendar — tomorrow at 10:00, a reminder with the file's button. Say it in your answer and offer their own time — «напомню
