@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createRequire } from 'node:module'
-import { bearOrMigrate, bornFromFirstCommit } from '../lib/web4-items/birth-clone.mjs'
+import { bearOrMigrate, bornFromFirstCommit, repoName } from '../lib/web4-items/birth-clone.mjs'
 
 const require = createRequire(import.meta.url)
 const { mergeRegistry } = require('../lib/deploy/update-registry.cjs')
@@ -92,6 +92,7 @@ try {
     const pin = JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'item-template.json'), 'utf8'))
     return now?.birth === 'item-template' && now.repo === pin.repo && now.version === pin.version
   })())
+  check('3 the name from an origin on every system', repoName('C:\\a\\fractera-root-starter') === 'fractera-root-starter' && repoName('/tmp/w/fractera-root-starter') === 'fractera-root-starter' && repoName('https://github.com/Fractera/fractera-root-starter.git') === 'fractera-root-starter' && repoName('git@github.com:Fractera/fractera-root-starter.git') === 'fractera-root-starter' && repoName('') === 'template')
   check('parse: a first commit that is not a birth gives null', bornFromFirstCommit('own work\nborn from x v1.0.0') === null)
 } finally {
   rmSync(W, { recursive: true, force: true })
