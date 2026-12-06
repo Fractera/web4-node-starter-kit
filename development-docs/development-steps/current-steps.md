@@ -12,30 +12,10 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 ## Letter to my next session (2026-12-06 ~10:45 Canary — written at 59 % of the window, after `session -- clear --continue`)
 
-**Where I stand.** Fractera **1.3.24 RELEASED** (built 50f05386 here; Fractera main = the fork's main = 50f05386; custom v0.3.266 pinned,
-root's line with it). Servers NOT updated yet: card **d3c847c8** waits Roma (fractera.ai first: a walled bot's «привет» before and after,
-«Проверить снова», «Обновить сборку ядра», then aifa.dev).
-Steps **916 «живое дело»** and **917 «Места + четыре вкладки»** are CODED in the custom workshop and the core, NOT released. Roma's word
-covers releasing them together as ONE template release (his «Превосходно! В работу» 4043 to my card «916 выпускаю вместе … Подтверждаешь?»;
-memory improve-means-release-and-push: an ordered improvement includes the template release and push).
-- Core commits (local, not pushed): 2f37b7bf (916 tool 1.1.0 + skill), 73224158 (917 tool 1.2.0: step.place + placeAction; skill «every step
-  has a place»), plus current-steps/intake commits. RELEASE.json still says 1.3.24 — the core changes are the tool's source and skill src
-  (no core build needed: the core's pages do not use thread-timeline) → a core release 1.3.25 WITHOUT a build, after the template.
-- Workshop custom: 165487a (916) + d3d4139 (917, template prebuild RC=0 at 10:44; the stand stopped): lib/projects/places.mjs (+test, in prebuild and test:projects: tg_places track, tg_event_places, tg_settings mode
-  press|open, nearest point in time ±3 h, placeOfMatter first|last, distanceM, sendPlace/placeMessage in telegram.mjs), sort-order.ts
-  (4 orders: actual default, last, popular, near — one rule for server and islands), threads.ts placesStats/statsOf/distancesOf/near,
-  doors: level (?near=lat,lon&from=first|last, stats), NEW tg/api/place (point, mark, mode, send — in check-routes ALLOWED and the
-  A2A card's private doors), tg-location.client.ts (raw web events web_app_check_location/web_app_request_location — fields read from
-  telegram-web-app.js; browser geolocation outside Telegram), tg-bridge dispatches `tg-event` and keeps a point at opening in mode open,
-  sorts.client.tsx (TgSortTabs icons, the active labelled; TgOrderedRows draws hairlines by order), near.client.tsx (useNear, TgNearLine,
-  TgNearDialog: RadioGroup first/last + Switch «где я был»), step-place.client.tsx (map menu: Google Maps via web_app_open_link,
-  «Прислать место в чат» → sendVenue/sendLocation through the element's own bot to the ticket's Telegram id; «Отметить место здесь»),
-  index/screens/level use the 4 tabs, «Все направления» chips on the home, components/ui/radio-group.tsx (shadcn add — it wrote
-  `import { cn } from "cn"` and the dep `cn`: fixed to @/lib/utils, `npm uninstall cn`), projects.mjs --place/--media now in FLAGS
-  (916 bug: a --media path leaked into the step text), `projects -- places [mode press|open]`, brief/pull print 📍 per step.
-- Stand: `next dev -p 25601` in the workshop may still run (stop: pkill -f "next dev -p 25601"); test data in the workshop's data/ (ignored).
-  Eyes: logs/eyes/917-{home917,group917,item917,item-popular,file-place}.png, 916-*.png, mocks 917-tabs-mock.png, 917-nearby-mock.png.
-
+**Where I stand.** Fractera **1.3.25 RELEASED** (11:33): Fractera main = the fork's main = da41856b (checked by ls-remote), custom
+**v0.3.267** on GitHub and pinned — 916 «живое дело» + 917 «места, четыре вкладки» + 917-8 «the approved matter card» (tool 1.3.1).
+No core build (the guard lets *.md and PARTS.json through). Servers NOT updated: card **f789b365** (1.3.25; d3c847c8 dropped) waits Roma
+(fractera.ai first: a walled bot's «привет» before and after, «Проверить снова», «Обновить сборку ядра», then aifa.dev).
 **After the reset (10:43):** RELEASE.json 1.3.25 committed 76595e4b (check:release OK, «вы» form like 1.3.23); the script
 `logs/917-release-1325.sh` (custom v0.3.267 → pin → core prebuild → pushes; its build guard lets through only *.md and
 lib/parts/PARTS.json — read from disk, no 'use cache'; the core never imports thread-timeline) — `--check` OK at 10:58, the guard's
@@ -54,17 +34,13 @@ his yes on c9ac4385 → `bash logs/917-release-1325.sh` for real. **Roma's word 
 контакта … по твоему собственному усмотрению … запускаем в работу»; 4068–4069 resent 918 (kept, linked). The release STARTED 11:15** — custom
 v0.3.267 on GitHub and pinned (d684d5d); the core prebuild stopped on check-steps (916/918 intake names: 3 words, need 6–8 — renamed);
 (log /private/tmp/claude-501/s/345680714340/scratchpad/917-release-1325.log; a stop → read it, rerun: the script skips what is done). Roma (4058) asked «расширяешь макет геометками?» — yes, only the place line (4059).
-**Next action.** (1) DONE — the workshop committed d3d4139 (zsh: `git status --porcelain -z | … | xargs -0 git add --`, drop `D ` lines).
-(2) Screens sent to Roma before the reset (4049+): the four tabs, a step with its place and «На карте». Wait his word on them; then (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
-(item level: the drawer 0 m, the paint 3062 m from=first) but not on a phone; the video through a real storage not proven. (3) Release:
-`npm run template -- release custom v0.3.267` (whole prebuild) → `pin custom v0.3.267` → core prebuild → a release script like
-logs/915-release-1324.sh for 1.3.25 WITHOUT a build (RELEASE.json 1.3.25 notes: the four orders, places and «Рядом», the next contact
-card, marks, video in a step) — check its build guard: the core's app/lib did not change (only _tools, lib/instructions, lib/parts) —
-if the guard compares `lib`, decide with Roma (ask «Ухожу на сборку?» only if a build is truly needed). (4) Offer v0.3.267 to a born
-custom here (price first) and prove the video and «Рядом» live on a phone with Roma. (5) Answer 918 (intake new-steps/918-reminders-
-by-place-that-never-expire.md; draft in this session's scratchpad 918-answer.txt): value, competitors, can we build now, what to watch — the source of a background point is the crux (Mini App only while
-open; the plugin drops live location; options: a native «Места» with its OWN bot reading live location edits, or OS geofences in a phone
-companion; the 15-min timer costs battery and is behaviour only by his word — his word given, price said).
+**Next action.** (1) The 918 answer sent with the 1.3.25 report (draft: this session's scratchpad 918-answer.txt; intake
+new-steps/918-reminders-by-place-that-never-expire.md) — his word on its card (my pick: stage 1 «the next contact by place», checked at
+each Mini App opening + stage 2 Telegram live location «until I stop» to the bot of a native element «Места»; the companion app with OS
+geofences only if 2 proves its worth; sources: Bot API live_period 0x7FFFFFFF, Android 100 geofences/app and radius 100–150 m, Apple
+Core Location 20 conditions/app, Apple EventKit EKAlarm.proximity). (2) Offer v0.3.267 to a born custom here (price first: `npm run
+template -- offer custom <id>`) and prove the video and «Рядом» live on a phone with Roma — the stand had no storage, the video in a
+step is NOT proven. (3) The servers by card f789b365.
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
