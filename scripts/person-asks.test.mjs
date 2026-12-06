@@ -274,12 +274,17 @@ t('901-2 an answer card keeps the text and the asker\'s wake line carries it', (
   assert.equal(asks.reply(tmp, a.id, 'x'.repeat(5000)).reply.length, asks.REPLY_MAX, 'a long answer is cut to the limit')
   asks.drop(tmp, a.id)
 })
-t('901-2 a card without the field takes no text and its wake line has none — negative control', () => {
+t('918-8 a plain card takes an optional comment (Roma 4102: every card is the standard form); a secret card takes none — negative control', () => {
   const b = asks.add(tmp, { text: 'Нажмите кнопку' })
   assert.equal(b.answer, undefined)
-  assert.equal(asks.reply(tmp, b.id, 'ответ'), null)
-  assert.doesNotMatch(asks.claimText(asks.claim(tmp, b.id)), /ANSWERED/)
-  asks.drop(tmp, b.id)
+  assert.equal(asks.reply(tmp, b.id, '   '), null, 'an empty press is no comment')
+  assert.doesNotMatch(asks.claimText(asks.claim(tmp, b.id)), /ANSWERED/, 'no comment — no «answered» words')
+  const c = asks.add(tmp, { text: 'Нажмите другую кнопку' })
+  assert.equal(asks.reply(tmp, c.id, '  Нажал, но меню пустое  ').reply, 'Нажал, но меню пустое')
+  assert.match(asks.claimText(asks.claim(tmp, c.id)), /ANSWERED .*«Нажал, но меню пустое»/)
+  const k = asks.add(tmp, { text: 'Введите ключ Exa', by: 'root', secret: { kind: 'env', name: 'EXA_API_KEY' } })
+  assert.equal(asks.reply(tmp, k.id, 'вот ключ sk-…'), null, 'a secret card never keeps text: its value goes only through its form')
+  for (const x of [b, c, k]) asks.drop(tmp, x.id)
 })
 t('901-5 a file attached to an answer card is on disk, in the card and in the wake line by its absolute path', () => {
   const a = asks.add(tmp, { text: 'Пришлите фото витрины', answer: true })
@@ -308,10 +313,13 @@ t('901-5 an element\'s answer card keeps its files in THAT element\'s data, wher
   assert.ok(asks.claimText(asks.claim(tmp, a.id), tmp).includes(p))
   asks.drop(tmp, a.id)
 })
-t('901-5 negative: a card without the field, a 6th file, a too big file and a path in the name', () => {
-  const b = asks.add(tmp, { text: 'Нажмите кнопку' })
-  assert.equal(asks.attach(tmp, b.id, { name: 'a.png', type: 'image/png', data: Buffer.from('x') }).reason, 'gone')
+t('901-5 negative: a secret card, a 6th file, a too big file and a path in the name', () => {
+  const b = asks.add(tmp, { text: 'Введите ключ Exa', by: 'root', secret: { kind: 'env', name: 'EXA_API_KEY' } })
+  assert.equal(asks.attach(tmp, b.id, { name: 'a.png', type: 'image/png', data: Buffer.from('x') }).reason, 'gone', 'a secret card takes no file')
   asks.drop(tmp, b.id)
+  const p = asks.add(tmp, { text: 'Нажмите кнопку' })
+  assert.equal(asks.attach(tmp, p.id, { name: 'a.png', type: 'image/png', data: Buffer.from('x') }).ok, true, '918-8: a plain card takes a file')
+  asks.drop(tmp, p.id)
   const a = asks.add(tmp, { text: 'Документы', answer: true })
   assert.equal(asks.attach(tmp, a.id, { name: 'big.pdf', type: 'application/pdf', data: Buffer.alloc(asks.FILE_MAX + 1) }).reason, 'file-too-big')
   assert.equal(asks.attach(tmp, a.id, { name: 'e.pdf', data: Buffer.alloc(0) }).reason, 'file-empty')

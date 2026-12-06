@@ -9,12 +9,17 @@ import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import noticesStore from "@/lib/node/notices.cjs"
 import webapp from "@/lib/node/telegram-webapp.cjs"
 import { closeAsk, type Ask } from "@/lib/node/person-secret-save"
+import { fileAction } from "@/lib/node/person-ask-files"
 
 const ROOT = process.cwd()
 type Out = { status: number; body: Record<string, unknown> }
 const no = (reason: string, status = 400): Out => ({ status, body: { ok: false, reason } })
 
-export async function ownCardAct(element: string, act: string, id: string, lang: "ru" | "en"): Promise<Out> {
+/** 918-8 (Roma, Telegram 4102: «нету возможности отреагировать … написать комментарий записать аудио голос или приложить картинку или
+ *  документ … касается в равной степени нативных элементов и кастомных»): the element's Mini App gets the Pult's standard form — the
+ *  comment rides «done» (an answer card refuses an empty one), a file is attached or taken back (`attach` / `unattach`); the voice is the
+ *  element's own transcription proxy. Only ITS OWN card, as every act here. */
+export async function ownCardAct(element: string, act: string, id: string, lang: "ru" | "en", form: { reply?: unknown; file?: unknown; name?: unknown } = {}): Promise<Out> {
   if (!/^[a-f0-9]{8}$/.test(id)) return no("id required")
   if (act === "seen") {
     const n = noticesStore.seen(ROOT, id, { from: element })
@@ -22,9 +27,15 @@ export async function ownCardAct(element: string, act: string, id: string, lang:
   }
   const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id && a.by === element) ?? null
   if (!ask) return no("gone", 410)
+  if (act === "attach" || act === "unattach") {
+    const out = fileAction(id, act === "attach" ? { attach: form.file } : { unattach: form.name })
+    return out.ok ? { status: 200, body: out } : no(out.reason, out.status)
+  }
   if (act === "done") {
     // a key closes only by its form; the rest — the checked close (a press claims it, the element's agent gives the verdict)
     if (ask.secret) return no("secret-needs-a-value", 400)
+    const kept = asks.reply(ROOT, id, form.reply)
+    if ((ask as Ask & { answer?: boolean }).answer === true && !kept) return no("answer-empty", 400)
     const out = await closeAsk(id, { via: "telegram" })
     if (!out) return no("gone", 410)
     if ("notYet" in out) return no(String(out.notYet), 409)

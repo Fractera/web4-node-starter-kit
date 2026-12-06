@@ -137,7 +137,9 @@ export async function POST(req: NextRequest) {
     if (action === "done") {
       if (ask.secret) return no("secret-needs-a-value", 400)
       // 901-2: an answer card — the text typed in the Pult's window is kept first; empty is refused
-      if ((ask as Ask & { answer?: boolean }).answer === true && !asks.reply(ROOT, id, body?.reply)) return no("answer-empty", 400)
+      // 918-8 (Roma 4102): every card is the standard form — a plain card's comment is kept when given, an answer card requires one
+      const kept = asks.reply(ROOT, id, body?.reply)
+      if ((ask as Ask & { answer?: boolean }).answer === true && !kept) return no("answer-empty", 400)
       const closed = await closeAsk(id, { via: "telegram" })
       if (closed && "notYet" in closed) return no(String(closed.notYet), 409)
       // 893-3: a claimed card stays «Проверяю…» until the asker's verdict

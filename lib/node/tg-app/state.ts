@@ -150,7 +150,7 @@ function claudeOfAgent(id: string): TgClaude {
 export type TgOwnLimits = { fiveHour: { used: number; resetsAt: string | null } | null; sevenDay: { used: number; resetsAt: string | null } | null; at: string | null }
 export type TgNative = { name: string; description: string | null; on: boolean }
 /** 893-9: an element's own card for its Mini App — what its window needs (never another element's, never the node's keys). */
-export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null } | null; claimedAt: string | null; again: string | null }
+export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }
 export type TgOwnAgent = { agent: TgAgent & { signIn?: string | null }; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
 export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   const live = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === id && s.running)
@@ -165,6 +165,9 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
     id: a.id, text: a.text, at: a.at, why: a.why ?? null, hint: a.hint ?? null, href: a.href ?? null, copy: a.copy ?? null,
     secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.where ? { where: a.secret.where } : {}) } : null,
     claimedAt: a.claimedAt ?? null, again: a.again ?? null,
+    // 918-8 (Roma 4102): the card's standard form in the element's window — an answer card requires text or a file, the files attached
+    answer: (a as { answer?: boolean }).answer === true, reply: (a as { reply?: string | null }).reply ?? null,
+    files: ((a as { files?: { name: string; type: string; size: number }[] }).files ?? []).map((f) => ({ name: f.name, type: f.type, size: f.size })),
   }))
   // 893-9 (Roma 2880: «задача не может быть оценена как завершенное если она не имеет те же самые инструменты для кастомных элементов»):
   // the element's own notices for its second carousel

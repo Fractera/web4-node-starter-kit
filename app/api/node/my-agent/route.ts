@@ -32,10 +32,11 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const caller = callerOf(req.headers)
   if (!caller || !("element" in caller)) return NextResponse.json({ ok: false, reason: "element-key-only" }, { status: 401, headers: HEADERS })
-  const body = (await req.json().catch(() => null)) as { model?: unknown; effort?: unknown; act?: unknown; id?: unknown; lang?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { model?: unknown; effort?: unknown; act?: unknown; id?: unknown; lang?: unknown; reply?: unknown; file?: unknown; name?: unknown } | null
   // 893-9 (Roma 2880): the element's own Mini App acts on ITS OWN cards and notices — the same as the Pult, never another element's
   if (typeof body?.act === "string") {
-    const out = await ownCardAct(caller.element, body.act, typeof body.id === "string" ? body.id : "", body.lang === "ru" ? "ru" : "en")
+    // 918-8 (Roma 4102): the card's standard form — its comment (`reply`) with «done», a file (`file`) or its removal (`name`)
+    const out = await ownCardAct(caller.element, body.act, typeof body.id === "string" ? body.id : "", body.lang === "ru" ? "ru" : "en", { reply: body.reply, file: body.file, name: body.name })
     return NextResponse.json(out.body, { status: out.status, headers: HEADERS })
   }
   const picked = choice.modelChoice({ model: body?.model, effort: body?.effort })

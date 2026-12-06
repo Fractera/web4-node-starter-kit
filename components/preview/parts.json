@@ -8,11 +8,11 @@
         "en": "Element preview",
         "ru": "Предпросмотр элемента"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "parts": [
         {
           "id": "tool-block-task",
-          "version": "1.0.0"
+          "version": "1.0.1"
         },
         {
           "id": "tool-terminal-drawer",
