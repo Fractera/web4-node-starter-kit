@@ -196,8 +196,8 @@ try {
   rmSync(root, { recursive: true, force: true })
 }
 
-// 920-8 (Roma 4202, «Да» 4208): the fixed block «как стартер работает в проекте» stands in every payer's window, in both languages; a long
-// cart is named by its count, so the 400 characters keep the total, the block and the consent line. No store, no node: the window's hand is a stub.
+// 920-8 (Roma 4202, «Да» 4208): the fixed note «как стартер работает в проекте» stands in every payer's window, in both languages; a long
+// cart is named by its count, so the 400 characters keep the total, the note and the consent line. No store, no node: the window's hand is a stub.
 {
   const put = []
   const add = (_root, a) => { put.push(a); return { id: 'w' + put.length } }
@@ -207,11 +207,11 @@ try {
     put.length = 0
     payerWindow('/nonexistent', { order: id('9'), items: one, total: { amount: 7, currency: 'USD' }, checkoutUrl: LINK, by: 'market', lang, add, wall: true })
     const a = put[0]?.text ?? ''
-    check(`920-8 ${lang}: one starter — its name, the total and the fixed block in the window`, a.includes('Веб-поиск Exa') && a.includes('7.00 USD') && a.includes(STARTER_RULES[lang]) && a.length <= 400, a)
+    check(`920-8 ${lang}: one starter — its name, the total and the fixed note in the window`, a.includes('Веб-поиск Exa') && a.includes('7.00 USD') && a.includes(STARTER_RULES[lang]) && a.length <= 400, a)
     put.length = 0
     payerWindow('/nonexistent', { order: id('9'), items: many, total: { amount: 140, currency: 'USD' }, checkoutUrl: LINK, by: 'market', lang, add, wall: true })
     const b = put[0]?.text ?? ''
-    check(`920-8 ${lang}: twenty long names — named by count, the block and the consent line survive the 400 cut`, b.length <= 400 && b.includes(STARTER_RULES[lang]) && b.includes(lang === 'en' ? '20 starters' : '20 стартеров') && /(закон|law)/.test(b) && !b.includes('номер 19'), `${b.length}: ${b}`)
+    check(`920-8 ${lang}: twenty long names — named by count, the note and the consent line survive the 400 cut`, b.length <= 400 && b.includes(STARTER_RULES[lang]) && b.includes(lang === 'en' ? '20 starters' : '20 стартеров') && /(закон|law)/.test(b) && !b.includes('номер 19'), `${b.length}: ${b}`)
   }
 }
 if (failures) { console.error(`===MARKET_PURCHASE_TEST_FAILED=== ${failures}`); process.exit(1) }

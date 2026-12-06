@@ -10,74 +10,52 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-06 18:40 Canary — written at 58 % of the window, on max effort, mid-step 920)
+## Letter to my next session (2026-12-06 19:45 Canary — written at 39 % of the window, on max effort; 920 coded whole, 920-10 next)
 
-**Where I stand.** Fractera 1.3.26 is out (967da222). Today after it: **919 closed** (the Windows CI green again — 9483e6c7, 5a4d517f,
-a74b4b9a, run 47671318446 on the fork's check branch `new-step-919-windows-ci`); **the server's deletion problem fixed** (56162cf2 — a
-card with a danger-zone link is refused naming `--check delete:<id>`, CLAUDE.md §6 names the Telegram window, resealed); **step 920 «every
-native serves each caller on its own key» — substeps 1–7 coded and proven by samples, NOTHING built or released yet** (Roma 4184: «пока не
-надо делать сборку»). Plan: `new-steps/920-every-native-serves-each-caller-on-its-key.md`; summaries completed-steps/920-1…920-7.md.
-- core: 69bdeb52 (passport payerProblems), 4366dbb7 (ledger for/payer/costMicros in core + kit 13 groups + templates; /api/node/elements
-  `app` + `?id=`), 403b6b9c (the window «on behalf of»: lib/node/caller-vault.cjs, `secret.for`, 0640), a797f37e (money by caller,
-  `--for`), aa47a239 (secret-form one source row).
-- native template workshop (local, after v0.1.99): 2e0ecd3 README «Callers» + skill serve-callers, 94c507d lib/callers (paidCall/keyFor/
-  mine/tagged), d73cb05 check:callers (A key-one-reader · B card↔code · C no silent outside call, --spoil), 70778bc ask-person --for,
-  8c4bc0c keyState. custom template workshop (local, after v0.3.268): a4a7d90 ledger copy, f940eaf ask-person --for. Exa starter workshop
-  (local, after v0.1.2): 8bed757 onto the standard (fallback refuse — Roma's «мог бы и должен был бы»).
-**Roma's words this session (verbatim):** 4151 «А что это такое то чинишь почему?»; 4162 «Напишу на два сервера пусть ставят обновление»;
-4167 «Сервера пошли на сборку, хочу уточнить новая морда с текстами там будет правда?»; 4169 SEO of the face texts → my pick (face stays
-noindex, texts on fractera.ai's landing) — 4172 «Хорошо вопрос нет»; 4172 the native standard (verbatim in the plan); 4175 effort max;
-4177 «повтори полностью исследования … что нового ты найдёшь»; 4180 «превращать в план?»; 4184 «Отличный план, сейчас я перешлю тебе
-проблему от сервера … сделаешь коммит но пока не надо делать сборку. Сразу приступай после этого к работе над стандартом»; 4190 «Да»
-(the 920-2 checklist); 4195 «Продолжай!».
-**Roma 4200 (18:39 UTC, verbatim):** «Стоп давай уточним что значит MarketPlace каждый элемент платит своим ключом? … каждый элемент сам
-отвечает за это. Сам платит своими деньгами сам держит подписку. Я тебе никогда не говорил что каждый элемент ставит себе свой собственный
-нативный элемент из маркетплейса? В моем понимании маркетплейс вообще не должен претерпеть никаких изменений» → 920-8 REMOVED (my own
-addition, nothing written); answered in Telegram 4201 (one Exa per project, each element its own key — his 4172 scheme, in code 920-1..7).
-**Roma 4202 (18:44 UTC, verbatim):** «Подожди если речь идёт только о справочной информации то ты сделал все правильно. И речь здесь скорее
-всего идёт как ты правильно сказал именно маркетплейсе мы можем это сделать фиксированным блоком по информации потому что абсолютно любой
-элемент который попадёт в Маркетплейс будет причинён таким же правилам. И ещё я бы расширил требования на текущий момент у нас a2a ответ
-невозможен и к счастью конкретно в этом элементе он и не предполагается. Например элемент который монтирует видео может его продавать и
-тогда будут возможно некоторые элементы которые поддерживают этот протокол a2a Абду те которые не поддерживают. В обновлении MarketPlace мы
-должны явно это указывать их конкретно элемент мы явно указываем что этот протокол не поддерживается. Возможно некоторые пользователи будут
-специально выбирать элементы для того чтобы зарабатывать в сети. Но это позже понимаешь о чем говорю поэтому важно в описании элементы
-где-то хранить предназначено для поддержания этого протокола или нет и это одно из архитектурных потребностей. Скажи как ты поняла как мы
-это сделаем?» 4204: «Продолжай». **My say-back — Telegram 4206; card 5347909c («так делаем?») waits.** The shape said back: (920-8 back)
-one FIXED block «как стартер работает в проекте» (once per project, serves every element; each element pays outside services with its own
-key, own subscription, own history) on the store card, in the client «Маркетплейс», in the payer's window; (920-11 new) a passport field
-«designed for a2a: yes/no + why», set by the author, required by a native-template guard; Exa = no (exa.ai/terms 4.2(e) no resale); the
-store reads it from the starter's tag and shows «Сеть a2a: поддерживается / не поддерживается», the client too; later Lagrix takes only
-«yes». Who: me — the block text and the field in store standard v1.6, the field + guard in the native template, Exa, the payer's window;
-the client — its agent on my task; the store — fractera.ai's agent, standard forwarded by Roma. All rides 920-10's one build.
-**Roma 4208 (19:04 UTC): «Да»** to the say-back (card 5347909c closed). **Done since:** core 54eaa75d (920-8 STARTER_RULES in the payer's
-window, a long cart named by count; 920-11 passport `network { a2a, why }` — element-props passes it, passport.mjs networkProblems:
-malformed → problem, a native without → warning (14 natives warn here, the old 20 violations unchanged), marketAnswerV2 keeps `a2a`, the
-CLI prints it; store-contract-v1.6.md; tests passport-network (+ in prebuild), market-purchase, fractera-market — green, red controls
-seen); native workshop 1c91dbb (template passport `network: false` + README row); Exa workshop fe7f3b2 (`network: false`, exa.ai/terms
-4.2(e)). **The client `market` got its build task 19:10** (the fixed block + the a2a line per row; no deploy) — check `npm run state --
-market`; its report → summaries 920-8 and 920-11, then its template release rides 920-10.
-**The client `market` reported 19:15:** commit 36d1da5 (the Alert on «Рекомендации» and «Корзина», the a2a line per row, its tests + control,
-prebuild RC=0, no deploy); its agent closed. Summaries 920-8.md and 920-11.md written.
-**Next action, in order:** (1) 920-8, 920-11 — code done, eyes in 920-10. (2) **920-9 DONE** (Roma 4213 by voice, the Pult blocked by the football: «я тебе голосом даю команду разрешение. Но сборку не
-начинай потому что у меня две ошибки на сервере когда закончишь работать над этим заказом перед сборкой их надо будет исправить») — core
-CLAUDE.md §3 sealed d40488caddb0, native 5176817. **The two server errors (aifa.dev, Telegram 4216, 4217) — CODE DONE:** 921 (custom workshop 945c6a4: near.test #7 on the machine's
-clock + scripts/test-zones.mjs in the prebuild, RC=0) and 883 (core: the project's identity from CONFIG — project-identity.mjs, app-config,
-the signal door, instrumentation; APP-CONFIG in git = {}). Both ride the one build of 920-10; ASK Roma before it. (3) **920-10** releases: native
-template release + pin, custom template release + pin, Exa tag v0.1.3 (the store's frozen archive changes — the entry goes to fractera.ai
-by Roma's forwarding, the way of v0.1.1: data/main-agent/outbox/, handout archive for a7v66), the core prebuild → ASK Roma «Ухожу на
-сборку, 10–20 минут — можно?» → build → live proofs: /api/node/elements?id= `app`; a custom element's `ask-person --secret EXA_API_KEY
---for a7v66` → the Telegram form names a7v66 → the cell 0640; a7v66 (taken v0.1.3 by its agent, my deploy) — two elements search, each
-its own history, `npm run money -- --for`; eyes on the form and the Pult field → RELEASE.json 1.3.27 (919, the deletion fix, 920) →
-Fractera first, then the fork's main → the servers (Roma's window after ===RELEASE_DONE===). (4) Close 918 after its live proof 918-6
-(dqtfc «Рома 2», with Roma) — 918-main + delete its plan.
-**Open, unverified:** the servers' update to 1.3.26 started 17:28 (4162, 4167) — their version not read by me (no remote verb; ask Roma or
-the servers' main agents). Cards waiting: 1176db20 (servers), d9ccd53d (SEO, answered in chat), 0fc8defa (920 plan, approved in chat),
-7e76764f, 1ed8f74c, d697dc19 (stale; only Roma closes).
-**Clues of today:** check-steps wants a 6–8 word plan file name; a test's `check` must survive `JSON.stringify(undefined)` (String(...)),
-else a red control crashes instead of failing; check:callers C sees aliases (doFetch) — A (the key) is the chokepoint; a template skill not
-listed in an element's sealed CLAUDE.md fails its skill guard (Exa and secret-form); the ledger has byte copies in core, kit master, 13
-kit groups (`npm run agent-kit:update -- <group>`, never cp) and both templates; check-i18n has 44 old problems and is not in the prebuild;
-check-passport --all has 20 old violations (other elements' empty callers).
+**Where I stand.** Fractera 1.3.26 is out (967da222); NOTHING built or released since. **Step 920 «every native serves each caller on
+its own key» — substeps 1–9 and 11 CODED, proven by samples with red controls; 920-10 (releases + the one build) is next.** Riding the
+same build — Roma's «two server errors» (aifa.dev's reports, Telegram 4216, 4217), CODE DONE: **883** (the architect's pages take the
+project's identity from CONFIG; plan file has the status) and **921** (the calendar's tests hold on any clock; plan file). Plan 920:
+`new-steps/920-every-native-serves-each-caller-on-its-key.md`; summaries completed-steps/920-1…920-9, 920-11.
+- core (39 commits not on origin/workbench at 19:44 — push `main:workbench` after the green prebuild): 920-1..6 (69bdeb52, 4366dbb7,
+  403b6b9c, a797f37e, aa47a239), 54eaa75d (920-8 note in the payer's window, 920-11 passport `network`, store standard v1.6), 68b16772
+  (920-9 laws: CLAUDE.md §3 sealed d40488caddb0, the native instruction's source), ccb7714a (883 project-identity.mjs + app-config +
+  the signal door + instrumentation; APP-CONFIG/app-config.json in git = {} — my working copy keeps my url, uncommitted), and the
+  «block → note» words fix (commit it when the prebuild below is RC=0).
+- native workshop (after v0.1.99): 2e0ecd3, 94c507d, d73cb05, 70778bc, 8c4bc0c, 1c91dbb (passport `network: false` + README row),
+  5176817 (920-9 instruction). custom workshop (after v0.3.268): a4a7d90, f940eaf, 945c6a4 (921: near.test #7 + scripts/test-zones.mjs in
+  the prebuild, prebuild RC=0). Exa workshop (after v0.1.2): 8bed757, fe7f3b2 (`network: false`, exa.ai/terms 4.2(e)). The client
+  `market` folder: 36d1da5 by its agent (the note on «Рекомендации»/«Корзина», the a2a line per row) — rides the native rollout.
+**The core prebuild after all of it: RC=0** (19:5x, the real RC line; PROJECT_IDENTITY, MARKET_PURCHASE, WORDS OK);
+the first one was RC=1 only on the words guard (fixed). Read the RC line, never the wrapper's «exit code 0».
+**Roma's words this session (verbatim, the rest in the plan files):** 4200 «Стоп … маркетплейс вообще не должен претерпеть никаких
+изменений»; 4202 (the fixed note, the a2a flag — verbatim in plan 920 §8/§11); 4208 «Да»; 4213 «Так как сейчас идёт футбол и у меня
+заблокирован пульт я тебе голосом даю команду разрешение. Но сборку не начинай потому что у меня две ошибки на сервере когда закончишь
+работать над этим заказом перед сборкой их надо будет исправить»; 4216, 4217 — the two reports. My last word to him — 4218 (both fixed,
+the calendar-on-the-machine's-clock defect named, «на сборку отдельно спрошу твоё «да»»).
+**Next action, in order — 920-10, one build for all:**
+(1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
+v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
+item-starter diff --name-only v0.1.99 v0.1.100`, NEVER `OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json` (each element's own passport); the
+instruction: `npm run instruction:element -- element <dir>` per element, then `--also CLAUDE.md,scripts/instruction.seal`; `--dry`
+first and read it; natives of this template: auth, data, storage, embeddings, cache, stripe, market (the client's 36d1da5 goes out under
+its new tag). (3) Custom template v0.3.269 the same way; rollout to root; born custom elements take it by `template -- offer`. (4) Exa
+tag v0.1.3 (the store's archive changes → the entry to fractera.ai by Roma's forwarding, the v0.1.1 way: data/main-agent/outbox/;
+standard v1.6 reaches the store with fractera.ai's core update). (5) Core prebuild RC=0 → skill before-a-build → ASK Roma «Ухожу на
+сборку, 10–20 минут — можно?» (a card) → `npm run serve:rebuild` → live proofs: /api/node/elements?id= `app`; a custom element's
+`ask-person --secret EXA_API_KEY --for a7v66` → the Telegram form names a7v66 → the cell 0640; a7v66 on v0.1.3 (its agent, my deploy):
+two elements search, each sees its own history, `npm run money -- --for`; eyes on the payer's window note; 883: a name changed in CONFIG
+shows on the architect's page without a rebuild, and back; eyes on the client's pages. (6) RELEASE.json 1.3.27 (919, the deletion fix,
+920, 883, 921) → Fractera first, then the fork's main → the servers (Roma's window after ===RELEASE_DONE===); then aifa.dev offers custom
+v0.3.269 to r5o5m (Yulia), its agent merges, aifa.dev deploys and looks at its first screen. (7) Close 918 after 918-6 (with Roma).
+**Open:** on Roma's word, a step — the element's calendar reads the MACHINE's clock (lib/cron/pen.mjs, runner.ts): on a server whose zone
+differs from the person's, «10:00» fires on the machine's 10:00. Cards waiting: 1176db20, d9ccd53d, 0fc8defa, 7e76764f, 1ed8f74c,
+d697dc19 (stale; only Roma closes).
+**Clues of today:** the words guard (`migrate-sections --check`) refuses «block» meaning a section — even inside a quote: write «note»;
+the core's settings deny entering WEB4-ITEMS/** (an element's tests and git are its agent's or the rollout tool's — never mine); keyFor
+reads a root's registry and .env.local (a test makes a scratch root); CONFIG's `subscribe` takes the node key for any loopback door;
+`check:instruction-skills` refuses a template skill named in the core's CLAUDE.md; a hard passport rule would turn born natives red (a
+rollout never patches a passport) — warn in the build, gate at the store; the template's own passport fails «card.description» (old).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
