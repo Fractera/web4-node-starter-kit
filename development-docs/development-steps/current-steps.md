@@ -108,6 +108,8 @@ tg_event_media, artifact door serves step video with Range). Template prebuild R
 (late card with «Спрошу снова»). NOT proven: video through a real storage (no storage on the stand; the data element's Range support
 unknown) — prove on a live element after release. Next: release custom v0.3.267 + pin (no core build), offer to a born custom here, add a
 matter with a real video, eyes in Telegram width; core release 1.3.25 later (no build: the tool's source and the skill src).
+**917 «Места» PROPOSED** (Roma 4026-4027; intake new-steps/917-places-where-every-event-happened.md, commit 9f712231): one
+native track «when → where», events placed by time; card 0d59d98c asks the mode. Cards waiting: a3f7b29c (release 916), d3c847c8.
 Servers: card d3c847c8 (Roma updates fractera.ai then aifa.dev to 1.3.24 — his «Ок» 3456353c).
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
