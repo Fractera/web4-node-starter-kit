@@ -36,6 +36,20 @@ memory improve-means-release-and-push: an ordered improvement includes the templ
 - Stand: `next dev -p 25601` in the workshop may still run (stop: pkill -f "next dev -p 25601"); test data in the workshop's data/ (ignored).
   Eyes: logs/eyes/917-{home917,group917,item917,item-popular,file-place}.png, 916-*.png, mocks 917-tabs-mock.png, 917-nearby-mock.png.
 
+**After the reset (10:43):** RELEASE.json 1.3.25 committed 76595e4b (check:release OK, «вы» form like 1.3.23); the script
+`logs/917-release-1325.sh` (custom v0.3.267 → pin → core prebuild → pushes; its build guard lets through only *.md and
+lib/parts/PARTS.json — read from disk, no 'use cache'; the core never imports thread-timeline) — `--check` OK at 10:58, the guard's
+negative control (built = 50f05386~12) names 55 code files. Told Roma (4054) I wait his word on the 917 screens; then run it for real.
+**917-8 (Roma 4056, 10:47: the screens showed the OLD timeline — the 916 mock's look was never carried, only its content):** the mock
+is `file.html` (copied to this session's scratchpad). Built: tool thread-timeline **1.3.1** in the core (1.3.0 refused by the template's
+`no-manual-dark` — never `dark:` colours; the parts map refuses a body change at the same version) — every step its own card (dot +
+story label + time; title; got paragraph; result points; media; place; status chip; the fold keeps task + actions), tones as roles
+`--timeline-*` (client/tone.ts); the next contact tinted/ringed with `nextActions`. Template: `--timeline-*` → tiles in styles/globals.css,
+lib/projects/next.mjs (moveNext/quietFile, the CLI quiet uses it) + next.test.mjs (6/6, in prebuild and test:projects), door
+tg/api/next (check-routes + A2A card), next.client.tsx (AppDialog of quick minutes / own datetime), file.client.tsx, words. Proven on
+the stand: «Через 3 дня» moved entry sproshu-…-1000 in place to 2026-12-09 10:00 (mode kept) + a decided step; «Не напоминать» → waiting,
+no next entry, entry off; CLI quiet + refusals. Screens sent (4060–4063), card c9ac4385 asks the release word. RELEASE.json line 4
+names the card and the buttons (uncommitted). Roma (4058) asked «расширяешь макет геометками?» — yes, only the place line (4059).
 **Next action.** (1) DONE — the workshop committed d3d4139 (zsh: `git status --porcelain -z | … | xargs -0 git add --`, drop `D ` lines).
 (2) Screens sent to Roma before the reset (4049+): the four tabs, a step with its place and «На карте». Wait his word on them; then (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
 (item level: the drawer 0 m, the paint 3062 m from=first) but not on a phone; the video through a real storage not proven. (3) Release:

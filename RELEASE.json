@@ -6,14 +6,14 @@
       "Projects in the Mini App: four orders on every screen: Current (the default), Latest, Popular and Nearby; the empty directions wait under «All directions».",
       "Every step of a matter has its place: from your words or your nearest point in time. «On the map» opens Google Maps or sends the place to your chat.",
       "«Nearby» counts from a matter's first or last event; with «Keep where I was at every opening» on, the Mini App keeps your point each time you open it.",
-      "A living matter: a mark on every row (red overdue, orange in progress, green done), the next contact on top, and a step's photo or video kept with it.",
+      "A living matter: each step is its own card, a mark on every row, the next contact on top with «Another time» and «Don't remind», a step's photo or video in its card.",
       "New custom elements get all of this at birth; an existing one takes it with its template update."
     ],
     "ru": [
       "Проекты в Mini App: четыре порядка на каждом экране — «Актуальные» (по умолчанию), «Последние», «Популярные» и «Рядом»; пустые направления ждут под «Все направления».",
       "У каждого шага дела есть место: из ваших слов или ваша ближайшая по времени точка. «На карте» открывает Google Карты или присылает место в чат.",
       "«Рядом» считает от первого или от последнего события дела; с включённым «Записывать, где я был, при каждом открытии» Mini App хранит вашу точку при каждом открытии.",
-      "Живое дело: метка на каждой строке (красная — просрочено, оранжевая — в работе, зелёная — готово), следующий контакт сверху, фото или видео шага рядом с ним.",
+      "Живое дело: каждый шаг — своя карточка, метка на каждой строке, следующий контакт сверху с кнопками «Другое время» и «Не напоминать», фото или видео шага в его карточке.",
       "Новые кастомные элементы получают всё это при рождении, существующие — обновлением своего шаблона."
     ]
   }

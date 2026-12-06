@@ -66,3 +66,16 @@ Card 60977dfc waits his yes; 916 is released together with 917 (one template rel
 5. «📍 На карте»: Google Maps URL by openLink; «Прислать место в чат» — the element's door → its bot's sendLocation.
 6. The skill: the agent's reply about a meeting or a shop carries «Отметить место»; the mode is offered once.
 7. Template prebuild, stand eyes, released together with 916.
+8. **916's debt — the timeline in the approved card look** (Roma, Telegram 4056, 2026-12-06 10:47 UTC, with the mock's picture: «ты
+   как будто мне присылаешь скриншоты из Старых навыков … конечно же нужен красивый дизайн карточки хронология хотя всё остальное у меня
+   полностью устраивает … карточку хронологии я должен быть уверен что ты делаешь в новом стиле»). The mock he approved in 4004
+   (`file.html` of the 916 session) was carried as content only (the next contact on top, a step's video), its look not: the steps
+   stayed the 912-3 rail list. Now, in the tool `thread-timeline` 1.3.0 (core `_tools`): every step its own card — a dot in its
+   status colour + its story label («С чего началось» for the oldest, «Что решили», «Вы сказали» …) and its time on the right; the
+   title; `got` as the paragraph and `result` as points; the media; the place line; the status at the bottom; the fold (3624, 3650)
+   keeps the task and the caller's actions («Отметить место здесь», «Перейти в чат»), one open at a time (3655), branches and the
+   diagram (3656) as they were. The next contact: tinted in its tone with a ring, the day large and the hour in the tone, the question,
+   and the mock's two buttons — «Другое время» (an AppDialog: quick minutes or the person's own; the entry keeps its mode and words)
+   and «Не напоминать» (the file goes quiet, as `projects quiet`) through a new door `tg/api/next` on functions shared with the CLI.
+   Tones are roles (`--timeline-done|active|planned|late`, the theme's tokens by default); the Mini App maps them to its tiles.
+   Proof: unit tests of the shared functions with a negative control; eyes at the Telegram width, both themes; screens to Roma first.
