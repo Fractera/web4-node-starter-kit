@@ -100,15 +100,14 @@ committed in the core, NOT pushed, NOT built. Roma 3946: «Сборку не з�
 
 **1.3.24 RELEASED (00:05 Canary 6 Dec):** built 50f05386 (health = HEAD); `===RELEASE_DONE===` Fractera main = the fork's main = 50f05386,
 custom v0.3.266 pinned (root's line with it). Servers NOT asked yet.
-**Step 916 «a living matter» — IN WORK (Roma 4007 «А», 4008 «В работу»; plan new-steps/916-a-living-matter.md).** Coded in the custom
-workshop, UNCOMMITTED: lib/projects/marks.mjs (+test, in prebuild), threads.ts placesMarks/marks on level rows/lateOf/step media, door
-level ?at=projects|section|group → marks, artifact door serves step media (video by Range), marks.client.tsx (pills A on the right),
-_tools/thread-timeline: timeline-next.tsx (top card, red when late), mediaSrc, step.media; projects.mjs --media on add/event
-(tg_event_media table); skill proactivity @C (core src) + element law line 81 (element-instruction.src.md, rendered into the workshop).
-Stand: `next dev -p 25601` in the workshop (stop it after), test files there (data/ ignored). Eyes: logs/eyes/916-{life,home,late,drawer}.png
-sent 4017-4021. NOT proven: a video through the storage (no storage on the stand) — prove on a live element after the release (Range
-of the data element unknown). Finding: `next … --at` today 01:57 at 01:55 wrote 2026-12-07 01:57 — check why. Next: template prebuild →
-commit workshop + core src → Roma's yes → release v0.3.267 + pin → offer to elements, prove video live.
+**Step 916 «a living matter» — CODED AND COMMITTED, waits Roma's release word.** Core 2f37b7bf (thread-timeline tool 1.1.0: next-contact
+card, red when unanswered + «when I ask again», step media via mediaSrc; skill proactivity @C + element law line). Workshop custom 165487a
+(marks.mjs + test: overdue = newest event a `reminder` (asked, unanswered) or a once-minute passed — the clock re-arms checks (914), so a
+passed minute alone rarely stays; placesMarks, door marks, pills A, tool taken from the core by lib/parts/take.mjs --update, --media →
+tg_event_media, artifact door serves step video with Range). Template prebuild RC=0, core guards green. Eyes logs/eyes/916-*.png
+(late card with «Спрошу снова»). NOT proven: video through a real storage (no storage on the stand; the data element's Range support
+unknown) — prove on a live element after release. Next: release custom v0.3.267 + pin (no core build), offer to a born custom here, add a
+matter with a real video, eyes in Telegram width; core release 1.3.25 later (no build: the tool's source and the skill src).
 Servers: card d3c847c8 (Roma updates fractera.ai then aifa.dev to 1.3.24 — his «Ок» 3456353c).
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
