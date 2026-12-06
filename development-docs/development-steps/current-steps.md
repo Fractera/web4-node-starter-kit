@@ -109,6 +109,10 @@ person's video playable in it; (4) the second card «Что решили» — t
 plan). Mockups (not code): scratchpad mock/circles.png, mock/file.png, sent 3998-4000. Template code (custom v0.3.267) + element build.
 Where: tg/_widgets/dynamic/widget-dynamic-tg-projects (rows.ts groupRow aside, numbers), _libs/threads.ts (soonest, next_entry),
 _tools/thread-timeline (TimelineStep soon), scripts/projects.mjs (add --text only). His question open: core 1.3.24 to servers now or with this.
+Roma 4004: the timeline mock — «нравится»; the left circles shift the title — NO. Variants without the shift (mock/variants.png, 4005):
+A right pills · B a badge on the icon's corner (red if overdue, else orange) + the hint line in words · C quiet Vercel dots right; my pick
+B; waits his choice. Skills: catalog none; open skills.sh vercel-labs web-design-guidelines (947K installs, a review checklist — ideas
+only: tabular-nums, min-w-0 truncate, numerals).
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
