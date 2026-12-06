@@ -7,6 +7,7 @@ import { requireRoles } from "@/lib/auth/require-roles"
 import { listServices } from "@/lib/microservices/registry"
 import { isNativeElement } from "@/lib/a2a/element-passport"
 import power from "@/lib/web4-items/element-power.cjs"
+import elementApp from "@/lib/web4-items/element-app.cjs"
 
 // ВЕСЬ УЗЕЛ ОДНИМ СПИСКОМ ДЛЯ ПРОДУКТОВОГО КВИЗА (шаг 563-4). Квиз элемента прежде чем планировать читает узел: что уже построено и
 // кем, чтобы не планировать заново то, что делает сосед (владелец 2026-10-22: квиз «должен понимать архитектуру проекта а значит умеет
@@ -30,8 +31,12 @@ export async function GET(req: NextRequest) {
     if (denied) return denied
   }
   const lang = req.nextUrl.searchParams.get("lang") === "ru" ? "ru" : "en"
+  // 920-2: `?id=<id>` — one element only; a native asks it when it must know whether a caller is part of the project (the owner's key
+  // pays only for the project's own callers — Exa's terms 1.1, 4.2(e)), and the whole list is not needed for that
+  const only = (req.nextUrl.searchParams.get("id") ?? "").trim()
   const roles = nodeRoles()
-  const elements = (listServices() as unknown as Row[]).map((s) => {
+  const registry = elementApp.readRegistry(process.cwd()) // read once for every row's `app`
+  const elements = (listServices() as unknown as Row[]).filter((s) => !only || s.id === only).map((s) => {
     const off = power.offOf(s)
     return {
       id: s.id,
@@ -41,6 +46,8 @@ export async function GET(req: NextRequest) {
       does: s.a2a?.description ?? s.summary ?? null,
       on: !off,
       offReason: off ? power.reasonIn(off, lang) : null,
+      // 920-2: what it is — part of the project or an app of its own (another owner), fixed at its birth (804)
+      app: elementApp.appOf(s.id, process.cwd(), registry) as "project" | "own",
     }
   })
   return NextResponse.json({ ok: true, elements }, { headers: { "Cache-Control": "no-store" } })

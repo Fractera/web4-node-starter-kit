@@ -4,7 +4,7 @@
 import { payerProblems, deadPayers, passportProblems } from '../lib/a2a/passport.mjs'
 
 let failed = 0
-const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` — ${JSON.stringify(got).slice(0, 400)}`}`); if (!ok) failed++ }
+const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` — ${String(JSON.stringify(got)).slice(0, 400)}`}`); if (!ok) failed++ }
 
 const exa = { kind: 'integration', what: 'web search through Exa', service: 'exa.ai', env: 'EXA_API_KEY', docs: 'https://docs.exa.ai/reference/search', keys: 'https://dashboard.exa.ai/api-keys', payer: 'caller', fallback: 'refuse' }
 const door = { skill: 'search', protocol: 'http', method: 'POST', path: '/api/search', key: 'node-key', input: {}, output: {}, errors: {}, callers: ['*'], spends: ['EXA_API_KEY'] }

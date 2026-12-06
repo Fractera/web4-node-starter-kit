@@ -6,7 +6,7 @@
 // every `data/services/<id>/usage/`. Proven with real processes in a temp node: the element's line is seen under its id; the same
 // process WITHOUT SERVICE_DATA_DIR (the old behaviour — the negative control) leaves its line in its build folder, unseen.
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 
@@ -35,6 +35,13 @@ try {
   if (!el || el.calls !== 1) bad.push(`npm run money does not show the element's call under its id: ${JSON.stringify(rows)}`)
   if (rows.some((r) => r.who === "lost-call")) bad.push("npm run money shows a line left in a build folder — the negative control does not hold")
   if (!rows.some((r) => r.who === "core-call" && !r.element)) bad.push(`npm run money lost the core's own line: ${JSON.stringify(rows)}`)
+  // 920-2: a native's paid call for a caller keeps for whom, whose key paid and the cost — and still drops anything else (a key)
+  const paid = join(node, "data", "services", "nat1")
+  mkdirSync(paid, { recursive: true })
+  execFileSync(process.execPath, ["-e", `require(${JSON.stringify(LEDGER)}).record({ who: "search", provider: "exa.ai", endpoint: "/search", status: 200, ok: true, for: "abc12", payer: "own", costMicros: 7000, key: "sk-secret-value", prompt: "my words" })`], { cwd: node, env: env({ SERVICE_DATA_DIR: paid }) })
+  const line = JSON.parse(readFileSync(join(paid, "usage", `${day}.jsonl`), "utf8").trim().split("\n").pop())
+  if (line.for !== "abc12" || line.payer !== "own" || line.costMicros !== 7000) bad.push(`a paid call lost for/payer/costMicros: ${JSON.stringify(line)}`)
+  if ("key" in line || "prompt" in line || JSON.stringify(line).includes("sk-secret-value")) bad.push(`a line kept a key or a prompt: ${JSON.stringify(line)}`)
 } finally {
   rmSync(node, { recursive: true, force: true })
 }
