@@ -35,3 +35,15 @@ universal, no API key, open the Google Maps app on Android and iOS when installe
 client opening it with other map apps is client behaviour, NOT in the Bot API — to check on Roma's phone before promising.
 Planned (sent 4031): a step with a place shows «📍 На карте <place>» → «Google Карты» (openLink) · «Прислать место в чат» (the element's
 door → its bot's sendVenue).
+
+## The top selector of Projects, everywhere (Roma, Telegram 4032, 4034/4038; one task with the places — «все это вместе группировать одну задачу»)
+His words (4032): the tabs «все · популярные · актуальные» live only on the top; «они должны существовать всегда и везде»; default
+«актуальные»; «все — бессмысленно. Вместо неё должна быть последние … которые последний раз обсуждали в чате»; a fourth «рядом» —
+«задачи поблизости ко мне»; four do not fit — icons, my choice. 4034: «географическую позицию мы пишем каждой карточке … сортировать по
+отношению к первой записи … или … к последней карточке … небольшой модальное окно … по первому событию или … по последнему событию».
+Mock (sent 4036-4037, 4041-4042; logs/eyes/917-tabs-mock.png, 917-nearby-mock.png): 🔥 Актуальные (default: red first, then the nearest
+contact; finished hidden) · 🕘 Последние (by the last event, finished included) · 📈 Популярные (records and site pages) · 📍 Рядом ▾
+(matters with a place, nearest first; LocationManager asked once; a second press opens a small window «от первого / от последнего
+события», default last, remembered). The active tab shows its label. «Все» goes; empty directions reachable by «Все направления» on the
+Projects home; the item and folder levels' «Новые · Активные · Срочные» become the same four. The three numbers unchanged.
+Card 60977dfc waits his yes; 916 is released together with 917 (one template release).
