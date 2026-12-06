@@ -33,7 +33,7 @@
     {
       "id": "auth",
       "repo": "https://github.com/Fractera/fractera-auth-starter.git",
-      "version": "v2.4.54",
+      "version": "v2.4.55",
       "port": 24681,
       "provides": [
         "session",
@@ -48,7 +48,7 @@
     {
       "id": "data",
       "repo": "https://github.com/Fractera/fractera-data-starter.git",
-      "version": "v2.2.42",
+      "version": "v2.2.43",
       "port": 24682,
       "provides": [
         "tables",
@@ -65,7 +65,7 @@
     {
       "id": "storage",
       "repo": "https://github.com/Fractera/fractera-storage-starter.git",
-      "version": "v1.1.62",
+      "version": "v1.1.63",
       "port": 24693,
       "provides": [
         "media"
@@ -91,7 +91,7 @@
     {
       "id": "embeddings",
       "repo": "https://github.com/Fractera/fractera-embeddings-starter.git",
-      "version": "v0.1.41",
+      "version": "v0.1.42",
       "port": 24696,
       "provides": [
         "embeddings"
@@ -130,7 +130,7 @@
     {
       "id": "cache",
       "repo": "https://github.com/Fractera/fractera-redis-cache-starter.git",
-      "version": "v0.1.55",
+      "version": "v0.1.56",
       "port": 24695,
       "provides": [
         "cache"
@@ -166,7 +166,7 @@
     {
       "id": "stripe",
       "repo": "https://github.com/Fractera/fractera-stripe-starter.git",
-      "version": "v1.3.54",
+      "version": "v1.3.55",
       "port": 24691,
       "provides": [
         "payments"
@@ -187,7 +187,7 @@
     {
       "id": "market",
       "repo": "https://github.com/Fractera/fractera-market-client-starter.git",
-      "version": "v0.1.12",
+      "version": "v0.1.13",
       "port": 24697,
       "provides": [
         "market-client"
