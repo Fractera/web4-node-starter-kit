@@ -47,7 +47,24 @@ on the say-back — no 918 code before it.
 proven on the stand by tap and click, first press false / second true; the old code on dqtfc true on the first tap) · 9b2d948 (brief
 and pull name a step's media `video media:<id>`, proven on a copy of the stand's DB with a negative control). The stand is stopped.
 dqtfc's test matter is quiet («Не напоминать» pressed live: POST next 200) — no 10:00 nudge tomorrow.
-**Next action.** (1) His answer on 4662ea21 → 918-1 (the table and `near`), then 2–6 in the workshop. (2) The servers (card 7e76764f).
+**13:40 Canary — the 918 batch so far** (all UNRELEASED; the template's commits on the workshop's local main, the core's on workbench):
+- Roma 4098/4100 «сменить аккаунт» → 918-0 done: core 92cc8319 (Pult + native Mini App, the window stays open while the account works,
+  a recalled form reopens), template 86c6842 (the agent card row → the core's view=claude). Measured: `claude auth login` over a
+  signed-in home starts a new sign-in and keeps the old credential until the code is accepted.
+- Roma 4102 (verbatim in his words: «каждая подобное уведомление это стандартная форма … в равной степени нативных элементов и
+  кастомных») → 918-8 done: core e1b0b9cc (any card without a secret takes comment/voice/files; the Pult's plain cards show the optional
+  comment; my-agent passes reply/attach/unattach for an element's own cards; voice-control 1.1.2 truncates its model name), template
+  d91a296 (tg-wait-answer.client.tsx: VoiceControl via /api/agent-kit/core/api/transcribe + files; answer required only on --answer).
+- Roma 4103 «Geo» (a section like Cron: «Ты здесь», radii 150 м · 1 км · 5 км · 10 км, the reminders around) → the MOCK sent
+  (Telegram 4106–4110, logs/eyes/918-geo-mock-*.png, drawn by `logs/918-geo-mock.mjs` on the stand's real screens; pink tile — red
+  means overdue here); **card 2295b7ad waits for his yes** before any Geo code. 918's «Строим так» (4098) closed card 4662ea21.
+- Roma 4112 (12:40 UTC) — a NEW task for the template's first screen (915-8): the lead line is too small; on a phone a bigger, better
+  font; on a wide screen a typewriter: a blinking cursor, «Возьмите телефон», 1 s, «Откройте Telegram», 1 s, «Говорите с агентом так,
+  будто вам подвластны все технологии мира», 3 s, then the cycle of his phrases (open source, privacy, proactive reminders, reminders by
+  place, a 1 000 000 000-token window, 82 languages, the ready infrastructure, the marketplace both ways, «разбор», requests turned into
+  scripts, your ideas tracked, ~920 sleeping servers) + 10–15 of mine; at most two lines. A screenshot first, then his word.
+- The stand `next dev -p 25601` RUNS in the workshop (stop: pkill -f "next dev -p 25601").
+**Next action.** (0) 915-8: the screenshot of the lead line. (1) His answer on 2295b7ad (Geo) → 918-1… (1b) His answer on 4662ea21 → 918-1 (the table and `near`), then 2–6 in the workshop. (2) The servers (card 7e76764f).
 **Roma's words to keep (6 Dec):** 4065 «дату следующего контакта … по твоему собственному усмотрению возможно ты спросишь об этом в чате» —
 the agent sets the next contact itself; the card's buttons are the rare case. 4056 — an approved mock's LOOK is the approval, not only
 its content: carry both, compare screenshots to the mock before sending.
