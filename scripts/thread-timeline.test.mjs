@@ -4,6 +4,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { pathToFileURL } from "node:url"
 import ts from "typescript"
 
 const dir = mkdtempSync(join(tmpdir(), "thread-timeline-"))
@@ -12,7 +13,7 @@ const load = (rel) => {
   const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
   const file = join(dir, `${rel.replace(/[/.]/g, "_")}.mjs`)
   writeFileSync(file, out)
-  return import(file)
+  return import(pathToFileURL(file).href) // a bare path is refused by the ESM loader on Windows («protocol 'c:'»)
 }
 const { branchesOf, depthBelow, pluralOf, shortLine, subtreeOf } = await load("_tools/thread-timeline/types/thread-timeline.ts")
 const { soonOf, stampOf, whenOf } = await load("_tools/thread-timeline/types/when.ts")

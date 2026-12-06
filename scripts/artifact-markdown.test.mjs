@@ -4,13 +4,14 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { pathToFileURL } from "node:url"
 import ts from "typescript"
 
 const dir = mkdtempSync(join(tmpdir(), "artifact-markdown-"))
 const src = readFileSync(new URL("../_tools/artifact-markdown/types/artifact-markdown.ts", import.meta.url), "utf8")
 const file = join(dir, "artifact-markdown.mjs")
 writeFileSync(file, ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
-const { keepUrl, mediaIdOf, pictureSrc, MEDIA } = await import(file)
+const { keepUrl, mediaIdOf, pictureSrc, MEDIA } = await import(pathToFileURL(file).href) // a bare path is refused on Windows
 rmSync(dir, { recursive: true, force: true })
 
 let failed = 0
