@@ -8,6 +8,7 @@ import askChecks from "@/lib/node/ask-checks.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import secrets from "@/lib/node/person-secrets.cjs"
+import vault from "@/lib/node/caller-vault.cjs"
 import { writeElementSecret, writeVar } from "@/lib/env-file"
 import { restartService } from "@/lib/domain/resident"
 import { OPENAI_KEY, probeOpenAiKey } from "@/lib/openai-probe"
@@ -21,9 +22,9 @@ import invites from "@/lib/node/invites.cjs"
 
 const ROOT = process.cwd()
 
-export type Secret = { kind: "env" | "openai" | "server-root" | "element-admin"; name?: string; where?: string | null; host?: string; port?: number; element?: string; role?: string; label?: string }
+export type Secret = { kind: "env" | "openai" | "server-root" | "element-admin"; name?: string; where?: string | null; for?: string; host?: string; port?: number; element?: string; role?: string; label?: string }
 export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; by?: string; secret?: Secret; signin?: "architect" | null; at: string; tg?: { via: string; sent: number } | null; tgEntry?: { hash: string; until: string } }
-export type Saved = { tail: string | null; restarted: boolean; admin?: "created" | "added" | "skipped" | "deferred" }
+export type Saved = { tail: string | null; restarted: boolean; vault?: string; admin?: "created" | "added" | "skipped" | "deferred" }
 type Wake = (service: string, opts: { text?: string; from?: string; confirmed?: boolean }) => Promise<Record<string, unknown> & { ok: boolean }>
 
 export const knownElement = (id: string) => /^[a-z][a-z0-9-]{0,39}$/.test(id) && (listServices() as unknown as { id: string }[]).some((s) => s.id === id)
@@ -35,6 +36,16 @@ export function saveEnvSecret(ask: Ask, raw: unknown): { ok: true; saved: Saved 
   const bad = secrets.valueRefusal(value) as string | null
   if (bad) return { ok: false, reason: bad, status: 400 }
   const owner = ask.by && ask.by !== "build" && knownElement(ask.by) ? ask.by : null
+  // 920-4: a key for a native — into that native's vault, the asker's own cell; the native reads it at every call, nothing restarts
+  const target = typeof ask.secret?.for === "string" && knownElement(ask.secret.for) ? ask.secret.for : null
+  if (ask.secret?.for) {
+    if (!owner || !target || !vault.writeCallerSecret(ROOT, target, owner, ask.secret?.name ?? "", value)) {
+      console.log(`[node/person-asks] ${ask.id} secret ${ask.secret?.name} for ${ask.secret.for} → ${owner ?? "?"}: not written`)
+      return { ok: false, reason: "not-written", status: 500 }
+    }
+    console.log(`[node/person-asks] ${ask.id} secret ${ask.secret?.name} → the vault of ${target}, the cell of ${owner}: written`)
+    return { ok: true, saved: { tail: secrets.tail(value) as string | null, restarted: false, vault: target } }
+  }
   if (!owner || !writeElementSecret(owner, ask.secret?.name ?? "", value)) {
     console.log(`[node/person-asks] ${ask.id} secret ${ask.secret?.name} → ${owner ?? "?"}: not written`)
     return { ok: false, reason: "not-written", status: 500 }

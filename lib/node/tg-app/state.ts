@@ -39,7 +39,7 @@ const ROOT = process.cwd()
 type Lang = "en" | "ru"
 type Entry = { id: string; kind?: string; required?: boolean; born?: boolean }
 type Pulse = { event?: string; at?: string; last?: string; error?: string }
-export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string } | null; action: string | null
+export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string; for?: string; forName?: string } | null; action: string | null
   // 893-5: what the card's window needs — its page, its check, «Выполнить» with the script's text, the claim and the asker's «again»
   bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null; answer: boolean; reply: string | null; files: { name: string; type: string; size: number }[] }
 /** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
@@ -150,7 +150,7 @@ function claudeOfAgent(id: string): TgClaude {
 export type TgOwnLimits = { fiveHour: { used: number; resetsAt: string | null } | null; sevenDay: { used: number; resetsAt: string | null } | null; at: string | null }
 export type TgNative = { name: string; description: string | null; on: boolean }
 /** 893-9: an element's own card for its Mini App — what its window needs (never another element's, never the node's keys). */
-export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }
+export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null; for?: string; forName?: string } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }
 export type TgOwnAgent = { agent: TgAgent & { signIn?: string | null }; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
 export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   const live = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === id && s.running)
@@ -161,9 +161,9 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // architect's); and «Ждёт вас» — the person's acts THIS element asked for (its windows), only their words and time.
   let email: string | null = null
   if (agent.account === "own") { try { email = masked(claudeAccount.ownEmail(ROOT, id) as string | null) } catch { email = null } }
-  const mine = (asks.open(ROOT) as (TgOwnAsk & { by?: string; secret?: { kind: string; name?: string; where?: string | null } | null })[]).filter((a) => a.by === id).map((a) => ({
+  const mine = (asks.open(ROOT) as (TgOwnAsk & { by?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null })[]).filter((a) => a.by === id).map((a) => ({
     id: a.id, text: a.text, at: a.at, why: a.why ?? null, hint: a.hint ?? null, href: a.href ?? null, copy: a.copy ?? null,
-    secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.where ? { where: a.secret.where } : {}) } : null,
+    secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.where ? { where: a.secret.where } : {}), ...(a.secret.for ? { for: a.secret.for, forName: elementName(a.secret.for, "ru") } : {}) } : null,
     claimedAt: a.claimedAt ?? null, again: a.again ?? null,
     // 918-8 (Roma 4102): the card's standard form in the element's window — an answer card requires text or a file, the files attached
     answer: (a as { answer?: boolean }).answer === true, reply: (a as { reply?: string | null }).reply ?? null,
@@ -389,7 +389,7 @@ export async function tgState(lang: Lang): Promise<TgState> {
     .map((a) => ({
       id: a.id, text: a.text, why: a.why ?? null, hint: a.hint ?? null, copy: a.copy ?? null, by: a.by ?? "build", at: a.at,
       byName: a.by && a.by !== "build" ? elementName(a.by, lang) : null,
-      secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.host ? { host: a.secret.host } : {}), ...(a.secret.label ? { label: a.secret.label } : {}) } : null,
+      secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.host ? { host: a.secret.host } : {}), ...(a.secret.label ? { label: a.secret.label } : {}), ...(a.secret.for ? { for: a.secret.for, forName: elementName(a.secret.for, lang) } : {}) } : null,
       // 781-5: the request's button does the act (the autostart)
       action: a.action === "autostart" ? "autostart" : null,
       // 893-10: a bot card's window is the element's bot setup — its id and name

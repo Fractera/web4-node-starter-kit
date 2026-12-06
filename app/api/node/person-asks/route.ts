@@ -13,6 +13,8 @@ import startCards from "@/lib/node/start-cards.cjs"
 import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
 import { fileAction } from "@/lib/node/person-ask-files"
+import vault from "@/lib/node/caller-vault.cjs"
+import { elementPassport } from "@/lib/a2a/element-passport"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
 // `npm run ask-person`, 761-16d), их показывает окно внизу каждой страницы пульта с именем элемента; POST `{ id }` — человек нажал
@@ -97,6 +99,13 @@ async function fromElement(req: NextRequest, caller: Caller) {
   try {
     // 768: `secret: { name, where? }` — a key of this element's own account, typed by the person in the window; refused names say why
     const secret = body.secret && typeof body.secret === "object" ? { ...(body.secret as Record<string, unknown>), kind: "env" } : null
+    // 920-4: a key for a native this element pays with its own key — only a name that native's card declares with payer caller
+    const raw = (body.secret && typeof body.secret === "object" ? body.secret : {}) as Record<string, unknown>
+    const target = typeof raw.for === "string" && raw.for.trim() ? raw.for.trim() : null
+    if (target) {
+      const why = vault.forRefusal({ ext: elementPassport(target)?.ext ?? null, native: target, asker: from, name: typeof raw.name === "string" ? raw.name.trim() : "" }) as string | null
+      if (why) return NextResponse.json({ ok: false, reason: `person-asks: ${why}` }, { status: 400, ...noStore })
+    }
     // 901-5 (Roma 3152: «не только для узла но и для кастомного элемента и нативного»): an element's card may take the person's answer —
     // text, voice, files; the files lie in ITS data (data/services/<id>/person-files), which its agent reads
     const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret, answer: body.answer === true && !secret }) as Ask & { answer?: boolean }
