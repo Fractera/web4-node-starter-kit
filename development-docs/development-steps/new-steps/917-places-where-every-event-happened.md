@@ -1,0 +1,26 @@
+# 917 — where every event happened: one track «when → where», events placed by their time (INTAKE)
+
+**Roma, Telegram 4026 (2026-12-06 10:00 UTC, verbatim):** «все события которые мы фиксируем в наши архитектуре они так или иначе
+всегда должны быть связаны с географической точкой … Например пользователь говорит сегодня на встрече мой партнёр Миша предложил
+поработать стратегии продвижения нашего проекта в Google … Спустя год я говорю: расскажи мне о всех встречах а точнее где они
+происходили в прошлом году когда шло обсуждение поискового продвижения нашего проекта. И сможешь ли ты мне после этого вернуть
+информацию о том что например там я говорил например с тем?» **4027:** a forwarded analysis by another Claude (Telegram Mini Apps
+LocationManager, «пиццерия рядом») — «может быть правдивая может быть не очень».
+
+## Measured (2026-12-06, model-free)
+- Diary rows (`lib/agent-kit/memory/record.cjs`): { t, agent, session, who, via, user?, text } — no place; recall reads the last 12
+  months only (`recall.cjs` MONTHS = 12).
+- Matters (`tg_nodes`, `tg_thread_events`): time, text, parties — no place. Interests: no place. Telegram messages: no coordinates.
+- Deep memory (memory starter `lib/memory/messages.mjs`): scope_at, scope_lat, scope_lon, scope_radius_m, scope_place, scope_source
+  ∈ said|exif|device|guess (contract 2.2.0 «телефон присылает точку»); nobody sends coordinates today; no EXIF reader found; no
+  radius search found; place only from words or history («то кафе»). Off by default — cannot hold a track that takes a point any minute.
+- core.telegram.org/bots/webapps (fetched): LocationManager Bot API 8.0+ (2024-11-17) — init, getLocation(cb → null if not granted),
+  isInited/isLocationAvailable/isAccessRequested/isAccessGranted, openSettings only on user interaction; only while the Mini App is open;
+  permission per bot. core.telegram.org/bots/api: live location `live_period` 0x7FFFFFFF — updated indefinitely; `request_location`
+  keyboard button (private chats).
+
+## Proposed shape (my pick, sent 4028; card 0d59d98c asks the mode)
+One native element «Места» (places): a track «when → where» from the Mini App (LocationManager), Telegram live location and photos;
+human names (an address by an outside maps hand — to be chosen from its primary source; the person's own names «офис Миши»); answers
+«where at time T» and «what near X». Every store joins by time — no coordinate columns copied into each store (a second copy of a
+store's job is a defect). Privacy: on the node only, never in git, erased by words. Modes: a point at an event / a continuous track.
