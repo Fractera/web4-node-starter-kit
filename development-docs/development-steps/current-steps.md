@@ -98,10 +98,17 @@ committed in the core, NOT pushed, NOT built. Roma 3946: «Сборку не з�
 - aifa.dev's main agent said «согласен» (Roma 3968) to all fixes; its own after-release plan: update node, offer template to htw6m and
   r5o5m, check recall OK, report whether a new element's channel rises without the Chrome dialog.
 
-**1.3.24 RELEASED (00:05 Canary 6 Dec):** built 50f05386 (health = HEAD, release 1.3.24); `===RELEASE_DONE===` Fractera main = the fork's
-main = 50f05386, custom v0.3.266 pinned (root's line with it). **Next action:** Roma (Telegram 3980) sends a live test of proactivity —
-what he did not like; fix the skill `proactivity` (text only, no build here), prove it, release 1.3.25 without a build; ONLY THEN the
-servers card (fractera.ai first, same buttons) — he wants it repeated before the servers. Then 915-4: services:install --only root, offer.
+**1.3.24 RELEASED (00:05 Canary 6 Dec):** built 50f05386 (health = HEAD); `===RELEASE_DONE===` Fractera main = the fork's main = 50f05386,
+custom v0.3.266 pinned (root's line with it). Servers NOT asked yet.
+**Step 916 «a living matter» — PROPOSED, waits Roma's yes (card e721d7c5).** His live test on aifa.dev (Telegram 3983-3994, 3997): the
+drawer matter got ONE card (his last two lines glued, «Вы сказали»), no video, no summary, the planned check at 10:00 is on the calendar
+but the timeline draws only events. His scheme: (1) circles left of every Projects row at every depth — red overdue · orange active ·
+green done · grey 0 when empty, summed up the tree, counted by code from the calendar; (2) the top of an open file is ALWAYS the next
+contact (big date+time, distinct look, drawn by code from `next_entry`, never by the agent); (3) a first card «С чего началось» with the
+person's video playable in it; (4) the second card «Что решили» — the whole summary (skill proactivity @C: on yes write intake, decision,
+plan). Mockups (not code): scratchpad mock/circles.png, mock/file.png, sent 3998-4000. Template code (custom v0.3.267) + element build.
+Where: tg/_widgets/dynamic/widget-dynamic-tg-projects (rows.ts groupRow aside, numbers), _libs/threads.ts (soonest, next_entry),
+_tools/thread-timeline (TimelineStep soon), scripts/projects.mjs (add --text only). His question open: core 1.3.24 to servers now or with this.
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
