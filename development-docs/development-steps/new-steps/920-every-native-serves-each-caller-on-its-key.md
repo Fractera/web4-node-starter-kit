@@ -57,7 +57,7 @@ element lives without the core». Advice in the window: a separate key for every
 3. **[DONE — workshop d73cb05, completed-steps/920-3.md] The guard and the conformance suite** — native template `check:callers` (in prebuild, `--spoil` as its negative control): in
    `app/api/**` no outbound `fetch` to a non-loopback host and no provider key from `process.env` / `.env.local` past `paidCall`; every
    door with `payer: caller` imports it. `test:callers` — the suite every native keeps green. Proof: spoil → RC=1, restored → RC=0.
-4. **The window «on behalf of»** — core: an element's card `--secret <NAME> --for <native>`: the native exists, its card declares
+4. **[DONE — core 403b6b9c, completed-steps/920-4.md] The window «on behalf of»** — core: an element's card `--secret <NAME> --for <native>`: the native exists, its card declares
    `<NAME>`, the asker is named by its key → written only into the asker's cell of that native (the wall-aware writer, like
    `writeElementSecret`), nothing restarted; the Telegram form says «ключ <NAME> для «<native>» — от имени «<element>»». Proof:
    person-asks tests — an undeclared name refused, another element's cell untouched, the value never in a log or the request file; eyes
