@@ -70,11 +70,13 @@ element lives without the core». Advice in the window: a separate key for every
    `fallback: owner-for-project`), history and keep per caller, the memory digest per caller (measure first how the memory starter
    scopes a sub-space; no scope → the digest stops mixing callers), its card, README, ledger lines; both holes closed. Proof: Exa tests
    (A/B, own app refused, the ledger line); live on this node — two elements search, each sees only its own, `npm run money` two lines.
-8. **[REMOVED — Roma 4200, 2026-12-06 18:39 UTC]** «Стоп давай уточним что значит MarketPlace каждый элемент платит своим ключом? Я тебе
-   никогда не говорил что мы делаем таким образом? … Я тебе сказал что в установленном элементе существуют API которые позволяет элементу
-   взаимодействовать например с сервисом exa. И каждый элемент сам отвечает за это. Сам платит своими деньгами сам держит подписку. … В моем
-   понимании маркетплейс вообще не должен претерпеть никаких изменений». The line in the payer's window was my own addition, never his
-   words; nothing of it was written (only code read). The marketplace stays untouched. One Exa per project, every element calls it on its own key.
+8. **One fixed block «Как стартер работает в проекте»** (Roma 4200 «маркетплейс вообще не должен претерпеть никаких изменений», then 4202
+   «если речь идёт только о справочной информации то ты сделал все правильно … мы можем это сделать фиксированным блоком по информации
+   потому что абсолютно любой элемент который попадёт в Маркетплейс будет причинён таким же правилам»; my say-back 4206, his «Да» 4208).
+   The same words for every starter: installed once, serves every element of the project; an outside service is paid by each element with
+   its own key, its own subscription, its own history. Where: the payer's window (core, `STARTER_RULES` in market-purchase.mjs), the
+   store's card (standard v1.6, the store's agent), the client «Маркетплейс» (its agent, my task, rides 920-10). Proof: market-purchase test
+   — the block in ru and en, a long cart keeps it under the 400 cut; eyes on the window in 920-10.
 9. **Laws** — one line in the core's instruction (section 3) and in the native template's sealed instruction, drafted here, written only
    on Roma's word (memory «cheap law edits»: template guards first, a behaviour harness, a clean window).
    **Found in 920-1:** the native instruction's section 4 says «The core shows a native element neither «Working process» nor «Payments»:
@@ -83,4 +85,13 @@ element lives without the core». Advice in the window: a separate key for every
 10. **Releases** — native template, custom template, Exa's new version, core prebuild → the core build after Roma's explicit yes →
    RELEASE.json → the servers. One build for all of it (with 919's three fixes riding).
 
+11. **The a2a design flag** (Roma 4202: «важно в описании элементы где-то хранить предназначено для поддержания этого протокола или нет и
+   это одно из архитектурных потребностей … конкретно элемент мы явно указываем что этот протокол не поддерживается»; «Да» 4208). Passport
+   `network: { a2a: true|false, why }` — the author's declaration «built to serve outside agents (Lagrix)», beside `visibility` (where it
+   is now, the architect's switch). The native template's passport carries `a2a: false` by default; the core's passport guard: malformed →
+   problem, a native without it → warning only (a hard fail would turn every born native red: the rollout cannot patch a passport, 1.3.18's
+   trap) — the hard gate is the store's validator (v1.6: no declaration, no listing); Exa: false — exa.ai/terms 4.2(e) no resale. The core
+   keeps `a2a` from the store's search answer for the client and `npm run market` prints it. Later, not built: Lagrix takes only `a2a: true`.
+   Proof: passport-network samples (valid ✓, malformed ✗, native absent ⚠, custom absent silent); market answer keeps `a2a`, a malformed
+   one → null.
 **Not in this step:** the agents' Claude subscriptions (already one account per element), a proxy in the core, Lagrix.

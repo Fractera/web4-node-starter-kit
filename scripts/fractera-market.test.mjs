@@ -18,5 +18,12 @@ check('negative: a silent marketplace never invents an offer — the marked «di
 const v2 = marketAnswerV2({ v: 2, mode: 'live', caller: { verified: true }, summary: 'One fits.', items: [{ name: 'Тестовый пост', slug: 'fractera-test-post-starter', page: 'https://f2f-marketplace.fractera.ai/s/post', description: 'A post by its title', price: { amount: 0, currency: 'USD', per: 'once' }, whyFits: { context: 'a post of the asked length' } }, { name: 'bad', page: 'http://evil.test/p' }] })
 check('862-2: a v2 answer — verified, one item with its page, price and «why»; an http page is dropped (negative)', v2?.verified === true && v2.items.length === 1 && v2.items[0].why === 'a post of the asked length' && v2.items[0].url.startsWith('https://'), v2)
 check('862-2 negative: a v1 body is not a v2 answer', marketAnswerV2({ v: 1, summary: 's', items: [] }) === null, null)
-console.log(bad ? `===MARKET_TEST_FAILED=== ${bad}` : '===MARKET_TEST_OK=== 9 passed')
+// 920-11 (Roma 4202, «Да» 4208): the store's v1.6 `a2a` per starter is kept for the client; a malformed one is no answer (null)
+const row = (a2a) => marketAnswerV2({ v: 2, mode: 'live', summary: 's', items: [{ name: 'Веб-поиск Exa', slug: 'fractera-exa-search-starter', page: 'https://a7v66.throughsongs.com/ru', description: 'web search', price: { amount: 7, currency: 'USD', per: 'once' }, ...(a2a === undefined ? {} : { a2a }) }] })?.items[0]
+const exaRow = row({ supported: false, why: "Exa's terms forbid reselling the search (exa.ai/terms 4.2(e))" })
+check('920-11: a starter not built for a2a — kept with its why', exaRow?.a2a?.supported === false && /4\.2\(e\)/.test(exaRow.a2a.why), exaRow)
+check('920-11: a starter built for a2a — kept', row({ supported: true, why: 'priced capability cards' })?.a2a?.supported === true)
+check('920-11 negative: an older store says nothing → null, never a guess', row(undefined)?.a2a === null)
+check('920-11 negative: a malformed flag («yes» as a string) → null', row({ supported: 'yes', why: 'x' })?.a2a === null)
+console.log(bad ? `===MARKET_TEST_FAILED=== ${bad}` : '===MARKET_TEST_OK=== 13 passed')
 process.exit(bad ? 1 : 0)

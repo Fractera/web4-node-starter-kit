@@ -87,7 +87,9 @@ proposal, accepted 2026-11-27); `references/store-contract-v1.2.md` — the free
 installation tokens; authors install the App instead of handing over a token); `references/store-contract-v1.5.md` — a priced order
 always comes with a Stripe Checkout link, an unpaid order never stands in the way (a new purchase replaces it, `replaces`; 409 only for a paid
 starter), the order status carries the live link, `page` is the author's on every path, the store's card frames the author's page (step
-881). Every call to the store is made by the core and signed with the node's identity; the store never calls a
+881); `references/store-contract-v1.6.md` — one fixed block «Как стартер работает в проекте» on every card (installed once, serves every
+element, each element pays outside services with its own key — the same words in the payer's window, `STARTER_RULES`) and `a2a` per
+starter from its passport's `network` (built for the Lagrix network or not; no declaration, no listing — step 920, Roma 4202). Every call to the store is made by the core and signed with the node's identity; the store never calls a
 project — the project pulls.
 
 ## 5a. Who builds what

@@ -62,6 +62,14 @@ skill `serve-callers` tell an author how to build it.
 by default; never — the node never turns it off (auth, data, root, storage); manual — only a person's word (stripe); auto — the load rule
 may put it to sleep and `wakeOnCall` lets a call wake it. No field — manual. `reason` is required when `default` is off.
 
+## Built for the network — `network` in `OWN-SERVICE-PROPS.json` (node step 920-11; Roma, Telegram 4202, «Да» 4208)
+
+`{ "a2a": true|false, "why": "<one line, ≤200>" }` — the author's declaration whether the element is BUILT to serve outside agents
+through Lagrix (a2a). `visibility` says where it is now (the architect's switch); this says what it is made for. The store shows it on
+every starter and lists no starter without it (store standard v1.6); later only `a2a: true` goes into the network. The guard: malformed
+→ a problem; a native without it → a warning (a rollout never patches a passport, so a hard fail would turn every born native red); a
+custom element is never in the network (Roma 3486) — its silence says no, `a2a: true` is a problem.
+
 ## An outside order and the Lagrix rung (node step 670-6)
 
 - **Inbound a2a order — a plan, not code yet:** `development-docs/development-steps/new-steps/672-a2a-inbound-order-served-by-the-element-door.md`
@@ -77,4 +85,4 @@ may put it to sleep and `wakeOnCall` lets a call wake it. No field — manual. `
 
 A2A required fields of the card and of every skill; extension shape; every door's skill exists; output example on every
 door, input on writing doors; door paths appear in code; every Next `app/api/**/route.ts` is a door or `private`; the
-registry entry fits 1500 characters; warning while `supportedInterfaces` is empty.
+registry entry fits 1500 characters; warning while `supportedInterfaces` is empty; `network` well formed (a native without it — a warning).

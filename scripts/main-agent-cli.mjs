@@ -481,7 +481,8 @@ if (cmd === 'market') {
   // 862-2: signed by the node (search v2 with the client's id); the store says whether it recognised the signature.
   const out = await marketSearch(words, { lang: flag('--lang') || 'ru', dataDir: join(ROOT, 'data', 'node'), root: ROOT, element: flag('--element') || 'market' })
   console.log(`===MARKET_${out.mode === 'live' ? 'LIVE' : 'SIMULATION'}=== ${out.summary}${out.signed ? ` (signed by this node, verified: ${out.verified === true})` : out.why ? ` (unsigned: ${out.why})` : ''}`)
-  for (const x of out.items) console.log(`- ${x.title} (${x.kind}) — ${x.summary} · ${priceText(x.price, flag('--lang') || 'ru')} · ${x.url}${x.why ? ` · why: ${x.why}` : ''}`)
+  // 920-11: the store's v1.6 says per starter whether it is built for a2a (Lagrix); an older store says nothing and nothing is printed
+  for (const x of out.items) console.log(`- ${x.title} (${x.kind}) — ${x.summary} · ${priceText(x.price, flag('--lang') || 'ru')} · ${x.url}${x.why ? ` · why: ${x.why}` : ''}${x.a2a ? ` · a2a: ${x.a2a.supported ? 'supported' : 'not supported'}${x.a2a.why ? ` (${x.a2a.why})` : ''}` : ''}`)
   process.exit(0)
 }
 

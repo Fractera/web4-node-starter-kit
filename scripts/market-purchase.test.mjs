@@ -8,7 +8,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { resetTestOrder, installState, journalFile, orderStatus, ordersFile, purchase, readOrders } from '../lib/web4-items/market-purchase.mjs'
+import { resetTestOrder, installState, journalFile, orderStatus, ordersFile, purchase, readOrders, payerWindow, STARTER_RULES } from '../lib/web4-items/market-purchase.mjs'
 
 let failures = 0
 const check = (label, ok, extra = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${!ok && extra ? ` — ${extra}` : ''}`) }
@@ -194,6 +194,25 @@ try {
 } finally {
   server.close()
   rmSync(root, { recursive: true, force: true })
+}
+
+// 920-8 (Roma 4202, «Да» 4208): the fixed block «как стартер работает в проекте» stands in every payer's window, in both languages; a long
+// cart is named by its count, so the 400 characters keep the total, the block and the consent line. No store, no node: the window's hand is a stub.
+{
+  const put = []
+  const add = (_root, a) => { put.push(a); return { id: 'w' + put.length } }
+  const one = [{ slug: 'fractera-exa-search-starter', name: 'Веб-поиск Exa' }]
+  const many = Array.from({ length: 20 }, (_, i) => ({ slug: `s${i}`, name: `Очень длинное название стартера номер ${i}` }))
+  for (const lang of ['ru', 'en']) {
+    put.length = 0
+    payerWindow('/nonexistent', { order: id('9'), items: one, total: { amount: 7, currency: 'USD' }, checkoutUrl: LINK, by: 'market', lang, add, wall: true })
+    const a = put[0]?.text ?? ''
+    check(`920-8 ${lang}: one starter — its name, the total and the fixed block in the window`, a.includes('Веб-поиск Exa') && a.includes('7.00 USD') && a.includes(STARTER_RULES[lang]) && a.length <= 400, a)
+    put.length = 0
+    payerWindow('/nonexistent', { order: id('9'), items: many, total: { amount: 140, currency: 'USD' }, checkoutUrl: LINK, by: 'market', lang, add, wall: true })
+    const b = put[0]?.text ?? ''
+    check(`920-8 ${lang}: twenty long names — named by count, the block and the consent line survive the 400 cut`, b.length <= 400 && b.includes(STARTER_RULES[lang]) && b.includes(lang === 'en' ? '20 starters' : '20 стартеров') && /(закон|law)/.test(b) && !b.includes('номер 19'), `${b.length}: ${b}`)
+  }
 }
 if (failures) { console.error(`===MARKET_PURCHASE_TEST_FAILED=== ${failures}`); process.exit(1) }
 console.log('===MARKET_PURCHASE_TEST_OK===')
