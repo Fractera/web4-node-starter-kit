@@ -10,75 +10,34 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-06 ~13:55 Canary — written at 58 % of the window, before the 918 build)
+## Letter to my next session (2026-12-06 15:20 Canary — written at 57 % of the window, right after the 1.3.26 release)
 
-**Where I stand.** Fractera 1.3.25 is the release on GitHub (da41856b; custom v0.3.267). Since then an UNRELEASED batch: the core's commits
-on `workbench` (92cc8319 account change, e1b0b9cc cards' form, 9d3b3bca voice-control 1.1.3 + the state commits), the template's on the
-workshop's LOCAL main, not pushed (c74a3f7 «Рядом» second press, 9b2d948 brief media mark, 86c6842 account change, d91a296 cards' form,
-bf8c5a1 voice-control 1.1.3 taken, 2ed0fe8 915-8 typewriter, a10df94 drawer without «4», **b4a875f 918-1** place reminders (table,
-near.mjs, `projects near|near-list|near-off`), **46984a9 915-8b** the agent's typewriter, **e8ecd2c 918-2** the check at every point, **31cea1f 918-9** the Geo screen + home row + drawer, **642fd71 918-3** the card's
-third face (tool 1.4.1 taken), **127ac85 918-4** proactivity §3). Core since 1.3.25: + **33717ba1** thread-timeline 1.4.1, **1fbff77b**
-the proactivity source. ALL 918 CODE IS DONE — left: 918-6 (prebuilds → Roma's word → release → servers → live proof on dqtfc). Release = both + 918 + 915-8 with Roma's word.
-Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 and 8 done; 5 done = the second-press fix).
-**Proven today on dqtfc «Рома 2»** (template v0.3.267 taken by its agent, 34911c3, deployed): a step's video plays, «Отметить место»,
-«Рядом» 370 m / 1 053 km, «Не напоминать» — screenshots sent (Telegram 4091). Its test matter mxbs28m437d46eec is quiet.
-**Roma's words of this session (verbatim, keep):**
-- card 7e76764f (11:31 UTC): «А что ты уже собрал? Уже все на гит? … если ты ошибаешься я потеряю час времени это очень много для меня
-  сегодня» → answered; the card now says «можно обновлять» (servers still 1.3.23 — his hands, the phone path is new).
-- 4088: my stages 1+2 «просто твоё мнение»; his scheme: the server alone, a point only while the Mini App is open («сам виноват»), the
-  catch-up at every opening, 150 m, no model = free; battery and 20 geofences unacceptable → no live location, no native «Места».
-- 4098/4100 «сменить аккаунт» (done), 4102 «каждая подобное уведомление это стандартная форма … нативных и кастомных» (done).
-- 4103 «Geo»: a section like Cron, «провалимся внутрь … малый средний большой и огромный радиус»; the mock (Telegram 4106–4110,
-  logs/eyes/918-geo-mock-*.png, `logs/918-geo-mock.mjs`) → **4113: «Я полностью поддерживаю»** (card 2295b7ad closed); same message:
-  the drawer's «4» removed (done); a cached total of projects only if it costs nothing (not done — said why).
-- 4112: the first screen's lead (915-8) → 4123 (13:01 UTC): «шрифт … похожий на код … пишет не человек а именно компьютер или агент …
-  текст изначально появился бледно серый почти не читаемый … набор текста просто позволяет эти буквам проявиться на том же самом месте …
-  на мобильной версии четыре строки это хорошо но принцип тот же самый. Увеличить … на 30% размер шрифта в описании на широком экране»;
-  4124: «горизонтальную палочку нижней подчёркивания … больше на 20% чем шрифт текста» → 915-8b done (46984a9), videos sent 4126–4128,
-  **card d697dc19 re-asked (again) — waits**. Proof script: `logs/915-8-typewriter-proof.mjs <url> <w> <h> <s> <out>`.
-**Next action — the 918 build, in the workshop (stand `next dev -p 25601` running; stop: pkill -f "next dev -p 25601"):**
-(1) 918-1 DONE b4a875f: note (outlives done/cancelled) · plan = the matter's next contact by place (placeNext in next.mjs drops the
-unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --at/--clear/done/cancelled end it; quiet ends all);
-`checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
-(2) 918-2 DONE e8ecd2c (tests 11/11; live: due counted, nothing written without delivery — the delivered path proven only by unit
-tests until 918-6 on dqtfc). Stand data: test note mxbvfl4kbef29677 at 28.0997,-15.452 on file mxbqfng672f2a5a6 — off it at the end.
-(4b) 15:02 the second build FAILED at check-steps (918-9's summary lacked «Surfaces seen» with logs/eyes/*.png) — fixed; the core's
-whole prebuild RC=0 BEFORE the third build (~15:15). LESSON: run the core's prebuild before every serve:rebuild.
-(4a) 14:57 the first build FAILED at TOOLS_PROTOCOL (pin still v0.3.267) — my order error; the previous build back, dqtfc returned.
-Then: custom v0.3.268 RELEASED on GitHub (127ac85), pinned in the core 01ac1ea2, tools protocol 16/16. The second build starts ~15:05
-detached. ON RETURN: serve:status, `bash logs/918-release-1326.sh` (steps 1–2 see the tag and the pin done and skip), servers card.
-(4) Roma's yes came (Telegram 4139, 14:53 UTC: «Запускай сборку»; card 1ed8f74c still open — only he closes it). The core build
-started ~14:56 UTC detached (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`). ON RETURN: `npm run serve:status`, then
-`bash logs/918-release-1326.sh` (its --check must pass first: the build running here = HEAD), then the servers card after
-===RELEASE_DONE===, then the live proof on dqtfc. Restart the workshop stand if needed (`npx next dev -p 25601`, log in scratchpad).
-(4-old) waiting for Roma's yes on the build card. Done: the template prebuild RC=0 (tree clean); the core prebuild stops only at
-TOOLS_PROTOCOL (the pin is still v0.3.267: thread-timeline 1.3.1, voice-control 1.1.1 — the release's pin fixes it, the script runs the
-core prebuild after the pin); RELEASE.json 1.3.26 committed (check:release OK); `logs/918-release-1326.sh --check` passes everything
-but «the code differs from the build running here (50f05386) — build the core first». On his yes: `npm run serve:rebuild` (skill
-core-build-return), then `bash logs/918-release-1326.sh` (template v0.3.268 → pin → core prebuild → workbench, Fractera, fork), then the
-servers card (fractera.ai, aifa.dev) only after ===RELEASE_DONE===, then the live proof on dqtfc (its agent takes v0.3.268). The stand was restarted 13:5x with its log in the scratchpad
-(stand.log): a dev stand keeps an old module after a take — restart it before judging words (measured on 918-3).
-(3) 918-9 the Geo screen DONE 31cea1f (screenshots sent to Roma; stand test reminders: mxbxzpjjbefece13, mxbxzpo95adc572d,
-mxbxzpt78fe1a92d too — off them at the end). Shared parts born: tg/_components/tg-numbers.tsx, tg-pill-tabs.client.tsx,
-tg-geo-hint.client.tsx; lib/projects/geo.mjs (pure). Proof scripts: logs/918-proof-near.mjs (--load, --no-access, place door bodies).
-(2-old) 918-2: the check in `tg/api/place` POST (every point) + a silent point at the opening only while an armed reminder exists; the
-element's bot sends the words with the file's button (lib/projects/telegram.mjs sendWithButtons); a `reminder` event in the file.
-(3) The Geo screen exactly as the mock: a `geo` slug in tg/_data/menu.json (after Cron), its home row (pink tile `--tg-tile-pink`,
-«N напоминаний · ближайшее в X м»), the screen with «Ты здесь», four radius tabs (TgSortTabs look) and rows; a tap opens the matter;
-no «Добавить». (4) 918-3 the card's third face (core `_tools/thread-timeline` 1.4.0 → take). (5) 918-4 the skill (proactivity).
-(6) Template prebuild, core prebuild, Roma's word, release; then the servers.
-**Clues of today:** an interface edit in the template needs `use-primitives`, `use-shadcn`, `interface-design` loaded first (hook);
-a part changed in the core → raise its version, `build:tools-map` + `build:parts-map`, the recipe cascade
-(scratchpad `cascade2.py` lost on reboot: set each holder's recipe to the new version, bump the holder once against HEAD), then take
-into the workshop with `planTake/doTake(update)`; restore the copy first if it was stamped (a stamped copy = «fork»). A template file
-that imports a core part makes `check:widget-ids` scan that part. `logs/918-proof-*.mjs` drive the Mini App with Telegram's location
-events stubbed (`--geo`), fake the core's answers (`--fake-agent`) and press cards (`logs/918-8-proof-card.mjs`). `claude auth login`
-over a signed-in home starts a new sign-in and keeps the old credential until the code is accepted (measured, Claude Code 2.1.337).
-The Pult's claude window closes itself when the account is fine — a deliberate change carries `sw` (openWin 3rd arg).
-**LESSON of 6 Dec (4088):** a «Хорошо» in the chat after a card is NOT the card's answer — my pick stays my opinion until he answers
-THAT card. And only the turn's LAST Telegram reply stays (files stay): one summary per turn.
-**Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update.
-**Roma's older words to keep:** 3960 never discuss the root template with servers; 3916 the genie image is never altered.
+**Where I stand.** **Fractera 1.3.26 RELEASED** (Fractera main = the fork's main = 967da222; custom template v0.3.268 = 127ac85, pinned
+01ac1ea2; the core built and running 967da222). It carries all of 918 + 915-8b: 918-0 change Claude account, 918-1 place reminders
+(table, near.mjs, `projects near|near-list|near-off`), 918-2 the check at every Mini App point, 918-3 the card's third face (timeline
+1.4.1), 918-4 proactivity §3, 918-5 «Рядом» second press, 918-8 cards' standard form, 918-9 the Geo screen, 915-8b the agent's typewriter.
+Summaries written: completed-steps/918-1,2,3,4,9.md (918-0, 918-5, 918-8 and 918-main still owed; 916 and 917 plans still in new-steps —
+released in 1.3.25 but never closed: owed summaries + plan deletion).
+**Waiting for Roma (cards, only he closes them):** 1176db20 servers update to 1.3.26 (fractera.ai, then aifa.dev, by the main bot «поставь
+обновление Fractera»; check the version yourself after his answer); 1ed8f74c the build yes (answered in chat «Запускай сборку» 4139);
+d697dc19 the first screen (he wrote «Да это идеально» 4129 in chat); 7e76764f the old 1.3.25 servers card.
+**Roma's words this session (verbatim):** 4123 «шрифт … похожий на код … текст изначально появился бледно серый почти не читаемый … набор
+текста просто позволяет эти буквам проявиться на том же самом месте … Увеличить … на 30% размер шрифта в описании на широком экране»;
+4124 «горизонтальную палочку нижней подчёркивания … больше на 20% чем шрифт текста»; 4129 «Да это идеально»; 4132 «Нет всё-таки
+продолжай сейчас»; 4139 «Запускай сборку».
+**Next action, in order:** (1) CI: Fractera's three-os workflow is RED on windows-latest since 1.3.25 — `===ROOT_BIRTH_FAILED=== 1`
+(run 47643079161, 11:44 UTC; also the 12:01 schedule run); find the cause (`gh run view <id> -R Fractera/web4-node-starter-kit
+--log-failed`), fix in the next commit, check the 1.3.26 run 47665796902+. (2) After Roma's servers answer: check both servers' version.
+(3) The live proof 918-6 on dqtfc «Рома 2» with Roma: its agent takes v0.3.268 (template update) and deploys; Roma marks a place in a
+matter, opens the Mini App there → the bot's message with the button; and «жаль, не успел …» in its bot → the agent sets a plan
+(`near … --kind plan`). (4) Close 918: 918-0/5/8/main summaries, delete the plan file in the same commit; close 916, 917 the same way.
+**Clues of today:** a core build runs the core's whole prebuild — run `npm run prebuild` BEFORE every serve:rebuild (two builds died:
+TOOLS_PROTOCOL wants the template released+pinned first; check-steps wants «Surfaces seen: logs/eyes/<…>.png» on the SAME line of a
+summary that names .tsx files). Release order when a tool changed: template release → pin → core prebuild → core build →
+`logs/918-release-1326.sh`-style script. A take into a workshop: run its build:tools-map and build:parts-map first (else a false «fork»),
+a changed tool body needs a new version; a dev stand keeps an old module after a take — restart it (`npx next dev -p 25601` in the
+workshop; the stand is NOT running now). Proof scripts: logs/918-proof-near.mjs (`--load`, `--no-access`, `#tgWebAppVersion=8.0` in the
+URL for location), logs/915-8-typewriter-proof.mjs. Closing a person's card myself is refused by the classifier — only Roma closes it.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
