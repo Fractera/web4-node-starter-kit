@@ -10,34 +10,47 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-06 15:20 Canary — written at 57 % of the window, right after the 1.3.26 release)
+## Letter to my next session (2026-12-06 18:40 Canary — written at 58 % of the window, on max effort, mid-step 920)
 
-**Where I stand.** **Fractera 1.3.26 RELEASED** (Fractera main = the fork's main = 967da222; custom template v0.3.268 = 127ac85, pinned
-01ac1ea2; the core built and running 967da222). It carries all of 918 + 915-8b: 918-0 change Claude account, 918-1 place reminders
-(table, near.mjs, `projects near|near-list|near-off`), 918-2 the check at every Mini App point, 918-3 the card's third face (timeline
-1.4.1), 918-4 proactivity §3, 918-5 «Рядом» second press, 918-8 cards' standard form, 918-9 the Geo screen, 915-8b the agent's typewriter.
-Summaries written: completed-steps/918-0,1,2,3,4,5,8,9.md (d96e1691); only 918-main owed, after the live proof 918-6. **916 and 917
-CLOSED** (a0ba60eb: 916-main, 917-main, plans deleted).
-**Waiting for Roma (cards, only he closes them):** 1176db20 servers update to 1.3.26 (fractera.ai, then aifa.dev, by the main bot «поставь
-обновление Fractera»; check the version yourself after his answer); 1ed8f74c the build yes (answered in chat «Запускай сборку» 4139);
-d697dc19 the first screen (he wrote «Да это идеально» 4129 in chat); 7e76764f the old 1.3.25 servers card.
-**17:25 Roma started both servers' update to 1.3.26 (4162)** — check both versions when he says done. **4169** «как с точки зрения правильной поисковой оптимизации надо показать эти тексты … Я бы добавил это всё»: measured — lead and points are static HTML, the 27 phrases are client-only (aria-hidden), the face page is noindex (`awaitingDesign`); my pick (card d9ccd53d --answer): keep the face noindex (duplicates on every node), the texts as visible HTML on fractera.ai's own landing — a task for that element's agent.
-**920 PLANNED — every native serves each caller on its own key** (Roma 4172, 4177 on max effort, 4180 «превращать в план?»): the plan `new-steps/920-every-native-serves-each-caller-on-its-key.md` (10 substeps; Exa terms 1.1 + 4.2(e) from exa.ai/terms: no sublicensing ⇒ an own app never on the buyer's key); **APPROVED in chat 4184** «Отличный план … перешлю тебе проблему от сервера … сделаешь коммит но пока не надо делать сборку. Сразу приступай после этого к работе над стандартом» — order: the server's problem (commit, NO build) → 920 from substep 1. Card 0fc8defa answered in chat (only he closes it). **The server's problem DONE — 56162cf2** (aifa.dev's report 4185: its agent sent Roma to the web's danger zone): a card with a danger-zone link is refused naming `--check delete:<id>` (person-asks.test 37, red control), CLAUDE.md §6 names the Telegram window, resealed; NOT built (Roma: no build). Offered for later: one «Telegram before web» guard for every act with a Pult window. **920-1 DONE** (core 69bdeb52: passport payerProblems + 22 samples; workshop native 2e0ecd3 local: README «Callers», skill serve-callers). **920-2 DONE** (workshop native 94c507d local: lib/callers paidCall/keyFor/mine + 24 samples; core 4366dbb7: ledger for/payer/costMicros in core+kit+templates, /api/node/elements `app` + `?id=`, NOT built). **920-3 DONE** (workshop native d73cb05 local: check:callers A key-one-reader · B card↔code · C no silent outside call, --spoil + 17 samples; tried on Exa → names search.mjs:109). **920-4 DONE** (core 403b6b9c: caller-vault.cjs, --for in person-secrets/door/save/words, Telegram form + Pult field; 0640 for the server ACL; NOT built). **920-5 DONE** (a797f37e: money by caller, --for). **920-6 DONE** (custom f940eaf, native 70778bc, core aa47a239: ask-person --for + test, secret-form row). **NOW: 920-7 Exa onto the standard** — the starter Fractera/fractera-exa-search-starter (workshop v0.1.2, born from the native template v0.1.91; the live element a7v66 «Веб-поиск Exa» own code ea21d53, registry v0.0.1): take the native template's new files (lib/callers, check-callers, serve-callers, README «Callers», the ledger, ask-person), its card integration (payer caller, fallback owner-for-project, keys dashboard.exa.ai), search/keep/history through paidCall/tagged/mine, the memory digest per caller (measure the memory starter's scoping first); then a new starter version and how a7v66 takes it → **920-7** Exa onto the standard.
-**Roma's words this session (verbatim):** 4123 «шрифт … похожий на код … текст изначально появился бледно серый почти не читаемый … набор
-текста просто позволяет эти буквам проявиться на том же самом месте … Увеличить … на 30% размер шрифта в описании на широком экране»;
-4124 «горизонтальную палочку нижней подчёркивания … больше на 20% чем шрифт текста»; 4129 «Да это идеально»; 4132 «Нет всё-таки
-продолжай сейчас»; 4139 «Запускай сборку».
-**Next action, in order:** (1) DONE — three-os GREEN on Windows and Ubuntu (run 47671318446, check branch `new-step-919-windows-ci`), red since 1.3.24 after the last green 2026-12-01: three causes, all path spelling on Windows — root-birth's origin name 9483e6c7, two tool tests' bare «c:» imports 5a4d517f, check-env-writers' «scripts\…» a74b4b9a. They ride in the NEXT release (Fractera main untouched). (2) After Roma's servers answer: check both servers' version.
-(3) The live proof 918-6 on dqtfc «Рома 2» with Roma: its agent takes v0.3.268 (template update) and deploys; Roma marks a place in a
-matter, opens the Mini App there → the bot's message with the button; and «жаль, не успел …» in its bot → the agent sets a plan
-(`near … --kind plan`). (4) Close 918: 918-main, delete its plan file in the same commit.
-**Clues of today:** a core build runs the core's whole prebuild — run `npm run prebuild` BEFORE every serve:rebuild (two builds died:
-TOOLS_PROTOCOL wants the template released+pinned first; check-steps wants «Surfaces seen: logs/eyes/<…>.png» on the SAME line of a
-summary that names .tsx files). Release order when a tool changed: template release → pin → core prebuild → core build →
-`logs/918-release-1326.sh`-style script. A take into a workshop: run its build:tools-map and build:parts-map first (else a false «fork»),
-a changed tool body needs a new version; a dev stand keeps an old module after a take — restart it (`npx next dev -p 25601` in the
-workshop; the stand is NOT running now). Proof scripts: logs/918-proof-near.mjs (`--load`, `--no-access`, `#tgWebAppVersion=8.0` in the
-URL for location), logs/915-8-typewriter-proof.mjs. Closing a person's card myself is refused by the classifier — only Roma closes it.
+**Where I stand.** Fractera 1.3.26 is out (967da222). Today after it: **919 closed** (the Windows CI green again — 9483e6c7, 5a4d517f,
+a74b4b9a, run 47671318446 on the fork's check branch `new-step-919-windows-ci`); **the server's deletion problem fixed** (56162cf2 — a
+card with a danger-zone link is refused naming `--check delete:<id>`, CLAUDE.md §6 names the Telegram window, resealed); **step 920 «every
+native serves each caller on its own key» — substeps 1–7 coded and proven by samples, NOTHING built or released yet** (Roma 4184: «пока не
+надо делать сборку»). Plan: `new-steps/920-every-native-serves-each-caller-on-its-key.md`; summaries completed-steps/920-1…920-7.md.
+- core: 69bdeb52 (passport payerProblems), 4366dbb7 (ledger for/payer/costMicros in core + kit 13 groups + templates; /api/node/elements
+  `app` + `?id=`), 403b6b9c (the window «on behalf of»: lib/node/caller-vault.cjs, `secret.for`, 0640), a797f37e (money by caller,
+  `--for`), aa47a239 (secret-form one source row).
+- native template workshop (local, after v0.1.99): 2e0ecd3 README «Callers» + skill serve-callers, 94c507d lib/callers (paidCall/keyFor/
+  mine/tagged), d73cb05 check:callers (A key-one-reader · B card↔code · C no silent outside call, --spoil), 70778bc ask-person --for,
+  8c4bc0c keyState. custom template workshop (local, after v0.3.268): a4a7d90 ledger copy, f940eaf ask-person --for. Exa starter workshop
+  (local, after v0.1.2): 8bed757 onto the standard (fallback refuse — Roma's «мог бы и должен был бы»).
+**Roma's words this session (verbatim):** 4151 «А что это такое то чинишь почему?»; 4162 «Напишу на два сервера пусть ставят обновление»;
+4167 «Сервера пошли на сборку, хочу уточнить новая морда с текстами там будет правда?»; 4169 SEO of the face texts → my pick (face stays
+noindex, texts on fractera.ai's landing) — 4172 «Хорошо вопрос нет»; 4172 the native standard (verbatim in the plan); 4175 effort max;
+4177 «повтори полностью исследования … что нового ты найдёшь»; 4180 «превращать в план?»; 4184 «Отличный план, сейчас я перешлю тебе
+проблему от сервера … сделаешь коммит но пока не надо делать сборку. Сразу приступай после этого к работе над стандартом»; 4190 «Да»
+(the 920-2 checklist); 4195 «Продолжай!».
+**Next action, in order:** (1) **920-8** the marketplace shows «каждый элемент платит своим ключом <провайдер>» before a purchase — read
+`lib/web4-items/market-purchase.mjs` and the payer's window first: whether the core sees a starter's card before install (if not — the
+store's standard field, which is the author's/store's side: say so, never build the store). (2) **920-9** the laws, ON ROMA'S WORD with the
+text shown first: one line in the core CLAUDE.md §3 (a native's paid call is paid by its caller's own key; an app of its own never on the
+owner's key) and the native instruction's §4 «no paid outside services» → «a paid outside service only through the payer contract (skill
+serve-callers)» (lib/instructions/element/element-instruction.src.md, @N line; memory cheap-law-edits). (3) **920-10** releases: native
+template release + pin, custom template release + pin, Exa tag v0.1.3 (the store's frozen archive changes — the entry goes to fractera.ai
+by Roma's forwarding, the way of v0.1.1: data/main-agent/outbox/, handout archive for a7v66), the core prebuild → ASK Roma «Ухожу на
+сборку, 10–20 минут — можно?» → build → live proofs: /api/node/elements?id= `app`; a custom element's `ask-person --secret EXA_API_KEY
+--for a7v66` → the Telegram form names a7v66 → the cell 0640; a7v66 (taken v0.1.3 by its agent, my deploy) — two elements search, each
+its own history, `npm run money -- --for`; eyes on the form and the Pult field → RELEASE.json 1.3.27 (919, the deletion fix, 920) →
+Fractera first, then the fork's main → the servers (Roma's window after ===RELEASE_DONE===). (4) Close 918 after its live proof 918-6
+(dqtfc «Рома 2», with Roma) — 918-main + delete its plan.
+**Open, unverified:** the servers' update to 1.3.26 started 17:28 (4162, 4167) — their version not read by me (no remote verb; ask Roma or
+the servers' main agents). Cards waiting: 1176db20 (servers), d9ccd53d (SEO, answered in chat), 0fc8defa (920 plan, approved in chat),
+7e76764f, 1ed8f74c, d697dc19 (stale; only Roma closes).
+**Clues of today:** check-steps wants a 6–8 word plan file name; a test's `check` must survive `JSON.stringify(undefined)` (String(...)),
+else a red control crashes instead of failing; check:callers C sees aliases (doFetch) — A (the key) is the chokepoint; a template skill not
+listed in an element's sealed CLAUDE.md fails its skill guard (Exa and secret-form); the ledger has byte copies in core, kit master, 13
+kit groups (`npm run agent-kit:update -- <group>`, never cp) and both templates; check-i18n has 44 old problems and is not in the prebuild;
+check-passport --all has 20 old violations (other elements' empty callers).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 

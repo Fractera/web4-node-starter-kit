@@ -66,7 +66,7 @@ element lives without the core». Advice in the window: a separate key for every
    `npm run money` groups by caller; skill `money-and-resources`. Proof: ledger test; money with two callers.
 6. **[DONE — workshops custom f940eaf, native 70778bc, core aa47a239, completed-steps/920-6.md] The caller's side** — custom template: skill line «a native answered `no_caller_key` → `npm run ask-person -- … --secret <NAME>
    --for <native> --where <url>`, never the key in a chat or in code»; its `ask-person` passes `--for`. Proof: the template's test; live in 7.
-7. **Exa onto the standard** (Roma's exception 868 — my starter): search through `paidCall` (`payer: caller`,
+7. **[CODE DONE — Exa workshop 8bed757, native 8c4bc0c, completed-steps/920-7.md; the live run in 10] Exa onto the standard** (Roma's exception 868 — my starter): search through `paidCall` (`payer: caller`,
    `fallback: owner-for-project`), history and keep per caller, the memory digest per caller (measure first how the memory starter
    scopes a sub-space; no scope → the digest stops mixing callers), its card, README, ledger lines; both holes closed. Proof: Exa tests
    (A/B, own app refused, the ledger line); live on this node — two elements search, each sees only its own, `npm run money` two lines.
