@@ -42,6 +42,8 @@ unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --a
 `checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
 (2) 918-2 DONE e8ecd2c (tests 11/11; live: due counted, nothing written without delivery — the delivered path proven only by unit
 tests until 918-6 on dqtfc). Stand data: test note mxbvfl4kbef29677 at 28.0997,-15.452 on file mxbqfng672f2a5a6 — off it at the end.
+(4b) 15:02 the second build FAILED at check-steps (918-9's summary lacked «Surfaces seen» with logs/eyes/*.png) — fixed; the core's
+whole prebuild RC=0 BEFORE the third build (~15:15). LESSON: run the core's prebuild before every serve:rebuild.
 (4a) 14:57 the first build FAILED at TOOLS_PROTOCOL (pin still v0.3.267) — my order error; the previous build back, dqtfc returned.
 Then: custom v0.3.268 RELEASED on GitHub (127ac85), pinned in the core 01ac1ea2, tools protocol 16/16. The second build starts ~15:05
 detached. ON RETURN: serve:status, `bash logs/918-release-1326.sh` (steps 1–2 see the tag and the pin done and skip), servers card.
