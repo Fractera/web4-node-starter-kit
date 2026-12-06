@@ -43,6 +43,10 @@ dqtfc's own note: `projects brief` shows no video mark in a step's line. Card 7e
 Mini App is open, «сам виноват» otherwise; the catch-up at every opening; 150 m; no model — free); battery and 20 geofences unacceptable.
 Cards 5f4e038b and 3a358456 DROPPED; the 918 plan rewritten (6 substeps, no «Места», no live location). **Card 4662ea21** asks his yes
 on the say-back — no 918 code before it.
+**Workshop custom (local main, NOT pushed — rides in the 918 release):** c74a3f7 (918-5: «Рядом» opens its window on the SECOND press —
+proven on the stand by tap and click, first press false / second true; the old code on dqtfc true on the first tap) · 9b2d948 (brief
+and pull name a step's media `video media:<id>`, proven on a copy of the stand's DB with a negative control). The stand is stopped.
+dqtfc's test matter is quiet («Не напоминать» pressed live: POST next 200) — no 10:00 nudge tomorrow.
 **Next action.** (1) His answer on 4662ea21 → 918-1 (the table and `near`), then 2–6 in the workshop. (2) The servers (card 7e76764f).
 **Roma's words to keep (6 Dec):** 4065 «дату следующего контакта … по твоему собственному усмотрению возможно ты спросишь об этом в чате» —
 the agent sets the next contact itself; the card's buttons are the rare case. 4056 — an approved mock's LOOK is the approval, not only
