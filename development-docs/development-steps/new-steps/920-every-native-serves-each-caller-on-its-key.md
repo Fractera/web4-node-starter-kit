@@ -70,8 +70,11 @@ element lives without the core». Advice in the window: a separate key for every
    `fallback: owner-for-project`), history and keep per caller, the memory digest per caller (measure first how the memory starter
    scopes a sub-space; no scope → the digest stops mixing callers), its card, README, ledger lines; both holes closed. Proof: Exa tests
    (A/B, own app refused, the ledger line); live on this node — two elements search, each sees only its own, `npm run money` two lines.
-8. **The marketplace shows it before a purchase** — the store card and the payer's window say «каждый элемент платит своим ключом
-   <провайдер>» from the card's `payer`. Proof: market-offer test; eyes on the window.
+8. **[REMOVED — Roma 4200, 2026-12-06 18:39 UTC]** «Стоп давай уточним что значит MarketPlace каждый элемент платит своим ключом? Я тебе
+   никогда не говорил что мы делаем таким образом? … Я тебе сказал что в установленном элементе существуют API которые позволяет элементу
+   взаимодействовать например с сервисом exa. И каждый элемент сам отвечает за это. Сам платит своими деньгами сам держит подписку. … В моем
+   понимании маркетплейс вообще не должен претерпеть никаких изменений». The line in the payer's window was my own addition, never his
+   words; nothing of it was written (only code read). The marketplace stays untouched. One Exa per project, every element calls it on its own key.
 9. **Laws** — one line in the core's instruction (section 3) and in the native template's sealed instruction, drafted here, written only
    on Roma's word (memory «cheap law edits»: template guards first, a behaviour harness, a clean window).
    **Found in 920-1:** the native instruction's section 4 says «The core shows a native element neither «Working process» nor «Payments»:

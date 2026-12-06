@@ -30,9 +30,11 @@ noindex, texts on fractera.ai's landing) — 4172 «Хорошо вопрос н
 4177 «повтори полностью исследования … что нового ты найдёшь»; 4180 «превращать в план?»; 4184 «Отличный план, сейчас я перешлю тебе
 проблему от сервера … сделаешь коммит но пока не надо делать сборку. Сразу приступай после этого к работе над стандартом»; 4190 «Да»
 (the 920-2 checklist); 4195 «Продолжай!».
-**Next action, in order:** (1) **920-8** the marketplace shows «каждый элемент платит своим ключом <провайдер>» before a purchase — read
-`lib/web4-items/market-purchase.mjs` and the payer's window first: whether the core sees a starter's card before install (if not — the
-store's standard field, which is the author's/store's side: say so, never build the store). (2) **920-9** the laws, ON ROMA'S WORD with the
+**Roma 4200 (18:39 UTC, verbatim):** «Стоп давай уточним что значит MarketPlace каждый элемент платит своим ключом? … каждый элемент сам
+отвечает за это. Сам платит своими деньгами сам держит подписку. Я тебе никогда не говорил что каждый элемент ставит себе свой собственный
+нативный элемент из маркетплейса? В моем понимании маркетплейс вообще не должен претерпеть никаких изменений» → 920-8 REMOVED (my own
+addition, nothing written); answered in Telegram 4201 (one Exa per project, each element its own key — his 4172 scheme, in code 920-1..7).
+**Next action, in order:** (1) 920-8 — removed, the marketplace is not touched. (2) **920-9** the laws, ON ROMA'S WORD with the
 text shown first: one line in the core CLAUDE.md §3 (a native's paid call is paid by its caller's own key; an app of its own never on the
 owner's key) and the native instruction's §4 «no paid outside services» → «a paid outside service only through the payer contract (skill
 serve-callers)» (lib/instructions/element/element-instruction.src.md, @N line; memory cheap-law-edits). (3) **920-10** releases: native
