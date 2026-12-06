@@ -10,83 +10,48 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-06 ~11:40 Canary — written at 43 % of the window, Roma's plan 4078: plan → reset → the second part)
+## Letter to my next session (2026-12-06 ~13:55 Canary — written at 58 % of the window, before the 918 build)
 
-**Where I stand.** Fractera **1.3.25 RELEASED** (~11:24): Fractera main = the fork's main = da41856b (ls-remote), custom **v0.3.267**
-on GitHub and pinned — 916 «живое дело» + 917 «места, четыре вкладки» + **917-8 the approved matter card** (Roma 4056: my screens showed
-the OLD timeline — I had carried the 916 mock's content, not its look; now tool thread-timeline 1.3.1: every step its own card, the next
-contact orange with «Другое время» / «Не напоминать» through the template door tg/api/next on lib/projects/next.mjs, proven on the stand).
-No core build here: this node still answers /api/health release 1.3.24 (50f05386) — harmless, its code is the same; rebuild only with a
-real code change. `prove:build-wall` OK on c76cad6b (58 s).
-**Servers (Roma 4077 «давай запускай сборку»):** both on 1.3.23 (fractera.ai 8bed6706, aifa.dev 1b20ef70). This Chrome is signed OUT of
-architect.fractera.ai (guest, no update strip) — I never sign in for him; card **7e76764f** gives the phone path: «привет» to a custom
-element's bot, «поставь обновление Fractera» to the server's main bot, «привет» again; fractera.ai, then aifa.dev. On his answer:
-`curl -s https://architect.<zone>/api/health` → release 1.3.25, then the walled bots' before/after in the proofs. He tests 916/917 live
-(«может быть … ещё конфликты вернуться»): an element there takes v0.3.267 by its «Обновить»; his test element was htw6m on aifa.dev.
-**12:31 Canary, Roma on card 7e76764f (verbatim):** «А что ты уже собрал? Уже все на гит? То есть все скриншоты которые ты мне
-нарисовал они уже реализованы верно? Они уже будут работать я прямо сейчас могу делать это на сервере? Потому что если ты ошибаешься я
-потеряю час времени это очень много для меня сегодня». My answer (Telegram 4086, card again): GitHub all there; the stand proved the
-card, its buttons, marks, tabs; NOT proven — a step's video, «Рядом» on a phone, any live element on v0.3.267, the phone update path
-(1.3.23 went by panel buttons); server update fine now, the live 916/917 test waits — **I PROMISED to prove the video and «Рядом»
-myself first and send screenshots**: on dqtfc «Рома 2» (the template's test bench) — `npm run template -- offer custom dqtfc`, deploy,
-eyes; then the screenshots to him.
-dqtfc offered v0.3.260 → v0.3.267 at 12:42 Canary (286 paths, its agent merges; after its report: `npm run template -- taken custom
-dqtfc v0.3.267`, then deploy + eyes). **918-1 card 3a358456** (12:44): the scratch bot @fr_geo_probe_fbe267_bot by the factory link;
-`node logs/918-1-geo-probe.mjs take | read | report | kill` (outside git; no process runs — Telegram keeps the points 24 h).
-**12:50 the promise KEPT** (Telegram 4091–4094, three screenshots logs/eyes/918-proof-*.png): on dqtfc (v0.3.267 deployed, 34911c3)
-the test matter mxbs28m437d46eec (team/partners) — the video plays (readyState 4, 1.88 of 4 s; media 200 video/mp4 28524 B, a bogus id
-404, a guest through the domain 401); «Отметить место здесь» posted check+request location, POST place 200, «На карте» appeared;
-«Рядом» 370 m from a near point, 1 053 km from Madrid. Telegram's side was my stub (`logs/918-proof-near.mjs`, the web-events protocol).
-DEFECT of 917 found: «Рядом» opens its window on the FIRST press (Radix mousedown + onClick of the re-rendered trigger) — rides in 918.
-dqtfc's own note: `projects brief` shows no video mark in a step's line. Card 7e76764f now says «можно обновлять».
-**Roma 4088 (11:50 UTC) — verbatim in the 918 plan:** my stages 1+2 were NOT agreed; his scheme is server-only (a point only while the
-Mini App is open, «сам виноват» otherwise; the catch-up at every opening; 150 m; no model — free); battery and 20 geofences unacceptable.
-Cards 5f4e038b and 3a358456 DROPPED; the 918 plan rewritten (6 substeps, no «Места», no live location). **Card 4662ea21** asks his yes
-on the say-back — no 918 code before it.
-**Workshop custom (local main, NOT pushed — rides in the 918 release):** c74a3f7 (918-5: «Рядом» opens its window on the SECOND press —
-proven on the stand by tap and click, first press false / second true; the old code on dqtfc true on the first tap) · 9b2d948 (brief
-and pull name a step's media `video media:<id>`, proven on a copy of the stand's DB with a negative control). The stand is stopped.
-dqtfc's test matter is quiet («Не напоминать» pressed live: POST next 200) — no 10:00 nudge tomorrow.
-**13:40 Canary — the 918 batch so far** (all UNRELEASED; the template's commits on the workshop's local main, the core's on workbench):
-- Roma 4098/4100 «сменить аккаунт» → 918-0 done: core 92cc8319 (Pult + native Mini App, the window stays open while the account works,
-  a recalled form reopens), template 86c6842 (the agent card row → the core's view=claude). Measured: `claude auth login` over a
-  signed-in home starts a new sign-in and keeps the old credential until the code is accepted.
-- Roma 4102 (verbatim in his words: «каждая подобное уведомление это стандартная форма … в равной степени нативных элементов и
-  кастомных») → 918-8 done: core e1b0b9cc (any card without a secret takes comment/voice/files; the Pult's plain cards show the optional
-  comment; my-agent passes reply/attach/unattach for an element's own cards; voice-control 1.1.2 truncates its model name), template
-  d91a296 (tg-wait-answer.client.tsx: VoiceControl via /api/agent-kit/core/api/transcribe + files; answer required only on --answer).
-- Roma 4103 «Geo» (a section like Cron: «Ты здесь», radii 150 м · 1 км · 5 км · 10 км, the reminders around) → the MOCK sent
-  (Telegram 4106–4110, logs/eyes/918-geo-mock-*.png, drawn by `logs/918-geo-mock.mjs` on the stand's real screens; pink tile — red
-  means overdue here); **card 2295b7ad waits for his yes** before any Geo code. 918's «Строим так» (4098) closed card 4662ea21.
-- Roma 4112 (12:40 UTC) — a NEW task for the template's first screen (915-8): the lead line is too small; on a phone a bigger, better
-  font; on a wide screen a typewriter: a blinking cursor, «Возьмите телефон», 1 s, «Откройте Telegram», 1 s, «Говорите с агентом так,
-  будто вам подвластны все технологии мира», 3 s, then the cycle of his phrases (open source, privacy, proactive reminders, reminders by
-  place, a 1 000 000 000-token window, 82 languages, the ready infrastructure, the marketplace both ways, «разбор», requests turned into
-  scripts, your ideas tracked, ~920 sleeping servers) + 10–15 of mine; at most two lines. A screenshot first, then his word.
-- The stand `next dev -p 25601` RUNS in the workshop (stop: pkill -f "next dev -p 25601").
-**Next action.** (0) 915-8: the screenshot of the lead line. (1) His answer on 2295b7ad (Geo) → 918-1… (1b) His answer on 4662ea21 → 918-1 (the table and `near`), then 2–6 in the workshop. (2) The servers (card 7e76764f).
-**Roma's words to keep (6 Dec):** 4065 «дату следующего контакта … по твоему собственному усмотрению возможно ты спросишь об этом в чате» —
-the agent sets the next contact itself; the card's buttons are the rare case. 4056 — an approved mock's LOOK is the approval, not only
-its content: carry both, compare screenshots to the mock before sending.
-**Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
-offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
-**Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
-относительно этого шаблона» — never discuss the root template with servers. 3921 «джин должен быть статической». 3916 the image
-must never be altered (I ruined it by clearing alpha — never touch pixels again). 3926 genie bottom on the hint line, may leave the
-screen on the left, none on tablets/phones.
-**Clues:** the workshop slip — `git checkout <tag> --` with no path detaches HEAD (use git show tag:path); zsh does not split
-`set -- $s` (use ${p%%:*}); eyes waits for networkidle — an unread fetch body keeps it busy; the 1 Dec memory-agent fix for the same
-401 lives only in this node's memory folder (never released).
-**Clues of 6 Dec:** a taken tool copy is never edited — change the core's `_tools/<id>`, raise its version, `npm run build:tools-map` then
-`build:parts-map` in the core, then `planTake/doTake` from `lib/parts/take.mjs` with update into the workshop (done for 1.1.0 and 1.2.0);
-a new Mini App door needs a line in the workshop's scripts/check-routes.mjs ALLOWED and in OWN-SERVICE-PROPS/A2A-CARD.json private doors;
-the dev stand caches the server shell — restart it to see dictionary changes; the clock re-arms a passed check (914), so «overdue» =
-the newest event is a `reminder` (asked, unanswered).
-**LESSON of 6 Dec (4088):** a «Хорошо» in the chat after a card is NOT the card's answer — my pick on a card stays my opinion until he
-answers THAT card; never write «read as a go» into a plan. And «Telegram's last reply only stays»: one summary per turn, files stay.
-**LESSONS of 5 Dec (keep):** Roma 3808 — a found defect rides in the same batch and build, never «a separate step»; 3812/3813 — build
-HIS scheme, never my shortcut; 3832 — no release without his explicit word, even when ready; a server agent's review is a gift: answer
-each point by letter; «Кошмар» (3895) — a drawn clipart figure is below his bar: say the honest score before he sees it.
+**Where I stand.** Fractera 1.3.25 is the release on GitHub (da41856b; custom v0.3.267). Since then an UNRELEASED batch: the core's commits
+on `workbench` (92cc8319 account change, e1b0b9cc cards' form, 9d3b3bca voice-control 1.1.3 + the state commits), the template's on the
+workshop's LOCAL main, not pushed (c74a3f7 «Рядом» second press, 9b2d948 brief media mark, 86c6842 account change, d91a296 cards' form,
+bf8c5a1 voice-control 1.1.3 taken, 2ed0fe8 915-8 typewriter, a10df94 drawer without «4»). Release = both + 918 + 915-8 with Roma's word.
+Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 and 8 done; 5 done = the second-press fix).
+**Proven today on dqtfc «Рома 2»** (template v0.3.267 taken by its agent, 34911c3, deployed): a step's video plays, «Отметить место»,
+«Рядом» 370 m / 1 053 km, «Не напоминать» — screenshots sent (Telegram 4091). Its test matter mxbs28m437d46eec is quiet.
+**Roma's words of this session (verbatim, keep):**
+- card 7e76764f (11:31 UTC): «А что ты уже собрал? Уже все на гит? … если ты ошибаешься я потеряю час времени это очень много для меня
+  сегодня» → answered; the card now says «можно обновлять» (servers still 1.3.23 — his hands, the phone path is new).
+- 4088: my stages 1+2 «просто твоё мнение»; his scheme: the server alone, a point only while the Mini App is open («сам виноват»), the
+  catch-up at every opening, 150 m, no model = free; battery and 20 geofences unacceptable → no live location, no native «Места».
+- 4098/4100 «сменить аккаунт» (done), 4102 «каждая подобное уведомление это стандартная форма … нативных и кастомных» (done).
+- 4103 «Geo»: a section like Cron, «провалимся внутрь … малый средний большой и огромный радиус»; the mock (Telegram 4106–4110,
+  logs/eyes/918-geo-mock-*.png, `logs/918-geo-mock.mjs`) → **4113: «Я полностью поддерживаю»** (card 2295b7ad closed); same message:
+  the drawer's «4» removed (done); a cached total of projects only if it costs nothing (not done — said why).
+- 4112: the first screen's lead (915-8, done: phone larger Nunito; wide typewriter, 27 phrases) → sent 4115–4118; **card d697dc19 waits**.
+**Next action — the 918 build, in the workshop (stand `next dev -p 25601` running; stop: pkill -f "next dev -p 25601"):**
+(1) 918-1: `tg_place_reminders` in THREAD_TABLES (lib/projects/threads.mjs) + lib/projects/near.mjs (pure: radius classes 150 · 1000 ·
+5000 · 10000, `dueReminders(list, point, now)` — armed, within radius, a new visit = 12 h since `inside_at`) + `npm run projects -- near
+<file> "<words>" --place "<name>" [--radius] [--step <id> | --point lat,lon] [--kind note|plan]`, `near-list`, `near-off`; quietFile
+switches them off; unit test with negative controls into `test:projects`.
+(2) 918-2: the check in `tg/api/place` POST (every point) + a silent point at the opening only while an armed reminder exists; the
+element's bot sends the words with the file's button (lib/projects/telegram.mjs sendWithButtons); a `reminder` event in the file.
+(3) The Geo screen exactly as the mock: a `geo` slug in tg/_data/menu.json (after Cron), its home row (pink tile `--tg-tile-pink`,
+«N напоминаний · ближайшее в X м»), the screen with «Ты здесь», four radius tabs (TgSortTabs look) and rows; a tap opens the matter;
+no «Добавить». (4) 918-3 the card's third face (core `_tools/thread-timeline` 1.4.0 → take). (5) 918-4 the skill (proactivity).
+(6) Template prebuild, core prebuild, Roma's word, release; then the servers.
+**Clues of today:** an interface edit in the template needs `use-primitives`, `use-shadcn`, `interface-design` loaded first (hook);
+a part changed in the core → raise its version, `build:tools-map` + `build:parts-map`, the recipe cascade
+(scratchpad `cascade2.py` lost on reboot: set each holder's recipe to the new version, bump the holder once against HEAD), then take
+into the workshop with `planTake/doTake(update)`; restore the copy first if it was stamped (a stamped copy = «fork»). A template file
+that imports a core part makes `check:widget-ids` scan that part. `logs/918-proof-*.mjs` drive the Mini App with Telegram's location
+events stubbed (`--geo`), fake the core's answers (`--fake-agent`) and press cards (`logs/918-8-proof-card.mjs`). `claude auth login`
+over a signed-in home starts a new sign-in and keeps the old credential until the code is accepted (measured, Claude Code 2.1.337).
+The Pult's claude window closes itself when the account is fine — a deliberate change carries `sw` (openWin 3rd arg).
+**LESSON of 6 Dec (4088):** a «Хорошо» in the chat after a card is NOT the card's answer — my pick stays my opinion until he answers
+THAT card. And only the turn's LAST Telegram reply stays (files stay): one summary per turn.
+**Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update.
+**Roma's older words to keep:** 3960 never discuss the root template with servers; 3916 the genie image is never altered.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
