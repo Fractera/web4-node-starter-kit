@@ -1,19 +1,19 @@
 {
-  "version": "1.3.25",
+  "version": "1.3.26",
   "date": "2026-12-06",
   "notes": {
     "en": [
-      "Projects in the Mini App: four orders on every screen: Current (the default), Latest, Popular and Nearby; the empty directions wait under «All directions».",
-      "Every step of a matter has its place: from your words or your nearest point in time. «On the map» opens Google Maps or sends the place to your chat.",
-      "«Nearby» counts from a matter's first or last event; with «Keep where I was at every opening» on, the Mini App keeps your point each time you open it.",
-      "A living matter: each step is its own card, a mark on every row, the next contact on top with «Another time» and «Don't remind», a step's photo or video in its card.",
+      "Reminders by place that never expire: «never order here again», or «the Louvre we missed». They fire when you open the Mini App inside the circle — once per visit, from your element's bot.",
+      "«Geo» in the Mini App: every reminder by place around you in four circles — 150 m, 1 km, 5 km, 10 km — the nearest first; a matter's next contact can be a place too («Next contact · by place»).",
+      "Every card that asks you something is one standard form: your comment, a voice note or files go with your answer; «Change Claude account» in the Pult and in an element's Mini App.",
+      "The first screen of a new element: the lead is printed by an agent in a code face, every letter appearing in its own place.",
       "New custom elements get all of this at birth; an existing one takes it with its template update."
     ],
     "ru": [
-      "Проекты в Mini App: четыре порядка на каждом экране — «Актуальные» (по умолчанию), «Последние», «Популярные» и «Рядом»; пустые направления ждут под «Все направления».",
-      "У каждого шага дела есть место: из ваших слов или ваша ближайшая по времени точка. «На карте» открывает Google Карты или присылает место в чат.",
-      "«Рядом» считает от первого или от последнего события дела; с включённым «Записывать, где я был, при каждом открытии» Mini App хранит вашу точку при каждом открытии.",
-      "Живое дело: каждый шаг — своя карточка, метка на каждой строке, следующий контакт сверху с кнопками «Другое время» и «Не напоминать», фото или видео шага в его карточке.",
+      "Напоминания по месту, которые не исчезают со временем: «больше не ужинать здесь» или «Лувр, куда не успели». Срабатывают, когда вы открываете Mini App внутри круга, — раз за визит, от бота элемента.",
+      "«Geo» в Mini App: все напоминания по месту в четырёх кругах — 150 м, 1 км, 5 км, 10 км, — ближайшие первыми; следующим контактом дела может быть место («Следующий контакт · по месту»).",
+      "Каждая карточка с вопросом к вам — одна стандартная форма: к ответу можно приложить комментарий, голос или файлы; «Сменить аккаунт Claude» в Пульте и в Mini App элемента.",
+      "Первый экран нового элемента: подзаголовок печатает агент кодовым шрифтом, каждая буква проявляется на своём месте.",
       "Новые кастомные элементы получают всё это при рождении, существующие — обновлением своего шаблона."
     ]
   }
