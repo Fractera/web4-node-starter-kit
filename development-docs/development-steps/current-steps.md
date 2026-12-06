@@ -16,7 +16,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 on `workbench` (92cc8319 account change, e1b0b9cc cards' form, 9d3b3bca voice-control 1.1.3 + the state commits), the template's on the
 workshop's LOCAL main, not pushed (c74a3f7 «Рядом» second press, 9b2d948 brief media mark, 86c6842 account change, d91a296 cards' form,
 bf8c5a1 voice-control 1.1.3 taken, 2ed0fe8 915-8 typewriter, a10df94 drawer without «4», **b4a875f 918-1** place reminders (table,
-near.mjs, `projects near|near-list|near-off`, tests 8/8), **46984a9 915-8b** the agent's typewriter). Release = both + 918 + 915-8 with Roma's word.
+near.mjs, `projects near|near-list|near-off`), **46984a9 915-8b** the agent's typewriter, **e8ecd2c 918-2** the check at every point). Release = both + 918 + 915-8 with Roma's word.
 Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 and 8 done; 5 done = the second-press fix).
 **Proven today on dqtfc «Рома 2»** (template v0.3.267 taken by its agent, 34911c3, deployed): a step's video plays, «Отметить место»,
 «Рядом» 370 m / 1 053 km, «Не напоминать» — screenshots sent (Telegram 4091). Its test matter mxbs28m437d46eec is quiet.
@@ -38,7 +38,9 @@ Plan file: `new-steps/918-reminders-by-place-that-never-expire.md` (substeps 0 a
 (1) 918-1 DONE b4a875f: note (outlives done/cancelled) · plan = the matter's next contact by place (placeNext in next.mjs drops the
 unfired time entry; keepTimes skips a file with an armed plan; moveNext/next --at/--clear/done/cancelled end it; quiet ends all);
 `checkPoint(sql, point, send, {now, lang})` + `nearText(items, lang)` are ready for the door.
-(2) 918-2: the check in `tg/api/place` POST (every point) + a silent point at the opening only while an armed reminder exists; the
+(2) 918-2 DONE e8ecd2c (tests 11/11; live: due counted, nothing written without delivery — the delivered path proven only by unit
+tests until 918-6 on dqtfc). Stand data: test note mxbvfl4kbef29677 at 28.0997,-15.452 on file mxbqfng672f2a5a6 — off it at the end.
+(2-old) 918-2: the check in `tg/api/place` POST (every point) + a silent point at the opening only while an armed reminder exists; the
 element's bot sends the words with the file's button (lib/projects/telegram.mjs sendWithButtons); a `reminder` event in the file.
 (3) The Geo screen exactly as the mock: a `geo` slug in tg/_data/menu.json (after Cron), its home row (pink tile `--tg-tile-pink`,
 «N напоминаний · ближайшее в X м»), the screen with «Ты здесь», four radius tabs (TgSortTabs look) and rows; a tap opens the matter;
