@@ -1,0 +1,77 @@
+# 920 — every native serves each caller on its own key: the standard, the skeleton, the guard (PLAN — waits Roma's yes)
+
+## Roma's words (verbatim)
+**4172 (2026-12-06 17:37 UTC):** «у нас есть шаблон для запуска веб поиска не так ли? Мы продаем его за семь … это шаблон не задумывался
+таким образом чтобы каждый элемент – пользователь который его создаст мог бы и должен был бы передавать свой собственный ключ
+идентификатор и при необходимости настройки для того, чтобы каждый кастомный элемент сам платил за свои поиски внёс свою историю … прямо
+сейчас нужно разработать единой стандарт навыки и сторожа для того чтобы в будущем пользователя который разрабатывают нативные шаблоны
+сразу же получали именно такой макет при котором любой нативный шаблон работает с подписками элемента … речь идёт не столько о том чтобы
+переделать наш нативный шаблон под правильную архитектуру сколько про то чтобы сделать так чтобы все нативные шаблоны в своей архитектуре
+уже были построены с скелетом той части которой отвечает за это взаимодействия с элементами и ядром имели внутри себя файл readme.md и
+несли навык стандарта … также имели определённые сторожи … два или даже три будут всегда и у всех: – идентификатор кастомного шаблону –
+ключ … или токен – запрос. Всё остальное будет у каждого свое? Верно мыслю».
+**4175:** effort to max. **4177:** «повтори полностью исследования и ответь на вопрос скажи что нового ты найдёшь». **4180:** «Теперь тебе
+это исследование нужно превращать в план?»
+
+## Measured (2026-12-06, code read; answers 4173 and 4179)
+- **Who calls is solved:** a native's door names its caller from the key, never from the body — `lib/node-key.ts` of the native template
+  (`nodeCaller`: the node key → `{kind:"node"}`; an element's own key or its pair key → `{kind:"element", id}`, HMAC-checked); a bought
+  native (registry `kind: user`, behind the wall) is reached by a pair key (`keyToCall`, lib/node/element-call-key.cjs) since 2026-12-01.
+- **Hole 1 — privacy:** Exa's `search-history` and `search-keep` get `caller` and never use it — every element reads every search;
+  its deep-memory digest is one space.
+- **Hole 2 — money:** `keyToCall` has no app rule, so an app of its own (another owner) can call a project native and spend the buyer's
+  Exa key (`EXA_API_KEY`, one per Exa element).
+- **Gap — the ledger:** `lib/usage-ledger.cjs` (step 726-1, `npm run money`) exists in the native template; Exa never calls it. Its line
+  has no field for whom a call was made.
+- Exa's answer already carries `costDollars`. The A2A card already lists every door with `key`, `input`, `output`, `errors`, `callers`
+  (guard `check:a2a-card`). The secret window (step 768) writes only into the asker's own key file (`saveEnvSecret`, lib/node/person-secret-save.ts).
+- **Exa's terms (primary source: https://exa.ai/terms, PDF fetched 2026-12-06):** 1.1 the API licence is «non-transferable,
+  non-sublicensable»; 4.2(e) no «resell, lease or sublicense the Services to any third party without our prior consent»; 4.2(a) no
+  distributing information obtained through the Services; 2.1 Authorized Users make accounts of their own; no clause forbids one person
+  several accounts, but 10.3 lets Exa close an account «for any or no reason». ⇒ A caller of ANOTHER owner must never run on the buyer's key.
+
+## The standard (the shape this step builds)
+1. **Who** — only from the key (exists). Never a field of the request.
+2. **Whose key pays** — each door declares it in the A2A card: `payer: "caller" | "owner"`, `secrets: [{ name, where }]`,
+   `fallback: "refuse" | "owner-for-project"` (default refuse). Order: the caller's own key → the owner's key only for a caller of the
+   same project and only when the card allows → refusal `412 no_caller_key` naming the window. An app of its own never falls back.
+3. **The request** — the native's own input, as its card shows (exists).
+4. **Always also:** the cost in every answer; the history and the memory of a call belong to its caller (others never read them); one
+   ledger line per paid call with `for` (the caller) and `payer` (own | owner) — never the key.
+5. **Optional:** the caller's settings (not secret) in the same vault cell, set through the native's own door.
+Honest limit: whoever calls the provider holds the key — the native's code sees it; a proxy in the core would hide it but break «an
+element lives without the core». Advice in the window: a separate key for every native.
+
+## Substeps (each: plan → code → proof by two planes → commit)
+1. **The contract in words** — native template: README section «Callers: who calls, whose key pays, whose history», the build skill
+   `serve-callers`, the A2A card door fields above; `check:a2a-card` validates them. Proof: card samples accepted / refused (a door with
+   `payer: caller` and no `secrets` → refused).
+2. **The skeleton** — native template `lib/callers/`: `paidCall(caller, { provider, endpoint, secret, run, cost })` (the key by the order
+   above, the call, the ledger line, the cost back), the vault reader (`<SERVICE_DATA_DIR>/callers/<caller>/secrets.env`, 0600, read at
+   every call — no restart), `mine(caller, rows)` for history and memory; the caller's app (project | own) asked from the core — an
+   existing door if one answers it, else one door with the native's key. Proof: unit tests on a stub provider; negative controls — B reads
+   A's history → nothing; an own app with no key → 412 while the owner's key exists; the key's value absent from every file written.
+3. **The guard and the conformance suite** — native template `check:callers` (in prebuild, `--spoil` as its negative control): in
+   `app/api/**` no outbound `fetch` to a non-loopback host and no provider key from `process.env` / `.env.local` past `paidCall`; every
+   door with `payer: caller` imports it. `test:callers` — the suite every native keeps green. Proof: spoil → RC=1, restored → RC=0.
+4. **The window «on behalf of»** — core: an element's card `--secret <NAME> --for <native>`: the native exists, its card declares
+   `<NAME>`, the asker is named by its key → written only into the asker's cell of that native (the wall-aware writer, like
+   `writeElementSecret`), nothing restarted; the Telegram form says «ключ <NAME> для «<native>» — от имени «<element>»». Proof:
+   person-asks tests — an undeclared name refused, another element's cell untouched, the value never in a log or the request file; eyes
+   on the window and the form.
+5. **The ledger learns «for whom»** — core `lib/usage-ledger.cjs` FIELDS += `for`, `payer` (the kit's byte copy, `check:openai-calls`);
+   `npm run money` groups by caller; skill `money-and-resources`. Proof: ledger test; money with two callers.
+6. **The caller's side** — custom template: skill line «a native answered `no_caller_key` → `npm run ask-person -- … --secret <NAME>
+   --for <native> --where <url>`, never the key in a chat or in code»; its `ask-person` passes `--for`. Proof: the template's test; live in 7.
+7. **Exa onto the standard** (Roma's exception 868 — my starter): search through `paidCall` (`payer: caller`,
+   `fallback: owner-for-project`), history and keep per caller, the memory digest per caller (measure first how the memory starter
+   scopes a sub-space; no scope → the digest stops mixing callers), its card, README, ledger lines; both holes closed. Proof: Exa tests
+   (A/B, own app refused, the ledger line); live on this node — two elements search, each sees only its own, `npm run money` two lines.
+8. **The marketplace shows it before a purchase** — the store card and the payer's window say «каждый элемент платит своим ключом
+   <провайдер>» from the card's `payer`. Proof: market-offer test; eyes on the window.
+9. **Laws** — one line in the core's instruction (section 3) and in the native template's sealed instruction, drafted here, written only
+   on Roma's word (memory «cheap law edits»: template guards first, a behaviour harness, a clean window).
+10. **Releases** — native template, custom template, Exa's new version, core prebuild → the core build after Roma's explicit yes →
+   RELEASE.json → the servers. One build for all of it (with 919's three fixes riding).
+
+**Not in this step:** the agents' Claude subscriptions (already one account per element), a proxy in the core, Lagrix.
