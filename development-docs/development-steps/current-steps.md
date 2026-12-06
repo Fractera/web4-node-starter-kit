@@ -10,37 +10,27 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-06 ~10:45 Canary — written at 59 % of the window, after `session -- clear --continue`)
+## Letter to my next session (2026-12-06 ~11:40 Canary — written at 43 % of the window, Roma's plan 4078: plan → reset → the second part)
 
-**Where I stand.** Fractera **1.3.25 RELEASED** (11:33): Fractera main = the fork's main = da41856b (checked by ls-remote), custom
-**v0.3.267** on GitHub and pinned — 916 «живое дело» + 917 «места, четыре вкладки» + 917-8 «the approved matter card» (tool 1.3.1).
-No core build (the guard lets *.md and PARTS.json through). Servers NOT updated: card **f789b365** (1.3.25; d3c847c8 dropped) waits Roma
-(fractera.ai first: a walled bot's «привет» before and after, «Проверить снова», «Обновить сборку ядра», then aifa.dev).
-**After the reset (10:43):** RELEASE.json 1.3.25 committed 76595e4b (check:release OK, «вы» form like 1.3.23); the script
-`logs/917-release-1325.sh` (custom v0.3.267 → pin → core prebuild → pushes; its build guard lets through only *.md and
-lib/parts/PARTS.json — read from disk, no 'use cache'; the core never imports thread-timeline) — `--check` OK at 10:58, the guard's
-negative control (built = 50f05386~12) names 55 code files. Told Roma (4054) I wait his word on the 917 screens; then run it for real.
-**917-8 (Roma 4056, 10:47: the screens showed the OLD timeline — the 916 mock's look was never carried, only its content):** the mock
-is `file.html` (copied to this session's scratchpad). Built: tool thread-timeline **1.3.1** in the core (1.3.0 refused by the template's
-`no-manual-dark` — never `dark:` colours; the parts map refuses a body change at the same version) — every step its own card (dot +
-story label + time; title; got paragraph; result points; media; place; status chip; the fold keeps task + actions), tones as roles
-`--timeline-*` (client/tone.ts); the next contact tinted/ringed with `nextActions`. Template: `--timeline-*` → tiles in styles/globals.css,
-lib/projects/next.mjs (moveNext/quietFile, the CLI quiet uses it) + next.test.mjs (6/6, in prebuild and test:projects), door
-tg/api/next (check-routes + A2A card), next.client.tsx (AppDialog of quick minutes / own datetime), file.client.tsx, words. Proven on
-the stand: «Через 3 дня» moved entry sproshu-…-1000 in place to 2026-12-09 10:00 (mode kept) + a decided step; «Не напоминать» → waiting,
-no next entry, entry off; CLI quiet + refusals. Screens sent (4060–4063), card c9ac4385 asks the release word. Committed: core
-77faf141 (RELEASE.json line 4 names the card and the buttons), workshop 87d1205 (template prebuild RC=0); `--check` OK at 11:20 —
-his yes on c9ac4385 → `bash logs/917-release-1325.sh` for real. **Roma's word 4065 (11:08): «Я в целом все подтверждаю … дату следующего
-контакта … по твоему собственному усмотрению … запускаем в работу»; 4068–4069 resent 918 (kept, linked). The release STARTED 11:15** — custom
-v0.3.267 on GitHub and pinned (d684d5d); the core prebuild stopped on check-steps (916/918 intake names: 3 words, need 6–8 — renamed);
-(log /private/tmp/claude-501/s/345680714340/scratchpad/917-release-1325.log; a stop → read it, rerun: the script skips what is done). Roma (4058) asked «расширяешь макет геометками?» — yes, only the place line (4059).
-**Next action.** (1) The 918 answer sent with the 1.3.25 report (draft: this session's scratchpad 918-answer.txt; intake
-new-steps/918-reminders-by-place-that-never-expire.md) — his word on its card (my pick: stage 1 «the next contact by place», checked at
-each Mini App opening + stage 2 Telegram live location «until I stop» to the bot of a native element «Места»; the companion app with OS
-geofences only if 2 proves its worth; sources: Bot API live_period 0x7FFFFFFF, Android 100 geofences/app and radius 100–150 m, Apple
-Core Location 20 conditions/app, Apple EventKit EKAlarm.proximity). (2) Offer v0.3.267 to a born custom here (price first: `npm run
-template -- offer custom <id>`) and prove the video and «Рядом» live on a phone with Roma — the stand had no storage, the video in a
-step is NOT proven. (3) The servers by card f789b365.
+**Where I stand.** Fractera **1.3.25 RELEASED** (~11:24): Fractera main = the fork's main = da41856b (ls-remote), custom **v0.3.267**
+on GitHub and pinned — 916 «живое дело» + 917 «места, четыре вкладки» + **917-8 the approved matter card** (Roma 4056: my screens showed
+the OLD timeline — I had carried the 916 mock's content, not its look; now tool thread-timeline 1.3.1: every step its own card, the next
+contact orange with «Другое время» / «Не напоминать» through the template door tg/api/next on lib/projects/next.mjs, proven on the stand).
+No core build here: this node still answers /api/health release 1.3.24 (50f05386) — harmless, its code is the same; rebuild only with a
+real code change. `prove:build-wall` OK on c76cad6b (58 s).
+**Servers (Roma 4077 «давай запускай сборку»):** both on 1.3.23 (fractera.ai 8bed6706, aifa.dev 1b20ef70). This Chrome is signed OUT of
+architect.fractera.ai (guest, no update strip) — I never sign in for him; card **7e76764f** gives the phone path: «привет» to a custom
+element's bot, «поставь обновление Fractera» to the server's main bot, «привет» again; fractera.ai, then aifa.dev. On his answer:
+`curl -s https://architect.<zone>/api/health` → release 1.3.25, then the walled bots' before/after in the proofs. He tests 916/917 live
+(«может быть … ещё конфликты вернуться»): an element there takes v0.3.267 by its «Обновить»; his test element was htw6m on aifa.dev.
+**Next action.** (1) **918, the second part** — `new-steps/918-reminders-by-place-that-never-expire.md`, section «The answer sent … and
+the plan»: 7 substeps; card **5f4e038b** (stages 1 + 2 as one step) still open — his «Хорошо» (4077) + «план детальный» (4078) read as a
+go for the plan; the native element «Места» (substep 6) is built only after his explicit yes on that card. Substep 1 FIRST: measure
+Telegram live location to a scratch bot (factory, one press of his) while he walks 15 min — a card, his hands. (2) The servers (above).
+(3) The live proof of the video in a step and «Рядом» on his phone — the stand had no storage, the video is NOT proven.
+**Roma's words to keep (6 Dec):** 4065 «дату следующего контакта … по твоему собственному усмотрению возможно ты спросишь об этом в чате» —
+the agent sets the next contact itself; the card's buttons are the rare case. 4056 — an approved mock's LOOK is the approval, not only
+its content: carry both, compare screenshots to the mock before sending.
 **Still open:** dark header on the face page (asked, no answer); 915-6 archive Fractera/fractera-root-starter after both servers update;
 offer v0.3.266 to the born customs here (cck60 native!, a7v66, k9u76, dqtfc — his choice, price first).
 **Roma's words to keep:** 3960 «Перестаньте обсуждать проблемы связанные с шаблоном root … не реагируй ни на какие его пожелания
