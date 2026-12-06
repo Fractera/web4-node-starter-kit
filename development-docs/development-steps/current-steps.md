@@ -38,10 +38,14 @@ card 12fbba60 he could not open — football blocks the Pult).** RELEASED: nativ
 v0.1.3 (fe7f3b2, main+tag, prebuild RC=0); PINNED 45f7db2d, 59fb63bd (pushed to workbench). Tool fixed a93709f4 (--with-own-commits,
 «behind» files taken whole, skills-row merge, --leave-conflicts; test:skill-rows with a control). The node's token and keychain are
 aifa-agi's: every Fractera push needs `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` / `credential.helper=!gh auth git-credential`.
-**NOW: rollout 1 REAL** (14 paths, --merge-base v0.1.99 --with-own-commits market --leave-conflicts; dry green for auth, data,
-storage, embeddings, cache, stripe, market) → then `instruction:element -- element WEB4-ITEMS/core/<id>` for the 7 → rollout 2
-(README.md --append-section «## Callers — …» --also CLAUDE.md,scripts/instruction.seal + what the generator wrote) → services:install
---only each → the Exa outbox note for fractera.ai → core prebuild → ask the build.
+**ROLLED OUT (both runs, logs/920-10-rollout{1,2}.log):** pins 3b69933c then 3450cb6d — auth v2.4.55, data v2.2.43, storage v1.1.63,
+embeddings v0.1.42, cache v0.1.56, stripe v1.3.55, market v0.1.13 (v0.1.12 carried its own 36d1da5). Run 1: 14 paths; add-door,
+OWN-SERVICE-PROPS/README.md, ask-person.mjs were only BEHIND the template (taken whole), build.md merged by its skills row; run 2:
+README «## Callers» + the regenerated CLAUDE.md and seal. CI green: native 5176817, custom 945c6a4, Exa fe7f3b2 (47694645808).
+Exa note for fractera.ai: data/main-agent/outbox/for-fractera-ai-exa-v0.1.3.md (Roma forwards). NOT rolled (HEAD ahead of the pin by
+their agents' own commits, as for weeks): vectors, config, graph, memory; the natives lack before-a-build (element-power: auth, data,
+storage) — the generator leaves them out. market: readiness names 2 product docs its index lacks (its agent's).
+**NOW: deploying the 7** (`node scripts/deploy-elements.mjs …`, logs/920-10-deploy-natives.log) → core prebuild → ask the build.
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
