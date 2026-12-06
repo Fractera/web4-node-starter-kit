@@ -29,7 +29,10 @@ and wait for the owner's «yes» before the first commit.
    the list, then without `--dry`. `--keep-own-rows <previous tag>` keeps an element's own rows of a Markdown table (anti-patterns);
    `--also <path>` adds a file the element itself already changed; `--remove <path,…>` takes out a file or folder the template DROPPED
    (a skill group, a script — ✗ 910-8: the natives kept `messenger-skills`, which their regenerated instruction no longer names, and
-   their skill guard went red); `--elements a,b` narrows it. Each element gets one commit of only those paths, its next patch tag, a
+   their skill guard went red); `--elements a,b` narrows it. With `--merge-base <the tag the elements were rolled from>` a file equal to
+   any earlier template version is only behind and taken whole, a skills row both sides changed merges by its entries, and
+   `--leave-conflicts` leaves a real conflict to that element's agent (`===TEMPLATE_LEFT===`, give it with `npm run task`) instead of
+   stopping everyone; `--with-own-commits <id>` releases a named element's own commits made on your task in the same tag (920-10). Each element gets one commit of only those paths, its next patch tag, a
    push, and its pin; the node's state in the element stays uncommitted.
 6. `npm run node:readiness` — every repository of the node, one line each; a `✗` names its reason.
 
