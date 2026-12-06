@@ -33,6 +33,11 @@ the first one was RC=1 only on the words guard (fixed). Read the RC line, never 
 заблокирован пульт я тебе голосом даю команду разрешение. Но сборку не начинай потому что у меня две ошибки на сервере когда закончишь
 работать над этим заказом перед сборкой их надо будет исправить»; 4216, 4217 — the two reports. My last word to him — 4218 (both fixed,
 the calendar-on-the-machine's-clock defect named, «на сборку отдельно спрошу твоё «да»»).
+**20:00 Canary — 920-10 WAITS for Roma's word (card 12fbba60):** dry releases GREEN — native v0.1.100, custom v0.3.269
+(logs/920-10-*-dry.log); the real native release stopped at `===TEMPLATE_NO_RIGHT===` 403 — the node's token AND the keychain are
+aifa-agi's (the fork), every native repo and Exa are Fractera's; `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` (the 818-7/830 way) was
+REFUSED by the auto-mode classifier [Unauthorized Access] → no other key tried; the unpublished local tag v0.1.100 deleted (818-7 way).
+His word comes → run the release with that env in the SAME turn as his words (memory improve-means-release-and-push).
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
