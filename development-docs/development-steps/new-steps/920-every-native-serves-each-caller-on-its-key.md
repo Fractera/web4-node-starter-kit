@@ -1,4 +1,4 @@
-# 920 — every native serves each caller on its own key: the standard, the skeleton, the guard (PLAN — waits Roma's yes)
+# 920 — every native serves each caller on its own key: the standard, the skeleton, the guard (PLAN APPROVED — Roma 4184)
 
 ## Roma's words (verbatim)
 **4172 (2026-12-06 17:37 UTC):** «у нас есть шаблон для запуска веб поиска не так ли? Мы продаем его за семь … это шаблон не задумывался
@@ -12,6 +12,9 @@
 ключ … или токен – запрос. Всё остальное будет у каждого свое? Верно мыслю».
 **4175:** effort to max. **4177:** «повтори полностью исследования и ответь на вопрос скажи что нового ты найдёшь». **4180:** «Теперь тебе
 это исследование нужно превращать в план?»
+
+**4184 (17:55 UTC) — the yes:** «Отличный план, сейчас я перешлю тебе проблему от сервера она небольшая ты её быстро решишь и сделаешь коммит
+но пока не надо делать сборку. Сразу приступай после этого к работе над стандартом нормативного шаблона.»
 
 ## Measured (2026-12-06, code read; answers 4173 and 4179)
 - **Who calls is solved:** a native's door names its caller from the key, never from the body — `lib/node-key.ts` of the native template
