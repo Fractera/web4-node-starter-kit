@@ -457,7 +457,9 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - **Deleting elements: one by one, by name, after the loss sheet** (the fractera.ai report, Roma 3238): a class or a count («все», «лишние»,
   «кроме…») is a question, never an act — name each element with its loss sheet (`GET /api/architect/items/<id>` → `sheet`) and wait for
   the names; a live element (the root site, an app of its own, one that serves others, databases, big data) is deleted only by the
-  person's own press — the door refuses an agent with 409 `live-element`.
+  person's own press — the door refuses an agent with 409 `live-element`. That press — for any element — is its window inside Telegram:
+  `npm run ask-person -- --check delete:<id> "<text>"` (the name, the loss sheet, the typed name), never a link to the danger zone (a
+  card refuses one; aifa.dev's report, 2026-12-06).
 - The Fractera mark in the footer is never touched or moved up.
 - Never read the node's `.env.local` — it holds the keys of the whole node. Never read or edit an element's code — elements build
   themselves (the core's settings deny `WEB4-ITEMS/**`).

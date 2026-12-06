@@ -286,6 +286,19 @@ t('918-8 a plain card takes an optional comment (Roma 4102: every card is the st
   assert.equal(asks.reply(tmp, k.id, 'вот ключ sk-…'), null, 'a secret card never keeps text: its value goes only through its form')
   for (const x of [b, c, k]) asks.drop(tmp, x.id)
 })
+t('903-2 the danger zone is never a link: the card is refused and names the Telegram window with the element (aifa.dev 2026-12-06)', () => {
+  for (const href of ['/ru/htw6m/settings/danger-zone', 'https://architect.aifa.dev/ru/htw6m/settings/danger-zone', '/htw6m/settings/danger-zone?x=1']) {
+    assert.throws(() => asks.add(tmp, { text: 'Удали элемент', href }), /never a link.*--check delete:htw6m/, href)
+  }
+  assert.equal(asks.open(tmp).some((a) => /danger-zone/.test(a.href ?? '')), false, 'nothing was put')
+  // negative control: the element's other settings pages and the delete window itself stay allowed
+  const s = asks.add(tmp, { text: 'Проверь настройки', href: '/ru/htw6m/settings' })
+  assert.equal(s.href, '/ru/htw6m/settings')
+  const d = asks.add(tmp, { text: 'Удалить «Тест для Ромы»?', check: 'delete:htw6m' })
+  assert.equal(d.check, 'delete:htw6m')
+  asks.drop(tmp, s.id); asks.drop(tmp, d.id)
+})
+
 t('901-5 a file attached to an answer card is on disk, in the card and in the wake line by its absolute path', () => {
   const a = asks.add(tmp, { text: 'Пришлите фото витрины', answer: true })
   assert.equal(asks.reply(tmp, a.id, ''), null, 'no text and no file — refused')
