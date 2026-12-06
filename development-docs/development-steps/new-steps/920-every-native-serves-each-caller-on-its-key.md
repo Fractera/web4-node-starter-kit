@@ -49,7 +49,7 @@ element lives without the core». Advice in the window: a separate key for every
 1. **[DONE — core 69bdeb52, workshop 2e0ecd3, completed-steps/920-1.md] The contract in words** — native template: README section «Callers: who calls, whose key pays, whose history», the build skill
    `serve-callers`, the A2A card door fields above; `check:a2a-card` validates them. Proof: card samples accepted / refused (a door with
    `payer: caller` and no `secrets` → refused).
-2. **The skeleton** — native template `lib/callers/`: `paidCall(caller, { provider, endpoint, secret, run, cost })` (the key by the order
+2. **[DONE — workshop 94c507d, core 4366dbb7, completed-steps/920-2.md] The skeleton** — native template `lib/callers/`: `paidCall(caller, { provider, endpoint, secret, run, cost })` (the key by the order
    above, the call, the ledger line, the cost back), the vault reader (`<SERVICE_DATA_DIR>/callers/<caller>/secrets.env`, 0600, read at
    every call — no restart), `mine(caller, rows)` for history and memory; the caller's app (project | own) asked from the core — an
    existing door if one answers it, else one door with the native's key. Proof: unit tests on a stub provider; negative controls — B reads
@@ -62,7 +62,7 @@ element lives without the core». Advice in the window: a separate key for every
    `writeElementSecret`), nothing restarted; the Telegram form says «ключ <NAME> для «<native>» — от имени «<element>»». Proof:
    person-asks tests — an undeclared name refused, another element's cell untouched, the value never in a log or the request file; eyes
    on the window and the form.
-5. **The ledger learns «for whom»** — core `lib/usage-ledger.cjs` FIELDS += `for`, `payer` (the kit's byte copy, `check:openai-calls`);
+5. **[FIELDS DONE in 920-2 — 4366dbb7; `npm run money` grouping left] The ledger learns «for whom»** — core `lib/usage-ledger.cjs` FIELDS += `for`, `payer` (the kit's byte copy, `check:openai-calls`);
    `npm run money` groups by caller; skill `money-and-resources`. Proof: ledger test; money with two callers.
 6. **The caller's side** — custom template: skill line «a native answered `no_caller_key` → `npm run ask-person -- … --secret <NAME>
    --for <native> --where <url>`, never the key in a chat or in code»; its `ask-person` passes `--for`. Proof: the template's test; live in 7.
