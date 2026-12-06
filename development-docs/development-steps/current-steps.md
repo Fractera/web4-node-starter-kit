@@ -54,7 +54,7 @@ window, a long cart named by count; 920-11 passport `network { a2a, why }` — e
 malformed → problem, a native without → warning (14 natives warn here, the old 20 violations unchanged), marketAnswerV2 keeps `a2a`, the
 CLI prints it; store-contract-v1.6.md; tests passport-network (+ in prebuild), market-purchase, fractera-market — green, red controls
 seen); native workshop 1c91dbb (template passport `network: false` + README row); Exa workshop fe7f3b2 (`network: false`, exa.ai/terms
-4.2(e)). **The client `market` got its build task 19:2x** (the fixed block + the a2a line per row; no deploy) — check `npm run state --
+4.2(e)). **The client `market` got its build task 19:10** (the fixed block + the a2a line per row; no deploy) — check `npm run state --
 market`; its report → summaries 920-8 and 920-11, then its template release rides 920-10.
 **Next action, in order:** (1) wait for the client's reply-core (never silent: `npm run state -- market`), then write completed-steps
 920-8.md and 920-11.md (core 54eaa75d, native 1c91dbb, Exa fe7f3b2, the client's hash). (2) **920-9** the laws, ON ROMA'S WORD with the
