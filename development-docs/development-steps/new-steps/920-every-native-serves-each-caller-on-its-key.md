@@ -46,7 +46,7 @@ Honest limit: whoever calls the provider holds the key — the native's code see
 element lives without the core». Advice in the window: a separate key for every native.
 
 ## Substeps (each: plan → code → proof by two planes → commit)
-1. **[IN PROGRESS 2026-12-06] The contract in words** — native template: README section «Callers: who calls, whose key pays, whose history», the build skill
+1. **[DONE — core 69bdeb52, workshop 2e0ecd3, completed-steps/920-1.md] The contract in words** — native template: README section «Callers: who calls, whose key pays, whose history», the build skill
    `serve-callers`, the A2A card door fields above; `check:a2a-card` validates them. Proof: card samples accepted / refused (a door with
    `payer: caller` and no `secrets` → refused).
 2. **The skeleton** — native template `lib/callers/`: `paidCall(caller, { provider, endpoint, secret, run, cost })` (the key by the order
