@@ -65,6 +65,8 @@ screen on the left, none on tablets/phones.
 a new Mini App door needs a line in the workshop's scripts/check-routes.mjs ALLOWED and in OWN-SERVICE-PROPS/A2A-CARD.json private doors;
 the dev stand caches the server shell — restart it to see dictionary changes; the clock re-arms a passed check (914), so «overdue» =
 the newest event is a `reminder` (asked, unanswered).
+**LESSON of 6 Dec (4088):** a «Хорошо» in the chat after a card is NOT the card's answer — my pick on a card stays my opinion until he
+answers THAT card; never write «read as a go» into a plan. And «Telegram's last reply only stays»: one summary per turn, files stay.
 **LESSONS of 5 Dec (keep):** Roma 3808 — a found defect rides in the same batch and build, never «a separate step»; 3812/3813 — build
 HIS scheme, never my shortcut; 3832 — no release without his explicit word, even when ready; a server agent's review is a gift: answer
 each point by letter; «Кошмар» (3895) — a drawn clipart figure is below his bar: say the honest score before he sees it.
