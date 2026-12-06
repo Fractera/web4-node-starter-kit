@@ -48,8 +48,9 @@ story label + time; title; got paragraph; result points; media; place; status ch
 lib/projects/next.mjs (moveNext/quietFile, the CLI quiet uses it) + next.test.mjs (6/6, in prebuild and test:projects), door
 tg/api/next (check-routes + A2A card), next.client.tsx (AppDialog of quick minutes / own datetime), file.client.tsx, words. Proven on
 the stand: «Через 3 дня» moved entry sproshu-…-1000 in place to 2026-12-09 10:00 (mode kept) + a decided step; «Не напоминать» → waiting,
-no next entry, entry off; CLI quiet + refusals. Screens sent (4060–4063), card c9ac4385 asks the release word. RELEASE.json line 4
-names the card and the buttons (uncommitted). Roma (4058) asked «расширяешь макет геометками?» — yes, only the place line (4059).
+no next entry, entry off; CLI quiet + refusals. Screens sent (4060–4063), card c9ac4385 asks the release word. Committed: core
+77faf141 (RELEASE.json line 4 names the card and the buttons), workshop 87d1205 (template prebuild RC=0); `--check` OK at 11:20 —
+his yes on c9ac4385 → `bash logs/917-release-1325.sh` for real. Roma (4058) asked «расширяешь макет геометками?» — yes, only the place line (4059).
 **Next action.** (1) DONE — the workshop committed d3d4139 (zsh: `git status --porcelain -z | … | xargs -0 git add --`, drop `D ` lines).
 (2) Screens sent to Roma before the reset (4049+): the four tabs, a step with its place and «На карте». Wait his word on them; then (the four tabs on home/group/item, a step with its place and «На карте») — honest: «Рядом» distances proven by the door
 (item level: the drawer 0 m, the paint 3062 m from=first) but not on a phone; the video through a real storage not proven. (3) Release:
