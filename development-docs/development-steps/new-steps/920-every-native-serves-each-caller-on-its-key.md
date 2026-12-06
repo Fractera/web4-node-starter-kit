@@ -54,7 +54,7 @@ element lives without the core». Advice in the window: a separate key for every
    every call — no restart), `mine(caller, rows)` for history and memory; the caller's app (project | own) asked from the core — an
    existing door if one answers it, else one door with the native's key. Proof: unit tests on a stub provider; negative controls — B reads
    A's history → nothing; an own app with no key → 412 while the owner's key exists; the key's value absent from every file written.
-3. **The guard and the conformance suite** — native template `check:callers` (in prebuild, `--spoil` as its negative control): in
+3. **[DONE — workshop d73cb05, completed-steps/920-3.md] The guard and the conformance suite** — native template `check:callers` (in prebuild, `--spoil` as its negative control): in
    `app/api/**` no outbound `fetch` to a non-loopback host and no provider key from `process.env` / `.env.local` past `paidCall`; every
    door with `payer: caller` imports it. `test:callers` — the suite every native keeps green. Proof: spoil → RC=1, restored → RC=0.
 4. **The window «on behalf of»** — core: an element's card `--secret <NAME> --for <native>`: the native exists, its card declares
