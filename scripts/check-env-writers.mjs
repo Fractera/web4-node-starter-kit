@@ -7,6 +7,8 @@ import { readdirSync, readFileSync, statSync, writeFileSync, rmSync } from 'node
 import { join, relative } from 'node:path'
 
 const ROOT = process.cwd()
+// one spelling of a path on every system: ALLOW, skip and the probe name use «/», Windows gives «\»
+const relOf = (f) => relative(ROOT, f).replace(/\\/g, '/')
 const DIRS = ['lib', 'app', 'scripts']
 const FILES = ['server.js']
 const WRITE = /\b(writeFileSync|appendFileSync|renameSync|copyFileSync|cpSync)\s*\(/
@@ -24,7 +26,7 @@ function* walk(dir) {
   try { items = readdirSync(dir) } catch { return }
   for (const n of items) {
     const f = join(dir, n)
-    const rel = relative(ROOT, f)
+    const rel = relOf(f)
     if (skip(rel)) continue
     let st
     try { st = statSync(f) } catch { continue }
@@ -38,7 +40,7 @@ if (spoil) writeFileSync(probe, "const fs = require('fs')\nfs.writeFileSync(ENV_
 const bad = []
 try {
   for (const f of [...DIRS.flatMap((d) => [...walk(join(ROOT, d))]), ...FILES.map((x) => join(ROOT, x))]) {
-    const rel = relative(ROOT, f)
+    const rel = relOf(f)
     if (ALLOW[rel]) continue
     let text = ''
     try { text = readFileSync(f, 'utf8') } catch { continue }
