@@ -21,8 +21,9 @@ custom **v0.3.276** (workshop 7c0eddc: rewind ◀◀ / ▶▶ beside the pause, 
 the last; 20 more phrases from Roma's list `data/main-agent/first-screen-ideas.md`, 75 in all; «Постройте …» for what the node lacks —
 glasses, trading bot, voice answering machine, audio guide) and the core's **4a99c53e** (915-10: a card is the last message of its turn —
 progress.cjs `cardsDown` + person-asks-telegram `rememberCard`, chat.md law; test:turn-keep 5 new checks green). Template v0.3.276 tagged + pinned 470908e8;
-card-last proven live (4307→4309). Roma said «Давай» to the core build (card 7605ada8, 11:15 UTC) — BUILD STARTED ~11:17 UTC. On return:
-`bash logs/915-release-1330.sh --check` must say RELEASE_CHECK_OK, then a card `ask-person --run "bash logs/915-release-1330.sh"` (summary BEFORE it).
+card-last proven live (4307→4309). Roma said «Давай» to the core build (card 7605ada8, 11:15 UTC) — built 11:20 UTC (d6e70102;
+the first try died with my session — a build from my own shell must go through `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`).
+RELEASE_CHECK_OK; the card 6c5797bb with «Выполнить» (`bash logs/915-release-1330.sh`) waits for Roma — COMMIT NOTHING TO THE CORE until it ends.
 After RELEASE_DONE: check `git ls-remote` both mains, CI, tell him to update the servers, forward the aifa.dev note (r5o5m offer
 v0.3.276), look at his live caret (4296: «курсор пульсирует на втором импульсе» — he saw 1.3.29). Owed list: `data/main-agent/pending-after-1330.md`.
 **v0.3.275 (inside v0.3.276) holds (proven):** a pause under the typed lead (shadcn Button Pause↔Play, aria-pressed; a press on the text toggles the
