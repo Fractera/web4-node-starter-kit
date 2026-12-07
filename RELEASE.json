@@ -3,10 +3,14 @@
   "date": "2026-12-07",
   "notes": {
     "en": [
-      "Four more lines on the first screen of a new element: proactivity by time and place, the agent acting on your behalf, the product quiz, reverse engineering."
+      "A new element opens in the dark theme on the first screen's own night, with no seam between the header, the screen and the footer.",
+      "Under the typed lead there is a pause, and a press on the text pauses it too; each line stays 5 seconds, and the cursor waits at the end of a finished row.",
+      "Seventeen more lines on the first screen: voice notes on the go, no terminal, shopping through the browser, the product quiz, reverse engineering and more."
     ],
     "ru": [
-      "Ещё четыре фразы на первом экране нового элемента: проактивность по времени и месту, агент от вашего имени, продуктовый квиз и реверс-инжиниринг."
+      "Новый элемент открывается в тёмной теме на ночи своего первого экрана, без шва между шапкой, экраном и подвалом.",
+      "Под печатающимся подзаголовком есть пауза, нажатие на текст тоже её ставит; каждая фраза держится 5 секунд, курсор ждёт в конце законченной строки.",
+      "Ещё семнадцать фраз на первом экране: голосовые на ходу, без терминала, покупки через браузер, продуктовый квиз, реверс-инжиниринг и другое."
     ]
   }
 }
