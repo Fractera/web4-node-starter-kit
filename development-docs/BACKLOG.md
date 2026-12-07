@@ -27,6 +27,9 @@ the form (copy the claude.ai/oauth link → «Authorize» in the browser → pas
 What was CLAIMED done: 898-3 (the kit's login runner), 910-8 (the form in Telegram), 918-0 («Сменить аккаунт Claude») — every proof was a
 bench with the door faked, `claude-login.test` 7/7 and a reload probe; **none was a live sign-in with a real key from the phone**. That is
 the defect of the claim, besides the defect of the flow.
+First fact (logs/web4-out.log, 12:47:08 → 12:48:25, session `build`): the link was shown, the key came, then `claude auth status --json`
+was written into the runner's shell and the shell printed NOTHING but its prompt («claude auth status --json⏎%⏎⏎… %») — no JSON, so
+the runner said `not-signed-in` and made a new link at 12:48:26. Whether the login itself said «Login successful» before is not logged.
 Missing: the cause, measured live — the runner's log of this attempt (which session, the link's runner still alive when the key came
 after Telegram's reload, what `claude auth status` said in the same shell), then the fix, then the proof by effect: a real key from the
 phone, the account signed in (`claude auth status` → its email), and the negative — a wrong key → `code-rejected`, not `not-signed-in`.
