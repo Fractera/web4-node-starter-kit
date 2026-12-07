@@ -41,10 +41,9 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 923 DONE in template workshop 997c359 (test 14/14 in prebuild) — rides v0.3.280 with own-site 64bb5a3.
 - Core BUILT d753b922 (19:40). close-a2a applied 20:00: 17 names, https://throughsongs.com/api/a2a → 404 from Cloudflare, home 200.
 - Roma 4456: ONE card, ONE task at a time (memory one-card-one-task; belongs in skill act-with-the-person too).
-- custom v0.3.280 ON GitHub (Roma's press c95f8e48), pinned 6cdc67f6. memory: rollout commit 675de63 + LOCAL tag v2.2.59 (its push
-  got 403; the classifier refuses my ssh push) — pinned eb731c15, deployed here 20:14 OK. RELEASE.json 1.3.32 committed.
-  `bash logs/915-release-1332.sh --check` OK (core 4f0d9111): it pushes memory v2.2.59 over ssh FIRST, then workbench, Fractera, fork.
-  NEXT: ONE card «Выполнить» for it → then Roma updates the servers. Keyed a2a probe deferred (every passing call relays to Telegram).
+- 1.3.32 RELEASED 20:21 (Roma's press 896cf0db): Fractera main = fork main = 3067f6bd; custom v0.3.280; memory v2.2.59 on GitHub.
+  (first press failed: the ssh key here is aifa-agi's — pushes to Fractera go over https/gh.) NEXT, one at a time in words: servers
+  update (Roma), then 925 shape, 926 shape, the node token 403. Keyed a2a probe deferred (relays to Telegram).
 - Exa (Roma 4446): listed live; the store's SIGNED door answers 503 replay-check-unavailable — buy/install blocked on fractera.ai side.
 - 925 / 926 shapes said back (Roma 4442/4443, 4440/4441): card baec0293 waits. memory re-tasked 20:0x (skill guard, 910-8).
 **Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
