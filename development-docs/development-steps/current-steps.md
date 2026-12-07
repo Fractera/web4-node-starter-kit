@@ -10,42 +10,45 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-07 ~10:00 Canary — written at 56 % of the window; releases 1.3.27–1.3.29 out, 1.3.30 at Roma's press)
+## Letter to my next session (2026-12-07 ~14:30 Canary — written at 55 % of the window; 1.3.31 out, step 922 half done)
 
-**Where I stand.** Released since 6 Dec 19:45, each by Roma's «Выполнить»: **1.3.27** 55e498fd (step 920 the caller contract — native
-v0.1.100, custom v0.3.269, Exa v0.1.3, the seven natives rolled and pinned 3450cb6d and deployed; 883 identity from CONFIG; 921; the
-deletion card; 919), **1.3.28** 8b98a65e (921-2: custom v0.3.270 — next.test #4 was a time bomb, `quietFile(…, now)`), **1.3.29** 92205928
-(915-9 the first screen: three lines, the genie 120 px up, phrases; custom v0.3.273). Both servers on 1.3.29 (09:20), CI green.
-**NOW (14:20 Canary): 1.3.31 is OUT** (4e14068e = Fractera main = the fork's main; custom v0.3.279: the iPhone level with the genie,
-its choice «Core app» (the Pult, sample data) / «Project app» (the drawer over «Projects»), plus rewind, twenty phrases, card-last).
-1.3.30 had been published twice under one number (a5ae5a8a at 3551ac75, 6c5797bb at 49e490d6) — before dropping a `--run` card, read
-`logs/run-<id>.log`. Roma updates the servers (fractera.ai first). CI of 4e14068e running (aifa-agi/web4-node-starter-kit).
-**NEXT: step 922** (`new-steps/922-…`): 922-1 the zone's own name → `<id>.<zone>` canonical on every node with an own domain (fractera.ai
-fixed locally by its root 05d02be), 922-2 the core's logo from CONFIG, 922-3 CONFIG's subscribers, 922-4 i2i between walled elements
-(say the wire back to Roma first), 922-5 eyes' theme cookie, 922-6 the Claude sign-in window's false «не подтвердился» (BACKLOG). One
-core build (ask Roma) + one template release for all.
-**v0.3.275 (inside v0.3.276) holds (proven):** a pause under the typed lead (shadcn Button Pause↔Play, aria-pressed; a press on the text toggles the
-same — my reading of 4271 «кнопки при этом менять не нужно», told him, he may correct), holds 5 s / page 3.4 s, the caret never stands on
-a wrapped space (Playwright probe: 26/26 wraps wrong before, 0 after, 1440 and 390), the dark theme by default (`.env.example`
-NEXT_PUBLIC_DEFAULT_THEME=dark + code fallbacks) with DESIGN-CONFIG dark background #020834 = the stage's night (no seam); 55 phrases
-(ru/en, humanized; my honest edits told to Roma: «больше 5 000» not 6000 — the catalog has 5 330 checked; no video claim — 913 queued;
-«от десятков до тысяч шагов» — no bound in the quiz; «ваш аналог» — reverse engineering law; no voice replies claim — no TTS in the node;
-«задача, которой нужна своя жизнь» — not every task becomes an element). Existing elements keep their own theme env (kind own).
-**Roma's words today (verbatim):** 4254 (the face texts, «три строки», «картинку на 120 пикселей выше», «можно ли … обновить … шаблон
-без обновления ядра?» → no: the core pins it, a node update rebuilds the core — I offered a «templates only» update, no answer yet);
-4258 «Не пиши конкретно next 16.х, лучше 16+»; 4272 «Пока не собирай проект вместе целиком … потом попрошу тебя собрать»; 4276 «Теперь
-всё пускай в работу» (→ v0.3.275 and this card).
-**Owed after:** summaries completed-steps 920-10 + 920-main (delete plan 920), 921-2, 915-9; cards still open from before: 1176db20,
-d9ccd53d, 0fc8defa, 7e76764f, 1ed8f74c, d697dc19 (only Roma closes). A step on Roma's word: the element's calendar reads the MACHINE's
-clock (lib/cron/pen.mjs) — on a server in another zone «10:00» fires on the machine's 10:00. vectors, config, graph, memory are behind
-the native template for weeks (their agents' own unreleased commits) — a step to propose. a7v66 should take Exa v0.1.3 (its agent),
-then the live proof «two elements search, each its own history» and `npm run money -- --for`.
-**Clues:** the node's token and keychain are aifa-agi's; Fractera pushes: `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` (allowed after
-Roma's 4225) or `credential.helper=!gh auth git-credential`. Chain `pin` only after `grep TEMPLATE_RELEASED` (✗ today: `;` pinned a tag
-that failed — undone with `reset --soft` + checkout of item-template.json + root's registry line). A template change that adds a part
-needs `npm run build:parts-map` in the workshop. `npm run eyes` forces the LIGHT theme unless `--dark` — a dark-default page needs a
-clean Playwright context (scratchpad/theme-probe.mjs). The workshop stand: `NEXT_PUBLIC_DEFAULT_THEME=dark npx next dev -p 25601`
-(this shell exports …=light). Template releases now rerun the prebuild's tests with the clock 3 days ahead (scripts/clock-shift.mjs).
+**Where I stand.** **1.3.31 is OUT** (4e14068e = Fractera main = the fork's main; custom v0.3.279: the iPhone on the first screen level
+with the genie, a choice under it «Core app» (the core's Pult rendered with sample data, `scratchpad/pult-mock.mjs` approach: route the
+POST state) / «Project app» (the Mini App drawer over «Projects»), plus rewind, twenty of Roma's phrases, card-last). Roma said «Выглядит
+отлично». 1.3.30 had gone out TWICE under one number — `ask-person drop` now refuses a run card whose `logs/run-<id>.log` exists
+(922-0, d87f28ec). CI of 4e14068e was running (`gh run list -R aifa-agi/web4-node-starter-kit`) — check it, tell Roma. Roma updates the
+servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md` when he does aifa.dev.
+**Step 922** (`new-steps/922-the-fractera-ai-reports-of-december-seven.md`; the fractera.ai reports in the build inbox):
+- 922-1 DONE in code: core 2bd1e3a1 (`apex` in logs/domain.json from both activations + node window + migration `922-1-domain-apex`,
+  ran here: apex = root); template workshop 64bb5a3 (lib/own-site.ts reads apex; `npm run test:own-site` 6/6, NOT in prebuild — Node may
+  lack type stripping on servers). Root HERE is born from fractera-root-starter (not the template): its agent got the task to put the same
+  guard into its lib/own-site.ts (I denied its scan of the core, gave the code inline; allowed reading its NODE_DOMAIN_FILE) — wait for
+  its reply-core, then deploy root (`POST /api/node/deploy {ids:["root"]}`) and prove `curl https://throughsongs.com/en` canonical =
+  https://throughsongs.com (was root.throughsongs.com). Watch (check-addresses reads the live canonical) — not built yet.
+- 922-5 DONE 07a21aa1 (eyes: theme cookie only on --dark/--light; proven root 35 / --light 242 / panel 244).
+- 922-6 DONE in code 43d564ba + fe33edeb (login runner waits for the login program to end — marker echoed by the shell, an Enter once —
+  then asks `auth status`; claude-login.test 10/10, the two new checks red on the old runner; 13 agent-kit copies updated). Live proof =
+  Roma's real sign-in from the phone after the core build.
+- 922-2 NEXT: the core lacks the elements' logo→icons: port the template's `lib/logo-icons.ts`, the `icon-<size>` branch of
+  `app/api/config-image/[slot]/route.ts`, `app/favicon.ico/route.ts` and `construct-metadata.ts` usesLogoIcons into the core; add
+  `iconMark` to the identity fields CONFIG gives the core (`lib/web4-items/project-identity.mjs` TOP list). Proof: CONFIG logo → the
+  core's head icon URLs change without a build; empty → F8.
+- 922-3 CONFIG's change signal keeps deleted subscribers (bugjs, gjb7f, km6ws) — deletion removes; unknown dropped on read.
+- 922-4 i2i between walled elements — say the wire's shape back to Roma BEFORE code.
+Then ONE core build (ask Roma in one line, run it DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` — from my own shell it
+dies with my session), the template release (v0.3.280: own-site), the next Fractera release (1.3.32) with a fresh `logs/915-release-1332.sh`
+copied from 1331's (version, pin), its card last.
+**Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
+`data/main-agent/first-screen-ideas.md`, done — 20 built in); 4290 «ответ который содержит кнопку должен приходить самый последним»
+(done: card-last; across turns a card stays above — offered to move it too, no answer); 4296 «не пиши мне про запрещенные или очень
+опасные темы такие как медицина»; 4343 «вычисляли середину экрана»; 4348 «по умолчанию будет чекбокс на приложении ядра»; 4357
+«Зафиксируй ещё раз проблему … ты её отметил как решенный но она не решена»; 4359 «по факту я все равно вошёл … а это окно возвращает
+ошибку»; 4362 «прежде чем соглашаться пришли мне два скриншота». Open card a2e68d6e: count dots in the Mini App drawer too? (no answer —
+shipped without).
+**Clues:** the workshop stand: `NEXT_PUBLIC_DEFAULT_THEME=dark npx next dev -p 25601` in data/workshop/fractera-custom-item-starter; stop
+it after (`lsof -tiTCP:25601`). Sample matters for screenshots: `npm run projects -- item/add/event … reminder` (red = last event a
+reminder), then `state … cancelled` and `git checkout -- app/[lang]/(protectedLayer)/tg/_projects` — items ride git otherwise. Playwright
+from the core's node_modules with `channel: 'chrome'`. Root's canonical check: `curl -s localhost:24683/en | grep canonical`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
