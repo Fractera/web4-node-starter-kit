@@ -200,7 +200,7 @@
     {
       "id": "root",
       "repo": "https://github.com/Fractera/fractera-custom-item-starter.git",
-      "version": "v0.3.278",
+      "version": "v0.3.279",
       "birth": "item-template",
       "port": 24683,
       "provides": [
