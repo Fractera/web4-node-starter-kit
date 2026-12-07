@@ -1,20 +1,20 @@
 {
-  "version": "1.3.26",
-  "date": "2026-12-06",
+  "version": "1.3.27",
+  "date": "2026-12-07",
   "notes": {
     "en": [
-      "Reminders by place that never expire: «never order here again», or «the Louvre we missed». They fire when you open the Mini App inside the circle — once per visit, from your element's bot.",
-      "«Geo» in the Mini App: every reminder by place around you in four circles — 150 m, 1 km, 5 km, 10 km — the nearest first; a matter's next contact can be a place too («Next contact · by place»).",
-      "Every card that asks you something is one standard form: your comment, a voice note or files go with your answer; «Change Claude account» in the Pult and in an element's Mini App.",
-      "The first screen of a new element: the lead is printed by an agent in a code face, every letter appearing in its own place.",
-      "New custom elements get all of this at birth; an existing one takes it with its template update."
+      "A paid outside service of a native element is paid by whoever calls it: each element gives it its own key once, in a window on its behalf, and sees only its own history and spending.",
+      "Every starter in the marketplace says whether it is built for outside agents, with one fixed note on how a starter works in the project.",
+      "The architect's pages show the project's name and identity from CONFIG, like every element; a change there appears without a rebuild.",
+      "An element's calendar tests pass on a server in any time zone; deleting an element from Telegram opens its own confirmation window.",
+      "New elements get all of this at birth; existing ones take it with their template update."
     ],
     "ru": [
-      "Напоминания по месту, которые не исчезают со временем: «больше не ужинать здесь» или «Лувр, куда не успели». Срабатывают, когда вы открываете Mini App внутри круга, — раз за визит, от бота элемента.",
-      "«Geo» в Mini App: все напоминания по месту в четырёх кругах — 150 м, 1 км, 5 км, 10 км, — ближайшие первыми; следующим контактом дела может быть место («Следующий контакт · по месту»).",
-      "Каждая карточка с вопросом к вам — одна стандартная форма: к ответу можно приложить комментарий, голос или файлы; «Сменить аккаунт Claude» в Пульте и в Mini App элемента.",
-      "Первый экран нового элемента: подзаголовок печатает агент кодовым шрифтом, каждая буква проявляется на своём месте.",
-      "Новые кастомные элементы получают всё это при рождении, существующие — обновлением своего шаблона."
+      "Платный внешний сервис нативного элемента оплачивает тот, кто его вызывает: каждый элемент один раз даёт ему свой ключ в окне от своего имени и видит только свою историю и расходы.",
+      "Каждый стартер в маркетплейсе говорит, создан ли он для внешних агентов, и несёт одну неизменную заметку о том, как стартер работает в проекте.",
+      "Страницы архитектора показывают имя и облик проекта из CONFIG, как все элементы; изменение там появляется без пересборки.",
+      "Тесты календаря элемента проходят на сервере в любом часовом поясе; удаление элемента из Telegram открывает своё окно подтверждения.",
+      "Новые элементы получают всё это при рождении, существующие — обновлением своего шаблона."
     ]
   }
 }
