@@ -40,11 +40,11 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 922-4 deploys: config, root, stripe, market, auth live; memory FAILED (old check:dev-docs vs multi-line quotes) — tasked 14:1x.
 - 923 DONE in template workshop 997c359 (test 14/14 in prebuild) — rides v0.3.280 with own-site 64bb5a3.
 - Core BUILT d753b922 (19:40). close-a2a applied 20:00: 17 names, https://throughsongs.com/api/a2a → 404 from Cloudflare, home 200.
-- Roma 4456: TOO MANY CARDS — all 10 dropped; ONE card, ONE task at a time (memory one-card-one-task; also belongs in skill
-  act-with-the-person — the clone-first rule). The node's GitHub token gets 403 on Fractera repos since 20:0x (template, memory).
-  The only open card c95f8e48 runs `bash logs/922-release-0280-and-memory.sh` with his gh key: template v0.3.280 + memory rollout
-  (check-skill-process, messenger-skills removed, its own commits). After it: pin custom v0.3.280, deploy memory, keyed a2a probe,
-  then 1.3.32. Then, ONE at a time in words: 925 shape, 926 shape, the token 403.
+- Roma 4456: ONE card, ONE task at a time (memory one-card-one-task; belongs in skill act-with-the-person too).
+- custom v0.3.280 ON GitHub (Roma's press c95f8e48), pinned 6cdc67f6. memory: rollout commit 675de63 + LOCAL tag v2.2.59 (its push
+  got 403; the classifier refuses my ssh push) — pinned eb731c15, deployed here 20:14 OK. RELEASE.json 1.3.32 committed.
+  `bash logs/915-release-1332.sh --check` OK (core 4f0d9111): it pushes memory v2.2.59 over ssh FIRST, then workbench, Fractera, fork.
+  NEXT: ONE card «Выполнить» for it → then Roma updates the servers. Keyed a2a probe deferred (every passing call relays to Telegram).
 - Exa (Roma 4446): listed live; the store's SIGNED door answers 503 replay-check-unavailable — buy/install blocked on fractera.ai side.
 - 925 / 926 shapes said back (Roma 4442/4443, 4440/4441): card baec0293 waits. memory re-tasked 20:0x (skill guard, 910-8).
 **Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
