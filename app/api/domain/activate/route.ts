@@ -22,6 +22,7 @@ import { spawnSync } from "node:child_process"
 import { staleElements } from "@/lib/domain/stale-addresses.cjs"
 import deployLock from "@/lib/deploy/deploy-lock.cjs"
 import paths from "@/lib/web4-items/paths.cjs"
+import { apexElement } from "@/lib/hosting/hostnames.mjs"
 
 // ДВЕРЬ АКТИВАЦИИ ДОМЕНА (259-3).
 //
@@ -280,6 +281,8 @@ export async function POST(req: NextRequest) {
     tunnelId: tunnel.result,
     hostname,
     service,
+    // 922-1: the element on the zone's own name — its pages call themselves by the zone (lib/hosting/hostnames.mjs apexElement)
+    apex: apexElement(ROOT),
     authHostname,
     architectHostname,
     authRouted: !!authHostname,

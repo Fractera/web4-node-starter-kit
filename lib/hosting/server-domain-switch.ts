@@ -76,6 +76,8 @@ export function activateServerDomain(): SwitchResult {
   mkdirSync(join(ROOT, "logs"), { recursive: true })
   writeFileSync(DOMAIN_FILE, `${JSON.stringify({
     zone: table.zone, hostname: table.zone, service: site?.service ?? "core", architectHostname: architect, authHostname: auth,
+    // 922-1: the element on the zone's own name — its pages call themselves by the zone, never `<id>.<zone>`
+    apex: site && site.service !== "core" ? site.service : null,
     authRouted: Boolean(auth), siteUrlWritten: urlWritten, via: "server", activatedAt: new Date().toISOString(),
   }, null, 2)}\n`, "utf8")
   const authResult = auth ? applyDomainToAuth() : { files: 0, restarted: false, reason: "no-auth-service" }
