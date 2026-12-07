@@ -34,13 +34,12 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 922-4 code done by the elements: config f9b795e, root be7cd16, stripe 1428315, market 13fa810, memory fdab5d2, auth eb6a70c (all
   tests with negatives); deploy of all six started 13:53. Probe (`scratchpad/pair-probe.cjs`) ONLY after the core build — a keyed probe
   relays to Telegram until 924 is live. cck60/k9u76 (born natives) not offered; stores not tasked → BACKLOG.
-- 924 DONE in code bd28ac9c (Roma 4430: my 13:45 probe flooded his bot): refused anonymous A2A → journal only; ≤6 relays/min per bot.
+- 924 DONE in code bd28ac9c (refused anonymous A2A → journal only; ≤6 relays/min per bot) + c9ad5ede (Roma 4432 «блокирую доступ и всё
+  молча»: tunnel twin «^/+api/+a2a → 404» per name in setIngress; nginx 444, no log). AFTER the build: POST localhost:24680/api/domain/close-a2a
+  (architect session), then prove: curl https://root.throughsongs.com/api/a2a → 404 from Cloudflare, and no Telegram line.
+- 922-4 deploys: config, root, stripe, market, auth live; memory FAILED (old check:dev-docs vs multi-line quotes) — tasked 14:1x.
 - 923 DONE in template workshop 997c359 (test 14/14 in prebuild) — rides v0.3.280 with own-site 64bb5a3.
-- Core prebuild RC=0 at 13:5x with all of it. NEXT: card «можно на сборку?» → detached core build → probes → template release → 1.3.32.
-- 922-2 note: the panel header already shows cfg.logo (core-shell-data); fractera.ai's missing logo = the core missed CONFIG's signal (922-3).
-Then ONE core build (ask Roma in one line, run it DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` — from my own shell it
-dies with my session), the template release (v0.3.280: own-site), the next Fractera release (1.3.32) with a fresh `logs/915-release-1332.sh`
-copied from 1331's (version, pin), its card last.
+- Core prebuild RC=0 again 14:1x. Card a141eebe «можно на сборку?» waits. On yes: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`.
 **Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
 `data/main-agent/first-screen-ideas.md`, done — 20 built in); 4290 «ответ который содержит кнопку должен приходить самый последним»
 (done: card-last; across turns a card stays above — offered to move it too, no answer); 4296 «не пиши мне про запрещенные или очень
