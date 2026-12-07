@@ -18,14 +18,15 @@ from the internet; refused anonymous A2A never relayed, ≤6 relays/min per bot)
 native pinned b5f68a2: a native's public page = no header, no sign-in, only the Fractera mark; store standard v1.7 «Просмотр» in a new
 tab; note for fractera.ai sent to Roma to forward). Roma does NOT want a server update for every small change (4477) — they ride the next
 release. Commits after 1.3.32 are on `workbench` only (pins b5f68a2, standard v1.7, state).
-**NOW: 927** (plan `new-steps/927/927-main.md`). All code written and committed, NOTHING built or proven yet:
-core 0d37895a (927-1..3: `lib/node/element-keys.ts`, door `/api/node/my-keys`, native Mini App «Ключи», hole 1 kind openai+element,
-`npm run openai-key -- --for <id>`), 1cd325dd (927-5 skill); custom workshop e44a788 (`/tg/keys` page, widget-dynamic-tg-keys, door
-`tg/api/keys`, Settings row; prebuild GREEN), native workshop d576996 (skill only). 927-5 hole 3: templates already map 401 → bad-key
-(`lib/openai-error.cjs:74`), only the skill line was missing. Roma's yes «Ок» (card 2f6f2540, 23:25 UTC). The first rebuild ran as my child and was CUT with my session (old build kept). Second run DETACHED 23:31 (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, log: `logs/serve-rebuild*`/core-back line) → ONE core build → proofs:
-curl my-keys with an element key (list, 401 without, `not-declared` for a foreign name) + a native's Mini App shows «Ключи» (every native
-declares OPENAI_API_KEY → «работает ключ узла»); then releases custom + native (run card with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`),
-rollout, live proof from Telegram on one custom element (927-6), summaries, plan deleted.
+**NOW: 927** (plan `new-steps/927/927-main.md`). Core BUILT 23:34 (detached run after the first was cut with my session) and PROVEN:
+`/api/node/my-keys` 401 without/forged key (was 404 before the build); native page `/api/node/tg-app?el=memory` carries `tg-element-keys`;
+`elementKeys` on root/memory/market/a7v66 → OPENAI_API_KEY `core:true`; `keyEntry` of an undeclared name and of DATA_SECRET → `not-declared`
+(probe: tsx with a `server-only` shim in the scratchpad, NODE_PATH). Commits: core 0d37895a, 1cd325dd; custom e44a788; native d576996.
+Dry releases GREEN: custom v0.3.281, native v0.1.102. NEXT: Roma's press on the run card `bash logs/927-release-custom-0281-native-0102.sh`
+→ pins (`npm run template -- pin custom v0.3.281`, native v0.1.102, push main:workbench) → rollout custom to root (paths: tg/_pages/keys,
+tg/_widgets/dynamic/widget-dynamic-tg-keys, tg/_widgets/index.tsx, tg settings widget + ui.i18n, tg/api/keys, scripts/check-routes.mjs,
+OWN-SERVICE-PROPS/A2A-CARD.json?, lib/parts/PARTS.json, the skill) `--dry` first; born elements by `offer` → live proof from Telegram
+(927-6) → summaries 927-1..6, plan deleted.
 **Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
 for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
 needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
