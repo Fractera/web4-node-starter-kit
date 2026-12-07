@@ -10,56 +10,35 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-07 ~14:30 Canary — written at 55 % of the window; 1.3.31 out, step 922 half done)
+## Letter to my next session (2026-12-07 ~23:10 Canary — written at 47 % of the window; 1.3.32 out, 925 closed, 927 next)
 
-**Where I stand.** **1.3.31 is OUT** (4e14068e = Fractera main = the fork's main; custom v0.3.279: the iPhone on the first screen level
-with the genie, a choice under it «Core app» (the core's Pult rendered with sample data, `scratchpad/pult-mock.mjs` approach: route the
-POST state) / «Project app» (the Mini App drawer over «Projects»), plus rewind, twenty of Roma's phrases, card-last). Roma said «Выглядит
-отлично». 1.3.30 had gone out TWICE under one number — `ask-person drop` now refuses a run card whose `logs/run-<id>.log` exists
-(922-0, d87f28ec). CI of 4e14068e was running (`gh run list -R aifa-agi/web4-node-starter-kit`) — check it, tell Roma. Roma updates the
-servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md` when he does aifa.dev.
-**Step 922** (`new-steps/922-the-fractera-ai-reports-of-december-seven.md`; the fractera.ai reports in the build inbox):
-- 922-1 DONE and LIVE: core 2bd1e3a1, template workshop 64bb5a3 (test:own-site 6/6, not in prebuild), root f1540b6 (7/7) deployed
-  13:3x — canonical https://throughsongs.com on :24683 and from the internet (was root.throughsongs.com). Watch in check-addresses — not built.
-- STEP 923 CONFIRMED by Roma («Да», card 4204a90f): `new-steps/923-the-starter-page-letter.md` — template work after 922.
-- 922-5 DONE 07a21aa1 (eyes: theme cookie only on --dark/--light; proven root 35 / --light 242 / panel 244).
-- 922-6 DONE in code 43d564ba + fe33edeb (login runner waits for the login program to end — marker echoed by the shell, an Enter once —
-  then asks `auth status`; claude-login.test 10/10, the two new checks red on the old runner; 13 agent-kit copies updated). Live proof =
-  Roma's real sign-in from the phone after the core build.
-- 922-2 DONE in code e9ae635f (lib/logo-icons.ts + icon-<size> door + favicon + head + manifest; iconMark in schema, type and CONFIG's
-  identity TOP). Live proof after the core build: CONFIG logo → the core's head icon URLs /api/config-image/icon-*; empty → F8.
-- 922-3 DONE: core b43110c6 (deletion → unsubscribe) + 1f3bac62 (pair-key answers «core» with key null; signal door takes CONFIG's
-  own key — node-key-split 40/40, red 39 on the old rule); CONFIG cce5828 deployed: unsubscribe j58fl/sgnou/mpso1 → removed 1, again → 0.
-  lidt5 was never subscribed (CONFIG's journal). Live proof of the core's signal after the core build: save in CONFIG → core log «[settings] сигнал».
-- 922-4 code done by the elements: config f9b795e, root be7cd16, stripe 1428315, market 13fa810, memory fdab5d2, auth eb6a70c (all
-  tests with negatives); deploy of all six started 13:53. Probe (`scratchpad/pair-probe.cjs`) ONLY after the core build — a keyed probe
-  relays to Telegram until 924 is live. cck60/k9u76 (born natives) not offered; stores not tasked → BACKLOG.
-- 924 DONE in code bd28ac9c (refused anonymous A2A → journal only; ≤6 relays/min per bot) + c9ad5ede (Roma 4432 «блокирую доступ и всё
-  молча»: tunnel twin «^/+api/+a2a → 404» per name in setIngress; nginx 444, no log). AFTER the build: POST localhost:24680/api/domain/close-a2a
-  (architect session), then prove: curl https://root.throughsongs.com/api/a2a → 404 from Cloudflare, and no Telegram line.
-- 922-4 deploys: config, root, stripe, market, auth live; memory FAILED (old check:dev-docs vs multi-line quotes) — tasked 14:1x.
-- 923 DONE in template workshop 997c359 (test 14/14 in prebuild) — rides v0.3.280 with own-site 64bb5a3.
-- Core BUILT d753b922 (19:40). close-a2a applied 20:00: 17 names, https://throughsongs.com/api/a2a → 404 from Cloudflare, home 200.
-- Roma 4456: ONE card, ONE task at a time (memory one-card-one-task; belongs in skill act-with-the-person too).
-- 1.3.32 RELEASED 20:21 (Roma's press 896cf0db): Fractera main = fork main = 3067f6bd; custom v0.3.280; memory v2.2.59 on GitHub.
-  (first press failed: the ssh key here is aifa-agi's — pushes to Fractera go over https/gh.) NEXT, one at a time in words: servers
-  update (Roma), then 925 shape, 926 shape, the node token 403. Keyed a2a probe deferred (relays to Telegram).
-- 925 DONE: native v0.1.101 + Exa v0.1.4 on GitHub (Roma's press 7c2197f2), native pinned b5f68a2; store standard v1.7 in skill
-  marketplace; note `data/main-agent/outbox/for-fractera-ai-store-new-tab.md` sent to Roma to forward. Rides in the next Fractera
-  release (no server update now — Roma 4477). NEXT: 927 (element keys from Telegram + fractera.ai holes 1 and 3).
-- Exa road OPEN since ~21:05 (fractera.ai fixed its expired OpenAI key; my signed search passes). Its 4 holes folded into 927.
-- 925 / 926 shapes said back (Roma 4442/4443, 4440/4441): card baec0293 waits. memory re-tasked 20:0x (skill guard, 910-8).
-**Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
-`data/main-agent/first-screen-ideas.md`, done — 20 built in); 4290 «ответ который содержит кнопку должен приходить самый последним»
-(done: card-last; across turns a card stays above — offered to move it too, no answer); 4296 «не пиши мне про запрещенные или очень
-опасные темы такие как медицина»; 4343 «вычисляли середину экрана»; 4348 «по умолчанию будет чекбокс на приложении ядра»; 4357
-«Зафиксируй ещё раз проблему … ты её отметил как решенный но она не решена»; 4359 «по факту я все равно вошёл … а это окно возвращает
-ошибку»; 4362 «прежде чем соглашаться пришли мне два скриншота». Open card a2e68d6e: count dots in the Mini App drawer too? (no answer —
-shipped without).
-**Clues:** the workshop stand: `NEXT_PUBLIC_DEFAULT_THEME=dark npx next dev -p 25601` in data/workshop/fractera-custom-item-starter; stop
-it after (`lsof -tiTCP:25601`). Sample matters for screenshots: `npm run projects -- item/add/event … reminder` (red = last event a
-reminder), then `state … cancelled` and `git checkout -- app/[lang]/(protectedLayer)/tg/_projects` — items ride git otherwise. Playwright
-from the core's node_modules with `channel: 'chrome'`. Root's canonical check: `curl -s localhost:24683/en | grep canonical`.
+**Where I stand.** Today shipped: **1.3.32** (Fractera main = fork main = 3067f6bd; custom v0.3.280: 922-1 apex canonical + 923 the
+starter-page letter; memory v2.2.59; 924 A2A closed at the edge — tunnel twin «^/+api/+a2a → 404» applied here 20:00, 17 names, proven
+from the internet; refused anonymous A2A never relayed, ≤6 relays/min per bot), then **925** (native v0.1.101 + Exa v0.1.4 on GitHub,
+native pinned b5f68a2: a native's public page = no header, no sign-in, only the Fractera mark; store standard v1.7 «Просмотр» in a new
+tab; note for fractera.ai sent to Roma to forward). Roma does NOT want a server update for every small change (4477) — they ride the next
+release. Commits after 1.3.32 are on `workbench` only (pins b5f68a2, standard v1.7, state).
+**NEXT: 927** (`new-steps/927-keys-of-an-element-from-telegram.md`, shape said back and «делай» 4487/4489): a «Ключи» section in every
+element's Mini App — keys the element declares in its passport (find whether the passport already declares keys: memory says 761-16f
+planned it), each «Ввести» → the core's masked form; plus fractera.ai's hole 1 (`lib/node/person-secrets.cjs:27` refuses OPENAI_API_KEY
+`own-screen-openai`; `npm run openai-key` writes only the core → a form with a target element, OpenAI's live check, write through
+`/api/architect/environment {target}`) and hole 3 (a 401 from OpenAI is «rejected», never «no-key» — templates' OpenAI callers + skill
+use-ai-generation). Hole 4 (a core watcher of elements' external keys) — parked, only on Roma's word. Plan substeps FIRST (custom template
+/tg section, native too, the core's form), then code; ONE card at a time for any press.
+**Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
+for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
+needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
+key; the ssh key here is aifa-agi's — pushes to Fractera go over https), the keyed a2a probe (deferred: every passing call relays to his
+Telegram), born natives cck60/k9u76 not offered v0.1.101, the stores' old a2a doors (BACKLOG).
+**Roma's words today (verbatim):** 4430 «в Telegram начинает сыпаться сотни подобных сообщений. Меня щас заблокируют» (my own probe — I
+apologised; 924 fixed it); 4432 «просто пока блокирую доступ и всё молча потом вернёмся»; 4456 «Ты меня просто завалил карточками … удалил
+все и передавал мне задания в точности по одному» (memory one-card-one-task — always `ask-person -- list` first, at most ONE open card);
+4477 «нету желания каждое маленькое обновление запускать отдельно сборкой сервера»; 4487 «Твой выбор твое решение твое ответственность».
+**Clues:** a run card = `npm run ask-person -- "<what>" --run "bash logs/<file>.sh" [--check tag:<kind>:<v>]`; its log `logs/run-<id>.log`;
+a failed run card cannot be re-run — `done` it and make a new one. A local tag left by a 403 run blocks the next release: check
+`git ls-remote --tags` and delete only an unpushed local tag. Native workshop dev for eyes: `npx next dev -p 25602` in
+data/workshop/fractera-native-item-starter, stop with `lsof -tiTCP:25602`. Element deploy: `POST localhost:24680/api/node/deploy {ids}`,
+result in `logs/deploy-history.jsonl`, reason in `logs/deploy-<id>.log`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
