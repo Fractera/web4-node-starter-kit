@@ -117,10 +117,10 @@ function commitFiles(files, message) {
   return commit
 }
 
-function runGuards(dir, names) {
+function runGuards(dir, names, env) {
   for (const g of names) {
     console.log(`  … ${g}`)
-    try { execSync(g, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, shell: true, encoding: 'utf8' }) } catch (e) {
+    try { execSync(g, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, shell: true, encoding: 'utf8', env: env ? { ...process.env, ...env } : process.env }) } catch (e) {
       const tail = String(e.stdout || '') + String(e.stderr || '')
       return `${g}: ${tail.trim().split('\n').slice(-3).join(' | ').slice(0, 300)}`
     }
@@ -171,6 +171,13 @@ if (cmd === 'release') {
   // A generating step of prebuild (a tree snapshot, a map) that changed a file means the commit is stale: the tag would not be what was checked.
   const after = uncommitted()
   if (after.length) fail('FAIL', `prebuild changed files — commit them and release again: ${after.join(', ')}`)
+  // 921-2: the prebuild's tests once more with every process's clock 3 days ahead — a test that fixes a date against the real clock
+  // passes on the release day and fails later on every server (✗ 2026-12-07: custom v0.3.269, next.test #4 «2026-12-07 10:00»).
+  const shiftFile = join(ROOT, 'scripts', 'clock-shift.mjs').replace(/\\/g, '/')
+  const tests = guards.filter((g) => /\.test\.mjs\b|test-zones/.test(g))
+  console.log(`release ${kind} ${version}: ${tests.length} test(s) again with the clock 3 days ahead`)
+  const late = runGuards(shop, tests, { SHIFT_DAYS: '3', NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import "${shiftFile}"`.trim() })
+  if (late) fail('FAIL', `with the clock 3 days ahead — a test depends on the day it runs: ${late}`)
   if (DRY) { console.log(`===TEMPLATE_DRY_OK=== ${kind} ${version}: every guard is green; nothing tagged or pushed`); process.exit(0) }
   git(shop, ['tag', '-a', version, '-m', `${version}: ${flag('--message') ?? 'template release'}`])
   push(shop, pin.repo, version)
