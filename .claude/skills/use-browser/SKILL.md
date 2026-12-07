@@ -22,7 +22,7 @@ and a shift too big; one screenshot would have shown both.
 ## 2. The tool
 
 ```
-npm run eyes -- <address> [--click "<text or css>"]… [--measure "<css>"]… [--top] [--width 390] [--dark] [--full] [--out <file.png>] [--telegram]
+npm run eyes -- <address> [--click "<text or css>"]… [--measure "<css>"]… [--top] [--width 390] [--dark | --light] [--full] [--out <file.png>] [--telegram]
 ```
 
 It prints the browser, the answer and the title, the screenshot path (`logs/eyes/<time>.png`), every console and page error, and for each
@@ -47,7 +47,8 @@ It prints the browser, the answer and the title, the screenshot path (`logs/eyes
 
 ## 4. Reading a page like a person
 
-- Both themes (`--dark`) and a narrow window (`--width 390`) for anything a visitor sees.
+- Both themes (`--dark`, `--light`) and a narrow window (`--width 390`) for anything a visitor sees. Without a flag the eyes are a FRESH
+  visitor — no saved theme, a light system — so a page's own default shows (922-5: a forced «light» once made a false defect).
 - An element's Telegram Mini App — `--telegram`: the page believes it runs inside Telegram's WebView and draws what only Telegram shows
   («Перейти в чат»); without it the shot lacks the very button the person asked for (912-3, Roma 3650).
 - Open what the person opens: `--click "Личный кабинет"` before measuring a drawer; measure the title AND the close button.
