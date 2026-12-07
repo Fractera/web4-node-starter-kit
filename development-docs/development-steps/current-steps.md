@@ -48,8 +48,15 @@ storage) — the generator leaves them out. market: readiness names 2 product do
 **DEPLOYED the 7** (21:11–21:22 UTC, each built beside the running one, RC=0): auth, data, storage, embeddings, market answer
 /api/health 200 with today's builtAt; cache, stripe built but OFF by default (registry `off.byDefault`, since 15 Nov) — expected.
 **Core prebuild RC=0** (logs/920-10-core-prebuild.log: SKILL_ROWS, PROJECT_IDENTITY, MARKET_PURCHASE, WORDS, INSTRUCTION).
-**NOW: card ebb1c65d asks Roma «Ухожу на сборку ядра, 10–20 минут — можно?»** — his yes (chat is enough: the Pult is blocked by
-football) → skill core-build-return → `npm run serve:rebuild` → the live matrix (plan 920 §10) → RELEASE.json 1.3.27.
+**THE CORE BUILD STARTED 2026-12-07 ~00:25 Canary on Roma's «Ок» (card ebb1c65d, 00:22, closed)** —
+`node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached). **When I come back:** `npm run serve:status` → the live matrix of
+plan 920 §10 (883 eyes: a CONFIG name change shows without a rebuild, and back; `/api/node/elements?id=` names `app`; the window
+«on behalf of» names a7v66; the payer's window note eyes; `npm run money -- --for`) → RELEASE.json 1.3.27 (notes: the caller
+contract — each element pays a native's outside service with its own key, sees its own history, money by caller; the a2a flag + the
+fixed note in the store; 883 identity from CONFIG; 921 calendar tests in any zone; deletion from Telegram is its own window; Windows
+fixes; new elements get it at birth, existing ones with their template update) → Fractera first, then the fork's main → Roma's server
+window after ===RELEASE_DONE=== → aifa.dev offers custom v0.3.269 to r5o5m. Then a7v66's agent takes Exa v0.1.3 (two elements search,
+each its own history), summaries 920-10 + 920-main, plan deleted.
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
