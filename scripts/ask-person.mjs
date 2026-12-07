@@ -18,6 +18,7 @@
 //   wakes you; check by effect, then `done <id>` (the card disappears) or `again <id> "<why>"` (the card shows your words and waits)
 // Node step 761-16: a step needs the person's own hands — the request shows at the bottom of every page of the panel until «Готово»,
 // and that press wakes you with the node line `person-done`. Never a chat line instead (the owner, 2026-11-16).
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -47,6 +48,14 @@ if (args[0] === 'list') {
   console.log(a ? `===ASK_AGAIN=== ${a.id} — the card shows «${a.again ?? ''}» and waits for the person again` : '===ASK_NOT_FOUND===')
   if (!a) process.exitCode = 1
 } else if (args[0] === 'drop') {
+  // 922-0 (2026-12-07): two «Выполнить» cards were dropped AFTER the person's press had run them — 1.3.30 went out twice under one
+  // number. A card whose run log exists ran (or runs): it is never dropped; read the log and close it with `done`.
+  const ran = join(ROOT, 'logs', `run-${String(args[1] ?? '').replace(/[^a-z0-9]/gi, '')}.log`)
+  if (args[1] && existsSync(ran)) {
+    const tail = readFileSync(ran, 'utf8').trim().split('\n').slice(-2).join(' | ')
+    console.log(`===ASK_ALREADY_RAN=== ${args[1]} — the person's press already ran it (logs/run-${args[1]}.log: ${tail}); not dropped — check the result, then npm run ask-person -- done ${args[1]}`)
+    process.exit(1)
+  }
   const a = asks.drop(ROOT, args[1] ?? '')
   const sent = a ? await tg.closed(ROOT, a, 'dropped').catch((e) => String(e)) : null
   console.log(a ? `===ASK_DROPPED=== ${a.id} (telegram: ${sent})` : '===ASK_NOT_FOUND===')
