@@ -44,7 +44,12 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 1.3.32 RELEASED 20:21 (Roma's press 896cf0db): Fractera main = fork main = 3067f6bd; custom v0.3.280; memory v2.2.59 on GitHub.
   (first press failed: the ssh key here is aifa-agi's — pushes to Fractera go over https/gh.) NEXT, one at a time in words: servers
   update (Roma), then 925 shape, 926 shape, the node token 403. Keyed a2a probe deferred (relays to Telegram).
-- Exa (Roma 4446): listed live; the store's SIGNED door answers 503 replay-check-unavailable — buy/install blocked on fractera.ai side.
+- 925 IN WORK (Roma 4487/4489 «Твой выбор … делай»): native workshop 8671c87 + 5df7b54 (header/footer move into the protected layer
+  and the guest branch; the public layer's own layout = the Fractera mark only; test:public-face 4/4, red with a header; live dev: /en
+  no header, /en/admin keeps it; release --dry GREEN). Exa e78e52e (same files; prebuild RC=0). ONE card next:
+  `bash logs/925-release-native-0101-exa-014.sh` (native v0.1.101 with his gh key + Exa v0.1.4 over https). After it: pin native
+  v0.1.101; outbox note for fractera.ai: «Просмотр» opens a new tab (store standard v1.6) + Exa's new tag v0.1.4. Then 927.
+- Exa road OPEN since ~21:05 (fractera.ai fixed its expired OpenAI key; my signed search passes). Its 4 holes folded into 927.
 - 925 / 926 shapes said back (Roma 4442/4443, 4440/4441): card baec0293 waits. memory re-tasked 20:0x (skill guard, 910-8).
 **Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
 `data/main-agent/first-screen-ideas.md`, done — 20 built in); 4290 «ответ который содержит кнопку должен приходить самый последним»
