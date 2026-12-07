@@ -18,13 +18,11 @@ from the internet; refused anonymous A2A never relayed, ≤6 relays/min per bot)
 native pinned b5f68a2: a native's public page = no header, no sign-in, only the Fractera mark; store standard v1.7 «Просмотр» in a new
 tab; note for fractera.ai sent to Roma to forward). Roma does NOT want a server update for every small change (4477) — they ride the next
 release. Commits after 1.3.32 are on `workbench` only (pins b5f68a2, standard v1.7, state).
-**NEXT: 927** (`new-steps/927-keys-of-an-element-from-telegram.md`, shape said back and «делай» 4487/4489): a «Ключи» section in every
-element's Mini App — keys the element declares in its passport (find whether the passport already declares keys: memory says 761-16f
-planned it), each «Ввести» → the core's masked form; plus fractera.ai's hole 1 (`lib/node/person-secrets.cjs:27` refuses OPENAI_API_KEY
-`own-screen-openai`; `npm run openai-key` writes only the core → a form with a target element, OpenAI's live check, write through
-`/api/architect/environment {target}`) and hole 3 (a 401 from OpenAI is «rejected», never «no-key» — templates' OpenAI callers + skill
-use-ai-generation). Hole 4 (a core watcher of elements' external keys) — parked, only on Roma's word. Plan substeps FIRST (custom template
-/tg section, native too, the core's form), then code; ONE card at a time for any press.
+**NOW: 927** (plan `new-steps/927/927-main.md`, commit 3c09ac1f). Core code of 927-1..3 committed **0d37895a, NOT built, NOT proven**:
+`lib/node/element-keys.ts` (declared = `.env.example` `# kind: foreign`, `# where: https://…` line), door `/api/node/my-keys` (element key),
+the native Mini App's «Ключи» card (`element-page.cjs` keysCard, `element-door.ts` action `key`), hole 1 (person-secrets kind openai +
+`element`; `npm run openai-key -- --for <id>`; person-asks test 38/38). NEXT: 927-4 custom template `/tg` «Ключи» (Settings row → widget
+`widget-dynamic-tg-keys` + `tg/api/keys` proxy to my-keys), 927-5 hole 3 in both templates, then ONE core build (ask Roma first), releases.
 **Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
 for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
 needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
