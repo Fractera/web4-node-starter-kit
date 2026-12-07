@@ -13,12 +13,27 @@ const CAP_MS = 10 * 60_000
 const LINK_MS = 25_000
 const ANSWER_MS = 60_000
 const STATUS_MS = 20_000
+/** 922-6: how long the login process may linger after «Login successful» before an Enter is pressed for it, and after that Enter. */
+const ENDED_MS = 8_000
 const CODE = /^[A-Za-z0-9_#.~%=-]{8,800}$/
 
 const plain = (s) => String(s)
   .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, '')
   .replace(/\x1b\[\d*C/g, ' ')
   .replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '')
+
+// 922-6 (Roma, Telegram 4357, 4359: «очень долго обрабатывается вход потом выходит ошибка но по факту я все равно вошёл»): after
+// «Login successful» `claude auth login` was still running, so the status line written next was eaten by the login program, never run
+// by the shell — the screen showed the echo and a bare prompt («claude auth status --json⏎%»), the runner waited 20 s and said
+// `not-signed-in` while the account was signed in. The login is started with a marker echoed by the SHELL when the login program has
+// ended; the status is asked only after it (an Enter is pressed once if the program waits for one). The marker is computed by the shell
+// (`$((1+1))` in zsh and bash; cmd.exe — the login shell on Windows (claude-cli.cjs shellCandidates) — expands `%OS:~0,0%` to nothing),
+// so the terminal's echo of the command never matches it.
+const ENDED = '__fractera_login_2_ended__'
+const loginLine = (bin, platform = process.platform) => (platform === 'win32'
+  ? `${bin} auth login & echo __fractera_login_%OS:~0,0%2_ended__`
+  : `${bin} auth login; echo __fractera_login_$((1+1))_ended__`)
+const ended = (text) => (plain(text).includes(ENDED) ? true : null)
 
 /** What the CLI said after the code: 'rejected' · 'success' · null (nothing yet). */
 function outcomeOf(text) {
@@ -46,7 +61,7 @@ function statusOf(text) {
  */
 function create(deps) {
   const runs = new Map()
-  const ms = { cap: CAP_MS, link: LINK_MS, answer: ANSWER_MS, status: STATUS_MS, ...(deps.timers || {}) }
+  const ms = { cap: CAP_MS, link: LINK_MS, answer: ANSWER_MS, status: STATUS_MS, ended: ENDED_MS, ...(deps.timers || {}) }
   const log = deps.log || ((l) => console.log(l))
 
   function end(service, why) {
@@ -87,7 +102,7 @@ function create(deps) {
     r.cap.unref?.()
     sh.proc.onData((d) => { r.buffer = (r.buffer + d).slice(-64_000) })
     sh.proc.onExit(() => { r.gone = true; if (runs.get(service) === r) end(service, 'the shell ended') })
-    setTimeout(() => { try { sh.proc.write(`${deps.bin()} auth login\r`) } catch { /* closed */ } }, 800)
+    setTimeout(() => { try { sh.proc.write(`${loginLine(deps.bin())}\r`) } catch { /* closed */ } }, 800)
     const link = await until(r, 0, (b) => deps.extractLink(b), ms.link)
     if (!link) { end(service, 'no sign-in link from claude auth login'); return { ok: false, reason: 'no-link' } }
     r.link = link
@@ -108,6 +123,11 @@ function create(deps) {
     const out = await until(r, mark, outcomeOf, ms.answer)
     if (out === 'rejected') { end(service, 'the code was not accepted'); return { ok: false, reason: 'code-rejected' } }
     if (out !== 'success') { end(service, 'no answer to the code'); return { ok: false, reason: 'no-answer' } }
+    // 922-6: the login program must have ended before the shell can run the proof — an Enter once if it still waits
+    if (!(await until(r, mark, ended, ms.ended))) {
+      try { r.proc.write('\r') } catch { /* closed */ }
+      if (!(await until(r, mark, ended, ms.ended))) log(`[claude-login] ${service}: the login program did not end after «Login successful» — the status is asked anyway`)
+    }
     // the proof: the same shell — the same user, the same Claude home — asks Claude Code who is signed in
     const mark2 = r.buffer.length
     try { r.proc.write(`${deps.bin()} auth status --json\r`) } catch { /* closed */ }
@@ -134,4 +154,4 @@ function create(deps) {
   return { start, code, state, cancel }
 }
 
-module.exports = { create, outcomeOf, statusOf, CODE }
+module.exports = { create, outcomeOf, statusOf, CODE, loginLine, ENDED }
