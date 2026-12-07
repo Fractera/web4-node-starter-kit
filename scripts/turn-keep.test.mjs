@@ -33,5 +33,23 @@ try {
   check('the last reply (102) stays', !gone.includes(102))
 } finally { rmSync(root, { recursive: true, force: true }) }
 
+// 915-10 (Roma 4290): a card of this turn stays last — a reply below it moves it down; a card of an earlier turn stays
+const root2 = mkdtempSync(join(tmpdir(), 'turn-card-'))
+const body = { chat_id: '42', text: 'card', reply_markup: { inline_keyboard: [] } }
+try {
+  await p.onPrompt(root2, 'probe')
+  const r0 = await p.keepLastOfTurn(root2, 'probe', '', ev(200, 'Ищу…'))
+  await p.rememberCard(root2, 'probe', '42', 201, body)
+  check('a reply sent before the card moves nothing', r0.cardsDown.length === 0)
+  const r1 = await p.keepLastOfTurn(root2, 'probe', '', ev(202, 'Карточка ждёт.'))
+  check('a reply below the card (202 > 201) moves the card down', r1.cardsDown.includes(201))
+  const r2 = await p.keepLastOfTurn(root2, 'probe', '', ev(203, 'Итог.', ['/tmp/x.png']))
+  check('a reply in another chat never moves it', (await p.keepLastOfTurn(root2, 'probe', '', { tool_input: { chat_id: '7', text: 'x' }, tool_response: 'sent (id: 300)' })).cardsDown.length === 0)
+  check('every later reply moves it again', r2.cardsDown.includes(201))
+  await p.onPrompt(root2, 'probe')
+  const r3 = await p.keepLastOfTurn(root2, 'probe', '', ev(204, 'Новый ход.'))
+  check('a card of an earlier turn stays where it was — negative control', r3.cardsDown.length === 0)
+} finally { rmSync(root2, { recursive: true, force: true }) }
+
 console.log(failed ? `===TURN_KEEP_FAILED=== ${failed}` : '===TURN_KEEP_OK===')
 process.exit(failed ? 1 : 0)
