@@ -55,7 +55,14 @@ the names differ); `/api/settings/changed` without the key → 401. NOT run here
 payer's window eyes (would send Roma real forms at night); money by caller has no a7v66 line yet (a7v66 still on Exa v0.1.2).
 **RELEASE 1.3.27:** RELEASE.json 74a8d06e (check:release OK); `logs/920-release-1327.sh --check` OK (built 6109399a = HEAD code);
 **RELEASED 00:35 by Roma's «Выполнить» (card dd3e1455, closed): ===RELEASE_DONE=== Fractera main = fork main = 55e498fd**; fork CI 47723460091 (three-os) running — check it.
-r5o5m; a7v66 takes Exa v0.1.3; summaries 920-10 + 920-main; the plan deleted. **Servers card 1f952837 waits** («обнови» in each server bot, «привет» to a walled bot before and after).
+r5o5m; a7v66 takes Exa v0.1.3; summaries 920-10 + 920-main; the plan deleted. **Both servers on 1.3.27 at 01:03 UTC** (card 1f952837 closed); aifa.dev's core pages read «… | AIFA» (883 proven on a server; this
+node's core with no CONFIG name reads «… | Fractera» — the control). Fork CI of 55e498fd: ubuntu green, windows red on check-origin's
+unauthenticated GitHub API (rate limit) — rerun started. **921-2 (aifa.dev's report 01:00, Roma 4241):** custom v0.3.269 red on every
+server — next.test #4 had a fixed 2026-12-07 10:00 against the real clock (quietFile ignored `now`); fixed in custom v0.3.270 (19095b7,
+CI to check), pin ab624cfa, RELEASE.json 1.3.28 4824c058, `logs/921-release-1328.sh --check` OK; **card 3b96409d «Выполнить» waits**;
+then aifa.dev updates and offers v0.3.270 to r5o5m (note: data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md, Roma forwards).
+**Lesson (Roma 4242, 4243 «Не стыдно?»):** a template test with a fixed date against the real clock passes on release day and fails
+later — before a template release run its whole prebuild with every process's clock shifted (NODE_OPTIONS --import a Date shift).
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
