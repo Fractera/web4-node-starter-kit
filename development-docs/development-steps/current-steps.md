@@ -16,12 +16,15 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 v0.1.100, custom v0.3.269, Exa v0.1.3, the seven natives rolled and pinned 3450cb6d and deployed; 883 identity from CONFIG; 921; the
 deletion card; 919), **1.3.28** 8b98a65e (921-2: custom v0.3.270 — next.test #4 was a time bomb, `quietFile(…, now)`), **1.3.29** 92205928
 (915-9 the first screen: three lines, the genie 120 px up, phrases; custom v0.3.273). Both servers on 1.3.29 (09:20), CI green.
-**NOW: 1.3.30 = custom v0.3.275 (b41e6e7; pin ee53b09d; RELEASE.json 2a9e4ebd) — the card for `bash logs/915-release-1330.sh` waits
-for Roma's ONE press. While it waits or runs, COMMIT NOTHING TO THE CORE** (logs/run-<id>.log without `===RUN_RC=` = running). His press
-wakes me (person-done): check `logs/run-<id>.log` RELEASE_DONE + `git ls-remote` both mains = HEAD, `ask-person -- done <id>`, then
-`gh run list -R aifa-agi/web4-node-starter-kit` for its CI, tell him to update the servers and forward
-`data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md` (r5o5m takes v0.3.275 by offer).
-**v0.3.275 holds (proven):** a pause under the typed lead (shadcn Button Pause↔Play, aria-pressed; a press on the text toggles the
+**NOW (11:50 Canary): 1.3.30 grew** — the old card a5ae5a8a dropped (Roma 4300: «всё оформляй … выпуска обновления»). It now carries
+custom **v0.3.276** (workshop 7c0eddc: rewind ◀◀ / ▶▶ beside the pause, Roma 4296 — proven on the stand 1440/390: forward, back, wrap to
+the last; 20 more phrases from Roma's list `data/main-agent/first-screen-ideas.md`, 75 in all; «Постройте …» for what the node lacks —
+glasses, trading bot, voice answering machine, audio guide) and the core's **4a99c53e** (915-10: a card is the last message of its turn —
+progress.cjs `cardsDown` + person-asks-telegram `rememberCard`, chat.md law; test:turn-keep 5 new checks green). Core code changed → a
+core BUILD here before `bash logs/915-release-1330.sh` (already pointed at v0.3.276) — the build only on Roma's explicit yes (card).
+After RELEASE_DONE: check `git ls-remote` both mains, CI, tell him to update the servers, forward the aifa.dev note (r5o5m offer
+v0.3.276), look at his live caret (4296: «курсор пульсирует на втором импульсе» — he saw 1.3.29). Owed list: `data/main-agent/pending-after-1330.md`.
+**v0.3.275 (inside v0.3.276) holds (proven):** a pause under the typed lead (shadcn Button Pause↔Play, aria-pressed; a press on the text toggles the
 same — my reading of 4271 «кнопки при этом менять не нужно», told him, he may correct), holds 5 s / page 3.4 s, the caret never stands on
 a wrapped space (Playwright probe: 26/26 wraps wrong before, 0 after, 1440 and 390), the dark theme by default (`.env.example`
 NEXT_PUBLIC_DEFAULT_THEME=dark + code fallbacks) with DESIGN-CONFIG dark background #020834 = the stage's night (no seam); 55 phrases

@@ -4,13 +4,15 @@
   "notes": {
     "en": [
       "A new element opens in the dark theme on the first screen's own night, with no seam between the header, the screen and the footer.",
-      "Under the typed lead there is a pause, and a press on the text pauses it too; each line stays 5 seconds, and the cursor waits at the end of a finished row.",
-      "Seventeen more lines on the first screen: voice notes on the go, no terminal, shopping through the browser, the product quiz, reverse engineering and more."
+      "Under the typed lead there are rewind, pause and fast-forward: go back to a line you did not finish reading; each line stays 5 seconds, and the cursor waits at the end of a finished row.",
+      "Thirty-seven more lines on the first screen: a site factory for partners, your own domain with HTTPS, buttons in the chat, trade shows, repairs by photo, the agent as your teacher.",
+      "In Telegram a card with a button is always the last message: a reply that comes after it moves the card down."
     ],
     "ru": [
       "Новый элемент открывается в тёмной теме на ночи своего первого экрана, без шва между шапкой, экраном и подвалом.",
-      "Под печатающимся подзаголовком есть пауза, нажатие на текст тоже её ставит; каждая фраза держится 5 секунд, курсор ждёт в конце законченной строки.",
-      "Ещё семнадцать фраз на первом экране: голосовые на ходу, без терминала, покупки через браузер, продуктовый квиз, реверс-инжиниринг и другое."
+      "Под печатающимся подзаголовком — перемотка назад, пауза и перемотка вперёд: можно вернуться к фразе, которую не успели дочитать; каждая фраза держится 5 секунд, курсор ждёт в конце законченной строки.",
+      "Ещё тридцать семь фраз на первом экране: фабрика сайтов для партнёров, свой домен с HTTPS, кнопки в чате, выставки, ремонт по фото, агент-преподаватель и другое.",
+      "В Telegram карточка с кнопкой всегда последняя: ответ, пришедший после неё, опускает карточку вниз."
     ]
   }
 }
