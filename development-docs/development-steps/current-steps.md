@@ -18,8 +18,8 @@ deletion card; 919), **1.3.28** 8b98a65e (921-2: custom v0.3.270 — next.test #
 (915-9 the first screen: three lines, the genie 120 px up, phrases; custom v0.3.273). Both servers on 1.3.29 (09:20), CI green.
 **NOW (13:10 Canary): 1.3.30 is OUT — published TWICE under one number** (a5ae5a8a ran ~10:00 at 3551ac75 with v0.3.275, its CI red;
 6c5797bb ran 11:26 at 49e490d6 with v0.3.276 + card-last, CI green; I missed both presses' wakes and «dropped» cards already run —
-check `logs/run-<id>.log` BEFORE dropping a run card). Hence **1.3.31** (RELEASE.json; `logs/915-release-1331.sh`): custom **v0.3.277**
-(e0e3fb2, pin 12e0cc89) = the iPhone on a wide first screen (915-11, Roma 4318/4320: turned right edge nearer, floor shadow, tilt + glare
+check `logs/run-<id>.log` BEFORE dropping a run card). Hence **1.3.31** (RELEASE.json; `logs/915-release-1331.sh`): custom **v0.3.278**
+(the iPhone; v0.3.278 shows «Projects» dark with the red, orange and green counts, Roma 4328) = the iPhone on a wide first screen (915-11, Roma 4318/4320: turned right edge nearer, floor shadow, tilt + glare
 on hover, the template's own Mini App menu in English — `phone-screen.webp` from the stand) + everything of v0.3.276 for a node that took
 the first 1.3.30. Core code = the build d6e70102 (no new build). Card with `--run "bash logs/915-release-1331.sh"` waits for Roma.
 After RELEASE_DONE: CI, servers update, aifa.dev note (r5o5m offer v0.3.277). root here: NEXT_PUBLIC_DEFAULT_THEME=dark (its agent),
