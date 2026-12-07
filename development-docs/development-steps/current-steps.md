@@ -31,11 +31,12 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 922-3 DONE: core b43110c6 (deletion → unsubscribe) + 1f3bac62 (pair-key answers «core» with key null; signal door takes CONFIG's
   own key — node-key-split 40/40, red 39 on the old rule); CONFIG cce5828 deployed: unsubscribe j58fl/sgnou/mpso1 → removed 1, again → 0.
   lidt5 was never subscribed (CONFIG's journal). Live proof of the core's signal after the core build: save in CONFIG → core log «[settings] сигнал».
-- 922-4 IN WORK (Roma told 4404): probe `scratchpad/pair-probe.cjs <caller> <ids…>` — pair key opens dqtfc and a7v66 only; refused:
-  root (pair), cck60/k9u76 (born natives on v0.1.81/91 — they take v0.1.100 by `template offer`, 85/55 paths, NOT offered yet),
-  preinstalled natives refuse a caller's own key (keyToCall gives null). Tasked 13:5x: market, memory, config, auth, stripe (accept node
-  key or any element's own key via DATA_SECRET), root (pair key, custom template's shape). Stores data/storage/vectors/embeddings/graph/
-  cache — same old door, not tasked (no i2i use known) → BACKLOG line. On each reply: deploy, re-run the probe (opened = auth passed).
+- 922-4 code done by the elements: config f9b795e, root be7cd16, stripe 1428315, market 13fa810, memory fdab5d2, auth eb6a70c (all
+  tests with negatives); deploy of all six started 13:53. Probe (`scratchpad/pair-probe.cjs`) ONLY after the core build — a keyed probe
+  relays to Telegram until 924 is live. cck60/k9u76 (born natives) not offered; stores not tasked → BACKLOG.
+- 924 DONE in code bd28ac9c (Roma 4430: my 13:45 probe flooded his bot): refused anonymous A2A → journal only; ≤6 relays/min per bot.
+- 923 DONE in template workshop 997c359 (test 14/14 in prebuild) — rides v0.3.280 with own-site 64bb5a3.
+- Core prebuild RC=0 at 13:5x with all of it. NEXT: card «можно на сборку?» → detached core build → probes → template release → 1.3.32.
 - 922-2 note: the panel header already shows cfg.logo (core-shell-data); fractera.ai's missing logo = the core missed CONFIG's signal (922-3).
 Then ONE core build (ask Roma in one line, run it DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` — from my own shell it
 dies with my session), the template release (v0.3.280: own-site), the next Fractera release (1.3.32) with a fresh `logs/915-release-1332.sh`
