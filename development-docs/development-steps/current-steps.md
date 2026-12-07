@@ -18,11 +18,14 @@ from the internet; refused anonymous A2A never relayed, ≤6 relays/min per bot)
 native pinned b5f68a2: a native's public page = no header, no sign-in, only the Fractera mark; store standard v1.7 «Просмотр» in a new
 tab; note for fractera.ai sent to Roma to forward). Roma does NOT want a server update for every small change (4477) — they ride the next
 release. Commits after 1.3.32 are on `workbench` only (pins b5f68a2, standard v1.7, state).
-**NOW: 927** (plan `new-steps/927/927-main.md`, commit 3c09ac1f). Core code of 927-1..3 committed **0d37895a, NOT built, NOT proven**:
-`lib/node/element-keys.ts` (declared = `.env.example` `# kind: foreign`, `# where: https://…` line), door `/api/node/my-keys` (element key),
-the native Mini App's «Ключи» card (`element-page.cjs` keysCard, `element-door.ts` action `key`), hole 1 (person-secrets kind openai +
-`element`; `npm run openai-key -- --for <id>`; person-asks test 38/38). NEXT: 927-4 custom template `/tg` «Ключи» (Settings row → widget
-`widget-dynamic-tg-keys` + `tg/api/keys` proxy to my-keys), 927-5 hole 3 in both templates, then ONE core build (ask Roma first), releases.
+**NOW: 927** (plan `new-steps/927/927-main.md`). All code written and committed, NOTHING built or proven yet:
+core 0d37895a (927-1..3: `lib/node/element-keys.ts`, door `/api/node/my-keys`, native Mini App «Ключи», hole 1 kind openai+element,
+`npm run openai-key -- --for <id>`), 1cd325dd (927-5 skill); custom workshop e44a788 (`/tg/keys` page, widget-dynamic-tg-keys, door
+`tg/api/keys`, Settings row; prebuild GREEN), native workshop d576996 (skill only). 927-5 hole 3: templates already map 401 → bad-key
+(`lib/openai-error.cjs:74`), only the skill line was missing. NEXT: Roma's yes → ONE core build (`npm run serve:rebuild`) → proofs:
+curl my-keys with an element key (list, 401 without, `not-declared` for a foreign name) + a native's Mini App shows «Ключи» (every native
+declares OPENAI_API_KEY → «работает ключ узла»); then releases custom + native (run card with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`),
+rollout, live proof from Telegram on one custom element (927-6), summaries, plan deleted.
 **Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
 for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
 needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
