@@ -30,6 +30,10 @@ the defect of the claim, besides the defect of the flow.
 First fact (logs/web4-out.log, 12:47:08 → 12:48:25, session `build`): the link was shown, the key came, then `claude auth status --json`
 was written into the runner's shell and the shell printed NOTHING but its prompt («claude auth status --json⏎%⏎⏎… %») — no JSON, so
 the runner said `not-signed-in` and made a new link at 12:48:26. Whether the login itself said «Login successful» before is not logged.
+Roma, 4359: «очень долго обрабатывается вход потом выходит ошибка но по факту я все равно вошёл … я всё равно уже работаю а это окно
+возвращает ошибку» — the sign-in SUCCEEDS; the window waits long and reports a false failure (and offers a new link). So the defect is
+the proof: the runner's read of `auth status --json` from its interactive shell (empty answer, a zsh `%` end-of-line mark) — a status
+read outside the pty, with the session's own config dir, would see the account.
 Missing: the cause, measured live — the runner's log of this attempt (which session, the link's runner still alive when the key came
 after Telegram's reload, what `claude auth status` said in the same shell), then the fix, then the proof by effect: a real key from the
 phone, the account signed in (`claude auth status` → its email), and the negative — a wrong key → `code-rejected`, not `not-signed-in`.
