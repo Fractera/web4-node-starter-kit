@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { nodeZone } from "@/lib/web4-items/drafts"
 import { humanAnswerOf, humanQuestionOf, isTextQuestion, type Lang } from "@/lib/a2a/call-text"
 import { clearlyIn, translateTo } from "@/lib/a2a/translate"
+import { relayAllowed, refusedAnonymous } from "@/lib/a2a/relay-guard.mjs"
 
 // ВЫЗОВЫ A2A — В TELEGRAM УЧАСТНИКОВ И ЯДРА (шаг 408-5; владелец 2026-10-05: «если ты видишь активный Telegram то
 // одновременно с этим пробрасывать туда сообщения … максимум три телеграмм канала … Добавляются ещё и Telegram ядра … текст
@@ -179,11 +180,19 @@ export function relayCall(call: RelayCall): Promise<{ sent: number; skipped: str
   return run
 }
 
+// 924 (Roma, Telegram 4430, 2026-12-07: «в Telegram начинает сыпаться сотни подобных сообщений. Меня щас заблокируют Telegram … отсекай
+// на самом раннем уровне»): a refused call without a key never reaches Telegram — anyone on the internet could flood the person's bot
+// with them (it was the main agent's own probe of 16 doors, 31 messages in a second). It stays in the journal and the feed. And every
+// bot gets at most RELAY_LIMIT relayed messages a minute: past it the rest of that minute goes to the journal only, one line in the log.
+// The rule itself is a plain module, shared with its test (`lib/a2a/relay-guard.mjs`, `relay-guard.test.mjs`).
+export { relayAllowed, refusedAnonymous } from "@/lib/a2a/relay-guard.mjs"
+
 async function relayNow(call: RelayCall): Promise<{ sent: number; skipped: string[] }> {
   const services = [...new Set([call.fromId, call.toId, CORE_BOT].filter((s): s is string => Boolean(s)))]
   const seen = new Set<string>()
   const skipped: string[] = []
   let sent = 0
+  if (refusedAnonymous(call)) return { sent, skipped: ["refused-anonymous"] }
   // Постановка задачи агенту (`SendMessage` без навыка → SUBMITTED/WORKING): в журнал и ленту — да, в Telegram — нет; разговор
   // придёт парой, когда агент ответит (`TaskResult`).
   if (call.method === "SendMessage" && (call.state === "TASK_STATE_SUBMITTED" || call.state === "TASK_STATE_WORKING")) return { sent, skipped: ["agent-task-pending"] }
@@ -197,7 +206,10 @@ async function relayNow(call: RelayCall): Promise<{ sent: number; skipped: strin
       const key = `${t}:${chat}`
       if (seen.has(key)) continue
       seen.add(key)
-      for (const m of messages) if (await send(t, chat, m)) sent++
+      for (const m of messages) {
+        if (!relayAllowed(t)) { skipped.push(`${s}:limit`); continue }
+        if (await send(t, chat, m)) sent++
+      }
     }
   }
   return { sent, skipped }

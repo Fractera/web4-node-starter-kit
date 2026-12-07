@@ -34,7 +34,7 @@ export async function writeLog(rec: LogRecord): Promise<{ ok: boolean; id?: numb
       httpStatus: rec.httpStatus, reason: rec.reason, durationMs: rec.durationMs != null ? Math.round(rec.durationMs) : null,
       request: json(rec.request), response: json(rec.response),
     })
-      .then((r) => { if (r.sent) console.log(`[a2a-log] telegram: sent ${r.sent}`) })
+      .then((r) => { if (r.sent) console.log(`[a2a-log] telegram: sent ${r.sent}`); const cut = r.skipped.filter((x) => x.endsWith(":limit") || x === "refused-anonymous"); if (cut.length) console.log(`[a2a-log] telegram: held back (${[...new Set(cut)].join(", ")}) — journal only`) })
       .catch(() => {})
     return { ok: true, id: body.id }
   } catch (e) {
