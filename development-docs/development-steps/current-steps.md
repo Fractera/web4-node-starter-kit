@@ -54,8 +54,8 @@ later the build's signal pulled it («то же»; CONFIG's `app` patch is {} he
 the names differ); `/api/settings/changed` without the key → 401. NOT run here (named): the window «on behalf of» for a7v66 and the
 payer's window eyes (would send Roma real forms at night); money by caller has no a7v66 line yet (a7v66 still on Exa v0.1.2).
 **RELEASE 1.3.27:** RELEASE.json 74a8d06e (check:release OK); `logs/920-release-1327.sh --check` OK (built 6109399a = HEAD code);
-**card dd3e1455 «Выполнить» waits for Roma** → ===RELEASE_DONE=== → the servers' window for Roma → aifa.dev offers custom v0.3.269 to
-r5o5m; a7v66 takes Exa v0.1.3; summaries 920-10 + 920-main; the plan deleted.
+**RELEASED 00:35 by Roma's «Выполнить» (card dd3e1455, closed): ===RELEASE_DONE=== Fractera main = fork main = 55e498fd**; fork CI 47723460091 (three-os) running — check it.
+r5o5m; a7v66 takes Exa v0.1.3; summaries 920-10 + 920-main; the plan deleted. **Servers card 1f952837 waits** («обнови» in each server bot, «привет» to a walled bot before and after).
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
