@@ -103,6 +103,8 @@ export interface AppConfig {
   // Object-storage references (media URL like /api/media/{id}/file) or null when unset.
   images: Record<RegularImageType, string | null>;
   logo: string | null;
+  // A square mark for the tab and app icons (step 452); empty — the icons are cut from the logo (node step 922-2).
+  iconMark?: string | null;
 
   // Individual icon URLs (used when no generated set is present).
   icons: {

@@ -56,6 +56,8 @@ export const appConfigSchema = z.looseObject({
     "homePage-light": imageSlot,
   }),
   logo: z.string().nullable(),
+  // A square mark for the tab and app icons (template step 452; the core since node step 922-2).
+  iconMark: z.string().nullable().optional(),
 
   icons: z.looseObject({
     faviconAny: z.string().optional(),

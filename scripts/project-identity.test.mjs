@@ -19,6 +19,9 @@ const id = identityOf(app)
 check('identity kept: names, author, title template, social links, site name, their translations', id.short_name === 'AIFA' && id.author?.name === 'AIFA' && id.seo?.titleTemplate === '%s | AIFA' && id.seo?.socialLinks?.length === 1 && id.og?.siteName === 'AIFA' && id.i18n?.name?.en === 'AIFA', id)
 check('never the core\'s own address or a site\'s other settings (url, nav, currency, robots, og.type, other translations)', !('url' in id) && !('nav' in id) && !('currency' in id) && !('robots' in (id.seo ?? {})) && !('type' in (id.og ?? {})) && !('nav.title' in (id.i18n ?? {})), id)
 check('no patch → nothing', JSON.stringify(identityOf(undefined)) === '{}')
+// 922-2: the square tab icon travels with the logo — the core cuts its head icons from them
+const marked = identityOf({ logo: '/api/media/l/file', iconMark: '/api/media/m/file', iconSet: { id: 'x' } })
+check('the logo and the square mark kept, never a cut set of another space (iconSet)', marked.logo === '/api/media/l/file' && marked.iconMark === '/api/media/m/file' && !('iconSet' in marked), marked)
 
 // 2. against a stub CONFIG
 const root = mkdtempSync(join(tmpdir(), 'identity-'))
