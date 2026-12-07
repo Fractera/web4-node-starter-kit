@@ -111,12 +111,18 @@ branches — and «I was in there anyway» is how a working product breaks quiet
 ✗ **And the debt has already bitten in an unexpected direction:** the v6 → v7 migration cost nothing
 precisely BECAUSE nothing used the SDK at runtime. That was luck wearing the costume of a decision.
 
-## 5. Two laws of this project that survive every SDK
+## 5. Three laws of this project that survive every SDK
 
 🔒 **A model PROPOSES, a person APPLIES.** Taken verbatim from `socials-ai` and re-proven by
 `fact-draft`: closed lists are verified by us, never promised by the model — it will return a value
 outside the list and it will look plausible. **A draft that fails verification is dropped whole**,
 because half-parsed gets saved.
+
+🛑 **No key and a rejected key are two different words** (core step 927, fractera.ai's report 2026-12-07). Without a key the
+caller says `no-key`; a 401 or 403 from OpenAI is `bad-key` — the key exists and OpenAI refused it — never `no-key`, or the person
+is sent to add a key they already added. The one dictionary of refusals is `lib/i18n/openai-error` (`no-key`, `bad-key`,
+`no-funds`, …); a new caller maps OpenAI's answer through it, never through its own guess. The key itself is typed in the node's
+secure form — the element's Mini App «Ключи» or `ask-person --secret OPENAI_API_KEY` — never in a chat.
 
 🛑 **`eval` and `new Function` are forbidden forever.** Whatever the model writes reaches our
 executor, and the only defence that holds is **not being able to execute**. `lib/facts/run-fn.ts`
