@@ -48,15 +48,14 @@ storage) — the generator leaves them out. market: readiness names 2 product do
 **DEPLOYED the 7** (21:11–21:22 UTC, each built beside the running one, RC=0): auth, data, storage, embeddings, market answer
 /api/health 200 with today's builtAt; cache, stripe built but OFF by default (registry `off.byDefault`, since 15 Nov) — expected.
 **Core prebuild RC=0** (logs/920-10-core-prebuild.log: SKILL_ROWS, PROJECT_IDENTITY, MARKET_PURCHASE, WORDS, INSTRUCTION).
-**THE CORE BUILD STARTED 2026-12-07 ~00:25 Canary on Roma's «Ок» (card ebb1c65d, 00:22, closed)** —
-`node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached). **When I come back:** `npm run serve:status` → the live matrix of
-plan 920 §10 (883 eyes: a CONFIG name change shows without a rebuild, and back; `/api/node/elements?id=` names `app`; the window
-«on behalf of» names a7v66; the payer's window note eyes; `npm run money -- --for`) → RELEASE.json 1.3.27 (notes: the caller
-contract — each element pays a native's outside service with its own key, sees its own history, money by caller; the a2a flag + the
-fixed note in the store; 883 identity from CONFIG; 921 calendar tests in any zone; deletion from Telegram is its own window; Windows
-fixes; new elements get it at birth, existing ones with their template update) → Fractera first, then the fork's main → Roma's server
-window after ===RELEASE_DONE=== → aifa.dev offers custom v0.3.269 to r5o5m. Then a7v66's agent takes Exa v0.1.3 (two elements search,
-each its own history), summaries 920-10 + 920-main, plan deleted.
+**THE CORE BUILT 2026-12-07 00:28 (6109399a, running; all elements 200, cache/stripe off by default).** Live after the build:
+`/api/node/elements?id=` names `app` (unknown id → [], an internet caller → 401); 883's road — at the start CONFIG timed out, 7 s
+later the build's signal pulled it («то же»; CONFIG's `app` patch is {} here, so the visible name proof waits for aifa.dev, where
+the names differ); `/api/settings/changed` without the key → 401. NOT run here (named): the window «on behalf of» for a7v66 and the
+payer's window eyes (would send Roma real forms at night); money by caller has no a7v66 line yet (a7v66 still on Exa v0.1.2).
+**RELEASE 1.3.27:** RELEASE.json 74a8d06e (check:release OK); `logs/920-release-1327.sh --check` OK (built 6109399a = HEAD code);
+**card dd3e1455 «Выполнить» waits for Roma** → ===RELEASE_DONE=== → the servers' window for Roma → aifa.dev offers custom v0.3.269 to
+r5o5m; a7v66 takes Exa v0.1.3; summaries 920-10 + 920-main; the plan deleted.
 **Next action, in order — 920-10, one build for all:**
 (1) Native template: `npm run template -- release native v0.1.100 --dry`, then real with `--message`; `npm run template -- pin native
 v0.1.100`; push the core `main:workbench`. (2) Native rollout (skill release-template): paths = `git -C data/workshop/fractera-native-
