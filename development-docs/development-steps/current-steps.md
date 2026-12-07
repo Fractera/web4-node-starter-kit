@@ -63,7 +63,7 @@ CI to check), pin ab624cfa, RELEASE.json 1.3.28 4824c058, `logs/921-release-1328
 then aifa.dev updates and offers v0.3.270 to r5o5m (note: data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md, Roma forwards).
 **915-9 (Roma 4254, 4256, 02:18–02:25): the first screen** — three lines on a wide screen, the genie 120 px higher, 11 new phrases
 (humanized; «6000 навыков» → «больше 5 000»: the catalog has 5 330 checked; video links wait for 913); custom v0.3.271 (2e166ce) and
-v0.3.272 (c44ae2e), pins 9e582ee5, e180c392; RELEASE.json 1.3.29 3205767d; `logs/915-release-1329.sh --check` OK → its card. Eyes:
+v0.3.272 (c44ae2e), v0.3.273 (1be4d6b, «Next.js 16+», Roma 4258; the first card d8d661a8 dropped unpressed), pins 9e582ee5, e180c392, d7a6e9b; RELEASE.json 1.3.29 3205767d; `logs/915-release-1329.sh --check` OK → its card. Eyes:
 logs/eyes/face-3lines-1440-full.png, face-phone-390.png (the workshop stand `npx next dev -p 25601`, running). Roma asked: a template
 without a core update on a server — no (the core pins it; a node update always rebuilds the core); offered a «templates only» update.
 **Lesson (Roma 4242, 4243 «Не стыдно?»):** a template test with a fixed date against the real clock passes on release day and fails
