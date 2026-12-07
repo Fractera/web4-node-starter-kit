@@ -31,10 +31,11 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 922-3 DONE: core b43110c6 (deletion → unsubscribe) + 1f3bac62 (pair-key answers «core» with key null; signal door takes CONFIG's
   own key — node-key-split 40/40, red 39 on the old rule); CONFIG cce5828 deployed: unsubscribe j58fl/sgnou/mpso1 → removed 1, again → 0.
   lidt5 was never subscribed (CONFIG's journal). Live proof of the core's signal after the core build: save in CONFIG → core log «[settings] сигнал».
-- 922-4 FOUND: the wire exists (818-7d pair key, /api/node/pair-key, keyToCall); the custom (v0.3.279), native (v0.1.100) and exa
-  templates accept it. The OLD door («send the node key») is in root-starter (root here answers it too), auth, config, memory, stripe,
-  market-client, f2f-marketplace, test-* starters (workshop clones). Fix = carry the template's a2a key check into those starters by
-  releases — say this to Roma (after his 923 card answer; the card must stay last), then release-template per starter.
+- 922-4 IN WORK (Roma told 4404): probe `scratchpad/pair-probe.cjs <caller> <ids…>` — pair key opens dqtfc and a7v66 only; refused:
+  root (pair), cck60/k9u76 (born natives on v0.1.81/91 — they take v0.1.100 by `template offer`, 85/55 paths, NOT offered yet),
+  preinstalled natives refuse a caller's own key (keyToCall gives null). Tasked 13:5x: market, memory, config, auth, stripe (accept node
+  key or any element's own key via DATA_SECRET), root (pair key, custom template's shape). Stores data/storage/vectors/embeddings/graph/
+  cache — same old door, not tasked (no i2i use known) → BACKLOG line. On each reply: deploy, re-run the probe (opened = auth passed).
 - 922-2 note: the panel header already shows cfg.logo (core-shell-data); fractera.ai's missing logo = the core missed CONFIG's signal (922-3).
 Then ONE core build (ask Roma in one line, run it DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` — from my own shell it
 dies with my session), the template release (v0.3.280: own-site), the next Fractera release (1.3.32) with a fresh `logs/915-release-1332.sh`
