@@ -1,18 +1,20 @@
 {
-  "version": "1.3.31",
+  "version": "1.3.32",
   "date": "2026-12-07",
   "notes": {
     "en": [
-      "On a wide first screen an iPhone stands on the right, level with the genie: a choice under it shows the core's Pult or the project's Mini App; on hover it leans and a glare crosses its glass.",
-      "Under the typed lead there are rewind, pause and fast-forward: go back to a line you did not finish reading.",
-      "Twenty more lines on the first screen: a site factory for partners, your own domain with HTTPS, buttons in the chat, trade shows, repairs by photo, the agent as your teacher.",
-      "In Telegram a card with a button is always the last message: a reply that comes after it moves the card down."
+      "The A2A door is closed to the internet at the edge, so such a call never reaches your computer or your Telegram. Elements inside the node still talk as before.",
+      "The node’s own pages take their tab and app icons from the project’s logo or square mark set in CONFIG.",
+      "CONFIG’s settings signal now reaches the core, and a deleted element leaves CONFIG’s list of subscribers.",
+      "An element on your domain’s own name calls itself by that name in its canonical address, sitemap and robots.",
+      "A new element tells you about its starter page 15 minutes after it is born, once, and then only brings it up when you talk about your site."
     ],
     "ru": [
-      "На широком первом экране справа, на одной высоте с джином, стоит айфон: переключатель под ним показывает Пульт ядра или Mini App проекта; при наведении он наклоняется к вам, по стеклу проходит блик.",
-      "Под печатающимся подзаголовком — перемотка назад, пауза и перемотка вперёд: можно вернуться к фразе, которую не успели дочитать.",
-      "Ещё двадцать фраз на первом экране: фабрика сайтов для партнёров, свой домен с HTTPS, кнопки в чате, выставки, ремонт по фото, агент-преподаватель.",
-      "В Telegram карточка с кнопкой всегда последняя: ответ, пришедший после неё, опускает карточку вниз."
+      "Дверь A2A закрыта от интернета на самом краю: такой вызов не доходит ни до компьютера, ни до Telegram. Элементы внутри узла общаются как прежде.",
+      "Страницы узла берут значок вкладки и иконки приложения из логотипа или квадратного знака проекта в CONFIG.",
+      "Сигнал настроек CONFIG теперь доходит до ядра, а удалённый элемент уходит из списка подписчиков CONFIG.",
+      "Элемент на самом имени вашего домена называет себя этим именем в каноническом адресе, карте сайта и robots.",
+      "Новый элемент через 15 минут после рождения один раз рассказывает о своей стартовой странице, а дальше вспоминает о ней, только когда вы сами заговорите о сайте."
     ]
   }
 }
