@@ -12,6 +12,7 @@ import elementPage from "@/lib/node/tg-app/element-page.cjs"
 import choice from "@/lib/node/tg-app/model-choice.cjs"
 import { elementAppOf } from "@/lib/node/tg-app/state"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
+import { elementKeys, keyEntry } from "@/lib/node/element-keys"
 
 type Lang = "en" | "ru"
 type Out = { ok: true; status?: never; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -27,7 +28,7 @@ export function elementHtml(id: string, lang: Lang, view: string | null = null):
   return elementAppOf(id, lang) ? elementPage.html(lang, id) : null
 }
 
-export async function elementAction(root: string, id: string, lang: Lang, body: { initData?: unknown; action?: unknown; model?: unknown; effort?: unknown; do?: unknown; code?: unknown } | null): Promise<Out> {
+export async function elementAction(root: string, id: string, lang: Lang, body: { initData?: unknown; action?: unknown; model?: unknown; effort?: unknown; do?: unknown; code?: unknown; name?: unknown } | null): Promise<Out> {
   const bot = asksTg.bot(root, id) as { token: string; chats: string[] } | null
   if (!bot) return { ok: false, reason: "no-bot", status: 409 }
   const signed = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: DAY_S }) as { ok: boolean; user?: string; reason?: string }
@@ -39,7 +40,12 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
   if (body?.action === "claude-login") return claudeLoginAction(root, id, body.do, body.code, { from: "element" })
   const app = elementAppOf(id, lang)
   if (!app) return { ok: false, reason: "not-native", status: 404 }
-  if (body?.action === "state") return { ok: true, app }
+  // 927-3: the keys it declares ride the state; «Ввести» (`key`) — its own key card and a one-time address of the core's form
+  if (body?.action === "state") return { ok: true, app: { ...app, keys: elementKeys(id) } }
+  if (body?.action === "key") {
+    const out = keyEntry(id, typeof body.name === "string" ? body.name.trim() : "", lang, (app as { name?: string }).name ?? id)
+    return out.body.ok ? { ok: true, ...out.body } : { ok: false, reason: String(out.body.reason ?? "refused"), status: out.status }
+  }
   if (body?.action === "chat") {
     try {
       mkdirSync(join(root, "data", "services", id), { recursive: true })

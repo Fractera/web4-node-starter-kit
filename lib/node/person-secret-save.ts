@@ -57,12 +57,20 @@ export function saveEnvSecret(ask: Ask, raw: unknown): { ok: true; saved: Saved 
 
 /** 768-6: the node's OpenAI key typed by the person — tried live with OpenAI first (the «Окружение» screen's check), then written into the
  * core's key file; refused — nothing written, the reason goes back to the form. */
-export async function saveOpenAiSecret(raw: unknown): Promise<{ ok: true; saved: Saved } | { ok: false; reason: string; status: number }> {
+export async function saveOpenAiSecret(raw: unknown, element: string | null = null): Promise<{ ok: true; saved: Saved } | { ok: false; reason: string; status: number }> {
   if (typeof raw !== "string") return { ok: false, reason: "secret required", status: 400 }
   const value = raw.trim()
   if (!OPENAI_KEY.test(value)) return { ok: false, reason: "bad-format", status: 400 }
+  if (element && !knownElement(element)) return { ok: false, reason: "not-written", status: 400 }
   const checked = await probeOpenAiKey(value)
   if (checked !== "ok") return { ok: false, reason: checked, status: 400 }
+  // 927-2 (hole 1 of fractera.ai's report): an element's own key — into ITS key file, the element restarted; the core's key untouched
+  if (element) {
+    if (!writeVar(element, "OPENAI_API_KEY", value)) return { ok: false, reason: "not-written", status: 500 }
+    const restarted = restartService(`fractera-svc-${element}`)
+    console.log(`[node/person-asks] the OpenAI key of ${element}: checked live, written into its key file, restarted ${restarted}`)
+    return { ok: true, saved: { tail: secrets.tail(value) as string | null, restarted } }
+  }
   if (!writeVar("core", "OPENAI_API_KEY", value)) return { ok: false, reason: "not-written", status: 500 }
   // 901-8 (✗ Roma 3215, 2026-12-03 15:20: the key was saved and checked, and the voice and the agents' translations still used the dead one):
   // every reader inside the core's process — the voice tool, the agent kit's translations — takes the process's env first, loaded once at
@@ -108,7 +116,7 @@ export async function saveElementAdmin(ask: Ask, raw: unknown, skip: boolean, de
 /** The person's secret by its kind: an element's key, the node's OpenAI key or a newborn element's admin (`skip` — «Пропустить»). */
 export async function saveSecret(ask: Ask, raw: unknown, { skip = false, defer = false }: { skip?: boolean; defer?: boolean } = {}) {
   if (ask.secret?.kind === "element-admin") return saveElementAdmin(ask, raw, skip, defer)
-  return ask.secret?.kind === "openai" ? saveOpenAiSecret(raw) : saveEnvSecret(ask, raw)
+  return ask.secret?.kind === "openai" ? saveOpenAiSecret(raw, ask.secret.element ?? null) : saveEnvSecret(ask, raw)
 }
 
 /** Close the request once and wake the one who asked; Telegram learns it. `null` — it was already closed. */

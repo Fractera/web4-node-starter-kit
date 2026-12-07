@@ -29,7 +29,7 @@
 //                              остановился, с неё начнётся твоя следующая сессия (595-7)
 //   telegram <id> [<ячейка> "<текст>"] — боты элемента (h2a · h2h · orders · work) или сообщение допущенным одного из них (552-6)
 //   session context|clear [<id>] · session model opus|sonnet|haiku [<id>] — заполнение контекста, очистка, смена модели сессии (620)
-//   openai-key <sk-…> [--chat <id> --message <id>] — ключ OpenAI узла: проверка дверью ядра, запись, удаление сообщения с ключом (620)
+//   openai-key [--for <element>] | <sk-…> [--chat <id> --message <id>] — ключ OpenAI узла (или форма для элемента, 927-2): проверка дверью ядра, запись, удаление сообщения с ключом (620)
 //   transcribe <файл> [--lang xx] — голосовое человека → текст дверью распознавания ядра; нет рабочего ключа — просьба с формой (617, 768-6)
 //   review <id> "<слова человека>" — разбор элемента по слову человека: его недовольство первой причиной, расход сессии второй (571-6)
 //   clocks                  — часы всех элементов: записи сегодня, пропуски и почему (697)
@@ -739,13 +739,19 @@ if (cmd === 'session') {
 // Ключ никогда не печатается.
 // 768-6 (the owner, 2026-11-16: «Где же наши возможности в реальной жизни поработать с реальными инструментами передачи ключа»): the
 // key is asked by a request with a form — the window in the panel and «Ввести здесь, в Telegram»; the key never travels in a chat.
-async function askOpenAiKey(why) {
+// 927-2 (hole 1 of fractera.ai's report): `--for <element id>` — the form for THAT element's own OpenAI key (the same live check, written
+// into its key file, the element restarted); without it — the node's own key in the core.
+async function askOpenAiKey(why, element = null) {
   const asks = require('../lib/node/person-asks.cjs')
   const tg = require('../lib/node/person-asks-telegram.cjs')
-  const waiting = asks.open(ROOT).find((a) => a.secret?.kind === 'openai')
+  const waiting = asks.open(ROOT).find((a) => a.secret?.kind === 'openai' && (a.secret.element ?? null) === element)
   if (waiting) return `the request ${waiting.id} with the form already waits for the person (the window in the panel, «Ввести здесь, в Telegram»)`
   const ru = String(readJson(join(ROOT, 'data', 'services', 'build', 'channel', 'telegram', 'person.json'), null)?.lang ?? 'ru').startsWith('ru')
-  const a = asks.add(ROOT, {
+  const a = asks.add(ROOT, element ? {
+    text: ru ? `Введите ключ OpenAI для элемента «${element}» — его собственные запросы к OpenAI` : `Type the OpenAI key of the element «${element}» — its own calls to OpenAI`,
+    why: why ?? (ru ? 'ключ вашего аккаунта OpenAI вводите только вы; узел проверит его у OpenAI и положит только рабочий в файл ключей элемента' : 'only you type the key of your OpenAI account; the node checks it with OpenAI and puts only a working one into the element\'s key file'),
+    by: 'build', secret: { kind: 'openai', element },
+  } : {
     text: ru ? 'Введите ключ OpenAI узла — без него не работают голосовые, переводы и глубокая память' : 'Type the node\'s OpenAI key — voice notes, translations and the deep memory need it',
     why: why ?? (ru ? 'ключ вашего аккаунта OpenAI вводите только вы; узел проверит его у OpenAI и сохранит только рабочий' : 'only you type the key of your OpenAI account; the node checks it with OpenAI and keeps only a working one'),
     by: 'build', secret: { kind: 'openai' },
@@ -757,8 +763,11 @@ async function askOpenAiKey(why) {
 
 if (cmd === 'openai-key') {
   const key = (rest.find((a) => a.startsWith('sk-')) ?? '').trim()
+  const forEl = flag('--for')
+  if (forEl && !/^[a-z][a-z0-9-]{0,39}$/.test(forEl)) fail('--for <element id>')
+  if (forEl && key) fail('an element\'s key is never taken in a chat: npm run openai-key -- --for <id> puts its form')
   if (!key) {
-    console.log(`===OPENAI_KEY_ASKED=== ${await askOpenAiKey()}. Tell the person in one line: the form waits for them; never ask for the key in the chat.`)
+    console.log(`===OPENAI_KEY_ASKED=== ${await askOpenAiKey(null, forEl)}. Tell the person in one line: the form waits for them; never ask for the key in the chat.`)
     process.exit(0)
   }
   const chat = flag('--chat')

@@ -177,6 +177,18 @@ t('768-6 the node\'s OpenAI key: asked only by the main agent, gets the Telegram
   asks.done(tmp, a.id)
 })
 
+t('927-2 an element\'s own OpenAI key: its own ask or the main agent\'s for it; never another element\'s; the words name it', () => {
+  const own = asks.add(tmp, { text: 'Ключ OpenAI', by: 'root', secret: { kind: 'env', name: 'OPENAI_API_KEY' } })
+  assert.deepEqual(own.secret, { kind: 'openai', name: 'OPENAI_API_KEY', element: 'root' }, 'an element asking its OPENAI_API_KEY gets the checked form, not a refusal')
+  const forIt = asks.add(tmp, { text: 'Ключ OpenAI для root', by: 'build', secret: { kind: 'openai', element: 'root' } })
+  assert.equal(forIt.secret.element, 'root')
+  assert.throws(() => asks.add(tmp, { text: 'x', by: 'shop', secret: { kind: 'openai', element: 'root' } }), /by that element or by the main agent/, 'negative control: another element\'s key')
+  assert.throws(() => asks.add(tmp, { text: 'x', by: 'root', secret: { kind: 'env', name: 'OPENAI_API_KEY', for: 'exa' } }), /own-screen-openai/, 'negative control: an OpenAI key never goes to a native\'s vault')
+  const words = asks.secretDoneText(own, { tail: 'wxyz', restarted: true, via: 'telegram' })
+  assert.ok(words.includes('OpenAI key of «root»') && words.includes('restarted') && !words.includes('the core keeps it'), words)
+  asks.done(tmp, own.id); asks.done(tmp, forIt.id)
+})
+
 t('778-3 a newborn element\'s admin: asked only by the core, keeps no e-mail or password, opens the Telegram form', () => {
   assert.throws(() => asks.add(tmp, { text: 'x', by: 'root', secret: { kind: 'element-admin', element: 'root', role: 'elementAdmin001' } }), /only by the core/, 'negative control: an element may not ask its own admin')
   assert.throws(() => asks.add(tmp, { text: 'x', by: 'build', secret: { kind: 'element-admin', element: 'root', role: 'admin' } }), /elementAdmin001…980/, 'negative control: a role outside the family')

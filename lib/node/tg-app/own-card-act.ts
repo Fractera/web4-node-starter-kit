@@ -43,7 +43,8 @@ export async function ownCardAct(element: string, act: string, id: string, lang:
   }
   if (act === "entry") {
     // the element's own key only (kind env); the form's two locks: this one-time token and the element bot's signature of the launch
-    if (ask.secret?.kind !== "env") return no("not-a-key", 400)
+    // 927-2: its own OpenAI key too (kind openai naming this element) — the form checks it live with OpenAI
+    if (ask.secret?.kind !== "env" && !(ask.secret?.kind === "openai" && ask.secret.element === element)) return no("not-a-key", 400)
     const base = (asksTg as { httpsBase: (root: string) => string | null }).httpsBase(ROOT)
     if (!base) return no("no-https", 409)
     const { token, entry } = webapp.issue() as { token: string; entry: unknown }

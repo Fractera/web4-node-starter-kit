@@ -89,7 +89,7 @@ export function PersonAskSecret({ ask, ui, url, onSaved }: Props) {
       {error && <span className="text-xs text-destructive" role="alert" data-person-ask-secret-error>{error}</span>}
       {seen && <span className="break-all text-xs text-muted-foreground" data-person-ask-secret-seen>{ui.secretSeen.replace("{fp}", seen)}</span>}
       {seen && <Button type="button" size="sm" variant="destructive" className="self-start" disabled={busy || !value.trim()} onClick={() => { void save(seen) }}>{ui.secretTrust}</Button>}
-      <span className="text-xs text-muted-foreground text-pretty">{root ? ui.secretRootNote : factory ? ui.secretFactoryNote : s.kind === "openai" ? ui.secretOpenaiNote : ui.secretEnvNote.replace("{element}", ask.byName ?? "")} {ui.secretChrome}</span>
+      <span className="text-xs text-muted-foreground text-pretty">{root ? ui.secretRootNote : factory ? ui.secretFactoryNote : s.kind === "openai" && !s.element ? ui.secretOpenaiNote : ui.secretEnvNote.replace("{element}", (s.kind === "openai" && s.element ? s.element : ask.byName) ?? "")} {ui.secretChrome}</span>
       {!root && s.where && <a href={s.where} target="_blank" rel="noreferrer" className="self-start text-xs font-medium underline underline-offset-4">{ui.secretWhere}</a>}
       <Button type="button" size="sm" className="self-end" disabled={busy || !value.trim()} onClick={() => { void save() }} data-person-ask-save>{busy && <Spinner data-icon="inline-start" />}{checking ? ui.secretChecking : ui.save}</Button>
     </div>
