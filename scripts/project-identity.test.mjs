@@ -6,7 +6,7 @@ import { createServer } from 'node:http'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { identityOf, projectIdentity, pullProjectIdentity, subscribeCore } from '../lib/web4-items/project-identity.mjs'
+import { identityOf, projectIdentity, pullProjectIdentity, subscribeCore, unsubscribeElement } from '../lib/web4-items/project-identity.mjs'
 
 let failed = 0
 const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` — ${String(JSON.stringify(got)).slice(0, 400)}`}`); if (!ok) failed++ }
@@ -25,7 +25,7 @@ check('the logo and the square mark kept, never a cut set of another space (icon
 
 // 2. against a stub CONFIG
 const root = mkdtempSync(join(tmpdir(), 'identity-'))
-const seen = { key: [], tools: [], subscribe: null }
+const seen = { key: [], tools: [], subscribe: null, unsubscribe: null }
 let answer = { version: 'v1', patches: { app, platform: {}, design: {} }, catalog: null }
 const server = createServer((req, res) => {
   let raw = ''
@@ -35,7 +35,8 @@ const server = createServer((req, res) => {
     const { params } = JSON.parse(raw)
     seen.tools.push(params.name)
     if (params.name === 'subscribe') seen.subscribe = params.arguments
-    const out = params.name === 'get_project_settings' ? answer : params.name === 'subscribe' ? { ok: true } : {}
+    if (params.name === 'unsubscribe') seen.unsubscribe = params.arguments
+    const out = params.name === 'get_project_settings' ? answer : params.name === 'subscribe' ? { ok: true } : params.name === 'unsubscribe' ? { removed: 1 } : {}
     res.writeHead(200, { 'content-type': 'application/json' })
     res.end(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: JSON.stringify(out) }] } }))
   })
@@ -59,6 +60,12 @@ try {
 
   const s = await subscribeCore(root, 24680, { timeoutMs: 3000 })
   check('the core\'s door subscribed to CONFIG\'s signal', s.ok && seen.subscribe?.url === 'http://127.0.0.1:24680/api/settings/changed' && seen.subscribe?.who === 'core', { s, sub: seen.subscribe })
+
+  // 922-3: a deleted element leaves CONFIG's list — the core says its id with the node key
+  const u = await unsubscribeElement(root, 'bugjs', { timeoutMs: 3000 })
+  check('deletion → CONFIG\'s unsubscribe {who: <the deleted id>} with the node key', u.ok && seen.unsubscribe?.who === 'bugjs' && seen.key.at(-1) === 'node-key-for-test', { u, un: seen.unsubscribe })
+  const noId = await unsubscribeElement(root, '', { timeoutMs: 3000 })
+  check('negative: no id → nothing is sent', !noId.ok && noId.reason === 'no-id' && seen.unsubscribe?.who === 'bugjs', noId)
 
   // 3. negative controls
   answer = { version: 'v2', patches: { app: {} } } // malformed: no platform, no design

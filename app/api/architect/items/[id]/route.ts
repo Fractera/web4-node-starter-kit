@@ -9,6 +9,7 @@ import { elementDisplayName } from "@/lib/web4-items/element-name"
 import { sameName } from "@/lib/web4-items/name-match.mjs"
 import { refreshCatalog } from "@/lib/web4-items/catalog-push"
 import losses from "@/lib/web4-items/loss-sheet.cjs"
+import { unsubscribeElement } from "@/lib/web4-items/project-identity.mjs"
 
 // УДАЛЕНИЕ РОЖДЁННОГО WEB4 ЭЛЕМЕНТА (325-5, «Удалить насовсем»). GET — что потеряется (коммиты, которых нет в GitHub); DELETE
 // `{ confirm }` — НАЗВАНИЕ элемента для людей (749-1, владелец 2026-11-15: «вместо того чтобы показать его название ты показываешь
@@ -61,5 +62,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   revalidatePath("/[lang]", "layout")
   // 553: каталог «Все проекты» — без удалённого элемента; ответ двери его не ждёт.
   if (r.ok) void refreshCatalog("delete")
+  // 922-3: CONFIG forgets the deleted element's subscription (its signal kept bugjs, gjb7f, km6ws after deletion).
+  if (r.ok) void unsubscribeElement(process.cwd(), id).then((u) => { if (!u.ok) console.log(`[items/delete] ${id} unsubscribe — ${u.reason}`) })
   return NextResponse.json(r, { status: r.ok ? 200 : 500, ...noStore })
 }
