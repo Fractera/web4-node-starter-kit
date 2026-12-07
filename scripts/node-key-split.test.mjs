@@ -166,7 +166,7 @@ const RULES = {
   'app/api/agents/telegram/route.ts': ['isNode(callerOf(req.headers))'],
   'app/api/agents/person-lang/route.ts': ['isNode(callerOf(req.headers))'],
   'app/api/node/study/route.ts': ['isNode(callerOf(req.headers))'],
-  'app/api/settings/changed/route.ts': ['isNode(callerOf(req.headers, { header: "x-settings-key" }))'],
+  'app/api/settings/changed/route.ts': ['const caller = callerOf(req.headers, { header: "x-settings-key" })', 'if (!isNode(caller) && !isSettingsProvider(root, callerElement(caller)))'],
   'app/api/node/pair-key/route.ts': ['const caller = callerOf(req.headers)', 'keyToCall(caller, to)'],
   'app/api/node/creator-inbox/route.ts': ['inbox.isCreatorKey(ROOT)', 'if (!callerOf(req.headers))'],
 }
@@ -406,6 +406,13 @@ t('891: a native born on the node (kind user) holds only its own key, so it is c
 t('the core\'s door: a native gets a custom element\'s own key, and null for a native', () => {
   assert.deepEqual(keyToCall({ node: true }, 'shop', at).body, { ok: true, to: 'shop', port: 24691, key: SHOPKEY })
   assert.deepEqual(keyToCall({ node: true }, 'config', at).body, { ok: true, to: 'config', port: 24689, key: null })
+})
+t('922-3: «core» — the core\'s own port and key null (the caller presents its OWN key); no runtime.json → 503, never the node key', () => {
+  assert.equal(keyToCall({ element: 'config' }, 'core', at).status, 503)
+  mkdirSync(join(FIX, 'logs'), { recursive: true })
+  writeFileSync(join(FIX, 'logs', 'runtime.json'), JSON.stringify({ port: 24680 }))
+  assert.deepEqual(keyToCall({ element: 'config' }, 'core', at).body, { ok: true, to: 'core', port: 24680, key: null })
+  assert.equal(keyToCall(null, 'core', at).status, 401, 'nobody still gets nothing')
 })
 t('the core\'s door refuses: nobody, itself, a bad id, an unknown element, no data secret — and never answers with the node key', () => {
   assert.equal(keyToCall(null, 'shop', at).status, 401)
