@@ -19,12 +19,9 @@ POST state) / «Project app» (the Mini App drawer over «Projects»), plus rewi
 (922-0, d87f28ec). CI of 4e14068e was running (`gh run list -R aifa-agi/web4-node-starter-kit`) — check it, tell Roma. Roma updates the
 servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md` when he does aifa.dev.
 **Step 922** (`new-steps/922-the-fractera-ai-reports-of-december-seven.md`; the fractera.ai reports in the build inbox):
-- 922-1 DONE in code: core 2bd1e3a1 (`apex` in logs/domain.json from both activations + node window + migration `922-1-domain-apex`,
-  ran here: apex = root); template workshop 64bb5a3 (lib/own-site.ts reads apex; `npm run test:own-site` 6/6, NOT in prebuild — Node may
-  lack type stripping on servers). Root HERE is born from fractera-root-starter (not the template): its agent got the task to put the same
-  guard into its lib/own-site.ts (I denied its scan of the core, gave the code inline; allowed reading its NODE_DOMAIN_FILE) — wait for
-  its reply-core, then deploy root (`POST /api/node/deploy {ids:["root"]}`) and prove `curl https://throughsongs.com/en` canonical =
-  https://throughsongs.com (was root.throughsongs.com). Watch (check-addresses reads the live canonical) — not built yet.
+- 922-1 DONE and LIVE: core 2bd1e3a1, template workshop 64bb5a3 (test:own-site 6/6, not in prebuild), root f1540b6 (7/7) deployed
+  13:3x — canonical https://throughsongs.com on :24683 and from the internet (was root.throughsongs.com). Watch in check-addresses — not built.
+- IDEA from Roma 4393 (starter-page nudge for a new element, token-free): proposal sent, card waits — no code before his yes.
 - 922-5 DONE 07a21aa1 (eyes: theme cookie only on --dark/--light; proven root 35 / --light 242 / panel 244).
 - 922-6 DONE in code 43d564ba + fe33edeb (login runner waits for the login program to end — marker echoed by the shell, an Enter once —
   then asks `auth status`; claude-login.test 10/10, the two new checks red on the old runner; 13 agent-kit copies updated). Live proof =
