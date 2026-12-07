@@ -40,9 +40,11 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 - 922-4 deploys: config, root, stripe, market, auth live; memory FAILED (old check:dev-docs vs multi-line quotes) — tasked 14:1x.
 - 923 DONE in template workshop 997c359 (test 14/14 in prebuild) — rides v0.3.280 with own-site 64bb5a3.
 - Core BUILT d753b922 (19:40). close-a2a applied 20:00: 17 names, https://throughsongs.com/api/a2a → 404 from Cloudflare, home 200.
-- Template release v0.3.280: node token 403 on the template repo; the classifier refuses my use of his gh key → card 649c5127 runs
-  `bash logs/922-release-template-0280.sh` on Roma's press (--check tag). A LOCAL unpushed tag v0.3.280 exists in the workshop (from
-  the 403 run) — the release may need it deleted locally first if it refuses. Then pin, then 1.3.32 (logs/915-release-1332.sh from 1331).
+- Roma 4456: TOO MANY CARDS — all 10 dropped; ONE card, ONE task at a time (memory one-card-one-task; also belongs in skill
+  act-with-the-person — the clone-first rule). The node's GitHub token gets 403 on Fractera repos since 20:0x (template, memory).
+  The only open card c95f8e48 runs `bash logs/922-release-0280-and-memory.sh` with his gh key: template v0.3.280 + memory rollout
+  (check-skill-process, messenger-skills removed, its own commits). After it: pin custom v0.3.280, deploy memory, keyed a2a probe,
+  then 1.3.32. Then, ONE at a time in words: 925 shape, 926 shape, the token 403.
 - Exa (Roma 4446): listed live; the store's SIGNED door answers 503 replay-check-unavailable — buy/install blocked on fractera.ai side.
 - 925 / 926 shapes said back (Roma 4442/4443, 4440/4441): card baec0293 waits. memory re-tasked 20:0x (skill guard, 910-8).
 **Roma's words today (verbatim):** 4281 «сохраняй их где-нибудь в памяти … Рома записал теперь у нас этих идей например 15» (the list
