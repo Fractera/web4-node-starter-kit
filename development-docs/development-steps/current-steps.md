@@ -21,16 +21,17 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 **Step 922** (`new-steps/922-the-fractera-ai-reports-of-december-seven.md`; the fractera.ai reports in the build inbox):
 - 922-1 DONE and LIVE: core 2bd1e3a1, template workshop 64bb5a3 (test:own-site 6/6, not in prebuild), root f1540b6 (7/7) deployed
   13:3x — canonical https://throughsongs.com on :24683 and from the internet (was root.throughsongs.com). Watch in check-addresses — not built.
-- IDEA from Roma 4393 (starter-page nudge for a new element, token-free): proposal sent, card waits — no code before his yes.
+- STEP 923 (Roma 4393/4396/4398, his shape): 15 min after an element's birth its clock sends, by script, the starter-page letter (explore
+  the 75 examples → delete the stub, build your own → one page joining all brand links) to its bot, plain message; at once an interest in
+  the element's proactivity; then ONLY proactivity, no calendar repeats; «не напоминай» erases. Card 4204a90f «всё так?» waits. Template+core.
 - 922-5 DONE 07a21aa1 (eyes: theme cookie only on --dark/--light; proven root 35 / --light 242 / panel 244).
 - 922-6 DONE in code 43d564ba + fe33edeb (login runner waits for the login program to end — marker echoed by the shell, an Enter once —
   then asks `auth status`; claude-login.test 10/10, the two new checks red on the old runner; 13 agent-kit copies updated). Live proof =
   Roma's real sign-in from the phone after the core build.
-- 922-2 NEXT: the core lacks the elements' logo→icons: port the template's `lib/logo-icons.ts`, the `icon-<size>` branch of
-  `app/api/config-image/[slot]/route.ts`, `app/favicon.ico/route.ts` and `construct-metadata.ts` usesLogoIcons into the core; add
-  `iconMark` to the identity fields CONFIG gives the core (`lib/web4-items/project-identity.mjs` TOP list). Proof: CONFIG logo → the
-  core's head icon URLs change without a build; empty → F8.
-- 922-3 CONFIG's change signal keeps deleted subscribers (bugjs, gjb7f, km6ws) — deletion removes; unknown dropped on read.
+- 922-2 DONE in code e9ae635f (lib/logo-icons.ts + icon-<size> door + favicon + head + manifest; iconMark in schema, type and CONFIG's
+  identity TOP). Live proof after the core build: CONFIG logo → the core's head icon URLs /api/config-image/icon-*; empty → F8.
+- 922-3 core side b43110c6 (deletion → CONFIG `unsubscribe {who}`, node key). CONFIG's agent has the task (tool unsubscribe, drop after
+  3 refused deliveries, why core/lidt5 missed the signal) — wait for its reply-core, deploy config, prove: unsubscribe bugjs → removed.
 - 922-4 i2i between walled elements — say the wire's shape back to Roma BEFORE code.
 Then ONE core build (ask Roma in one line, run it DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` — from my own shell it
 dies with my session), the template release (v0.3.280: own-site), the next Fractera release (1.3.32) with a fresh `logs/915-release-1332.sh`
