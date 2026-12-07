@@ -16,16 +16,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 v0.1.100, custom v0.3.269, Exa v0.1.3, the seven natives rolled and pinned 3450cb6d and deployed; 883 identity from CONFIG; 921; the
 deletion card; 919), **1.3.28** 8b98a65e (921-2: custom v0.3.270 — next.test #4 was a time bomb, `quietFile(…, now)`), **1.3.29** 92205928
 (915-9 the first screen: three lines, the genie 120 px up, phrases; custom v0.3.273). Both servers on 1.3.29 (09:20), CI green.
-**NOW (11:50 Canary): 1.3.30 grew** — the old card a5ae5a8a dropped (Roma 4300: «всё оформляй … выпуска обновления»). It now carries
-custom **v0.3.276** (workshop 7c0eddc: rewind ◀◀ / ▶▶ beside the pause, Roma 4296 — proven on the stand 1440/390: forward, back, wrap to
-the last; 20 more phrases from Roma's list `data/main-agent/first-screen-ideas.md`, 75 in all; «Постройте …» for what the node lacks —
-glasses, trading bot, voice answering machine, audio guide) and the core's **4a99c53e** (915-10: a card is the last message of its turn —
-progress.cjs `cardsDown` + person-asks-telegram `rememberCard`, chat.md law; test:turn-keep 5 new checks green). Template v0.3.276 tagged + pinned 470908e8;
-card-last proven live (4307→4309). Roma said «Давай» to the core build (card 7605ada8, 11:15 UTC) — built 11:20 UTC (d6e70102;
-the first try died with my session — a build from my own shell must go through `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`).
-RELEASE_CHECK_OK; the card 6c5797bb with «Выполнить» (`bash logs/915-release-1330.sh`) waits for Roma — COMMIT NOTHING TO THE CORE until it ends.
-After RELEASE_DONE: check `git ls-remote` both mains, CI, tell him to update the servers, forward the aifa.dev note (r5o5m offer
-v0.3.276), look at his live caret (4296: «курсор пульсирует на втором импульсе» — he saw 1.3.29). Owed list: `data/main-agent/pending-after-1330.md`.
+**NOW (13:10 Canary): 1.3.30 is OUT — published TWICE under one number** (a5ae5a8a ran ~10:00 at 3551ac75 with v0.3.275, its CI red;
+6c5797bb ran 11:26 at 49e490d6 with v0.3.276 + card-last, CI green; I missed both presses' wakes and «dropped» cards already run —
+check `logs/run-<id>.log` BEFORE dropping a run card). Hence **1.3.31** (RELEASE.json; `logs/915-release-1331.sh`): custom **v0.3.277**
+(e0e3fb2, pin 12e0cc89) = the iPhone on a wide first screen (915-11, Roma 4318/4320: turned right edge nearer, floor shadow, tilt + glare
+on hover, the template's own Mini App menu in English — `phone-screen.webp` from the stand) + everything of v0.3.276 for a node that took
+the first 1.3.30. Core code = the build d6e70102 (no new build). Card with `--run "bash logs/915-release-1331.sh"` waits for Roma.
+After RELEASE_DONE: CI, servers update, aifa.dev note (r5o5m offer v0.3.277). root here: NEXT_PUBLIC_DEFAULT_THEME=dark (its agent),
+dark proven on a light system; root is born from fractera-root-starter v3.0.69 and has not taken the custom template (915-6).
 **v0.3.275 (inside v0.3.276) holds (proven):** a pause under the typed lead (shadcn Button Pause↔Play, aria-pressed; a press on the text toggles the
 same — my reading of 4271 «кнопки при этом менять не нужно», told him, he may correct), holds 5 s / page 3.4 s, the caret never stands on
 a wrapped space (Playwright probe: 26/26 wraps wrong before, 0 after, 1440 and 390), the dark theme by default (`.env.example`
