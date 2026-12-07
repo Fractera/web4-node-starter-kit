@@ -179,9 +179,21 @@ export type IngressRule = { hostname: string; service: string }
 // 🔒 СПИСОК ПРАВИЛ, А НЕ ОДНО ИМЯ (259-8): сайт и вход идут одним туннелем на
 // разные порты машины. `PUT` заменяет конфигурацию целиком, поэтому правила
 // передаются все сразу — второе имя, добавленное отдельным вызовом, стёрло бы первое.
+// 924 (Roma, Telegram 4430, 4432, 2026-12-07: «просто пока блокирую доступ и всё молча»): the A2A door is closed to the internet in the
+// tunnel itself — every name gets a twin rule before its own that answers 404 for `/api/a2a…`, so such a request never reaches this
+// computer: no process, no journal, no Telegram. Elements still call each other on loopback, which never passes the tunnel. Repeated
+// slashes are matched too (cloudflared does not normalize paths by default — its docs, «configuration file», path normalization).
+export const CLOSED_A2A_PATH = "^/+api/+a2a(/|$)"
+
+/** The rules as sent: the closed A2A twins first, then the names, then the catch-all. */
+export function ingressWithClosedA2a(rules: IngressRule[]) {
+  const names = [...new Set(rules.map((r) => r.hostname).filter(Boolean))]
+  return [...names.map((hostname) => ({ hostname, path: CLOSED_A2A_PATH, service: "http_status:404" })), ...rules, { service: "http_status:404" }]
+}
+
 export async function setIngress(token: string, accountId: string, tunnelId: string, rules: IngressRule[]) {
   return send<unknown>("PUT", `/accounts/${accountId}/cfd_tunnel/${tunnelId}/configurations`, token, {
-    config: { ingress: [...rules, { service: "http_status:404" }] },
+    config: { ingress: ingressWithClosedA2a(rules.filter((r) => !("path" in r))) },
   })
 }
 
@@ -287,11 +299,12 @@ export async function addMailRecord(token: string, zoneId: string, zone: string,
 
 /** Правила туннеля (без последнего «всё прочее — 404»). */
 export async function getIngress(token: string, accountId: string, tunnelId: string) {
-  const r = await send<{ config?: { ingress?: Array<{ hostname?: string; service: string }> } }>(
+  const r = await send<{ config?: { ingress?: Array<{ hostname?: string; path?: string; service: string }> } }>(
     "GET", `/accounts/${accountId}/cfd_tunnel/${tunnelId}/configurations`, token,
   )
   if (!r.ok) return r
-  const rules = (r.result?.config?.ingress ?? []).filter((x): x is IngressRule => typeof x.hostname === "string" && !!x.hostname)
+  // 924: the closed A2A twins (a `path`) are the tunnel's own, re-made by every `setIngress` — never handed back as names.
+  const rules = (r.result?.config?.ingress ?? []).filter((x): x is IngressRule => typeof x.hostname === "string" && !!x.hostname && !("path" in x))
   return { ok: true as const, result: rules }
 }
 

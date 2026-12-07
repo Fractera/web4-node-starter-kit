@@ -219,7 +219,11 @@ t('domain stage: 443 only for names with a certificate, 503 for the others, ever
   assert.equal(count(site, 'listen 443 ssl http2;'), 3)
   assert.ok(site.includes('return 301 https://example.org$request_uri;'), 'www → apex')
   assert.equal(count(site, 'proxy_pass '), count(site, 'proxy_set_header x-fractera-edge 1;'))
-  assert.equal(count(site, 'return 444;'), count(site, 'server {'))
+  // 924: every proxied server also closes /api/a2a to the internet with a silent 444 — one per proxied site, counted apart
+  const closed = count(site, 'location ~ ^/api/a2a(/|$) { access_log off; return 444; }')
+  assert.equal(closed, count(site, 'location / {\n        proxy_pass '), 'every proxied site closes A2A before its proxy')
+  assert.ok(closed > 0, 'the domain stage proxies at least one site')
+  assert.equal(count(site, 'return 444;') - closed, count(site, 'server {'))
   const authBlock = site.slice(site.indexOf('# auth.example.org'), site.indexOf('# data.example.org'))
   assert.ok(authBlock.includes('return 503') && !authBlock.includes('443'), authBlock)
 })
