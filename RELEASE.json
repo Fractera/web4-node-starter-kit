@@ -1,20 +1,14 @@
 {
-  "version": "1.3.27",
+  "version": "1.3.28",
   "date": "2026-12-07",
   "notes": {
     "en": [
-      "A paid outside service of a native element is paid by whoever calls it: each element gives it its own key once, in a window on its behalf, and sees only its own history and spending.",
-      "Every starter in the marketplace says whether it is built for outside agents, with one fixed note on how a starter works in the project.",
-      "The architect's pages show the project's name and identity from CONFIG, like every element; a change there appears without a rebuild.",
-      "An element's calendar tests pass on a server in any time zone; deleting an element from Telegram opens its own confirmation window.",
-      "New elements get all of this at birth; existing ones take it with their template update."
+      "The custom template's calendar tests no longer depend on the day they run: the template update of 1.3.27 failed on every server after the morning of 7 December, and this one installs.",
+      "A failed calendar test now names its subtest and the error, not only the count."
     ],
     "ru": [
-      "Платный внешний сервис нативного элемента оплачивает тот, кто его вызывает: каждый элемент один раз даёт ему свой ключ в окне от своего имени и видит только свою историю и расходы.",
-      "Каждый стартер в маркетплейсе говорит, создан ли он для внешних агентов, и несёт одну неизменную заметку о том, как стартер работает в проекте.",
-      "Страницы архитектора показывают имя и облик проекта из CONFIG, как все элементы; изменение там появляется без пересборки.",
-      "Тесты календаря элемента проходят на сервере в любом часовом поясе; удаление элемента из Telegram открывает своё окно подтверждения.",
-      "Новые элементы получают всё это при рождении, существующие — обновлением своего шаблона."
+      "Тесты календаря кастомного шаблона больше не зависят от дня, в который их запускают: обновление шаблона из 1.3.27 падало на всех серверах после утра 7 декабря, это ставится.",
+      "Упавший тест календаря теперь называет свой подтест и ошибку, а не только их число."
     ]
   }
 }
