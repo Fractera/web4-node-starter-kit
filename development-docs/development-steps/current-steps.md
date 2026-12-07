@@ -22,7 +22,7 @@ release. Commits after 1.3.32 are on `workbench` only (pins b5f68a2, standard v1
 core 0d37895a (927-1..3: `lib/node/element-keys.ts`, door `/api/node/my-keys`, native Mini App «Ключи», hole 1 kind openai+element,
 `npm run openai-key -- --for <id>`), 1cd325dd (927-5 skill); custom workshop e44a788 (`/tg/keys` page, widget-dynamic-tg-keys, door
 `tg/api/keys`, Settings row; prebuild GREEN), native workshop d576996 (skill only). 927-5 hole 3: templates already map 401 → bad-key
-(`lib/openai-error.cjs:74`), only the skill line was missing. NEXT: Roma's yes → ONE core build (`npm run serve:rebuild`) → proofs:
+(`lib/openai-error.cjs:74`), only the skill line was missing. Roma's yes «Ок» (card 2f6f2540, 23:25 UTC). The first rebuild ran as my child and was CUT with my session (old build kept). Second run DETACHED 23:31 (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, log: `logs/serve-rebuild*`/core-back line) → ONE core build → proofs:
 curl my-keys with an element key (list, 401 without, `not-declared` for a foreign name) + a native's Mini App shows «Ключи» (every native
 declares OPENAI_API_KEY → «работает ключ узла»); then releases custom + native (run card with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`),
 rollout, live proof from Telegram on one custom element (927-6), summaries, plan deleted.
