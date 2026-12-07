@@ -1,14 +1,12 @@
 {
-  "version": "1.3.29",
+  "version": "1.3.30",
   "date": "2026-12-07",
   "notes": {
     "en": [
-      "The first screen of a new element types its lead in three lines on a wide screen, and the genie stands higher.",
-      "Eleven new lines on that screen: checked community skills, sign-in and roles, scouts, SEO and AIO, the site as an app, GitHub, a thousand servers and more."
+      "Four more lines on the first screen of a new element: proactivity by time and place, the agent acting on your behalf, the product quiz, reverse engineering."
     ],
     "ru": [
-      "Первый экран нового элемента печатает подзаголовок в три строки на широком экране, а джинн стоит выше.",
-      "На нём одиннадцать новых фраз: проверенные навыки сообщества, вход и роли, дозорные, SEO и AIO, сайт как приложение, GitHub, тысяча серверов и другое."
+      "Ещё четыре фразы на первом экране нового элемента: проактивность по времени и месту, агент от вашего имени, продуктовый квиз и реверс-инжиниринг."
     ]
   }
 }
