@@ -38,8 +38,8 @@ function fakeShell(script, opts = {}) {
   return { spawnShell, log }
 }
 const claude = (statusJson) => (line) => {
-  if (line === 'claude auth login') return `Opening browser to sign in…\r\nIf the browser didn't open, visit:\r\n${OSC(LINK)}\r\nPaste code here if prompted > `
-  if (line === 'good#code-1234') return 'Signing in…\r\nLogin successful.\r\n% '
+  if (line.startsWith('claude auth login')) return `Opening browser to sign in…\r\nIf the browser didn't open, visit:\r\n${OSC(LINK)}\r\nPaste code here if prompted > `
+  if (line === 'good#code-1234') return `Signing in…\r\nLogin successful.\r\n${runner.ENDED}\r\n% `
   if (line === 'claude auth status --json') return `{\r\n  "loggedIn": ${statusJson},\r\n  "authMethod": "claude.ai",\r\n  "email": "p@example.com"\r\n}\r\n% `
   if (/^[A-Za-z0-9]/.test(line)) return "Signing in…\r\nCouldn't log in: That code wasn't accepted. It may be incomplete, expired, already used, or from an earlier sign-in attempt.\r\n% "
   return ''
@@ -115,6 +115,30 @@ await t('898-4: the Pult and a native\'s Mini App carry the crimson card and the
       assert.match(js, lang === 'ru' ? /Подписка неактивна/ : /Subscription inactive/)
     }
   }
+})
+
+// 922-6 (Roma 4357, 4359): the real CLI lingers after «Login successful»; the status line written then was eaten by the login program
+await t('the login program lingers after «Login successful»: the runner presses Enter, waits for the shell, then the status proves it', async () => {
+  let lingering = false
+  const script = (line) => {
+    if (line.startsWith('claude auth login')) return `Paste code here if prompted > `
+    if (line === 'good#code-1234') { lingering = true; return 'Signing in…\r\nLogin successful. Press Enter to continue…' }
+    if (lingering && line === '') { lingering = false; return `\r\n${runner.ENDED}\r\n% ` }
+    if (lingering) return '' // eaten by the login program, never run by the shell — the defect
+    if (line === 'claude auth status --json') return `{\r\n  "loggedIn": true,\r\n  "email": "p@example.com"\r\n}\r\n% `
+    return ''
+  }
+  const { r, sh, signed } = make((l) => (l.startsWith('claude auth login') ? `${OSC(LINK)}\r\n` + script(l) : script(l)), { timers: { ended: 300 } })
+  await r.start('lin1')
+  const out = await r.code('lin1', 'good#code-1234')
+  assert.equal(out.ok, true, JSON.stringify(out)); assert.equal(out.email, 'p@example.com')
+  assert.ok(sh.log.written.includes('\r'), 'an Enter was pressed for the login program')
+  assert.deepEqual(signed, ['lin1'])
+})
+await t('the marker is computed by the shell, so the echo of the command never matches it (zsh/bash and cmd.exe)', async () => {
+  assert.ok(!runner.loginLine('claude', 'darwin').includes(runner.ENDED))
+  assert.ok(!runner.loginLine('claude', 'win32').includes(runner.ENDED))
+  assert.match(runner.loginLine('claude', 'win32'), /^claude auth login & echo /)
 })
 
 if (process.argv.includes('--live')) {
