@@ -61,6 +61,11 @@ unauthenticated GitHub API (rate limit) — rerun started. **921-2 (aifa.dev's r
 server — next.test #4 had a fixed 2026-12-07 10:00 against the real clock (quietFile ignored `now`); fixed in custom v0.3.270 (19095b7,
 CI to check), pin ab624cfa, RELEASE.json 1.3.28 4824c058, `logs/921-release-1328.sh --check` OK; **1.3.28 RELEASED 01:07 (card 3b96409d, closed): Fractera main = fork main = 8b98a65e** — it carried my release-tool commit made during its prebuild (the clock-shift stage); the full core prebuild on 8b98a65e afterwards RC=0; the guard against it: before-a-build bb5ea067 + logs/921-release-1328.sh (CHECKED vs REL). Roma's second press 01:07:28 → «it is running already» (the window's error);
 then aifa.dev updates and offers v0.3.270 to r5o5m (note: data/main-agent/outbox/for-aifa-dev-1.3.27-r5o5m.md, Roma forwards).
+**915-9 (Roma 4254, 4256, 02:18–02:25): the first screen** — three lines on a wide screen, the genie 120 px higher, 11 new phrases
+(humanized; «6000 навыков» → «больше 5 000»: the catalog has 5 330 checked; video links wait for 913); custom v0.3.271 (2e166ce) and
+v0.3.272 (c44ae2e), pins 9e582ee5, e180c392; RELEASE.json 1.3.29 3205767d; `logs/915-release-1329.sh --check` OK → its card. Eyes:
+logs/eyes/face-3lines-1440-full.png, face-phone-390.png (the workshop stand `npx next dev -p 25601`, running). Roma asked: a template
+without a core update on a server — no (the core pins it; a node update always rebuilds the core); offered a «templates only» update.
 **Lesson (Roma 4242, 4243 «Не стыдно?»):** a template test with a fixed date against the real clock passes on release day and fails
 later — before a template release run its whole prebuild with every process's clock shifted (NODE_OPTIONS --import a Date shift).
 **Next action, in order — 920-10, one build for all:**
