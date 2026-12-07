@@ -21,17 +21,16 @@ servers himself (fractera.ai first); forward `data/main-agent/outbox/for-aifa-de
 **Step 922** (`new-steps/922-the-fractera-ai-reports-of-december-seven.md`; the fractera.ai reports in the build inbox):
 - 922-1 DONE and LIVE: core 2bd1e3a1, template workshop 64bb5a3 (test:own-site 6/6, not in prebuild), root f1540b6 (7/7) deployed
   13:3x — canonical https://throughsongs.com on :24683 and from the internet (was root.throughsongs.com). Watch in check-addresses — not built.
-- STEP 923 (Roma 4393/4396/4398, his shape): 15 min after an element's birth its clock sends, by script, the starter-page letter (explore
-  the 75 examples → delete the stub, build your own → one page joining all brand links) to its bot, plain message; at once an interest in
-  the element's proactivity; then ONLY proactivity, no calendar repeats; «не напоминай» erases. Card 4204a90f «всё так?» waits. Template+core.
+- STEP 923 CONFIRMED by Roma («Да», card 4204a90f): `new-steps/923-the-starter-page-letter.md` — template work after 922.
 - 922-5 DONE 07a21aa1 (eyes: theme cookie only on --dark/--light; proven root 35 / --light 242 / panel 244).
 - 922-6 DONE in code 43d564ba + fe33edeb (login runner waits for the login program to end — marker echoed by the shell, an Enter once —
   then asks `auth status`; claude-login.test 10/10, the two new checks red on the old runner; 13 agent-kit copies updated). Live proof =
   Roma's real sign-in from the phone after the core build.
 - 922-2 DONE in code e9ae635f (lib/logo-icons.ts + icon-<size> door + favicon + head + manifest; iconMark in schema, type and CONFIG's
   identity TOP). Live proof after the core build: CONFIG logo → the core's head icon URLs /api/config-image/icon-*; empty → F8.
-- 922-3 core side b43110c6 (deletion → CONFIG `unsubscribe {who}`, node key). CONFIG's agent has the task (tool unsubscribe, drop after
-  3 refused deliveries, why core/lidt5 missed the signal) — wait for its reply-core, deploy config, prove: unsubscribe bugjs → removed.
+- 922-3 DONE: core b43110c6 (deletion → unsubscribe) + 1f3bac62 (pair-key answers «core» with key null; signal door takes CONFIG's
+  own key — node-key-split 40/40, red 39 on the old rule); CONFIG cce5828 deployed: unsubscribe j58fl/sgnou/mpso1 → removed 1, again → 0.
+  lidt5 was never subscribed (CONFIG's journal). Live proof of the core's signal after the core build: save in CONFIG → core log «[settings] сигнал».
 - 922-4 FOUND: the wire exists (818-7d pair key, /api/node/pair-key, keyToCall); the custom (v0.3.279), native (v0.1.100) and exa
   templates accept it. The OLD door («send the node key») is in root-starter (root here answers it too), auth, config, memory, stripe,
   market-client, f2f-marketplace, test-* starters (workshop clones). Fix = carry the template's a2a key check into those starters by
