@@ -18,6 +18,20 @@ is a note.
 
 ---
 
+## 🔶 The sign-in to Claude from Telegram does not finish — «Вход не подтвердился» (Roma, Telegram 4357, 2026-12-07)
+
+His words: «Зафиксируй ещё раз проблему которая у тебя либо стоит в списке либо ты её отметил как решенный но она не решена». His
+screenshot (`data/services/build/channel/telegram/inbox/1796647787657-AQADeBNrGwwPuFB-.jpg`, the main bot's Pult, 12:48): steps 1–3 of
+the form (copy the claude.ai/oauth link → «Authorize» in the browser → paste the key → «Войти»), then the red line `not-signed-in`
+«Вход не подтвердился — вот новая ссылка, попробуйте ещё раз» (`lib/node/tg-app/claude-signin.cjs`).
+What was CLAIMED done: 898-3 (the kit's login runner), 910-8 (the form in Telegram), 918-0 («Сменить аккаунт Claude») — every proof was a
+bench with the door faked, `claude-login.test` 7/7 and a reload probe; **none was a live sign-in with a real key from the phone**. That is
+the defect of the claim, besides the defect of the flow.
+Missing: the cause, measured live — the runner's log of this attempt (which session, the link's runner still alive when the key came
+after Telegram's reload, what `claude auth status` said in the same shell), then the fix, then the proof by effect: a real key from the
+phone, the account signed in (`claude auth status` → its email), and the negative — a wrong key → `code-rejected`, not `not-signed-in`.
+Cost: one step; the live proof needs the person's own sign-in (a card), the rest is mine.
+
 - **A candidate native element «Бизнес-чаты Telegram» — the secretary** (Roma 3722, 2026-12-04: «Твоё наблюдение … второго чата оно
   прекрасная это претендент ещё на один нативный элемент»; 3720: every outside channel is a native element's, born on a person's need).
   What exists: the measured facts and a draft that never entered git — `logs/912-6-business-draft.patch` (an update → a message, the
