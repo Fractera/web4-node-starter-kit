@@ -112,6 +112,12 @@ the channel; a button under a post exists only when a bot publishes the post (th
 channel's admin, it publishes the post with the button, Roma pins it. Lesson: lead with «works / does not work», then what he does;
 a limit of the API never comes first.
 
+**Roma 4710/4712 (13:51-13:52):** the pinned post of «Hello, Agentic World» — «короткое описание + кнопку установить»; its two links stay
+until the procedure is ready (I cannot see the post: the public preview shows 0 posts). «Давай дальше идти что делаем прямо сейчас
+создаем Telegram бот установщика?» → yes (4713): Roma makes it in BotFather on his account — name «Fractera», username FracteraBot
+(t.me shows no page for it — BotFather decides; else fractera_install_bot); the token stays with him, taken later by the secure window.
+Open card 30c74f13: where the installer runs (Telegram Serverless vs a Fractera server).
+
 ## 4. Screens fixed
 
 _(none yet)_
