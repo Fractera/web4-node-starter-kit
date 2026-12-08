@@ -32,8 +32,14 @@ Roma 00:11 (Telegram 4511), verbatim: «Это просто ужас пробл�
 My error: eyes only at 1440, never at a phone width. Reproduced at 390 (logs/eyes/2026-12-08T00-13-46-742Z.png). His 2nd screenshot PROVES
 927-6's road: the form opened from «Рома 2»'s Mini App, named the element, refused «осос» (bad-format). Fixes: custom workshop 56faf42
 (name wraps at underscores, state under it, only «Ввести» on the right, OPENAI_API_KEY's purpose in ru), dry v0.3.282 GREEN; core 9a8dac2c
-(the form answers Telegram's back_button_pressed). NEXT: ONE press — `bash logs/927-release-custom-0282-and-core-build.sh` (release +
-detached core build) → pin v0.3.282 → offer dqtfc → deploy → eyes at --width 390 --telegram (positive vs the 00:13 shot) → Roma's phone.
+(the form answers Telegram's back_button_pressed). **928** (Roma 4516: «кнопку влево … не работает … проверь все вкладки назад на всех вкладках»; plan new-steps/928-…): cause — Telegram keeps
+the back button across a whole-page navigation; pages with no listener. Core 7d7ac577 (`lib/node/tg-app/back.cjs` in the key form and the
+Claude sign-in page, a native's first page hides it; test:tg-back 9/9 in prebuild, negative control); custom workshop c4d49b1
+(`app/[lang]/_components/tg-back-anywhere.client.tsx` in the language layout: inside Telegram and outside /tg — back or the Mini App's home;
+restores /tg bridge receivers). Custom prebuild GREEN at c4d49b1.
+**929** queued (Roma 4517: dead rows of «Настройки», «Строительство» → GitHub, «Развёртывание»; plan new-steps/929-…): audit + say-back first.
+NEXT: card for ONE press — `bash logs/927-release-custom-0282-and-core-build.sh` (v0.3.282 = 927 phone row + 928 island; then the detached
+core build = 927 form back + 928) → pin v0.3.282 → offer dqtfc → deploy → eyes --width 390 --telegram → Roma's phone (keys + back) → 929.
 **Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
 for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
 needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
