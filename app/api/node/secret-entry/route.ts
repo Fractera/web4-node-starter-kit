@@ -92,6 +92,12 @@ var C=${cfg};var h=new URLSearchParams(location.hash.slice(1));var init=h.get('t
 function post(t,d){try{if(window.TelegramWebviewProxy)return window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d||{}));if(window.external&&'notify'in window.external)return window.external.notify(JSON.stringify({eventType:t,eventData:d||{}}));window.parent.postMessage(JSON.stringify({eventType:t,eventData:d||{}}),'*')}catch(e){}}
 try{var th=JSON.parse(h.get('tgWebAppThemeParams')||'{}');var r=document.documentElement.style;if(th.bg_color)r.setProperty('--bg',th.bg_color);if(th.text_color)r.setProperty('--fg',th.text_color);if(th.hint_color)r.setProperty('--hint',th.hint_color);if(th.button_color)r.setProperty('--btn',th.button_color);if(th.button_text_color)r.setProperty('--btnfg',th.button_text_color);if(th.secondary_bg_color)r.setProperty('--field',th.secondary_bg_color)}catch(e){}
 post('web_app_ready');post('web_app_expand');
+// 927 (Roma, Telegram 4511: «не работает кнопка вернуться назад … пришлось перегружать приложение»): Telegram's «Назад» over this form —
+// back to the Mini App screen that opened it (its «Ключи», a card), or the form closes when it was opened straight from the bot's button
+var canBack=history.length>1;post('web_app_setup_back_button',{is_visible:true});
+function onTg(t){if(t==='back_button_pressed'){post('web_app_setup_back_button',{is_visible:false});if(canBack)history.back();else post('web_app_close')}}
+window.Telegram=window.Telegram||{};window.Telegram.WebView=window.Telegram.WebView||{};window.Telegram.WebView.receiveEvent=onTg;window.TelegramGameProxy={receiveEvent:onTg};window.TelegramGameProxy_receiveEvent=onTg;
+window.addEventListener('message',function(ev){try{var m=typeof ev.data==='string'?JSON.parse(ev.data):null;if(m&&m.eventType)onTg(m.eventType,m.eventData)}catch(x){}});
 var k=document.getElementById('k');if(!k)return;var s=document.getElementById('save'),e=document.getElementById('err'),o=document.getElementById('ok'),eye=document.getElementById('eye');
 if(C.admin){var m=document.getElementById('m'),sk=document.getElementById('skip');
   var ready=function(){s.disabled=!m.value.trim();e.textContent=''};m.addEventListener('input',ready);k.addEventListener('input',ready);
