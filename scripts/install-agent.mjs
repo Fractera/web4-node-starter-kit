@@ -126,9 +126,53 @@ export async function run({ handover = async () => {}, quietMs = 20_000, channel
   }
 }
 
+const SPAIN = new Set(['Europe/Madrid', 'Atlantic/Canary', 'Africa/Ceuta'])
+
+/** The main agent's first words after the install (934-E4) — its task, in the person's language; the Spain line only for a Spanish zone. */
+export function welcomeTask({ chatId, lang, tunnel, port, zone }) {
+  return [
+    `Install process: the install agent has just finished — the node is installed and running, and the person's bot (chat_id ${chatId}) is`,
+    `yours from now on. Write FIRST, with the reply tool of the telegram channel, in their language (${lang}), one warm message:`,
+    `- you are the main agent of their node, it works;`,
+    tunnel ? `- its temporary public address ${tunnel} — opens from the phone too; it changes, so an own domain is worth connecting soon;` : `- it has no public address yet;`,
+    `- the panel http://localhost:${port} opens only on this computer; from the phone everything goes through this bot and its «Пульт» button;`,
+    SPAIN.has(zone ?? '') ? `- one honest line: on LaLiga match days Spanish operators block Cloudflare addresses, so the Pult and the site may not open during a match; the bot and your talk always work; after the match it comes back (hayahora.futbol shows it);` : null,
+    `- ask what they want to build or solve first.`,
+    `Then follow your instruction (CLAUDE.md): npm run person first; the conversation goes on, no done after the answer.`,
+  ].filter(Boolean).join('\n')
+}
+
+/** The bot passes on: the mark, the node's command menu in the person's chat, the main agent woken by the core with its first words. */
+export async function handover({ root = ROOT, tries = 12, pauseMs = 10_000 } = {}) {
+  const req = createRequire(import.meta.url) // the libraries of this very project; `root` is only where the data lives
+  try { req('../lib/node/install-handover.cjs').mark(root) } catch (e) { log(`handover mark: ${e.message}`); return { ok: false, reason: 'mark' } }
+  const tg = join(root, 'data', 'services', 'build', 'channel', 'telegram')
+  const chatId = readJson(join(tg, 'access.json'))?.allowFrom?.[0]
+  const lang = readJson(join(tg, 'person.json'))?.lang ?? 'en'
+  const token = /^TELEGRAM_BOT_TOKEN=(.+)$/m.exec((() => { try { return readFileSync(join(tg, '.token.node'), 'utf8') } catch { return '' } })())?.[1]?.trim()
+  if (token && chatId) { try { await req('../lib/agent-kit/commands.cjs').applyMenu(token, [chatId], lang) } catch { /* the menu is a convenience — npm run commands -- menu */ } }
+  const port = readJson(join(root, 'logs', 'runtime.json'))?.port ?? 24680
+  const t = readJson(join(root, 'logs', 'tunnel.json'))
+  let zone = null
+  try { zone = req('../lib/node/person-zone.cjs').get(root, 'build')?.tz ?? null } catch { /* no zone */ }
+  const key = /^SETTINGS_SECRET=["']?([^"'\r\n]*)/m.exec((() => { try { return readFileSync(join(root, '.env.local'), 'utf8') } catch { return '' } })())?.[1] ?? ''
+  const text = welcomeTask({ chatId, lang, tunnel: t?.url && !t.dead ? t.url : null, port, zone })
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(`http://localhost:${port}/api/agents/wake`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Node-Key': key }, body: JSON.stringify({ service: 'build', reason: 'installed', text }), signal: AbortSignal.timeout(120_000) })
+      const a = await r.json().catch(() => null)
+      log(`handover: the core answered ${r.status} ${a?.ok ? 'started' : a?.reason ?? ''}`)
+      if (r.status !== 503 && r.status < 500) return { ok: Boolean(a?.ok), status: r.status }
+    } catch (e) { log(`handover: the core is not answering yet — ${e.message}`) }
+    try { req('../lib/node/install-handover.cjs').mark(root) } catch { /* the door consumed it — mark again for the next try */ }
+    await new Promise((r) => setTimeout(r, pauseMs))
+  }
+  return { ok: false, reason: 'core-silent' }
+}
+
 const isMain = (() => { try { return real(process.argv[1] ?? '') === real(fileURLToPath(import.meta.url)) } catch { return false } })()
 if (isMain) {
-  const r = await run()
+  const r = await run({ handover: async () => { log(`handover: ${JSON.stringify(await handover())}`) } })
   log(`result: ${JSON.stringify(r)}`)
   process.exit(r.ok ? 0 : 1)
 }

@@ -7,6 +7,7 @@ import supervision from "@/lib/web4-items/supervision.cjs"
 import { telegramConnected } from "@/lib/a2a/telegram-relay"
 import agentReturn from "@/lib/deploy/agent-return.cjs"
 import resume from "@/lib/agent-kit/resume.cjs"
+import installHandover from "@/lib/node/install-handover.cjs"
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import signInBases from "@/lib/auth/sign-in-bases.cjs"
 import { noticeLang, sendNotice } from "@/lib/main-agent-cron/notice"
@@ -98,6 +99,17 @@ export async function POST(req: NextRequest) {
     }
     const out = await wake(service, { text, confirmed: true, continueLast: true })
     console.log(`[agents/wake] ${service} reason=session-lost → ${out.ok ? (out.already ? "already" : "started") : out.reason}`)
+    return NextResponse.json(out, { status: out.ok ? 200 : out.reason === "memory" ? 503 : 409, headers: HEADERS })
+  }
+  // 934-E4: the install agent of a fresh node handed the person's bot over (`scripts/install-agent.mjs` left a fresh mark,
+  // `lib/node/install-handover.cjs`) — the main agent wakes at once, its first words in that same chat; the install was the consent. Only
+  // the main agent and only once: the mark is consumed.
+  if (body.reason === "installed") {
+    if (me || service !== "build" || !installHandover.consume(process.cwd())) {
+      return NextResponse.json({ ok: false, reason: "installed wakes only the main agent, once, right after the install agent handed the bot over" }, { status: 403, headers: HEADERS })
+    }
+    const out = await wake(service, { text, confirmed: true })
+    console.log(`[agents/wake] build reason=installed → ${out.ok ? (out.already ? "already" : "started") : out.reason}`)
     return NextResponse.json(out, { status: out.ok ? 200 : out.reason === "memory" ? 503 : 409, headers: HEADERS })
   }
   // 833-4 (the server's main agent, handoff 2026-11-21: «Человек узнал о проблеме только после того, как упала задача»): on a server an

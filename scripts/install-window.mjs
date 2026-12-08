@@ -17,6 +17,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, w
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createRequire } from 'node:module'
 import { findOldNodes, removeOldNode } from './old-node.mjs'
 import { tokenFrom } from '../lib/hosting/server-telegram.mjs'
 
@@ -107,6 +108,12 @@ export async function waitForStart({ stop = () => false } = {}) {
       writeSecret(join(TG, 'access.json'), JSON.stringify(acc, null, 2))
       const lang = String(m.from.language_code ?? '').toLowerCase()
       if (/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(lang)) writeFileSync(join(TG, 'person.json'), JSON.stringify({ lang, source: 'telegram', at: new Date().toISOString() }, null, 2))
+      // 934-E4: the person's time zone from this computer's clock (they sit at it now) — the welcome's Spain line and every time said later
+      try {
+        const zone = createRequire(import.meta.url)('../lib/node/person-zone.cjs')
+        const root = join(TG, '..', '..', '..', '..', '..') // the node whose bot this is
+        if (!zone.get(root, 'build')) zone.set(root, 'build', Intl.DateTimeFormat().resolvedOptions().timeZone, 'computer')
+      } catch { /* `npm run person` asks the zone later */ }
       rmSync(join(TG, 'activation.json'), { force: true })
       await tg(token, 'getUpdates', { offset, timeout: 0 }) // confirmed: the next reader never sees this /start again
       return { ok: true, id: String(m.from.id) }
