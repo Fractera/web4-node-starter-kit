@@ -159,24 +159,33 @@ export async function waitForStart({ stop = () => false } = {}) {
   return { ok: false, reason: 'stopped' }
 }
 
-// ── the rehearsal's talk in the new bot (Roma, Telegram 4812: «в новом Telegram канале … опишешь то что мы собираемся сделать и
-// предложишь мне кнопку активации») — the words the install agent will say, sent by this window; «Активировать» only ends the rehearsal.
+// ── the confirmation in the new bot (the channel post, Roma 4815: «В новом канале нажмите кнопку Старт и подтвердите начало
+// установки»; 4812: «опишешь то что мы собираемся сделать и предложишь мне кнопку»): after «Старт» the bot says what the install does and
+// offers «Начать установку»; the person's press — only theirs — starts it. In a rehearsal the press only ends the rehearsal.
 const TALK = {
   ru: {
     hello: 'Привет! Я агент установки вашего узла Fractera 👋\n\nВот что мы сейчас сделаем:\n1. Поставим ядро узла на ваш компьютер.\n2. Поднимем родных агентов: вход, данные, хранилище, память.\n3. Выведем узел в интернет по временному адресу.\n4. Передам этот чат главному агенту — дальше вы командуете им отсюда.\n\nЭто займёт 15–25 минут, каждый шаг расскажу здесь. Компьютер не выключайте.\nНачинаем?',
-    go: 'Активировать', toast: 'Репетиция', end: 'Это была репетиция ✓ На настоящей установке здесь сейчас началась бы установка узла — шаг за шагом, в этом чате.',
+    go: 'Начать установку', toast: 'Начинаю',
+    base: 'Принято ✓ Основа ещё ставится — начну сам, как только она встанет (обычно 1–3 минуты).',
+    login: 'Принято ✓ Осталось войти в Claude: нажмите «Войти в Claude» в окне на компьютере — и я начну.',
+    end: 'Это была репетиция ✓ На настоящей установке здесь сейчас началась бы установка узла — шаг за шагом, в этом чате.',
   },
   en: {
     hello: 'Hi! I am the install agent of your Fractera node 👋\n\nHere is what we do now:\n1. Put the node\'s core on your computer.\n2. Bring up the native agents: sign-in, data, storage, memory.\n3. Put the node on the internet at a temporary address.\n4. Hand this chat to the main agent — from then on you command it from here.\n\nIt takes 15–25 minutes, I tell every step here. Keep the computer on.\nShall we start?',
-    go: 'Activate', toast: 'Rehearsal', end: 'That was a rehearsal ✓ In a real install the node would start installing right here, step by step, in this chat.',
+    go: 'Start the install', toast: 'Starting',
+    base: 'Got it ✓ The base is still installing — I start by myself as soon as it is in (usually 1–3 minutes).',
+    login: 'Got it ✓ One thing left: press «Sign in to Claude» in the window on the computer — and I start.',
+    end: 'That was a rehearsal ✓ In a real install the node would start installing right here, step by step, in this chat.',
   },
 }
-export async function rehearsalTalk({ stop = () => false } = {}) {
+const talkOf = () => TALK[String(readJson(join(TG, 'person.json'))?.lang ?? 'en').startsWith('ru') ? 'ru' : 'en']
+/** «Старт» was pressed: what the install does and «Начать установку»; resolves on the admitted person's press. */
+export async function confirmTalk({ stop = () => false, rehearsal = REHEARSAL, ready = () => ({ base: true, claude: true }) } = {}) {
   const token = tokenNow()
   const chat = readJson(join(TG, 'access.json'))?.allowFrom?.[0]
   if (!token || !chat) return { ok: false }
-  const w = TALK[String(readJson(join(TG, 'person.json'))?.lang ?? 'en').startsWith('ru') ? 'ru' : 'en']
-  await tg(token, 'sendMessage', { chat_id: chat, text: w.hello, reply_markup: { inline_keyboard: [[{ text: w.go, callback_data: 'rehearsal:go' }]] } })
+  const w = talkOf()
+  await tg(token, 'sendMessage', { chat_id: chat, text: w.hello, reply_markup: { inline_keyboard: [[{ text: w.go, callback_data: 'install:go' }]] } })
   let offset = 0
   while (!stop()) {
     const got = await tg(token, 'getUpdates', { offset, timeout: 20, allowed_updates: ['callback_query'] })
@@ -184,11 +193,16 @@ export async function rehearsalTalk({ stop = () => false } = {}) {
     for (const u of got.result ?? []) {
       offset = u.update_id + 1
       const q = u.callback_query
-      if (q?.data !== 'rehearsal:go' || String(q.from?.id) !== String(chat)) continue
+      if (q?.data !== 'install:go' || String(q.from?.id) !== String(chat)) continue
       await tg(token, 'answerCallbackQuery', { callback_query_id: q.id, text: w.toast })
       if (q.message) await tg(token, 'editMessageReplyMarkup', { chat_id: chat, message_id: q.message.message_id, reply_markup: { inline_keyboard: [] } })
-      await tg(token, 'sendMessage', { chat_id: chat, text: w.end })
-      await tg(token, 'getUpdates', { offset, timeout: 0 })
+      await tg(token, 'getUpdates', { offset, timeout: 0 }) // confirmed: the install agent's plugin never sees this press again
+      if (rehearsal) await tg(token, 'sendMessage', { chat_id: chat, text: w.end })
+      else {
+        const r = ready()
+        if (!r.base) await tg(token, 'sendMessage', { chat_id: chat, text: w.base })
+        else if (!r.claude) await tg(token, 'sendMessage', { chat_id: chat, text: w.login })
+      }
       return { ok: true }
     }
   }
@@ -205,7 +219,12 @@ export async function serve({ port = 0, open = true } = {}) {
     if (s.reading || admitted() || !tokenNow()) return
     s.reading = true
     void waitForStart()
-      .then(async (r) => { if (r?.ok && REHEARSAL) { s.agent = new Date().toISOString(); await rehearsalTalk() } })
+      .then(async (r) => {
+        if (!r?.ok) return
+        const c = await confirmTalk({ ready: () => ({ base: baseState().done, claude: claudeSignedIn() === true }) })
+        if (c.ok) s.confirmed = new Date().toISOString()
+        if (c.ok && REHEARSAL) s.agent = s.confirmed
+      })
       .finally(() => { s.reading = false })
   }
   const body = (req) => new Promise((res) => { let b = ''; req.on('data', (c) => { b += c; if (b.length > 65_536) req.destroy() }); req.on('end', () => { try { res(JSON.parse(b || '{}')) } catch { res({}) } }) })
@@ -229,7 +248,7 @@ export async function serve({ port = 0, open = true } = {}) {
       const mark = readJson(join(TG, 'activation.json'))?.nonce
       const link = bot?.username ? `https://t.me/${bot.username}${mark ? `?start=${mark}` : ''}` : null
       const base = baseState()
-      return send(res, 200, { rehearsal: REHEARSAL, searching: base.steps.check !== 'done', base, old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, keptFolder: s.oldChoice === 'keep' ? s.old?.folder ?? null : null, claude: claudeSignedIn(), login: s.login, bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, agent: s.agent ?? null })
+      return send(res, 200, { rehearsal: REHEARSAL, searching: base.steps.check !== 'done', base, old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, keptFolder: s.oldChoice === 'keep' ? s.old?.folder ?? null : null, claude: claudeSignedIn(), login: s.login, bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, confirmed: s.confirmed ?? null, agent: s.agent ?? null })
     }
     if (req.method === 'POST' && door === 'old') {
       const { act } = await body(req)
@@ -263,10 +282,10 @@ export async function serve({ port = 0, open = true } = {}) {
   })
   await new Promise((r) => server.listen(port, '127.0.0.1', r))
   read()
-  // 934-E3: the moment the three facts hold — the base installed, the person admitted, Claude signed in — the install agent starts in
-  // Telegram (detached: it outlives this window and Desktop); the window then only says «пишите в Telegram» and leaves in two minutes.
+  // 934-E3: the moment the facts hold — the base installed, the person admitted and their «Начать установку» pressed, Claude signed
+  // in — the install agent starts in Telegram (detached: it outlives this window and Desktop); the window then only says «пишите в Telegram» and leaves in two minutes.
   const ready = setInterval(() => {
-    if (REHEARSAL || s.agent || !admitted() || !baseState().done || claudeSignedIn() !== true) return
+    if (REHEARSAL || s.agent || !s.confirmed || !admitted() || !baseState().done || claudeSignedIn() !== true) return
     s.agent = new Date().toISOString()
     spawnSync(process.execPath, [join(ROOT, 'scripts', 'spawn-free.mjs'), join(ROOT, 'scripts', 'install-agent.mjs')], { cwd: ROOT, stdio: 'ignore', windowsHide: true })
     clearInterval(ready)

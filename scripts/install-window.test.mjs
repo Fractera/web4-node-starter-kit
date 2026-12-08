@@ -101,20 +101,32 @@ try {
     assert.equal(kit.personLang('build'), 'ru')
   })
 
-  await t('934-E2 rehearsal: in the new bot — what we will do and «Активировать»; only the admitted person\'s press ends it', async () => {
-    calls.length = 0
-    queue = [
-      { update_id: 20, callback_query: { id: 'q1', from: { id: 5 }, data: 'rehearsal:go', message: { message_id: 1 } } },
-      { update_id: 21, callback_query: { id: 'q2', from: { id: 777 }, data: 'rehearsal:go', message: { message_id: 1 } } },
-    ]
-    const r = await win.rehearsalTalk()
-    assert.equal(r.ok, true)
+  await t('934-E2: after «Старт» the window\'s own talk — what the install does and «Начать установку»; only the admitted person\'s press confirms', async () => {
+    // the window started this talk itself right after the admission above; the presses come now
+    for (let i = 0; i < 50 && !calls.some((c) => c.method === 'sendMessage'); i++) await new Promise((r) => setTimeout(r, 100))
     const hello = calls.find((c) => c.method === 'sendMessage')
-    assert.equal(hello.body.chat_id, '777')
+    assert.equal(hello?.body.chat_id, '777')
     assert.match(hello.body.text, /агент установки[\s\S]*Начинаем\?/)
-    assert.equal(hello.body.reply_markup.inline_keyboard[0][0].text, 'Активировать')
+    assert.equal(hello.body.reply_markup.inline_keyboard[0][0].text, 'Начать установку')
+    queue = [
+      { update_id: 20, callback_query: { id: 'q1', from: { id: 5 }, data: 'install:go', message: { message_id: 1 } } },
+      { update_id: 21, callback_query: { id: 'q2', from: { id: 777 }, data: 'install:go', message: { message_id: 1 } } },
+    ]
+    let st = {}
+    for (let i = 0; i < 80 && !st.confirmed; i++) { await new Promise((r) => setTimeout(r, 100)); st = await (await fetch(`${url}state`)).json() }
+    assert.ok(st.confirmed, 'the state says confirmed')
     const answered = calls.filter((c) => c.method === 'answerCallbackQuery').map((c) => c.body.callback_query_id)
     assert.deepEqual(answered, ['q2'], 'a stranger\'s press is not answered')
+    assert.equal(st.agent, null, 'no install agent while Claude is not signed in on this test machine\'s home or the base is not in')
+  })
+
+  await t('934-E2 negative: in a rehearsal the same press only ends the rehearsal', async () => {
+    calls.length = 0
+    const talk = win.confirmTalk({ rehearsal: true })
+    await new Promise((r) => setTimeout(r, 300))
+    queue = [{ update_id: 30, callback_query: { id: 'q3', from: { id: 777 }, data: 'install:go', message: { message_id: 2 } } }]
+    const r = await talk
+    assert.equal(r.ok, true)
     assert.match(calls.filter((c) => c.method === 'sendMessage').at(-1).body.text, /репетиция/)
   })
 } finally {

@@ -101,7 +101,8 @@ const WORDS = {
     'bad-format': 'В тексте нет токена — скопируйте ответ BotFather целиком', 'token-rejected': 'Telegram не узнал этот токен — скопируйте ответ BotFather целиком ещё раз', 'telegram-unreachable': 'Нет связи с Telegram — проверьте интернет и нажмите ещё раз',
     openTitle: 'Откройте своего бота', open: 'Открыть', qr: 'или наведите камеру телефона', wait: 'Нажмите «Старт» в Telegram — я жду',
     loginTitle: 'Войдите в Claude', loginText: 'Откроется страница Anthropic. Войдите той же подпиской Pro или Max, что и в Claude Desktop.', login: 'Войти в Claude', loginWait: 'Жду входа…', loginLink: 'Если страница не открылась — нажмите сюда',
-    waitTitle: 'Бот подключён ✓', waitText: (b) => `Агент установки напишет вам в @${b}, как только основа встанет.`,
+    confirmTitle: 'Бот подключён ✓', confirmText: (b) => `В @${b} нажмите «Начать установку».`,
+    waitTitle: 'Установка подтверждена ✓', waitText: (b) => `Агент установки начнёт в @${b}, как только основа встанет.`,
     doneTitle: 'Готово — дальше в Telegram', doneText: (b) => `Агент установки уже пишет вам в @${b}. Это окно и Claude Desktop можно закрыть.`,
     keptTitle: 'Установка остановлена', keptText: (f) => `Ничего не изменено. Ваш узел — в ${f}. Обновить его: напишите его боту «поставь обновление Fractera».`,
     foot: 'Fractera · окно работает только на этом компьютере',
@@ -123,7 +124,8 @@ const WORDS = {
     'bad-format': 'No token in the text — copy BotFather’s whole answer', 'token-rejected': 'Telegram does not know this token — copy BotFather’s whole answer again', 'telegram-unreachable': 'No connection to Telegram — check the internet and press again',
     openTitle: 'Open your bot', open: 'Open', qr: 'or point your phone’s camera', wait: 'Press «Start» in Telegram — I am waiting',
     loginTitle: 'Sign in to Claude', loginText: 'Anthropic’s page opens. Sign in with the same Pro or Max plan as in Claude Desktop.', login: 'Sign in to Claude', loginWait: 'Waiting for the sign-in…', loginLink: 'If the page did not open — press here',
-    waitTitle: 'The bot is connected ✓', waitText: (b) => `The install agent writes to you in @${b} as soon as the base is in.`,
+    confirmTitle: 'The bot is connected ✓', confirmText: (b) => `In @${b}, press «Start the install».`,
+    waitTitle: 'The install is confirmed ✓', waitText: (b) => `The install agent starts in @${b} as soon as the base is in.`,
     doneTitle: 'Done — on to Telegram', doneText: (b) => `The install agent is writing to you in @${b}. You may close this window and Claude Desktop.`,
     keptTitle: 'The install stopped', keptText: (f) => `Nothing changed. Your node is in ${f}. To update it, write to its bot «install the Fractera update».`,
     foot: 'Fractera · this window works on this computer only',
@@ -163,6 +165,7 @@ function card(s) {
     const qr = s.qr ? `<svg viewBox="0 0 ${s.qr.size} ${s.qr.size}" aria-hidden="true"><path d="${s.qr.d}" fill="#000"/></svg>` : ''
     return [`open-${!!s.qr}`, `<h2>${W.openTitle}</h2><div class="row"><a class="btn primary" href="${esc(s.link)}" target="_blank" rel="noopener">${W.open} @${esc(s.bot.username)}</a></div><div class="qr">${qr}<p class="muted">${s.qr ? W.qr : ''}</p></div><p>${W.wait}</p>`]
   }
+  if (!s.confirmed) return ['confirm', `<h2>${W.confirmTitle}</h2><p>${esc(W.confirmText(s.bot.username))}</p>`]
   if (s.claude === false) {
     const link = s.login?.url ? `<p><a class="link" href="${esc(s.login.url)}" target="_blank" rel="noopener">${W.loginLink}</a></p>` : ''
     return [`login-${!!s.login?.running}-${!!s.login?.url}`, `<h2>${W.loginTitle}</h2><p>${W.loginText}</p><div class="row"><button class="btn primary" data-act="login" ${s.login?.running ? 'disabled' : ''}>${s.login?.running ? W.loginWait : W.login}</button></div>${link}`]
