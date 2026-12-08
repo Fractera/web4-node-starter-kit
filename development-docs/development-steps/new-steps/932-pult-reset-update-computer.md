@@ -17,6 +17,13 @@ Mocks from the Pult's real markup (`html('ru')`) with the live state and the liv
 (`node logs/932-mocks/mkpult.cjs <dir> main|reset|computer|upload`, state.json + machine.json in <dir>); screenshots at 390:
 logs/eyes/2026-12-08T09-57-01-972Z.png (main), 09-57-05-975Z (reset), 09-57-49-364Z (computer), 09-57-13-549Z (upload).
 
+Roma 4608 (10:04): «Карточки получили слишком пузатые … вместо текста лучше просто рисуй иконку перезагрузка для сбросить контекст, и для
+кнопки проверки памяти также справа пусть будет эта же иконка а слева дата когда проверялась последний раз»; «стрелка вниз очень слабо
+напоминает … скачивание архива … может быть с иконкой базы данных … явно использовать словесную форму: Выгрузить данные. Загрузить данные».
+Mocks v2 (10:05): main 10-05-04-865Z, computer 10-05-08-545Z, the element's data window 10-05-12-482Z, upload 10-05-16-108Z — icon
+buttons (lucide rotate-ccw, database) inline SVG in the head line of each card; the element row's database icon opens «Данные элемента»
+with «Выгрузить данные» / «Загрузить данные».
+
 ## 932-2 — «Сбросить контекст» (main agent's context card)
 - A soft button at the bottom-right of the context card → a Pult window (the Pult's one window kind, Telegram «Назад» closes it): the fill
   line, «Мягкий» (primary — the agent writes its letter, then `session -- clear --continue`) and «Жёсткий» (`session -- clear`, the fresh
