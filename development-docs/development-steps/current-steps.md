@@ -22,7 +22,12 @@ the Mini App «Установщик» (dkhq0) is not on this path. Plan `new-ste
 E1 silent base install.sh/ps1 · E2 the window «Твой бот» · E3 the install agent in Telegram · E4 the bot passes to the main agent
 (the one core build) · E5 words. **Roma's yes, card 60c20c1f, 17:01 Canary: «Запускай в работу.»** (the plan + a test macOS user for
 the clean-Mac proof; creating it needs his admin password — his act, in a window, when E1's proof comes). Done on the way: 2bcc6f8b
-(the refusal no longer says «pm2 delete all»), 3950b830 (the Spain line, zone-gated). Queued: 935 Pult on Telegram Serverless, 936 the
+(the refusal no longer says «pm2 delete all»), 3950b830 (the Spain line, zone-gated). **E0 logic DONE 60813c97**: `scripts/old-node.mjs` (find/take off an old node: every
+fractera-* process inside its folder, core fractera-web4 or the earlier fractera-agi, live or saved; its LaunchAgent; never the folder),
+check-local and serve:remove on it (serve:remove used to leave the gatekeeper and elements-watch running); `npm run test:old-node` 6/6
+in its own PM2_HOME. **E0 screen waits: card 0708447e** (my proposal: «Удалить старый и поставить новый» / «Оставить старый» instead
+of the plan's «Обновить тот узел»; every phrase needs his «да»); it is built inside the window of E2. Next while waiting: E1
+(install.sh, testable in a scratch HOME with a bare PATH — no macOS user needed). Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
