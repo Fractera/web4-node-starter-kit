@@ -24,7 +24,17 @@ Status: **design by dialogue** — no plan of substeps and no code yet. Opened 2
 
 ## 3. The dialogue — questions and decisions (filled as we go, his words verbatim)
 
-_(empty — waiting for Roma's first questions)_
+**Q1 (Roma 4685, 13:18):** «Итак предположим у меня есть основная точка входа это Telegram … Туда он должен попадать прямо из репозитории
+GitHub, с нашего основного сайта или из другого телеграмм канала. … мне для этого нужно создать сначала новый канал? Или мы просто создаем
+внутри серверов Fractera специальный элемент установщик со своим ботом у которого будет Telegram мини приложение? Кто вообще этот Telegram
+мини приложение должен возвращать и какую это дает нагрузку на сервер который управляет этой установкой?»
+**My answer (4686), not yet his decision:** no channel needed — a Mini App belongs to a bot, a channel is only a showcase post; the entry is
+one link `t.me/<bot>?startapp=<source>` (start_param tells GitHub / site / channel / QR apart — core.telegram.org/bots/webapps, checked
+13:20). The page is served by whoever hosts its https URL, never by Telegram. Recommended: a separate element «Установщик» on Fractera's
+server with its own bot (own face, own audience, transient secrets of foreign servers = the boundary of a new element; never the core).
+Load: the page is static from cache; the heavy part runs on the person's machine; the installer only conducts by scripts, no model —
+a number to be measured on a prototype. §2 «no single point of failure»: the fork + `npm run launch` stay as the fallback; after
+install the node lives on its own bot. Open knot named: a LOCAL machine needs at least one act on it (a command or a file).
 
 ## 4. Screens fixed
 
