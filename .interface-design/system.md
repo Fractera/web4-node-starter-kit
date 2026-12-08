@@ -39,3 +39,13 @@ Read this FIRST before any interface work on the core's architect pages. Decided
 
 Send the owner a decision card first (who, focal point, structure, spacing in px, what is open, what is removed), then code. Update this
 file with every decision he makes.
+
+## The element's Telegram Mini App (`/tg` of the custom template) — Roma, 2026-12-08, card b9a43714
+
+His words on the approved mocks of «Ключи», GitHub and «Развёртывание»: «Наконец-то ты сделал красиво как я ожидал. Строй именно так».
+- A screen: the large title with ☰ and one muted line; groups with an uppercase muted eyebrow; white `rounded-xl` cards of `TgRow`s.
+- A row: a coloured tile by its icon, the name, a short state on the right, the chevron; the whole row is the act. Never a button inside a
+  row, never a description line under it (4537: «Зачем нужна кнопка ввести если вместо этого ты можешь сделать стрелочку вправо»).
+- One blue primary button per screen (`h-12 w-full rounded-xl`), a secondary one light grey, one centred muted line under them at most.
+- Before any release: a screenshot at 390 px to Roma (a mock from the real markup when the code cannot run yet) — 4537: «нельзя мне
+  сначала показать скриншот».
