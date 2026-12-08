@@ -217,7 +217,7 @@ function markUltracode(args) {
   return [...args, '--append-system-prompt', text]
 }
 
-async function spawnAgent(service, notice = () => {}, wanted = () => true, firstPrompt = '', { answerTrust = false, pass = 'main', model: chosen, effort: chosenEffort, ultracode = false, hold = false, callerTells = false, continueLast = false } = {}) {
+async function spawnAgent(service, notice = () => {}, wanted = () => true, firstPrompt = '', { answerTrust = false, pass = 'main', model: chosen, effort: chosenEffort, ultracode = false, hold = false, callerTells = false, continueLast = false, fromQueue = false } = {}) {
   if (!pty) {
     notice(`[терминал недоступен: node-pty не загружен — ${ptyLoadError}]`)
     return { ok: false, reason: 'pty-unavailable' }
@@ -404,6 +404,13 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   if (!firstPrompt && element === MAIN_AGENT) {
     const task = takeFirstTask()
     if (task) firstPrompt = firstTaskPrompt(task, viaChannel)
+  }
+  // 935 (✗ 2026-12-08: 28 of the owner's messages queued since 2026-11-16 woke the main agent as new): whatever road starts the element's
+  // session with its bot — the terminal, a core build's return, a wake — the person's messages waiting in the sleeping bot's queue ride
+  // in its first prompt and the queue is cleared; the bot's own start (`fromQueue`) carries them itself.
+  if (viaChannel && !fromQueue && mode !== 'work') {
+    const queued = telegram.takeQueue(element)
+    if (queued.text) firstPrompt = firstPrompt ? `${queued.text}\n\n${firstPrompt}` : queued.text
   }
   // 614-1: у сессии, разбуженной с ботом, первое поручение ждёт её канал (`watchChannel`): аргументом оно ушло бы раньше плагина.
   const holdFirst = hold && viaChannel
@@ -1146,7 +1153,7 @@ function freshPid(file, since) {
  * РАЗБУДИТЬ АГЕНТА СЛУЖБЫ БЕЗ БРАУЗЕРА (409-1). Сессия жива — только вставить текст. Свободной памяти меньше нормы на сессию —
  * отказ с цифрами, ничего не рождается (задача ждёт). Открытая потом страница терминала видит этот же экран.
  */
-async function wake(element, { text, from, about, declineUrl, confirmed, taskUrls = [], model, effort, ultracode = false, callerTells = false, continueLast = false } = {}) {
+async function wake(element, { text, from, about, declineUrl, confirmed, taskUrls = [], model, effort, ultracode = false, callerTells = false, continueLast = false, fromQueue = false } = {}) {
   const urls = [declineUrl, ...taskUrls].filter(Boolean)
   // 552-4 (владелец 2026-10-20: «каждый из этих процессов может отправлять первое слово»): у элемента с группами навыков запрос
   // идёт в сессию своего процесса по первому слову; слова нет — строительство, и это пишется в журнал узла. Ключ сессии
@@ -1213,7 +1220,7 @@ async function wake(element, { text, from, about, declineUrl, confirmed, taskUrl
   // если в его окне есть место; после «выключить» — новая сессия, как прежде. Только основной проход, не рабочая сессия.
   const byItself = continueLast !== true && modes.modeOfKey(service) !== 'work' && pass === 'main' && resume.continuesByItself(process.cwd(), element, serviceDir(element), ownClaudeDir(element))
   const again = (continueLast === true || byItself) && hasConversation(serviceDir(element), ownClaudeDir(element))
-  const r = await spawnAgent(service, undefined, undefined, text && task ? `${text}\n\n${finishRule(service)}` : '', { pass, model, effort, ultracode: ultracode === true && Boolean(confirmed), hold: true, callerTells, continueLast: again })
+  const r = await spawnAgent(service, undefined, undefined, text && task ? `${text}\n\n${finishRule(service)}` : '', { pass, model, effort, ultracode: ultracode === true && Boolean(confirmed), hold: true, callerTells, continueLast: again, fromQueue })
   if (!r.ok) return { ok: false, reason: r.reason }
   rememberTasks(r.session, urls)
   // 615-6: пробуждение с `from` — узел (надзор, задача главного агента, другой агент); без `from` — человек (кнопка, «включить»).

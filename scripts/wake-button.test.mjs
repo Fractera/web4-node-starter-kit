@@ -137,6 +137,23 @@ await t('935: a message that waits carries its own time, so it is never taken fo
   assert.match(String(pendingNow()?.items?.[0]?.text ?? ''), /\(написано 2025-12-08 15:41 UTC\), пока ты был выключен/)
 })
 
+await t('935: a session started by another road (terminal, build return) takes the queue — its texts, the file gone, the buttons off', async () => {
+  calls.length = 0
+  pending('gg77')
+  const q = telegram.takeQueue(EL)
+  assert.match(q.text, /Привет как дела/)
+  assert.equal(pendingNow(), null)
+  await new Promise((r) => setTimeout(r, 20))
+  assert.ok(calls.some((c) => c.method === 'editMessageReplyMarkup' && c.body.message_id === 77), 'the question lost its buttons')
+})
+
+await t('935 negative: nothing waits — takeQueue gives nothing and touches no message', async () => {
+  calls.length = 0
+  const q = telegram.takeQueue(EL)
+  assert.equal(q.text, '')
+  assert.equal(calls.length, 0)
+})
+
 process.chdir(ROOT)
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===WAKE_BUTTON_FAILED=== ${passed} passed` : `===WAKE_BUTTON_OK=== ${passed} passed`)

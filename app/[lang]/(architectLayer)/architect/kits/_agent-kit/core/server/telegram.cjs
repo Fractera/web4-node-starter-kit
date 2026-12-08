@@ -726,7 +726,7 @@ async function idleTick(service) {
         const waiting = readJson(pendingFile(service), null)
         const carried = (waiting?.items ?? []).map((it) => it.text).filter(Boolean).join('\n\n')
         const urls = (waiting?.items ?? []).map((it) => it.declineUrl).filter(Boolean)
-        let out = starterFn() ? await starterFn()(service, { ...(d.model ? { model: d.model } : {}), ...(carried ? { text: carried, taskUrls: urls } : {}) }) : { ok: false, reason: 'no-starter' }
+        let out = starterFn() ? await starterFn()(service, { ...(d.model ? { model: d.model } : {}), ...(carried ? { text: carried, taskUrls: urls } : {}), fromQueue: true }) : { ok: false, reason: 'no-starter' }
         // 614-1: «включён — пишите ему» — только когда встал канал; не встал — сессия уже закрыта, человеку «Извините…».
         const ch = out.ok && typeof out.channelReady === 'function' ? await out.channelReady() : null
         if (ch && !ch.up) out = { ok: false, reason: ch.reason === 'channel' ? 'channel' : 'session-ended', waited: ch.waited }
@@ -1317,6 +1317,22 @@ ${t.moved ?? ASK.en.moved}`, disable_web_page_preview: true })
   return { ok: true, pending: true, asked: p.asked.length }
 }
 
+/**
+ * 935: a session of this element started by another road (the terminal, a core build's return, a wake) takes the sleeping bot's queue:
+ * its texts for the first prompt, the file gone, the question's buttons off and the question vanishing. Nothing waits — `{ text: '' }`.
+ */
+function takeQueue(service) {
+  const p = readJson(pendingFile(service), null)
+  if (!p) return { text: '', urls: [] }
+  rmSync(pendingFile(service), { force: true })
+  const token = storedToken(service)
+  if (token) for (const x of p.asked ?? []) {
+    void tg(token, 'editMessageReplyMarkup', { chat_id: x.chat, message_id: x.messageId, reply_markup: { inline_keyboard: [] } }).catch(() => {})
+    vanish(token, x.chat, x.messageId)
+  }
+  return { text: (p.items ?? []).map((it) => it.text).filter(Boolean).join('\n\n'), urls: (p.items ?? []).map((it) => it.declineUrl).filter(Boolean) }
+}
+
 /** Заменить вопрос итогом во всех чатах; `keep` — оставить кнопки (нажать «Запустить» ещё раз). */
 async function closeAsk(service, token, p, outcome, keep, t) {
   const text = `${askText(service, p.items, t)}\n\n${outcome}`
@@ -1389,7 +1405,7 @@ async function onButton(service, token, q) {
   // buttons leave at the press; a failed start puts them back (`closeAsk` with keep, «Извините…» with buttons).
   for (const x of p.asked) await tg(token, 'editMessageReplyMarkup', { chat_id: x.chat, message_id: x.messageId, reply_markup: { inline_keyboard: [] } })
   const text = p.items.map((it) => it.text).filter(Boolean).join('\n\n')
-  const out = starterFn() ? await starterFn()(service, { text: text || undefined, taskUrls: p.items.map((it) => it.declineUrl).filter(Boolean), ...choice }) : { ok: false, reason: 'no-starter' }
+  const out = starterFn() ? await starterFn()(service, { text: text || undefined, taskUrls: p.items.map((it) => it.declineUrl).filter(Boolean), ...choice, fromQueue: true }) : { ok: false, reason: 'no-starter' }
   // 614-1: «получил ваше сообщение» — только когда встал канал и поручение ушло в сессию. Не встал — сессия уже закрыта, запрос остаётся
   // (`pending.json`), кнопки переезжают под «Извините…» внизу переписки: нажмёт ещё раз — агент получит то же сообщение.
   const ch = out.ok && typeof out.channelReady === 'function' ? await out.channelReady() : null
@@ -1772,7 +1788,7 @@ module.exports = {
   // 552-6: помощники и правило имени для ячеек ботов (`telegram-slots.cjs`).
   tg, readJson, writeSecret, NODE_CODE, namedSuggestion, hasSkillGroups,
   PLUGIN, isService, stateDir, storedToken, saveToken, activationLink, saveMessages, channelLaunch,
-  running, channelState, startIdlePoller, connected, askToStart, setStarter, setAdmitted, askToClose, personLang, setPersonLang, tellWaiting,
+  running, channelState, startIdlePoller, connected, askToStart, takeQueue, setStarter, setAdmitted, askToClose, personLang, setPersonLang, tellWaiting,
   // 597-4: the sleeping bot's decision — exported for the probe that checks it without a bot.
   idleDecision, thingOf,
   // 847: the element's name for people in every line of its bot
