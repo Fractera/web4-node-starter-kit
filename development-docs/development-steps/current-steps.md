@@ -10,93 +10,39 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-08 ~01:40 Canary — written at 59 % of the window; 927/928/929 live, 931 approved, 930 card waits)
+## Letter to my next session (2026-12-08 ~18:55 Canary — written at 55 % of the window, by me for myself)
 
-**Where I stand.** Shipped tonight: **927** «Ключи», **928** Telegram's «Назад» everywhere, **929** GitHub + «Развёртывание» in the custom
-Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
-and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
-sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 934-E — the install engine, E0 in work.** The path changed with fractera.ai's letter v3 (Roma 4776,
-`for-mac-install-through-desktop-2026-12-08.md`): Claude Desktop once (the fork's link), then the WHOLE install in the person's own bot;
-the Mini App «Установщик» (dkhq0) is not on this path. Plan `new-steps/934/934-engine-plan.md` (104792da): E0 an old node first ·
-E1 silent base install.sh/ps1 · E2 the window «Твой бот» · E3 the install agent in Telegram · E4 the bot passes to the main agent
-(the one core build) · E5 words. **Roma's yes, card 60c20c1f, 17:01 Canary: «Запускай в работу.»** (the plan + a test macOS user for
-the clean-Mac proof; creating it needs his admin password — his act, in a window, when E1's proof comes). Done on the way: 2bcc6f8b
-(the refusal no longer says «pm2 delete all»), 3950b830 (the Spain line, zone-gated). **E0 logic DONE 60813c97**: `scripts/old-node.mjs` (find/take off an old node: every
-fractera-* process inside its folder, core fractera-web4 or the earlier fractera-agi, live or saved; its LaunchAgent; never the folder),
-check-local and serve:remove on it (serve:remove used to leave the gatekeeper and elements-watch running); `npm run test:old-node` 6/6
-in its own PM2_HOME. **E0 screen waits: card 0708447e** (my proposal: «Удалить старый и поставить новый» / «Оставить старый» instead
-of the plan's «Обновить тот узел»; every phrase needs his «да»); it is built inside the window of E2. **E1 DONE 8642c163** (summary `completed-steps/934-E1.md`):
-install.sh/ps1 + launch.mjs --base, proven on a clean home in 175 s (ps1 unproven). The test bed stays:
-`/private/tmp/claude-501/s/062015533784/scratchpad/e1/` (clone `node/`, home `home/` with Node, CLI, Bun, plugin). **E2 engine DONE 9cd0cbc3**: `scripts/install-window.mjs` (loopback doors under a path
-secret + Origin: state/old/token/login; token → getMe → bot files 0600; reads the bot for a private `/start <mark>` → access.json,
-person.json; stops reading), `npm run test:install-window` 6/6 vs a fake Bot API, the kit's telegram.cjs reads its files back. install.sh
-opens it right after Node once `scripts/install-window/page.html` exists — **the page's words wait for Roma** (after card 0708447e: one
-card at a time). Measured: the CLI in a clean home is NOT signed in (`claude auth status` → loggedIn false) — the window's «Войти в Claude»
-is needed; sharing with Desktop — measure live. **E3 DONE 7654802d**: `scripts/install-agent.mjs` (pty claude --channels …
---permission-mode auto; ~/.claude.json onboarding/theme/trust of the project only; paste after a fresh bot.pid + 2 s; lock
-`install-agent.json {pid}`; ends when launch.json `started` + quiet; then `handover()`), the window starts it when base + admitted +
-signed in; the kit's idleTick keeps off a bot with a live install-agent lock (13 copies). Tests: install-agent 3/3, wake-button 12/12,
-install-window 6/6. **E4 code DONE 6a72b1ad**: `lib/node/install-handover.cjs` (one-time mark), wake
-reason `installed` (node key, build only, fresh mark consumed once), the runner's `handover()` (mark, applyMenu, the welcome task with
-tunnel/localhost/Pult/Spain line by zone, retried), the window sets zone.json from the computer at admission; install-agent 5/5. The
-door is live only after a core build. **NO second version (Roma 4817: «Не будет какой-либо второй версии сейчас делай в
-соответствии с тем циклом которой я показал если что-то уже сделал не так переделывай»; 4819: README must carry the install).** The
-cycle = the channel post (Roma 4815, recorded in 934-main): the link alone → the window → BotFather → «Старт» → «Начать установку» →
-install → the main agent + Пульт. Done: c785b58c (after «Старт» the window's own talk + «Начать установку»; the install agent starts only
-after the press, the base and the sign-in; rehearsal: the press ends it; install-window 8/8), d69ca906 (README «How to install» = the
-post's 9 steps, the agent note: clone + `sh install.sh`; fractera-launch.md: base-and-stop / the install agent's rules; CLAUDE.md head,
-sealed 70d56d98aced). Screens redone by Roma 4828 (blue #60A5FA accent/buttons as on root's original, the iPhone with
-the Pult, the bot's name HelloAgenticWorldBot + username hello_agentic_world_<6>_bot — no hyphens: Telegram allows only letters, digits,
-_ — with «Скопировать», BotFather opened by t.me/BotFather?text=%2Fnewbot) 9b51d9d8; **Roma approved (card 8b54b3e6, 18:39): «Новые
-экраны установщика поддерживаю»**. The word «репетиция» with the link → install.sh --rehearsal (f69d2d46). **workbench = f69d2d46.** Sent
-(4839): on this Mac the rehearsal — Desktop → Code → Local → empty folder → «https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench
-репетиция»; a real install only on a computer without Fractera, the same link without the word. **Waiting for his pass.**
-**Then:** the full prebuild (`npm run build`'s prebuild chain) → push workbench → a REAL pass needs a computer WITHOUT Fractera (on this
-Mac the real path shows the old-node choice — never press «Удалить» here: it is the live node) → Fractera release (Fractera main first,
-then the fork's main, `logs/873-release.sh` pattern). This node's own core build (the `installed` door) only on Roma's yes. Queued: 935 Pult on Telegram Serverless, 936 the
-Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
-**937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
-rides the next core build; owed a live proof after it.
-**933 — DONE: the laptop battery** (Roma 4654/4660, mock «выглядит идеально» 4665, «В работу» card 96b1f658). 933-1 the cover of
-«Система» draws the node's own battery beside the dashboard icon (green ≥50, yellow 20–49, red <20, a bolt on the charger; none without a
-battery — a server, a desktop), read by lib/node/battery.cjs (pmset 13 ms / Linux sysfs) in the Pult's 30-s «live» call. 933-2 the core's
-health watcher reads it once a minute and pushes 20/10/5 % once per discharge through /api/node/notice (kind `battery` 🔋), the charger
-clears them; no battery twice → it stops asking. Proofs before the build: tg-app 26/26 (thresholds + markup), eyes at 390 of the real page
-(75, 34, 12c; none → no tg-app-battery), prebuild RC=0, tsc 0. BUILT on Roma's «Хорошо» (card 7b8a4f78): detached RC=0 13:11:25, live build 696e9682; the live Pult page carries batt()/sysBat; the watcher restarted 13:11:07 with the new code (no battery line yet — 66 %, nothing crossed, no battery-alerts.json); the built notice door knows kind battery. OPEN: a real push below 20 % not yet seen.
-Then **932** (shipped):  (Roma 4600; mocks v3 approved 4622 «Отлично в роботу»). CODED, commit 4defad70, prebuild RC=0, tsc 0, tg-app tests 25/25,
-the real page seen at 390 (eyes 10-17-47 reset, 10-19-45 update tile, 10-22-55 «Система», 10-23-00 data window): reset-door.ts (soft = a
-`pult-reset` line → the agent writes its letter and runs clear --continue; hard = session clear), update-door.ts (bannerView over
-lib/deploy/update-state.ts — moved out of /api/node/update unchanged; hide = data/node/pult-snooze.json a day), system-door.ts + archive.ts
-(the last measurement data/node/pult-system.json; «Ваши» = registry kind user; export by a one-time link /api/node/tg-app/archive?t=,
-element = folder without node_modules/.next* + data/services/<id>, system = data/ without own elements, workshop, backups, model,
-skills catalog + registry, never .env.local; probes: dqtfc 33 MB, system 78 MB). Roma's yes 66bc8743 10:31. ✗ My first `npm run serve:rebuild` ran inside my own process tree and died with me (RC 137, 10:32) — a core
-build from my session is ALWAYS `npm run serve:rebuild:detached`. Detached build RC=0, builtAt 10:36:01, running 10:37. Proofs: the live
-Pult page carries resetWin/updTile/sysGauge; the archive door through the temporary address — a bad ticket 410 «link-expired» (negative);
-the state's system/release proven by the tsx probe of the same libs. Positive proofs wait for Roma's phone (export download; a soft reset
-resets me). Then (Roma 4632/4639): RAM+disk two columns, live every 30 s while visible, «+ Элемент (продукт или партнёр)» — commit 5edcbe2c, second core build on his «Да» (card 3686a932, 11:01), DETACHED — RC=0, builtAt 11:04:45, the live page carries sysTick and the new label; Roma's card 931bc826 «Отлично» 12:14 — but by effect NO export reached the node (data/services/dqtfc/archive.json still 10:23 from my probe): card set «again»; his second «Отлично» 12:37 — still no export by effect (archive.json 10:23). Card closed; the export's positive proof is STILL OPEN (the door answers 410 to a bad ticket on architect.throughsongs.com — the Pult's address; a real ticket only from his phone). The 30 s reading writes nothing — taken on his word. NOT BUILT: «Загрузить данные» (restore of an element / the system) — 932-5, told to Roma.
+**Where I stand — step 934, the install engine, built by the channel post's cycle.** Roma 4817: «Не будет какой-либо второй версии сейчас
+делай в соответствии с тем циклом которой я показал если что-то уже сделал не так переделывай». The cycle (his post, 4815, recorded in
+`new-steps/934/934-main.md`): the fork link alone into Claude for the computer → the install window in the browser → BotFather → the
+token → open the bot → «Старт» → «Начать установку» → the install agent leads `npm run launch` in the bot → the main agent writes first,
+«Пульт». Screens APPROVED (card 8b54b3e6, 18:39: «Новые экраны установщика поддерживаю»). Last commit a1f3ebf8; the fork's `workbench` =
+a1f3ebf8 (main is NOT moved: no release yet).
 
-**931 + 930 — LIVE on dqtfc (02:07 build, 437fddc took v0.3.284, `taken` recorded e4cfda1), screenshots sent to Roma 4595-4598**
-(logs/eyes/2026-12-08T02-08-56/09-02/09-08): /tg/build matches the approved mock. Root reborn 4095bd3 from v0.3.283, old root in
-data/backups/root-retired-20261208-014937; throughsongs.com 200 again after my port defect (installer gave 24686, the domain points to
-24683 — fixed by the registry port + `services:install --only root`; lesson: a run card never hard-codes a port, a rebirth keeps the old
-port). Roma 4590 was hurt: «полночи ждал … ничего не изменилось» — I said «собрано» before it reached dqtfc. Never say built before eyes on
-the element. **Polish waits for the NEXT custom release** (workshop commit after ad212fc, prebuild RC=0): the deploy row's hint shorter
-(hour today / date another day), «Реверс-инжиниринг» title wraps. Not proven: Telegram «Назад» on his phone (asked him). Root may take
-v0.3.284 by `template -- offer custom root` when Roma wants. Core NOT pushed (pins e3477311, e4cfda1) — goes with the next release.
-**Then:** completed-steps summaries for 927, 928, 929 (+930, 931), their plans deleted in the same commits (`new-steps/927/`, `928-…`, `929-…`).
-**Roma's words tonight (verbatim):** 4511 «Это просто ужас проблема дизайна … скомкано и наехала друг на друга … не работает кнопка вернуться
-назад»; 4516 «проверь все вкладки назад на всех вкладках»; 4517 «вкладка GitHub есть вкладка развёртывания они не работают … используй
-соответствующие стилю дизайна»; 4533 «убей свой рут и подними кастомные шаблон для него стандартный … root мне не нужен вообще»; 4537 «Зачем
-нужна кнопка ввести если вместо этого ты можешь сделать стрелочку вправо … нельзя мне сначала показать скриншот»; b9a43714 «Наконец-то ты
-сделал красиво как я ожидал. Строй именно так»; 4550 «перепроверить все в режиме максимальных усилий»; 4555 «Ты обновляешь стартовый
-кастомные шаблоны верно?»; 4568 «четыре кнопки которые расположены вертикально … каждый из них открывает свои возможности … Покажите дизайн»;
-4573 «А какой смысл в кнопке чат который находится вверху? Вообще не понимаю».
-**Clues:** mocks from real markup — scratchpad `mkmock.py` (helpers before «# ── GitHub: connected»; rows may be `<a>` now — the 01:34 patch
-takes any tag), eyes `file://… --width 390 --telegram`; the native page — `elementPage.html()` with `function call` stubbed. TS probes — `npx tsx`
-with a `server-only` shim on NODE_PATH, `.mts` in scripts/ (top-level await), deleted after. A run card is fingerprinted: edit its script →
-drop it, put a new one. «Предпросмотр» is not in the Mini App (127.0.0.1 only). The template's translations read only the element's own
-OpenAI key — a pre-existing gap vs CLAUDE.md §2, not fixed, tell Roma once. Template tsc noise (not mine): stale `.next/types`, `lib/own-site.test.mts`.
+**Pieces (all committed, tests green):** `scripts/old-node.mjs` (find/remove an old node; test:old-node 6/6) · `install.sh`/`install.ps1`
+(+ `--rehearsal`) and `launch.mjs --base` (clean-home proof 175 s; ps1 unproven) · `scripts/install-window.mjs` + `scripts/install-window/`
+(page.html in the look of root's «hello, agentic world»: #020834, rings, genie, iPhone with the Pult, blue #60A5FA; the bot card with
+t.me/BotFather?text=%2Fnewbot, name HelloAgenticWorldBot, username hello_agentic_world_<6>_bot + «Скопировать»; the confirm talk
+«Начать установку» in the bot; removing a node = two presses; test:install-window 8/8) · `scripts/install-agent.mjs` (pty claude
+--channels, lock install-agent.json, handover; test:install-agent 5/5) · the kit's idleTick respects that lock + 937 queue fix
+(test:wake-button 12/12, 13 copies) · wake reason `installed` + `lib/node/install-handover.cjs` (live only after a core build of a node) ·
+README «How to install» = the post, fractera-launch.md, CLAUDE.md head (sealed 84ecc53ca2e9: install.sh; «репетиция» → --rehearsal).
+
+**What just happened (18:48–18:52):** Roma ran Desktop with the workbench link; its agent cloned into `~/fractera`, read CLAUDE.md (then
+without the rehearsal word) and ran the REAL install.sh → the window offered to remove THIS Mac's live node. I warned him (4841: do not
+press «Удалить», close the tab). The auto-mode classifier refused my `kill 75813` of that window (pid 75813, ~/fractera) — it may still
+run with the OLD one-press page; never work around that refusal. Fixed in a1f3ebf8 (the word in CLAUDE.md + the second press).
+
+**Next action, exactly:** wait for Roma. If he reruns the rehearsal: a NEW empty folder (~/fractera holds the old clone) + the link
+`https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench репетиция`; read what Desktop's agent did. Then: his remarks → a real
+pass on a computer WITHOUT Fractera → the full prebuild → a Fractera release (Fractera main first, then the fork's main; pattern
+`logs/873-release.sh`; never `--no-verify`). This node's own core build only on his explicit yes.
+
+**Clues to keep:** Roma 4806 — one short question at a time, no stream of replies (memory no-message-storm); a question = a card, the
+last message. Measured: the CLI in a clean home is NOT signed in (Desktop sharing unmeasured). Telegram usernames: letters, digits, _
+only. The test bed: `/private/tmp/claude-501/s/062015533784/scratchpad/e1/` (clone + clean home with Node, CLI, Bun, plugin). Never run
+the install window in this core's folder (it refuses: launch.json started) and never press «Удалить» against `/Users/romanbolshiyanov/
+web4-node-starter-kit`. Step 937 summary: completed-steps/937-sleeping-bot-queue.md (rides the next core build).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
