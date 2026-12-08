@@ -144,6 +144,12 @@ strangers and has its own face and bot — §3 / shape-the-need boundary); on th
 and the installer would go dark). The first version needs no bot code: BotFather's Main Mini App points at the page, the link
 `t.me/MyProactiveAgent_bot?startapp` opens it. Card asks his yes.
 
+**D2 — decision (Roma 358ba155, 14:10), the installer is a NATIVE element:** «Все же я попрошу тебя сделать нативный элемент. Кастомные
+элемент у нас имеет сейчас интерфейс избыточной сети проекта и прочее предназначенные для бесконечного взаимодействия с проектом в то
+время как нативный у нас будет решать эту задачу ровно точно также как её решает обращение Узлов.» My «custom» withdrawn. The place —
+the fractera.ai server (not objected); its main agent creates it (`npm run create -- --native`), the text of the task from me, Roma
+forwards it (the creator reaches a server only through a person or a release). Card asks his yes on that.
+
 ## 4. Screens fixed
 
 _(none yet)_
