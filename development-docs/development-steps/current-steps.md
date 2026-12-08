@@ -28,9 +28,16 @@ check-local and serve:remove on it (serve:remove used to leave the gatekeeper an
 in its own PM2_HOME. **E0 screen waits: card 0708447e** (my proposal: «Удалить старый и поставить новый» / «Оставить старый» instead
 of the plan's «Обновить тот узел»; every phrase needs his «да»); it is built inside the window of E2. **E1 DONE 8642c163** (summary `completed-steps/934-E1.md`):
 install.sh/ps1 + launch.mjs --base, proven on a clean home in 175 s (ps1 unproven). The test bed stays:
-`/private/tmp/claude-501/s/062015533784/scratchpad/e1/` (clone `node/`, home `home/` with Node, CLI, Bun, plugin). Next: E2 the window —
-logic first (scripts/install-window.mjs: loopback, nonce + Origin, token → getMe → .env/.token.node 0600 → t.me link + QR → /start nonce
-→ access.json), started by install.sh right after Node so the person makes the bot while the base installs; its words wait for Roma. Queued: 935 Pult on Telegram Serverless, 936 the
+`/private/tmp/claude-501/s/062015533784/scratchpad/e1/` (clone `node/`, home `home/` with Node, CLI, Bun, plugin). **E2 engine DONE 9cd0cbc3**: `scripts/install-window.mjs` (loopback doors under a path
+secret + Origin: state/old/token/login; token → getMe → bot files 0600; reads the bot for a private `/start <mark>` → access.json,
+person.json; stops reading), `npm run test:install-window` 6/6 vs a fake Bot API, the kit's telegram.cjs reads its files back. install.sh
+opens it right after Node once `scripts/install-window/page.html` exists — **the page's words wait for Roma** (after card 0708447e: one
+card at a time). Measured: the CLI in a clean home is NOT signed in (`claude auth status` → loggedIn false) — the window's «Войти в Claude»
+is needed; sharing with Desktop — measure live. **Next: E3** `scripts/install-agent.mjs` — node-pty `claude --channels
+plugin:telegram@claude-plugins-official --permission-mode auto`, TELEGRAM_STATE_DIR = the node's bot; ~/.claude.json onboarding +
+trust of the project folder; the channel is up = a fresh live `bot.pid` + 2 s (kit's watchChannel); bracketed paste + Enters at
+400/2500/6000 ms (kit's pasteWhenReady); a lock `install-agent.json {pid}` that the kit's idleTick must respect (else the core's poller
+reads the bot during the install → two readers). Live proof needs Roma: a bot, a Claude sign-in in the test home, his «Старт». Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
