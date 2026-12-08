@@ -16,7 +16,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 933 — the laptop battery** (Roma 4654/4660, mock «выглядит идеально» 4665, «В работу» card 96b1f658). 933-1 the cover of
+**NOW: nothing open — Roma closed this stage 2026-12-08 13:13 (Telegram 4680), a new task comes after the reset.**
+**933 — DONE: the laptop battery** (Roma 4654/4660, mock «выглядит идеально» 4665, «В работу» card 96b1f658). 933-1 the cover of
 «Система» draws the node's own battery beside the dashboard icon (green ≥50, yellow 20–49, red <20, a bolt on the charger; none without a
 battery — a server, a desktop), read by lib/node/battery.cjs (pmset 13 ms / Linux sysfs) in the Pult's 30-s «live» call. 933-2 the core's
 health watcher reads it once a minute and pushes 20/10/5 % once per discharge through /api/node/notice (kind `battery` 🔋), the charger
