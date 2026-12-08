@@ -27,7 +27,13 @@ dqtfc took it: 2098e94, prebuild RC=0, no conflicts; taken recorded 6ecc56e (pus
 EYES `http://localhost:24692/ru/tg/keys` (logs/eyes/2026-12-08T00-07-52-249Z.png): OPENAI_API_KEY «работает ключ узла» + «Ввести», no console
 errors — the second plane (the element's own door → the core's my-keys with its real element key). Defects: the key's help is English
 (the `.env.example` comment) — a small follow-up; check:tree's stale `sort-tabs.client.tsx` in the template's start tree (pre-existing).
-NEXT: Roma's answer on card 3ac2db70 (the form opens from «Рома 2»'s Mini App) → summaries 927-1..6 + 927-main, plan deleted, letter.
+Roma 00:11 (Telegram 4511), verbatim: «Это просто ужас проблема дизайна которая не заслуживает никаких оправданий … На первой картинке ты можешь
+видеть как все скомкано и наехала друг на друга позор это даже не то слово. А на второй картинкеу меня не работает кнопка вернуться назад».
+My error: eyes only at 1440, never at a phone width. Reproduced at 390 (logs/eyes/2026-12-08T00-13-46-742Z.png). His 2nd screenshot PROVES
+927-6's road: the form opened from «Рома 2»'s Mini App, named the element, refused «осос» (bad-format). Fixes: custom workshop 56faf42
+(name wraps at underscores, state under it, only «Ввести» on the right, OPENAI_API_KEY's purpose in ru), dry v0.3.282 GREEN; core 9a8dac2c
+(the form answers Telegram's back_button_pressed). NEXT: ONE press — `bash logs/927-release-custom-0282-and-core-build.sh` (release +
+detached core build) → pin v0.3.282 → offer dqtfc → deploy → eyes at --width 390 --telegram (positive vs the 00:13 shot) → Roma's phone.
 **Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
 for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
 needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
