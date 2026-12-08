@@ -16,6 +16,10 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
+**NOW: 932** (Roma 4600, 09:54): the Pult — «Сбросить контекст» (soft/hard window), the update tile in «Ждёт вас», «Этот компьютер» with
+per-element archives. 932-1 mocks done from real markup (logs/932-mocks/, plan `new-steps/932-pult-reset-update-computer.md`), sent to
+Roma with an approval card; nothing is coded before his yes. Open question in the card: element stores in the archive now or later.
+
 **931 + 930 — LIVE on dqtfc (02:07 build, 437fddc took v0.3.284, `taken` recorded e4cfda1), screenshots sent to Roma 4595-4598**
 (logs/eyes/2026-12-08T02-08-56/09-02/09-08): /tg/build matches the approved mock. Root reborn 4095bd3 from v0.3.283, old root in
 data/backups/root-retired-20261208-014937; throughsongs.com 200 again after my port defect (installer gave 24686, the domain points to
