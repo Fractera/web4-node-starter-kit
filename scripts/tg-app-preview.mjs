@@ -21,7 +21,11 @@ const ru = lang === 'ru'
 const agent = (over = {}) => ({ mode: 'sleeping', model: 'opus', effort: 'high', ultracode: false, account: 'node', email: 'owner@example.com', bot: null, ...over })
 const now = new Date().toISOString()
 const percent = ctxArg === 'none' ? null : Math.max(0, Number(ctxArg) || 0)
+// 933: `--battery <percent>[c]|none` — the node's laptop battery beside «Система» (c — on the charger); the cover itself is always drawn
+const batArg = opt('battery', '75')
+const battery = batArg === 'none' ? null : { percent: Math.min(100, Number.parseInt(batArg, 10) || 0), charging: batArg.endsWith('c'), minutesLeft: null }
 const state = {
+  system: { machine: { platform: 'Darwin 21.6.0 (x64)', cpus: 8, cpuModel: 'Intel Core i7', aes: true, ramGb: 16, ramFreeGb: 5.3, diskTotalGb: 466, diskFreeGb: 182, uptimeHours: 31, node: 'v22', measuredAt: now }, rows: [], nodeMb: 4100, at: now, battery },
   context: percent === null ? null : { used: percent * 10_000, window: 1_000_000, percent, model: 'claude-opus-5-5', at: now },
   builds: { running: false, current: null, queue: [], done: [] },
   // 910-8 D: `--ask-claude` — fractera.ai's card 6056cbf7 of 2026-12-05: a sign-in card with BOTH check claude:<id> and an href to the

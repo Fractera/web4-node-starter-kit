@@ -324,5 +324,22 @@ await t('932: «Сбросить контекст» is an icon of the context ca
   assert.ok(ru.includes('Мягкий сброс') && ru.includes('Жёсткий сброс') && ru.includes('Выгрузить данные системы') && ru.includes('Ключи узла в файл не входят'), 'the approved words')
 })
 
+// 933 (Roma 4654/4660/4665): the node's own battery beside the dashboard icon, and the push at 20, 10 and 5 % — once per discharge
+await t('the battery: drawn only on the cover beside «Система», never for a computer without one; thresholds once per discharge', () => {
+  const bat = req(join(ROOT, 'lib', 'node', 'battery.cjs'))
+  for (const l of ['ru', 'en']) {
+    const h = page.html(l)
+    assert.ok(h.includes("if(icon){var bat=sysBat!==undefined?sysBat:y.battery,ac=el('div','acts2');if(bat)ac.appendChild(batt(bat));ac.appendChild(ib('dash'"), `${l}: beside the dashboard icon, only with a battery`)
+    assert.ok(h.includes("c=p<20?'#e5484d':p<50?'#f5a623':'#30a46c'") && h.includes('sysBat=d.battery||null'), `${l}: the colours and the 30-s reading`)
+  }
+  let told = []
+  const go = (percent, charging = false) => { const r = bat.step({ percent, charging }, told); told = r.told; return r.send }
+  assert.equal(go(55), null); assert.equal(go(19), 20); assert.equal(go(18), null, 'once'); assert.equal(go(9), 10); assert.equal(go(4), 5); assert.equal(go(3), null)
+  assert.equal(go(40, true), null); assert.deepEqual(told, [], 'the charger clears them')
+  assert.equal(go(8), 10, 'a jump from above 20 says the lowest crossed'); assert.equal(go(15), null, '20 counted as told')
+  assert.equal(bat.step(null, [20]).send, null, 'no battery — nothing')
+  assert.ok(bat.words('ru', 5, { percent: 4, minutesLeft: 12 }).includes('Осталось примерно 12 мин'))
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===TG_APP_FAILED=== ${passed} passed` : `===TG_APP_OK=== ${passed} passed`)

@@ -16,7 +16,13 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 932** (Roma 4600; mocks v3 approved 4622 «Отлично в роботу»). CODED, commit 4defad70, prebuild RC=0, tsc 0, tg-app tests 25/25,
+**NOW: 933 — the laptop battery** (Roma 4654/4660, mock «выглядит идеально» 4665, «В работу» card 96b1f658). 933-1 the cover of
+«Система» draws the node's own battery beside the dashboard icon (green ≥50, yellow 20–49, red <20, a bolt on the charger; none without a
+battery — a server, a desktop), read by lib/node/battery.cjs (pmset 13 ms / Linux sysfs) in the Pult's 30-s «live» call. 933-2 the core's
+health watcher reads it once a minute and pushes 20/10/5 % once per discharge through /api/node/notice (kind `battery` 🔋), the charger
+clears them; no battery twice → it stops asking. Proofs before the build: tg-app 26/26 (thresholds + markup), eyes at 390 of the real page
+(75, 34, 12c; none → no tg-app-battery), prebuild RC=0, tsc 0. After the build: the live page carries batt(), the watcher's log line.
+Then **932** (shipped):  (Roma 4600; mocks v3 approved 4622 «Отлично в роботу»). CODED, commit 4defad70, prebuild RC=0, tsc 0, tg-app tests 25/25,
 the real page seen at 390 (eyes 10-17-47 reset, 10-19-45 update tile, 10-22-55 «Система», 10-23-00 data window): reset-door.ts (soft = a
 `pult-reset` line → the agent writes its letter and runs clear --continue; hard = session clear), update-door.ts (bannerView over
 lib/deploy/update-state.ts — moved out of /api/node/update unchanged; hide = data/node/pult-snooze.json a day), system-door.ts + archive.ts

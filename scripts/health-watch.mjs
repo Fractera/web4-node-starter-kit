@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import paths from '../lib/web4-items/paths.cjs'
+import battery from '../lib/node/battery.cjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, '..')
@@ -225,4 +226,26 @@ nextCheckAfter = Date.now() + COOLDOWN_MS / 2
 setInterval(() => {
   tick().catch((error) => log(`ошибка внутри проверки: ${error.message}`))
 }, INTERVAL_MS)
+
+// 933 (Roma 4665: «уведомления если заряд ноутбука стал меньше 20%, 10% и 5% … Push … в Telegram для этого бота»): only the core's own
+// watcher, once a minute; a computer with no battery (a server, a desktop) answers null twice and is never asked again. The words go
+// through the core's notice door with the node key — the main bot's push, no model (lib/node/battery.cjs).
+if (!WATCH_SERVICE) {
+  let none = 0
+  const nodeKey = () => { try { return (readFileSync(path.join(root, '.env.local'), 'utf8').match(/^SETTINGS_SECRET=["']?([^"'\r\n]*)/m) || [])[1] || '' } catch { return '' } }
+  const send = async (text) => {
+    const t = target()
+    if (!t.known) return false
+    try {
+      const r = await fetch(t.url.replace(/\/api\/health$/, '/api/node/notice'), { method: 'POST', headers: { 'content-type': 'application/json', 'x-node-key': nodeKey() },
+        body: JSON.stringify({ from: 'build', kind: 'battery', text }), signal: AbortSignal.timeout(15_000) })
+      log(`батарея: уведомление ${r.ok ? 'отправлено' : `не принято (${r.status})`}: ${text}`)
+      return r.ok
+    } catch (e) { log(`батарея: уведомление не отправлено: ${e.message}`); return false }
+  }
+  const batteryTimer = setInterval(() => {
+    battery.tick(root, send).then((b) => { if (b) none = 0; else if (++none >= 2) { clearInterval(batteryTimer); log('батарея: у этого компьютера её нет — больше не спрашиваю') } })
+      .catch((error) => log(`батарея: ошибка: ${error.message}`))
+  }, 60_000)
+}
 }

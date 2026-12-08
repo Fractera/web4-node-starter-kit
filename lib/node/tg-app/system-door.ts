@@ -14,9 +14,12 @@ import { machineFacts, machineReport, type MachineFacts, type MemoryRow } from "
 import { elementDisplayName } from "@/lib/web4-items/element-name"
 import { elementDir } from "@/lib/web4-items/element-github"
 import { dirBytes, ticketFor } from "@/lib/node/tg-app/archive"
+import battery from "@/lib/node/battery.cjs"
 
 export type TgSysRow = { id: string; name: string; mb: number; own: boolean }
-export type TgSystem = { machine: MachineFacts; rows: TgSysRow[]; nodeMb: number; at: string }
+// 933 (Roma 4654/4660): the node's own laptop battery beside the dashboard icon; null — no battery (a server, a desktop), nothing drawn
+export type TgBattery = { percent: number; charging: boolean; minutesLeft: number | null } | null
+export type TgSystem = { machine: MachineFacts; rows: TgSysRow[]; nodeMb: number; at: string; battery: TgBattery }
 type Saved = { machine: MachineFacts; memory: MemoryRow[] | null; at: string }
 type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number }
 
@@ -48,7 +51,7 @@ function shape(s: Saved, lang: string): TgSystem {
   }
   if (services) rows.push({ id: "services", name: lang === "ru" ? "Службы узла" : "Node services", mb: services, own: false })
   rows.sort((a, b) => b.mb - a.mb)
-  return { machine: s.machine, rows, nodeMb: rows.reduce((a, r) => a + r.mb, 0), at: s.at }
+  return { machine: s.machine, rows, nodeMb: rows.reduce((a, r) => a + r.mb, 0), at: s.at, battery: battery.read() as TgBattery }
 }
 
 /** The Pult's state: the last measurement (taken once if the node has none yet). */
@@ -64,7 +67,7 @@ export async function systemAction(act: unknown, id: unknown, lang: string): Pro
   if (act === "check") return { ok: true, system: shape(await measure(), lang) }
   // 932-4 (Roma 4632: «состояние оперативной памяти лучше в реальном времени … один раз в 30 секунд … второй индикатор диск»): the light
   // reading — RAM and disk only (os + statfs, milliseconds); the Pult asks it every 30 s while it is on the screen, never in the background
-  if (act === "live") return { ok: true, machine: await machineFacts() }
+  if (act === "live") return { ok: true, machine: await machineFacts(), battery: battery.read() as TgBattery }
   // «Выгрузить данные»: a one-time link the phone's browser downloads (app/api/node/tg-app/archive)
   if (act === "link") {
     if (id !== "system" && (typeof id !== "string" || !ID.test(id) || !ownIds().has(id))) return { ok: false, reason: "not-own-element", status: 400 }

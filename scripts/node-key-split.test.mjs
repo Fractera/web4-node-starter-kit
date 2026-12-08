@@ -308,6 +308,7 @@ const READERS = {
   'lib/deploy/quiet-build.cjs': 'the core\'s own signal door',
   'scripts/element-boundary-hook.mjs': 'the core\'s permission door (the element\'s own key first)',
   'scripts/load-rule.mjs': 'the core\'s notice door',
+  'scripts/health-watch.mjs': 'the core\'s notice door (933: the laptop battery at 20, 10, 5 %)',
   'scripts/main-agent-cli.mjs': 'the core\'s doors',
   'scripts/node-commands.mjs': 'the core\'s doors',
 }
