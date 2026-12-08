@@ -1,0 +1,108 @@
+// TESTS OF THE INSTALL WINDOW'S DOORS (node step 934-E2). `npm run test:install-window`.
+// A fake Bot API on loopback (FRACTERA_TG_API) and a bot folder of its own (FRACTERA_TG_DIR); pm2 of its own (PM2_HOME): nothing of this
+// node is touched. Two planes: the doors' answers, and the files read back by the agent kit's own telegram.cjs (the reader that comes
+// next). Negative controls: a foreign Origin, a path without the secret, a token Telegram refuses, a wrong mark, a group chat, the token
+// looked for in every answer.
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'install-window-')))
+const TG = join(tmp, 'data', 'services', 'build', 'channel', 'telegram')
+const TOKEN = '7012345678:AAH0123456789abcdefghijklmnopqrstuv'
+const BAD = '7012345678:AAHzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+let passed = 0
+const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
+
+// the fake Bot API: getMe knows TOKEN only; getUpdates hands out the queued updates once
+const calls = []
+let queue = []
+const api = createServer((req, res) => {
+  let b = ''
+  req.on('data', (c) => { b += c }).on('end', () => {
+    const [, bot, method] = /^\/bot([^/]+)\/(\w+)$/.exec(req.url) ?? []
+    const body = JSON.parse(b || '{}')
+    calls.push({ method, body })
+    let out = { ok: false, error_code: 401, description: 'Unauthorized' }
+    if (bot === TOKEN && method === 'getMe') out = { ok: true, result: { id: 1, is_bot: true, first_name: 'Мой узел', username: 'my_node_bot' } }
+    if (bot === TOKEN && method === 'getUpdates') { out = { ok: true, result: queue.filter((u) => u.update_id >= (body.offset ?? 0)) }; queue = [] }
+    res.writeHead(bot === TOKEN ? 200 : 401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(out))
+  })
+})
+await new Promise((r) => api.listen(0, '127.0.0.1', r))
+process.env.FRACTERA_TG_API = `http://127.0.0.1:${api.address().port}`
+process.env.FRACTERA_TG_DIR = TG
+process.env.PM2_HOME = join(tmp, 'pm2')
+process.env.FRACTERA_WINDOW_STATE = join(tmp, 'install-window.json')
+const win = await import('./install-window.mjs')
+const { server, url } = await win.serve({ open: false })
+const origin = new URL(url).origin
+const post = (door, body, o = origin) => fetch(`${url}${door}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: o }, body: JSON.stringify(body) })
+const leak = async (r) => { const text = await r.text(); assert.ok(!text.includes(TOKEN.split(':')[1]), 'the token is in an answer'); return JSON.parse(text) }
+
+try {
+  await t('934-E2 negative: a foreign Origin and a path without the secret are refused', async () => {
+    assert.equal((await post('token', { text: TOKEN }, 'http://evil.example')).status, 403)
+    assert.equal((await fetch(`${origin}/token`, { method: 'POST', headers: { Origin: origin } })).status, 404)
+    assert.equal(existsSync(join(TG, '.token.node')), false)
+  })
+
+  await t('934-E2 negative: a token Telegram refuses is not kept', async () => {
+    const r = await post('token', { text: BAD })
+    assert.equal(r.status, 400)
+    assert.equal((await leak(r)).error, 'token-rejected')
+    assert.equal(existsSync(join(TG, '.token.node')), false)
+  })
+
+  await t('934-E2: BotFather\'s whole message → the token checked by getMe → the bot\'s files, secrets 0600, the token in no answer', async () => {
+    const msg = `Done! Congratulations on your new bot. You will find it at t.me/my_node_bot. Use this token to access the HTTP API:${TOKEN}Keep your token secure`
+    const r = await post('token', { text: msg })
+    assert.equal(r.status, 200)
+    const a = await leak(r)
+    assert.equal(a.username, 'my_node_bot'); assert.equal(a.tail, TOKEN.slice(-4))
+    for (const f of ['.env', '.token.node', 'access.json', 'activation.json']) assert.equal(statSync(join(TG, f)).mode & 0o777, 0o600, f)
+    assert.match(readFileSync(join(TG, '.token.node'), 'utf8'), new RegExp(`^TELEGRAM_BOT_TOKEN=${TOKEN}$`, 'm'))
+  })
+
+  await t('934-E2: the page\'s state carries the bot\'s link with the one-time mark, never the token', async () => {
+    const st = await leak(await fetch(`${url}state`))
+    const mark = JSON.parse(readFileSync(join(TG, 'activation.json'), 'utf8')).nonce
+    assert.equal(st.link, `https://t.me/my_node_bot?start=${mark}`)
+    assert.equal(st.admitted, false)
+  })
+
+  await t('934-E2: only a private /start with the mark admits — a wrong mark and a group are not; language kept; the update confirmed', async () => {
+    const mark = JSON.parse(readFileSync(join(TG, 'activation.json'), 'utf8')).nonce
+    queue = [
+      { update_id: 10, message: { chat: { id: 5, type: 'private' }, from: { id: 5, language_code: 'en' }, text: '/start wrong' } },
+      { update_id: 11, message: { chat: { id: -9, type: 'group' }, from: { id: 6, language_code: 'en' }, text: `/start ${mark}` } },
+      { update_id: 12, message: { chat: { id: 777, type: 'private' }, from: { id: 777, language_code: 'ru' }, text: `/start ${mark}` } },
+    ]
+    for (let i = 0; i < 50 && !existsSync(join(TG, 'person.json')); i++) await new Promise((r) => setTimeout(r, 100))
+    assert.deepEqual(JSON.parse(readFileSync(join(TG, 'access.json'), 'utf8')).allowFrom, ['777'])
+    assert.equal(JSON.parse(readFileSync(join(TG, 'person.json'), 'utf8')).lang, 'ru')
+    assert.equal(existsSync(join(TG, 'activation.json')), false, 'the mark is used up')
+    await new Promise((r) => setTimeout(r, 200))
+    assert.ok(calls.some((c) => c.method === 'getUpdates' && c.body.offset === 13), 'the /start is confirmed for the next reader')
+  })
+
+  await t('934-E2: the agent kit — the next reader — sees the same bot and the same admitted person', async () => {
+    const cwd = process.cwd()
+    process.chdir(tmp) // the kit reads the node's root from the working folder at load
+    const kit = createRequire(import.meta.url)(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'telegram.cjs'))
+    process.chdir(cwd)
+    assert.equal(kit.storedToken('build'), TOKEN)
+    assert.equal(kit.connected('build'), true)
+    assert.equal(kit.personLang('build'), 'ru')
+  })
+} finally {
+  server.close(); api.close()
+  rmSync(tmp, { recursive: true, force: true })
+}
+console.log(process.exitCode ? `===INSTALL_WINDOW_FAILED=== ${passed} passed` : `===INSTALL_WINDOW_OK=== ${passed} passed`)
+process.exit()

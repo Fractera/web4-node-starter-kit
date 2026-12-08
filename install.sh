@@ -55,6 +55,10 @@ gbin="$(npm prefix -g 2>/dev/null)/bin"
 [ -d "$gbin" ] && PATH="$gbin:$PATH"
 PATH="$HOME/.local/bin:$PATH"; export PATH
 
+# 934-E2: the window «Твой бот» opens now, before the packages — the person makes the bot with BotFather while the base installs.
+# One window per folder: a second start only brings the browser back to it. Until its page exists (its words wait for Roma) — none.
+if [ -f scripts/install-window/page.html ]; then node scripts/spawn-free.mjs scripts/install-window.mjs >> "$LOG" 2>&1; fi
+
 # 2. An old node on this computer — before anything is installed (934-E0). The choice is the person's, in the install window.
 echo '2/3 старый узел на этом компьютере'
 old=$(node scripts/old-node.mjs --json 2>>"$LOG" | node -e 'let s="";process.stdin.on("data",(d)=>{s+=d}).on("end",()=>{try{const n=JSON.parse(s).nodes[0];if(n)process.stdout.write(n.folder)}catch{}})')

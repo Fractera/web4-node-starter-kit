@@ -79,6 +79,7 @@
     "test:screen-trust": "node scripts/screen-trust.test.mjs",
     "test:wake-button": "node scripts/wake-button.test.mjs",
     "test:old-node": "node scripts/old-node.test.mjs",
+    "test:install-window": "node scripts/install-window.test.mjs",
     "test:admitted-channel": "node scripts/admitted-channel.test.mjs",
     "test:journal-since": "node scripts/journal-since.test.mjs",
     "test:turn-keep": "node scripts/turn-keep.test.mjs",
