@@ -49,5 +49,8 @@ job already does) instead of the node's key only. Template (custom, a release): 
 - [x] a Fractera-writing token as the NODE's key is refused before writing; the same token as an element's own key is kept — test:github-key-form
 - [x] the receipt names the login, the write right and the end date, never the token — test:github-key-form
 - [x] an element's `env GITHUB_TOKEN` request becomes the GitHub form — test:github-key-form
-- [ ] live after the core build: the element Mini App's row opens the form; a bad key refused there; the screen at 390 px to Roma
+- [x] live after the core build (26e98a5f): custom v0.3.285 + native v0.1.103 released by Roma's press (card 79097045), pinned; dqtfc took
+  v0.3.285 (98780a3, prebuild RC=0, taken fb21d3f), deployed; its /tg/github at 390 px shows the row («пока работает общий ключ узла»,
+  the button blue) — sent to Roma 4888
+- [ ] the form from his phone: the row opens it, a bad key is refused (his try)
 - [ ] the Telegram form at 390 px — a screenshot looked at, then shown to Roma before the release
