@@ -126,6 +126,10 @@ Open card 30c74f13: where the installer runs (Telegram Serverless vs a Fractera 
 **Roma 4720 (13:56):** «Я выбираю та же как этой первой» → the installer bot: name «My Proactive Agent — запусти своего», username
 MyProactiveAgentBot (taken → MyProactiveAgent_bot); he is in BotFather now; I wait for «t.me/…», never the token.
 
+**The installer bot exists (checked 14:00 by t.me):** https://t.me/MyProactiveAgent_bot (the first username was taken); its display
+name came out «MyProactiveAgentBot», not «My Proactive Agent — запусти своего» — /setname later. Token stays with Roma.
+Next small step asked (card): BotFather → the bot → Serverless — what it shows (on/off, any price or limits), a screenshot.
+
 ## 4. Screens fixed
 
 _(none yet)_
