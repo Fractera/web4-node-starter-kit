@@ -35,7 +35,7 @@ for, the hint (classic, `repo` + `workflow`), each refusal in plain words.
 
 **938-5 — the row on the element's GitHub screen** (Roma 4872, 20:31, his photo of the custom Mini App's /tg/github «Не подключён ·
 Подключить GitHub»: «То есть где-то в этой области появится [ввод ключа] своего репозитория так?»; my say-back 4873, card 2f1845fe
-waits for his «да»): 1) over «Подключить GitHub» a row «Ключ GitHub» — set or not, its GitHub account, its end date; 2) none or expired —
+approved 20:42 on card 7684a62f after three 390-px mocks: «Это то что нужно»): 1) over «Подключить GitHub» a row «Ключ GitHub» — set or not, its GitHub account, its end date; 2) none or expired —
 «Ввести» opens the secure form inside Telegram (a quiet request, like the element's «Ключи», 927/929), GitHub checks it; 3) it is the
 ELEMENT's own key — for its repository only (an app of its own must never set the architect's node key; the owner verdict never reads
 an element key); 4) with a key «Подключить GitHub» creates the private repository as now. Core: `/api/node/my-build` gets the key's
@@ -45,9 +45,9 @@ job already does) instead of the node's key only. Template (custom, a release): 
 
 ## 3. Test checklist (marked when run)
 
-- [ ] a refused token (401) is not written, the form says why (negative)
-- [ ] a Fractera-writing token as the NODE's key is refused before writing; the same token as an element's own key is kept (negative + positive)
-- [ ] a good token is kept (0600) where the binding reads it; the receipt names the login, the write right and the end date
-- [ ] an element's `env GITHUB_TOKEN` request becomes the GitHub form
-- [ ] the token appears in no answer, no log line, no request file
+- [x] a refused token (401) is not written, the form says why (negative) — test:github-key-form
+- [x] a Fractera-writing token as the NODE's key is refused before writing; the same token as an element's own key is kept — test:github-key-form
+- [x] the receipt names the login, the write right and the end date, never the token — test:github-key-form
+- [x] an element's `env GITHUB_TOKEN` request becomes the GitHub form — test:github-key-form
+- [ ] live after the core build: the element Mini App's row opens the form; a bad key refused there; the screen at 390 px to Roma
 - [ ] the Telegram form at 390 px — a screenshot looked at, then shown to Roma before the release

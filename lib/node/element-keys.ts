@@ -37,8 +37,8 @@ export function elementKeys(id: string): ElementKey[] {
 }
 
 const WORDS = {
-  ru: { text: "Введите ключ {name} для «{who}»", openai: "Введите ключ OpenAI для «{who}» — его собственные запросы к OpenAI" },
-  en: { text: "Type the key {name} for «{who}»", openai: "Type the OpenAI key of «{who}» — its own calls to OpenAI" },
+  ru: { text: "Введите ключ {name} для «{who}»", openai: "Введите ключ OpenAI для «{who}» — его собственные запросы к OpenAI", github: "Введите свой ключ GitHub для «{who}» — только для его репозитория" },
+  en: { text: "Type the key {name} for «{who}»", openai: "Type the OpenAI key of «{who}» — its own calls to OpenAI", github: "Type the own GitHub key of «{who}» — for its repository only" },
 }
 
 type Out = { status: number; body: Record<string, unknown> }
@@ -64,5 +64,23 @@ export function keyEntry(element: string, name: string, lang: "ru" | "en", who: 
   const { token, entry } = webapp.issue() as { token: string; entry: unknown }
   if (!asks.setEntry(ROOT, ask.id, entry)) return no("gone", 410)
   console.log(`[node/my-keys] ${element} «Ввести» ${name} → card ${ask.id}${mine ? " (reused)" : ""}`)
+  return { status: 200, body: { ok: true, id: ask.id, url: `${base}/api/node/secret-entry?t=${token}&lang=${lang}` } }
+}
+
+/** 938-5 (Roma 4872, mocks approved on card 7684a62f: «Это то что нужно»): «Свой ключ элемента» of the Mini App's GitHub screen — the
+ *  element's OWN GitHub key, never the node's: a quiet request of the kind github naming this element and a fresh one-time address of
+ *  the core's form; GitHub checks the key there before it is written (lib/node/github-key-verdict.cjs, saveElementToken). */
+export function githubKeyEntry(element: string, lang: "ru" | "en", who: string): Out {
+  const base = (asksTg as { httpsBase: (root: string) => string | null }).httpsBase(ROOT)
+  if (!base) return no("no-https", 409)
+  const mine = (asks.open(ROOT) as Ask[]).find((a) => a.by === element && a.secret?.kind === "github" && a.secret.element === element)
+  let ask = mine ?? null
+  if (!ask) {
+    const secret = secrets.describe({ kind: "github", element }, element)
+    ask = asks.add(ROOT, { text: WORDS[lang].github.replace("{who}", who), by: element, quiet: true, secret }) as Ask
+  }
+  const { token, entry } = webapp.issue() as { token: string; entry: unknown }
+  if (!asks.setEntry(ROOT, ask.id, entry)) return no("gone", 410)
+  console.log(`[node/my-build] ${element} «Ввести» its own GitHub key → card ${ask.id}${mine ? " (reused)" : ""}`)
   return { status: 200, body: { ok: true, id: ask.id, url: `${base}/api/node/secret-entry?t=${token}&lang=${lang}` } }
 }
