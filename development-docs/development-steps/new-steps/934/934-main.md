@@ -211,6 +211,17 @@ one bot from the start to the end; the install agent leaves, the main agent wake
 build's `tg-menu.refresh` (the bot exists before the build — to be proven live). Roma 4784 (16:56): «Ну что строй план привожу тебя
 максимальный режим» → `934-engine-plan.md` (104792da). **Roma's answer in card 60c20c1f (17:01): «Запускай в работу.»**
 
+### 2026-12-08 17:58 Canary — the public path as the channel post says it (Roma 4815, «чтобы ты был в курсе»)
+
+Steps of the post (his text, shortened only by me here): Claude for the computer (claude.com/download) and the subscription → a GitHub
+account → fork by https://github.com/Fractera/web4-node-starter-kit/fork → copy the https link from the green «Code» button → paste THE
+LINK ALONE into Claude for the computer → «через несколько секунд (максимум 3 минуты) … появится специальное окошко для ввода» →
+create the bot, paste the token or the whole message → open the new bot by the link → «нажмите кнопку Старт и подтвердите начало
+установки» → «через несколько минут … полностью установленный сервер и … собственное Telegram Mini App». Consequences for v2 (said to him,
+4816): the fork's README/fractera-launch.md tell the Desktop agent to clone and run `sh install.sh` from a bare link; the install starts
+on the confirm button in the bot (v1's «Активировать»); no Claude sign-in in the post — the window's «Войти в Claude» only if the CLI does
+not see Desktop's sign-in (measure on his pass).
+
 ## 4. Screens fixed
 
 _(none yet)_
