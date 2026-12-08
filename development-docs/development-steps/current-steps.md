@@ -16,13 +16,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 931 + 930 — ONE run card 065d8a0b** (`bash logs/931-930-release-then-root.sh`; card ea717270 dropped — one card, one task): 931 is
-BUILT in the custom workshop, commit ad212fc, prebuild RC=0, tsc clean (only the old .next/types noise): /tg/build = head + one card of four
-TgRows (Квиз → /tg/quiz, its own screen now with «Перейти в чат»; Реверс-инжиниринг → /tg/study; GitHub; Развёртывание — island
-`deploy-row.client.tsx` reads the build door: «на сайте с … · ничего не ждёт»), tabs.client.tsx deleted, `parentOf` sends quiz/study/github/
-deploy back to /tg/build, quiz sub-screens back to /tg/quiz, skill §3d rewritten, tree-manifest + PARTS regenerated. His press runs: release
-v0.3.284 → root reborn from the pin (930). After it: offer dqtfc v0.3.284 (`npm run template -- …`), deploy dqtfc, eyes at 390 of
-/tg/build, /tg/quiz, /tg/study (+ Telegram «Назад»), root's first commit + eyes of https://throughsongs.com, THEN show Roma.
+**NOW: 931 + 930 — pressed 01:47, ran.** v0.3.284 on GitHub (ad212fc) and PINNED e3477311 (the release does NOT pin — pin is its own
+command). Root reborn 4095bd3 «born from fractera-custom-item-starter v0.3.283» (the pin was still 283 at its birth), old root in
+data/backups/root-retired-20261208-014937. ✗ My defect: the installer gave root port 24686 (24683 still held by the old process at that
+moment) while the domain's ingress points to 24683 → throughsongs.com 502 for ~10 min; fixed 02:01 — registry port back to 24683 (working
+registry only; HEAD already had it), `services:install --only root` → 24683, throughsongs 200. Lesson: a run card never hard-codes a port,
+and a rebirth keeps the old port. Roma 4590: «полночи ждал … на Рома 2 ничего не изменилось» — I said «собрано» before it reached dqtfc;
+apologised (4591). dqtfc OFFERED v0.3.284 02:04, its agent merging → then `template -- taken custom dqtfc v0.3.284`, deploy
+(POST /api/node/deploy {ids:["dqtfc"]}), eyes 390 of /tg/build, /tg/quiz, /tg/study, send Roma the screenshots.
 **Then:** completed-steps summaries for 927, 928, 929 (+930, 931), their plans deleted in the same commits (`new-steps/927/`, `928-…`, `929-…`).
 **Roma's words tonight (verbatim):** 4511 «Это просто ужас проблема дизайна … скомкано и наехала друг на друга … не работает кнопка вернуться
 назад»; 4516 «проверь все вкладки назад на всех вкладках»; 4517 «вкладка GitHub есть вкладка развёртывания они не работают … используй
