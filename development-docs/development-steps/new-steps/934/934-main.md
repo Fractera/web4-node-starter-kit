@@ -92,6 +92,9 @@ channel's admin (no history through the Bot API). The person's private chats: no
 **My say-back (4695), waits for his «так»:** a «Telegram agent» (дозорный) from the project's first day: the person tells it from the
 phone which of their channels and chats it reads and where it writes, and it acts only with their yes.
 
+**Q6 (Roma 4698, 13:43)** — the sentinel as a preinstalled native, who reaches it, questions and answers, «какой он имеет отношение к
+текущей задачи» → routed to its own step **936** (`new-steps/936-the-telegram-agent-reads-and-writes-channels.md`), his words there.
+
 ## 4. Screens fixed
 
 _(none yet)_
