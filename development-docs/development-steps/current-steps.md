@@ -37,13 +37,21 @@ the back button across a whole-page navigation; pages with no listener. Core 7d7
 Claude sign-in page, a native's first page hides it; test:tg-back 9/9 in prebuild, negative control); custom workshop c4d49b1
 (`app/[lang]/_components/tg-back-anywhere.client.tsx` in the language layout: inside Telegram and outside /tg — back or the Mini App's home;
 restores /tg bridge receivers). Custom prebuild GREEN at c4d49b1.
-**929** (Roma 4517, 4539; mocks APPROVED 00:46 card b9a43714: «Наконец-то ты сделал красиво как я ожидал. Строй именно так»): core 726d4f8f
-(`lib/web4-items/element-build-state.ts` + door `/api/node/my-build`; probed on dqtfc: on site 30a7124, 0 waiting, 5 previous, GitHub not
-connected, canConnect) — NOT built. Custom workshop 5ebd859 (/tg/github, /tg/deploy, tg/api/build, `_libs/build-door.ts`, Build rows link
-them, telegram-mini-app skill: 390 px screenshot before deploy, TgRow rows) — prebuild GREEN. «Предпросмотр» of the mock NOT built: the
-staged preview lives on 127.0.0.1:<port>, a phone cannot open it — said to Roma, a separate step if he wants it over the domain. Core
-prebuild GREEN. NEXT: card for `bash logs/929-release-custom-0283-and-core-build.sh` → pin v0.3.283 → offer dqtfc → deploy → eyes 390 of
-/tg/keys, /tg/github, /tg/deploy vs the mocks → Roma. Root card 0896b53a still waits (better pressed AFTER the pin: root is born from it).
+**929** (Roma 4517, 4539; mocks APPROVED 00:46 card b9a43714: «Наконец-то ты сделал красиво как я ожидал. Строй именно так»). Roma
+00:58 (4550): «прежде чем я соглашусь на сборку попрошу тебя перепроверить все в режиме максимальных усилий». RE-CHECK DONE ~01:20, found
+and fixed: (1) «Ввести» left an orange card in the panel and woke the element's agent on save → QUIET requests (`asks.cards`, every list,
+no wake, «Назад» drops it via `window.tgBeforeBack` + secret-entry `cancel`); (2) after «Сохранить» the form closed the whole Mini App → goes
+back; (3) «ключ узла» was untrue (the template's translations read only the element's own key) → the state is the element's file; (4) the
+native «Ключи» had a button and descriptions → chevron rows (mock logs/eyes/2026-12-08T01-04-20-185Z.png); (5) cache-restored pages kept a
+stale state → pageshow re-read; (6) «на сайте с» showed the COMMIT time → the build's (stamp); (7) uncommitted edits were invisible → counted;
+(8) a press could be pressed twice into «already running» → 20 s watch; (9) GitHub connect never refreshed → polls; (10) refusals were codes
+→ words; (11) the Pult said «Ключ OpenAI узла» for an element's key, the panel showed an id → names; (12) the back island would take the
+bridge's «Назад» on a one-language site → MINI_APP regex 10/10; (13) Build rows still said «скажите в чате». Commits: core 726d4f8f,
+b01fc540, 528d442f; custom 5ebd859, 6a2c726, 36aa582. Proofs: tests tg-back 10/10, person-asks 39/39 (negative controls); the REAL key form
+rendered from its route for a quiet request (script parses, back + drop hook, names «Рома 2») and dropped; elementBuildState on dqtfc
+(deployedAt 00:35:49 = the build). Prebuilds core + custom GREEN. NEXT: Roma's press on card 129abeef (`logs/929-release-custom-0283-and-
+core-build.sh`, unchanged → valid) → pin v0.3.283 → offer dqtfc → deploy → eyes 390 of /tg/keys, /tg/github, /tg/deploy → Roma. Then a NEW
+root card (the old 0896b53a dropped: the script now also moves root's GitHub link aside — none exists today).
 **927 redesign** (Roma 4537: «вместо компактной … карточки … кнопку ввести … стрелочку вправо … нельзя мне сначала показать скриншот»):
 custom workshop 7e2ff27 — one TgRow per key (tile, name, short state, chevron; the row opens the form); mock shown 4538; NOT released.
 **930** (Roma 4533): run card 0896b53a waits (`bash logs/930-root-reborn-from-custom.sh`: old root → data/backups, root born from v0.3.282).
