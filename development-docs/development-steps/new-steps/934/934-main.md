@@ -98,6 +98,15 @@ phone which of their channels and chats it reads and where it writes, and it act
 **Roma 4702 (13:46), the focus:** «Тогда просто зафиксируй задачу Telegram дозорный … будем решать её в другой раз. Напомни? Какая наша
 основные задачи мы не должны терять её фокус» → 936 deferred; the main task restated to him (4703): the node raised from the phone.
 
+**Q7 (Roma 4705, 13:48):** «предположим пользователь попал в наш телеграмм канал: hello agentic World. Предположим там есть закреплённый
+пост: условно говоря запустить агент World собственный. Человек проваливается в пост читает короткое описание нажимает кнопку. Мой
+вопрос что это за кнопка? На чей ресурс она ведёт? На чьем сервере этот ресурс работает?»
+**Fact (Bot API, InlineKeyboardButton.web_app, read 13:50):** a web_app button is «Available only in private chats between a user and the
+bot» — in a channel the button is a URL button to `t.me/<installer bot>?startapp=channel`, which opens the installer's Main Mini App over
+the channel; a button under a post exists only when a bot publishes the post (the installer bot as the channel's admin).
+**My answer (4706):** the resource — the installer's Mini App of Fractera's installer bot; the server — Telegram's (Serverless,
+`app<id>.tgcloud.ai`), recommended; otherwise a Fractera server. Not his decision yet.
+
 ## 4. Screens fixed
 
 _(none yet)_
