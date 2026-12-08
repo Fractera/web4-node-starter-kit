@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server"
 import asks from "@/lib/node/person-asks.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import webapp from "@/lib/node/telegram-webapp.cjs"
+import back from "@/lib/node/tg-app/back.cjs"
 import { closeAsk, saveSecret, type Ask } from "@/lib/node/person-secret-save"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 
@@ -94,10 +95,7 @@ try{var th=JSON.parse(h.get('tgWebAppThemeParams')||'{}');var r=document.documen
 post('web_app_ready');post('web_app_expand');
 // 927 (Roma, Telegram 4511: «не работает кнопка вернуться назад … пришлось перегружать приложение»): Telegram's «Назад» over this form —
 // back to the Mini App screen that opened it (its «Ключи», a card), or the form closes when it was opened straight from the bot's button
-var canBack=history.length>1;post('web_app_setup_back_button',{is_visible:true});
-function onTg(t){if(t==='back_button_pressed'){post('web_app_setup_back_button',{is_visible:false});if(canBack)history.back();else post('web_app_close')}}
-window.Telegram=window.Telegram||{};window.Telegram.WebView=window.Telegram.WebView||{};window.Telegram.WebView.receiveEvent=onTg;window.TelegramGameProxy={receiveEvent:onTg};window.TelegramGameProxy_receiveEvent=onTg;
-window.addEventListener('message',function(ev){try{var m=typeof ev.data==='string'?JSON.parse(ev.data):null;if(m&&m.eventType)onTg(m.eventType,m.eventData)}catch(x){}});
+${back.SCRIPT}
 var k=document.getElementById('k');if(!k)return;var s=document.getElementById('save'),e=document.getElementById('err'),o=document.getElementById('ok'),eye=document.getElementById('eye');
 if(C.admin){var m=document.getElementById('m'),sk=document.getElementById('skip');
   var ready=function(){s.disabled=!m.value.trim();e.textContent=''};m.addEventListener('input',ready);k.addEventListener('input',ready);
