@@ -10,7 +10,7 @@
 import "server-only"
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
-import { machineReport, type MachineFacts, type MemoryRow } from "@/lib/web4-items/machine"
+import { machineFacts, machineReport, type MachineFacts, type MemoryRow } from "@/lib/web4-items/machine"
 import { elementDisplayName } from "@/lib/web4-items/element-name"
 import { elementDir } from "@/lib/web4-items/element-github"
 import { dirBytes, ticketFor } from "@/lib/node/tg-app/archive"
@@ -59,9 +59,12 @@ export async function pultSystem(lang: string): Promise<TgSystem | null> {
   } catch { return null }
 }
 
-/** `do: "check"` — «Проверить ресурсы»; `do: "info"` + `id` — the element's data card; `do: "link"` + `id` or "system" — a download link. */
+/** `do: "check"` — «Проверить ресурсы»; `do: "live"` — RAM and disk now; `do: "info"` + `id` — the element's data card; `do: "link"` + `id` or "system" — a download link. */
 export async function systemAction(act: unknown, id: unknown, lang: string): Promise<Out> {
   if (act === "check") return { ok: true, system: shape(await measure(), lang) }
+  // 932-4 (Roma 4632: «состояние оперативной памяти лучше в реальном времени … один раз в 30 секунд … второй индикатор диск»): the light
+  // reading — RAM and disk only (os + statfs, milliseconds); the Pult asks it every 30 s while it is on the screen, never in the background
+  if (act === "live") return { ok: true, machine: await machineFacts() }
   // «Выгрузить данные»: a one-time link the phone's browser downloads (app/api/node/tg-app/archive)
   if (act === "link") {
     if (id !== "system" && (typeof id !== "string" || !ID.test(id) || !ownIds().has(id))) return { ok: false, reason: "not-own-element", status: 400 }
