@@ -26,6 +26,9 @@ const isWindows = process.platform === 'win32'
 const npm = isWindows ? 'npm.cmd' : 'npm'
 const STAMP = path.join(root, 'logs', 'launch.json')
 const TOTAL = 6
+// 934-E1: `--base` — the silent base of the Desktop path (`install.sh`): this computer, the packages and the agents' Telegram, then stop.
+// The memory question waits for the full launch, which the install agent leads in Telegram (a question in Desktop's window is forbidden).
+const BASE = process.argv.includes('--base')
 // 645-4: дочерние процессы (`services-install`, `serve start`) печатают свои `===PROGRESS===` только под этой меткой.
 process.env[PROGRESS_ENV] = '1'
 
@@ -106,9 +109,12 @@ async function nodeAnswers() {
   } catch { return false }
 }
 
-console.log('Ставлю и запускаю узел Fractera. Вопросов не будет; первая установка идёт 10–25 минут.')
-console.log('Installing and starting the Fractera node. No questions; the first install takes 10–25 minutes.')
-console.log('Если команда оборвалась по таймауту — запустите `npm run launch` снова: она продолжит с места обрыва.')
+if (BASE) console.log('Основа узла Fractera: проверка компьютера, пакеты, Telegram агентов. 2–5 минут, без вопросов.')
+else {
+  console.log('Ставлю и запускаю узел Fractera. Вопросов не будет; первая установка идёт 10–25 минут.')
+  console.log('Installing and starting the Fractera node. No questions; the first install takes 10–25 minutes.')
+  console.log('Если команда оборвалась по таймауту — запустите `npm run launch` снова: она продолжит с места обрыва.')
+}
 
 step(1, 'это компьютер человека и на нём нет другого узла', 'local computer, no other node')
 progress('local')
@@ -116,7 +122,7 @@ if (!node('check-local.mjs')) fail('check-local')
 // 663-7 (владелец 2026-11-06: «4 ГБ … лучше даже не начинать установку … шесть или 8 ГБ нужно предупредить … закрыть браузер … Если это
 // сделать невозможно то лучше прервать установку … 16 ГБ … меньше 3 ГБ … порекомендовать … ограничить»): память компьютера до всего
 // остального. Ответ человека «готово» (`--memory-ok`) запоминается в отметке запуска — повтор после обрыва не спрашивает снова.
-{
+if (!BASE) {
   const ok = process.argv.includes('--memory-ok') || readStamp().memoryOk === true
   if (process.argv.includes('--memory-ok')) writeStamp({ memoryOk: true })
   const mem = spawnSync(process.execPath, [path.join(here, 'check-memory.mjs'), ...(ok ? ['--memory-ok'] : [])], { cwd: root, stdio: 'inherit', windowsHide: true })
@@ -132,6 +138,13 @@ if (readStamp().deps === lock && existsSync(path.join(root, 'node_modules'))) {
 } else {
   if (!npmRun('install')) fail('npm install')
   writeStamp({ deps: lock, depsAt: new Date().toISOString() })
+}
+if (BASE) {
+  // 825-8: Bun, the Telegram plugin and its dependencies — the install agent of E3 starts WITH its channel or not at all.
+  if (!node('telegram-ready.mjs')) fail('telegram-ready')
+  writeStamp({ base: lock, baseAt: new Date().toISOString() })
+  console.log('===BASE_DONE===')
+  process.exit(0)
 }
 
 step(3, 'это ваш форк оригинала Fractera', 'your fork of the Fractera original')
