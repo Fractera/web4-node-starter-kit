@@ -33,11 +33,15 @@ secret + Origin: state/old/token/login; token → getMe → bot files 0600; read
 person.json; stops reading), `npm run test:install-window` 6/6 vs a fake Bot API, the kit's telegram.cjs reads its files back. install.sh
 opens it right after Node once `scripts/install-window/page.html` exists — **the page's words wait for Roma** (after card 0708447e: one
 card at a time). Measured: the CLI in a clean home is NOT signed in (`claude auth status` → loggedIn false) — the window's «Войти в Claude»
-is needed; sharing with Desktop — measure live. **Next: E3** `scripts/install-agent.mjs` — node-pty `claude --channels
-plugin:telegram@claude-plugins-official --permission-mode auto`, TELEGRAM_STATE_DIR = the node's bot; ~/.claude.json onboarding +
-trust of the project folder; the channel is up = a fresh live `bot.pid` + 2 s (kit's watchChannel); bracketed paste + Enters at
-400/2500/6000 ms (kit's pasteWhenReady); a lock `install-agent.json {pid}` that the kit's idleTick must respect (else the core's poller
-reads the bot during the install → two readers). Live proof needs Roma: a bot, a Claude sign-in in the test home, his «Старт». Queued: 935 Pult on Telegram Serverless, 936 the
+is needed; sharing with Desktop — measure live. **E3 DONE 7654802d**: `scripts/install-agent.mjs` (pty claude --channels …
+--permission-mode auto; ~/.claude.json onboarding/theme/trust of the project only; paste after a fresh bot.pid + 2 s; lock
+`install-agent.json {pid}`; ends when launch.json `started` + quiet; then `handover()`), the window starts it when base + admitted +
+signed in; the kit's idleTick keeps off a bot with a live install-agent lock (13 copies). Tests: install-agent 3/3, wake-button 12/12,
+install-window 6/6. **Next: E4 handover** — a wake reason `installed` in `app/api/agents/wake/route.ts` (service build only, only with a
+fresh `logs/install-handover.json` written by the runner, consumed once) → wake(build, {text: welcome, confirmed}); the runner calls it
+via a main-agent-cli command with SETTINGS_SECRET; welcome = node works · temporary address (logs/tunnel.json) · localhost:<port> this
+computer only · «Пульт» from the phone · the Spain line when the zone is Spanish (the window sets zone.json from the computer's TZ at
+admission, person-zone.set source 'computer'); `applyMenu` of lib/agent-kit/commands.cjs for the admitted chat. Live proof needs Roma. Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
