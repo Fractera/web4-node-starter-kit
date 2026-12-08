@@ -3,7 +3,7 @@
 // question kept its buttons (once the session runs, its plugin reads the bot and drops them), then said «включён» although the person's
 // message never reached the agent. `npm run test:wake-button`.
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -78,6 +78,63 @@ await t('829 negative: a failed start puts the buttons back (the person can pres
   await press('dd44', 'fx:high')
   const back = calls.filter((c) => c.method === 'editMessageText').at(-1)
   assert.ok(back?.body.reply_markup?.inline_keyboard?.length > 0, 'the question has its buttons again')
+})
+
+// 935 (✗ 2026-12-08: the main agent woke with 28 of the owner's messages queued since 2026-11-16 — the queue was cleared only by the
+// question's buttons, a bare «включить» started the agent and left it to grow). The bare word carries what waits and clears the queue.
+put(`data/services/${EL}/channel/telegram/.token.node`, 'TELEGRAM_BOT_TOKEN=123456:abcdefghijklmnopqrstuvwxyzABCDEFGH\n')
+globalThis.__web4ClaudeAccount = { ownOnly: () => true, ownSignedIn: () => true }
+globalThis.__web4NodeCommands = { bareOf: (text) => (/^включить$/i.test(String(text).trim()) ? 'on' : null) }
+/** One read of the bot that returns this one message of the admitted person. */
+const tick = async (text) => {
+  let first = true
+  const real = globalThis.fetch
+  globalThis.fetch = async (url, init) => {
+    const method = String(url).split('/').pop()
+    if (method === 'getUpdates') {
+      const r = first ? [{ update_id: 5, message: { message_id: 42, date: 1765208460, chat: { id: 111, type: 'private' }, from: { id: 111, first_name: 'Roma' }, text } }] : []
+      first = false
+      return { json: async () => ({ ok: true, result: r }) }
+    }
+    return real(url, init)
+  }
+  try { await telegram.idleTick(EL) } finally { globalThis.fetch = real }
+}
+const pendingNow = () => { try { return JSON.parse(readFileSync(join(tmp, `data/services/${EL}/wake/pending.json`), 'utf8')) } catch { return null } }
+
+await t('935: a bare «включить» carries the waiting message into the start and clears the queue', async () => {
+  calls.length = 0
+  pending('ee55')
+  let got = null
+  telegram.setStarter(async (_s, opts) => { got = opts; return { ok: true, channelReady: async () => ({ up: true, seconds: 3, pasted: true }) } })
+  await tick('включить')
+  assert.match(String(got?.text ?? ''), /Привет как дела/)
+  assert.equal(pendingNow(), null, 'the queue is gone')
+})
+
+await t('935 negative: «включить» with nothing waiting starts with no task', async () => {
+  calls.length = 0
+  rmSync(join(tmp, `data/services/${EL}/wake/pending.json`), { force: true })
+  let got = null
+  telegram.setStarter(async (_s, opts) => { got = opts; return { ok: true, channelReady: async () => ({ up: true, seconds: 3 }) } })
+  await tick('включить')
+  assert.equal(got?.text, undefined)
+})
+
+await t('935 negative: the start failed — the queue stays for the next press', async () => {
+  calls.length = 0
+  pending('ff66')
+  telegram.setStarter(async () => ({ ok: false, reason: 'busy' }))
+  await tick('включить')
+  assert.equal(pendingNow()?.id, 'ff66')
+})
+
+await t('935: a message that waits carries its own time, so it is never taken for a new one', async () => {
+  calls.length = 0
+  rmSync(join(tmp, `data/services/${EL}/wake/pending.json`), { force: true })
+  telegram.setStarter(async () => ({ ok: true }))
+  await tick('как дела')
+  assert.match(String(pendingNow()?.items?.[0]?.text ?? ''), /\(написано 2025-12-08 15:41 UTC\), пока ты был выключен/)
 })
 
 process.chdir(ROOT)

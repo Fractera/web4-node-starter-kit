@@ -721,10 +721,19 @@ async function idleTick(service) {
       // 597-4: «включить» — само согласие человека: агент стартует без поручения (ноль токенов), вопроса с кнопками нет.
       // 620: «/opus», «/sonnet», «/haiku» спящему агенту — то же согласие, сразу на этой модели (как кнопки 611).
       if (d.do === 'start') {
-        let out = starterFn() ? await starterFn()(service, d.model ? { model: d.model } : {}) : { ok: false, reason: 'no-starter' }
+        // 935 (✗ 2026-12-08, the main agent woke with 28 of the owner's messages from 2026-11-16 on as if new): the queue was cleared only by
+        // the question's buttons, so a bare «включить» left it to grow for weeks. The bare word is the same consent: what waits rides along.
+        const waiting = readJson(pendingFile(service), null)
+        const carried = (waiting?.items ?? []).map((it) => it.text).filter(Boolean).join('\n\n')
+        const urls = (waiting?.items ?? []).map((it) => it.declineUrl).filter(Boolean)
+        let out = starterFn() ? await starterFn()(service, { ...(d.model ? { model: d.model } : {}), ...(carried ? { text: carried, taskUrls: urls } : {}) }) : { ok: false, reason: 'no-starter' }
         // 614-1: «включён — пишите ему» — только когда встал канал; не встал — сессия уже закрыта, человеку «Извините…».
         const ch = out.ok && typeof out.channelReady === 'function' ? await out.channelReady() : null
         if (ch && !ch.up) out = { ok: false, reason: ch.reason === 'channel' ? 'channel' : 'session-ended', waited: ch.waited }
+        if (out.ok && waiting) {
+          rmSync(pendingFile(service), { force: true })
+          for (const x of waiting.asked ?? []) { await tg(token, 'editMessageReplyMarkup', { chat_id: x.chat, message_id: x.messageId, reply_markup: { inline_keyboard: [] } }); vanish(token, x.chat, x.messageId) }
+        }
         const said = out.ok ? `${(t.onNow ?? ASK.en.onNow)(a)}${modeLine(out, t)}` : out.reason === 'memory' ? t.memory(a, out.freeMb, out.perSessionMb, out.top) : out.reason === 'channel' ? (t.channelFailed ?? ASK.en.channelFailed)(a, out.waited) : failedWords(t, a, out.reason, service, null, { button: true })
         // 639: «включён — пишите ему» исчезает; беда (память, канал) остаётся — она ждёт действия человека.
         if (out.ok) await sendVanishing(token, { chat_id: msg.chat.id, text: said, disable_web_page_preview: true })
@@ -733,7 +742,7 @@ async function idleTick(service) {
       }
       const who = [msg.from.first_name, msg.from.last_name].filter(Boolean).join(' ') || msg.from.username || sender
       const said = d.text || `(${d.thing?.label ?? 'сообщение'})`
-      await askToStart(service, { text: humanPrompt(service, msg.chat.id, who, said, d.thing), from: who, about: said, kind: 'human' })
+      await askToStart(service, { text: humanPrompt(service, msg.chat.id, who, said, d.thing, msg.date), from: who, about: said, kind: 'human' })
       continue
     }
     if (answered.has(msg.chat.id)) continue
@@ -1050,9 +1059,11 @@ function knowYourself(service) {
  * 597-4: вещь сообщения (фото, документ, голос…) едет номером файла — агент скачает её инструментом канала. ✗ До 597-4 спящий бот на фото
  * отвечал справкой о состоянии, и вещь терялась: «фото, потом «запомни, это моя мама»» будило агента без фото.
  */
-function humanPrompt(service, chatId, who, said, thing = null) {
+// 935: the message's own time (Telegram's `date`, UTC) — a message that waited in the queue is never taken for a new one.
+function humanPrompt(service, chatId, who, said, thing = null, date = null) {
   const att = thing ? ` [вложение: ${thing.label}, file_id ${thing.file_id} — скачай его инструментом download_attachment канала и прочитай]` : ''
-  return `${knowYourself(service)}Сообщение из Telegram от ${who} (chat_id ${chatId}), пока ты был выключен: ${said}${att} — ответь ему в Telegram инструментом reply канала (chat_id ${chatId}).${trustNote(service)}`
+  const when = Number(date) > 0 ? ` (написано ${new Date(Number(date) * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC)` : ''
+  return `${knowYourself(service)}Сообщение из Telegram от ${who} (chat_id ${chatId})${when}, пока ты был выключен: ${said}${att} — ответь ему в Telegram инструментом reply канала (chat_id ${chatId}).${trustNote(service)}`
 }
 
 // 597-4: the node's commands (`lib/agent-kit/commands.cjs`) — put on `globalThis` by the bridge's mount (`lib/agent-kit/mount.cjs`).
