@@ -136,7 +136,7 @@ export function welcomeTask({ chatId, lang, tunnel, port, zone }) {
     `- you are the main agent of their node, it works;`,
     tunnel ? `- its temporary public address ${tunnel} — opens from the phone too; it changes, so an own domain is worth connecting soon;` : `- it has no public address yet;`,
     `- the panel http://localhost:${port} opens only on this computer; from the phone everything goes through this bot and its «Пульт» button;`,
-    SPAIN.has(zone ?? '') ? `- one honest line: on LaLiga match days Spanish operators block Cloudflare addresses, so the Pult and the site may not open during a match; the bot and your talk always work; after the match it comes back (hayahora.futbol shows it);` : null,
+    SPAIN.has(zone ?? '') ? `- one honest line: on LaLiga match days Spanish operators cut off Cloudflare addresses, so the Pult and the site may not open during a match; the bot and your talk always work; after the match it comes back (hayahora.futbol shows it);` : null,
     `- ask what they want to build or solve first.`,
     `Then follow your instruction (CLAUDE.md): npm run person first; the conversation goes on, no done after the answer.`,
   ].filter(Boolean).join('\n')
