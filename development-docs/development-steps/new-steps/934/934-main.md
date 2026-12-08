@@ -164,6 +164,12 @@ BotFather card. Roma 4738 read it as «похоронить нашу идею» 
 «a2Roma2a · ответ на №N». №1 sent (4748): the installer's step and what it waits for, open quiz questions, when version 1 is live
 (at 15:09 dkhq0 still served the template's stub «A native element of your node», no telegram-web-app.js).
 
+**a2Roma2a answer to №1 (15:18 UTC, forwarded by Roma 4749):** the installer's agent first could not start (no Claude account, «no-account»);
+Roma signed in 15:13; step 1 closed (its commit 11eb3e9), step 2 = the page, its plan accepted by fractera.ai's main agent 15:17; no
+questions («ТЗ 934 хватает»), open only Q-01 (the install screens → my next TZs). Page address https://dkhq0.fractera.ai/ru. The «no
+fetch(» proof runs on the page's own code + the eyes network log (Next's runtime bundle has fetch( — a grep there is a false alarm),
+accepted by me. Expected within an hour: address, commit, screenshots, then the BotFather card to Roma. Nothing to forward back.
+
 ## 4. Screens fixed
 
 _(none yet)_
