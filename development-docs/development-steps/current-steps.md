@@ -16,14 +16,13 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 931** — APPROVED (card 6aef9b65, «Да», 01:37): «Строительство» = the head + ONE card of four TgRows with a chevron (Квиз, Реверс-
-инжиниринг, GitHub, Развёртывание), no «Перейти в чат» there, no eyebrow; the plan with every file — `new-steps/931-build-screen-four-rows.md`.
-Build it in the custom workshop, prebuild, mock-check at 390 (the real code only after a release: release v0.3.284 + offer dqtfc + deploy +
-eyes, THEN show Roma). The release needs Roma's press: a run card `logs/931-release-custom-0284.sh` (copy logs/929-release-custom-0283-and-core-build.sh,
-v0.3.284, and NO core build line if the core did not change).
-**WAITING: 930** run card ea717270 (`bash logs/930-root-reborn-from-custom.sh`: old root → data/backups/root-retired-<time>, `born` removed,
-`services:install --only root` bears it from the pin v0.3.283). After his press: root's first commit «born from fractera-custom-item-starter
-v0.3.283», eyes of https://throughsongs.com; then summary 930. Ideally root is born from v0.3.284 if 931 ships first — either is fine.
+**NOW: 931 + 930 — ONE run card 065d8a0b** (`bash logs/931-930-release-then-root.sh`; card ea717270 dropped — one card, one task): 931 is
+BUILT in the custom workshop, commit ad212fc, prebuild RC=0, tsc clean (only the old .next/types noise): /tg/build = head + one card of four
+TgRows (Квиз → /tg/quiz, its own screen now with «Перейти в чат»; Реверс-инжиниринг → /tg/study; GitHub; Развёртывание — island
+`deploy-row.client.tsx` reads the build door: «на сайте с … · ничего не ждёт»), tabs.client.tsx deleted, `parentOf` sends quiz/study/github/
+deploy back to /tg/build, quiz sub-screens back to /tg/quiz, skill §3d rewritten, tree-manifest + PARTS regenerated. His press runs: release
+v0.3.284 → root reborn from the pin (930). After it: offer dqtfc v0.3.284 (`npm run template -- …`), deploy dqtfc, eyes at 390 of
+/tg/build, /tg/quiz, /tg/study (+ Telegram «Назад»), root's first commit + eyes of https://throughsongs.com, THEN show Roma.
 **Then:** completed-steps summaries for 927, 928, 929 (+930, 931), their plans deleted in the same commits (`new-steps/927/`, `928-…`, `929-…`).
 **Roma's words tonight (verbatim):** 4511 «Это просто ужас проблема дизайна … скомкано и наехала друг на друга … не работает кнопка вернуться
 назад»; 4516 «проверь все вкладки назад на всех вкладках»; 4517 «вкладка GitHub есть вкладка развёртывания они не работают … используй
