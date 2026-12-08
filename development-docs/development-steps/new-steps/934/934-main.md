@@ -136,6 +136,14 @@ docs (serverless.md, checked 14:07) say nothing of access, a waitlist or its tim
 Сколько ждать вообще непонятно». My answer (4726): press the button; the wait is unknown; the installer does not stop — its static page
 lives on our side for now and moves to Serverless when access comes.
 
+**Roma 4b9bad0f (14:08):** «я уже нажал я увидел всплывающее окно мне сказали что меня добавили в лист ожидания. Я не собираюсь ничего
+ждать может быть в будущем переделаем. Сейчас поднимаю новый нативный элемент который будет у нас возвращать эту самую страницу
+статическую которая будет эту задачу решать я верно мыслю?» (on the waitlist by his word; not checkable by me).
+**My answer (4728):** almost — two corrections: a CUSTOM element, not native (natives serve the node's own elements; this one serves
+strangers and has its own face and bot — §3 / shape-the-need boundary); on the fractera.ai server, not this laptop (the laptop sleeps
+and the installer would go dark). The first version needs no bot code: BotFather's Main Mini App points at the page, the link
+`t.me/MyProactiveAgent_bot?startapp` opens it. Card asks his yes.
+
 ## 4. Screens fixed
 
 _(none yet)_
