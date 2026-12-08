@@ -40,10 +40,14 @@ signed in; the kit's idleTick keeps off a bot with a live install-agent lock (13
 install-window 6/6. **E4 code DONE 6a72b1ad**: `lib/node/install-handover.cjs` (one-time mark), wake
 reason `installed` (node key, build only, fresh mark consumed once), the runner's `handover()` (mark, applyMenu, the welcome task with
 tunnel/localhost/Pult/Spain line by zone, retried), the window sets zone.json from the computer at admission; install-agent 5/5. The
-door is live only after a core build. **Open:** (1) the window's WORDS (E0 + E2 screens) — one combined card to Roma; then
-`scripts/install-window/page.html` + eyes at 390 + mock to Roma; (2) E5 words (fractera-launch.md Desktop path first, README, CLAUDE.md
-head — sealed, owner's node; the post — humanizer); (3) the LIVE run — a second whole node on this Mac may starve the live one (RAM):
-ask Roma for a clean machine (another Mac / a VPS can't run Desktop) before trying; (4) Fractera release after green prebuild. Queued: 935 Pult on Telegram Serverless, 936 the
+door is live only after a core build. **v1 = a REHEARSAL (Roma 4812: «фейковой но максимально приближены к
+реальности маршрут без данных»), 2f6b25d1, pushed to the fork's `workbench`:** `install.sh --rehearsal` opens only the window
+(page.html in the look of the template's «hello, agentic world»: night #020834, rings, his genie, Nunito; Roma, card 9ee67c95: «не должен
+быть совершенно мёртвым … рисуй красиво»), stages by the clock, the earlier Fractera never found, a real bot, after «Старт» the bot says
+what the install will do + «Активировать» (ends the rehearsal). Sent to Roma (4814): Claude Desktop → Code → Local → empty folder → Auto →
+«Выполни в этой папке: git clone -b workbench https://github.com/aifa-agi/web4-node-starter-kit . && sh install.sh --rehearsal».
+**Waiting for his pass.** Rule now (memory no-message-storm, Roma 4806): one short question at a time, no stream of replies.
+Then: his remarks → v2 (the real path: base + install agent), E5 words, the live run on a clean machine, the release. Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
