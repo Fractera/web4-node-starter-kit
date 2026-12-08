@@ -80,7 +80,7 @@ await t('829 negative: a failed start puts the buttons back (the person can pres
   assert.ok(back?.body.reply_markup?.inline_keyboard?.length > 0, 'the question has its buttons again')
 })
 
-// 935 (✗ 2026-12-08: the main agent woke with 28 of the owner's messages queued since 2026-11-16 — the queue was cleared only by the
+// 937 (✗ 2026-12-08: the main agent woke with 28 of the owner's messages queued since 2026-11-16 — the queue was cleared only by the
 // question's buttons, a bare «включить» started the agent and left it to grow). The bare word carries what waits and clears the queue.
 put(`data/services/${EL}/channel/telegram/.token.node`, 'TELEGRAM_BOT_TOKEN=123456:abcdefghijklmnopqrstuvwxyzABCDEFGH\n')
 globalThis.__web4ClaudeAccount = { ownOnly: () => true, ownSignedIn: () => true }
@@ -102,7 +102,7 @@ const tick = async (text) => {
 }
 const pendingNow = () => { try { return JSON.parse(readFileSync(join(tmp, `data/services/${EL}/wake/pending.json`), 'utf8')) } catch { return null } }
 
-await t('935: a bare «включить» carries the waiting message into the start and clears the queue', async () => {
+await t('937: a bare «включить» carries the waiting message into the start and clears the queue', async () => {
   calls.length = 0
   pending('ee55')
   let got = null
@@ -112,7 +112,7 @@ await t('935: a bare «включить» carries the waiting message into the s
   assert.equal(pendingNow(), null, 'the queue is gone')
 })
 
-await t('935 negative: «включить» with nothing waiting starts with no task', async () => {
+await t('937 negative: «включить» with nothing waiting starts with no task', async () => {
   calls.length = 0
   rmSync(join(tmp, `data/services/${EL}/wake/pending.json`), { force: true })
   let got = null
@@ -121,7 +121,7 @@ await t('935 negative: «включить» with nothing waiting starts with no 
   assert.equal(got?.text, undefined)
 })
 
-await t('935 negative: the start failed — the queue stays for the next press', async () => {
+await t('937 negative: the start failed — the queue stays for the next press', async () => {
   calls.length = 0
   pending('ff66')
   telegram.setStarter(async () => ({ ok: false, reason: 'busy' }))
@@ -129,7 +129,7 @@ await t('935 negative: the start failed — the queue stays for the next press',
   assert.equal(pendingNow()?.id, 'ff66')
 })
 
-await t('935: a message that waits carries its own time, so it is never taken for a new one', async () => {
+await t('937: a message that waits carries its own time, so it is never taken for a new one', async () => {
   calls.length = 0
   rmSync(join(tmp, `data/services/${EL}/wake/pending.json`), { force: true })
   telegram.setStarter(async () => ({ ok: true }))
@@ -137,7 +137,7 @@ await t('935: a message that waits carries its own time, so it is never taken fo
   assert.match(String(pendingNow()?.items?.[0]?.text ?? ''), /\(написано 2025-12-08 15:41 UTC\), пока ты был выключен/)
 })
 
-await t('935: a session started by another road (terminal, build return) takes the queue — its texts, the file gone, the buttons off', async () => {
+await t('937: a session started by another road (terminal, build return) takes the queue — its texts, the file gone, the buttons off', async () => {
   calls.length = 0
   pending('gg77')
   const q = telegram.takeQueue(EL)
@@ -147,7 +147,7 @@ await t('935: a session started by another road (terminal, build return) takes t
   assert.ok(calls.some((c) => c.method === 'editMessageReplyMarkup' && c.body.message_id === 77), 'the question lost its buttons')
 })
 
-await t('935 negative: nothing waits — takeQueue gives nothing and touches no message', async () => {
+await t('937 negative: nothing waits — takeQueue gives nothing and touches no message', async () => {
   calls.length = 0
   const q = telegram.takeQueue(EL)
   assert.equal(q.text, '')

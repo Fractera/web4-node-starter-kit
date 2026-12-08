@@ -405,7 +405,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
     const task = takeFirstTask()
     if (task) firstPrompt = firstTaskPrompt(task, viaChannel)
   }
-  // 935 (✗ 2026-12-08: 28 of the owner's messages queued since 2026-11-16 woke the main agent as new): whatever road starts the element's
+  // 937 (✗ 2026-12-08: 28 of the owner's messages queued since 2026-11-16 woke the main agent as new): whatever road starts the element's
   // session with its bot — the terminal, a core build's return, a wake — the person's messages waiting in the sleeping bot's queue ride
   // in its first prompt and the queue is cleared; the bot's own start (`fromQueue`) carries them itself.
   if (viaChannel && !fromQueue && mode !== 'work') {

@@ -16,12 +16,16 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 934 handed over (Roma 4758, 15:38: «ты должен ему передать все что знаешь и идти отдыхать»).** Screens and their logic belong
-to the native «Установщик» on fractera.ai (https://dkhq0.fractera.ai/ru, Mini App of @MyProactiveAgent_bot) — Roma with its agent
-directly (D3, 4757). Everything I knew went as a2Roma2a №3 (`new-steps/934/934-handover-to-installer.md`). MINE and waiting for Roma's
-word: the ENGINE in the core — `npm run launch` from one command unattended, the person's own bot raised first, progress through it —
-and the command format for the page (the one seam). Relay protocol a2Roma2a: letters «a2Roma2a · №N», answers «ответ на №N», Roma
-forwards. Queued: 935 Pult on Telegram Serverless, 936 the Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
+**NOW: 934-E — the install engine, E0 in work.** The path changed with fractera.ai's letter v3 (Roma 4776,
+`for-mac-install-through-desktop-2026-12-08.md`): Claude Desktop once (the fork's link), then the WHOLE install in the person's own bot;
+the Mini App «Установщик» (dkhq0) is not on this path. Plan `new-steps/934/934-engine-plan.md` (104792da): E0 an old node first ·
+E1 silent base install.sh/ps1 · E2 the window «Твой бот» · E3 the install agent in Telegram · E4 the bot passes to the main agent
+(the one core build) · E5 words. **Roma's yes, card 60c20c1f, 17:01 Canary: «Запускай в работу.»** (the plan + a test macOS user for
+the clean-Mac proof; creating it needs his admin password — his act, in a window, when E1's proof comes). Done on the way: 2bcc6f8b
+(the refusal no longer says «pm2 delete all»), 3950b830 (the Spain line, zone-gated). Queued: 935 Pult on Telegram Serverless, 936 the
+Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
+**937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
+rides the next core build; owed a live proof after it.
 **933 — DONE: the laptop battery** (Roma 4654/4660, mock «выглядит идеально» 4665, «В работу» card 96b1f658). 933-1 the cover of
 «Система» draws the node's own battery beside the dashboard icon (green ≥50, yellow 20–49, red <20, a bolt on the charger; none without a
 battery — a server, a desktop), read by lib/node/battery.cjs (pmset 13 ms / Linux sysfs) in the Pult's 30-s «live» call. 933-2 the core's

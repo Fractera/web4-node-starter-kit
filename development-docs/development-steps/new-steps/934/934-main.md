@@ -201,6 +201,16 @@ Africa/Ceuta — `lib/node/person-zone.cjs`): on LaLiga match days Spanish opera
 not open during a match; the bot and the conversation always work; after the match it comes back. Source to link: hayahora.futbol.
 The Pult itself, when it cannot load, is a blank Telegram screen we do not control — so the line goes into the message, not the app.
 
+### 2026-12-08 16:47–17:01 Canary — the path changes (fractera.ai's letter v3) and the engine plan is approved
+
+Roma 4775 (16:47): «Только на первом этапе добавляется предварительно опция проверить возможно уже установлено старая версия Fractera и
+тогда нужно её сначала удалить? Лежу окно покажет ссылку на вход в localhost: 24 680 скорее всего и на этом процесс закончится верно?»
++ the letter v3 (4776): Desktop once, then the whole install in the person's own bot; the Mini App «Установщик» is not on this path.
+Roma 4780: «Этот бот который мы щас создаем только для установки потом он будет удалён или потом станет основным?» → my answer (4781):
+one bot from the start to the end; the install agent leaves, the main agent wakes in the same chat; the «Пульт» button appears by the
+build's `tg-menu.refresh` (the bot exists before the build — to be proven live). Roma 4784 (16:56): «Ну что строй план привожу тебя
+максимальный режим» → `934-engine-plan.md` (104792da). **Roma's answer in card 60c20c1f (17:01): «Запускай в работу.»**
+
 ## 4. Screens fixed
 
 _(none yet)_

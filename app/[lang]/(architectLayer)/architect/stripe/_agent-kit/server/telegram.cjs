@@ -721,7 +721,7 @@ async function idleTick(service) {
       // 597-4: «включить» — само согласие человека: агент стартует без поручения (ноль токенов), вопроса с кнопками нет.
       // 620: «/opus», «/sonnet», «/haiku» спящему агенту — то же согласие, сразу на этой модели (как кнопки 611).
       if (d.do === 'start') {
-        // 935 (✗ 2026-12-08, the main agent woke with 28 of the owner's messages from 2026-11-16 on as if new): the queue was cleared only by
+        // 937 (✗ 2026-12-08, the main agent woke with 28 of the owner's messages from 2026-11-16 on as if new): the queue was cleared only by
         // the question's buttons, so a bare «включить» left it to grow for weeks. The bare word is the same consent: what waits rides along.
         const waiting = readJson(pendingFile(service), null)
         const carried = (waiting?.items ?? []).map((it) => it.text).filter(Boolean).join('\n\n')
@@ -1059,7 +1059,7 @@ function knowYourself(service) {
  * 597-4: вещь сообщения (фото, документ, голос…) едет номером файла — агент скачает её инструментом канала. ✗ До 597-4 спящий бот на фото
  * отвечал справкой о состоянии, и вещь терялась: «фото, потом «запомни, это моя мама»» будило агента без фото.
  */
-// 935: the message's own time (Telegram's `date`, UTC) — a message that waited in the queue is never taken for a new one.
+// 937: the message's own time (Telegram's `date`, UTC) — a message that waited in the queue is never taken for a new one.
 function humanPrompt(service, chatId, who, said, thing = null, date = null) {
   const att = thing ? ` [вложение: ${thing.label}, file_id ${thing.file_id} — скачай его инструментом download_attachment канала и прочитай]` : ''
   const when = Number(date) > 0 ? ` (написано ${new Date(Number(date) * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC)` : ''
@@ -1318,7 +1318,7 @@ ${t.moved ?? ASK.en.moved}`, disable_web_page_preview: true })
 }
 
 /**
- * 935: a session of this element started by another road (the terminal, a core build's return, a wake) takes the sleeping bot's queue:
+ * 937: a session of this element started by another road (the terminal, a core build's return, a wake) takes the sleeping bot's queue:
  * its texts for the first prompt, the file gone, the question's buttons off and the question vanishing. Nothing waits — `{ text: '' }`.
  */
 function takeQueue(service) {
