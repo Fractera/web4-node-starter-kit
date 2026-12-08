@@ -37,11 +37,13 @@ the back button across a whole-page navigation; pages with no listener. Core 7d7
 Claude sign-in page, a native's first page hides it; test:tg-back 9/9 in prebuild, negative control); custom workshop c4d49b1
 (`app/[lang]/_components/tg-back-anywhere.client.tsx` in the language layout: inside Telegram and outside /tg — back or the Mini App's home;
 restores /tg bridge receivers). Custom prebuild GREEN at c4d49b1.
-**929** (Roma 4517, 4539: «активируй снова … навык … проектируй мне те два сервиса … GitHub и развёртывание жду скриншоты»): mocks built
-from the real markup of dqtfc's «Строительство» (scratchpad mkmock.py → logs/eyes/2026-12-08T00-44-40/44/48), sent 4542-4545; approval card
-b9a43714 waits. The core's logic to mirror: element-deploy.client.tsx (`/api/node/deploy`, `/api/architect/items/<id>/preview`),
-element-rollback.client.tsx (`/api/architect/items/<id>/rollback`), element-github.client.tsx (connect, «Отправить», `/api/node/github-backup`),
-element-pull.client.tsx («Забрать»).
+**929** (Roma 4517, 4539; mocks APPROVED 00:46 card b9a43714: «Наконец-то ты сделал красиво как я ожидал. Строй именно так»): core 726d4f8f
+(`lib/web4-items/element-build-state.ts` + door `/api/node/my-build`; probed on dqtfc: on site 30a7124, 0 waiting, 5 previous, GitHub not
+connected, canConnect) — NOT built. Custom workshop 5ebd859 (/tg/github, /tg/deploy, tg/api/build, `_libs/build-door.ts`, Build rows link
+them, telegram-mini-app skill: 390 px screenshot before deploy, TgRow rows) — prebuild GREEN. «Предпросмотр» of the mock NOT built: the
+staged preview lives on 127.0.0.1:<port>, a phone cannot open it — said to Roma, a separate step if he wants it over the domain. Core
+prebuild GREEN. NEXT: card for `bash logs/929-release-custom-0283-and-core-build.sh` → pin v0.3.283 → offer dqtfc → deploy → eyes 390 of
+/tg/keys, /tg/github, /tg/deploy vs the mocks → Roma. Root card 0896b53a still waits (better pressed AFTER the pin: root is born from it).
 **927 redesign** (Roma 4537: «вместо компактной … карточки … кнопку ввести … стрелочку вправо … нельзя мне сначала показать скриншот»):
 custom workshop 7e2ff27 — one TgRow per key (tile, name, short state, chevron; the row opens the form); mock shown 4538; NOT released.
 **930** (Roma 4533): run card 0896b53a waits (`bash logs/930-root-reborn-from-custom.sh`: old root → data/backups, root born from v0.3.282).
