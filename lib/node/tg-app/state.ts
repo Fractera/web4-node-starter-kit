@@ -39,7 +39,7 @@ const ROOT = process.cwd()
 type Lang = "en" | "ru"
 type Entry = { id: string; kind?: string; required?: boolean; born?: boolean }
 type Pulse = { event?: string; at?: string; last?: string; error?: string }
-export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string; for?: string; forName?: string } | null; action: string | null
+export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string; for?: string; forName?: string; element?: string; elementName?: string } | null; action: string | null
   // 893-5: what the card's window needs — its page, its check, «Выполнить» with the script's text, the claim and the asker's «again»
   bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null; answer: boolean; reply: string | null; files: { name: string; type: string; size: number }[] }
 /** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
@@ -389,7 +389,7 @@ export async function tgState(lang: Lang): Promise<TgState> {
     .map((a) => ({
       id: a.id, text: a.text, why: a.why ?? null, hint: a.hint ?? null, copy: a.copy ?? null, by: a.by ?? "build", at: a.at,
       byName: a.by && a.by !== "build" ? elementName(a.by, lang) : null,
-      secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.host ? { host: a.secret.host } : {}), ...(a.secret.label ? { label: a.secret.label } : {}), ...(a.secret.for ? { for: a.secret.for, forName: elementName(a.secret.for, lang) } : {}) } : null,
+      secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.host ? { host: a.secret.host } : {}), ...(a.secret.label ? { label: a.secret.label } : {}), ...(a.secret.for ? { for: a.secret.for, forName: elementName(a.secret.for, lang) } : {}), ...(a.secret.kind === "openai" && a.secret.element ? { element: a.secret.element, elementName: elementName(a.secret.element, lang) } : {}) } : null,
       // 781-5: the request's button does the act (the autostart)
       action: a.action === "autostart" ? "autostart" : null,
       // 893-10: a bot card's window is the element's bot setup — its id and name
