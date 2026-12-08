@@ -55,6 +55,29 @@ Next.js, processes, Claude Code) — fits the installer only. **My answer (4690)
 and the person's install state live on Telegram Serverless; load stops being ours; §2 gets stronger. Idea offered: the person's Pult
 there too, to say «узел спит» while the computer sleeps. Not his decision yet.
 
+**Roma 4691 (13:30) on my Pult idea:** «Отлично твой последний абзац загоняй в новый шаг. Это безусловно высочайшая преимущество.» →
+step **935** (`new-steps/935-the-pult-lives-on-telegram-serverless.md`).
+
+**Q4 (Roma 4691):** «давай будем думать как пользователь может попасть и куда он должен попасть где он выпустит свой установщик.
+Предположим есть. А сайт GitHub репо или другой проект в Telegram. Куда должен попасть потенциальный пользователь чтобы ему можно было
+поднять установщик затем перейти в него и запустить процесс? Как это вообще может выглядеть в контексте новый технологии?»
+**Primary sources read ~13:35:** `startapp` up to 512 characters (Bot API changelog); Managed Bots (Bot API 9.6, 2026-04-03,
+core.telegram.org/bots/features «Managed Bots»): a manager bot makes a bot for the user by `t.me/newbot/<manager>/<name>` and can ALWAYS
+fetch or replace its token (`getManagedBotToken`, `replaceManagedBotToken`); the page names no way for the user to cut the manager off.
+The node already has its own bot factory on Managed Bots (steps 798, 894).
+**My answer (4692) — the route, my decisions with why, not his yes yet:**
+- Entry: one link `t.me/<installer bot>?startapp=<source>` behind three doors — README button + QR, fractera.ai button + QR for a
+  computer screen, a post or another Mini App (`openTelegramLink`) in Telegram.
+- The person raises nothing: ONE installer of Fractera, its bot and Mini App on Telegram Serverless, always up. «Поднять установщик» is
+  a partner's or an integrator's own copy from the open code (their bot, their Serverless), the source mark carrying who brought whom.
+- Inside, the screens: where the node lives (server / my computer / «нет сервера» → helpful links) → the person's own bot, made by hand
+  in BotFather (step 900's guided flow) → the fork (one tap, checked from the phone by GitHub's public API) → the command assembled in
+  the page → the person's own bot speaks, the installer's work ends.
+- **D1 extended by me:** the person's main bot is never a managed bot of our installer — its manager could take its token forever, and
+  the bot is the remote of the node. Their own bot then is the manager of their elements' bots (894).
+- «My computer»: the command reaches it through the person's own Telegram on the computer — the page shares it to their «Избранное»
+  by `t.me/share/url` client-side, past our servers.
+
 ## 4. Screens fixed
 
 _(none yet)_
