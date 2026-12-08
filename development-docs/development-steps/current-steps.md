@@ -23,8 +23,11 @@ elementKeys on root/memory/market/a7v66 → OPENAI_API_KEY core:true; undeclared
 00:03: custom v0.3.281 (tag 04fa7d65) and native v0.1.102 on GitHub, RC=0. Pins 3bd4600a, 05f7696b, pushed main:workbench. Rollout
 left root and dqtfc alone (both ahead of their pins). root's offer = 687 paths from the retired root-starter — NOT now (a big task of
 its own). dqtfc («Рома 2», the test bench) OFFERED v0.3.267 → v0.3.281 at ~00:06: its agent merges, prebuild, commit, reply-core.
-NEXT: its report → `npm run template -- taken custom dqtfc v0.3.281` → deploy dqtfc (POST /api/node/deploy {ids:["dqtfc"]}) → eyes of
-/ru/tg/keys → Roma opens «Рома 2»'s Mini App → Настройки → Ключи (927-6) → summaries 927-1..6, plan deleted.
+dqtfc took it: 2098e94, prebuild RC=0, no conflicts; taken recorded 6ecc56e (pushed workbench); deployed 00:07 (builtAt 00:06:33).
+EYES `http://localhost:24692/ru/tg/keys` (logs/eyes/2026-12-08T00-07-52-249Z.png): OPENAI_API_KEY «работает ключ узла» + «Ввести», no console
+errors — the second plane (the element's own door → the core's my-keys with its real element key). Defects: the key's help is English
+(the `.env.example` comment) — a small follow-up; check:tree's stale `sort-tabs.client.tsx` in the template's start tree (pre-existing).
+NEXT: Roma's answer on card 3ac2db70 (the form opens from «Рома 2»'s Mini App) → summaries 927-1..6 + 927-main, plan deleted, letter.
 **Then queue:** 926 (the farewell written at 80 % weekly by the agent into its file, sent by a script at the weekly hit; limit-resume waits
 for the later reset — shape said back, Roma's general «делай»), the node's GitHub token 403 on Fractera repos (every template release now
 needs Roma's press with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` inside a `logs/*.sh` run card — the classifier refuses me using his
