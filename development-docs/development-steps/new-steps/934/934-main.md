@@ -150,6 +150,10 @@ and the installer would go dark). The first version needs no bot code: BotFather
 the fractera.ai server (not objected); its main agent creates it (`npm run create -- --native`), the text of the task from me, Roma
 forwards it (the creator reaches a server only through a person or a release). Card asks his yes on that.
 
+**Roma 883cb695 (14:11):** «Да точно создавай техническое задание я его перешлю жду … документ максимально полный настолько насколько
+это возможно» → `934-tz-installer-native-element.md` (sent to him as a file 4735): the native `installer` on fractera.ai, version 1 = one
+static page that opens right inside Telegram and sends nothing to the server, proofs, what Roma does in BotFather, what is NOT in it.
+
 ## 4. Screens fixed
 
 _(none yet)_
