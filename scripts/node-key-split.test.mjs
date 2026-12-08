@@ -311,6 +311,7 @@ const READERS = {
   'scripts/health-watch.mjs': 'the core\'s notice door (933: the laptop battery at 20, 10, 5 %)',
   'scripts/main-agent-cli.mjs': 'the core\'s doors',
   'scripts/node-commands.mjs': 'the core\'s doors',
+  'scripts/install-agent.mjs': 'the core\'s wake door — the install agent hands the bot to the main agent (934-E4)',
 }
 const READ = /process\.env\.SETTINGS_SECRET|\^SETTINGS_SECRET=|\.SETTINGS_SECRET\b/
 const codeFiles = (dir) => {
