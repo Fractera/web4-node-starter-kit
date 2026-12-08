@@ -21,7 +21,7 @@ sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подкл�
 battery — a server, a desktop), read by lib/node/battery.cjs (pmset 13 ms / Linux sysfs) in the Pult's 30-s «live» call. 933-2 the core's
 health watcher reads it once a minute and pushes 20/10/5 % once per discharge through /api/node/notice (kind `battery` 🔋), the charger
 clears them; no battery twice → it stops asking. Proofs before the build: tg-app 26/26 (thresholds + markup), eyes at 390 of the real page
-(75, 34, 12c; none → no tg-app-battery), prebuild RC=0, tsc 0. After the build: the live page carries batt(), the watcher's log line.
+(75, 34, 12c; none → no tg-app-battery), prebuild RC=0, tsc 0. BUILT on Roma's «Хорошо» (card 7b8a4f78): detached RC=0 13:11:25, live build 696e9682; the live Pult page carries batt()/sysBat; the watcher restarted 13:11:07 with the new code (no battery line yet — 66 %, nothing crossed, no battery-alerts.json); the built notice door knows kind battery. OPEN: a real push below 20 % not yet seen.
 Then **932** (shipped):  (Roma 4600; mocks v3 approved 4622 «Отлично в роботу»). CODED, commit 4defad70, prebuild RC=0, tsc 0, tg-app tests 25/25,
 the real page seen at 390 (eyes 10-17-47 reset, 10-19-45 update tile, 10-22-55 «Система», 10-23-00 data window): reset-door.ts (soft = a
 `pult-reset` line → the agent writes its letter and runs clear --continue; hard = session clear), update-door.ts (bannerView over
