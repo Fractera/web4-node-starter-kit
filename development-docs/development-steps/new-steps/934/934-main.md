@@ -181,6 +181,13 @@ colours from themeParams, no scroll libraries (Lenis / GSAP ScrollTrigger fight 
 today `npm run launch` expects an agent at the keyboard (LAUNCH_ASK, PROGRESS lines); it must run from one command unattended, raise the
 person's own bot first and report progress through it — mine. Roma comes to me for (1) the screens → TZs, (2) the core's engine.
 
+**D3 — the split (Roma 4757, 15:38, his challenge accepted):** «вся эта последовательность шагов от первого экрана до последнего это же
+логика … приложения которое создает сервер Fractera? … что он не может сделать такого что можешь ты? … ты здесь лишняя вино разве нет»
+→ screens, their logic and transitions: Roma with the installer's agent on fractera.ai directly, without me (no double tokens). Mine
+(4758): the ENGINE in the core (Fractera/web4-node-starter-kit, only this node writes Fractera's repositories) — install from one
+command unattended, the person's own bot raised first, progress through it — plus, once, the exact command format the page assembles.
+The section «Screens fixed» below is therefore not mine any more.
+
 ## 4. Screens fixed
 
 _(none yet)_
