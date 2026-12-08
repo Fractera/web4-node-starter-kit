@@ -44,6 +44,17 @@ the phone through the provider's «user data / cloud-init» field (Hetzner, Digi
 app; (4) the machine raises the person's own bot first and reports progress through it, Fractera not in the loop. Trusting open code
 from their fork is not access. This supersedes the «installer conducts over SSH» idea of my answer 4686.
 
+**Q3 (Roma 4689, 13:26):** «что нам известно о той технологии сервер Less которые предоставляет Telegram в качестве площадки для хостинга
+своих приложений?» **Primary source read 2026-12-08 ~13:30:** core.telegram.org/bots/serverless (machine copy /bots/serverless.md). Telegram
+Serverless: JS modules in a V8 isolate on Telegram's side (handlers/ endpoints/ lib/ tasks/ schema.js in `tgcloud/`), SQLite-backed db,
+cache + kv (value ≤64 KB, cache ≤30 days), outbound `fetch`, Bot API without the token in code; Mini App hosting since 2026-10-06 at
+`https://app<app_id>.tgcloud.ai/`, endpoints called by `Telegram.WebApp.Serverless.call` with initData verified by the platform; tasks +
+cron schedules added 2026-12-08 (CLI 0.3.0); switched on in BotFather → bot → Serverless, a separate CLI token `app<id>:<secret>`;
+the whole project editable from the phone in BotFather. NOT found on the page: price, run-time / db-size quotas. Cannot run the node (no
+Next.js, processes, Claude Code) — fits the installer only. **My answer (4690):** the installer needs no Fractera server — bot, Mini App
+and the person's install state live on Telegram Serverless; load stops being ours; §2 gets stronger. Idea offered: the person's Pult
+there too, to say «узел спит» while the computer sleeps. Not his decision yet.
+
 ## 4. Screens fixed
 
 _(none yet)_
