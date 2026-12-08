@@ -40,14 +40,17 @@ signed in; the kit's idleTick keeps off a bot with a live install-agent lock (13
 install-window 6/6. **E4 code DONE 6a72b1ad**: `lib/node/install-handover.cjs` (one-time mark), wake
 reason `installed` (node key, build only, fresh mark consumed once), the runner's `handover()` (mark, applyMenu, the welcome task with
 tunnel/localhost/Pult/Spain line by zone, retried), the window sets zone.json from the computer at admission; install-agent 5/5. The
-door is live only after a core build. **v1 = a REHEARSAL (Roma 4812: «фейковой но максимально приближены к
-реальности маршрут без данных»), 2f6b25d1, pushed to the fork's `workbench`:** `install.sh --rehearsal` opens only the window
-(page.html in the look of the template's «hello, agentic world»: night #020834, rings, his genie, Nunito; Roma, card 9ee67c95: «не должен
-быть совершенно мёртвым … рисуй красиво»), stages by the clock, the earlier Fractera never found, a real bot, after «Старт» the bot says
-what the install will do + «Активировать» (ends the rehearsal). Sent to Roma (4814): Claude Desktop → Code → Local → empty folder → Auto →
-«Выполни в этой папке: git clone -b workbench https://github.com/aifa-agi/web4-node-starter-kit . && sh install.sh --rehearsal».
-**Waiting for his pass.** Rule now (memory no-message-storm, Roma 4806): one short question at a time, no stream of replies.
-Then: his remarks → v2 (the real path: base + install agent), E5 words, the live run on a clean machine, the release. Queued: 935 Pult on Telegram Serverless, 936 the
+door is live only after a core build. **NO second version (Roma 4817: «Не будет какой-либо второй версии сейчас делай в
+соответствии с тем циклом которой я показал если что-то уже сделал не так переделывай»; 4819: README must carry the install).** The
+cycle = the channel post (Roma 4815, recorded in 934-main): the link alone → the window → BotFather → «Старт» → «Начать установку» →
+install → the main agent + Пульт. Done: c785b58c (after «Старт» the window's own talk + «Начать установку»; the install agent starts only
+after the press, the base and the sign-in; rehearsal: the press ends it; install-window 8/8), d69ca906 (README «How to install» = the
+post's 9 steps, the agent note: clone + `sh install.sh`; fractera-launch.md: base-and-stop / the install agent's rules; CLAUDE.md head,
+sealed 70d56d98aced). Screens 1–4 sent (4822–4825); **card b0f3e7fe waits: «Экраны 1–4 — так?»** (Roma 4820: «Прежде чем все собирать в
+очередной раз покажи мне экран»). Rehearsal 2f6b25d1 on workbench is older than c785b58c/d69ca906 — push again after his answer.
+**Then:** the full prebuild (`npm run build`'s prebuild chain) → push workbench → a REAL pass needs a computer WITHOUT Fractera (on this
+Mac the real path shows the old-node choice — never press «Удалить» here: it is the live node) → Fractera release (Fractera main first,
+then the fork's main, `logs/873-release.sh` pattern). This node's own core build (the `installed` door) only on Roma's yes. Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
