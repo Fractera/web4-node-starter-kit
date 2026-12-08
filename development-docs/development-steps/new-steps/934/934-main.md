@@ -107,6 +107,11 @@ the channel; a button under a post exists only when a bot publishes the post (th
 **My answer (4706):** the resource — the installer's Mini App of Fractera's installer bot; the server — Telegram's (Serverless,
 `app<id>.tgcloud.ai`), recommended; otherwise a Fractera server. Not his decision yet.
 
+**Roma 4708 (13:50), hurt by my point 1:** «Опять я не понял первый пункт. Если да то нет если нету да … зачем продолжать если ты
+говоришь Рома у тебя не получится» → my plain answer (4709): the scheme works; when we get there — the installer bot becomes the
+channel's admin, it publishes the post with the button, Roma pins it. Lesson: lead with «works / does not work», then what he does;
+a limit of the API never comes first.
+
 ## 4. Screens fixed
 
 _(none yet)_
