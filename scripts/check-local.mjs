@@ -59,8 +59,10 @@ if (other) {
   console.error(`На этом компьютере уже установлен узел Fractera: ${other}`)
   console.error('Один компьютер — один узел. Вторая копия не нужна: внутри одного узла живёт много сайтов и приложений — WEB4 ITEM.')
   console.error('Новый проект создаётся там кнопкой «Создать WEB4 ITEM» в слое архитектора.')
-  console.error('Если тот узел больше не нужен, остановите и удалите его процессы (в его папке: npm run serve:stop, затем pm2 delete all и')
-  console.error('pm2 save) и повторите установку здесь.')
+  // 934-0 (fractera.ai's main agent, 2026-12-08): never «pm2 delete all» — it takes down every program of the person under pm2, not only
+  // Fractera; `serve:remove` removes only that node's processes by their pm_id and keeps its folder with the data.
+  console.error(`Если тот узел больше не нужен, снимите только его процессы — в его папке: cd "${other}" && npm run serve:remove -- --yes`)
+  console.error('(другие программы под pm2 останутся, папка с данными тоже) — и повторите установку здесь.')
   console.error('A Fractera node is already installed on this computer — one computer, one node. New projects are WEB4 ITEMS inside it.')
   console.error(`===NODE_EXISTS=== ${other}`)
   process.exit(1)
