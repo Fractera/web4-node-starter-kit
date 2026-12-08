@@ -16,8 +16,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 делай в соответствии с тем циклом которой я показал если что-то уже сделал не так переделывай». The cycle (his post, 4815, recorded in
 `new-steps/934/934-main.md`): the fork link alone into Claude for the computer → the install window in the browser → BotFather → the
 token → open the bot → «Старт» → «Начать установку» → the install agent leads `npm run launch` in the bot → the main agent writes first,
-«Пульт». Screens APPROVED (card 8b54b3e6, 18:39: «Новые экраны установщика поддерживаю»). Last commit a1f3ebf8; the fork's `workbench` =
-a1f3ebf8 (main is NOT moved: no release yet).
+«Пульт». Screens APPROVED (card 8b54b3e6, 18:39: «Новые экраны установщика поддерживаю»). Last commit 73da3bdd (E6); the fork's `workbench` =
+73da3bdd (main is NOT moved: no release yet; his running rehearsal clone is a1f3ebf8).
 
 **Pieces (all committed, tests green):** `scripts/old-node.mjs` (find/remove an old node; test:old-node 6/6) · `install.sh`/`install.ps1`
 (+ `--rehearsal`) and `launch.mjs --base` (clean-home proof 175 s; ps1 unproven) · `scripts/install-window.mjs` + `scripts/install-window/`
@@ -33,11 +33,11 @@ without the rehearsal word) and ran the REAL install.sh → the window offered t
 press «Удалить», close the tab). The auto-mode classifier refused my `kill 75813` of that window (pid 75813, ~/fractera) — it may still
 run with the OLD one-press page; never work around that refusal. Fixed in a1f3ebf8 (the word in CLAUDE.md + the second press).
 
-**Next action, exactly:** wait for Roma. 19:02 (after a reset and a 5-hour-limit stop, his «Еще раз попробуй» 4844) — card
-a6a72e6a dropped at 19:25 (4849: «я вынужден делать в терминале Claude Code») → card e014320e: a NEW Terminal window, `mkdir ~/fractera-test
-&& cd ~/fractera-test && claude "<workbench link> репетиция"`; on «Готово» read what that CLI agent did in ~/fractera-test, then close it. Then: his remarks → a real
-pass on a computer WITHOUT Fractera → the full prebuild → a Fractera release (Fractera main first, then the fork's main; pattern
-`logs/873-release.sh`; never `--no-verify`). This node's own core build only on his explicit yes.
+**Next action, exactly:** the CLI rehearsal is proven (card e014320e closed, 19:58). Card 73771394 is open: Roma pastes the task for
+fractera.ai's install button (ru → t.me/hello_agentic_world, the other eight → `_<lang>`, any other → `_en`; 934-main.md, 19:57) into
+that server's main-agent bot; on «Готово» I check the button's links on the live fractera.ai/ru and /en myself (curl the t.me hrefs).
+Then: his remarks → a real pass on a computer WITHOUT Fractera → the full prebuild → a Fractera release (Fractera main first, then the
+fork's main; pattern `logs/873-release.sh`; never `--no-verify`). This node's own core build only on his explicit yes.
 
 **E6 — nine languages (Roma 4853, 19:30; plan in 934-engine-plan.md):** the window (`scripts/install-window/words.js`, browser's
 list), the bot's first talk (`talk.json`, Telegram language) and the bot menu (`commands.json` what.<lang>) in ru en de es fr it pt tr zh,

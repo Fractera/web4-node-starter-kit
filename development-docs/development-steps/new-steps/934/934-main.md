@@ -222,6 +222,17 @@ create the bot, paste the token or the whole message → open the new bot by the
 on the confirm button in the bot (v1's «Активировать»); no Claude sign-in in the post — the window's «Войти в Claude» only if the CLI does
 not see Desktop's sign-in (measure on his pass).
 
+### 2026-12-08 19:57 Canary — the channel of each language behind fractera.ai's install button (Roma 4858)
+
+His words: «Теперь на главной странице Fractera мы знаем куда везти на какие каналы.. Так если у нас русский язык то кнопка на Fractera
+должна ввести на Telegram канал : https://t.me/hello_agentic_world Для английского языка для всех остальных прибавляем префикс:
+https://t.me/hello_agentic_world_en … ссылки все равно про на все языки которые ты только что сделал каналы для них я сделаю сегодня».
+Read as: the button «Установить Fractera: бесплатно, открытый код» (fractera.ai's root, data-block hla11, now a plain button) → ru
+`t.me/hello_agentic_world`; en, de, es, fr, it, pt, tr, zh → `t.me/hello_agentic_world_<lang>`; any other → `_en`. The button lives in the
+main-site element of the fractera.ai server (109.199.105.213): its own agent changes it; the creator reaches servers only by releases —
+the task went to Roma as a card to paste into that server's main-agent bot. Before it: the CLI rehearsal proved by its logs
+(~/fractera-test/repo at a1f3ebf8, `FRACTERA_REHEARSAL=1`, install.sh 19:26:58) — card e014320e closed.
+
 ## 4. Screens fixed
 
 _(none yet)_
