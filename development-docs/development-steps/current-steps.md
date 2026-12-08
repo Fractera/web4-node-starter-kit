@@ -26,8 +26,11 @@ the clean-Mac proof; creating it needs his admin password — his act, in a wind
 fractera-* process inside its folder, core fractera-web4 or the earlier fractera-agi, live or saved; its LaunchAgent; never the folder),
 check-local and serve:remove on it (serve:remove used to leave the gatekeeper and elements-watch running); `npm run test:old-node` 6/6
 in its own PM2_HOME. **E0 screen waits: card 0708447e** (my proposal: «Удалить старый и поставить новый» / «Оставить старый» instead
-of the plan's «Обновить тот узел»; every phrase needs his «да»); it is built inside the window of E2. Next while waiting: E1
-(install.sh, testable in a scratch HOME with a bare PATH — no macOS user needed). Queued: 935 Pult on Telegram Serverless, 936 the
+of the plan's «Обновить тот узел»; every phrase needs his «да»); it is built inside the window of E2. **E1 DONE 8642c163** (summary `completed-steps/934-E1.md`):
+install.sh/ps1 + launch.mjs --base, proven on a clean home in 175 s (ps1 unproven). The test bed stays:
+`/private/tmp/claude-501/s/062015533784/scratchpad/e1/` (clone `node/`, home `home/` with Node, CLI, Bun, plugin). Next: E2 the window —
+logic first (scripts/install-window.mjs: loopback, nonce + Origin, token → getMe → .env/.token.node 0600 → t.me link + QR → /start nonce
+→ access.json), started by install.sh right after Node so the person makes the bot while the base installs; its words wait for Roma. Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
