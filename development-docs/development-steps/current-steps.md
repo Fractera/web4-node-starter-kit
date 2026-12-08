@@ -22,9 +22,11 @@ the real page seen at 390 (eyes 10-17-47 reset, 10-19-45 update tile, 10-22-55 �
 lib/deploy/update-state.ts — moved out of /api/node/update unchanged; hide = data/node/pult-snooze.json a day), system-door.ts + archive.ts
 (the last measurement data/node/pult-system.json; «Ваши» = registry kind user; export by a one-time link /api/node/tg-app/archive?t=,
 element = folder without node_modules/.next* + data/services/<id>, system = data/ without own elements, workshop, backups, model,
-skills catalog + registry, never .env.local; probes: dqtfc 33 MB, system 78 MB). Roma's yes to the build: card 66bc8743 «Согласен» 10:31 UTC — core build STARTED (npm run serve:rebuild) right after; then proofs on the
-live door (reset soft/hard on a probe? — the main agent is me: hard reset proof = the line in the log; export opens in the phone).
-NOT BUILT: «Загрузить данные» (restore of an element / the system) — 932-5, told to Roma.
+skills catalog + registry, never .env.local; probes: dqtfc 33 MB, system 78 MB). Roma's yes 66bc8743 10:31. ✗ My first `npm run serve:rebuild` ran inside my own process tree and died with me (RC 137, 10:32) — a core
+build from my session is ALWAYS `npm run serve:rebuild:detached`. Detached build RC=0, builtAt 10:36:01, running 10:37. Proofs: the live
+Pult page carries resetWin/updTile/sysGauge; the archive door through the temporary address — a bad ticket 410 «link-expired» (negative);
+the state's system/release proven by the tsx probe of the same libs. Positive proofs wait for Roma's phone (export download; a soft reset
+resets me). NOT BUILT: «Загрузить данные» (restore of an element / the system) — 932-5, told to Roma.
 
 **931 + 930 — LIVE on dqtfc (02:07 build, 437fddc took v0.3.284, `taken` recorded e4cfda1), screenshots sent to Roma 4595-4598**
 (logs/eyes/2026-12-08T02-08-56/09-02/09-08): /tg/build matches the approved mock. Root reborn 4095bd3 from v0.3.283, old root in
