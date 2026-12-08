@@ -36,6 +36,14 @@ Load: the page is static from cache; the heavy part runs on the person's machine
 a number to be measured on a prototype. §2 «no single point of failure»: the fork + `npm run launch` stay as the fallback; after
 install the node lives on its own bot. Open knot named: a LOCAL machine needs at least one act on it (a command or a file).
 
+**D1 — decision (Roma 4687, 13:25, confirmed by me 4688):** «ни при каких обстоятельствах пользователь не должен передавать в Fractera
+доступ к своему серверу а также доступ к своему компьютеру ставим это как факт». Consequences I proposed (not yet his yes): the machine
+PULLS, nobody pushes — (1) the person makes their own bot in BotFather from the phone; (2) the installer's Mini App assembles ONE command
+inside the WebView, the bot token never posted to Fractera (the page is static); (3) the person runs it on the machine — for a VPS from
+the phone through the provider's «user data / cloud-init» field (Hetzner, DigitalOcean — verify in their docs before the plan) or an SSH
+app; (4) the machine raises the person's own bot first and reports progress through it, Fractera not in the loop. Trusting open code
+from their fork is not access. This supersedes the «installer conducts over SSH» idea of my answer 4686.
+
 ## 4. Screens fixed
 
 _(none yet)_
