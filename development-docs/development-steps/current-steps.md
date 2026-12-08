@@ -37,11 +37,13 @@ is needed; sharing with Desktop — measure live. **E3 DONE 7654802d**: `scripts
 --permission-mode auto; ~/.claude.json onboarding/theme/trust of the project only; paste after a fresh bot.pid + 2 s; lock
 `install-agent.json {pid}`; ends when launch.json `started` + quiet; then `handover()`), the window starts it when base + admitted +
 signed in; the kit's idleTick keeps off a bot with a live install-agent lock (13 copies). Tests: install-agent 3/3, wake-button 12/12,
-install-window 6/6. **Next: E4 handover** — a wake reason `installed` in `app/api/agents/wake/route.ts` (service build only, only with a
-fresh `logs/install-handover.json` written by the runner, consumed once) → wake(build, {text: welcome, confirmed}); the runner calls it
-via a main-agent-cli command with SETTINGS_SECRET; welcome = node works · temporary address (logs/tunnel.json) · localhost:<port> this
-computer only · «Пульт» from the phone · the Spain line when the zone is Spanish (the window sets zone.json from the computer's TZ at
-admission, person-zone.set source 'computer'); `applyMenu` of lib/agent-kit/commands.cjs for the admitted chat. Live proof needs Roma. Queued: 935 Pult on Telegram Serverless, 936 the
+install-window 6/6. **E4 code DONE 6a72b1ad**: `lib/node/install-handover.cjs` (one-time mark), wake
+reason `installed` (node key, build only, fresh mark consumed once), the runner's `handover()` (mark, applyMenu, the welcome task with
+tunnel/localhost/Pult/Spain line by zone, retried), the window sets zone.json from the computer at admission; install-agent 5/5. The
+door is live only after a core build. **Open:** (1) the window's WORDS (E0 + E2 screens) — one combined card to Roma; then
+`scripts/install-window/page.html` + eyes at 390 + mock to Roma; (2) E5 words (fractera-launch.md Desktop path first, README, CLAUDE.md
+head — sealed, owner's node; the post — humanizer); (3) the LIVE run — a second whole node on this Mac may starve the live one (RAM):
+ask Roma for a clean machine (another Mac / a VPS can't run Desktop) before trying; (4) Fractera release after green prebuild. Queued: 935 Pult on Telegram Serverless, 936 the
 Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **937 — DONE (not built): the sleeping bot's queue** (f6e2ea76, 01d8e07f, summary `completed-steps/937-sleeping-bot-queue.md`) —
 rides the next core build; owed a live proof after it.
