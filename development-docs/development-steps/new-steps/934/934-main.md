@@ -154,6 +154,11 @@ forwards it (the creator reaches a server only through a person or a release). C
 это возможно» → `934-tz-installer-native-element.md` (sent to him as a file 4735): the native `installer` on fractera.ai, version 1 = one
 static page that opens right inside Telegram and sends nothing to the server, proofs, what Roma does in BotFather, what is NOT in it.
 
+**The installer is born on fractera.ai (its agent's report forwarded by Roma 4739, 14:37):** native element «Установщик» at
+https://dkhq0.fractera.ai (checked by me: 200), address by birth order (not `installer`), its agent started from the quiz with D1/D2
+verbatim, network: no, its own agent bot; fractera.ai's main agent leads it and will send the page, commit, two 390-px screenshots and the
+BotFather card. Roma 4738 read it as «похоронить нашу идею» — I explained the three points (4741); nothing waits on him now.
+
 ## 4. Screens fixed
 
 _(none yet)_
