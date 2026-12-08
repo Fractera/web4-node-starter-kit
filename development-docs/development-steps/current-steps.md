@@ -22,7 +22,7 @@ the real page seen at 390 (eyes 10-17-47 reset, 10-19-45 update tile, 10-22-55 �
 lib/deploy/update-state.ts — moved out of /api/node/update unchanged; hide = data/node/pult-snooze.json a day), system-door.ts + archive.ts
 (the last measurement data/node/pult-system.json; «Ваши» = registry kind user; export by a one-time link /api/node/tg-app/archive?t=,
 element = folder without node_modules/.next* + data/services/<id>, system = data/ without own elements, workshop, backups, model,
-skills catalog + registry, never .env.local; probes: dqtfc 33 MB, system 78 MB). WAITS: Roma's yes to the core build; then proofs on the
+skills catalog + registry, never .env.local; probes: dqtfc 33 MB, system 78 MB). Roma's yes to the build: card 66bc8743 «Согласен» 10:31 UTC — core build STARTED (npm run serve:rebuild) right after; then proofs on the
 live door (reset soft/hard on a probe? — the main agent is me: hard reset proof = the line in the log; export opens in the phone).
 NOT BUILT: «Загрузить данные» (restore of an element / the system) — 932-5, told to Roma.
 
