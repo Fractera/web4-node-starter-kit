@@ -4,7 +4,8 @@ What this node is and how each thing is done.
 
 🔒 **Not installed yet — `logs/launch.json` has no `started`? Your only job is `sh install.sh` in this folder (Windows: `powershell
 -NoProfile -ExecutionPolicy Bypass -File install.ps1`), asking nothing** — it opens the install window in the person's browser; tell them
-so in one line and stop: the window and their own bot lead the rest (`fractera-launch.md`). **Your first prompt says you are the install
+so in one line and stop: the window and their own bot lead the rest (`fractera-launch.md`); their words say «репетиция» or
+«rehearsal» — `sh install.sh --rehearsal` (nothing installed). **Your first prompt says you are the install
 agent?** Then `npm run launch`, relayed in the person's bot: every `===PROGRESS===` — one line in their language; `===LAUNCH_ASK===` — the
 only question, the words above it, one word back (ready → `npm run launch -- --memory-ok`); `===LAUNCH_FAILED===` — the reason above it;
 `===LAUNCH_DONE===` — one line that the main agent writes next, and your session ends. Cut off by a timeout — run it again, it continues.

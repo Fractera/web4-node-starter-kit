@@ -53,6 +53,7 @@ textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
 .btn { appearance: none; border: 0; border-radius: .8rem; padding: .78rem 1.25rem; font: 800 1rem "Nunito Variable", ui-rounded, system-ui, sans-serif; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
 .primary { background: var(--primary); color: var(--primary-fg); } .primary:hover { background: #93c5fd; }
+.danger { background: oklch(0.64 0.21 25); color: #fff; } .danger:hover { background: oklch(0.58 0.22 25); }
 .ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); } .ghost:hover { background: oklch(1 0 0 / .08); }
 .link { background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
 .err { color: oklch(0.80 0.14 25); margin-top: .6rem; }
@@ -116,6 +117,7 @@ const WORDS = {
     oldTitle: 'На этом компьютере уже есть Fractera', running: 'работает', stopped: 'остановлен', elements: 'элементов',
     loss: 'Если удалить: сайты старого узла перестанут отвечать, его бот замолчит. Папка с проектами и данными останется на диске. Другие программы не трогаем.',
     remove: 'Удалить старый и поставить новый', keep: 'Оставить старый', more: 'Подробнее',
+    sureTitle: 'Точно удалить этот узел?', sureText: (f) => `Узел в ${f} перестанет работать: его сайты и бот замолчат. Папка с проектами и данными останется.`, sure: 'Да, удалить его', back: 'Назад',
     oldMore: 'Снимаем только процессы старого узла и его автозапуск. Вернуть его можно командой npm run serve:start в его папке.',
     botTitle: 'Создайте своего бота', s1: 'Откройте BotFather и отправьте уже набранную /newbot', s1btn: 'Открыть BotFather',
     s2: 'Имя:', s3: 'Ник:', s4: 'Скопируйте ответ BotFather целиком и вставьте сюда', copy: 'Скопировать', copied: 'Скопировано ✓',
@@ -139,6 +141,7 @@ const WORDS = {
     oldTitle: 'Fractera is already on this computer', running: 'running', stopped: 'stopped', elements: 'elements',
     loss: 'If removed: the old node’s sites stop answering and its bot goes quiet. The folder with projects and data stays on disk. Other programs are not touched.',
     remove: 'Remove the old one and install the new', keep: 'Keep the old one', more: 'Details',
+    sureTitle: 'Remove this node for sure?', sureText: (f) => `The node in ${f} stops: its sites and its bot go quiet. The folder with projects and data stays.`, sure: 'Yes, remove it', back: 'Back',
     oldMore: 'Only the old node’s processes and its autostart are taken off. It comes back with npm run serve:start in its folder.',
     botTitle: 'Create your bot', s1: 'Open BotFather and send the /newbot already typed', s1btn: 'Open BotFather',
     s2: 'Name:', s3: 'Username:', s4: 'Copy BotFather’s whole answer and paste it here', copy: 'Copy', copied: 'Copied ✓',
@@ -161,7 +164,7 @@ $('lead').textContent = W.lead; $('why').textContent = W.why; $('foot').textCont
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const post = (door, body) => fetch(door, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) }).then((r) => r.json().catch(() => ({})))
-let shown = '', error = '', draft = ''
+let shown = '', error = '', draft = '', sure = false // 934: removing a node is two presses — the second names its folder (Roma 4841)
 
 function steps(base, s) {
   const order = ['node', 'check', 'claude', 'packages', 'telegram']
@@ -177,6 +180,7 @@ function steps(base, s) {
 
 function card(s) {
   if (s.oldChoice === 'keep') return ['kept', `<h2>${W.keptTitle}</h2><p>${esc(W.keptText(s.keptFolder ?? ''))}</p>`]
+  if (s.old && sure) return ['old-sure', `<h2>${W.sureTitle}</h2><p class="loss">${esc(W.sureText(s.old.folder))}</p><div class="row"><button class="btn danger" data-act="remove-yes">${W.sure}</button><button class="btn ghost" data-act="back">${W.back}</button></div>`]
   if (s.old) {
     const meta = [s.old.folder, s.old.running ? W.running : W.stopped, s.old.elements != null ? `${W.elements}: ${s.old.elements}` : ''].filter(Boolean).join(' · ')
     return ['old', `<h2>${W.oldTitle}</h2><p class="muted">${esc(meta)}</p><p class="loss">${W.loss}</p><div class="row"><button class="btn primary" data-act="remove">${W.remove}</button><button class="btn ghost" data-act="keep">${W.keep}</button></div><details><summary>${W.more}</summary>${W.oldMore}</details>`]
@@ -200,7 +204,10 @@ async function act(what) {
   if (what === 'token') {
     const r = await post('token', { text: $('token').value })
     error = r.ok ? '' : (W[r.error] ?? W['token-rejected']); draft = r.ok ? '' : $('token').value
-  } else if (what === 'remove' || what === 'keep') await post('old', { act: what })
+  } else if (what === 'remove') sure = true
+  else if (what === 'back') sure = false
+  else if (what === 'remove-yes') { sure = false; await post('old', { act: 'remove' }) }
+  else if (what === 'keep') await post('old', { act: what })
   else if (what === 'login') await post('login')
   await tick()
 }
