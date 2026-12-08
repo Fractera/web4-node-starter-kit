@@ -159,6 +159,11 @@ https://dkhq0.fractera.ai (checked by me: 200), address by birth order (not `ins
 verbatim, network: no, its own agent bot; fractera.ai's main agent leads it and will send the page, commit, two 390-px screenshots and the
 BotFather card. Roma 4738 read it as «похоронить нашу идею» — I explained the three points (4741); nothing waits on him now.
 
+**Protocol a2Roma2a (Roma 4747, 15:10):** «я буду между вами передавать сообщения ты представишься и скажешь что ты передаешь сообщение
+роману чтобы Роман передавал к тебе … у нас будет протокол а2рома2а» → every letter starts «a2Roma2a · №N», from / to; the answer
+«a2Roma2a · ответ на №N». №1 sent (4748): the installer's step and what it waits for, open quiz questions, when version 1 is live
+(at 15:09 dkhq0 still served the template's stub «A native element of your node», no telegram-web-app.js).
+
 ## 4. Screens fixed
 
 _(none yet)_
