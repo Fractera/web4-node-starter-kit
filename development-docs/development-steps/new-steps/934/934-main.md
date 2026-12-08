@@ -130,6 +130,12 @@ MyProactiveAgentBot (taken → MyProactiveAgent_bot); he is in BotFather now; I 
 name came out «MyProactiveAgentBot», not «My Proactive Agent — запусти своего» — /setname later. Token stays with Roma.
 Next small step asked (card): BotFather → the bot → Serverless — what it shows (on/off, any price or limits), a screenshot.
 
+**Serverless is a closed beta (Roma's screenshot 4725, 14:02):** BotFather → @MyProactiveAgent_bot → Serverless shows «Serverless beta» and
+one button «Get access to Serverless — Request access to run your bots on Telegram Serverless»; no price, no limits on that screen. The
+docs (serverless.md, checked 14:07) say nothing of access, a waitlist or its time. Roma 4725: «похоже не добавили меня в лист ожидания?
+Сколько ждать вообще непонятно». My answer (4726): press the button; the wait is unknown; the installer does not stop — its static page
+lives on our side for now and moves to Serverless when access comes.
+
 ## 4. Screens fixed
 
 _(none yet)_
