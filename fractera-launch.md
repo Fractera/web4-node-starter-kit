@@ -22,6 +22,8 @@ Code or in another agent — and nothing else (node step 934, the path of the Fr
    own folder, no admin), finds an earlier Fractera on this computer, installs the packages, Claude Code CLI and the agents' Telegram,
    and opens **the install window** in the person's browser within the first minute. Cut off by the timeout — run it again: it
    continues where it stopped.
+   **The person's words say «репетиция» or «rehearsal»?** Run `sh install.sh --rehearsal` instead (Windows: the same flag): only the
+   window and their real bot, nothing installed — for a computer that already runs a node.
    - `===BASE_DONE===` → tell the person ONE line in their language — «Открылось окошко в браузере — дальше всё там и в Telegram» —
      and stop. Do not run `npm run launch` yourself: the install agent runs it in the person's own bot after they press
      «Начать установку» there.

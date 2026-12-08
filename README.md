@@ -8,7 +8,8 @@ through Telegram, right from your phone.
 > (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing; otherwise clone the link into the
 > folder you were started in (a `…/tree/<branch>` link — that branch) and run **`sh install.sh`** (Windows:
 > `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`) with a 10-minute timeout. Ask nothing. It opens the install window
-> in the person's browser; tell them that in one line and stop — the window and their own Telegram bot lead the rest.
+> in the person's browser; tell them that in one line and stop — the window and their own Telegram bot lead the rest. The person's
+> words say «репетиция» / «rehearsal» — `sh install.sh --rehearsal`: the same window and bot, nothing installed.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Reverse_engineering-E11D48?style=for-the-badge" alt="Reverse engineering">
