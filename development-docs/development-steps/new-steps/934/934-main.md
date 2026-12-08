@@ -78,6 +78,20 @@ The node already has its own bot factory on Managed Bots (steps 798, 894).
 - «My computer»: the command reaches it through the person's own Telegram on the computer — the page shares it to their «Избранное»
   by `t.me/share/url` client-side, past our servers.
 
+**Roma 4694 (13:37) — the pace, verbatim:** «Сразу скажу ты разогнался слишком далеко и слишком большими шагами. Давай действовать
+плавный и аккуратно.» → my card e6a8615a on the whole route dropped; from now: one question, one small answer, no route ahead of him.
+**Q5 (Roma 4694):** «https://t.me/hello_agentic_world // Это мой канал который мы начали вести для этой задачи. … Первый наперво умеешь ли
+ты читать и взаимодействовать с моим телеграмм каналом связанным с моим аккаунтом если нет что тебе для этого нужно и вообще я хочу чтобы
+на старте нашего проекта существовал инструмент который позволяет пользователю управлять чтением и записью в свои каналы и собственные
+чат если это возможно так называемый дозорный но наверное дозорный а агент телеграмма что ли не знаю понимаешь очень перефразирую
+пожалуйста? Можешь? Понял вообще что я хочу сказать?»
+**Facts (13:40):** the public preview t.me/s/hello_agentic_world reads with no access: title «Hello, Agentic World», the description
+about Fractera's open Mini App and agents on the laptop, 0 posts on the preview. Reading new posts and writing needs a bot as the
+channel's admin (no history through the Bot API). The person's private chats: no ordinary bot reads them — only Telegram Business
+(Roma declined it, 3717) or a sign-in as his account (full access). Law 3720: every channel to the world is its own native element.
+**My say-back (4695), waits for his «так»:** a «Telegram agent» (дозорный) from the project's first day: the person tells it from the
+phone which of their channels and chats it reads and where it writes, and it acts only with their yes.
+
 ## 4. Screens fixed
 
 _(none yet)_
