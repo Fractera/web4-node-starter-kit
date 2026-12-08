@@ -18,7 +18,7 @@ import { type Ask } from "@/lib/node/person-secret-save"
 
 const ROOT = process.cwd()
 
-export type ElementKey = { name: string; help: string; where: string | null; set: boolean; tail: string | null; core: boolean; stripe: boolean }
+export type ElementKey = { name: string; help: string; where: string | null; set: boolean; tail: string | null; stripe: boolean }
 
 const WHERE = /(?:^|\s)where:\s*(https:\/\/\S+)/i
 
@@ -30,9 +30,9 @@ export function elementKeys(id: string): ElementKey[] {
       const value = readVar(id, v.name)
       const where = WHERE.exec(v.help)?.[1] ?? null
       const help = v.help.replace(WHERE, " ").replace(/\s+/g, " ").trim()
-      // the OpenAI key is taken from the core first (CLAUDE.md §2): an empty element key is served by the node's own
-      const core = v.name === "OPENAI_API_KEY" && !value && Boolean(readVar("core", "OPENAI_API_KEY") || process.env.OPENAI_API_KEY)
-      return { name: v.name, help, where, set: value !== "", tail: (secrets.tail(value) as string | null) ?? null, core, stripe: v.name.startsWith("STRIPE_") }
+      // 929 (the re-check Roma asked for, 4550): the state is the ELEMENT's own file, nothing else — its translations read only its own
+      // key (the template's lib/openai-key.ts); «the node's key» here would promise a translation that answers «no key»
+      return { name: v.name, help, where, set: value !== "", tail: (secrets.tail(value) as string | null) ?? null, stripe: v.name.startsWith("STRIPE_") }
     })
 }
 
@@ -59,7 +59,7 @@ export function keyEntry(element: string, name: string, lang: "ru" | "en", who: 
   if (!ask) {
     const w = WORDS[lang]
     const text = (openai ? w.openai : w.text).replace("{name}", name).replace("{who}", who)
-    ask = asks.add(ROOT, { text, by: element, secret: openai ? { kind: "openai", element } : { kind: "env", name, ...(key.where ? { where: key.where } : {}) } }) as Ask
+    ask = asks.add(ROOT, { text, by: element, quiet: true, secret: openai ? { kind: "openai", element } : { kind: "env", name, ...(key.where ? { where: key.where } : {}) } }) as Ask
   }
   const { token, entry } = webapp.issue() as { token: string; entry: unknown }
   if (!asks.setEntry(ROOT, ask.id, entry)) return no("gone", 410)

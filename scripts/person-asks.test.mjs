@@ -189,6 +189,17 @@ t('927-2 an element\'s own OpenAI key: its own ask or the main agent\'s for it; 
   asks.done(tmp, own.id); asks.done(tmp, forIt.id)
 })
 
+t('929 a quiet form is no card: open() holds it (its form needs it), cards() — every list — never; a plain card is in both (negative)', () => {
+  const q = asks.add(tmp, { text: 'Ключ из Mini App', by: 'root', quiet: true, secret: { kind: 'env', name: 'EXA_API_KEY' } })
+  const c = asks.add(tmp, { text: 'Обычная карточка', by: 'root' })
+  assert.equal(q.quiet, true)
+  assert.ok(asks.open(tmp).some((a) => a.id === q.id), 'the form keeps its request')
+  assert.ok(!asks.cards(tmp).some((a) => a.id === q.id), 'no list shows it')
+  assert.ok(asks.cards(tmp).some((a) => a.id === c.id), 'negative control: a plain card is listed')
+  assert.equal(c.quiet, undefined)
+  asks.drop(tmp, q.id); asks.done(tmp, c.id)
+})
+
 t('778-3 a newborn element\'s admin: asked only by the core, keeps no e-mail or password, opens the Telegram form', () => {
   assert.throws(() => asks.add(tmp, { text: 'x', by: 'root', secret: { kind: 'element-admin', element: 'root', role: 'elementAdmin001' } }), /only by the core/, 'negative control: an element may not ask its own admin')
   assert.throws(() => asks.add(tmp, { text: 'x', by: 'build', secret: { kind: 'element-admin', element: 'root', role: 'admin' } }), /elementAdmin001…980/, 'negative control: a role outside the family')

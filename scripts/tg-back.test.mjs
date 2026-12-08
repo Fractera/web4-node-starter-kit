@@ -40,6 +40,18 @@ t('the first page closes the Mini App instead of a dead history.back()', () => {
   assert.equal(r.backs(), 0)
   assert.ok(r.posts.some(([type]) => type === 'web_app_close'))
 })
+t('929: a page hook runs BEFORE going back (the key form lets go of its quiet request); no hook — back all the same', () => {
+  const order = []
+  const r = run(back.SCRIPT, 2)
+  r.w.tgBeforeBack = () => order.push('hook')
+  const realBack = r.w.Telegram.WebView.receiveEvent
+  realBack('back_button_pressed', {})
+  assert.equal(order.join(), 'hook')
+  assert.equal(r.backs(), 1)
+  const bare = run(back.SCRIPT, 2)
+  bare.w.Telegram.WebView.receiveEvent('back_button_pressed', {})
+  assert.equal(bare.backs(), 1, 'negative control: without a hook it still goes back')
+})
 t('another event does nothing', () => {
   const r = run(back.SCRIPT, 2)
   r.w.Telegram.WebView.receiveEvent('theme_changed', {})

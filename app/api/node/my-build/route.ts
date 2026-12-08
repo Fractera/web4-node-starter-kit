@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
   const act = typeof body?.act === "string" ? body.act : ""
   if (act === "deploy") {
     // «Выкатить на сайт» — the deploy door itself, with this element's own key: its locks, its preview check, its script
-    const r = await fetch(`http://localhost:${process.env.PORT ?? "24680"}/api/node/deploy`, {
+    const r = await fetch(`http://localhost:${process.env.PORT || 24680}/api/node/deploy`, {
       method: "POST", headers: { "content-type": "application/json", "x-node-key": req.headers.get("x-node-key") ?? "" },
       body: JSON.stringify({ ids: [id] }), cache: "no-store", signal: AbortSignal.timeout(15_000),
     }).catch(() => null)

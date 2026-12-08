@@ -161,7 +161,7 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // architect's); and «Ждёт вас» — the person's acts THIS element asked for (its windows), only their words and time.
   let email: string | null = null
   if (agent.account === "own") { try { email = masked(claudeAccount.ownEmail(ROOT, id) as string | null) } catch { email = null } }
-  const mine = (asks.open(ROOT) as (TgOwnAsk & { by?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null })[]).filter((a) => a.by === id).map((a) => ({
+  const mine = (asks.cards(ROOT) as (TgOwnAsk & { by?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null })[]).filter((a) => a.by === id).map((a) => ({
     id: a.id, text: a.text, at: a.at, why: a.why ?? null, hint: a.hint ?? null, href: a.href ?? null, copy: a.copy ?? null,
     secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.where ? { where: a.secret.where } : {}), ...(a.secret.for ? { for: a.secret.for, forName: elementName(a.secret.for, "ru") } : {}) } : null,
     claimedAt: a.claimedAt ?? null, again: a.again ?? null,
@@ -385,7 +385,7 @@ function nodeOf(lang: Lang): TgNode {
 }
 
 export async function tgState(lang: Lang): Promise<TgState> {
-  const waiting = (asks.open(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }[])
+  const waiting = (asks.cards(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }[])
     .map((a) => ({
       id: a.id, text: a.text, why: a.why ?? null, hint: a.hint ?? null, copy: a.copy ?? null, by: a.by ?? "build", at: a.at,
       byName: a.by && a.by !== "build" ? elementName(a.by, lang) : null,

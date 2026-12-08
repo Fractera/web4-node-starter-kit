@@ -207,7 +207,8 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
   const who = a.by && a.by !== "build" && knownElement(a.by) ? a.by : "build"
   let woke: string = "no-agent-kit"
   // 778-3: nobody waits for a birth window — the window and Telegram say the outcome; the main agent is not woken for it (no fuel spent)
-  if (a.secret?.kind === "element-admin") woke = "not-needed"
+  // 929: a quiet form the person opened from a Mini App — they typed the key and see its new state themselves; no agent turn is spent
+  if (a.secret?.kind === "element-admin" || (a as Ask & { quiet?: boolean }).quiet === true) woke = "not-needed"
   else if (typeof wake === "function") {
     // an element's bridge routes by the first word: «Working process:» — its work session, never a new build session (✗ 15:23 live:
     // the bare line opened root's build session); the main agent is woken in its own conversation as it is

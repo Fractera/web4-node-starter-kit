@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
   await startCards.ensureStartCards(ROOT).catch(() => null)
   // 902-6: the panel asks — the network is there; a stuck «идёт сборка» button or result is set again (at most once a minute)
   void buildNotice.heal(ROOT).catch(() => null)
-  const list = (asks.open(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string; files?: { name: string; type: string; size: number }[] })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply, files }) => ({
+  const list = (asks.cards(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string; files?: { name: string; type: string; size: number }[] })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply, files }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,
     // 901-2: a card that takes the person's text answer, and what they wrote last (shown again in the field)
@@ -77,7 +77,7 @@ async function fromElement(req: NextRequest, caller: Caller) {
     const r = refusal(caller)
     return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, ...noStore })
   }
-  if (body.list === true) return NextResponse.json({ ok: true, asks: (asks.open(ROOT) as Ask[]).filter((a) => a.by === from) }, noStore)
+  if (body.list === true) return NextResponse.json({ ok: true, asks: (asks.cards(ROOT) as Ask[]).filter((a) => a.by === from) }, noStore)
   // 761-16b: the person answered «Готово · <id>» in Telegram and the element's running agent got it — it closes its own request, no wake
   if (typeof body.done === "string") {
     // 881-3: a payer's window (`market`) closes only through the core's check of the payment (`closeAsk`), never by its asker's word

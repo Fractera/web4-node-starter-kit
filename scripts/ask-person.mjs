@@ -32,7 +32,7 @@ const flag = (name) => { const i = args.indexOf(name); if (i < 0) return null; c
 const has = (name) => { const i = args.indexOf(name); if (i < 0) return false; args.splice(i, 1); return true }
 
 if (args[0] === 'list') {
-  const open = asks.open(ROOT)
+  const open = asks.cards(ROOT)
   console.log(open.length ? open.map((a) => `${a.id} · ${a.at.slice(11, 16)} UTC · ${a.text}${a.href ? ` → ${a.href}` : ''}`).join('\n') : 'no open requests')
 } else if (args[0] === 'done') {
   // the person pressed «Готово · <id>» in Telegram and it reached you as their message: close it here (you are awake — no wake)

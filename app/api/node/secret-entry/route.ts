@@ -25,7 +25,7 @@ const HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollo
 const WORDS = {
   en: {
     title: "A key for the node", label: "Key {name}", lead: "{who} asks for it. The key goes straight to your node, not through the chat.", leadFor: "{who} asks for it — for its own calls to «{native}». The key goes into that element's vault, for {who} alone, not through the chat.", leadOpenai: "The node's own OpenAI key: voice notes, translations and the deep memory. OpenAI checks it first; a key that does not work is not saved.", leadOpenaiOf: "The OpenAI key of «{who}» — for its own calls. OpenAI checks it first; a key that does not work is not saved. It goes into that element's key file, not through the chat.",
-    save: "Save", saving: "Saving…", show: "Show", hide: "Hide", saved: "Saved{tail}. The form closes now.",
+    save: "Save", saving: "Saving…", show: "Show", hide: "Hide", saved: "Saved{tail}. The form closes now.", savedBack: "Saved{tail}. Going back.",
     gone: "This form is no longer valid: the request is closed or a day has passed. Ask the agent to send it again.",
     errors: { forged: "Telegram's signature did not match. Open the form from the bot's message again.", stale: "The form was opened too long ago. Open it again from the bot's message.", "not-allowed": "This Telegram account is not allowed for this bot.", "no-data": "Open this form from the button in Telegram.", space: "A key has no spaces.", quote: "A key has no quotes.", "line-break": "A key is one line.", "not-ascii": "A key has only Latin letters, digits and signs.", empty: "Type the key.", "bad-format": "This is not an OpenAI key: it starts with sk-.", "key-rejected": "OpenAI did not accept this key. Check it in your OpenAI account.", "probe-failed": "OpenAI could not be reached or refused the check (no money on the account?). Try again later.", "not-written": "The node could not write the key. Try again in the panel's window on the computer." } as Record<string, string>,
     failed: "Not saved: {reason}",
@@ -35,7 +35,7 @@ const WORDS = {
   },
   ru: {
     title: "Ключ для узла", label: "Ключ {name}", lead: "Его просит {who}. Ключ уйдёт прямо в ваш узел, мимо чата.", leadFor: "Его просит {who} — для своих запросов к «{native}». Ключ ляжет в сейф этого элемента, только для {who}, мимо чата.", leadOpenai: "Собственный ключ OpenAI узла: голосовые, переводы и глубокая память. Сначала его проверит OpenAI, нерабочий ключ не сохранится.", leadOpenaiOf: "Ключ OpenAI элемента «{who}» — для его собственных запросов. Сначала его проверит OpenAI, нерабочий ключ не сохранится. Он ляжет в файл ключей этого элемента, мимо чата.",
-    save: "Сохранить", saving: "Сохраняю…", show: "Показать", hide: "Скрыть", saved: "Сохранено{tail}. Форма сейчас закроется.",
+    save: "Сохранить", saving: "Сохраняю…", show: "Показать", hide: "Скрыть", saved: "Сохранено{tail}. Форма сейчас закроется.", savedBack: "Сохранено{tail}. Возвращаю назад.",
     gone: "Эта форма больше не действует: просьба закрыта или прошли сутки. Попросите агента прислать её заново.",
     errors: { forged: "Подпись Telegram не совпала. Откройте форму заново из сообщения бота.", stale: "Форма открыта слишком давно. Откройте её заново из сообщения бота.", "not-allowed": "Этот аккаунт Telegram не допущен к этому боту.", "no-data": "Откройте эту форму кнопкой в Telegram.", space: "В ключе не бывает пробелов.", quote: "В ключе не бывает кавычек.", "line-break": "Ключ — одна строка.", "not-ascii": "В ключе только латинские буквы, цифры и знаки.", empty: "Введите ключ.", "bad-format": "Это не ключ OpenAI: он начинается с sk-.", "key-rejected": "OpenAI не принял этот ключ. Проверьте его в своём аккаунте OpenAI.", "probe-failed": "OpenAI не ответил или отклонил проверку (нет денег на счёте?). Попробуйте позже.", "not-written": "Узел не смог записать ключ. Попробуйте в окне пульта на компьютере." } as Record<string, string>,
     failed: "Не сохранено: {reason}",
@@ -73,7 +73,7 @@ function page(w: Words, ask: Ask | null, token: string, lang: string): string {
 <button type="button" id="save" disabled>${esc(w.save)}</button>
 <p id="ok" class="ok" role="status"></p>`
     : `<h1>${esc(w.title)}</h1><p class="err">${esc(w.gone)}</p>`
-  const cfg = JSON.stringify({ t: token, admin, w: { save: w.save, saving: w.saving, show: w.show, hide: w.hide, saved: w.saved, failed: w.failed, errors: { ...w.errors, ...w.adminErrors }, skipped: w.skipped, adminSaved: w.adminSaved, created: w.created, added: w.added } }).replace(/</g, "\\u003c")
+  const cfg = JSON.stringify({ t: token, admin, quiet: (ask as (Ask & { quiet?: boolean }) | null)?.quiet === true, w: { save: w.save, saving: w.saving, show: w.show, hide: w.hide, saved: w.saved, savedBack: w.savedBack, failed: w.failed, errors: { ...w.errors, ...w.adminErrors }, skipped: w.skipped, adminSaved: w.adminSaved, created: w.created, added: w.added } }).replace(/</g, "\\u003c")
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(w.title)}</title>
 <style>
@@ -96,6 +96,7 @@ post('web_app_ready');post('web_app_expand');
 // 927 (Roma, Telegram 4511: «не работает кнопка вернуться назад … пришлось перегружать приложение»): Telegram's «Назад» over this form —
 // back to the Mini App screen that opened it (its «Ключи», a card), or the form closes when it was opened straight from the bot's button
 ${back.SCRIPT}
+if(C.quiet)window.tgBeforeBack=function(){try{fetch(location.pathname,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({t:C.t,initData:init,cancel:true})})}catch(x){}};
 var k=document.getElementById('k');if(!k)return;var s=document.getElementById('save'),e=document.getElementById('err'),o=document.getElementById('ok'),eye=document.getElementById('eye');
 if(C.admin){var m=document.getElementById('m'),sk=document.getElementById('skip');
   var ready=function(){s.disabled=!m.value.trim();e.textContent=''};m.addEventListener('input',ready);k.addEventListener('input',ready);
@@ -119,7 +120,7 @@ s.addEventListener('click',function(){
   fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:C.t,initData:init,secret:k.value})})
   .then(function(r){return r.json().catch(function(){return{ok:false,reason:String(r.status)}})})
   .then(function(d){
-    if(d&&d.ok){k.value='';k.disabled=true;eye.disabled=true;s.style.display='none';o.textContent=C.w.saved.replace('{tail}',d.tail?' (…'+d.tail+')':'');setTimeout(function(){post('web_app_close')},1800);return}
+    if(d&&d.ok){k.value='';k.disabled=true;eye.disabled=true;s.style.display='none';o.textContent=(tgCanBack?C.w.savedBack:C.w.saved).replace('{tail}',d.tail?' (…'+d.tail+')':'');setTimeout(function(){if(tgCanBack){post('web_app_setup_back_button',{is_visible:false});history.back()}else post('web_app_close')},1500);return}
     var why=d&&d.reason||'?';e.textContent=C.w.errors[why]||C.w.failed.replace('{reason}',why);s.disabled=!k.value.trim();s.textContent=C.w.save})
   .catch(function(x){e.textContent=C.w.failed.replace('{reason}',String(x&&x.message||x));s.disabled=false;s.textContent=C.w.save})
 })})();
@@ -136,7 +137,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const no = (reason: string, status: number) => NextResponse.json({ ok: false, reason }, { status, headers: HEADERS })
   if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) return no("json-only", 415)
-  const body = (await req.json().catch(() => null)) as { t?: unknown; initData?: unknown; secret?: unknown; admin?: unknown; skip?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { t?: unknown; initData?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; cancel?: unknown } | null
   const token = typeof body?.t === "string" && TOKEN.test(body.t) ? body.t : ""
   const ask = token ? (asks.byToken(ROOT, token) as Ask | null) : null
   if (!ask) return no("gone", 410)
@@ -149,6 +150,12 @@ export async function POST(req: NextRequest) {
     return no(signed.reason ?? "refused", 401)
   }
   // 778-3: a newborn element's admin — the two fields or «Пропустить»; the same road as the panel's window
+  // 929: «Назад» on a quiet form the person opened from a Mini App lets go of it — nothing saved, nothing woken, no card left behind
+  if (body?.cancel === true) {
+    if ((ask as Ask & { quiet?: boolean }).quiet !== true) return no("not-quiet", 409)
+    asks.drop(ROOT, ask.id)
+    return NextResponse.json({ ok: true, dropped: true }, { headers: HEADERS })
+  }
   const admin = ask.secret?.kind === "element-admin"
   const r = await saveSecret(ask, admin ? body?.admin : body?.secret, { skip: admin && body?.skip === true })
   if (!r.ok) return no(r.reason, r.status)
