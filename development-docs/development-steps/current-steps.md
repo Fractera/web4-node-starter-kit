@@ -16,9 +16,15 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 932** (Roma 4600, 09:54): the Pult — «Сбросить контекст» (soft/hard window), the update tile in «Ждёт вас», «Этот компьютер» with
-per-element archives. 932-1 mocks done from real markup (logs/932-mocks/, plan `new-steps/932-pult-reset-update-computer.md`), sent to
-Roma with an approval card; nothing is coded before his yes. Open question in the card: element stores in the archive now or later.
+**NOW: 932** (Roma 4600; mocks v3 approved 4622 «Отлично в роботу»). CODED, commit 4defad70, prebuild RC=0, tsc 0, tg-app tests 25/25,
+the real page seen at 390 (eyes 10-17-47 reset, 10-19-45 update tile, 10-22-55 «Система», 10-23-00 data window): reset-door.ts (soft = a
+`pult-reset` line → the agent writes its letter and runs clear --continue; hard = session clear), update-door.ts (bannerView over
+lib/deploy/update-state.ts — moved out of /api/node/update unchanged; hide = data/node/pult-snooze.json a day), system-door.ts + archive.ts
+(the last measurement data/node/pult-system.json; «Ваши» = registry kind user; export by a one-time link /api/node/tg-app/archive?t=,
+element = folder without node_modules/.next* + data/services/<id>, system = data/ without own elements, workshop, backups, model,
+skills catalog + registry, never .env.local; probes: dqtfc 33 MB, system 78 MB). WAITS: Roma's yes to the core build; then proofs on the
+live door (reset soft/hard on a probe? — the main agent is me: hard reset proof = the line in the log; export opens in the phone).
+NOT BUILT: «Загрузить данные» (restore of an element / the system) — 932-5, told to Roma.
 
 **931 + 930 — LIVE on dqtfc (02:07 build, 437fddc took v0.3.284, `taken` recorded e4cfda1), screenshots sent to Roma 4595-4598**
 (logs/eyes/2026-12-08T02-08-56/09-02/09-08): /tg/build matches the approved mock. Root reborn 4095bd3 from v0.3.283, old root in
