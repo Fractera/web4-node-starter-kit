@@ -1,0 +1,76 @@
+import "server-only"
+// AN ELEMENT'S GITHUB AND DEPLOY FOR ITS OWN TELEGRAM MINI APP (node step 929). Roma, 2026-12-08, Telegram 4517: «на вкладке … строительство
+// есть вкладка GitHub есть вкладка развёртывания они не работают. Пожалуйста посмотри как это сделано на основном проекте и реализуй»; the
+// mocks approved on card b9a43714: «Наконец-то ты сделал красиво как я ожидал. Строй именно так».
+// 🔒 THE SAME FUNCTIONS AS THE PANEL'S PAGES, NEVER A SECOND COPY: GitHub — `element-github.ts` (the panel's «GitHub» of an element: its
+// state, «Отправить в GitHub», «Забрать», the repository made by `startReposJob`); deploy — `element-versions.ts` (the facts: the element's
+// own commits, the one on the site from its install stamp) and `element-rollback.ts` (back to a version by a NEW commit); «Выкатить» goes
+// through the deploy door itself with the element's own key. Only THIS element — its key names it at the door (`/api/node/my-build`).
+import { checkElementRemote, elementGithubState, pullElement, pushElement } from "@/lib/web4-items/element-github"
+import { elementVersions } from "@/lib/web4-items/element-versions"
+import { rollbackElement } from "@/lib/web4-items/element-rollback"
+import { readReposJob, startReposJob } from "@/lib/web4-items/element-repos-job"
+import deployLock from "@/lib/deploy/deploy-lock.cjs"
+import token from "@/app/[lang]/(architectLayer)/architect/build/github/_github/server/token.cjs"
+
+type Version = { hash: string; at: string; subject: string }
+export type ElementBuildState = {
+  github: { repo: string | null; ahead: number | null; behind: number | null; dirty: number; lastPushedAt: string | null; canConnect: boolean; connecting: boolean }
+  deploy: { onSite: Version | null; waiting: Version[]; previous: Version[]; running: boolean }
+}
+
+const short = (v: { hash: string; at: string; subject: string }): Version => ({ hash: v.hash.slice(0, 7), at: v.at, subject: v.subject })
+
+/** What the Mini App's GitHub and «Развёртывание» show, from the facts of the node — no network (GitHub is asked only by a press). */
+export function elementBuildState(id: string): ElementBuildState {
+  const gh = elementGithubState(id)
+  const remote = gh.repo ? checkElementRemote(id, false) : null
+  const r = remote && remote.ok ? remote : null
+  const job = readReposJob() as { running?: boolean }
+  const versions = elementVersions(id) ?? []
+  const at = versions.findIndex((v) => v.running)
+  const lock = deployLock.readState() as { running?: boolean; queue?: string[] } | null
+  return {
+    github: {
+      repo: gh.repo, ahead: r ? r.ahead : null, behind: r ? r.behind : null, dirty: gh.dirty, lastPushedAt: gh.lastPushedAt,
+      canConnect: !gh.repo && Boolean((token as { tokenState: () => { configured: boolean } }).tokenState().configured),
+      connecting: !gh.repo && job.running === true,
+    },
+    deploy: {
+      onSite: at >= 0 ? short(versions[at]) : null,
+      // newest first: what stands above the running commit waits; below it — the versions it can go back to
+      waiting: (at >= 0 ? versions.slice(0, at) : versions).slice(0, 10).map(short),
+      previous: at >= 0 ? versions.slice(at + 1, at + 6).map(short) : [],
+      running: lock?.running === true && (lock.queue ?? []).includes(id),
+    },
+  }
+}
+
+type Out = { status: number; body: Record<string, unknown> }
+const fail = (reason: string, status = 409): Out => ({ status, body: { ok: false, reason } })
+
+/** The Mini App's acts on its own element: `push`, `pull`, `connect`, `rollback` (to a version). «Выкатить» is the deploy door's own. */
+export async function elementBuildAct(id: string, act: string, commit: string): Promise<Out> {
+  if (act === "push") {
+    const r = pushElement(id, true) as { ok: boolean; error?: string }
+    return r.ok ? { status: 200, body: { ok: true } } : fail(r.error ?? "push-failed")
+  }
+  if (act === "pull") {
+    const check = checkElementRemote(id, true)
+    if (!check.ok) return fail(check.error)
+    if (check.behind === 0) return { status: 200, body: { ok: true, behind: 0 } }
+    const r = pullElement(id) as { ok: boolean; error?: string }
+    return r.ok ? { status: 200, body: { ok: true, behind: check.behind } } : fail(r.error ?? "pull-failed")
+  }
+  if (act === "connect") {
+    if (elementGithubState(id).repo) return fail("already-connected")
+    if (!(token as { tokenState: () => { configured: boolean } }).tokenState().configured) return fail("no-node-token")
+    startReposJob(id)
+    return { status: 200, body: { ok: true, connecting: true } }
+  }
+  if (act === "rollback") {
+    const r = rollbackElement(id, commit) as { ok: boolean; error?: string }
+    return r.ok ? { status: 200, body: { ok: true } } : fail(r.error ?? "rollback-failed")
+  }
+  return fail("bad-act", 400)
+}
