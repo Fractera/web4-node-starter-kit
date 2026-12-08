@@ -170,6 +170,11 @@ questions («ТЗ 934 хватает»), open only Q-01 (the install screens →
 fetch(» proof runs on the page's own code + the eyes network log (Next's runtime bundle has fetch( — a grep there is a false alarm),
 accepted by me. Expected within an hour: address, commit, screenshots, then the BotFather card to Roma. Nothing to forward back.
 
+**Roma 4751 (15:33):** «Я попросил страницу сделать тем же самым навыком которым ты сделал EXA и один спросил у тебя какой-то навык» →
+a2Roma2a №2 (4752): `wondelai/skills@top-design` (868-5a, Roma's 1912; catalog card: MIT, 2563 stars, 7381 installs, «install»),
+`npm run skills -- hand wondelai/skills@top-design --to dkhq0 --send` on fractera.ai; for a Mini App: its typography and composition,
+colours from themeParams, no scroll libraries (Lenis / GSAP ScrollTrigger fight Telegram's own scroll and swipes).
+
 ## 4. Screens fixed
 
 _(none yet)_
