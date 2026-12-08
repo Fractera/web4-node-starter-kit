@@ -175,6 +175,12 @@ a2Roma2a №2 (4752): `wondelai/skills@top-design` (868-5a, Roma's 1912; catalog
 `npm run skills -- hand wondelai/skills@top-design --to dkhq0 --send` on fractera.ai; for a Mini App: its typography and composition,
 colours from themeParams, no scroll libraries (Lenis / GSAP ScrollTrigger fight Telegram's own scroll and swipes).
 
+**Roma 4753 (15:35):** «получается что теперь вся установка переходит в зону ответственности серверов Fractera и достаточно ли у него
+информация было передано чтобы я больше вообще к тебе не обращался?» → my answer (4754): no, by design — fractera.ai holds only the DOOR
+(the installer page: screens, the command assembled in the phone); the ENGINE is the core (web4-node-starter-kit from the person's fork):
+today `npm run launch` expects an agent at the keyboard (LAUNCH_ASK, PROGRESS lines); it must run from one command unattended, raise the
+person's own bot first and report progress through it — mine. Roma comes to me for (1) the screens → TZs, (2) the core's engine.
+
 ## 4. Screens fixed
 
 _(none yet)_
