@@ -23,6 +23,9 @@ import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-d
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 import { deleteAction } from "@/lib/node/tg-app/delete-door"
+import { resetAction } from "@/lib/node/tg-app/reset-door"
+import { updateAction } from "@/lib/node/tg-app/update-door"
+import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
 import { fileAction, transcribeVoice } from "@/lib/node/person-ask-files"
 
@@ -152,6 +155,23 @@ export async function POST(req: NextRequest) {
     if (!r.ok) return no(r.reason, r.status)
     await closeAsk(id, { saved: r.saved, via: "telegram" })
     return NextResponse.json({ ok: true, tail: r.saved.tail, ...(r.saved.admin ? { admin: r.saved.admin } : {}) }, { headers: HEADERS })
+  }
+
+  // 932-4 (Roma 4600, 4616): «Система» — «Проверить ресурсы», an element's data card, a download link (lib/node/tg-app/system-door.ts)
+  if (action === "system") {
+    const b = body as { do?: unknown; id?: unknown } | null
+    const out = await systemAction(b?.do, b?.id, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  // 932-3 (Roma 4600): the update tile of «Ждёт вас» — «Обновить» or «Скрыть» (lib/node/tg-app/update-door.ts)
+  if (action === "update") {
+    const out = await updateAction((body as { do?: unknown } | null)?.do, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  // 932-2 (Roma 4600): «Сбросить контекст» — soft (the agent's letter first) or hard (lib/node/tg-app/reset-door.ts)
+  if (action === "reset") {
+    const out = await resetAction((body as { mode?: unknown } | null)?.mode)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
 
   // 779-2 (the owner, 2026-11-17, Telegram 462): the main agent's model and effort from the Pult's card. Opus takes the chosen effort,

@@ -263,7 +263,7 @@ await t('893: two or more waiting cards — one sideways row that snaps, 85% wid
 })
 await t('893-5: a card is a window — one act button, Telegram\'s Back closes it, the notices carousel with «Понятно», «Выполнить» polls its run', () => {
   const ru = page.html('ru')
-  assert.ok(ru.includes("post('web_app_setup_back_button',{is_visible:true})") && ru.includes("if(t==='back_button_pressed'&&win)closeWin()"), 'Back')
+  assert.ok(ru.includes("post('web_app_setup_back_button',{is_visible:true})") && ru.includes("if(t==='back_button_pressed'&&win){if(win.kind==='data'){openWin('system','node');return}closeWin()}"), 'Back closes a window; 932-4: an element\'s data goes back to «Система»')
   assert.ok(ru.includes("var wv=winView(s);if(wv){main.appendChild(wv);return}"), 'the window takes the screen')
   assert.ok(ru.includes("row(main,nts,noticeTile)") && ru.includes("call({action:'seen',id:n.id})"), 'the notices carousel and «Понятно»')
   assert.ok(ru.includes("call({action:'run',id:a.id})") && ru.includes("call({action:'runStatus',id:a.id})"), '«Выполнить»')
@@ -307,6 +307,21 @@ await t('903-2: the delete card opens its own window (name, loss sheet, the type
   const buildTag = new Function('el', 'W', `${pick('buildTag', '\n')}; return buildTag`)((tag, cls, text) => ({ text, setAttribute() {} }), { noClaude: 'не вошёл в Claude' })
   assert.equal(buildTag({ free: true, claude: 'none' }), null, 'free — the free badge, not «не вошёл в Claude»')
   assert.equal(buildTag({ free: false, claude: 'none' }).text, 'не вошёл в Claude')
+})
+
+// 932 (Roma 4600, 4608, 4616; the mock approved 4622): the reset icon and its window, the update tile, «Система» with its data windows
+await t('932: «Сбросить контекст» is an icon of the context card (soft first, hard, «Отмена»); the update tile stands first in «Ждёт вас» with «Обновить»/«Скрыть»; «Система» — the last measurement, the dashboard icon, «Ваши» with a data icon each, «Системные» with ONE export (negative: no keys file, a system row has no data icon)', () => {
+  for (const l of ['ru', 'en']) {
+    const h = page.html(l)
+    assert.ok(h.includes("hd.appendChild(ib('reset',W.rsIcon,function(){openWin('reset','build')}))"), `${l}: the icon in the context card's head line`)
+    assert.ok(h.includes("call({action:'reset',mode:mode})") && h.includes("[['soft','',W.rsSoft"), `${l}: soft first, then hard`)
+    assert.ok(h.includes('if(s.release)askBox.appendChild(updTile(s.release));') && h.includes("call({action:'update',do:what})"), `${l}: the update tile and its acts`)
+    assert.ok(h.includes("main.appendChild(sysGauge(s.system,true))") && h.includes("ib('dash',W.syOpen,function(){openWin('system','node')})"), `${l}: the cover opens «Система»`)
+    assert.ok(h.includes("if(x.own)r.appendChild(ib('db',W.syData,function(){openWin('data',x.id)},'db'));else r.appendChild(el('span','gap'))"), `${l}: only own elements carry the data icon`)
+    assert.ok(h.includes("call({action:'system',do:'check'})") && h.includes("call({action:'system',do:'link',id:what})") && h.includes("post('web_app_open_link'"), `${l}: check and the one-time link in the browser`)
+  }
+  const ru = page.html('ru')
+  assert.ok(ru.includes('Мягкий сброс') && ru.includes('Жёсткий сброс') && ru.includes('Выгрузить данные системы') && ru.includes('Ключи узла в файл не входят'), 'the approved words')
 })
 
 rmSync(tmp, { recursive: true, force: true })
