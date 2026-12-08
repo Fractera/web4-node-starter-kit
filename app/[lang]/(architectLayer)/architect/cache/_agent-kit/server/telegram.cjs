@@ -605,9 +605,20 @@ const idleKey = (service) => `__web4TelegramIdle:${service}`
 // with the channel door, and a require by a computed path does not build (✗ 552-6).
 const silentServer = () => readJson(path.join(/* turbopackIgnore: true */ ROOT, 'data', 'node', 'server.json'), {})?.phase === 'silent'
 
+/**
+ * 934-E3: the install agent of a fresh node reads this bot — `scripts/install-agent.mjs` holds `install-agent.json` {pid} in the bot's
+ * folder while it leads the install in Telegram, and `npm run launch` starts the node in the middle of it. The core's own poller keeps
+ * off: a bot has ONE reader (two → Telegram's 409 and the person's messages split between them). A dead pid is no reader.
+ */
+function installAgentReads(service) {
+  const pid = Number(readJson(path.join(stateDir(service), 'install-agent.json'), null)?.pid)
+  if (!(pid > 1)) return false
+  try { process.kill(pid, 0); return true } catch (e) { return e.code === 'EPERM' }
+}
+
 async function idleTick(service) {
   const token = storedToken(service)
-  if (!token || running(service)) return
+  if (!token || running(service) || installAgentReads(service)) return
   const got = await tg(token, 'getUpdates', { allowed_updates: ['message', 'callback_query'], timeout: 0 })
   // 409 — бота читает кто-то другой (канал только что поднялся): уступаем без шума.
   if (!got.ok || !Array.isArray(got.result) || got.result.length === 0) return

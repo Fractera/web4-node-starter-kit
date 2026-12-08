@@ -154,6 +154,28 @@ await t('937 negative: nothing waits — takeQueue gives nothing and touches no 
   assert.equal(calls.length, 0)
 })
 
+await t('934-E3: while the install agent reads the bot (its lock names a live pid) the core does not read it at all', async () => {
+  calls.length = 0
+  put(`data/services/${EL}/channel/telegram/install-agent.json`, JSON.stringify({ pid: process.pid }))
+  let started = false
+  telegram.setStarter(async () => { started = true; return { ok: true } })
+  let asked = 0
+  const real = globalThis.fetch
+  globalThis.fetch = async (url, init) => { if (String(url).endsWith('/getUpdates')) asked++; return real(url, init) }
+  try { await telegram.idleTick(EL) } finally { globalThis.fetch = real }
+  assert.equal(asked, 0, 'getUpdates was called')
+  assert.equal(started, false)
+})
+
+await t('934-E3 negative: a lock of a dead install agent is no reader — the core reads the bot again', async () => {
+  put(`data/services/${EL}/channel/telegram/install-agent.json`, JSON.stringify({ pid: 999999 }))
+  let started = null
+  telegram.setStarter(async (_s, opts) => { started = opts; return { ok: true, channelReady: async () => ({ up: true, seconds: 1 }) } })
+  await tick('включить')
+  assert.ok(started, 'the bare word started the agent')
+  rmSync(join(tmp, `data/services/${EL}/channel/telegram/install-agent.json`), { force: true })
+})
+
 process.chdir(ROOT)
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===WAKE_BUTTON_FAILED=== ${passed} passed` : `===WAKE_BUTTON_OK=== ${passed} passed`)

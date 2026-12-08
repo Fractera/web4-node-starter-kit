@@ -141,7 +141,7 @@ export async function serve({ port = 0, open = true } = {}) {
       const bot = readJson(join(TG, 'bot.json'))
       const mark = readJson(join(TG, 'activation.json'))?.nonce
       const link = bot?.username ? `https://t.me/${bot.username}${mark ? `?start=${mark}` : ''}` : null
-      return send(res, 200, { old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, base: baseState(), claude: claudeSignedIn(), login: s.login, bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null })
+      return send(res, 200, { old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, base: baseState(), claude: claudeSignedIn(), login: s.login, bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, agent: s.agent ?? null })
     }
     if (req.method === 'POST' && door === 'old') {
       const { act } = await body(req)
@@ -175,6 +175,16 @@ export async function serve({ port = 0, open = true } = {}) {
   })
   await new Promise((r) => server.listen(port, '127.0.0.1', r))
   read()
+  // 934-E3: the moment the three facts hold — the base installed, the person admitted, Claude signed in — the install agent starts in
+  // Telegram (detached: it outlives this window and Desktop); the window then only says «пишите в Telegram» and leaves in two minutes.
+  const ready = setInterval(() => {
+    if (s.agent || !admitted() || !baseState().done || claudeSignedIn() !== true) return
+    s.agent = new Date().toISOString()
+    spawnSync(process.execPath, [join(ROOT, 'scripts', 'spawn-free.mjs'), join(ROOT, 'scripts', 'install-agent.mjs')], { cwd: ROOT, stdio: 'ignore', windowsHide: true })
+    clearInterval(ready)
+    if (!process.env.FRACTERA_WINDOW_STAY) setTimeout(() => process.exit(0), 120_000).unref()
+  }, 3000)
+  ready.unref?.()
   const url = `${origin()}/${secret}/`
   mkdirSync(dirname(STATE), { recursive: true })
   writeSecret(STATE, JSON.stringify({ url, pid: process.pid, at: new Date().toISOString() }))
