@@ -192,6 +192,15 @@ The section «Screens fixed» below is therefore not mine any more.
 (sent as a file): the task, D1–D3 verbatim, Telegram facts with sources, the draft of screens (not approved), the laws, the one seam —
 the command format, mine, when Roma gives the word for the engine. Then I rest (done --close).
 
+### 2026-12-08 16:55 Canary — the Spain line in the final message (Telegram 4782)
+
+Roma: «нужно сказать честно … в Испании пользователя будут разочарование так как он не увидит Telegram мини в приложении если идёт
+футбол … в каком-то сообщении которое будет подгрузить итог?» Decision (mine, said to him): the final message of the install (the main
+agent's first words, `===WELCOME===`) carries one honest line ONLY when the person's zone is Spain (Europe/Madrid, Atlantic/Canary,
+Africa/Ceuta — `lib/node/person-zone.cjs`): on LaLiga match days Spanish operators block Cloudflare addresses, the Pult and the site may
+not open during a match; the bot and the conversation always work; after the match it comes back. Source to link: hayahora.futbol.
+The Pult itself, when it cannot load, is a blank Telegram screen we do not control — so the line goes into the message, not the app.
+
 ## 4. Screens fixed
 
 _(none yet)_
