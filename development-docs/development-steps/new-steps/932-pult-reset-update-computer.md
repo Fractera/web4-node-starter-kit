@@ -24,6 +24,14 @@ Mocks v2 (10:05): main 10-05-04-865Z, computer 10-05-08-545Z, the element's data
 buttons (lucide rotate-ccw, database) inline SVG in the head line of each card; the element row's database icon opens «Данные элемента»
 with «Выгрузить данные» / «Загрузить данные».
 
+Roma 4616 (10:12): «нужно явно указать название карточки: система … иконку … как иконку дашборд … открываем тот экран … там уже будет
+нормальная кнопка проверить ресурсы и именно эта кнопка будет вызывать состояние слайдера на обложке»; «все системные должны быть
+объединены в одну группу … скачал и загрузил сразу полностью всё таким образом отделить пользовательские данные от системных».
+Mocks v3 (10:13): cover 10-13-35-127Z, «Система» 10-13-38-973Z — groups «Ваши элементы» (registry kind user: root, cck60, a7v66, k9u76,
+dqtfc — each its database icon) and «Системные» (kind core + the core + services, no buttons) with ONE «Данные системы» card: «Выгрузить
+данные системы» / «Загрузить данные системы» (the base: the node-remove archive door). My proposal: the node's keys NOT in that file (it
+passes the phone) — re-entered by secure forms on the new server; custom elements' store rows travel with the system data.
+
 ## 932-2 — «Сбросить контекст» (main agent's context card)
 - A soft button at the bottom-right of the context card → a Pult window (the Pult's one window kind, Telegram «Назад» closes it): the fill
   line, «Мягкий» (primary — the agent writes its letter, then `session -- clear --continue`) and «Жёсткий» (`session -- clear`, the fresh
