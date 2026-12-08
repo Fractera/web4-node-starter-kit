@@ -7,6 +7,9 @@
 # Markers for the agent: ===BASE_DONE=== · ===NODE_EXISTS=== <folder> (exit 3) · ===BASE_FAILED=== <stage> (exit 1) · ===CLOUD_REFUSED===.
 # Windows: install.ps1, the same stages.
 set -u
+# 934-E2 (Roma, Telegram 4812): `--rehearsal` — the same window and the same bot, nothing installed: the stages pass by the clock.
+REHEARSAL=0
+[ "${1:-}" = "--rehearsal" ] && REHEARSAL=1
 cd "$(dirname "$0")" || exit 1
 ROOT=$(pwd)
 mkdir -p logs
@@ -54,6 +57,13 @@ fi
 gbin="$(npm prefix -g 2>/dev/null)/bin"
 [ -d "$gbin" ] && PATH="$gbin:$PATH"
 PATH="$HOME/.local/bin:$PATH"; export PATH
+
+if [ "$REHEARSAL" = 1 ]; then
+  FRACTERA_REHEARSAL=1 node scripts/spawn-free.mjs scripts/install-window.mjs >> "$LOG" 2>&1
+  echo 'Открылось окошко в браузере — это репетиция установки: ничего не ставится, бот настоящий.'
+  echo '===REHEARSAL_WINDOW==='
+  exit 0
+fi
 
 # 934-E2: the window «Твой бот» opens now, before the packages — the person makes the bot with BotFather while the base installs.
 # One window per folder: a second start only brings the browser back to it. Until its page exists (its words wait for Roma) — none.

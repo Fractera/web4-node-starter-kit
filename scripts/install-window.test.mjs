@@ -100,6 +100,23 @@ try {
     assert.equal(kit.connected('build'), true)
     assert.equal(kit.personLang('build'), 'ru')
   })
+
+  await t('934-E2 rehearsal: in the new bot — what we will do and «Активировать»; only the admitted person\'s press ends it', async () => {
+    calls.length = 0
+    queue = [
+      { update_id: 20, callback_query: { id: 'q1', from: { id: 5 }, data: 'rehearsal:go', message: { message_id: 1 } } },
+      { update_id: 21, callback_query: { id: 'q2', from: { id: 777 }, data: 'rehearsal:go', message: { message_id: 1 } } },
+    ]
+    const r = await win.rehearsalTalk()
+    assert.equal(r.ok, true)
+    const hello = calls.find((c) => c.method === 'sendMessage')
+    assert.equal(hello.body.chat_id, '777')
+    assert.match(hello.body.text, /агент установки[\s\S]*Начинаем\?/)
+    assert.equal(hello.body.reply_markup.inline_keyboard[0][0].text, 'Активировать')
+    const answered = calls.filter((c) => c.method === 'answerCallbackQuery').map((c) => c.body.callback_query_id)
+    assert.deepEqual(answered, ['q2'], 'a stranger\'s press is not answered')
+    assert.match(calls.filter((c) => c.method === 'sendMessage').at(-1).body.text, /репетиция/)
+  })
 } finally {
   server.close(); api.close()
   rmSync(tmp, { recursive: true, force: true })
