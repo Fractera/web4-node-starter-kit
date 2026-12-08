@@ -28,7 +28,7 @@ html, body { margin: 0; min-height: 100%; background: var(--night); color: var(-
 .column { width: 100%; max-width: 38rem; display: flex; flex-direction: column; align-items: center; }
 .wordmark { margin: 0; font-weight: 850; font-size: clamp(2.75rem, 6vw, 5rem); line-height: .92; letter-spacing: -.045em; text-align: center; text-wrap: balance; }
 .accent { color: var(--primary); }
-.lead { margin: 1.25rem 0 0; font: 500 clamp(1.05rem, 3.6vw, 1.3rem)/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.02em; text-align: center; }
+.lead { margin: 1.25rem 0 0; font: 500 clamp(1.05rem, 3.6vw, 1.3rem)/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.02em; text-align: center; text-wrap: balance; }
 .why { margin: .5rem 0 0; color: var(--muted); text-align: center; text-wrap: pretty; max-width: 34rem; font-size: .95rem; }
 .rise { animation: rise 900ms cubic-bezier(.23, 1, .32, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0 0; } }
@@ -105,58 +105,9 @@ details { margin-top: .9rem; color: var(--muted); font-size: .9rem; } summary { 
     <p class="foot" id="foot" data-block="iw12"></p>
   </div>
 </main>
+<script src="words.js"></script>
 <script>
-const WORDS = {
-  ru: {
-    lead: 'Ставим ваш мир агентов на этот компьютер',
-    why: 'Это окно — установщик Fractera. Не закрывайте его: здесь вы подключите своего бота в Telegram, а дальше вся установка пойдёт там.',
-    steps: { node: 'Node.js', check: 'Поиск прежней установки Fractera', claude: 'Claude Code', packages: 'Пакеты узла', telegram: 'Telegram агентов' },
-    checkNone: 'Прежней установки нет — ставим новую', checkFound: 'Найдена прежняя установка Fractera',
-    searchTitle: 'Ищу прежнюю установку Fractera…', searchText: 'Если найдётся — предложу удалить её или оставить.',
-    eta: 'Основа ставится обычно 2–5 минут — бота можно создавать прямо сейчас', ready: 'Основа готова',
-    oldTitle: 'На этом компьютере уже есть Fractera', running: 'работает', stopped: 'остановлен', elements: 'элементов',
-    loss: 'Если удалить: сайты старого узла перестанут отвечать, его бот замолчит. Папка с проектами и данными останется на диске. Другие программы не трогаем.',
-    remove: 'Удалить старый и поставить новый', keep: 'Оставить старый', more: 'Подробнее',
-    sureTitle: 'Точно удалить этот узел?', sureText: (f) => `Узел в ${f} перестанет работать: его сайты и бот замолчат. Папка с проектами и данными останется.`, sure: 'Да, удалить его', back: 'Назад',
-    oldMore: 'Снимаем только процессы старого узла и его автозапуск. Вернуть его можно командой npm run serve:start в его папке.',
-    botTitle: 'Создайте своего бота', s1: 'Откройте BotFather и отправьте уже набранную /newbot', s1btn: 'Открыть BotFather',
-    s2: 'Имя:', s3: 'Ник:', s4: 'Скопируйте ответ BotFather целиком и вставьте сюда', copy: 'Скопировать', copied: 'Скопировано ✓',
-    field: 'Ответ BotFather', connect: 'Подключить', botMore: 'Бот — ваш личный канал с агентами. Токен остаётся только на этом компьютере.',
-    'bad-format': 'В тексте нет токена — скопируйте ответ BotFather целиком', 'token-rejected': 'Telegram не узнал этот токен — скопируйте ответ BotFather целиком ещё раз', 'telegram-unreachable': 'Нет связи с Telegram — проверьте интернет и нажмите ещё раз',
-    openTitle: 'Откройте своего бота', open: 'Открыть', qr: 'или наведите камеру телефона', wait: 'Нажмите «Старт» в Telegram — я жду',
-    loginTitle: 'Войдите в Claude', loginText: 'Откроется страница Anthropic. Войдите той же подпиской Pro или Max, что и в Claude Desktop.', login: 'Войти в Claude', loginWait: 'Жду входа…', loginLink: 'Если страница не открылась — нажмите сюда',
-    confirmTitle: 'Бот подключён ✓', confirmText: (b) => `В @${b} нажмите «Начать установку».`,
-    waitTitle: 'Установка подтверждена ✓', waitText: (b) => `Агент установки начнёт в @${b}, как только основа встанет.`,
-    doneTitle: 'Готово — дальше в Telegram', doneText: (b) => `Агент установки уже пишет вам в @${b}. Это окно и Claude Desktop можно закрыть.`,
-    keptTitle: 'Установка остановлена', keptText: (f) => `Ничего не изменено. Ваш узел — в ${f}. Обновить его: напишите его боту «поставь обновление Fractera».`,
-    foot: 'Fractera · окно работает только на этом компьютере',
-  },
-  en: {
-    lead: 'Installing your world of agents on this computer',
-    why: 'This window is the Fractera installer. Keep it open: here you connect your own Telegram bot, and the rest of the install goes on there.',
-    steps: { node: 'Node.js', check: 'Looking for an earlier Fractera', claude: 'Claude Code', packages: 'Node packages', telegram: 'Agents’ Telegram' },
-    checkNone: 'No earlier install — installing a new one', checkFound: 'An earlier Fractera is found',
-    searchTitle: 'Looking for an earlier Fractera…', searchText: 'If one is found, I offer to remove it or keep it.',
-    eta: 'The base usually takes 2–5 minutes — you can create the bot right now', ready: 'The base is ready',
-    oldTitle: 'Fractera is already on this computer', running: 'running', stopped: 'stopped', elements: 'elements',
-    loss: 'If removed: the old node’s sites stop answering and its bot goes quiet. The folder with projects and data stays on disk. Other programs are not touched.',
-    remove: 'Remove the old one and install the new', keep: 'Keep the old one', more: 'Details',
-    sureTitle: 'Remove this node for sure?', sureText: (f) => `The node in ${f} stops: its sites and its bot go quiet. The folder with projects and data stays.`, sure: 'Yes, remove it', back: 'Back',
-    oldMore: 'Only the old node’s processes and its autostart are taken off. It comes back with npm run serve:start in its folder.',
-    botTitle: 'Create your bot', s1: 'Open BotFather and send the /newbot already typed', s1btn: 'Open BotFather',
-    s2: 'Name:', s3: 'Username:', s4: 'Copy BotFather’s whole answer and paste it here', copy: 'Copy', copied: 'Copied ✓',
-    field: 'BotFather’s answer', connect: 'Connect', botMore: 'The bot is your own channel to your agents. The token stays on this computer only.',
-    'bad-format': 'No token in the text — copy BotFather’s whole answer', 'token-rejected': 'Telegram does not know this token — copy BotFather’s whole answer again', 'telegram-unreachable': 'No connection to Telegram — check the internet and press again',
-    openTitle: 'Open your bot', open: 'Open', qr: 'or point your phone’s camera', wait: 'Press «Start» in Telegram — I am waiting',
-    loginTitle: 'Sign in to Claude', loginText: 'Anthropic’s page opens. Sign in with the same Pro or Max plan as in Claude Desktop.', login: 'Sign in to Claude', loginWait: 'Waiting for the sign-in…', loginLink: 'If the page did not open — press here',
-    confirmTitle: 'The bot is connected ✓', confirmText: (b) => `In @${b}, press «Start the install».`,
-    waitTitle: 'The install is confirmed ✓', waitText: (b) => `The install agent starts in @${b} as soon as the base is in.`,
-    doneTitle: 'Done — on to Telegram', doneText: (b) => `The install agent is writing to you in @${b}. You may close this window and Claude Desktop.`,
-    keptTitle: 'The install stopped', keptText: (f) => `Nothing changed. Your node is in ${f}. To update it, write to its bot «install the Fractera update».`,
-    foot: 'Fractera · this window works on this computer only',
-  },
-}
-const lang = (navigator.language || 'en').toLowerCase().startsWith('ru') ? 'ru' : 'en'
+const lang = [...(navigator.languages ?? []), navigator.language].map((l) => String(l ?? '').toLowerCase().split('-')[0]).find((l) => WORDS[l]) ?? 'en'
 const W = WORDS[lang]
 document.documentElement.lang = lang
 const $ = (id) => document.getElementById(id)

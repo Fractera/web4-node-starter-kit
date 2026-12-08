@@ -19,6 +19,7 @@
 // скриншотом: ✗ измерено 2026-11-04 — страницы пульта сами прокручиваются к содержимому, и полосы над шапкой уходят за край) ·
 // --no-js (722-6, владелец 2026-11-11: «все должно работать с выключенным JavaScript вот меню это именно то что нужно тестировать»):
 // страница без JavaScript — видно то, что получает человек и поисковик без скриптов; клики по островкам в этом режиме ничего не делают.
+// --locale <tag> (934-E6): the browser speaks that language — a page that picks its words by navigator.language shows them.
 // --telegram (912-3, Roma, Telegram 3650: «на твоих рисунках исчезла кнопка в чат»): the page believes it runs inside Telegram's WebView
 // (`window.TelegramWebviewProxy`, whose events go nowhere) — a Mini App shows what only Telegram shows, its «Перейти в чат» first.
 import { mkdirSync } from 'node:fs'
@@ -27,7 +28,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-const url = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(click|measure|width|height|wait|out)$/))
+const url = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(click|measure|width|height|wait|out|locale)$/))
 const many = (name) => args.flatMap((a, i) => (a === `--${name}` && args[i + 1] ? [args[i + 1]] : []))
 const one = (name, fallback) => many(name)[0] ?? fallback
 
@@ -59,11 +60,12 @@ const { browser, via } = await launch()
 const width = Number(one('width', 1440))
 const height = Number(one('height', 900))
 const noJs = args.includes('--no-js')
+const locale = one('locale', '') // 934-E6: the browser's language (navigator.language), e.g. de-DE, tr-TR, zh-CN
 const dark = args.includes('--dark')
 const light = args.includes('--light')
 // 922-5: no flag → a FRESH visitor: no saved choice, a light system scheme — the page's own default shows
 const theme = dark ? 'dark' : light ? 'light' : null
-const context = await browser.newContext({ viewport: { width, height }, colorScheme: dark ? 'dark' : 'light', javaScriptEnabled: !noJs })
+const context = await browser.newContext({ viewport: { width, height }, colorScheme: dark ? 'dark' : 'light', javaScriptEnabled: !noJs, ...(locale ? { locale } : {}) })
 // 🔒 ТЕМА — ВЫБОРОМ ПОСЕТИТЕЛЯ, НЕ ТОЛЬКО СХЕМОЙ СИСТЕМЫ. ✗ Измерено 2026-11-12 (725, живая проверка вкладки «Инструменты»):
 // `--dark` ставил лишь `prefers-color-scheme`, а тема по умолчанию — «light» (`NEXT_PUBLIC_DEFAULT_THEME`, `shell-init.tsx`) и
 // схему системы не читает — каждый «тёмный» скриншот был светлым, и проверка «обе темы» молча проверяла одну. Теперь «глаза» ставят

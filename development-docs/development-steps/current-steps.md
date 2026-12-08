@@ -33,10 +33,17 @@ without the rehearsal word) and ran the REAL install.sh → the window offered t
 press «Удалить», close the tab). The auto-mode classifier refused my `kill 75813` of that window (pid 75813, ~/fractera) — it may still
 run with the OLD one-press page; never work around that refusal. Fixed in a1f3ebf8 (the word in CLAUDE.md + the second press).
 
-**Next action, exactly:** wait for Roma. If he reruns the rehearsal: a NEW empty folder (~/fractera holds the old clone) + the link
-`https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench репетиция`; read what Desktop's agent did. Then: his remarks → a real
+**Next action, exactly:** wait for Roma. 19:02 (after a reset and a 5-hour-limit stop, his «Еще раз попробуй» 4844) — card
+a6a72e6a dropped at 19:25 (4849: «я вынужден делать в терминале Claude Code») → card e014320e: a NEW Terminal window, `mkdir ~/fractera-test
+&& cd ~/fractera-test && claude "<workbench link> репетиция"`; on «Готово» read what that CLI agent did in ~/fractera-test, then close it. Then: his remarks → a real
 pass on a computer WITHOUT Fractera → the full prebuild → a Fractera release (Fractera main first, then the fork's main; pattern
 `logs/873-release.sh`; never `--no-verify`). This node's own core build only on his explicit yes.
+
+**E6 — nine languages (Roma 4853, 19:30; plan in 934-engine-plan.md):** the window (`scripts/install-window/words.js`, browser's
+list), the bot's first talk (`talk.json`, Telegram language) and the bot menu (`commands.json` what.<lang>) in ru en de es fr it pt tr zh,
+else English; test:install-window 11/11, check:agent-kits green (934-E2's four unmarked sends marked 639 — the prebuild would have failed),
+eyes de/tr/zh/fr screenshots looked at; `npm run eyes -- --locale <tag>` is new. The node's panel and its own service lines stay en/ru —
+a separate step after the release, his word first.
 
 **Clues to keep:** Roma 4806 — one short question at a time, no stream of replies (memory no-message-storm); a question = a card, the
 last message. Measured: the CLI in a clean home is NOT signed in (Desktop sharing unmeasured). Telegram usernames: letters, digits, _

@@ -1,11 +1,11 @@
-// TESTS OF THE INSTALL WINDOW'S DOORS (node step 934-E2). `npm run test:install-window`.
+// TESTS OF THE INSTALL WINDOW'S DOORS (node step 934-E2; its nine languages — 934-E6). `npm run test:install-window`.
 // A fake Bot API on loopback (FRACTERA_TG_API) and a bot folder of its own (FRACTERA_TG_DIR); pm2 of its own (PM2_HOME): nothing of this
 // node is touched. Two planes: the doors' answers, and the files read back by the agent kit's own telegram.cjs (the reader that comes
 // next). Negative controls: a foreign Origin, a path without the secret, a token Telegram refuses, a wrong mark, a group chat, the token
 // looked for in every answer.
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -21,6 +21,7 @@ const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ $
 
 // the fake Bot API: getMe knows TOKEN only; getUpdates hands out the queued updates once
 const calls = []
+const SENT = (c) => c.method === 'sendMessage' // 639: остаётся — the window's own messages stay; the test reads them back from the fake Bot API
 let queue = []
 const api = createServer((req, res) => {
   let b = ''
@@ -103,8 +104,8 @@ try {
 
   await t('934-E2: after «Старт» the window\'s own talk — what the install does and «Начать установку»; only the admitted person\'s press confirms', async () => {
     // the window started this talk itself right after the admission above; the presses come now
-    for (let i = 0; i < 50 && !calls.some((c) => c.method === 'sendMessage'); i++) await new Promise((r) => setTimeout(r, 100))
-    const hello = calls.find((c) => c.method === 'sendMessage')
+    for (let i = 0; i < 50 && !calls.some(SENT); i++) await new Promise((r) => setTimeout(r, 100))
+    const hello = calls.find(SENT)
     assert.equal(hello?.body.chat_id, '777')
     assert.match(hello.body.text, /агент установки[\s\S]*Начинаем\?/)
     assert.equal(hello.body.reply_markup.inline_keyboard[0][0].text, 'Начать установку')
@@ -127,7 +128,59 @@ try {
     queue = [{ update_id: 30, callback_query: { id: 'q3', from: { id: 777 }, data: 'install:go', message: { message_id: 2 } } }]
     const r = await talk
     assert.equal(r.ok, true)
-    assert.match(calls.filter((c) => c.method === 'sendMessage').at(-1).body.text, /репетиция/)
+    assert.match(calls.filter(SENT).at(-1).body.text, /репетиция/)
+  })
+  // 934-E6 (Roma 4853): nine languages — the window by the browser's list, the bot and its menu by the person's Telegram language
+  const NINE = ['ru', 'en', 'de', 'es', 'fr', 'it', 'pt', 'tr', 'zh']
+  const WORDS = new Function(`${readFileSync(join(ROOT, 'scripts', 'install-window', 'words.js'), 'utf8')}\nreturn WORDS`)()
+  const TALK = JSON.parse(readFileSync(join(ROOT, 'scripts', 'install-window', 'talk.json'), 'utf8'))
+
+  await t('934-E6: the bot talks in the person\'s Telegram language — de German, zh-hans Chinese; ja gets English (negative)', async () => {
+    let id = 40
+    for (const [lang, hello, button, end] of [
+      ['de', /Installationsagent[\s\S]*anfangen\?/, 'Installation starten', /Probelauf/],
+      ['zh-hans', /安装智能体[\s\S]*开始吗/, '开始安装', /彩排/],
+      ['ja', /install agent[\s\S]*Shall we start\?/, 'Start the install', /rehearsal/],
+    ]) {
+      writeFileSync(join(TG, 'person.json'), JSON.stringify({ lang, source: 'telegram' }))
+      calls.length = 0
+      const talk = win.confirmTalk({ rehearsal: true })
+      for (let i = 0; i < 50 && !calls.some(SENT); i++) await new Promise((r) => setTimeout(r, 50))
+      const first = calls.find(SENT)
+      assert.match(first?.body.text ?? '', hello, lang)
+      assert.equal(first.body.reply_markup.inline_keyboard[0][0].text, button, lang)
+      queue = [{ update_id: id++, callback_query: { id: `q-${lang}`, from: { id: 777 }, data: 'install:go', message: { message_id: 3 } } }]
+      assert.equal((await talk).ok, true)
+      assert.match(calls.filter(SENT).at(-1).body.text, end, lang)
+    }
+  })
+
+  await t('934-E6: the window\'s words — nine languages with every key of en, no HTML characters, each names its bot\'s button; the page loads words.js from the door', async () => {
+    const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`])).sort().join()
+    assert.deepEqual(Object.keys(WORDS), NINE)
+    for (const l of NINE) {
+      assert.equal(keys(WORDS[l]), keys(WORDS.en), `keys of ${l}`)
+      const texts = Object.values(WORDS[l]).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'object' ? Object.values(v) : [v('x')]))
+      assert.ok(!texts.some((v) => /[<>&]/.test(v)), `HTML characters in ${l}`)
+      assert.ok(WORDS[l].confirmText('b').includes(TALK[l].go), `the window of ${l} names the bot's button «${TALK[l].go}»`)
+    }
+    const page = readFileSync(join(ROOT, 'scripts', 'install-window', 'page.html'), 'utf8')
+    assert.ok(page.indexOf('<script src="words.js"></script>') > 0 && page.indexOf('<script src="words.js"></script>') < page.indexOf('<script>\n'), 'words.js loads before the page script')
+    assert.ok(!page.includes('const WORDS'), 'no second copy of the words in the page')
+    const r = await fetch(`${url}words.js`)
+    assert.equal(r.status, 200); assert.match(r.headers.get('content-type'), /javascript/)
+    assert.equal(await r.text(), readFileSync(join(ROOT, 'scripts', 'install-window', 'words.js'), 'utf8'))
+    assert.equal((await fetch(`${origin}/words.js`)).status, 404, 'not without the secret (negative)')
+  })
+
+  await t('934-E6: the bot\'s menu in nine languages — pt-br Portuguese, ja English (negative); every line ≤ 256, the list passes its check', async () => {
+    const cmds = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'commands.cjs'))
+    const list = cmds.safeLoad()
+    assert.deepEqual(cmds.check(list), [])
+    for (const c of list) for (const l of NINE) assert.ok(c.what[l] && c.what[l].length <= 256, `${c.id}.${l}`)
+    assert.match(cmds.menu('pt-br')[0].description, /^Lembre/)
+    assert.equal(cmds.menu('ja')[0].description, list[0].what.en)
+    assert.match(cmds.humanList('tr'), /^Düğümün komutları/)
   })
 } finally {
   server.close(); api.close()

@@ -53,6 +53,15 @@ Proof: the bot answers as the main agent; no 409 in the logs; the «Пульт»
 **E5 — the words.** `fractera-launch.md` (Desktop path first, the CLI path second), README «How to install», the head of `CLAUDE.md`,
 the channel post by section 2 of the server's letter, through `humanizer`.
 
+**E6 — nine languages of the install flow** (Roma 4853, 19:30: «Можем ли мы тянуть сразу наш проект на: русский английский немецкий
+испанский французский итальянский португальский Турецкий китайский?»; my answer 4854: the window, the bot's first talk and its menu now,
+the node's panel — a separate step after the release). ru, en, de, es, fr, it, pt, tr, zh: the window's words move to
+`scripts/install-window/words.js` (the browser's language list picks), the bot's talk to `scripts/install-window/talk.json` (the person's
+Telegram language), the menu's lines in `lib/agent-kit/commands.json` (`what.<lang>`, ru and en required, each ≤ 256); any other
+language — English. The agents already speak any language (`firstPrompt`, `welcomeTask`).
+Proof: tests — `de` gets the German hello and button, `zh-hans` → zh, `ja` → English (negative); the menu for `pt-br` is Portuguese and every
+line ≤ 256; eyes — the rehearsal window in a German, Turkish and Chinese browser, screenshots looked at.
+
 ## What it costs and how it ships
 
 E0–E3 and E5 are install scripts and texts: no core build. E4 touches the bridge's wake → one core build at the end, after your yes.

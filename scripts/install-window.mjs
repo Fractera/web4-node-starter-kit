@@ -178,29 +178,15 @@ export async function waitForStart({ stop = () => false } = {}) {
 // ── the confirmation in the new bot (the channel post, Roma 4815: «В новом канале нажмите кнопку Старт и подтвердите начало
 // установки»; 4812: «опишешь то что мы собираемся сделать и предложишь мне кнопку»): after «Старт» the bot says what the install does and
 // offers «Начать установку»; the person's press — only theirs — starts it. In a rehearsal the press only ends the rehearsal.
-const TALK = {
-  ru: {
-    hello: 'Привет! Я агент установки вашего узла Fractera 👋\n\nВот что мы сейчас сделаем:\n1. Поставим ядро узла на ваш компьютер.\n2. Поднимем родных агентов: вход, данные, хранилище, память.\n3. Выведем узел в интернет по временному адресу.\n4. Передам этот чат главному агенту — дальше вы командуете им отсюда.\n\nЭто займёт 15–25 минут, каждый шаг расскажу здесь. Компьютер не выключайте.\nНачинаем?',
-    go: 'Начать установку', toast: 'Начинаю',
-    base: 'Принято ✓ Основа ещё ставится — начну сам, как только она встанет (обычно 1–3 минуты).',
-    login: 'Принято ✓ Осталось войти в Claude: нажмите «Войти в Claude» в окне на компьютере — и я начну.',
-    end: 'Это была репетиция ✓ На настоящей установке здесь сейчас началась бы установка узла — шаг за шагом, в этом чате.',
-  },
-  en: {
-    hello: 'Hi! I am the install agent of your Fractera node 👋\n\nHere is what we do now:\n1. Put the node\'s core on your computer.\n2. Bring up the native agents: sign-in, data, storage, memory.\n3. Put the node on the internet at a temporary address.\n4. Hand this chat to the main agent — from then on you command it from here.\n\nIt takes 15–25 minutes, I tell every step here. Keep the computer on.\nShall we start?',
-    go: 'Start the install', toast: 'Starting',
-    base: 'Got it ✓ The base is still installing — I start by myself as soon as it is in (usually 1–3 minutes).',
-    login: 'Got it ✓ One thing left: press «Sign in to Claude» in the window on the computer — and I start.',
-    end: 'That was a rehearsal ✓ In a real install the node would start installing right here, step by step, in this chat.',
-  },
-}
-const talkOf = () => TALK[String(readJson(join(TG, 'person.json'))?.lang ?? 'en').startsWith('ru') ? 'ru' : 'en']
+const TALK = JSON.parse(readFileSync(join(ROOT, 'scripts', 'install-window', 'talk.json'), 'utf8')) // 934-E6: nine languages
+const talkOf = () => { const l = String(readJson(join(TG, 'person.json'))?.lang ?? 'en').toLowerCase().split('-')[0]; return TALK[l]?.go ? TALK[l] : TALK.en }
 /** «Старт» was pressed: what the install does and «Начать установку»; resolves on the admitted person's press. */
 export async function confirmTalk({ stop = () => false, rehearsal = REHEARSAL, ready = () => ({ base: true, claude: true }) } = {}) {
   const token = tokenNow()
   const chat = readJson(join(TG, 'access.json'))?.allowFrom?.[0]
   if (!token || !chat) return { ok: false }
   const w = talkOf()
+  // 639: остаётся — what the install does and its button wait for the person's press (the window sends it, no reply tool removes it)
   await tg(token, 'sendMessage', { chat_id: chat, text: w.hello, reply_markup: { inline_keyboard: [[{ text: w.go, callback_data: 'install:go' }]] } })
   let offset = 0
   while (!stop()) {
@@ -213,11 +199,11 @@ export async function confirmTalk({ stop = () => false, rehearsal = REHEARSAL, r
       await tg(token, 'answerCallbackQuery', { callback_query_id: q.id, text: w.toast })
       if (q.message) await tg(token, 'editMessageReplyMarkup', { chat_id: chat, message_id: q.message.message_id, reply_markup: { inline_keyboard: [] } })
       await tg(token, 'getUpdates', { offset, timeout: 0 }) // confirmed: the install agent's plugin never sees this press again
-      if (rehearsal) await tg(token, 'sendMessage', { chat_id: chat, text: w.end })
+      if (rehearsal) await tg(token, 'sendMessage', { chat_id: chat, text: w.end }) // 639: остаётся — the rehearsal's last word
       else {
         const r = ready()
-        if (!r.base) await tg(token, 'sendMessage', { chat_id: chat, text: w.base })
-        else if (!r.claude) await tg(token, 'sendMessage', { chat_id: chat, text: w.login })
+        if (!r.base) await tg(token, 'sendMessage', { chat_id: chat, text: w.base }) // 639: остаётся — the install waits for the base
+        else if (!r.claude) await tg(token, 'sendMessage', { chat_id: chat, text: w.login }) // 639: остаётся — the install waits for the sign-in
       }
       return { ok: true }
     }
@@ -254,7 +240,7 @@ export async function serve({ port = 0, open = true } = {}) {
       const page = join(ROOT, 'scripts', 'install-window', 'page.html')
       return existsSync(page) ? send(res, 200, readFileSync(page, 'utf8'), 'text/html') : send(res, 503, { error: 'page-not-ready' })
     }
-    const asset = { 'genie.webp': 'image/webp', 'phone-screen-core.webp': 'image/webp', 'nunito-latin.woff2': 'font/woff2', 'nunito-cyrillic.woff2': 'font/woff2' }[door]
+    const asset = { 'genie.webp': 'image/webp', 'phone-screen-core.webp': 'image/webp', 'nunito-latin.woff2': 'font/woff2', 'nunito-cyrillic.woff2': 'font/woff2', 'words.js': 'text/javascript; charset=utf-8' }[door]
     if (req.method === 'GET' && asset) {
       res.writeHead(200, { 'Content-Type': asset, 'Cache-Control': 'max-age=3600' })
       return res.end(readFileSync(join(ROOT, 'scripts', 'install-window', door)))

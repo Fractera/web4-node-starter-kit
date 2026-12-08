@@ -1,0 +1,75 @@
+{
+  "about": "The bot's first talk of the install window (934-E2), in nine languages (934-E6, Roma 4853). The person's Telegram language picks (person.json), any other — en. «go» is the button's text; the window's confirmText (words.js) names the same words.",
+  "ru": {
+    "hello": "Привет! Я агент установки вашего узла Fractera 👋\n\nВот что мы сейчас сделаем:\n1. Поставим ядро узла на ваш компьютер.\n2. Поднимем родных агентов: вход, данные, хранилище, память.\n3. Выведем узел в интернет по временному адресу.\n4. Передам этот чат главному агенту — дальше вы командуете им отсюда.\n\nЭто займёт 15–25 минут, каждый шаг расскажу здесь. Компьютер не выключайте.\nНачинаем?",
+    "go": "Начать установку",
+    "toast": "Начинаю",
+    "base": "Принято ✓ Основа ещё ставится — начну сам, как только она встанет (обычно 1–3 минуты).",
+    "login": "Принято ✓ Осталось войти в Claude: нажмите «Войти в Claude» в окне на компьютере — и я начну.",
+    "end": "Это была репетиция ✓ На настоящей установке здесь сейчас началась бы установка узла — шаг за шагом, в этом чате."
+  },
+  "en": {
+    "hello": "Hi! I am the install agent of your Fractera node 👋\n\nHere is what we do now:\n1. Put the node's core on your computer.\n2. Bring up the native agents: sign-in, data, storage, memory.\n3. Put the node on the internet at a temporary address.\n4. Hand this chat to the main agent — from then on you command it from here.\n\nIt takes 15–25 minutes, I tell every step here. Keep the computer on.\nShall we start?",
+    "go": "Start the install",
+    "toast": "Starting",
+    "base": "Got it ✓ The base is still installing — I start by myself as soon as it is in (usually 1–3 minutes).",
+    "login": "Got it ✓ One thing left: press «Sign in to Claude» in the window on the computer — and I start.",
+    "end": "That was a rehearsal ✓ In a real install the node would start installing right here, step by step, in this chat."
+  },
+  "de": {
+    "hello": "Hallo! Ich bin der Installationsagent Ihres Fractera-Knotens 👋\n\nDas machen wir jetzt:\n1. Den Kern des Knotens auf Ihrem Computer installieren.\n2. Die nativen Agenten starten: Anmeldung, Daten, Speicher, Gedächtnis.\n3. Den Knoten unter einer vorläufigen Adresse ins Internet bringen.\n4. Diesen Chat an den Hauptagenten übergeben – ab dann steuern Sie ihn von hier aus.\n\nDas dauert 15–25 Minuten, jeden Schritt erzähle ich hier. Lassen Sie den Computer eingeschaltet.\nSollen wir anfangen?",
+    "go": "Installation starten",
+    "toast": "Ich fange an",
+    "base": "Verstanden ✓ Die Basis wird noch installiert – ich beginne von selbst, sobald sie steht (meist 1–3 Minuten).",
+    "login": "Verstanden ✓ Es fehlt nur noch die Anmeldung bei Claude: Klicken Sie im Fenster auf dem Computer auf „Bei Claude anmelden“ – dann beginne ich.",
+    "end": "Das war ein Probelauf ✓ Bei einer echten Installation würde hier jetzt die Installation des Knotens beginnen – Schritt für Schritt, in diesem Chat."
+  },
+  "es": {
+    "hello": "¡Hola! Soy el agente de instalación de tu nodo Fractera 👋\n\nEsto es lo que haremos ahora:\n1. Instalar el núcleo del nodo en tu ordenador.\n2. Poner en marcha los agentes nativos: acceso, datos, almacenamiento, memoria.\n3. Sacar el nodo a internet con una dirección temporal.\n4. Pasar este chat al agente principal: desde entonces lo diriges desde aquí.\n\nTardará 15–25 minutos y te contaré cada paso aquí. No apagues el ordenador.\n¿Empezamos?",
+    "go": "Empezar la instalación",
+    "toast": "Empiezo",
+    "base": "Entendido ✓ La base aún se está instalando: empezaré yo solo en cuanto esté lista (normalmente 1–3 minutos).",
+    "login": "Entendido ✓ Solo falta iniciar sesión en Claude: pulsa «Iniciar sesión en Claude» en la ventana del ordenador y empiezo.",
+    "end": "Esto fue un ensayo ✓ En una instalación real, aquí empezaría ahora la instalación del nodo, paso a paso, en este chat."
+  },
+  "fr": {
+    "hello": "Bonjour ! Je suis l’agent d’installation de votre nœud Fractera 👋\n\nVoici ce que nous allons faire :\n1. Installer le cœur du nœud sur votre ordinateur.\n2. Lancer les agents natifs : connexion, données, stockage, mémoire.\n3. Mettre le nœud en ligne à une adresse temporaire.\n4. Confier ce chat à l’agent principal : ensuite, vous le dirigez d’ici.\n\nCela prend 15 à 25 minutes, je raconte chaque étape ici. Gardez l’ordinateur allumé.\nOn commence ?",
+    "go": "Lancer l’installation",
+    "toast": "Je commence",
+    "base": "C’est noté ✓ La base s’installe encore : je commencerai tout seul dès qu’elle sera en place (en général 1 à 3 minutes).",
+    "login": "C’est noté ✓ Il reste à vous connecter à Claude : cliquez sur « Se connecter à Claude » dans la fenêtre de l’ordinateur, et je commence.",
+    "end": "C’était une répétition ✓ Lors d’une vraie installation, l’installation du nœud commencerait ici, étape par étape, dans ce chat."
+  },
+  "it": {
+    "hello": "Ciao! Sono l’agente di installazione del tuo nodo Fractera 👋\n\nEcco cosa facciamo adesso:\n1. Installiamo il nucleo del nodo sul tuo computer.\n2. Avviamo gli agenti nativi: accesso, dati, archivio, memoria.\n3. Mettiamo il nodo online con un indirizzo temporaneo.\n4. Passo questa chat all’agente principale: da lì in poi lo comandi da qui.\n\nCi vorranno 15–25 minuti, ti racconto ogni passo qui. Non spegnere il computer.\nCominciamo?",
+    "go": "Avvia l’installazione",
+    "toast": "Comincio",
+    "base": "Ricevuto ✓ La base si sta ancora installando: comincio da solo appena è pronta (di solito 1–3 minuti).",
+    "login": "Ricevuto ✓ Manca solo l’accesso a Claude: premi «Accedi a Claude» nella finestra sul computer e comincio.",
+    "end": "Questa era una prova ✓ In un’installazione vera, qui comincerebbe ora l’installazione del nodo, passo dopo passo, in questa chat."
+  },
+  "pt": {
+    "hello": "Olá! Sou o agente de instalação do seu nó Fractera 👋\n\nVeja o que vamos fazer agora:\n1. Instalar o núcleo do nó no seu computador.\n2. Ativar os agentes nativos: login, dados, armazenamento, memória.\n3. Colocar o nó na internet em um endereço temporário.\n4. Passar este chat ao agente principal: daí em diante você o comanda daqui.\n\nIsso leva 15–25 minutos, e eu conto cada passo aqui. Não desligue o computador.\nVamos começar?",
+    "go": "Iniciar a instalação",
+    "toast": "Começando",
+    "base": "Certo ✓ A base ainda está sendo instalada: começo sozinho assim que ela estiver pronta (geralmente 1–3 minutos).",
+    "login": "Certo ✓ Só falta entrar no Claude: clique em “Entrar no Claude” na janela do computador e eu começo.",
+    "end": "Isso foi um ensaio ✓ Numa instalação real, a instalação do nó começaria aqui agora, passo a passo, neste chat."
+  },
+  "tr": {
+    "hello": "Merhaba! Ben Fractera düğümünüzün kurulum ajanıyım 👋\n\nŞimdi şunları yapacağız:\n1. Düğümün çekirdeğini bilgisayarınıza kuracağız.\n2. Yerleşik ajanları başlatacağız: giriş, veri, depolama, bellek.\n3. Düğümü geçici bir adresle internete açacağız.\n4. Bu sohbeti ana ajana devredeceğim: bundan sonra onu buradan yönetirsiniz.\n\nBu 15–25 dakika sürer, her adımı burada anlatacağım. Bilgisayarı kapatmayın.\nBaşlayalım mı?",
+    "go": "Kurulumu başlat",
+    "toast": "Başlıyorum",
+    "base": "Tamam ✓ Temel kurulum hâlâ sürüyor: hazır olur olmaz kendim başlayacağım (genellikle 1–3 dakika).",
+    "login": "Tamam ✓ Geriye Claude’a giriş kaldı: bilgisayardaki pencerede “Claude’a giriş yap” düğmesine tıklayın, hemen başlarım.",
+    "end": "Bu bir provaydı ✓ Gerçek bir kurulumda düğümün kurulumu şimdi burada, adım adım, bu sohbette başlardı."
+  },
+  "zh": {
+    "hello": "你好！我是你的 Fractera 节点的安装智能体 👋\n\n我们现在要做的是：\n1. 把节点的核心装到你的电脑上。\n2. 启动原生智能体：登录、数据、存储、记忆。\n3. 用临时地址让节点上线。\n4. 把这个聊天交给主智能体，之后你就在这里指挥它。\n\n整个过程需要 15–25 分钟，每一步我都会在这里告诉你。请不要关闭电脑。\n现在开始吗？",
+    "go": "开始安装",
+    "toast": "开始了",
+    "base": "收到 ✓ 基础部分还在安装，一就绪我就自动开始（通常 1–3 分钟）。",
+    "login": "收到 ✓ 只差登录 Claude 了：请在电脑上的窗口中点击“登录 Claude”，我就开始。",
+    "end": "这是一次彩排 ✓ 如果是真正的安装，节点的安装现在就会在这里开始，一步一步，在这个聊天中进行。"
+  }
+}
