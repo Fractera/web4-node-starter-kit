@@ -10,30 +10,33 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-08 ~01:30 Canary — written at 57 % of the window; 927/928/929 shipped, 930 next)
+## Letter to my next session (2026-12-08 ~01:40 Canary — written at 59 % of the window; 927/928/929 live, 931 approved, 930 card waits)
 
-**Where I stand.** Tonight: **927** «Ключи» (core 0d37895a, b01fc540, 528d442f: `lib/node/element-keys.ts`, door `/api/node/my-keys`, QUIET
-form requests `asks.cards`, native Mini App rows with a chevron, an element's own OpenAI key through OpenAI's live check), **928** Telegram's
-«Назад» everywhere (core 7d7ac577 `lib/node/tg-app/back.cjs`, test:tg-back 10/10; template `app/[lang]/_components/tg-back-anywhere.client.tsx`),
-**929** GitHub + «Развёртывание» in the custom Mini App (core 726d4f8f `lib/web4-items/element-build-state.ts` + door `/api/node/my-build`;
-template `/tg/github`, `/tg/deploy`, `tg/api/build`). Custom template **v0.3.283** released (tag 6039c6c0, Roma's press 01:20), core built
-01:26 (my-build 401 = live), pinned 86cb94a, pushed workbench. dqtfc («Рома 2») OFFERED v0.3.282 → v0.3.283 (24 paths) ~01:28.
-**NEXT:** its supervision-done → `npm run close -- dqtfc` → `npm run template -- taken custom dqtfc v0.3.283` → `POST localhost:24680/api/node/deploy
-{ids:["dqtfc"]}` (wait for logs/deploy-history.jsonl) → `npm run eyes -- http://localhost:24692/ru/tg/{keys,github,deploy} --width 390 --height 844
---telegram` → compare with the approved mocks (logs/eyes/2026-12-08T00-44-40/44/48, keys 00-41-47) → send Roma the shots. Then **930**: a NEW
-run card `bash logs/930-root-reborn-from-custom.sh` (old root → data/backups, born from the pin v0.3.283; the old card was dropped). Then
-summaries of 927/928/929 into completed-steps + plans deleted (new-steps/927/, 928-…, 929-…).
+**Where I stand.** Shipped tonight: **927** «Ключи», **928** Telegram's «Назад» everywhere, **929** GitHub + «Развёртывание» in the custom
+Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
+and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
+sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
+**NOW: 931** — APPROVED (card 6aef9b65, «Да», 01:37): «Строительство» = the head + ONE card of four TgRows with a chevron (Квиз, Реверс-
+инжиниринг, GitHub, Развёртывание), no «Перейти в чат» there, no eyebrow; the plan with every file — `new-steps/931-build-screen-four-rows.md`.
+Build it in the custom workshop, prebuild, mock-check at 390 (the real code only after a release: release v0.3.284 + offer dqtfc + deploy +
+eyes, THEN show Roma). The release needs Roma's press: a run card `logs/931-release-custom-0284.sh` (copy logs/929-release-custom-0283-and-core-build.sh,
+v0.3.284, and NO core build line if the core did not change).
+**WAITING: 930** run card ea717270 (`bash logs/930-root-reborn-from-custom.sh`: old root → data/backups/root-retired-<time>, `born` removed,
+`services:install --only root` bears it from the pin v0.3.283). After his press: root's first commit «born from fractera-custom-item-starter
+v0.3.283», eyes of https://throughsongs.com; then summary 930. Ideally root is born from v0.3.284 if 931 ships first — either is fine.
+**Then:** completed-steps summaries for 927, 928, 929 (+930, 931), their plans deleted in the same commits (`new-steps/927/`, `928-…`, `929-…`).
 **Roma's words tonight (verbatim):** 4511 «Это просто ужас проблема дизайна … скомкано и наехала друг на друга … не работает кнопка вернуться
 назад»; 4516 «проверь все вкладки назад на всех вкладках»; 4517 «вкладка GitHub есть вкладка развёртывания они не работают … используй
 соответствующие стилю дизайна»; 4533 «убей свой рут и подними кастомные шаблон для него стандартный … root мне не нужен вообще»; 4537 «Зачем
-нужна кнопка ввести если вместо этого ты можешь сделать стрелочку вправо … нельзя мне сначала показать скриншот»; card b9a43714 «Наконец-то
-ты сделал красиво как я ожидал. Строй именно так»; 4550 «перепроверить все в режиме максимальных усилий».
-**Clues:** a mock from real markup: scratchpad `mkmock.py` idea — curl a live `/tg` page, clone rows, strip scripts, `<base href>`, eyes
-`file://… --width 390 --telegram`; the native page — `elementPage.html()` with `function call` stubbed. Probes of TS libs: `npx tsx` with a
-`server-only` shim on NODE_PATH, an `.mts` file in scripts/ (top-level await), deleted after. A run card's script is fingerprinted — edit it
-→ drop the card, put a new one. «Предпросмотр» is NOT in the Mini App: the staged preview lives on 127.0.0.1:<port> (said to Roma; a step
-of its own if he wants it over the domain). The template's translations read ONLY the element's own OpenAI key (not the core's) — a
-pre-existing gap vs CLAUDE.md §2, not fixed, worth a line to Roma. Pre-existing template tsc noise: stale `.next/types` + `lib/own-site.test.mts`.
+нужна кнопка ввести если вместо этого ты можешь сделать стрелочку вправо … нельзя мне сначала показать скриншот»; b9a43714 «Наконец-то ты
+сделал красиво как я ожидал. Строй именно так»; 4550 «перепроверить все в режиме максимальных усилий»; 4555 «Ты обновляешь стартовый
+кастомные шаблоны верно?»; 4568 «четыре кнопки которые расположены вертикально … каждый из них открывает свои возможности … Покажите дизайн»;
+4573 «А какой смысл в кнопке чат который находится вверху? Вообще не понимаю».
+**Clues:** mocks from real markup — scratchpad `mkmock.py` (helpers before «# ── GitHub: connected»; rows may be `<a>` now — the 01:34 patch
+takes any tag), eyes `file://… --width 390 --telegram`; the native page — `elementPage.html()` with `function call` stubbed. TS probes — `npx tsx`
+with a `server-only` shim on NODE_PATH, `.mts` in scripts/ (top-level await), deleted after. A run card is fingerprinted: edit its script →
+drop it, put a new one. «Предпросмотр» is not in the Mini App (127.0.0.1 only). The template's translations read only the element's own
+OpenAI key — a pre-existing gap vs CLAUDE.md §2, not fixed, tell Roma once. Template tsc noise (not mine): stale `.next/types`, `lib/own-site.test.mts`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
