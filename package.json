@@ -80,6 +80,7 @@
     "test:wake-button": "node scripts/wake-button.test.mjs",
     "test:old-node": "node scripts/old-node.test.mjs",
     "test:install-window": "node scripts/install-window.test.mjs",
+    "test:github-key-form": "node scripts/github-key-form.test.mjs",
     "test:install-agent": "node scripts/install-agent.test.mjs",
     "test:admitted-channel": "node scripts/admitted-channel.test.mjs",
     "test:journal-since": "node scripts/journal-since.test.mjs",

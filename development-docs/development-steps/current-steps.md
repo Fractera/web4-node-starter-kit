@@ -33,11 +33,14 @@ without the rehearsal word) and ran the REAL install.sh → the window offered t
 press «Удалить», close the tab). The auto-mode classifier refused my `kill 75813` of that window (pid 75813, ~/fractera) — it may still
 run with the OLD one-press page; never work around that refusal. Fixed in a1f3ebf8 (the word in CLAUDE.md + the second press).
 
-**Next action, exactly:** the CLI rehearsal is proven (card e014320e closed, 19:58). Card 73771394 is open: Roma pastes the task for
-fractera.ai's install button (ru → t.me/hello_agentic_world, the other eight → `_<lang>`, any other → `_en`; 934-main.md, 19:57) into
-that server's main-agent bot; on «Готово» I check the button's links on the live fractera.ai/ru and /en myself (curl the t.me hrefs).
-Then: his remarks → a real pass on a computer WITHOUT Fractera → the full prebuild → a Fractera release (Fractera main first, then the
-fork's main; pattern `logs/873-release.sh`; never `--no-verify`). This node's own core build only on his explicit yes.
+**Next action, exactly (21:00):** step **938** (new-steps/938-github-key-from-telegram.md) — fractera.ai's agent's letter (Roma 4867):
+no secure Telegram form for a GitHub key; the button task for fractera.ai (card 73771394, dropped) waits for it. The core part is built
+and committed (938-1…4: kind `github`, `github-key-verdict.cjs` with the Fractera-writer guard, the three windows, the skill;
+test:github-key-form 7/7, tsc clean). Card **7684a62f** waits: Roma looks at three 390-px mocks of the element Mini App's GitHub screen
+with a row «Ключ GitHub» (scratchpad m938/, built from 929's live markup) — on «да»: 938-5 = the core door `/api/node/my-build`
+(key state + act `key`, connect by `tokenFor(id)`) + the custom template's /tg/github row in its workshop (a template release). Then the
+Windows real pass of 934 (Roma 4865: his Windows computer; a card with the workbench link WITHOUT «репетиция» when he sits at it), the
+full prebuild, one Fractera release with 934 + 938, his yes before any core build.
 
 **E6 — nine languages (Roma 4853, 19:30; plan in 934-engine-plan.md):** the window (`scripts/install-window/words.js`, browser's
 list), the bot's first talk (`talk.json`, Telegram language) and the bot menu (`commands.json` what.<lang>) in ru en de es fr it pt tr zh,

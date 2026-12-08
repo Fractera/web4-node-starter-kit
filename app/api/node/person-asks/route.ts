@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
     id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
     // 899-2: the factory card takes its token here too — the same save as the Pult's window (one field, «Сохранить»)
     // 929: an element's OpenAI key names that element by its name in the window
-    secret: secret ? { ...secret, ...(secret.kind === "openai" && secret.element ? { elementName: elementName(secret.element, lang) } : {}) } : (check === "factory" ? { kind: "bot-factory", where: "https://t.me/BotFather?text=%2Fnewbot" } : null),
+    secret: secret ? { ...secret, ...((secret.kind === "openai" || secret.kind === "github") && secret.element ? { elementName: elementName(secret.element, lang) } : {}) } : (check === "factory" ? { kind: "bot-factory", where: "https://t.me/BotFather?text=%2Fnewbot" } : null),
     // 877-3: a creator report waiting for «Отправить» / «Не отправлять» — its file name; the text comes from /api/node/creator-report
     report: by === "build" && report ? report : null,
     // 777: a sign-in request — the window builds its link with the node's one builder

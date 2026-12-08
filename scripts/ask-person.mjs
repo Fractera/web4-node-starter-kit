@@ -3,6 +3,8 @@
 //   874: a one-line command is copied as `! <command>` (ready for Claude Code's prompt); `--copy-text "<plain text>"` — copied as written
 //   [--secret server-root --host <ip> [--port 22]]   768: the person types the server's root password in the window's masked field
 //   [--secret element-admin --element <id>]   778-3: the admin of a custom element — e-mail and password, or «Пропустить» (the birth puts it itself)
+//   [--secret github [--element <id>]]   938: the node's GitHub key (or that element's own) — GitHub checks it; a key that may write to
+//                                       Fractera's own repository never becomes the node's key
 //   [--action autostart]   781-5: the window's button turns the autostart on (the core writes the LaunchAgent); «Готово» is that press
 //   [--report <file name>]   877-3: a creator report waiting in data/node/creator-reports — «Открыть» shows it, «Отправить» / «Не отправлять»
 //   [--check claude:<id>]   833-6: «Готово» closes the window only when that element's own Claude account is signed in
@@ -87,8 +89,9 @@ if (args[0] === 'list') {
       console.log(`===ASK_PUT=== ${out.id}${out.already ? ' (already waiting)' : ''} — the admin of ${element}: the window in the panel${out.telegram ? ', and in Telegram with the form' : ''}; the e-mail and the password go straight to the sign-in, or «Пропустить» leaves the role to the architect. Nobody is woken when it closes.`)
       process.exit(0)
     }
-    if (secretKind && secretKind !== 'server-root' && secretKind !== 'openai') throw new Error(`--secret ${secretKind}: the main agent asks server-root (--host <ip> [--port 22]), openai (the node's OpenAI key) or element-admin (--element <id>); an element's key is asked by that element`)
-    const secret = secretKind === 'openai' ? { kind: 'openai' } : secretKind ? { kind: 'server-root', host, port: port ? Number(port) : 22 } : null
+    if (secretKind && secretKind !== 'server-root' && secretKind !== 'openai' && secretKind !== 'github') throw new Error(`--secret ${secretKind}: the main agent asks server-root (--host <ip> [--port 22]), openai (the node's OpenAI key), github (the node's GitHub key, or --element <id> for that element's own) or element-admin (--element <id>); an element's key is asked by that element`)
+    // 938: the GitHub key — the node's, or an element's own with --element; the kind's rules (the Fractera guard) live in person-secrets
+    const secret = secretKind === 'openai' ? { kind: 'openai' } : secretKind === 'github' ? { kind: 'github', ...(element ? { element } : {}) } : secretKind ? { kind: 'server-root', host, port: port ? Number(port) : 22 } : null
     if (signin && href) throw new Error('--signin builds its own link (the way back to the panel on the domain): drop --href')
     // 893-3 (✗ 2026-12-02 12:08: `ask-person -- --help` put a window titled «--help» in front of Roma): a text that is a flag is refused
     if (/^--?[a-z]/i.test(args.join(' ').trim()) || !args.join(' ').trim()) throw new Error('the text is the request in the person\'s words; usage — the lines at the top of scripts/ask-person.mjs')
@@ -101,7 +104,7 @@ if (args[0] === 'list') {
     const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run, answer })
     const t = await tg.announce(ROOT, a)
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
-    const how = a.secret?.kind === 'openai' ? ' The person types the key in the window or in the Telegram form (never in a chat); OpenAI checks it live, saving wakes you (person-done).' : a.secret ? ' The person types the password in the window\'s masked field (never in a chat); their browser opens the visit, and «Сохранить» wakes you (person-done).' : ''
+    const how = a.secret?.kind === 'openai' ? ' The person types the key in the window or in the Telegram form (never in a chat); OpenAI checks it live, saving wakes you (person-done).' : a.secret?.kind === 'github' ? ' The person types the key in the window or in the Telegram form (never in a chat); GitHub checks it first, a key that may write to Fractera\'s own repository never becomes the node\'s key; saving wakes you with the login and the write right (person-done).' : a.secret ? ' The person types the password in the window\'s masked field (never in a chat); their browser opens the visit, and «Сохранить» wakes you (person-done).' : ''
     // 893: a card opens its window; only a checked success closes it
     const closes = a.secret || a.action || a.market || a.check ? 'it closes by its own check' : `their «Я выполнил — проверить» only claims it and wakes you (person-done): check by effect, then npm run ask-person -- done ${a.id} or again ${a.id} "<what is wrong>"`
     console.log(`===ASK_PUT=== ${a.id} — a card in the panel and the Pult's «Ждёт подтверждения»${a.run ? ', with «Выполнить» in the Pult' : ''}${a.answer ? ', with a text field for the answer (it comes back in the wake line)' : ''}; ${closes}.${how}${t.sent ? ` Telegram (${t.detail}) — ${a.secret && t.via ? 'its form button «Ввести здесь, в Telegram»' : 'its «📲 Открыть» into the window when the node has an HTTPS address'}.` : ' No Telegram bot: the panel alone.'} The card is the last word in that chat: send your summary BEFORE ask-person, nothing after it (a later reply moves the card down — 915-10).`)

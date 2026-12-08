@@ -98,7 +98,8 @@ His words: «если бы я тебе сейчас об этом не напо�
   | a key of an element's own account (Exa, a model, a platform) | that element's `npm run ask-person -- "…" --secret <NAME> --where <its https page>`; you ask its agent with `npm run task` |
   | a server's root password | `npm run ask-person -- "…" --secret server-root --host <ip>` — the panel only, never Telegram |
   | a newborn element's admin | `--secret element-admin` (the birth puts it itself) |
-  | a GitHub token | the page «GitHub» of the core or of the element (`build/github`) |
+  | the node's GitHub key | `npm run ask-person -- "…" --secret github` — the panel's window + the Telegram form (938); GitHub checks it, only a working one is kept; a key that may write to Fractera's own repository is refused as the node's key (it would make the node the owner's) — the way: that element's own key |
+  | an element's own GitHub key | `npm run ask-person -- "…" --secret github --element <id>` (or that element asks `GITHUB_TOKEN` itself) — only for its repository; never a link to its page «GitHub» |
   | Google or Resend for sign-in | the auth element: «Рабочий процесс → Провайдеры → Google / Волшебное письмо» |
   | a Telegram bot token | the element's page «Telegram-бот» |
   | Stripe keys | the Stripe element's own screens |

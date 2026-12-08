@@ -19,12 +19,18 @@ import startCards from "@/lib/node/start-cards.cjs"
 import zone from "@/lib/node/person-zone.cjs"
 import claudeCli from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/claude-cli.cjs"
 import invites from "@/lib/node/invites.cjs"
+import githubKey from "@/lib/node/github-key-verdict.cjs"
+import { saveElementToken } from "@/lib/web4-items/element-github"
+import { binding } from "@/app/[lang]/(architectLayer)/architect/build/github/_github/server/binding.cjs"
+import { saveToken } from "@/app/[lang]/(architectLayer)/architect/build/github/_github/server/token.cjs"
 
 const ROOT = process.cwd()
 
-export type Secret = { kind: "env" | "openai" | "server-root" | "element-admin"; name?: string; where?: string | null; for?: string; host?: string; port?: number; element?: string; role?: string; label?: string }
+export type Secret = { kind: "env" | "openai" | "github" | "server-root" | "element-admin"; name?: string; where?: string | null; for?: string; host?: string; port?: number; element?: string; role?: string; label?: string }
 export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; by?: string; secret?: Secret; signin?: "architect" | null; at: string; tg?: { via: string; sent: number } | null; tgEntry?: { hash: string; until: string } }
-export type Saved = { tail: string | null; restarted: boolean; vault?: string; admin?: "created" | "added" | "skipped" | "deferred" }
+export type Saved = { tail: string | null; restarted: boolean; vault?: string; admin?: "created" | "added" | "skipped" | "deferred"; github?: GithubSaved }
+// 938: what GitHub said of a saved key — for the asker's wake line, never the token
+export type GithubSaved = { login: string | null; canWrite: boolean | null; repo: string | null; expires: string | null }
 type Wake = (service: string, opts: { text?: string; from?: string; confirmed?: boolean }) => Promise<Record<string, unknown> & { ok: boolean }>
 
 export const knownElement = (id: string) => /^[a-z][a-z0-9-]{0,39}$/.test(id) && (listServices() as unknown as { id: string }[]).some((s) => s.id === id)
@@ -80,6 +86,27 @@ export async function saveOpenAiSecret(raw: unknown, element: string | null = nu
   return { ok: true, saved: { tail: secrets.tail(value) as string | null, restarted: true } }
 }
 
+/** 938 (fractera.ai's letter, Roma 4867): a GitHub key typed by the person — GitHub checks it first (lib/node/github-key-verdict.cjs);
+ * the NODE's key may never be one that writes to Fractera's own repository (it would make this node the owner's); an element's own key
+ * goes where its binding reads it (`saveElementToken`, 401). Refused — nothing written, the reason goes back to the form. */
+export async function saveGithubSecret(raw: unknown, element: string | null = null): Promise<{ ok: true; saved: Saved } | { ok: false; reason: string; status: number }> {
+  if (typeof raw !== "string") return { ok: false, reason: "secret required", status: 400 }
+  if (element) {
+    if (!knownElement(element)) return { ok: false, reason: "not-written", status: 400 }
+    const r = await saveElementToken(element, raw)
+    if (!r.ok) return { ok: false, reason: r.error === "no-token" ? "empty" : r.error, status: 400 }
+    console.log(`[node/person-asks] the GitHub key of ${element}: checked by GitHub, written into its own token file`)
+    const a = r.access
+    return { ok: true, saved: { tail: secrets.tail(raw.trim()) as string | null, restarted: false, github: { login: a.login, canWrite: a.canWrite, repo: a.repo, expires: a.expires } } }
+  }
+  const where = binding() as { owner?: string | null; repo?: string | null }
+  const v = await githubKey.verdict(raw, { bound: { owner: where.owner ?? null, repo: where.repo ?? null }, node: true })
+  if (!v.ok) return { ok: false, reason: v.reason, status: 400 }
+  if (!saveToken(v.token).ok) return { ok: false, reason: "not-written", status: 500 }
+  console.log("[node/person-asks] the node's GitHub key: checked by GitHub, written into the node's key file")
+  return { ok: true, saved: { tail: secrets.tail(v.token) as string | null, restarted: false, github: { login: v.login, canWrite: v.canWrite, repo: v.repo, expires: v.expires } } }
+}
+
 /** 778-3 (the owner, 2026-11-17, Telegram 470, 471): the admin of a newborn element — the e-mail and the password go straight to the sign-in
  * (`grantElementAdmin`: a new e-mail → an account with that password and the element's role; a known one → the role only, its password
  * unchanged); «Пропустить» sends nothing — the role stays the architect's alone. Neither value is logged, kept or answered back. */
@@ -116,6 +143,7 @@ export async function saveElementAdmin(ask: Ask, raw: unknown, skip: boolean, de
 /** The person's secret by its kind: an element's key, the node's OpenAI key or a newborn element's admin (`skip` — «Пропустить»). */
 export async function saveSecret(ask: Ask, raw: unknown, { skip = false, defer = false }: { skip?: boolean; defer?: boolean } = {}) {
   if (ask.secret?.kind === "element-admin") return saveElementAdmin(ask, raw, skip, defer)
+  if (ask.secret?.kind === "github") return saveGithubSecret(raw, ask.secret.element ?? null)
   return ask.secret?.kind === "openai" ? saveOpenAiSecret(raw, ask.secret.element ?? null) : saveEnvSecret(ask, raw)
 }
 
@@ -218,7 +246,7 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
     woke = out.ok ? "ok" : String(out.reason ?? "refused")
   }
   const kind = a.secret?.kind === "element-admin" && saved?.admin ? (saved.admin === "skipped" ? "adminSkipped" : saved.admin === "deferred" ? "adminDeferred" : "adminSet")
-    : (a.secret?.kind === "env" || a.secret?.kind === "openai") && saved ? "saved" : "closed"
+    : (a.secret?.kind === "env" || a.secret?.kind === "openai" || a.secret?.kind === "github") && saved ? "saved" : "closed"
   const tg = await asksTg.closed(ROOT, a, kind, { tail: saved?.tail ?? null }).catch((e: unknown) => String(e))
   console.log(`[node/person-asks] ${id} done (${via}) → ${who}: ${woke} · telegram: ${tg}`)
   return { woke, who, tg }

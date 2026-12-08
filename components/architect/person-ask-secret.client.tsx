@@ -33,7 +33,9 @@ export function PersonAskSecret({ ask, ui, url, onSaved }: Props) {
   const root = s.kind === "server-root"
   // 899-2: the node's bot factory — its token from @BotFather, checked by Telegram in the door
   const factory = s.kind === "bot-factory"
-  const label = root ? ui.secretRoot.replace("{host}", s.host ?? "") : factory ? ui.secretFactory : ui.secretKey.replace("{name}", s.name ?? "")
+  // 938: a GitHub key — the node's or an element's own; GitHub checks it in the door, its refusals have their own words
+  const github = s.kind === "github"
+  const label = root ? ui.secretRoot.replace("{host}", s.host ?? "") : factory ? ui.secretFactory : github ? ui.secretGithub : ui.secretKey.replace("{name}", s.name ?? "")
   const fieldId = `person-ask-secret-${ask.id}`
 
   const launch = async (body: Record<string, unknown>) => {
@@ -67,7 +69,7 @@ export function PersonAskSecret({ ask, ui, url, onSaved }: Props) {
       onSaved(ask)
     } catch (e) {
       const reason = e instanceof Error ? e.message : String(e)
-      setError(reason.startsWith("!") ? reason.slice(1) : reason === "host-key-changed" ? ui.secretKeyChanged : factory && ui.factoryErrors[reason] ? ui.factoryErrors[reason] : factory && reason === "bad-format" ? ui.secretBad : ["space", "quote", "line-break", "not-ascii", "empty"].includes(reason) ? ui.secretBad : ui.secretFailed.replace("{reason}", reason))
+      setError(reason.startsWith("!") ? reason.slice(1) : reason === "host-key-changed" ? ui.secretKeyChanged : factory && ui.factoryErrors[reason] ? ui.factoryErrors[reason] : github && ui.githubErrors[reason] ? ui.githubErrors[reason] : factory && reason === "bad-format" ? ui.secretBad : ["space", "quote", "line-break", "not-ascii", "empty"].includes(reason) ? ui.secretBad : ui.secretFailed.replace("{reason}", reason))
     } finally {
       setBusy(false)
       setChecking(false)
@@ -89,7 +91,7 @@ export function PersonAskSecret({ ask, ui, url, onSaved }: Props) {
       {error && <span className="text-xs text-destructive" role="alert" data-person-ask-secret-error>{error}</span>}
       {seen && <span className="break-all text-xs text-muted-foreground" data-person-ask-secret-seen>{ui.secretSeen.replace("{fp}", seen)}</span>}
       {seen && <Button type="button" size="sm" variant="destructive" className="self-start" disabled={busy || !value.trim()} onClick={() => { void save(seen) }}>{ui.secretTrust}</Button>}
-      <span className="text-xs text-muted-foreground text-pretty">{root ? ui.secretRootNote : factory ? ui.secretFactoryNote : s.kind === "openai" && !s.element ? ui.secretOpenaiNote : ui.secretEnvNote.replace("{element}", (s.kind === "openai" && s.element ? s.elementName ?? s.element : ask.byName) ?? "")} {ui.secretChrome}</span>
+      <span className="text-xs text-muted-foreground text-pretty">{root ? ui.secretRootNote : factory ? ui.secretFactoryNote : s.kind === "openai" && !s.element ? ui.secretOpenaiNote : github ? (s.element ? ui.secretGithubNoteOf.replace("{element}", s.elementName ?? s.element) : ui.secretGithubNote) : ui.secretEnvNote.replace("{element}", (s.kind === "openai" && s.element ? s.elementName ?? s.element : ask.byName) ?? "")} {ui.secretChrome}</span>
       {!root && s.where && <a href={s.where} target="_blank" rel="noreferrer" className="self-start text-xs font-medium underline underline-offset-4">{ui.secretWhere}</a>}
       <Button type="button" size="sm" className="self-end" disabled={busy || !value.trim()} onClick={() => { void save() }} data-person-ask-save>{busy && <Spinner data-icon="inline-start" />}{checking ? ui.secretChecking : ui.save}</Button>
     </div>

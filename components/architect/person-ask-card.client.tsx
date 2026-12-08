@@ -16,7 +16,7 @@ import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
-export type AskSecret = { kind: "env" | "openai" | "server-root" | "element-admin" | "bot-factory"; name?: string; where?: string | null; host?: string; port?: number; element?: string; elementName?: string; role?: string; label?: string }
+export type AskSecret = { kind: "env" | "openai" | "github" | "server-root" | "element-admin" | "bot-factory"; name?: string; where?: string | null; host?: string; port?: number; element?: string; elementName?: string; role?: string; label?: string }
 export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; zone?: boolean; files?: AskFile[] }
 
 type Props = {
