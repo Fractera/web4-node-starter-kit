@@ -118,6 +118,11 @@ until the procedure is ready (I cannot see the post: the public preview shows 0 
 (t.me shows no page for it — BotFather decides; else fractera_install_bot); the token stays with him, taken later by the secure window.
 Open card 30c74f13: where the installer runs (Telegram Serverless vs a Fractera server).
 
+**Roma 4716 (13:54):** «Название должно быть не … люди не знают что такое Fractera, название должно быть что-то в роде … в описании той
+проблемы которая есть у людей и которые мы решаем проактивный ai agentic пространство … Придумай новое название и новый ссылку на бот»
+→ my three (4717), t.me shows no page for each: ⭐ «My Proactive Agent — запусти своего» @MyProactiveAgentBot · «Hello, Agentic World»
+@HelloAgenticWorldBot · «Launch My Agent» @LaunchMyAgentBot. Card asks his pick.
+
 ## 4. Screens fixed
 
 _(none yet)_
