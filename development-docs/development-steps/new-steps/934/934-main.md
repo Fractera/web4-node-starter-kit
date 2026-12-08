@@ -188,6 +188,10 @@ person's own bot first and report progress through it — mine. Roma comes to me
 command unattended, the person's own bot raised first, progress through it — plus, once, the exact command format the page assembles.
 The section «Screens fixed» below is therefore not mine any more.
 
+**Roma 4758 (15:38):** «Я считаю что ты должен ему передать все что знаешь и идти отдыхать» → a2Roma2a №3 = `934-handover-to-installer.md`
+(sent as a file): the task, D1–D3 verbatim, Telegram facts with sources, the draft of screens (not approved), the laws, the one seam —
+the command format, mine, when Roma gives the word for the engine. Then I rest (done --close).
+
 ## 4. Screens fixed
 
 _(none yet)_

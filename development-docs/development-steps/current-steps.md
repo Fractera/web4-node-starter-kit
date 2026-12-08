@@ -16,7 +16,12 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 Mini App — core built 01:26 (commits 0d37895a, b01fc540, 528d442f, 7d7ac577, 726d4f8f), custom template **v0.3.283** released (tag 6039c6c0)
 and pinned 86cb94a; dqtfc («Рома 2») took it (06c8370), deployed 01:30, eyes at 390 match the approved mocks (logs/eyes/2026-12-08T01-30-41/45/50),
 sent to Roma 4563-4566. Not yet seen on his phone: «Назад», «Подключить GitHub», a rollback.
-**NOW: 934 — the node raised from the phone (Roma 4682, 13:15): design by dialogue in Telegram, screens fixed as mocks, no code until he says. Everything asked and decided is in new-steps/934/934-main.md (D1: no access to the person's server or computer ever goes to Fractera; Q3 Telegram Serverless; Q4 the entry route). Queued from it: 935 the Pult on Telegram Serverless (Roma 4691); 936 the Telegram agent «дозорный», a preinstalled native like Stripe (Roma 4694/4698) — «в другой раз», after 934 (Roma 4702: «мы не должны терять её фокус»). Roma 4694: «ты разогнался слишком далеко … Давай действовать плавный и аккуратно» — one question, one small answer.**
+**NOW: 934 handed over (Roma 4758, 15:38: «ты должен ему передать все что знаешь и идти отдыхать»).** Screens and their logic belong
+to the native «Установщик» on fractera.ai (https://dkhq0.fractera.ai/ru, Mini App of @MyProactiveAgent_bot) — Roma with its agent
+directly (D3, 4757). Everything I knew went as a2Roma2a №3 (`new-steps/934/934-handover-to-installer.md`). MINE and waiting for Roma's
+word: the ENGINE in the core — `npm run launch` from one command unattended, the person's own bot raised first, progress through it —
+and the command format for the page (the one seam). Relay protocol a2Roma2a: letters «a2Roma2a · №N», answers «ответ на №N», Roma
+forwards. Queued: 935 Pult on Telegram Serverless, 936 the Telegram agent «дозорный» (after 934). Roma 4694: slow, small steps.
 **933 — DONE: the laptop battery** (Roma 4654/4660, mock «выглядит идеально» 4665, «В работу» card 96b1f658). 933-1 the cover of
 «Система» draws the node's own battery beside the dashboard icon (green ≥50, yellow 20–49, red <20, a bolt on the charger; none without a
 battery — a server, a desktop), read by lib/node/battery.cjs (pmset 13 ms / Linux sysfs) in the Pult's 30-s «live» call. 933-2 the core's
