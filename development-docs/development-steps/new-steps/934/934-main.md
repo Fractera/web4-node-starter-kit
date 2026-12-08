@@ -95,6 +95,9 @@ phone which of their channels and chats it reads and where it writes, and it act
 **Q6 (Roma 4698, 13:43)** — the sentinel as a preinstalled native, who reaches it, questions and answers, «какой он имеет отношение к
 текущей задачи» → routed to its own step **936** (`new-steps/936-the-telegram-agent-reads-and-writes-channels.md`), his words there.
 
+**Roma 4702 (13:46), the focus:** «Тогда просто зафиксируй задачу Telegram дозорный … будем решать её в другой раз. Напомни? Какая наша
+основные задачи мы не должны терять её фокус» → 936 deferred; the main task restated to him (4703): the node raised from the phone.
+
 ## 4. Screens fixed
 
 _(none yet)_

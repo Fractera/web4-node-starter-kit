@@ -1,6 +1,7 @@
 # 936 — the Telegram agent («дозорный»): a preinstalled native element that reads and writes the person's channels
 
-Status: **queued, not planned; waits for Roma's word on the order** (my pick: before the installer of 934). Born 2026-12-08 13:45 Canary
+Status: **queued, not planned — «another time», after 934** (Roma 4702, 2026-12-08 13:46: «Тогда просто зафиксируй задачу Telegram
+дозорный и так как она не имеет никакой связи с нашей текущей проблемы установки будем решать её в другой раз»). My pick «first» declined. Born 2026-12-08 13:45 Canary
 from step 934's dialogue (Telegram 4694, 4698). Routed by use-development-steps §3 C: the installer's code does not need it.
 
 ## The owner's words (verbatim)
