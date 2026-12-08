@@ -14,11 +14,11 @@
 <style>
 @font-face { font-family: "Nunito Variable"; src: url("nunito-latin.woff2") format("woff2"); font-weight: 200 1000; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Nunito Variable"; src: url("nunito-cyrillic.woff2") format("woff2"); font-weight: 200 1000; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-:root { --night: #020834; --fg: oklch(0.985 0 0); --primary: oklch(0.922 0 0); --primary-fg: oklch(0.205 0 0); --muted: oklch(0.708 0 0); --line: oklch(1 0 0 / 0.12); --panel: oklch(1 0 0 / 0.05); color-scheme: dark; }
+:root { --night: #020834; --fg: oklch(0.985 0 0); --primary: #60a5fa; --primary-fg: #06102e; --muted: oklch(0.708 0 0); --line: oklch(1 0 0 / 0.12); --panel: oklch(1 0 0 / 0.05); color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; background: var(--night); color: var(--fg); font: 16px/1.5 "Nunito Variable", ui-rounded, system-ui, sans-serif; }
 .stage { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 5vh 1.5rem 3rem; }
-.glow { position: absolute; inset: 0 auto auto 50%; width: min(60rem, 150vw); aspect-ratio: 1; translate: -50% -38%; z-index: -2; background: radial-gradient(closest-side, oklch(0.922 0 0 / 0.14), transparent 72%); pointer-events: none; }
+.glow { position: absolute; inset: 0 auto auto 50%; width: min(60rem, 150vw); aspect-ratio: 1; translate: -50% -38%; z-index: -2; background: radial-gradient(closest-side, rgb(96 165 250 / 0.16), transparent 72%); pointer-events: none; }
 .orbits { position: absolute; inset: 0 auto auto 50%; width: min(56rem, 140vw); aspect-ratio: 1; translate: -50% -36%; z-index: -1; color: var(--primary); pointer-events: none; mask-image: radial-gradient(closest-side, transparent 50%, currentColor 78%); }
 .ring { transform-box: fill-box; transform-origin: center; animation: turn var(--spin) linear infinite; }
 .r1 { --spin: 180s; opacity: .16; } .r2 { --spin: 120s; animation-direction: reverse; opacity: .26; } .r3 { --spin: 80s; opacity: .34; }
@@ -48,16 +48,30 @@ html, body { margin: 0; min-height: 100%; background: var(--night); color: var(-
 .list { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; counter-reset: n; }
 .list li { display: flex; gap: .7rem; align-items: baseline; counter-increment: n; }
 .list li::before { content: counter(n); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; background: oklch(1 0 0 / .1); translate: 0 .15rem; }
-textarea { width: 100%; margin-top: .8rem; min-height: 3.6rem; resize: vertical; padding: .7rem .85rem; border-radius: .75rem; border: 1px solid var(--line); background: oklch(0 0 0 / .25); color: var(--fg); font: .92rem/1.4 ui-monospace, Menlo, monospace; }
+textarea { width: 100%; margin-top: .7rem; min-height: 3rem; resize: vertical; padding: .7rem .85rem; border-radius: .75rem; border: 1px solid var(--line); background: oklch(0 0 0 / .25); color: var(--fg); font: .92rem/1.4 ui-monospace, Menlo, monospace; }
 textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
 .btn { appearance: none; border: 0; border-radius: .8rem; padding: .78rem 1.25rem; font: 800 1rem "Nunito Variable", ui-rounded, system-ui, sans-serif; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
-.primary { background: var(--primary); color: var(--primary-fg); } .primary:hover { background: oklch(1 0 0); }
+.primary { background: var(--primary); color: var(--primary-fg); } .primary:hover { background: #93c5fd; }
 .ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); } .ghost:hover { background: oklch(1 0 0 / .08); }
 .link { background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
 .err { color: oklch(0.80 0.14 25); margin-top: .6rem; }
 .qr { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
 .qr svg { width: 7.5rem; height: 7.5rem; background: #fff; border-radius: .6rem; padding: .35rem; flex: none; }
+.phoneStage { display: none; position: absolute; top: 50svh; translate: 0 -50%; left: calc(50% + 24rem); --phone-w: min(clamp(12.5rem, 15vw, 18rem), 30vh); width: var(--phone-w); perspective: 900px; perspective-origin: 20% 40%; container-type: inline-size; pointer-events: none; }
+@media (min-width: 80rem) { .phoneStage { display: block; } }
+.phone { position: relative; aspect-ratio: 393 / 852; border-radius: 16cqi; padding: 1cqi; background: linear-gradient(100deg, #3a3c42 0%, #5d6068 40%, #8b8e96 78%, #c3c6cd 92%, #6f727a 100%); box-shadow: inset 0 0 0 .3cqi rgb(255 255 255 / .18), 0 3cqi 6cqi rgb(0 0 0 / .5), 0 9cqi 18cqi rgb(0 0 0 / .35); transform: rotateY(-24deg) rotateX(4deg) rotateZ(1deg); }
+.bezel { height: 100%; border-radius: 15cqi; padding: 3cqi; background: #050506; }
+.screen { position: relative; height: 100%; overflow: hidden; border-radius: 12.4cqi; background: #000; color: #fff; display: flex; flex-direction: column; }
+.status { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 3.2cqi 7cqi 1.4cqi 9cqi; background: #1c1c1e; font: 600 4.4cqi/1 -apple-system, system-ui, sans-serif; }
+.island { position: absolute; left: 50%; top: 2.2cqi; width: 30cqi; height: 8.6cqi; transform: translateX(-50%); border-radius: 99px; background: #000; }
+.bar { display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 2.4cqi 3.6cqi; background: #1c1c1e; font: 600 4.2cqi/1.2 -apple-system, system-ui, sans-serif; }
+.bar small { font-size: 3.2cqi; font-weight: 400; color: #8e8e93; }
+.shot { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
+.floor { position: absolute; left: 8%; right: 4%; bottom: -2.2rem; height: 2.6rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .7), transparent); filter: blur(6px); transform: skewX(-12deg); }
+.copyrow { display: inline-flex; align-items: center; gap: .5rem; margin: .15rem 0 0 .5rem; vertical-align: middle; flex-wrap: wrap; }
+.copyrow code { font: 600 .9rem ui-monospace, Menlo, monospace; padding: .25rem .55rem; border-radius: .5rem; background: oklch(0 0 0 / .3); border: 1px solid var(--line); }
+.copy { padding: .3rem .75rem; font-size: .85rem; border-radius: .6rem; }
 details { margin-top: .9rem; color: var(--muted); font-size: .9rem; } summary { cursor: pointer; color: var(--fg); }
 .loss { margin-top: .6rem; padding: .75rem .9rem; border-radius: .75rem; background: oklch(0 0 0 / .22); font-size: .92rem; }
 .foot { margin-top: 1.5rem; font-size: .8rem; color: var(--muted); }
@@ -72,6 +86,14 @@ details { margin-top: .9rem; color: var(--muted); font-size: .9rem; } summary { 
     <circle class="ring r3" cx="500" cy="500" r="250" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 12"/>
   </svg>
   <img class="genie" src="genie.webp" alt="" aria-hidden="true" data-block="iw04">
+  <div class="phoneStage" aria-hidden="true" data-block="iw14">
+    <div class="floor" data-block="iw15"></div>
+    <div class="phone" data-block="iw16"><div class="bezel" data-block="iw17"><div class="screen" data-block="iw18">
+      <div class="status" data-block="iw19"><span>9:41</span><span class="island"></span><span>●●●</span></div>
+      <div class="bar" data-block="iw20"><b>Fractera</b><small>mini app</small></div>
+      <img class="shot" src="phone-screen-core.webp" alt="" data-block="iw21">
+    </div></div></div>
+  </div>
   <div class="column" data-block="iw05">
     <h1 class="wordmark rise" data-block="iw06">hello, <span class="accent">agentic</span> world</h1>
     <p class="lead rise" style="--d:120ms" id="lead" data-block="iw07"></p>
@@ -95,8 +117,8 @@ const WORDS = {
     loss: 'Если удалить: сайты старого узла перестанут отвечать, его бот замолчит. Папка с проектами и данными останется на диске. Другие программы не трогаем.',
     remove: 'Удалить старый и поставить новый', keep: 'Оставить старый', more: 'Подробнее',
     oldMore: 'Снимаем только процессы старого узла и его автозапуск. Вернуть его можно командой npm run serve:start в его папке.',
-    botTitle: 'Создайте своего бота', s1: 'Откройте @BotFather', s1btn: 'Открыть BotFather',
-    s2: 'Отправьте /newbot, придумайте имя и адрес, который кончается на bot', s3: 'Скопируйте весь ответ BotFather и вставьте сюда',
+    botTitle: 'Создайте своего бота', s1: 'Откройте BotFather и отправьте уже набранную /newbot', s1btn: 'Открыть BotFather',
+    s2: 'Имя:', s3: 'Ник:', s4: 'Скопируйте ответ BotFather целиком и вставьте сюда', copy: 'Скопировать', copied: 'Скопировано ✓',
     field: 'Ответ BotFather', connect: 'Подключить', botMore: 'Бот — ваш личный канал с агентами. Токен остаётся только на этом компьютере.',
     'bad-format': 'В тексте нет токена — скопируйте ответ BotFather целиком', 'token-rejected': 'Telegram не узнал этот токен — скопируйте ответ BotFather целиком ещё раз', 'telegram-unreachable': 'Нет связи с Telegram — проверьте интернет и нажмите ещё раз',
     openTitle: 'Откройте своего бота', open: 'Открыть', qr: 'или наведите камеру телефона', wait: 'Нажмите «Старт» в Telegram — я жду',
@@ -118,8 +140,8 @@ const WORDS = {
     loss: 'If removed: the old node’s sites stop answering and its bot goes quiet. The folder with projects and data stays on disk. Other programs are not touched.',
     remove: 'Remove the old one and install the new', keep: 'Keep the old one', more: 'Details',
     oldMore: 'Only the old node’s processes and its autostart are taken off. It comes back with npm run serve:start in its folder.',
-    botTitle: 'Create your bot', s1: 'Open @BotFather', s1btn: 'Open BotFather',
-    s2: 'Send /newbot, choose a name and an address ending in bot', s3: 'Copy BotFather’s whole answer and paste it here',
+    botTitle: 'Create your bot', s1: 'Open BotFather and send the /newbot already typed', s1btn: 'Open BotFather',
+    s2: 'Name:', s3: 'Username:', s4: 'Copy BotFather’s whole answer and paste it here', copy: 'Copy', copied: 'Copied ✓',
     field: 'BotFather’s answer', connect: 'Connect', botMore: 'The bot is your own channel to your agents. The token stays on this computer only.',
     'bad-format': 'No token in the text — copy BotFather’s whole answer', 'token-rejected': 'Telegram does not know this token — copy BotFather’s whole answer again', 'telegram-unreachable': 'No connection to Telegram — check the internet and press again',
     openTitle: 'Open your bot', open: 'Open', qr: 'or point your phone’s camera', wait: 'Press «Start» in Telegram — I am waiting',
@@ -160,7 +182,7 @@ function card(s) {
     return ['old', `<h2>${W.oldTitle}</h2><p class="muted">${esc(meta)}</p><p class="loss">${W.loss}</p><div class="row"><button class="btn primary" data-act="remove">${W.remove}</button><button class="btn ghost" data-act="keep">${W.keep}</button></div><details><summary>${W.more}</summary>${W.oldMore}</details>`]
   }
   if (s.searching && !s.bot) return ['search', `<h2>${W.searchTitle}</h2><p class="muted">${W.searchText}</p>`]
-  if (!s.bot) return ['bot', `<h2>${W.botTitle}</h2><ol class="list"><li><span>${W.s1} — <a class="link" href="https://t.me/BotFather" target="_blank" rel="noopener">${W.s1btn}</a></span></li><li><span>${W.s2}</span></li><li><span>${W.s3}</span></li></ol><textarea id="token" placeholder="${W.field}" aria-label="${W.field}" spellcheck="false" autocomplete="off"></textarea><div class="row"><button class="btn primary" data-act="token">${W.connect}</button></div><p class="err" id="err" role="alert"></p><details><summary>${W.more}</summary>${W.botMore}</details>`]
+  if (!s.bot) return ['bot', `<h2>${W.botTitle}</h2><ol class="list"><li><span>${W.s1}<span class="copyrow"><a class="btn primary copy" href="https://t.me/BotFather?text=%2Fnewbot" target="_blank" rel="noopener">${W.s1btn}</a></span></span></li><li><span>${W.s2}<span class="copyrow"><code>${esc(s.suggested?.name)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.name)}">${W.copy}</button></span></span></li><li><span>${W.s3}<span class="copyrow"><code>${esc(s.suggested?.username)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.username)}">${W.copy}</button></span></span></li><li><span>${W.s4}</span></li></ol><textarea id="token" placeholder="${W.field}" aria-label="${W.field}" spellcheck="false" autocomplete="off"></textarea><div class="row"><button class="btn primary" data-act="token">${W.connect}</button></div><p class="err" id="err" role="alert"></p><details><summary>${W.more}</summary>${W.botMore}</details>`]
   if (!s.admitted) {
     const qr = s.qr ? `<svg viewBox="0 0 ${s.qr.size} ${s.qr.size}" aria-hidden="true"><path d="${s.qr.d}" fill="#000"/></svg>` : ''
     return [`open-${!!s.qr}`, `<h2>${W.openTitle}</h2><div class="row"><a class="btn primary" href="${esc(s.link)}" target="_blank" rel="noopener">${W.open} @${esc(s.bot.username)}</a></div><div class="qr">${qr}<p class="muted">${s.qr ? W.qr : ''}</p></div><p>${W.wait}</p>`]
@@ -182,7 +204,11 @@ async function act(what) {
   else if (what === 'login') await post('login')
   await tick()
 }
-$('act').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act) })
+$('act').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]')
+  if (c) { navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = W.copied; setTimeout(() => { c.textContent = W.copy }, 1800) }); return }
+  const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act)
+})
 
 async function tick() {
   let s

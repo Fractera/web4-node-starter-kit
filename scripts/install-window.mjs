@@ -125,6 +125,22 @@ export async function keepToken(text) {
   writeSecret(join(TG, 'activation.json'), JSON.stringify({ createdAt: Date.now(), nonce }))
   return { ok: true, username: me.result.username, name: me.result.first_name ?? '', tail: token.slice(-4) }
 }
+/**
+ * The bot's name and address the window suggests (Roma, Telegram 4828: «для названия используй: HelloAgenticWorldBot а для никнейм:
+ * hello-agentic-world_cuid_bot»). Telegram allows only Latin letters, digits and «_» in a bot's username, 5–32 characters, ending in
+ * «bot» (core.telegram.org/bots/features, read 2026-12-08) — so the address is `hello_agentic_world_<6 characters>_bot`, 30 characters,
+ * unique enough to be free; made once per install and kept, so a reload shows the same.
+ */
+export function suggestedBot() {
+  const file = join(TG, 'suggested.json')
+  const had = readJson(file)
+  if (had?.username) return had
+  const cuid = randomBytes(8).toString('hex').replace(/[^a-z0-9]/g, '').slice(0, 6).replace(/^[0-9]/, 'k')
+  const s = { name: 'HelloAgenticWorldBot', username: `hello_agentic_world_${cuid}_bot` }
+  mkdirSync(TG, { recursive: true })
+  writeFileSync(file, JSON.stringify(s, null, 2))
+  return s
+}
 const admitted = () => (readJson(join(TG, 'access.json'))?.allowFrom ?? []).length > 0
 
 /** Read the bot until `/start <mark>` comes from a private chat: that person is admitted, the update confirmed, the reading stops. */
@@ -238,7 +254,7 @@ export async function serve({ port = 0, open = true } = {}) {
       const page = join(ROOT, 'scripts', 'install-window', 'page.html')
       return existsSync(page) ? send(res, 200, readFileSync(page, 'utf8'), 'text/html') : send(res, 503, { error: 'page-not-ready' })
     }
-    const asset = { 'genie.webp': 'image/webp', 'nunito-latin.woff2': 'font/woff2', 'nunito-cyrillic.woff2': 'font/woff2' }[door]
+    const asset = { 'genie.webp': 'image/webp', 'phone-screen-core.webp': 'image/webp', 'nunito-latin.woff2': 'font/woff2', 'nunito-cyrillic.woff2': 'font/woff2' }[door]
     if (req.method === 'GET' && asset) {
       res.writeHead(200, { 'Content-Type': asset, 'Cache-Control': 'max-age=3600' })
       return res.end(readFileSync(join(ROOT, 'scripts', 'install-window', door)))
@@ -248,7 +264,7 @@ export async function serve({ port = 0, open = true } = {}) {
       const mark = readJson(join(TG, 'activation.json'))?.nonce
       const link = bot?.username ? `https://t.me/${bot.username}${mark ? `?start=${mark}` : ''}` : null
       const base = baseState()
-      return send(res, 200, { rehearsal: REHEARSAL, searching: base.steps.check !== 'done', base, old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, keptFolder: s.oldChoice === 'keep' ? s.old?.folder ?? null : null, claude: claudeSignedIn(), login: s.login, bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, confirmed: s.confirmed ?? null, agent: s.agent ?? null })
+      return send(res, 200, { rehearsal: REHEARSAL, searching: base.steps.check !== 'done', base, old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, keptFolder: s.oldChoice === 'keep' ? s.old?.folder ?? null : null, claude: claudeSignedIn(), login: s.login, suggested: bot ? null : suggestedBot(), bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, confirmed: s.confirmed ?? null, agent: s.agent ?? null })
     }
     if (req.method === 'POST' && door === 'old') {
       const { act } = await body(req)
