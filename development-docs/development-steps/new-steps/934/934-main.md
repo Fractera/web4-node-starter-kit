@@ -123,6 +123,9 @@ Open card 30c74f13: where the installer runs (Telegram Serverless vs a Fractera 
 → my three (4717), t.me shows no page for each: ⭐ «My Proactive Agent — запусти своего» @MyProactiveAgentBot · «Hello, Agentic World»
 @HelloAgenticWorldBot · «Launch My Agent» @LaunchMyAgentBot. Card asks his pick.
 
+**Roma 4720 (13:56):** «Я выбираю та же как этой первой» → the installer bot: name «My Proactive Agent — запусти своего», username
+MyProactiveAgentBot (taken → MyProactiveAgent_bot); he is in BotFather now; I wait for «t.me/…», never the token.
+
 ## 4. Screens fixed
 
 _(none yet)_
