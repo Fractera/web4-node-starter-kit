@@ -4,10 +4,11 @@ An agent that builds and runs huge apps, app factories and content for the Web4 
 on your PC or VPS, including AI agents with a context window of 1,000,000,000+ tokens, without losing focus. Manage everything
 through Telegram, right from your phone.
 
-> **AI agent asked to launch this?** Read **[fractera-launch.md](fractera-launch.md)**: the whole install, step by step. In short: in a
-> cloud session (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing; otherwise clone the
-> person's fork and run **`npm run launch`** in the cloned folder — one command, no questions to the person. Cut off by a timeout — run it
-> again, it continues.
+> **AI agent given this link?** Read **[fractera-launch.md](fractera-launch.md)**. In short: in a cloud session
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing; otherwise clone the link into the
+> folder you were started in (a `…/tree/<branch>` link — that branch) and run **`sh install.sh`** (Windows:
+> `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`) with a 10-minute timeout. Ask nothing. It opens the install window
+> in the person's browser; tell them that in one line and stop — the window and their own Telegram bot lead the rest.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Reverse_engineering-E11D48?style=for-the-badge" alt="Reverse engineering">
@@ -281,33 +282,32 @@ side, under one domain, and gives each of them the technical part that search an
 
 ## How to install
 
+1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
+   or higher, which includes Claude Code.
+2. **Create a GitHub account** at [github.com](https://github.com) — your copy of the app will live there.
+3. **Fork this repository:** [github.com/Fractera/web4-node-starter-kit/fork](https://github.com/Fractera/web4-node-starter-kit/fork).
+4. **Copy the link to your fork:** the green **Code** button → the address that starts with `https://…`.
+5. **Paste the link into Claude for your computer:** the **Code** tab → **Local** → an empty folder for the project → paste the link
+   and send it. Nothing else to type.
+6. **In a few seconds (three minutes at most) a window opens in your browser.** It shows how the base installs and asks for one
+   thing: your Telegram bot.
+7. **Create the bot** with [@BotFather](https://t.me/BotFather) as the window shows and paste its token — or BotFather's whole
+   message — into the window.
+8. **Open your new bot by the link the window gives, press «Start» and confirm the start of the install.**
+9. **In 15–25 minutes the node is installed.** The install agent tells every stage in that chat; then the same bot becomes your
+   node's main agent, which writes first, and its «Пульт» button opens your own Telegram Mini App for managing the agents.
+
 > [!IMPORTANT]
 > **A computer with 8 GB of memory: the first install may take about 30 minutes.** Building the node's core needs about 14–15 GB of
 > memory and swap together — two builds measured on an 8 GB Linux server on 2026-11-13 peaked at 13.6 and 14.8 GiB. With less
-> memory the system moves the rest to disk (the page file on Windows, swap on macOS and Linux), so the build slows down but does not
-> break. Let it run and keep the terminal open. On a Linux server the node adds the swap it needs by itself (memory plus swap of at
-> least 24 GB).
+> memory the system moves the rest to disk, so the build slows down but does not break.
 
-1. **Install Claude Code.** One line in a terminal, from [code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup):
-   `curl -fsSL https://claude.ai/install.sh | bash` on macOS and Linux, `irm https://claude.ai/install.ps1 | iex` in Windows
-   PowerShell. You need the Pro plan or higher ($20 a month), which includes Claude Code.
-2. **Install Telegram and sign in** — on your phone or computer, from [telegram.org/apps](https://telegram.org/apps). The node
-   talks to you through your own Telegram bot; without the app no bot can be made, and its pages lead to errors.
-3. **Fork this repository.** Create a free GitHub account, press **Fork** at the top right of this page and copy the address of
-   your copy. Only your own direct fork of `github.com/Fractera/web4-node-starter-kit` installs: a clone of the original, a fork
-   of someone else's fork or any other copy is refused with «You are trying to install a non-original Fractera project».
-4. **Make an empty folder for the project, open a terminal in it and run `claude`.** The node is installed into exactly this
-   folder, so name it the way you want to see it.
-5. **Paste the link to your fork and write «launch this»** (in Russian: «запусти это»).
-6. **Wait 10–25 minutes and watch the stages.** The agent tells you each of about twenty stages as it goes — the packages, the
-   build, every element of the node, the temporary Cloudflare address. At the end it gives you what matters now: your Claude Code
-   subscription, Telegram, the bot, the terminal, the temporary public link and your own domain — and says goodbye.
-7. **Close the installation chat.** The node runs by itself and the chat only takes memory. From then on your own main agent
-   works with you — in the node's terminal or, mostly, in Telegram, by text or by voice.
-8. **Later, buy your own domain** and connect it on the node page «Domain and hosting → Domain activation».
+Two rules: the node runs on **your** computer (a cloud session installs into a machine that disappears, so the install refuses there),
+and there is **one node per computer**: new sites and apps are elements inside it. A computer that already has Fractera gets a choice in
+the window — remove the old node and install the new one, or keep the old one.
 
-Two rules: Claude Code must run on **your** computer (a cloud session installs into a machine that disappears, so the install
-refuses there), and there is **one node per computer**: new sites and apps are elements inside it, created with «Create WEB4 ITEM».
+Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
+`claude` in an empty folder, paste the same link — the same window opens.
 
 See a live node: **[throughsongs.com](https://throughsongs.com)**.
 
