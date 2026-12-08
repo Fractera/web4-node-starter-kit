@@ -20,6 +20,7 @@ import deployLock from '../lib/deploy/deploy-lock.cjs'
 import { PROGRESS_ENV, progress } from './progress.mjs'
 import { placeKind, tunnelAllowed } from '../lib/hosting/place.mjs'
 import { runMigrations } from '../lib/deploy/migrations.mjs'
+import { inside, liveList, removeOldNode } from './old-node.mjs'
 // 553: сборка ядра при «закрытой крышке» — все процессы узла, кроме туннеля, на время сборки остановлены.
 const { closeLid, openLid, backupNext, restoreNext, dropBackup, itemsAside, itemsBack, redrawCore } = createRequire(import.meta.url)('../lib/deploy/quiet-build.cjs')
 // 642-2: чтец сборки — журнал сборки ядра этому компьютеру, пока крышка закрыта (`lib/deploy/build-reader.cjs`).
@@ -370,24 +371,16 @@ function stop() {
 // пользоваться другие программы человека — без узла в снимке он не поднимает ничего нашего).
 //
 // 🔒 ТОЛЬКО С `--yes`: без него печатает, что будет снято, и ничего не меняет. Сайты узла перестают отвечать сразу.
-function nodeApps() {
-  let apps = []
-  try { apps = JSON.parse(pm2run(['jlist'], { quiet: true }).stdout) } catch { apps = [] }
-  const inside = (dir) => {
-    if (typeof dir !== 'string' || !dir) return false
-    const rel = path.relative(root, dir)
-    return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel))
-  }
-  return apps.filter((a) => /^fractera-(web4|svc-)/.test(a.name) && inside(a.pm2_env?.pm_cwd ?? a.pm2_env?.cwd))
-}
-
+// 934-E0: what this node is on this computer and how it comes off — the same module as the install (`scripts/old-node.mjs`): every
+// `fractera-*` process inside this folder (✗ the old filter `^fractera-(web4|svc-)` left the gatekeeper and the elements' watch running
+// and saved while it said «сняты»), its entries in pm2's saved list, its own macOS LaunchAgent. The folder and its data stay.
 function remove() {
-  const apps = nodeApps()
   const startupFile = isWindows
     ? path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', `${TASK_NAME}.cmd`)
     : null
+  const mine = (liveList() ?? []).filter((a) => /^fractera-/.test(a.name ?? '') && inside(root, a.cwd))
   console.log(`Узел в папке: ${root}`)
-  console.log(`Процессы узла (${apps.length}): ${apps.map((a) => a.name).join(', ') || 'нет'}`)
+  console.log(`Процессы узла (${mine.length}): ${mine.map((a) => a.name).join(', ') || 'нет'}`)
   if (startupFile && existsSync(startupFile)) console.log(`Автозапуск: ${startupFile}`)
   if (!process.argv.includes('--yes')) {
     console.log('\nНичего не изменено. Снять узел с этого компьютера (сайты перестанут отвечать): npm run serve:remove -- --yes')
@@ -397,20 +390,19 @@ function remove() {
     console.error('Идёт развёртывание элемента — дождитесь его окончания и повторите.')
     process.exit(1)
   }
-  // 🛑 По номеру pm2, не по имени: pm2 допускает одинаковые имена, и `delete fractera-web4` снял бы одноимённый процесс
-  // другой папки (ровно случай «узел встал не туда»).
-  for (const a of apps) pm2run(['delete', String(a.pm_id)], { quiet: true })
-  pm2run(['save', '--force'], { quiet: true })
-  // 🛑 Файл автозапуска ОДИН на учётную запись (`pm2 resurrect`), а не на папку узла. ✗ Измерено 2026-10-02: снятие пробного
+  const r = removeOldNode(root)
+  if (r.reason === 'no-pm2') {
+    console.error('pm2 работает, но его команды не нашлось — node scripts/ensure-pm2.mjs, затем повторите.')
+    process.exit(1)
+  }
+  // 🛑 Файл автозапуска Windows ОДИН на учётную запись (`pm2 resurrect`), а не на папку узла. ✗ Измерено 2026-10-02: снятие пробного
   // узла рядом с живым удалило и автозапуск живого. Поэтому он удаляется, только если в pm2 не осталось ни одного ядра узла.
-  let otherCore = false
-  try { otherCore = JSON.parse(pm2run(['jlist'], { quiet: true }).stdout).some((a) => a.name === 'fractera-web4') } catch { otherCore = true }
+  const otherCore = (liveList() ?? [{ name: 'fractera-web4' }]).some((a) => /^fractera-(web4|agi)$/.test(a.name ?? ''))
   if (startupFile && existsSync(startupFile) && !otherCore) {
     try { rmSync(startupFile) } catch (error) { console.error(`Файл автозапуска не удалён: ${error.message}`) }
   }
-  const left = nodeApps()
-  if (left.length) {
-    console.error(`Не сняты: ${left.map((a) => a.name).join(', ')}`)
+  if (!r.ok) {
+    console.error(`Не сняты: ${r.left.join(', ')}`)
     process.exit(1)
   }
   console.log(`===NODE_REMOVED=== ${root}`)

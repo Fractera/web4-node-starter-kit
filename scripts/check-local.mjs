@@ -9,15 +9,14 @@
 // 2. ОДИН УЗЕЛ НА КОМПЬЮТЕР (решение владельца 2026-10-01: «да, запрещай»). Вторая копия сталкивается с первой по устройству: имена
 // процессов pm2 одинаковы (`fractera-web4`, `fractera-svc-auth`…), а pm2 у пользователя один — пересборки, развёртывания и переезды
 // второй копии управляли бы процессами первой; автозапуск один (`pm2 resurrect`); диапазон портов 24680–24699 общий. Новые проекты —
-// WEB4 ITEM внутри одного узла. Признак: процесс `fractera-web4` из ДРУГОЙ папки в работающем pm2 или в его сохранённом снимке
+// WEB4 ITEM внутри одного узла. Признак: процесс `fractera-web4` (или прежний `fractera-agi`) из ДРУГОЙ папки в работающем pm2 или в его сохранённом снимке
 // (`dump.pm2` — из него поднимает автозапуск, то есть узел установлен, даже если сейчас остановлен). Папки того узла уже нет —
 // запись устарела, отказа нет.
 
-import { existsSync, readFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { findOldNodes } from './old-node.mjs'
 
 if (String(process.env.CLAUDE_CODE_REMOTE ?? '').toLowerCase() === 'true') {
   console.error('')
@@ -34,35 +33,19 @@ const root = resolve(join(dirname(fileURLToPath(import.meta.url)), '..'))
 const IS_WIN = process.platform === 'win32'
 const same = (a, b) => (IS_WIN ? resolve(a).toLowerCase() === resolve(b).toLowerCase() : resolve(a) === resolve(b))
 
-/** Папки, за которыми pm2 числит процесс `fractera-web4`: работающий pm2 и его сохранённый снимок. */
-function nodeFolders() {
-  const found = new Set()
-  const take = (list) => {
-    if (!Array.isArray(list)) return
-    for (const p of list) {
-      const env = p?.pm2_env ?? p
-      if ((p?.name ?? env?.name) !== 'fractera-web4') continue
-      const cwd = env?.pm_cwd ?? env?.cwd
-      if (typeof cwd === 'string' && cwd) found.add(cwd)
-    }
-  }
-  const live = spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', ['jlist'], { encoding: 'utf8', shell: IS_WIN, windowsHide: true, timeout: 20_000 })
-  if (live.status === 0) { try { take(JSON.parse(live.stdout.slice(live.stdout.indexOf('[')))) } catch { /* вывод не JSON — смотрим снимок */ } }
-  const home = process.env.PM2_HOME || join(homedir(), '.pm2')
-  try { take(JSON.parse(readFileSync(join(home, 'dump.pm2'), 'utf8'))) } catch { /* снимка нет — pm2 здесь ещё не сохранял */ }
-  return [...found]
-}
-
-const other = nodeFolders().find((dir) => !same(dir, root) && existsSync(join(dir, 'package.json')))
+// 934-E0: the node's processes are found by ONE module with the install window and `serve:remove` (`scripts/old-node.mjs`): the core
+// `fractera-web4` or the earlier `fractera-agi`, live or in pm2's saved list; a record whose folder is gone is stale.
+const other = findOldNodes(root).nodes.map((n) => n.folder).find((dir) => !same(dir, root) && existsSync(join(dir, 'package.json')))
 if (other) {
   console.error('')
   console.error(`На этом компьютере уже установлен узел Fractera: ${other}`)
   console.error('Один компьютер — один узел. Вторая копия не нужна: внутри одного узла живёт много сайтов и приложений — WEB4 ITEM.')
   console.error('Новый проект создаётся там кнопкой «Создать WEB4 ITEM» в слое архитектора.')
   // 934-0 (fractera.ai's main agent, 2026-12-08): never «pm2 delete all» — it takes down every program of the person under pm2, not only
-  // Fractera; `serve:remove` removes only that node's processes by their pm_id and keeps its folder with the data.
-  console.error(`Если тот узел больше не нужен, снимите только его процессы — в его папке: cd "${other}" && npm run serve:remove -- --yes`)
-  console.error('(другие программы под pm2 останутся, папка с данными тоже) — и повторите установку здесь.')
+  // Fractera. 934-E0: the removal is THIS install's module, never the old node's own `serve:remove` — an old version filtered its processes
+  // by name and left the gatekeeper and the elements' watch running (the earliest ones have no such command at all).
+  console.error(`Если тот узел больше не нужен, снимите только его процессы — отсюда: node scripts/old-node.mjs --remove "${other}" --yes`)
+  console.error('(другие программы под pm2 останутся, папка того узла с проектами и данными тоже) — и повторите установку здесь.')
   console.error('A Fractera node is already installed on this computer — one computer, one node. New projects are WEB4 ITEMS inside it.')
   console.error(`===NODE_EXISTS=== ${other}`)
   process.exit(1)
