@@ -46,8 +46,12 @@ cycle = the channel post (Roma 4815, recorded in 934-main): the link alone → t
 install → the main agent + Пульт. Done: c785b58c (after «Старт» the window's own talk + «Начать установку»; the install agent starts only
 after the press, the base and the sign-in; rehearsal: the press ends it; install-window 8/8), d69ca906 (README «How to install» = the
 post's 9 steps, the agent note: clone + `sh install.sh`; fractera-launch.md: base-and-stop / the install agent's rules; CLAUDE.md head,
-sealed 70d56d98aced). Screens 1–4 sent (4822–4825); **card b0f3e7fe waits: «Экраны 1–4 — так?»** (Roma 4820: «Прежде чем все собирать в
-очередной раз покажи мне экран»). Rehearsal 2f6b25d1 on workbench is older than c785b58c/d69ca906 — push again after his answer.
+sealed 70d56d98aced). Screens redone by Roma 4828 (blue #60A5FA accent/buttons as on root's original, the iPhone with
+the Pult, the bot's name HelloAgenticWorldBot + username hello_agentic_world_<6>_bot — no hyphens: Telegram allows only letters, digits,
+_ — with «Скопировать», BotFather opened by t.me/BotFather?text=%2Fnewbot) 9b51d9d8; **Roma approved (card 8b54b3e6, 18:39): «Новые
+экраны установщика поддерживаю»**. The word «репетиция» with the link → install.sh --rehearsal (f69d2d46). **workbench = f69d2d46.** Sent
+(4839): on this Mac the rehearsal — Desktop → Code → Local → empty folder → «https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench
+репетиция»; a real install only on a computer without Fractera, the same link without the word. **Waiting for his pass.**
 **Then:** the full prebuild (`npm run build`'s prebuild chain) → push workbench → a REAL pass needs a computer WITHOUT Fractera (on this
 Mac the real path shows the old-node choice — never press «Удалить» here: it is the live node) → Fractera release (Fractera main first,
 then the fork's main, `logs/873-release.sh` pattern). This node's own core build (the `installed` door) only on Roma's yes. Queued: 935 Pult on Telegram Serverless, 936 the
