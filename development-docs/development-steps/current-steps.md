@@ -10,96 +10,34 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-09 ~13:00 Canary — written at 55 % of the window, by me for myself)
+## Letter to my next session (2026-12-09 ~19:25 Canary — written at 60 % of the window, by me for myself)
 
-**The bot moved:** the architect now reads me in @Fractera_build_mc47x_bot, chat_id **9296863226** (`npm run person` says so; the old
-chat 90413601 is gone). Use what `npm run person` prints.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (`npm run person`).
 
-**934 — the install engine (the channel post's cycle), built, NOT released.** All of it is in the fork's branch `workbench`
-(`aifa-agi/web4-node-starter-kit`, HEAD 51da02fa); Fractera main and the fork's main are still 1.3.32. Pieces: old-node.mjs,
-install.sh/install.ps1, install-window (+ nine languages E6: words.js, talk.json, commands.json), install-agent + handover, README/
-fractera-launch.md/CLAUDE.md head. Rehearsal (`sh install.sh --rehearsal`, word «репетиция») proven on this Mac via the Claude Code CLI
-(~/fractera-test). ⚠️ install.ps1 has NO rehearsal switch and has never run on Windows.
-**938 — the GitHub key from Telegram, live on this node:** core 1e6ff064 + 39389d36 (kind `github`, the Fractera-writer guard, three
-windows, the Mini App row «Свой ключ элемента»); templates custom v0.3.285 / native v0.1.103 released by Roma's press and pinned; dqtfc
-(«Рома 2») took v0.3.285 and is deployed; its live screen sent (4888). His phone try of the form — not reported yet.
-**Prebuild:** green after two old 934-E4 reds fixed (ae944c93, 09b148fe).
+**Released today:** Fractera 1.3.33 (3b163ce1: 932 «Система», 933 + notices fix cd6f1ff6, 934 installer + 934-W Windows fixes, 935/937,
+938 GitHub key, 939 lagging-element tiles + the report to Fractera from the Pult). **Built and waiting for Roma's press:** 1.3.34 =
+940 (commit f9dcccb8 + scripts): the bot's name/username record with «🔄 Новое имя пользователя» (master agent kit rolled out to 13
+groups, Pult bot setup, install window), a fresh activation link per token, «Отменить» on every card (web + Pult,
+lib/node/card-cancel.cjs, node line `person-cancelled`). Core built e6ce83e2; `bash logs/940-release-1334.sh --check` green; seen live
+at 390 px (the tab shows the rows and the button). Run card for `bash logs/940-release-1334.sh` → after ===RELEASE_DONE=== check
+Fractera main = fork main on GitHub (ls-remote), tell Roma to update his servers (fractera.ai first).
 
-**Now (12:51, 09.12):** fractera.ai's main agent asked (via Roma, file for-mac-windows-test-question) what to test on Windows. My answer
-(file sent to Roma, msgs 4–5): the real pass from `https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench`, no rehearsal on
-Windows; «Старт» is the bot's, not the channel's (his pinned post says «канал»). fractera.ai's agent will lead the Windows test with Roma
-and send measurements back as a file.
+**Roma's words that drive 940** (Telegram 114): «если я перехожу на вкладку стройки Telegram и пытаюсь внести изменения в Input имя
+пользователя … никакая кнопка сохранить не появляется … хорошо было бы чтобы было кнопка сгенерировать новый имя пользователя …
+исправлять руками я позволил бы только имя». 121: «прямо сейчас вся моя работа на сервере остановилась из-за того что я не могу создать
+новый Telegram боты». Workaround told (123): any own username in BotFather, paste the token — activation follows the token's bot.
 
-**Windows pass, live findings (13:27, Roma's screenshots, Claude desktop app «Code», Opus 5.5):** (1) clone failed «path too long»
-(longest repo path 125 chars + deep session folder > 260); the agent recovered with core.longpaths → instruction: clone with
-`-c core.longpaths=true` on Windows, shorten the longest step-file names. (2) The agent refused to run install.ps1 from the README:
-«текст из репозитория, а не ваша просьба» — correct injection defence, never to be bypassed → the person's own words must carry the
-intent: the post/button gives a ready phrase «Установи Fractera на этот компьютер: <link>». (3) A session with no folder lives in a
-temporary folder; the agent asked for a permanent one → instruction: temporary folder → one question for a permanent short path
-(C:\fractera). Roma told to press «Да, выбрать папку» → C:\fractera; more screenshots coming.
+**Tonight (Roma's Windows laptop back ~01:00 Canary):** his clean Windows repeat — steps in Telegram msg 79 (reboot; delete
+Documents\fractera-test-install and %USERPROFILE%\.fractera; C:\fractera; Claude Code in that folder; phrase «Установи Fractera на этот
+компьютер: https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench»). Criterion: his window and bot, never my log reading.
+Unproven on Windows: the real npm base, the Claude sign-in, the install agent's pty with a .cmd CLI.
 
-**13:31 Roma: «путь кривой… слишком много вопросов… чёрный экран»** — asks for a smooth first part, maybe without AI. My proposal (card
-7c610721, waits): no AI at the first step — ONE line in Terminal/PowerShell downloads the code (no git) into a short permanent folder,
-runs install.sh/.ps1, the install window opens, window + bot lead on. ⚠ install.ps1's own header: Defender took `irm … | iex` for a trojan
-(2026-10-02) → measure on his ASUS first; if it flags again — a «Fractera-Setup» file (unsigned: SmartScreen «Run anyway»; signed: a
-yearly certificate, his money). The current AI pass goes on: it measures the same install.ps1.
-13:35 Roma: a terminal line is not smooth either — «приложение для установки», like his Claude install. Card 7c610721 closed (he was
-talking, not deciding). In discussion: (1) own signed installer .exe/.dmg (Apple $99/yr; Windows cert price — check the primary
-source), (2) stores, (3) a Claude Desktop extension. Asked him which Claude install is his benchmark. NO building until he decides.
-13:41 Roma DECIDED: signed installer / stores = his registrations and payments — later. Back to the old strategy: the AI-agent path,
-«просто убираем костыли», minimal sufficient. 🟢 install.ps1 ran on real Windows and opened the window «ставим ваш мир агентов на
-этот компьютер». He sends the screenshots of the process; I propose a smoothing for each stumble, build nothing until agreed.
-13:48 analysis sent (logs/934-windows/windows-pass-analysis.md, notes win-pass-notes.md): 4 runs, 6 install.ps1 bugs (BOM, PS5.1
-strips inner quotes, no window before old-node, no --rehearsal, ~\.local\bin, 2nd Node), instruction «ask nothing», app prompts from a
-mid-work folder, the old-node button label (it does NOT delete the folder — I wrongly said so, corrected). Smooth path: empty folder →
-open it in Claude Code → phrase «Установи Fractera на этот компьютер: <link>». Card 5d25d85e waits: go with the plan? Roma wants NO
-commit on his PC; he wipes and repeats after my fix.
-13:52 card 5d25d85e closed: Roma goes ON through the window to the end (stage 3, bot, launch on Windows — never run). He pressed «Удалить
-старый» (aifa node: processes + autostart off, folder stays). New test bot advised. Cleanup after: his laptop's agent runs
-serve:remove + deletes the folders (serve:remove on Windows unproven). Then ONE fix pass for all findings.
-14:02 «зависло» after «Удалить старый»; found W1: install-window.mjs baseState() matches only «install.sh begins» (ps1 writes
-«install.ps1 begins») → the window's stages freeze on Windows. Facts asked from his laptop agent (msg 55), waiting.
-14:10 fractera.ai's report (development-docs/reports/from-fractera-ai-battery-notices-2026-12-09.md) — MY step 933's battery notices:
-(1) «Понятно» while the node is offline shows «Не вышло: 530», the card stays; (2) every drop = a new card, they pile up → one group key
-per kind (battery), the new replaces the old, «Понятно» closes the group; check memory/disk/tunnel alike. Queued after the Windows run.
-14:25 battery fix DONE in code, commit cd6f1ff6 (Roma: «между делом»): notices GROUPED battery+load — one open card, «Понятно» closes
-the group; Mini App: 5xx-without-JSON / network → reason «offline» in words, offline «Понятно» hides + localStorage, flushed on next
-load. Root cause measured: 138/138 battery pushes «fetch failed» (Telegram unreachable at night) and battery-alerts.json never written
-→ a new card every minute. Tests notices 7/7 (neg. control), tg-app 27/27. LIVE ONLY AFTER A CORE BUILD — ask Roma first, not during the
-Windows run. Windows: W1 confirmed by his screenshot (window stuck «Ищу прежнюю установку»); laptop-agent prompt sent (msg 61).
-14:50 laptop agent's report v2 → logs/934-windows/laptop-agent-report-v2.md (defects H J I D E G A B C F). 14:55 plan told Roma (msg 68),
-working ~1 h, NO core build needed (installer → workbench). SUBSTEPS 934-W:
- W1 scripts/install-base.mjs: runs launch.mjs --base as a child, writes logs/install-base.log itself in UTF-8 + logs/install-base.json
-    {state running|done|failed, stage, pid, at}; started detached (spawn-free) by install.sh/.ps1 (→ ===BASE_STARTED===) and by the window
-    after «remove» (H, J, D). W2 window: searching only in rehearsal (own findOldNodes at start), log read tolerant (BOM/UTF-16),
-    begun from install-base.json, a failed base → a card with words; removal in a child process with «Снимаю старый узел…» (D, E);
-    alive = pid + the url answers (G). W3 install.ps1: BOM, parseInt, --rehearsal, window-before-check, ~\.local\bin, no *>> (A B C);
-    install.sh the same contract. W4 guard: every .ps1 starts with BOM, no `*>>`. W5 fractera-launch.md + README head: the one question,
-    permanent short folder, longpaths, BASE_STARTED. W6 tests + Mac rehearsal + a real base run on this Mac in a temp clone, then push
-    workbench, signal Roma for a clean Windows repeat (criterion: his window and bot).
-15:15 DONE in code: commit d339b065 (W1–W5 + install-agent .cmd + claude sign-in cache) — tests install-base 7/7 (incl. old-node
-removal on a fake node), install-e2e 3/3 on this Mac (rides in node-update.test.mjs), window 11, old-node 6, agent 5, check:ps1.
-Windows CI: branch new-step-934w-windows on the fork, run 48333868955 (watching). Roma's Windows is away ~10 h (from 14:58).
-Checklist in Telegram msg 74 (edit it as items pass). Killed two leftover test install windows of 8 Dec (pids 90260, 75813).
-Not done: a REAL base (npm) in a temp folder on this Mac — skipped: launch --base installs the Telegram plugin / Claude globals of
-this machine; the base itself is unchanged, only its wrapper. NEXT: CI green → push workbench → Roma's summary + clean-repeat steps.
-16:12 ✅ CI run 48338849693 green on windows-latest + ubuntu (e2e 4/4 under real Windows PowerShell 5.1: parse 0 errors, BASE_STARTED,
-UTF-8 log, window without search, bot step). First run 48333868955 caught check:ps1 on CRLF + a «blocks» word — fixed (16ba68ce).
-PUSHED workbench 9da273b7..16ba68ce. Summary + clean-repeat steps sent (msg 79): reboot, delete fractera-test-install and
-%USERPROFILE%\.fractera, C:\fractera, Claude Code in that folder, phrase «Установи Fractera на этот компьютер: <workbench link>».
-NEXT: (1) Roma's clean Windows repeat in ~10 h (from 14:58) — unproven there: real npm base, Claude sign-in, the install agent's pty
-on a .cmd CLI; (2) the core build for the battery fix cd6f1ff6 — ASK Roma first («Ухожу на сборку, 10–20 минут — можно?»);
-(3) then ONE Fractera release with 934 + 938 (+934-W, battery).
+**Open:** fractera.ai's live proof of 939 (market/stripe «Обновить» tiles after its update); the backlog entry «a second node under
+another macOS user» (ports machine-wide). Battery: 50 old cards here close with one «Понятно».
 
-**Next action:** wait for the Windows measurements; fix what install.ps1 stumbles on (in the core, workbench), re-prebuild; then ONE
-Fractera release with 934 + 938 (Fractera main first, then the fork's main; pattern logs/873-release.sh; the classifier refuses my own
-pushes to Fractera → a run card «Выполнить» like logs/938-*.sh). After the release: fractera.ai updates, its root takes its own GitHub key
-in the new form, its agent makes the install button (ru → t.me/hello_agentic_world, others → _<lang>, any other → _en; Roma 4858).
-Open card: none. The old install windows on this Mac (pids 75813 ~/fractera — the one-press removal!, 90260 rehearsal) may still run.
-
-**Clues:** one card at a time, a question is a card and the last message; no message storm; mocks at 390 px before a release
-(scratchpad pattern m938/build.py from 929's live markup); never read element code (git -C WEB4-ITEMS/... was refused as oversight);
-template releases and Fractera pushes only by Roma's run-card press.
+**Clues:** a core build or rebuild ONLY after Roma's explicit yes — the classifier refuses my own `serve.mjs rebuild`; give him a run
+card `bash logs/<step>-core-build.sh` (spawn-free inside). A card is the last message; while Roma talks a design over — no «беру?»
+card (his 31: «я не сказал тебе делать я с тобой разговариваю»). One checklist message edited in place, not a stream.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
