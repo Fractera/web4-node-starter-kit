@@ -29,7 +29,12 @@ eef484a6 withdrawn. His 153 «почему это не произошло?» →
 Telegram (lib/node/bot-alive.cjs, bot-factory alive/retire/addWaiter, the card names the dead bot + waiters, the presser's words on the
 invitation page and the Pult window). Live: this Mac's factory retired 22:19, card 45d322f7 «Фабрика ботов не работает» sent — Roma told
 (173) to leave it as my stand. Mocks: logs/942-mocks/mk.cjs → scratchpad pult-state/pult-press/join-ru (eyes 390, looked at, fine).
-NEXT: 942-2 (every bot: sweep on open, dead → retired + notice + bot card; live stand dqtfc @roma_2_b634_bot 401) → 942-3 law → 942-4.
+**942-2 committed d90e7500** (sweep of every bot; live: dqtfc @roma_2_b634_bot retired 22:25, card c10b5947). Roma 176 (22:25) verbatim:
+«Так стоп ты зачем мне опять вывел старую форму в которой невозможно делать исправление названия бот и его юзер Name ? Исправляй эту форму
+она мне не подходит что же это такое одно делаем другое не делаем» → **942-5 committed b66cb12d** (the 133 rows in both Pult windows: copy +
+🔄 inside the username field; factory newUsername kept in data/node/bot-factory-suggest.json). Screenshots sent (178–182).
+NEXT: 942-3 the law (CLAUDE.md §6 + seal; element-instruction.src.md §7 → templates release + elements) → 942-4: ask «Ухожу на сборку,
+10–20 минут — можно?» as a card → build → release 1.3.35.
 
 **(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
 report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
