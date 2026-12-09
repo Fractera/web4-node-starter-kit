@@ -1,6 +1,6 @@
 // Node step 893-2: the notices the core's bot said are kept with their words until the person marks them «Понятно».
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -35,6 +35,27 @@ t('account is an act with its own card, not a notice; load is kept until its act
   assert.equal(n.add(tmp, { kind: 'account', from: 'build', text: 'x' }), null)
   assert.ok(n.add(tmp, { kind: 'load', from: 'build', text: 'усыпить cck60?' }))
   assert.equal(n.add(tmp, { kind: 'reminder', from: 'build', text: '   ' }), null)
+})
+t('933-fix: three battery signals → ONE open battery card (the newest); another kind and another element untouched', () => {
+  const other = n.add(tmp, { kind: 'reminder', from: 'build', text: 'Позвонить' })
+  const foreign = n.add(tmp, { kind: 'battery', from: 'k9u76', text: 'чужая батарея' })
+  for (const p of [9, 8, 4]) n.add(tmp, { kind: 'battery', from: 'build', text: `Заряд ноутбука ${p} %` })
+  const mine = n.open(tmp).filter((x) => x.kind === 'battery' && x.from === 'build')
+  assert.deepEqual(mine.map((x) => x.text), ['Заряд ноутбука 4 %'])
+  assert.ok(n.open(tmp).some((x) => x.id === other.id) && n.open(tmp).some((x) => x.id === foreign.id))
+  assert.ok(n.read(tmp).filter((x) => x.kind === 'battery' && x.from === 'build' && x.replacedBy).length === 2, 'the old two are marked replaced')
+})
+t('933-fix: «Понятно» on a grouped card closes every open card of its group (negative: a reminder stays open)', () => {
+  const list = n.read(tmp)
+  // two open of one group, as an old file written before the fix holds them
+  const stamp = new Date().toISOString()
+  list.push({ id: 'aaaa0001', at: stamp, from: 'build', who: null, kind: 'battery', text: 'старая 1', seenAt: null })
+  list.push({ id: 'aaaa0002', at: stamp, from: 'build', who: null, kind: 'battery', text: 'старая 2', seenAt: null })
+  writeFileSync(n.file(tmp), JSON.stringify(list))
+  assert.ok(n.seen(tmp, 'aaaa0002'))
+  assert.equal(n.open(tmp).filter((x) => x.kind === 'battery' && x.from === 'build').length, 0)
+  assert.ok(n.open(tmp).some((x) => x.kind === 'reminder' && x.text === 'Позвонить'))
+  assert.ok(n.open(tmp).some((x) => x.kind === 'battery' && x.from === 'k9u76'), 'another element\'s group is not closed')
 })
 t('only the last 50 are kept', () => {
   for (let i = 0; i < 60; i++) n.add(tmp, { kind: 'work', from: 'k9u76', text: `n${i}` })

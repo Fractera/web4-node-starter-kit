@@ -341,5 +341,15 @@ await t('the battery: drawn only on the cover beside «Система», never f
   assert.ok(bat.words('ru', 5, { percent: 4, minutesLeft: 12 }).includes('Осталось примерно 12 мин'))
 })
 
+await t('933-fix: an offline node is one human reason, and «Понятно» pressed offline hides the card and is delivered on the next load', () => {
+  const ru = page.html('ru')
+  assert.ok(ru.includes("reason:r.status>=500?'offline':String(r.status)") && ru.includes(".catch(function(){return{ok:false,reason:'offline'}})"), 'a 530 or a network failure → offline (negative: no bare «530»)')
+  assert.ok(ru.includes("else if(d&&d.reason==='offline'){keepSeenLater(seenLater().concat([n.id]));closeWin(W.seenLater)}"), 'the press is kept, the card hides')
+  assert.ok(ru.includes("flushSeenLater();render(d.state)") && ru.includes("later.indexOf(n.id)<0"), 'delivered on the next load; hidden meanwhile')
+  const w = req(join(ROOT, 'lib', 'node', 'tg-app', 'words.cjs'))
+  assert.ok(w.ru.errors.offline && w.en.errors.offline && w.ru.seenLater && w.en.seenLater, 'the words in both languages')
+  new Function(ru.slice(ru.lastIndexOf('<script>') + 8, ru.lastIndexOf('</script>')))
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===TG_APP_FAILED=== ${passed} passed` : `===TG_APP_OK=== ${passed} passed`)
