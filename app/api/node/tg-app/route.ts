@@ -25,6 +25,7 @@ import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 import { deleteAction } from "@/lib/node/tg-app/delete-door"
 import { resetAction } from "@/lib/node/tg-app/reset-door"
 import { updateAction } from "@/lib/node/tg-app/update-door"
+import { reportAction } from "@/lib/node/tg-app/report-door"
 import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
 import { fileAction, transcribeVoice } from "@/lib/node/person-ask-files"
@@ -113,6 +114,11 @@ export async function POST(req: NextRequest) {
   if (action === "seen") {
     const n = noticesStore.seen(ROOT, id)
     return n ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no("gone", 410)
+  }
+  // 939-2: a report to Fractera's developer — read, «Отправить», «Не отправлять» in the Pult (lib/node/tg-app/report-door.ts)
+  if (action === "report") {
+    const out = await reportAction(id, (body as { do?: unknown } | null)?.do, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : NextResponse.json(out, { status: out.status, headers: HEADERS })
   }
   if (action === "run" || action === "runStatus") {
     const ask = (asks.open(ROOT) as (Ask & { run?: unknown })[]).find((a) => a.id === id) ?? null
