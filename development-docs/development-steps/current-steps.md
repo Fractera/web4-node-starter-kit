@@ -39,6 +39,9 @@ another macOS user» (ports machine-wide). Battery: 50 old cards here close with
 давать редактировать») → redrawn (InputGroup, icon buttons + Tooltip), committed; release card f85c34e2 withdrawn; build card for
 logs/940-core-build-2.sh waits; after the build: screenshot the tab at 390 px for Roma FIRST, then the 1.3.34 run card.
 
+**19:56 ✅ Fractera 1.3.34 RELEASED** (run card 9aaed181, Roma approved the 390 px screen): Fractera main = fork main = 02178fc4
+(ls-remote). Roma updates his server and makes his bot. Next: his server's bot works → then the Windows repeat tonight.
+
 **Clues:** a core build or rebuild ONLY after Roma's explicit yes — the classifier refuses my own `serve.mjs rebuild`; give him a run
 card `bash logs/<step>-core-build.sh` (spawn-free inside). A card is the last message; while Roma talks a design over — no «беру?»
 card (his 31: «я не сказал тебе делать я с тобой разговариваю»). One checklist message edited in place, not a stream.
