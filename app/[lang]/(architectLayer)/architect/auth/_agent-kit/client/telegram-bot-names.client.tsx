@@ -1,71 +1,68 @@
 // @local — the bot page's own rows (telegram-channel.client.tsx); nothing else names a bot before BotFather
 "use client"
 
-// THE BOT'S NAME AND USERNAME BEFORE BOTFATHER (core step 940). Roma, Telegram 113–114, 2026-12-09: «никакая кнопка сохранить не
-// появляется … я снова и снова отправляю в Telegram старый идентификатор»; «кнопка сгенерировать новое имя пользователя … исправлять
-// руками я позволил бы только имя». The name is typed and kept on the node («Сохранить имя»); the username is never typed — «Новое имя
-// пользователя» draws a fresh one there. Both come back from the node's record on every visit (server/telegram.cjs `suggestion`).
-import { useEffect, useState } from "react"
-import { Check, RefreshCw } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+// THE BOT'S NAME AND USERNAME BEFORE BOTFATHER (core step 940). Roma, Telegram 114 (2026-12-09): «кнопка сгенерировать новое имя
+// пользователя»; 133 (the screen): «слева … название, а справа просто иконку скопировать и просто иконку Reload … для имени … справа
+// маленькая иконка копия, имя нет смысла давать редактировать — пользователь сам отредактирует, когда захочется, в Telegram». So: two
+// read-only fields, each with icon buttons inside it; the username's reload draws a fresh one, kept on the node
+// (server/telegram.cjs `newSuggestionUsername`). One line each — a long username is cut, the copy takes it whole.
+import { useState } from "react"
+import { Check, Copy, RefreshCw } from "lucide-react"
 import { Label } from "@/components/ui/label"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { Spinner } from "@/components/ui/spinner"
-import { Small } from "@/components/ui/typography"
-import { CopyRow } from "@/components/auth/setup-ladder.client"
 import type { TelegramChannelWords } from "../words/telegram-channel.i18n"
 
 type Post = (action: string, extra?: Record<string, unknown>) => Promise<{ ok?: boolean; error?: string }>
 
-export function BotNames({ suggestion, words, post, onSaved }: { suggestion: { name: string; username: string }; words: TelegramChannelWords; post: Post; onSaved: () => Promise<void> }) {
-  const [name, setName] = useState(suggestion.name)
-  const [busy, setBusy] = useState<"name" | "username" | null>(null)
-  const [saved, setSaved] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  useEffect(() => { setName(suggestion.name) }, [suggestion.name])
-  const changed = name.trim() !== suggestion.name
+function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <InputGroupButton type="button" size="icon-sm" aria-label={label} onClick={onClick} disabled={disabled}>{children}</InputGroupButton>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
 
-  async function saveName() {
-    setBusy("name"); setError(null)
-    const r = await post("suggestion-name", { name })
-    setBusy(null)
-    if (!r.ok) { setError(words.nameError); return }
-    await onSaved()
-    setSaved(true)
-    window.setTimeout(() => setSaved(false), 2000)
+function Row({ id, label, value, words, extra }: { id: string; label: string; value: string; words: TelegramChannelWords; extra?: React.ReactNode }) {
+  const [done, setDone] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(value); setDone(true); window.setTimeout(() => setDone(false), 1500) } catch { /* the text is selectable by hand */ }
   }
+  return (
+    <div data-block="tgbn2" className="mt-3 flex flex-col gap-1">
+      <Label htmlFor={id}>{label}</Label>
+      <InputGroup>
+        <InputGroupInput id={id} readOnly value={value} className="truncate font-mono text-sm" />
+        <InputGroupAddon align="inline-end">
+          <IconButton label={done ? words.copied : words.copy} onClick={() => void copy()}>
+            {done ? <Check aria-hidden /> : <Copy aria-hidden />}
+          </IconButton>
+          {extra}
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}
+
+export function BotNames({ suggestion, words, post, onSaved }: { suggestion: { name: string; username: string }; words: TelegramChannelWords; post: Post; onSaved: () => Promise<void> }) {
+  const [busy, setBusy] = useState(false)
   async function newUsername() {
-    setBusy("username"); setError(null)
+    setBusy(true)
     await post("suggestion-new")
     await onSaved()
-    setBusy(null)
+    setBusy(false)
   }
-
   return (
-    <div data-block="tgbn1" className="flex flex-col">
-      <div data-block="tgbn2" className="mt-3 flex flex-col gap-1">
-        <Label htmlFor="tg-name">{words.nameLabel}</Label>
-        <div data-block="tgbn3" className="flex gap-2">
-          <Input id="tg-name" value={name} maxLength={64} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && changed) void saveName() }} className="font-mono" spellCheck={false} />
-          {changed ? (
-            <Button type="button" onClick={() => void saveName()} disabled={busy !== null || !name.trim()}>
-              {busy === "name" && <Spinner className="size-4" />}
-              {words.saveName}
-            </Button>
-          ) : saved ? (
-            <span data-block="tgbn4" className="flex items-center gap-1 text-muted-foreground text-sm" role="status"><Check className="size-4" aria-hidden />{words.nameSaved}</span>
-          ) : null}
-        </div>
-        {error && <Small data-block="tgbn5" className="text-destructive" role="alert">{error}</Small>}
+    <TooltipProvider>
+      <div data-block="tgbn1" className="flex flex-col">
+        <Row id="tg-name" label={words.nameLabel} value={suggestion.name} words={words} />
+        <Row id="tg-username" label={words.usernameLabel} value={suggestion.username} words={words}
+          extra={<IconButton label={words.newUsername} onClick={() => void newUsername()} disabled={busy}>{busy ? <Spinner /> : <RefreshCw aria-hidden />}</IconButton>} />
       </div>
-      <CopyRow id="tg-username" label={words.usernameLabel} value={suggestion.username} copy={words.copy} copied={words.copied} />
-      <div data-block="tgbn6" className="mt-2 flex flex-col items-start gap-1">
-        <Button type="button" variant="outline" onClick={() => void newUsername()} disabled={busy !== null}>
-          {busy === "username" ? <Spinner className="size-4" /> : <RefreshCw className="size-4" aria-hidden />}
-          <span className="ml-2">{words.newUsername}</span>
-        </Button>
-        <Small data-block="tgbn7" className="text-muted-foreground">{words.usernameHint}</Small>
-      </div>
-    </div>
+    </TooltipProvider>
   )
 }
