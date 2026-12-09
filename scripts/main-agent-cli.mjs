@@ -454,6 +454,12 @@ if (cmd === 'market' && has('--for')) {
     r = await fetch(`http://127.0.0.1:${client.port}/api/recommend`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-node-key': key }, body: JSON.stringify({ element: asker, task, lang: flag('--lang') || 'ru' }), signal: AbortSignal.timeout(30_000) })
   } catch (e) { fail(`the client ${client.id} did not answer: ${String(e?.message ?? e).slice(0, 160)}`) }
   const body = await r.json().catch(() => null)
+  // 939-1 (fractera.ai's report 2026-12-09: a bare 404 from a client 13 versions behind): a door the element does not have yet is named as a lag
+  if (r.status === 404) {
+    let behind = null
+    try { behind = require(join(ROOT, 'lib', 'web4-items', 'element-lag.cjs')).lagging(ROOT).find((l) => l.id === client.id) } catch { /* no lag known */ }
+    if (behind) fail(`the client ${behind.name} is on ${behind.base}, its door needs ${behind.target} — it waits for the person's «Обновить» (its tile is in the Pult, «Ждёт вас»; say it to the person), then call again`)
+  }
   if (!r.ok) fail(`the client ${client.id} answered ${r.status}: ${JSON.stringify(body).slice(0, 300)}`)
   console.log(`===MARKET_RECOMMENDED=== for ${asker} through ${client.id} — «рекомендовано, ждёт решения человека» in its pages`)
   console.log(JSON.stringify(body, null, 2).slice(0, 4000))
@@ -569,6 +575,17 @@ if (cmd === 'person') {
   // 902-4 (Roma 3118): a new Fractera release in the node's fork — one line, once per release, silent while the person's refusal holds
   try { const u = require(join(ROOT, 'lib', 'node', 'update-notice.cjs')); const l = u.lineFor(u.check(ROOT), String(p?.lang ?? LANG).startsWith('ru') ? 'ru' : 'en'); if (l) console.log(l) } catch { /* no network — next session */ }
   // 902-2 (Roma 3120): the person's time zone — its card waits until it is said
+  // 939-1 (fractera.ai's report 2026-12-09): elements behind their pin that wait for the person's «Обновить» — said once per set (its key:
+  // the ids and pins), the words ready for the person; their tiles wait in the Pult
+  try {
+    const lag = require(join(ROOT, 'lib', 'web4-items', 'element-lag.cjs')); const list = lag.lagging(ROOT)
+    const file = join(ROOT, 'data', 'node', 'lag-told.json'); const key = list.map((l) => `${l.id}@${l.target}`).join(',')
+    let told = ''; try { told = JSON.parse(readFileSync(file, 'utf8')).key ?? '' } catch { /* never told */ }
+    if (list.length && key !== told) {
+      console.log(`===ELEMENTS_BEHIND=== tell the architect once, in Telegram, in your first answer — these words as they are:\n${lag.words(list, String(p?.lang ?? LANG).startsWith('ru') ? 'ru' : 'en')}`)
+      mkdirSync(join(ROOT, 'data', 'node'), { recursive: true }); writeFileSync(file, JSON.stringify({ key, at: new Date().toISOString() }) + '\n')
+    }
+  } catch { /* the lag is a courtesy here */ }
   try { const z = require(join(ROOT, 'lib', 'node', 'person-zone.cjs')); const n = z.now(ROOT, 'build'); console.log(n ? `The person's time zone: ${n.tz}, their clock now ${n.wall} — every time you say or take is on this wall (npm run zone -- convert).` : '===ZONE_UNKNOWN=== the person has not said their time zone: its card waits in the panel and the Pult; until then say times with their zone named (this machine: ' + z.machine() + ').') } catch { /* the zone is a courtesy here */ }
   if (bot && !(await channelUp(tg))) console.log(`Telegram bot @${bot} is yours, but its channel did not start in this session — the architect reads you in the core's terminal ${ORIGIN}/${LANG}/architect/build/terminal: answer there and say that the bot is silent.`)
   else if (bot && chat) console.log(`Telegram bot @${bot} is yours and its channel is up: write to the architect with the reply tool, chat_id ${chat}, language ${p?.lang ?? LANG}.`)

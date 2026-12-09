@@ -18,6 +18,7 @@ import paths from "@/lib/web4-items/paths.cjs"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import { isNativeElement } from "@/lib/a2a/element-passport"
 import { pultRelease, type TgRelease } from "@/lib/node/tg-app/update-door"
+import { laggingNow } from "@/lib/node/tg-app/lag-door"
 import { pultSystem, type TgSystem } from "@/lib/node/tg-app/system-door"
 import { list as sessions } from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/session.cjs"
 import contextWindow from "@/lib/agent-kit/context-window.cjs"
@@ -77,7 +78,8 @@ export type TgNode = { name: string | null; place: "home" | "server" | "unknown"
 /** 818 (the owner, Telegram 374–378: the server's panel said «идёт сборка ядра», its Pult «узел в сети · агент спит · Разбудить»): the
  *  node's update — the same record the terminal's watcher reads (`data/node/node-update.json`, a dead pid is no update). */
 export type TgUpdate = { running: boolean; stage: string | null; since: string | null }
-export type TgState = { update: TgUpdate | null; release: TgRelease | null; system: TgSystem | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; notices: TgNotice[]; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
+export type TgLag = { id: string; name: string; base: string; target: string; merging: boolean }
+export type TgState = { update: TgUpdate | null; release: TgRelease | null; lagging: TgLag[]; system: TgSystem | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; notices: TgNotice[]; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
 
 const readJson = <T>(file: string, fallback: T): T => {
   try { return JSON.parse(readFileSync(file, "utf8")) as T } catch { return fallback }
@@ -412,5 +414,5 @@ export async function tgState(lang: Lang): Promise<TgState> {
   const context: TgContext | null = c ? { used: c.used, window: c.window, percent: c.percent, model: c.model, at: c.at } : null
   // 818 (the owner, Telegram 352: «почему пульт врёт?»): the main agent's card counts its live session too, never the record alone.
   const mainLive = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === "build" && s.running)
-  return { update: updateOf(), release: await pultRelease(lang), system: await pultSystem(lang), node: nodeOf(lang), context, builds, asks: waiting, notices, main: { ...agentOf("build", mainLive), channel: mainChannel.health(ROOT, "build") as TgChannel, autostart: autostart.state().on as boolean | null }, elements: elementsOf(lang, builds, await processes()), limits: limitsOf(), at: new Date().toISOString() }
+  return { update: updateOf(), release: await pultRelease(lang), lagging: laggingNow() as TgLag[], system: await pultSystem(lang), node: nodeOf(lang), context, builds, asks: waiting, notices, main: { ...agentOf("build", mainLive), channel: mainChannel.health(ROOT, "build") as TgChannel, autostart: autostart.state().on as boolean | null }, elements: elementsOf(lang, builds, await processes()), limits: limitsOf(), at: new Date().toISOString() }
 }
