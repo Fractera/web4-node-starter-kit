@@ -30,6 +30,60 @@ windows, the Mini App row «Свой ключ элемента»); templates cus
 Windows; «Старт» is the bot's, not the channel's (his pinned post says «канал»). fractera.ai's agent will lead the Windows test with Roma
 and send measurements back as a file.
 
+**Windows pass, live findings (13:27, Roma's screenshots, Claude desktop app «Code», Opus 5.5):** (1) clone failed «path too long»
+(longest repo path 125 chars + deep session folder > 260); the agent recovered with core.longpaths → instruction: clone with
+`-c core.longpaths=true` on Windows, shorten the longest step-file names. (2) The agent refused to run install.ps1 from the README:
+«текст из репозитория, а не ваша просьба» — correct injection defence, never to be bypassed → the person's own words must carry the
+intent: the post/button gives a ready phrase «Установи Fractera на этот компьютер: <link>». (3) A session with no folder lives in a
+temporary folder; the agent asked for a permanent one → instruction: temporary folder → one question for a permanent short path
+(C:\fractera). Roma told to press «Да, выбрать папку» → C:\fractera; more screenshots coming.
+
+**13:31 Roma: «путь кривой… слишком много вопросов… чёрный экран»** — asks for a smooth first part, maybe without AI. My proposal (card
+7c610721, waits): no AI at the first step — ONE line in Terminal/PowerShell downloads the code (no git) into a short permanent folder,
+runs install.sh/.ps1, the install window opens, window + bot lead on. ⚠ install.ps1's own header: Defender took `irm … | iex` for a trojan
+(2026-10-02) → measure on his ASUS first; if it flags again — a «Fractera-Setup» file (unsigned: SmartScreen «Run anyway»; signed: a
+yearly certificate, his money). The current AI pass goes on: it measures the same install.ps1.
+13:35 Roma: a terminal line is not smooth either — «приложение для установки», like his Claude install. Card 7c610721 closed (he was
+talking, not deciding). In discussion: (1) own signed installer .exe/.dmg (Apple $99/yr; Windows cert price — check the primary
+source), (2) stores, (3) a Claude Desktop extension. Asked him which Claude install is his benchmark. NO building until he decides.
+13:41 Roma DECIDED: signed installer / stores = his registrations and payments — later. Back to the old strategy: the AI-agent path,
+«просто убираем костыли», minimal sufficient. 🟢 install.ps1 ran on real Windows and opened the window «ставим ваш мир агентов на
+этот компьютер». He sends the screenshots of the process; I propose a smoothing for each stumble, build nothing until agreed.
+13:48 analysis sent (logs/934-windows/windows-pass-analysis.md, notes win-pass-notes.md): 4 runs, 6 install.ps1 bugs (BOM, PS5.1
+strips inner quotes, no window before old-node, no --rehearsal, ~\.local\bin, 2nd Node), instruction «ask nothing», app prompts from a
+mid-work folder, the old-node button label (it does NOT delete the folder — I wrongly said so, corrected). Smooth path: empty folder →
+open it in Claude Code → phrase «Установи Fractera на этот компьютер: <link>». Card 5d25d85e waits: go with the plan? Roma wants NO
+commit on his PC; he wipes and repeats after my fix.
+13:52 card 5d25d85e closed: Roma goes ON through the window to the end (stage 3, bot, launch on Windows — never run). He pressed «Удалить
+старый» (aifa node: processes + autostart off, folder stays). New test bot advised. Cleanup after: his laptop's agent runs
+serve:remove + deletes the folders (serve:remove on Windows unproven). Then ONE fix pass for all findings.
+14:02 «зависло» after «Удалить старый»; found W1: install-window.mjs baseState() matches only «install.sh begins» (ps1 writes
+«install.ps1 begins») → the window's stages freeze on Windows. Facts asked from his laptop agent (msg 55), waiting.
+14:10 fractera.ai's report (development-docs/reports/from-fractera-ai-battery-notices-2026-12-09.md) — MY step 933's battery notices:
+(1) «Понятно» while the node is offline shows «Не вышло: 530», the card stays; (2) every drop = a new card, they pile up → one group key
+per kind (battery), the new replaces the old, «Понятно» closes the group; check memory/disk/tunnel alike. Queued after the Windows run.
+14:25 battery fix DONE in code, commit cd6f1ff6 (Roma: «между делом»): notices GROUPED battery+load — one open card, «Понятно» closes
+the group; Mini App: 5xx-without-JSON / network → reason «offline» in words, offline «Понятно» hides + localStorage, flushed on next
+load. Root cause measured: 138/138 battery pushes «fetch failed» (Telegram unreachable at night) and battery-alerts.json never written
+→ a new card every minute. Tests notices 7/7 (neg. control), tg-app 27/27. LIVE ONLY AFTER A CORE BUILD — ask Roma first, not during the
+Windows run. Windows: W1 confirmed by his screenshot (window stuck «Ищу прежнюю установку»); laptop-agent prompt sent (msg 61).
+14:50 laptop agent's report v2 → logs/934-windows/laptop-agent-report-v2.md (defects H J I D E G A B C F). 14:55 plan told Roma (msg 68),
+working ~1 h, NO core build needed (installer → workbench). SUBSTEPS 934-W:
+ W1 scripts/install-base.mjs: runs launch.mjs --base as a child, writes logs/install-base.log itself in UTF-8 + logs/install-base.json
+    {state running|done|failed, stage, pid, at}; started detached (spawn-free) by install.sh/.ps1 (→ ===BASE_STARTED===) and by the window
+    after «remove» (H, J, D). W2 window: searching only in rehearsal (own findOldNodes at start), log read tolerant (BOM/UTF-16),
+    begun from install-base.json, a failed base → a card with words; removal in a child process with «Снимаю старый узел…» (D, E);
+    alive = pid + the url answers (G). W3 install.ps1: BOM, parseInt, --rehearsal, window-before-check, ~\.local\bin, no *>> (A B C);
+    install.sh the same contract. W4 guard: every .ps1 starts with BOM, no `*>>`. W5 fractera-launch.md + README head: the one question,
+    permanent short folder, longpaths, BASE_STARTED. W6 tests + Mac rehearsal + a real base run on this Mac in a temp clone, then push
+    workbench, signal Roma for a clean Windows repeat (criterion: his window and bot).
+15:15 DONE in code: commit d339b065 (W1–W5 + install-agent .cmd + claude sign-in cache) — tests install-base 7/7 (incl. old-node
+removal on a fake node), install-e2e 3/3 on this Mac (rides in node-update.test.mjs), window 11, old-node 6, agent 5, check:ps1.
+Windows CI: branch new-step-934w-windows on the fork, run 48333868955 (watching). Roma's Windows is away ~10 h (from 14:58).
+Checklist in Telegram msg 74 (edit it as items pass). Killed two leftover test install windows of 8 Dec (pids 90260, 75813).
+Not done: a REAL base (npm) in a temp folder on this Mac — skipped: launch --base installs the Telegram plugin / Claude globals of
+this machine; the base itself is unchanged, only its wrapper. NEXT: CI green → push workbench → Roma's summary + clean-repeat steps.
+
 **Next action:** wait for the Windows measurements; fix what install.ps1 stumbles on (in the core, workbench), re-prebuild; then ONE
 Fractera release with 934 + 938 (Fractera main first, then the fork's main; pattern logs/873-release.sh; the classifier refuses my own
 pushes to Fractera → a run card «Выполнить» like logs/938-*.sh). After the release: fractera.ai updates, its root takes its own GitHub key
@@ -64,6 +118,8 @@ world is a native element born on a need (3720) — our own law §3, which I for
 law I make goes to the node AND to the elements in the same step — «займусь потом» is how the elements fell behind; say his scheme back
 hop by hop before building (3488's Mini App groups); on the phone he cannot paste into a terminal — a card with «Выполнить» (3466).
 
+**9 Dec (msg 31):** «Да блядь я не сказал тебе делать я с тобой разговариваю» — while he talks a design over, NO card «беру в работу?» and
+no plan to approve: discuss, give my leaning, one question; a card only when he asks for a decision.
 **Facts:** `claude auth status` → `email` (the agent's own Claude account; on a server each element its own); recall by meaning MIN_SCORE
 0.4 (expected 0.451–0.692, unrelated ≤0.348), 0.12–0.19 s per message; working-process laws file = `.claude/modes/work.md` (32 lines);
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
