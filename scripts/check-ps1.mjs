@@ -17,7 +17,7 @@ export function faults(buf) {
   const out = []
   const bom = buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf
   if (!bom && buf.some((b) => b > 0x7f)) out.push({ line: 1, why: 'non-ASCII text without a UTF-8 BOM — Windows PowerShell 5.1 reads it as ANSI (A)' })
-  buf.toString('utf8').split('\n').forEach((text, i) => {
+  buf.toString('utf8').split(/\r?\n/).forEach((text, i) => {
     const code = text.replace(/#.*$/, '')
     if (/\*>>/.test(code)) out.push({ line: i + 1, why: '`*>>` writes UTF-16LE in PowerShell 5.1 — write the log in UTF-8 yourself (H)' })
     if (/&\s*\S*node(\.exe)?\b[^\n]*'[^'\n]*"[^'\n]*'/.test(code)) out.push({ line: i + 1, why: 'a double quote inside a native argument — PowerShell 5.1 strips it (B)' })

@@ -582,6 +582,7 @@ try {
   // first real Windows run that failed (2026-12-09); it rides here because the workflow file is not ours to edit (no `workflow` scope)
   await t('934-W6: install.sh / install.ps1 end to end — the base detached, its log UTF-8, the window without an endless search', () => {
     const r = spawnSync(process.execPath, [join(REPO, 'scripts', 'install-e2e.test.mjs')], { encoding: 'utf8', env: process.env, timeout: 600_000 })
+    for (const line of r.stdout.split(/\r?\n/).filter(Boolean)) console.log(`      e2e ${line}`) // the runner's own proof, line by line
     assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`)
     assert.match(r.stdout, /===INSTALL_E2E_OK===|install-e2e: skipped/)
   })

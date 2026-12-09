@@ -51,7 +51,7 @@ await t('934-W2: the window takes the base from its file — the search passed o
 await t('934-W2: the bot is never hidden behind the search outside a rehearsal; the page says a removal and a failed base in words', async () => {
   const src = readFileSync(join(ROOT, 'scripts', 'install-window.mjs'), 'utf8')
   assert.ok(src.includes("searching: REHEARSAL && base.steps.check !== 'done'"), 'searching only in a rehearsal')
-  assert.ok(!/removeOldNode\(/.test(src), 'the removal never blocks the window — it runs in its own process')
+  assert.ok(!/removeOldNode\(/.test(src), 'the removal never holds up the window — it runs in its own process')
   const page = readFileSync(join(ROOT, 'scripts', 'install-window', 'page.html'), 'utf8')
   assert.ok(page.includes("if (s.removing) return ['removing'") && page.includes('if (s.base?.failed) return'), 'the two new cards')
 })
@@ -69,6 +69,8 @@ await t('934-W4: check:ps1 refuses the three faults of the first Windows run (ne
   const old = Buffer.from("# Привет\n& node -p 'process.versions.node.split(\".\")[0]'\n& node scripts/launch.mjs --base *>> $Log\n", 'utf8')
   assert.deepEqual(faults(old).map((x) => x.line), [1, 2, 3])
   assert.deepEqual(faults(readFileSync(join(ROOT, 'install.ps1'))), [])
+  // a Windows checkout ends lines with CRLF: a comment that names `*>>` is still a comment (✗ the CI of d339b065 on windows-latest)
+  assert.deepEqual(faults(Buffer.from('\uFEFF# no *>> here\r\nWrite-Output 1\r\n', 'utf8')), [])
 })
 
 await t('934-W2: «Удалить старый» — the window keeps answering («removing»), the old node leaves pm2\'s saved list, its folder stays, the base starts by itself', async () => {
