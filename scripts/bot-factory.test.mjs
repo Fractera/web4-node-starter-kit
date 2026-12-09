@@ -364,5 +364,57 @@ await test('942: the card names the dead bot and who waits (once each); a new fa
   } finally { globalThis.fetch = saved }
 })
 
+await test('942-2: sweep — a dead element bot is retired (the person\'s things stay), its card names it once; a live and a silent bot are untouched (negatives)', async () => {
+  const asks = req('../lib/node/person-asks.cjs')
+  const saved = globalThis.fetch
+  const root = fresh()
+  const DEADT = '7000000005:AAHdeaddeaddeaddeaddeaddeaddeadd1234'
+  const LIVET = '7000000006:AAHlivelivelivelivelivelivelivel1234'
+  const SILENT = '7000000007:AAHsilentsilentsilentsilentsilen1234'
+  const chan = (id, token, username) => {
+    const d = join(root, 'data', 'services', id, 'channel', 'telegram')
+    mkdirSync(join(d, 'inbox'), { recursive: true })
+    writeFileSync(join(d, '.env'), `TELEGRAM_BOT_TOKEN=${token}\n`)
+    writeFileSync(join(d, '.token.node'), `TELEGRAM_BOT_TOKEN=${token}\n`)
+    writeFileSync(join(d, 'bot.json'), JSON.stringify({ name: id, username }))
+    writeFileSync(join(d, 'access.json'), JSON.stringify({ allowFrom: ['90413601'] }))
+    writeFileSync(join(d, 'inbox', 'photo.jpg'), 'x')
+    return d
+  }
+  mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true })
+  writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: [{ id: 'shop', kind: 'user' }, { id: 'calm', kind: 'user' }] }))
+  const shop = chan('shop', DEADT, 'shop_dead_bot')
+  const build = chan('build', LIVET, 'node_main_bot')
+  const calm = chan('calm', SILENT, 'calm_bot')
+  const tgStub = async (url) => {
+    const u = String(url)
+    if (u.includes(DEADT)) return { status: 401, json: async () => ({ ok: false, error_code: 401, description: 'Unauthorized' }) }
+    if (u.includes(SILENT)) throw new Error('ETIMEDOUT')
+    if (u.includes('/getMe')) return { status: 200, json: async () => ({ ok: true, result: { id: 5, is_bot: true, username: 'node_main_bot' } }) }
+    return { status: 200, json: async () => ({ ok: true, result: { message_id: 1 } }) }
+  }
+  globalThis.fetch = tgStub
+  try {
+    const r = await alive.sweep(root, { fetch: tgStub })
+    assert.equal(r.checked, 3)
+    assert.deepEqual(r.dead.map((d) => [d.id, d.username, d.news]), [['shop', 'shop_dead_bot', true]])
+    for (const f of ['.env', '.token.node', 'bot.json']) assert.equal(existsSync(join(shop, f)), false, `${f} of the dead bot is gone`)
+    for (const f of ['access.json', join('inbox', 'photo.jpg')]) assert.equal(existsSync(join(shop, f)), true, `${f} — the person's — stays`)
+    assert.equal(alive.deadBot(root, 'shop').username, 'shop_dead_bot')
+    assert.equal(readFileSync(join(shop, 'bot-dead.json'), 'utf8').includes(DEADT), false, 'no token in the record')
+    const cards = asks.open(root).filter((a) => a.check === 'bot:shop')
+    assert.equal(cards.length, 1)
+    assert.match(cards[0].why, /shop_dead_bot/)
+    assert.equal(existsSync(join(build, '.env')), true, 'a live bot is untouched')
+    assert.equal(existsSync(join(calm, '.env')), true, 'a silent bot is never taken for dead')
+    const again = await alive.sweep(root, { fetch: tgStub })
+    assert.equal(again.dead.length, 0, 'nothing to retire twice')
+    assert.equal(asks.open(root).filter((a) => a.check === 'bot:shop').length, 1, 'one card')
+    // a race: a second reader that still saw the token retires again — no news, the record is not overwritten
+    assert.equal(alive.retireBot(root, 'shop', 'token-dead').news, false)
+    assert.equal(alive.deadBot(root, 'shop').username, 'shop_dead_bot')
+  } finally { globalThis.fetch = saved; rmSync(root, { recursive: true, force: true }) }
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\nbot-factory: all passed')

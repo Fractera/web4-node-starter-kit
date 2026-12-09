@@ -14,6 +14,7 @@ import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
 import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import { factoryRevived } from "@/lib/node/tg-app/factory-door"
+import { sweepBots } from "@/lib/node/bot-sweep"
 import { fileAction } from "@/lib/node/person-ask-files"
 import vault from "@/lib/node/caller-vault.cjs"
 import { elementPassport } from "@/lib/a2a/element-passport"
@@ -68,6 +69,8 @@ export async function GET(req: NextRequest) {
   // 899-2: whether the node already has its bot factory — the home's third action says «it is there» instead of «connect the bot first»
   // 942: as Telegram knows it (a short-kept answer: a poll costs a file read) — a dead factory leaves the books and its card names it
   const factoryReady = ((await factoryAsk.check(ROOT).catch(() => botFactory.state(ROOT))) as { ready: boolean }).ready
+  // 942-2: every bot of the node, as Telegram knows it (short-kept answers) — a dead one is retired and said once
+  await sweepBots(ROOT).catch(() => null)
   return NextResponse.json({ ok: true, asks: list, channel: mainChannel.trouble(h) ? h : null, factoryReady }, noStore)
 }
 

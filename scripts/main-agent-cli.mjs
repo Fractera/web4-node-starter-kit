@@ -572,6 +572,13 @@ if (cmd === 'person') {
   // 726-5: a line at the start of a session ONLY when money is red today (a provider refusing for money, a budget reached or not
   // lasting the day) — from the ledger, no model, no network; silence otherwise.
   for (const l of moneyRed()) console.log(`Money is red today — tell the architect in your first answer: ${l}`)
+  // 942-2 (Roma 166, 168): every bot of the node asked of Telegram (short-kept answers) — a dead one is retired now and said once here
+  try {
+    const sw = await require(join(ROOT, 'lib', 'node', 'bot-alive.cjs')).sweep(ROOT)
+    for (const d of sw.dead.filter((x) => x.news)) console.log(`A bot died — tell the architect in your first answer: ${d.id === 'build' ? 'the node\'s own bot' : d.id} @${d.username ?? '?'} — Telegram no longer knows it (${d.why}); retired${d.card ? `, its card ${d.card} waits` : ''}`)
+    const fac = await require(join(ROOT, 'lib', 'node', 'bot-factory-ask.cjs')).check(ROOT)
+    if (!fac.ready && fac.dead) console.log(`The bot factory is DEAD — @${fac.dead.username} (${fac.dead.why}) since ${fac.dead.at}; its card waits for the architect`)
+  } catch { /* no network — said by the Pult when it opens */ }
   // 902-4 (Roma 3118): a new Fractera release in the node's fork — one line, once per release, silent while the person's refusal holds
   try { const u = require(join(ROOT, 'lib', 'node', 'update-notice.cjs')); const l = u.lineFor(u.check(ROOT), String(p?.lang ?? LANG).startsWith('ru') ? 'ru' : 'en'); if (l) console.log(l) } catch { /* no network — next session */ }
   // 902-2 (Roma 3120): the person's time zone — its card waits until it is said
@@ -679,6 +686,8 @@ if (cmd === 'telegram') {
   if (!text) {
     const bots = Object.entries(b.bots ?? {})
     if (!b.ok) fail(`${one}: ${b.error ?? r.status}`)
+    // 942-2: a bot Telegram no longer knows was retired — said, never «no bot» alone
+    try { const d = JSON.parse(readFileSync(join(ROOT, 'data', 'services', e.id, 'channel', 'telegram', 'bot-dead.json'), 'utf8')); if (d?.username || d?.at) console.log(`${one}: its bot @${d.username ?? '?'} is DEAD — ${d.why ?? 'token-dead'} (Telegram's own answer) since ${d.at ?? '?'}; the node retired it`) } catch { /* none died */ }
     if (!bots.length) console.log(`${one}: no Telegram bot is connected — the architect connects them on the element's pages Messenger → H2A / H2H → Telegram bot and Working process → A2A → Telegram`)
     for (const [s, x] of bots) console.log(`${s.padEnd(6)} @${x.username} — ${x.people ? `${x.people} activated` : 'nobody activated yet: no one to write to'}`)
     process.exit(0)
