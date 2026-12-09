@@ -41,6 +41,7 @@
 | 942-2 | every bot of the node: checked on open, a dead one retired, a notice and its bot card | core, main |
 | 942-3 | the law: one line in CLAUDE.md §6 and in the element instruction (both templates, the node's elements) | core + workshops |
 | 942-4 | 390 px screenshots to Roma → core build on his yes → release 1.3.35 | core, Fractera |
+| 942-5 | (Roma 176) the bot's rows in the Pult as he drew them in 133 — the factory window and the element window | core, main |
 
 Order: 942-1 → 942-2 (shares `lib/node/bot-alive.cjs`) → 942-3 → 942-4.
 ## 9. Approval: 170 «Вперёд» (to the plan 169: the check, the factory, the presser's window, every bot, the proof, the law).

@@ -5,7 +5,8 @@
 // the bot is closed at Telegram's own door to them (`setManagedBotAccessSettings`), it speaks the creator's Telegram language, and the
 // architect hears it in the main chat (the notice door's kind «bot», no model).
 // Called by the Pult's door (the factory card, the bot card's «Создать бота», its state) and later by the invitation's landing (894-3).
-import { readFileSync } from "node:fs"
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { randomBytes } from "node:crypto"
 import { join } from "node:path"
 import factory from "@/lib/node/bot-factory.cjs"
 import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
@@ -169,19 +170,33 @@ function nodeSlug(root: string, lang: Lang): string {
   return (factory.slug(zone.split(".")[0] ?? "") as string) || (factory.slug(site) as string) || "fractera_node"
 }
 
-/** POST {action:'factory', do: 'state'|'token'|'card', token?} — the factory card's window and the bot card's «Сделать фабрику». */
+// 942-5 (Roma 176): the factory's username may be taken — a deleted bot keeps its name in Telegram; a fresh one is kept on the node so the
+// window shows the same one when it opens again (as an element's suggestion, 940)
+const suggestFile = (root: string) => join(root, "data", "node", "bot-factory-suggest.json")
+function keptUsername(root: string): string | null {
+  try { const u = (JSON.parse(readFileSync(suggestFile(root), "utf8")) as { username?: unknown }).username; return typeof u === "string" && /^[a-z][a-z0-9_]{3,28}bot$/.test(u) ? u : null } catch { return null }
+}
+
+/** POST {action:'factory', do: 'state'|'token'|'card'|'newUsername', token?} — the factory card's window and the bot card's «Сделать фабрику». */
 export async function factoryAction(root: string, what: unknown, token: unknown, lang: Lang): Promise<Out> {
   if (what === "state") {
     const s = factory.state(root) as { ready: boolean; username: string | null }
     let node = ""
     try { node = metaForLang(lang).siteName.trim() } catch { /* no name */ }
     const base = nodeSlug(root, lang)
-    return { ok: true, ready: s.ready, username: s.username, suggest: { name: fill(WORDS[lang].factoryName, { node: node || base }).slice(0, 64), username: `${base.slice(0, 20)}_factory_bot` } }
+    return { ok: true, ready: s.ready, username: s.username, suggest: { name: fill(WORDS[lang].factoryName, { node: node || base }).slice(0, 64), username: keptUsername(root) ?? `${base.slice(0, 20)}_factory_bot` } }
+  }
+  if (what === "newUsername") {
+    const username = `${nodeSlug(root, lang).slice(0, 15).replace(/_+$/, "")}_factory_${randomBytes(2).toString("hex")}_bot`
+    mkdirSync(join(root, "data", "node"), { recursive: true })
+    writeFileSync(suggestFile(root), `${JSON.stringify({ username, at: new Date().toISOString() })}\n`)
+    return { ok: true, username }
   }
   if (what === "token") {
     const saved = (await factory.save(root, typeof token === "string" ? token : "")) as { ok: boolean; username?: string; reason?: string; waited?: { name: string; account: string | null }[] }
     if (!saved.ok) return { ok: false, reason: saved.reason ?? "token-rejected", status: 400 }
     await factoryRevived(root, saved.username ?? "", saved.waited)
+    rmSync(suggestFile(root), { force: true })
     for (const a of (asks.open(root) as { id: string; check?: string }[]).filter((x) => x.check === "factory")) await closeAsk(a.id, { via: "telegram" }).catch(() => null)
     console.log(`[node/bot-factory] the factory is @${saved.username} — Bot Management Mode on`)
     return { ok: true, username: saved.username }
