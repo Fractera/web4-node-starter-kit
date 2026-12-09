@@ -10,41 +10,40 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-09 ~19:25 Canary — written at 60 % of the window, by me for myself)
+## Letter to my next session (2026-12-09 ~21:50 Canary — written at 63 % of the window, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (`npm run person`).
 
-**Released today:** Fractera 1.3.33 (3b163ce1: 932 «Система», 933 + notices fix cd6f1ff6, 934 installer + 934-W Windows fixes, 935/937,
-938 GitHub key, 939 lagging-element tiles + the report to Fractera from the Pult). **Built and waiting for Roma's press:** 1.3.34 =
-940 (commit f9dcccb8 + scripts): the bot's name/username record with «🔄 Новое имя пользователя» (master agent kit rolled out to 13
-groups, Pult bot setup, install window), a fresh activation link per token, «Отменить» on every card (web + Pult,
-lib/node/card-cancel.cjs, node line `person-cancelled`). Core built e6ce83e2; `bash logs/940-release-1334.sh --check` green; seen live
-at 390 px (the tab shows the rows and the button). Run card for `bash logs/940-release-1334.sh` → after ===RELEASE_DONE=== check
-Fractera main = fork main on GitHub (ls-remote), tell Roma to update his servers (fractera.ai first).
+**Released today:** 1.3.33 (3b163ce1) and 1.3.34 (02178fc4: 940 — the bot's name/username record, the rows as Roma drew them in 133:
+read-only fields with icon buttons «копировать» / «🔄» inside; a fresh activation link per token; «Отменить» on every card, web + Pult,
+lib/node/card-cancel.cjs). Both checked on GitHub (Fractera main = fork main).
 
-**Roma's words that drive 940** (Telegram 114): «если я перехожу на вкладку стройки Telegram и пытаюсь внести изменения в Input имя
-пользователя … никакая кнопка сохранить не появляется … хорошо было бы чтобы было кнопка сгенерировать новый имя пользователя …
-исправлять руками я позволил бы только имя». 121: «прямо сейчас вся моя работа на сервере остановилась из-за того что я не могу создать
-новый Telegram боты». Workaround told (123): any own username in BotFather, paste the token — activation follows the token's bot.
+**NOW — step 941 (next action):** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
+report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
+`t.me/newbot/<factory>/<username>` and Telegram said «you can't access this message. You aren't a member of the chat». The link matches the
+primary source (core.telegram.org/bots/features#managed-bots; api-changelog: Bot API 9.6, April 3 2026 added t.me/newbot links) — an app
+older than that reads it as a post of @newbot. I told Roma (145): update Telegram on that phone; asked (card eef484a6, --answer): add under
+the button «Не открылось? Обновите Telegram» + a fallback — the bot by hand in @BotFather and BotFather's answer pasted right on the page
+(tokenFrom + getMe, the token in no log), the element gets the bot as through the factory. His answer wakes you; his forwarding the report
+already reads as «yes» — build it: lib/node/join/page.cjs (button ~l.129) and lib/node/join/door.ts (what === "bot" ~l.89; add
+"botToken" → the element's saveToken of the [item] kit, like lib/node/tg-app/bot-door.ts «token»). Also check `tg://newbot?…` as the
+report suggests (only from the primary source core.telegram.org/api/links). Tests with negatives; a 390 px screenshot to Roma BEFORE the
+build card; build only by his run card (`logs/941-core-build.sh` with spawn-free inside); then a release 1.3.35 by the same pattern
+(logs/940-release-1334.sh → 941-release-1335.sh, RELEASE.json 1.3.35).
 
-**Tonight (Roma's Windows laptop back ~01:00 Canary):** his clean Windows repeat — steps in Telegram msg 79 (reboot; delete
+**Tonight (Roma's Windows back ~01:00 Canary):** his clean Windows repeat — steps in Telegram msg 79 (reboot; delete
 Documents\fractera-test-install and %USERPROFILE%\.fractera; C:\fractera; Claude Code in that folder; phrase «Установи Fractera на этот
 компьютер: https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench»). Criterion: his window and bot, never my log reading.
-Unproven on Windows: the real npm base, the Claude sign-in, the install agent's pty with a .cmd CLI.
+Unproven on Windows: the real npm base, the Claude sign-in, the install agent's pty with a .cmd CLI. NOTE: workbench is behind main now —
+push `git push origin HEAD:workbench` before he starts (no pre-push block for workbench).
 
-**Open:** fractera.ai's live proof of 939 (market/stripe «Обновить» tiles after its update); the backlog entry «a second node under
-another macOS user» (ports machine-wide). Battery: 50 old cards here close with one «Понятно».
-
-**19:35 Roma 133** rejected the rows («избыточно кнопок … слева название, справа иконка скопировать и иконка Reload … имя нет смысла
-давать редактировать») → redrawn (InputGroup, icon buttons + Tooltip), committed; release card f85c34e2 withdrawn; build card for
-logs/940-core-build-2.sh waits; after the build: screenshot the tab at 390 px for Roma FIRST, then the 1.3.34 run card.
-
-**19:56 ✅ Fractera 1.3.34 RELEASED** (run card 9aaed181, Roma approved the 390 px screen): Fractera main = fork main = 02178fc4
-(ls-remote). Roma updates his server and makes his bot. Next: his server's bot works → then the Windows repeat tonight.
+**Open:** fractera.ai's live proof of 939 (market/stripe «Обновить» tiles); backlog «a second node under another macOS user»; the Pult's
+bot setup still shows a text button «🔄 Новое имя пользователя» (not Roma's icon layout — offer once).
 
 **Clues:** a core build or rebuild ONLY after Roma's explicit yes — the classifier refuses my own `serve.mjs rebuild`; give him a run
-card `bash logs/<step>-core-build.sh` (spawn-free inside). A card is the last message; while Roma talks a design over — no «беру?»
-card (his 31: «я не сказал тебе делать я с тобой разговариваю»). One checklist message edited in place, not a stream.
+card `bash logs/<step>-core-build.sh`. A screen goes to Roma as a 390 px screenshot of the real page before a release. A card is the last
+message; while Roma talks a design over — no «беру?» card (31: «я не сказал тебе делать я с тобой разговариваю»). One checklist message
+edited in place. Roma's layout taste (133): a value on the left, small icons on the right inside the field, no text buttons, no hint paragraphs.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
