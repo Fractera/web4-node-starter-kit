@@ -1,20 +1,20 @@
 {
-  "version": "1.3.32",
-  "date": "2026-12-07",
+  "version": "1.3.33",
+  "date": "2026-12-09",
   "notes": {
     "en": [
-      "The A2A door is closed to the internet at the edge, so such a call never reaches your computer or your Telegram. Elements inside the node still talk as before.",
-      "The node’s own pages take their tab and app icons from the project’s logo or square mark set in CONFIG.",
-      "CONFIG’s settings signal now reaches the core, and a deleted element leaves CONFIG’s list of subscribers.",
-      "An element on your domain’s own name calls itself by that name in its canonical address, sitemap and robots.",
-      "A new element tells you about its starter page 15 minutes after it is born, once, and then only brings it up when you talk about your site."
+      "A new node installs from one link: an install window opens in the browser and your own Telegram bot leads the rest. On Windows it runs in the system’s own PowerShell.",
+      "The Pult shows «Система»: memory, disk and, on a laptop, the battery. Telegram warns at 20, 10 and 5 % with one card that replaces the last.",
+      "«Понятно» pressed while the computer is offline hides the card at once; repeating notices no longer pile up.",
+      "An element’s GitHub key is given from Telegram in a secure form of its own, checked by GitHub before it is kept.",
+      "Messages to a sleeping bot reach its agent with their time when it wakes; Telegram’s «Назад» works on every Mini App screen."
     ],
     "ru": [
-      "Дверь A2A закрыта от интернета на самом краю: такой вызов не доходит ни до компьютера, ни до Telegram. Элементы внутри узла общаются как прежде.",
-      "Страницы узла берут значок вкладки и иконки приложения из логотипа или квадратного знака проекта в CONFIG.",
-      "Сигнал настроек CONFIG теперь доходит до ядра, а удалённый элемент уходит из списка подписчиков CONFIG.",
-      "Элемент на самом имени вашего домена называет себя этим именем в каноническом адресе, карте сайта и robots.",
-      "Новый элемент через 15 минут после рождения один раз рассказывает о своей стартовой странице, а дальше вспоминает о ней, только когда вы сами заговорите о сайте."
+      "Новый узел ставится по одной ссылке: в браузере открывается окно установки, дальше ведёт ваш бот в Telegram. На Windows работает в штатном PowerShell.",
+      "В Пульте есть «Система»: память, диск, а на ноутбуке и батарея. При 20, 10 и 5 % приходит одно уведомление, новое заменяет прежнее.",
+      "«Понятно» без сети сразу скрывает карточку, а повторяющиеся уведомления больше не копятся.",
+      "Ключ GitHub для элемента передаётся из Telegram через свою защищённую форму, GitHub проверяет его до сохранения.",
+      "Сообщения спящему боту доходят до агента со своим временем; кнопка «Назад» работает на всех экранах Mini App."
     ]
   }
 }
