@@ -1,8 +1,6 @@
 #!/bin/bash
 # 940: Fractera 1.3.34 — the bot's name and username kept with «Новое имя пользователя», a fresh activation link per token, «Отменить» on every card (Roma 113–114, 119/121).
-# «Система» in the Pult with the battery (932, 933) and one notice card per repeating kind (933-fix), the GitHub key from Telegram (938),
-# the sleeping bot's queue (935/937), Telegram's «Назад» on every Mini App screen (927-929). Templates already out: custom v0.3.285,
-# native v0.1.103. Runs on Roma's press only. `--check` runs only part 0.
+# Templates unchanged: custom v0.3.285, native v0.1.103. Runs on Roma's press only. `--check` runs only part 0.
 cd /Users/romanbolshiyanov/web4-node-starter-kit || exit 1
 stop() { echo "===RELEASE_STOPPED=== $1"; exit 1; }
 FRACTERA=https://github.com/Fractera/web4-node-starter-kit.git
