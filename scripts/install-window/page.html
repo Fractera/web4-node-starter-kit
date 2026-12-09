@@ -142,7 +142,7 @@ function card(s) {
   // a base that stopped is said in words, never left as a spinning step (✗ 2026-12-09: half an hour of «поиск»)
   if (s.base?.failed) return [`base-failed-${s.base.failed}`, `<h2>${W.baseFailedTitle}</h2><p>${W.baseFailedText} <code>${esc(s.base.failed)}</code></p>`]
   if (s.searching && !s.bot) return ['search', `<h2>${W.searchTitle}</h2><p class="muted">${W.searchText}</p>`]
-  if (!s.bot) return ['bot', `<h2>${W.botTitle}</h2><ol class="list"><li><span>${W.s1}<span class="copyrow"><a class="btn primary copy" href="https://t.me/BotFather?text=%2Fnewbot" target="_blank" rel="noopener">${W.s1btn}</a></span></span></li><li><span>${W.s2}<span class="copyrow"><code>${esc(s.suggested?.name)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.name)}">${W.copy}</button></span></span></li><li><span>${W.s3}<span class="copyrow"><code>${esc(s.suggested?.username)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.username)}">${W.copy}</button></span></span></li><li><span>${W.s4}</span></li></ol><textarea id="token" placeholder="${W.field}" aria-label="${W.field}" spellcheck="false" autocomplete="off"></textarea><div class="row"><button class="btn primary" data-act="token">${W.connect}</button></div><p class="err" id="err" role="alert"></p><details><summary>${W.more}</summary>${W.botMore}</details>`]
+  if (!s.bot) return ['bot', `<h2>${W.botTitle}</h2><ol class="list"><li><span>${W.s1}<span class="copyrow"><a class="btn primary copy" href="https://t.me/BotFather?text=%2Fnewbot" target="_blank" rel="noopener">${W.s1btn}</a></span></span></li><li><span>${W.s2}<span class="copyrow"><code>${esc(s.suggested?.name)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.name)}">${W.copy}</button></span></span></li><li><span>${W.s3}<span class="copyrow"><code>${esc(s.suggested?.username)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.username)}">${W.copy}</button><button class="btn ghost copy" data-act="newname">${W.newName}</button></span></span></li><li><span>${W.s4}</span></li></ol><textarea id="token" placeholder="${W.field}" aria-label="${W.field}" spellcheck="false" autocomplete="off"></textarea><div class="row"><button class="btn primary" data-act="token">${W.connect}</button></div><p class="err" id="err" role="alert"></p><details><summary>${W.more}</summary>${W.botMore}</details>`]
   if (!s.admitted) {
     const qr = s.qr ? `<svg viewBox="0 0 ${s.qr.size} ${s.qr.size}" aria-hidden="true"><path d="${s.qr.d}" fill="#000"/></svg>` : ''
     return [`open-${!!s.qr}`, `<h2>${W.openTitle}</h2><div class="row"><a class="btn primary" href="${esc(s.link)}" target="_blank" rel="noopener">${W.open} @${esc(s.bot.username)}</a></div><div class="qr">${qr}<p class="muted">${s.qr ? W.qr : ''}</p></div><p>${W.wait}</p>`]
@@ -165,6 +165,7 @@ async function act(what) {
   else if (what === 'remove-yes') { sure = false; await post('old', { act: 'remove' }) }
   else if (what === 'keep') await post('old', { act: what })
   else if (what === 'login') await post('login')
+  else if (what === 'newname') await post('newname')
   await tick()
 }
 $('act').addEventListener('click', (e) => {

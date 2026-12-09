@@ -123,6 +123,27 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
     }
   }, [url, ui, asks])
 
+  // 940-2 (Roma 119/121): «Отменить» — the card leaves at once; the door tells its asker (the main agent at once, an element in its queue)
+  const cancel = useCallback(async (a: Ask) => {
+    setBusy(true)
+    try {
+      const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id, cancel: true }) })
+      const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string } | null
+      if (d?.reason === "card-keeps-claude") { toast.error(ui.cancelKeeps); return }
+      if (!d?.ok && d?.reason !== "gone") throw new Error(String(r.status))
+      const rest = asks.filter((x) => x.id !== a.id)
+      known.current.delete(a.id)
+      setAsks(rest)
+      setIndex((i) => Math.min(i, Math.max(0, rest.length - 1)))
+      if (rest.length === 0) setOpen(false)
+      toast.success(ui.cancelled)
+    } catch {
+      toast.error(ui.failed)
+    } finally {
+      setBusy(false)
+    }
+  }, [url, ui, asks])
+
   // 768: a secret saved by its own field — the door already closed the request; the card only lets it go
   const saved = useCallback((a: Ask) => {
     if (held.current === a.id) held.current = null
@@ -160,7 +181,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
           onPointerEnter={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
           <PersonAskCard key={ask.id} ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved} onHold={hold}
             onStep={(d) => { setTouched(true); setIndex((i) => (i + d + asks.length) % asks.length) }}
-            onCollapse={() => setOpen(false)} onDone={(a, reply) => { void done(a, reply) }} />
+            onCollapse={() => setOpen(false)} onDone={(a, reply) => { void done(a, reply) }} onCancel={(a) => { void cancel(a) }} />
         </PopoverContent>
       </Popover>
     </div>

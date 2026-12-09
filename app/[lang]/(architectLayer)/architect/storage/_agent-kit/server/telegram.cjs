@@ -1585,12 +1585,45 @@ function namedSuggestion(service, mode, cell) {
   return { name: `${element.charAt(0).toUpperCase()}${element.slice(1)}-${mode}-${cell}`, username: `${handle || 'e'}${tail}` }
 }
 
-function suggestion(service) {
+function defaultSuggestion(service) {
   if (hasSkillGroups(serviceDir(service))) return namedSuggestion(service, 'messenger', 'h2a')
   const element = elementAddress(service)
   const tail = `_${NODE_CODE}_bot`
   const handle = element.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 32 - 'Fractera_'.length - tail.length).replace(/_+$/, '')
   return { name: `Fractera-${element}`, username: `Fractera_${handle}${tail}` }
+}
+
+/**
+ * 940 (Roma, Telegram 113–114, 2026-12-09: «никакая кнопка сохранить не появляется … я снова и снова отправляю в Telegram старый
+ * идентификатор»): the bot's name and username are a RECORD of the element on this node (`suggestion.json` beside its bot's files, kept
+ * when the bot is removed) — the page, its copy buttons and BotFather's instructions read it. The name is the person's text; the username
+ * is never typed: «Новое имя пользователя» draws a fresh random tail (✗ the old fixed `Fractera_<address>_<node code>_bot` — once made or
+ * deleted in Telegram it stayed taken, and every visit offered it again).
+ */
+const suggestionFile = (service) => path.join(/* turbopackIgnore: true */ stateDir(service), 'suggestion.json')
+function suggestion(service) {
+  const base = defaultSuggestion(service)
+  const kept = readJson(suggestionFile(service), null) ?? {}
+  return { name: typeof kept.name === 'string' && kept.name ? kept.name : base.name, username: typeof kept.username === 'string' && /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(kept.username) ? kept.username : base.username }
+}
+function keepSuggestion(service, patch) {
+  const file = suggestionFile(service)
+  mkdirSync(path.dirname(file), { recursive: true })
+  writeFileSync(file, JSON.stringify({ ...suggestion(service), ...patch, at: new Date().toISOString() }, null, 2) + '\n')
+  return suggestion(service)
+}
+/** The person's own name for the bot: 1–64 characters, no line breaks. */
+function saveSuggestionName(service, name) {
+  const n = String(name ?? '').replace(/\s+/g, ' ').trim()
+  if (!n || n.length > 64) return { ok: false, error: 'name-1-64' }
+  return { ok: true, suggestion: keepSuggestion(service, { name: n }) }
+}
+/** A fresh username: the element's handle and a random 6-character tail, `_bot` at the end, at most 32 characters. */
+function newSuggestionUsername(service) {
+  const base = defaultSuggestion(service).username.replace(/_bot$/i, '').replace(/_[a-z0-9]{5}$/, '')
+  const tail = `_${Array.from(randomBytes(6), (b) => (b % 36).toString(36)).join('')}_bot`
+  const username = `${base.slice(0, 32 - tail.length).replace(/_+$/, '')}${tail}`
+  return { ok: true, suggestion: keepSuggestion(service, { username }) }
 }
 
 /**
@@ -1799,6 +1832,8 @@ module.exports = {
   // 552-6: помощники и правило имени для ячеек ботов (`telegram-slots.cjs`).
   tg, readJson, writeSecret, NODE_CODE, namedSuggestion, hasSkillGroups,
   PLUGIN, isService, stateDir, storedToken, saveToken, activationLink, saveMessages, channelLaunch,
+  // 940: the bot's name and username — the person's, kept
+  suggestion, saveSuggestionName, newSuggestionUsername,
   running, channelState, startIdlePoller, connected, askToStart, takeQueue, setStarter, setAdmitted, askToClose, personLang, setPersonLang, tellWaiting,
   // 597-4: the sleeping bot's decision — exported for the probe that checks it without a bot.
   idleDecision, thingOf,

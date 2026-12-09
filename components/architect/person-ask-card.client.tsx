@@ -31,13 +31,15 @@ type Props = {
   onStep: (delta: number) => void
   onCollapse: () => void
   onDone: (a: Ask, reply?: string) => void
+  /** 940-2 (Roma 119/121): the card leaves at once, its asker is told */
+  onCancel: (a: Ask) => void
   onSaved: (a: Ask) => void
   onHold: (id: string | null) => void
 }
 
 // The card is the one thing the person came for: the request's words lead (medium, foreground), the by-line and the reason are muted,
 // the hint carries the warning stripe — the only orange inside the card besides the «!», so the colour keeps its meaning.
-export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onSaved, onHold }: Props) {
+export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onCancel, onSaved, onHold }: Props) {
   // 781-5: a request whose button does the act — the core turns the autostart on, and only then the request closes (it wakes the agent)
   const [acting, setActing] = useState(false)
   // 901-2 (Roma 3082): an answer card — the person's text, dictated or typed, goes with the press; the last answer stands in the field
@@ -110,6 +112,7 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         ? <PersonAskAdmin ask={ask} ui={ui} url={url} onSaved={onSaved} />
         : <PersonAskSecret ask={ask} ui={ui} url={url} onSaved={onSaved} />)}
       <div className="flex flex-wrap items-center justify-end gap-2" data-block="person-ask-actions">
+        <Button type="button" variant="ghost" size="sm" className="mr-auto text-muted-foreground" disabled={busy} onClick={() => onCancel(ask)} data-person-ask-cancel>{ui.cancel}</Button>
         <Button type="button" variant="ghost" size="sm" onClick={onCollapse}>{ui.collapse}</Button>
         {href && (
           href.startsWith("/")

@@ -11,6 +11,7 @@ import { Small } from "@/components/ui/typography"
 import { Spinner } from "@/components/ui/spinner"
 import type { TelegramChannelWords } from "../words/telegram-channel.i18n"
 import { CopyRow, Step, StepPoints } from "@/components/auth/setup-ladder.client"
+import { BotNames } from "./telegram-bot-names.client"
 import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { TelegramRemove } from "./telegram-remove.client"
 
@@ -179,7 +180,9 @@ export function TelegramChannel({ service, lang, words, slot, remote, dialogUi }
     const r = await post("token", { token: token.trim() })
     // 🛑 Секрет живёт в поле ровно до отправки — в любом исходе.
     setToken("")
-    if (r.ok) load()
+    // 940 (Roma 113–114: «создал токен в одном аккаунте, но пытаюсь активировать соединение в другом»): a new token is a new bot — the
+    // activation link of the previous one is dropped and taken again for the token's bot (✗ the link was fetched once per page)
+    if (r.ok) { setActivationUrl(""); setClicked(false); await load() }
   }
 
   if (state === "forbidden") return <ForbiddenWithExit reason={words.forbidden} why={words.exitWhy} open={words.exitOpen} />
@@ -211,8 +214,15 @@ export function TelegramChannel({ service, lang, words, slot, remote, dialogUi }
         </p>
         <StepPoints items={words.step1Points} />
         {/* the owner, 2026-11-19: a token of an EXISTING bot connects that bot — Telegram names it (getMe), and once connected these rows show its real name */}
-        <CopyRow id="tg-name" label={words.nameLabel} value={state.botUsername ? state.botName ?? "" : state.suggestion.name} copy={words.copy} copied={words.copied} editable />
-        <CopyRow id="tg-username" label={words.usernameLabel} value={state.botUsername ?? state.suggestion.username} copy={words.copy} copied={words.copied} editable />
+        {/* 940: before the bot — the kept name (saved) and a username only from «Новое имя пользователя»; a slot's bot keeps its own rows */}
+        {state.botUsername || slot ? (
+          <>
+            <CopyRow id="tg-name" label={words.nameLabel} value={state.botUsername ? state.botName ?? "" : state.suggestion.name} copy={words.copy} copied={words.copied} editable={!state.botUsername} />
+            <CopyRow id="tg-username" label={words.usernameLabel} value={state.botUsername ?? state.suggestion.username} copy={words.copy} copied={words.copied} editable={!state.botUsername} />
+          </>
+        ) : (
+          <BotNames suggestion={state.suggestion} words={words} post={post} onSaved={load} />
+        )}
         <div data-block="r02a1" className="mt-3">
           <a href={BOTFATHER} target="_blank" rel="noreferrer noopener" className={buttonVariants({ variant: "outline" })}>
             {words.openBotFather}
@@ -226,6 +236,11 @@ export function TelegramChannel({ service, lang, words, slot, remote, dialogUi }
         {configured && (
           <p data-block="cny1k" className="mt-2 text-foreground text-sm" data-tg-bot>
             {words.tokenSaved.replace("{username}", state.botUsername ?? "").replace("{tail}", state.tail ?? "")}
+          </p>
+        )}
+        {configured && !activated && !slot && state.botUsername && state.botUsername.toLowerCase() !== state.suggestion.username.toLowerCase() && (
+          <p data-block="tgob1" className="mt-1 text-muted-foreground text-sm" data-tg-other-bot>
+            {words.tokenOtherBot.replaceAll("{bot}", state.botUsername).replaceAll("{planned}", state.suggestion.username)}
           </p>
         )}
         <div data-block="tubdq" className="mt-3 flex flex-col gap-1">

@@ -4,7 +4,7 @@ import elementAgentRoles from "@/lib/auth/element-agent-roles.cjs"
 
 import { kitAccess } from "@/lib/agent-kit/kit-access"
 import { isTemporaryPublicAddress } from "@/lib/auth/temporary-address"
-import { activationLink, channelState, isService, removeBot, saveMessages, saveToken, startIdlePoller } from "../../_agent-kit/server/telegram.cjs"
+import { activationLink, channelState, isService, newSuggestionUsername, removeBot, saveMessages, saveSuggestionName, saveToken, startIdlePoller } from "../../_agent-kit/server/telegram.cjs"
 import { isBornItem } from "../../_agent-kit/server/workspace.cjs"
 import * as slots from "../../_agent-kit/server/telegram-slots.cjs"
 import { findTreePath, treeVisible } from "@/lib/web4-items/item-tree"
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest, ctx: Ctx) {
   if (denied) return denied
   const service = await serviceOf(ctx)
   if (!service || !isService(service)) return unknown()
-  const body = (await req.json().catch(() => null)) as { action?: string; token?: string; messages?: unknown; slot?: string } | null
+  const body = (await req.json().catch(() => null)) as { action?: string; token?: string; messages?: unknown; slot?: string; name?: string } | null
   if (body?.slot) {
     const slot = body.slot
     if (!slotOpen(service, slot)) return badSlot()
@@ -105,6 +105,11 @@ export async function POST(req: NextRequest, ctx: Ctx) {
     }
     case "activation-link":
       return NextResponse.json(activationLink(service), noStore)
+    // 940 (Roma 113–114): the bot's name is the person's and kept; a fresh username by one press — never typed
+    case "suggestion-name":
+      return NextResponse.json(saveSuggestionName(service, body.name), noStore)
+    case "suggestion-new":
+      return NextResponse.json(newSuggestionUsername(service), noStore)
     case "messages":
       return NextResponse.json(saveMessages(service, body.messages), noStore)
     // the owner, 2026-11-19: the danger zone of the bot page — the bot taken off the node, the steps from the first again

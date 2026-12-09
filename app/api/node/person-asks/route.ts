@@ -15,6 +15,8 @@ import botFactory from "@/lib/node/bot-factory.cjs"
 import { fileAction } from "@/lib/node/person-ask-files"
 import vault from "@/lib/node/caller-vault.cjs"
 import { elementPassport } from "@/lib/a2a/element-passport"
+import cardCancel from "@/lib/node/card-cancel.cjs"
+import nodeLine from "@/lib/agent-kit/node-line.cjs"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
 // `npm run ask-person`, 761-16d), их показывает окно внизу каждой страницы пульта с именем элемента; POST `{ id }` — человек нажал
@@ -129,10 +131,17 @@ export async function POST(req: NextRequest) {
   if (isTemporaryPublicAddress(req)) return NextResponse.json({ ok: false, reason: "temporary address" }, { status: 403, ...noStore })
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
-  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown; attach?: unknown; unattach?: unknown }
+  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown; attach?: unknown; unattach?: unknown; cancel?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const id = typeof body.id === "string" && /^[a-f0-9]{8}$/.test(body.id) ? body.id : null
   if (!id) return NextResponse.json({ ok: false, reason: "id required" }, { status: 400, ...noStore })
+  // 940-2 (Roma 119/121): «Отменить» — the same act as the Pult's (lib/node/card-cancel.cjs)
+  if (body.cancel === true) {
+    const wake = (globalThis as { __web4AgentWake?: (s: string, o: Record<string, unknown>) => Promise<{ ok: boolean }> }).__web4AgentWake ?? null
+    const r = (await cardCancel.cancel(ROOT, id, { head: (k: string, w: string) => nodeLine.head(k, w), wake })) as { ok: boolean; reason?: string; who?: string; told?: string }
+    console.log(`[node/person-asks] ${id} cancelled (window) → ${r.ok ? `${r.who}: ${r.told}` : r.reason}`)
+    return r.ok ? NextResponse.json({ ok: true }, noStore) : NextResponse.json({ ok: false, reason: r.reason }, { status: r.reason === "gone" ? 410 : 409, ...noStore })
+  }
   // 901-5: a file attached to an answer card in the panel, or taken back — the card stays open
   if (body.attach !== undefined || body.unattach !== undefined) {
     const out = fileAction(id, body)

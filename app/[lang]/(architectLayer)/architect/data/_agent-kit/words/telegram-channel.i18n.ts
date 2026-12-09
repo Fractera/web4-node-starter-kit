@@ -20,6 +20,14 @@ export type TelegramChannelWords = {
   usernameLabel: string
   copy: string
   copied: string
+  /** 940 (Roma 113–114): the bot's name is kept on the node; the username comes only from «Новое имя пользователя» */
+  saveName: string
+  nameSaved: string
+  nameError: string
+  newUsername: string
+  usernameHint: string
+  /** «Токен от бота @{bot}, а задуман был @{planned} …» — the token's bot is the one that is activated */
+  tokenOtherBot: string
 
   step2Title: string
   step2Text: string
@@ -87,6 +95,12 @@ const DICT: Record<string, TelegramChannelWords> = {
     openBotFather: "Open @BotFather",
     nameLabel: "A name you can use",
     usernameLabel: "A username you can use",
+    saveName: "Save the name",
+    nameSaved: "Saved",
+    nameError: "The name is 1–64 characters",
+    newUsername: "New username",
+    usernameHint: "Telegram keeps a username even after its bot is deleted — if BotFather says it is taken, press «New username».",
+    tokenOtherBot: "This token is of the bot @{bot}, and the planned one was @{planned}. The activation connects @{bot} — the bot of the token. Wanted @{planned}? Paste its token.",
     copy: "Copy",
     copied: "Copied",
 
@@ -147,6 +161,7 @@ const DICT: Record<string, TelegramChannelWords> = {
 
     locked: "Complete the step above first.",
     errors: {
+      "name-1-64": "The name is 1–64 characters",
       "empty-token": "Paste the token first.",
       "bad-format": "No bot token here: paste the token (digits, a colon, a long line of letters) or BotFather's whole message.",
       "token-rejected": "Telegram does not recognise this token. Copy it from BotFather again.",
@@ -181,6 +196,12 @@ const DICT: Record<string, TelegramChannelWords> = {
     openBotFather: "Открыть @BotFather",
     nameLabel: "Имя, которое можно взять",
     usernameLabel: "Имя пользователя, которое можно взять",
+    saveName: "Сохранить имя",
+    nameSaved: "Сохранено",
+    nameError: "Имя — от 1 до 64 знаков",
+    newUsername: "Новое имя пользователя",
+    usernameHint: "Telegram помнит имя пользователя и после удаления бота — если BotFather скажет, что оно занято, нажмите «Новое имя пользователя».",
+    tokenOtherBot: "Этот токен от бота @{bot}, а задуман был @{planned}. Активация подключит @{bot} — бота этого токена. Нужен @{planned}? Вставьте его токен.",
     copy: "Скопировать",
     copied: "Скопировано",
 
@@ -241,6 +262,7 @@ const DICT: Record<string, TelegramChannelWords> = {
 
     locked: "Сначала пройдите ступень выше.",
     errors: {
+      "name-1-64": "Имя — от 1 до 64 знаков",
       "empty-token": "Сначала вставьте токен.",
       "bad-format": "Токена здесь нет: вставьте токен (цифры, двоеточие, длинная строка букв) или сообщение BotFather целиком.",
       "token-rejected": "Telegram не узнаёт этот токен. Скопируйте его у BotFather заново.",

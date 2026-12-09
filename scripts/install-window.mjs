@@ -180,10 +180,11 @@ export async function keepToken(text) {
  * «bot» (core.telegram.org/bots/features, read 2026-12-08) — so the address is `hello_agentic_world_<6 characters>_bot`, 30 characters,
  * unique enough to be free; made once per install and kept, so a reload shows the same.
  */
-export function suggestedBot() {
+export function suggestedBot({ fresh = false } = {}) {
   const file = join(TG, 'suggested.json')
   const had = readJson(file)
-  if (had?.username) return had
+  if (had?.username && !fresh) return had
+  // 940 (Roma 113–114): Telegram keeps a username after its bot is deleted — «Новое имя пользователя» draws a fresh one, never typed
   const cuid = randomBytes(8).toString('hex').replace(/[^a-z0-9]/g, '').slice(0, 6).replace(/^[0-9]/, 'k')
   const s = { name: 'HelloAgenticWorldBot', username: `hello_agentic_world_${cuid}_bot` }
   mkdirSync(TG, { recursive: true })
@@ -314,6 +315,7 @@ export async function serve({ port = 0, open = true } = {}) {
       removeThenBase(s)
       return send(res, 200, { ok: true, removing: true })
     }
+    if (req.method === 'POST' && door === 'newname') return send(res, 200, { ok: true, suggested: suggestedBot({ fresh: true }) })
     if (req.method === 'POST' && door === 'token') {
       const r = await keepToken((await body(req)).text)
       if (r.ok) read()

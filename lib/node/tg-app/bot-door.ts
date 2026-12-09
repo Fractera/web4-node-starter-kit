@@ -8,7 +8,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { activationLink, channelState, isService, saveToken, startIdlePoller } from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/telegram.cjs"
+import { activationLink, channelState, isService, newSuggestionUsername, saveToken, startIdlePoller } from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/telegram.cjs"
 import * as slots from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/telegram-slots.cjs"
 import { writePassportField } from "@/lib/web4-items/passport-file"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
@@ -48,6 +48,11 @@ export async function botAction(root: string, id: string, what: unknown, token: 
     // 894-1: with the node's bot factory the window offers the bot in one press; the hand road folds below it
     const factory = (botFactory.state(root) as { ready: boolean }).ready
     return { ok: true, name: s.suggestion?.name ?? "", username: s.suggestion?.username ?? "", botUsername: s.botUsername ?? null, allowed: s.allowed ?? 0, guide: guideOf(root, id, lang), factory }
+  }
+  // 940 (Roma 113–114): a fresh username for the bot not made yet — the node's record, the same one the element's page shows
+  if (what === "newUsername") {
+    const r = newSuggestionUsername(id) as { ok: boolean; suggestion: { username: string } }
+    return { ok: true, username: r.suggestion.username }
   }
   if (what === "token") {
     const saved = (await saveToken(id, typeof token === "string" ? token : "")) as { ok: boolean; error?: string; username?: string }

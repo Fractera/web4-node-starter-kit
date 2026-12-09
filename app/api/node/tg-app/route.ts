@@ -27,6 +27,7 @@ import { resetAction } from "@/lib/node/tg-app/reset-door"
 import { updateAction } from "@/lib/node/tg-app/update-door"
 import { reportAction } from "@/lib/node/tg-app/report-door"
 import { lagAction } from "@/lib/node/tg-app/lag-door"
+import cardCancel from "@/lib/node/card-cancel.cjs"
 import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
 import { fileAction, transcribeVoice } from "@/lib/node/person-ask-files"
@@ -115,6 +116,13 @@ export async function POST(req: NextRequest) {
   if (action === "seen") {
     const n = noticesStore.seen(ROOT, id)
     return n ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no("gone", 410)
+  }
+  // 940-2 (Roma 119/121): «Отменить» on a card — gone at once; the main agent is woken, an element hears it in its sleeping bot's queue
+  if (action === "cancel") {
+    const wake = (globalThis as { __web4AgentWake?: (s: string, o: Record<string, unknown>) => Promise<{ ok: boolean }> }).__web4AgentWake ?? null
+    const r = (await cardCancel.cancel(ROOT, id, { head: (k: string, w: string) => nodeLine.head(k, w), wake })) as { ok: boolean; reason?: string; who?: string; told?: string }
+    console.log(`[node/tg-app] card ${id} cancelled → ${r.ok ? `${r.who}: ${r.told}` : r.reason}`)
+    return r.ok ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no(r.reason ?? "refused", r.reason === "gone" ? 410 : 409)
   }
   // 939-1: an element behind its pin — «Обновить» (merge + deploy), «Поручить агенту» on a conflict (lib/node/tg-app/lag-door.ts)
   if (action === "lag") {
