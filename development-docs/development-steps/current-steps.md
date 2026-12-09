@@ -83,6 +83,13 @@ Windows CI: branch new-step-934w-windows on the fork, run 48333868955 (watching)
 Checklist in Telegram msg 74 (edit it as items pass). Killed two leftover test install windows of 8 Dec (pids 90260, 75813).
 Not done: a REAL base (npm) in a temp folder on this Mac — skipped: launch --base installs the Telegram plugin / Claude globals of
 this machine; the base itself is unchanged, only its wrapper. NEXT: CI green → push workbench → Roma's summary + clean-repeat steps.
+16:12 ✅ CI run 48338849693 green on windows-latest + ubuntu (e2e 4/4 under real Windows PowerShell 5.1: parse 0 errors, BASE_STARTED,
+UTF-8 log, window without search, bot step). First run 48333868955 caught check:ps1 on CRLF + a «blocks» word — fixed (16ba68ce).
+PUSHED workbench 9da273b7..16ba68ce. Summary + clean-repeat steps sent (msg 79): reboot, delete fractera-test-install and
+%USERPROFILE%\.fractera, C:\fractera, Claude Code in that folder, phrase «Установи Fractera на этот компьютер: <workbench link>».
+NEXT: (1) Roma's clean Windows repeat in ~10 h (from 14:58) — unproven there: real npm base, Claude sign-in, the install agent's pty
+on a .cmd CLI; (2) the core build for the battery fix cd6f1ff6 — ASK Roma first («Ухожу на сборку, 10–20 минут — можно?»);
+(3) then ONE Fractera release with 934 + 938 (+934-W, battery).
 
 **Next action:** wait for the Windows measurements; fix what install.ps1 stumbles on (in the core, workbench), re-prebuild; then ONE
 Fractera release with 934 + 938 (Fractera main first, then the fork's main; pattern logs/873-release.sh; the classifier refuses my own
