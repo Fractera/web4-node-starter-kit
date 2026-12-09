@@ -12,6 +12,8 @@ import mainChannel from "@/lib/node/main-channel.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
 import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
+import { factoryRevived } from "@/lib/node/tg-app/factory-door"
 import { fileAction } from "@/lib/node/person-ask-files"
 import vault from "@/lib/node/caller-vault.cjs"
 import { elementPassport } from "@/lib/a2a/element-passport"
@@ -64,7 +66,8 @@ export async function GET(req: NextRequest) {
   // 781-4: the main agent's channel rides the same poll — the panel's red band shows it only in trouble (deaf, healing, failed).
   const h = mainChannel.health(ROOT, "build")
   // 899-2: whether the node already has its bot factory — the home's third action says «it is there» instead of «connect the bot first»
-  const factoryReady = (botFactory.state(ROOT) as { ready: boolean }).ready
+  // 942: as Telegram knows it (a short-kept answer: a poll costs a file read) — a dead factory leaves the books and its card names it
+  const factoryReady = ((await factoryAsk.check(ROOT).catch(() => botFactory.state(ROOT))) as { ready: boolean }).ready
   return NextResponse.json({ ok: true, asks: list, channel: mainChannel.trouble(h) ? h : null, factoryReady }, noStore)
 }
 
@@ -161,8 +164,9 @@ export async function POST(req: NextRequest) {
   if ((pending as (Ask & { check?: string }) | null)?.check === "factory") {
     const onlyArchitect = await requireRoles(req, ["architect"])
     if (onlyArchitect) return onlyArchitect
-    const r = (await botFactory.save(ROOT, typeof body.secret === "string" ? body.secret : "")) as { ok: boolean; reason?: string; username?: string }
+    const r = (await botFactory.save(ROOT, typeof body.secret === "string" ? body.secret : "")) as { ok: boolean; reason?: string; username?: string; waited?: { name: string; account: string | null }[] }
     if (!r.ok) return NextResponse.json({ ok: false, reason: r.reason ?? "refused" }, { status: 409, ...noStore })
+    await factoryRevived(ROOT, r.username ?? "", r.waited).catch(() => null)
   }
   // 778-3: a newborn element's admin — only the architect names one (the sign-in's own counterweight, 778-2: a project admin may not
   // give an element-admin role); `admin: { email, password? }` goes straight to the sign-in, `skip: true` sends nothing.

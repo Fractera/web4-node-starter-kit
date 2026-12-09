@@ -79,14 +79,14 @@ await test('a real bot: the node switches management on itself, keeps the token 
     setMySettings: (b) => { on = b.can_manage_bots === true; return { ok: true, result: true } },
   })
   const r = await factory.save(root, TOKEN, { fetch: t.f })
-  assert.deepEqual(r, { ok: true, username: 'node_factory_bot', tail: TOKEN.slice(-4) })
+  assert.deepEqual(r, { ok: true, username: 'node_factory_bot', tail: TOKEN.slice(-4), waited: [] })
   assert.equal(JSON.stringify(r).includes(TOKEN), false)
   const file = factory.files.factoryFile(root)
   // ✗ CI three-os, windows-latest, 4 red runs 2026-12-03 19:24 … 2026-12-04 04:23 («8 !== 384»): Windows keeps no POSIX mode bits —
   // the 0600 promise is checked where the node lives on POSIX (macOS, Linux servers).
   if (process.platform !== 'win32') assert.equal(statSync(file).mode & 0o777, 0o600)
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).token, TOKEN)
-  assert.deepEqual(factory.state(root), { ready: true, username: 'node_factory_bot', id: 77 })
+  assert.deepEqual(factory.state(root), { ready: true, username: 'node_factory_bot', id: 77, dead: null })
   assert.equal(JSON.stringify(factory.state(root)).includes(TOKEN), false)
   const methods = t.calls.map((c) => c.method)
   assert.ok(methods.includes('deleteWebhook'))
@@ -267,6 +267,100 @@ await test('894-6: the factory card at birth — none before the node bot is con
     assert.deepEqual(await ask.ensureFactoryCard(made), { ok: false, reason: 'factory-ready' })
     assert.equal(cards(made), 0)
     rmSync(made, { recursive: true, force: true })
+  } finally { globalThis.fetch = saved }
+})
+
+// 942 (Roma 2026-12-09, 166/168): the factory is believed only by Telegram — a dead one leaves the books and its card names it
+const alive = req('../lib/node/bot-alive.cjs')
+const dead401 = () => ({ status: 401, json: async () => ({ ok: false, error_code: 401, description: 'Unauthorized' }) })
+
+await test('942: alive — Telegram answers 401: the factory is retired (no token kept), state says not ready and names the dead bot', async () => {
+  const root = await readyRoot()
+  const r = await factory.alive(root, { fresh: true, fetch: async () => dead401() })
+  assert.equal(r.ready, false)
+  assert.equal(r.retired, true)
+  assert.equal(r.dead.username, 'node_factory_bot')
+  assert.equal(r.dead.why, 'token-dead')
+  assert.equal(existsSync(factory.files.factoryFile(root)), false)
+  assert.equal(readFileSync(factory.files.deadFile(root), 'utf8').includes(TOKEN), false, 'the dead record never keeps the token')
+  assert.equal(readFileSync(alive.files.cacheFile(root), 'utf8').includes(TOKEN), false, 'the cache keys a hash, never the token')
+  assert.equal(factory.state(root).ready, false)
+  assert.equal(factory.state(root).dead.username, 'node_factory_bot')
+  assert.equal(factory.link(root, 'shop', { name: 'Shop' }).reason, 'no-factory', 'a dead factory hands out no link')
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('942: alive — no answer from Telegram is never «dead»: the factory stays, unverified, and links are given (negative)', async () => {
+  const root = await readyRoot()
+  const r = await factory.alive(root, { fresh: true, fetch: async () => { throw new Error('ENETDOWN') } })
+  assert.equal(r.ready, true)
+  assert.equal(r.unverified, true)
+  assert.equal(existsSync(factory.files.factoryFile(root)), true)
+  assert.equal(factory.link(root, 'shop', { name: 'Shop' }).ok, true)
+  const r500 = await factory.alive(root, { fresh: true, fetch: async () => ({ status: 502, json: async () => null }) })
+  assert.equal(r500.ready, true, 'a 502 is Telegram having a bad minute, not a dead bot')
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('942: alive — a live factory is untouched and its answer is kept: the next open asks Telegram nothing (negative)', async () => {
+  const root = await readyRoot()
+  const t = stubTelegram({ getMe: { ok: true, result: { id: 77, is_bot: true, username: 'node_factory_bot', can_manage_bots: true } } })
+  assert.equal((await factory.alive(root, { fetch: t.f })).ready, true)
+  assert.equal((await factory.alive(root, { fetch: t.f })).ready, true)
+  assert.equal(t.calls.length, 1, 'one getMe for two opens — the poll costs a file read')
+  assert.equal((await factory.alive(root, { fresh: true, fetch: t.f })).ready, true)
+  assert.equal(t.calls.length, 2, 'a press asks Telegram again')
+  assert.equal(existsSync(factory.files.deadFile(root)), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('942: alive — bot management switched off: the node switches it on once and believes getMe; still off → retired with that why', async () => {
+  const root = await readyRoot()
+  let on = false
+  const t = stubTelegram({ getMe: () => ({ ok: true, result: { id: 77, is_bot: true, username: 'node_factory_bot', can_manage_bots: on } }), setMySettings: () => { on = true; return { ok: true, result: true } } })
+  assert.equal((await factory.alive(root, { fresh: true, fetch: t.f })).ready, true)
+  assert.equal(t.calls.filter((c) => c.method === 'setMySettings').length, 1)
+  const stuck = stubTelegram({ getMe: { ok: true, result: { id: 77, is_bot: true, username: 'node_factory_bot', can_manage_bots: false } }, setMySettings: { ok: false, description: 'Forbidden' } })
+  const r = await factory.alive(root, { fresh: true, fetch: stuck.f })
+  assert.equal(r.ready, false)
+  assert.equal(r.dead.why, 'management-off')
+  rmSync(root, { recursive: true, force: true })
+})
+
+await test('942: the card names the dead bot and who waits (once each); a new factory clears the story and returns the waiters', async () => {
+  const ask = req('../lib/node/bot-factory-ask.cjs')
+  const asks = req('../lib/node/person-asks.cjs')
+  const saved = globalThis.fetch
+  const tgStub = stubTelegram({ sendMessage: { ok: true, result: { message_id: 1 } } })
+  globalThis.fetch = tgStub.f
+  try {
+    const root = await readyRoot()
+    const d = join(root, 'data', 'services', 'build', 'channel', 'telegram')
+    mkdirSync(d, { recursive: true })
+    writeFileSync(join(d, '.env'), `TELEGRAM_BOT_TOKEN=${OTHER}\n`)
+    writeFileSync(join(d, 'access.json'), JSON.stringify({ allowFrom: ['90413601'] }))
+    const waiter = { element: 'yulia', name: 'Юля тест два', account: 'yulia@example.com' }
+    const r = await ask.check(root, { fresh: true, fetch: async () => dead401(), waiter })
+    assert.equal(r.ready, false)
+    await ask.check(root, { fresh: true, fetch: async () => dead401(), waiter })
+    const cards = asks.open(root).filter((a) => a.check === 'factory')
+    assert.equal(cards.length, 1, 'one card, never two')
+    assert.match(`${cards[0].text} ${cards[0].why}`, /node_factory_bot/)
+    assert.match(cards[0].why, /Юля тест два/)
+    assert.equal(factory.dead(root).waiters.length, 1, 'the same person waits once')
+    assert.equal(tgStub.calls.filter((c) => c.method === 'sendMessage').length, 1, 'the architect hears it once') // 639: остаётся (a test counting the card's one message)
+    // the new factory
+    let on = false
+    const t = stubTelegram({ getMe: () => ({ ok: true, result: { id: 78, is_bot: true, username: 'new_factory_bot', can_manage_bots: on } }), setMySettings: () => { on = true; return { ok: true, result: true } } })
+    const s = await factory.save(root, '7000000003:AAHnewfactorynewfactorynewfactory1234', { fetch: t.f })
+    assert.equal(s.ok, true)
+    assert.deepEqual(s.waited.map((x) => x.name), ['Юля тест два'])
+    assert.equal(factory.dead(root), null)
+    assert.equal(factory.state(root).ready, true)
+    rmSync(root, { recursive: true, force: true })
+    const none = fresh() // negative: never a factory — not «dead», no card about a dead bot
+    assert.equal((await ask.check(none, { fresh: true, fetch: async () => dead401() })).dead, null)
+    rmSync(none, { recursive: true, force: true })
   } finally { globalThis.fetch = saved }
 })
 

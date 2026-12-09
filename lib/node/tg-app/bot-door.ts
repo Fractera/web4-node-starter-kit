@@ -14,7 +14,7 @@ import { writePassportField } from "@/lib/web4-items/passport-file"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import botSetup from "@/lib/node/tg-app/bot-setup.cjs"
 import { metaForLang } from "@/config/app-config"
-import botFactory from "@/lib/node/bot-factory.cjs"
+import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import { botFactoryLink } from "@/lib/node/tg-app/factory-door"
 
 type Lang = "en" | "ru"
@@ -46,8 +46,9 @@ export async function botAction(root: string, id: string, what: unknown, token: 
   if (what === "state") {
     const s = channelState(id) as { suggestion?: { name?: string; username?: string }; botUsername?: string | null; allowed?: number }
     // 894-1: with the node's bot factory the window offers the bot in one press; the hand road folds below it
-    const factory = (botFactory.state(root) as { ready: boolean }).ready
-    return { ok: true, name: s.suggestion?.name ?? "", username: s.suggestion?.username ?? "", botUsername: s.botUsername ?? null, allowed: s.allowed ?? 0, guide: guideOf(root, id, lang), factory }
+    // 942: the factory as Telegram knows it (a short-kept answer) — a dead one is named, its card waits for the architect
+    const f = (await factoryAsk.check(root)) as { ready: boolean; dead: { username: string; why: string } | null }
+    return { ok: true, name: s.suggestion?.name ?? "", username: s.suggestion?.username ?? "", botUsername: s.botUsername ?? null, allowed: s.allowed ?? 0, guide: guideOf(root, id, lang), factory: f.ready, factoryDead: f.ready ? null : f.dead?.username ?? null }
   }
   // 940 (Roma 113–114): a fresh username for the bot not made yet — the node's record, the same one the element's page shows
   if (what === "newUsername") {

@@ -17,6 +17,7 @@ import autostartLib from "@/lib/node/autostart.cjs"
 import { botAction, guideFile } from "@/lib/node/tg-app/bot-door"
 import { drainFactory, factoryAction } from "@/lib/node/tg-app/factory-door"
 import botFactory from "@/lib/node/bot-factory.cjs"
+import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
 import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
@@ -96,6 +97,8 @@ export async function POST(req: NextRequest) {
     void buildNotice.heal(ROOT).catch(() => null)
     // 894-1: a bot made by the factory while someone waits is connected first — read only when a link waits (no Telegram call else)
     await drainFactory(ROOT).catch((e: unknown) => console.log(`[node/bot-factory] read failed — ${String((e as Error)?.message ?? e).slice(0, 160)}`))
+    // 942 (Roma 166, 168): the factory as Telegram knows it (a short-kept answer) — a dead one leaves the books and its card names it
+    await factoryAsk.check(ROOT).catch(() => null)
     // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait in the Pult (once; nothing when it is there)
     await startCards.ensureStartCards(ROOT).catch(() => null)
     // 893-10: a bot card whose bot is ready (a token and an admitted chat) closes by itself — the window sees it vanish

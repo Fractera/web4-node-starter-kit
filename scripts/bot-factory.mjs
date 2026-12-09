@@ -1,5 +1,5 @@
 // THE NODE'S BOT FACTORY FROM THE TERMINAL (node step 894-1). `npm run bot-factory -- state | card | pending`:
-//   state   — is there a factory (its @username), never the token;
+//   state   — is there a factory (its @username) — asked of Telegram (942): a dead one is named and retired; never the token;
 //   card [--if-bot] — put the card «Фабрика ботов узла» (its window is BotFather's steps for that one bot; the node switches its management on and
 //             closes the card itself) and send its message with «📲 Открыть» to the architect's chat; nothing when the factory is there;
 //   pending — the links that wait for a made bot (element, who asked, age), no token;
@@ -18,9 +18,13 @@ const factoryAsk = req(join(ROOT, 'lib', 'node', 'bot-factory-ask.cjs'))
 
 const [what = 'state'] = process.argv.slice(2)
 if (what === 'state') {
-  const s = factory.state(ROOT)
-  console.log(s.ready ? `===BOT_FACTORY=== ready @${s.username}` : '===BOT_FACTORY=== none — `npm run bot-factory -- card` puts its card')
+  // 942: Telegram's answer, not the file's — a dead factory leaves the books and its card waits for the architect
+  const s = await factoryAsk.check(ROOT, { fresh: true })
+  if (s.ready) console.log(`===BOT_FACTORY=== ready @${s.username}${s.unverified ? ' (Telegram did not answer — unverified)' : ' (Telegram answered)'}`)
+  else if (s.dead) console.log(`===BOT_FACTORY=== DEAD @${s.dead.username} — ${s.dead.why} since ${s.dead.at}${s.dead.waiters.length ? ` · waiting: ${s.dead.waiters.map((w) => w.name).join(', ')}` : ''} — its card waits (npm run bot-factory -- card)`)
+  else console.log('===BOT_FACTORY=== none — `npm run bot-factory -- card` puts its card')
 } else if (what === 'card') {
+  await factoryAsk.check(ROOT, { fresh: true }).catch(() => null)
   // 894-6: `--if-bot` (the core's start) — only once the node's own bot is connected
   const r = process.argv.includes('--if-bot') ? await factoryAsk.ensureFactoryCard(ROOT) : await factoryAsk.askFactory(ROOT)
   if (!r.ok && r.reason === 'no-node-bot') { console.log('===BOT_FACTORY=== the node has no bot yet — its card waits for it'); process.exit(0) }

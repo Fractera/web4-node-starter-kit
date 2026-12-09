@@ -20,7 +20,7 @@ import { closeAsk } from "@/lib/node/person-secret-save"
 import { metaForLang } from "@/config/app-config"
 
 type Lang = "en" | "ru"
-type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number }
+type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number; [k: string]: unknown }
 type TgUser = { id: number; first_name?: string; username?: string; language_code?: string }
 type Made = { element: string; by: "architect" | "admin"; account: string | null; token: string; bot: TgUser; creator: TgUser }
 
@@ -32,6 +32,7 @@ const WORDS = {
     hasBot: "Фабрика сделала бота @{bot}, но у «{el}» бот уже есть — новый не подключён.",
     failed: "Бот @{bot} для «{el}» сделан, но подключить его не вышло: {reason}.",
     factoryName: "{node} · фабрика ботов",
+    revived: "Фабрика @{bot} готова. Бота ждали: {list} — кнопка «Получить Telegram-бота» в их приглашении снова работает.",
   },
   en: {
     mine: "Bot @{bot} is ready — you own it.",
@@ -40,6 +41,7 @@ const WORDS = {
     hasBot: "The factory made the bot @{bot}, but «{el}» already has a bot — the new one is not connected.",
     failed: "The bot @{bot} for «{el}» is made, but connecting it failed: {reason}.",
     factoryName: "{node} · bot factory",
+    revived: "The factory @{bot} is ready. Waiting for a bot: {list} — «Get a Telegram bot» in their invitation works again.",
   },
 } as const
 
@@ -138,10 +140,21 @@ export function waitForMadeBot(root: string): void {
   g.__web4FactoryWait = { timer, until }
 }
 
-/** The link of the bot card's «Создать бота» — the architect presses it, the architect owns the bot. */
-export function botFactoryLink(root: string, id: string, lang: Lang): Out {
+/** 942: a new factory after a dead one — the architect hears who waited for a bot meanwhile (they press again in their invitation). */
+export async function factoryRevived(root: string, username: string, waited: { name: string; account: string | null }[] | undefined): Promise<void> {
+  if (!waited?.length) return
+  const lang = noticeLang(root)
+  const list = waited.map((x) => `«${x.name}»${x.account ? ` (${x.account})` : ""}`).join(", ")
+  await tell(root, null, fill(WORDS[lang].revived, { bot: username, list }))
+}
+
+/** The link of the bot card's «Создать бота» — the architect presses it, the architect owns the bot. 942: the factory is asked first —
+ *  a dead one never hands out a link Telegram cannot open; the window says so and its card waits for the architect. */
+export async function botFactoryLink(root: string, id: string, lang: Lang): Promise<Out> {
   if (!customElement(root, id) || !isService(id)) return { ok: false, reason: "not-custom", status: 400 }
   if (asksTg.bot(root, id)) return { ok: false, reason: "has-a-bot", status: 409 }
+  const alive = (await factoryAsk.check(root, { fresh: true })) as { ready: boolean; dead: { username: string; why: string } | null }
+  if (!alive.ready) return alive.dead ? { ok: false, reason: "factory-dead", status: 409, dead: alive.dead.username, why: alive.dead.why } : { ok: false, reason: "no-factory", status: 409 }
   const l = factory.link(root, id, { name: elementName(id, lang), by: "architect" }) as { ok: boolean; url?: string; username?: string; reason?: string }
   if (!l.ok) return { ok: false, reason: l.reason ?? "no-factory", status: 409 }
   waitForMadeBot(root)
@@ -166,8 +179,9 @@ export async function factoryAction(root: string, what: unknown, token: unknown,
     return { ok: true, ready: s.ready, username: s.username, suggest: { name: fill(WORDS[lang].factoryName, { node: node || base }).slice(0, 64), username: `${base.slice(0, 20)}_factory_bot` } }
   }
   if (what === "token") {
-    const saved = (await factory.save(root, typeof token === "string" ? token : "")) as { ok: boolean; username?: string; reason?: string }
+    const saved = (await factory.save(root, typeof token === "string" ? token : "")) as { ok: boolean; username?: string; reason?: string; waited?: { name: string; account: string | null }[] }
     if (!saved.ok) return { ok: false, reason: saved.reason ?? "token-rejected", status: 400 }
+    await factoryRevived(root, saved.username ?? "", saved.waited)
     for (const a of (asks.open(root) as { id: string; check?: string }[]).filter((x) => x.check === "factory")) await closeAsk(a.id, { via: "telegram" }).catch(() => null)
     console.log(`[node/bot-factory] the factory is @${saved.username} — Bot Management Mode on`)
     return { ok: true, username: saved.username }

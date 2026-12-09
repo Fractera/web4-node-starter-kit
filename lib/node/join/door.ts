@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import invites from "@/lib/node/invites.cjs"
 import factory from "@/lib/node/bot-factory.cjs"
+import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import asks from "@/lib/node/person-asks.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
 import elementAdmin from "@/lib/web4-items/element-admin-role.cjs"
@@ -86,9 +87,17 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
 
   if (b.state === "taken" && !mine) return { ok: true, state: "taken", name: elementName(id, lang) }
   if (mine) {
+    // 942 (Roma 166, 168): the factory as Telegram knows it — a dead one never hands out a link («Вы не состоите в чате…»); the page says
+    // so in words, the person is named on the architect's card as one who waits
+    const factoryNow = async (fresh: boolean) => {
+      const a = (await factoryAsk.check(ROOT, { fresh, waiter: { element: id, name: elementName(id, lang), account: email } })) as { ready: boolean; dead: unknown }
+      return { factory: a.ready, factoryDown: !a.ready && !!a.dead }
+    }
     if (what === "bot") {
       const have = botOf(id)
       if (have) return { ok: true, bot: have }
+      const f = await factoryNow(true)
+      if (f.factoryDown) return { ok: false, reason: "factory-dead", status: 409 }
       const l = factory.link(ROOT, id, { name: elementName(id, lang), by: "admin", account: email }) as { ok: boolean; url?: string; reason?: string }
       if (!l.ok) return { ok: false, reason: l.reason ?? "no-factory", status: 409 }
       waitForMadeBot(ROOT)
@@ -98,7 +107,8 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
       await drainFactory(ROOT).catch(() => null)
       return { ok: true, bot: botOf(id) }
     }
-    return { ok: true, state: "admin", ...info(id, lang), email, own, bot: botOf(id), factory: (factory.state(ROOT) as { ready: boolean }).ready }
+    const have = botOf(id)
+    return { ok: true, state: "admin", ...info(id, lang), email, own, bot: have, ...(have ? { factory: true } : await factoryNow(false)) }
   }
   // the code is open
   if (what === "take") {
@@ -126,7 +136,11 @@ export async function joinAction(req: NextRequest, body: { do?: unknown; code?: 
     const nl = noticeLang(ROOT)
     await sendNotice(ROOT, { kind: "admin", from: "build", who: elementName(id, nl), text: WORDS[nl].took.replace("{email}", who) }).catch(() => null)
     console.log(`[node/invites] ${id} (${role}): taken by its invitation — ${g.created ? "a new account" : "an existing account"} got the role${own ? " (among the app's own people)" : ""}`)
-    return { ok: true, state: "admin", ...info(id, lang), email: who, own, ...(own ? { ticket: invites.issueTicket(ROOT, id) } : {}), bot: botOf(id), factory: (factory.state(ROOT) as { ready: boolean }).ready }
+    return { ok: true, state: "admin", ...info(id, lang), email: who, own, ...(own ? { ticket: invites.issueTicket(ROOT, id) } : {}), bot: botOf(id), ...(await (async () => {
+      // 942: the factory as Telegram knows it, at the moment the person becomes the admin
+      const a = (await factoryAsk.check(ROOT, { waiter: { element: id, name: elementName(id, lang), account: who } })) as { ready: boolean; dead: unknown }
+      return { factory: a.ready, factoryDown: !a.ready && !!a.dead }
+    })()) }
   }
   if (own) return { ok: true, state: "welcome", own: true, ...info(id, lang) }
   if (architect) return { ok: true, state: "architect", name: elementName(id, lang), signIn: links }
