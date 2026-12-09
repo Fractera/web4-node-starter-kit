@@ -66,3 +66,11 @@ Cost: one step; the live proof needs the person's own sign-in (a card), the rest
   the chats already live in `tg_threads`; an item written to a file is personal data in git and never reaches a server without a push.
   Cost: a table `tg_items`, a one-time move of every element's `items.json` (a template patch + `template offer`), the door `tg/api/items`
   and `projects item` on the table.
+
+- 2026-12-09 — **a second node on the same computer under another user** (Roma's question, Telegram 83: a second macOS user «чтобы
+  попробовать новые чистые обстановку»). What works: the core moves to a free port (`lib/server-port.cjs` pickPort); the old-node search
+  (`scripts/old-node.mjs`) finds every node of THIS user's pm2. Missing: another user's node is invisible (its own `~/.pm2`), yet ports are
+  machine-wide — the native elements are pinned to their registry ports (auth 24681, data 24682, …) that the first node holds, so the
+  second node's elements most likely fail to start; the installer neither sees nor says it (a family Mac with two accounts). Cost: a
+  port probe of the registry's element ports in `install.sh`/`install.ps1` before the base (one line to the window: «на этом компьютере
+  уже работает узел другого пользователя»), or element ports chosen free at install; a test with a stand-in listener on 24681.
