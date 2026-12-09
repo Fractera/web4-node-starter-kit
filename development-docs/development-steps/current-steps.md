@@ -18,7 +18,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 read-only fields with icon buttons «копировать» / «🔄» inside; a fresh activation link per token; «Отменить» on every card, web + Pult,
 lib/node/card-cancel.cjs). Both checked on GitHub (Fractera main = fork main).
 
-**NOW — step 941 (next action):** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
+**21:46 ROMA STOPPED THE FALLBACK (Telegram 150, verbatim):** «ДАК к черту сейчас запасной вариант я сейчас хочу решить основной вариант
+понять в чем проблема перестань меня заваливать сообщениями в котором я должен принять какое-то решение я обсуждаю». His 149: «Мне не
+понятен вообще этот путь расскажи мне по шагам он вообще может работать? … почему эта ссылка у юли открывает мой чат?». I answered (152):
+the four steps of the factory path; the chat behind the popup is just Julia's last open chat (with Roma), the old app read
+«newbot» as a channel and the next word as a post id; the test — open the invitation on a phone with a fresh Telegram (his own). Card
+eef484a6 withdrawn. NEXT: DISCUSS ONLY, build nothing, put no card — wait for his test or his question. The fallback below is ON HOLD.
+
+**(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
 report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
 `t.me/newbot/<factory>/<username>` and Telegram said «you can't access this message. You aren't a member of the chat». The link matches the
 primary source (core.telegram.org/bots/features#managed-bots; api-changelog: Bot API 9.6, April 3 2026 added t.me/newbot links) — an app
