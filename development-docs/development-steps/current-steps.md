@@ -10,47 +10,35 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-08 ~18:55 Canary — written at 55 % of the window, by me for myself)
+## Letter to my next session (2026-12-09 ~13:00 Canary — written at 55 % of the window, by me for myself)
 
-**Where I stand — step 934, the install engine, built by the channel post's cycle.** Roma 4817: «Не будет какой-либо второй версии сейчас
-делай в соответствии с тем циклом которой я показал если что-то уже сделал не так переделывай». The cycle (his post, 4815, recorded in
-`new-steps/934/934-main.md`): the fork link alone into Claude for the computer → the install window in the browser → BotFather → the
-token → open the bot → «Старт» → «Начать установку» → the install agent leads `npm run launch` in the bot → the main agent writes first,
-«Пульт». Screens APPROVED (card 8b54b3e6, 18:39: «Новые экраны установщика поддерживаю»). Last commit 73da3bdd (E6); the fork's `workbench` =
-73da3bdd (main is NOT moved: no release yet; his running rehearsal clone is a1f3ebf8).
+**The bot moved:** the architect now reads me in @Fractera_build_mc47x_bot, chat_id **9296863226** (`npm run person` says so; the old
+chat 90413601 is gone). Use what `npm run person` prints.
 
-**Pieces (all committed, tests green):** `scripts/old-node.mjs` (find/remove an old node; test:old-node 6/6) · `install.sh`/`install.ps1`
-(+ `--rehearsal`) and `launch.mjs --base` (clean-home proof 175 s; ps1 unproven) · `scripts/install-window.mjs` + `scripts/install-window/`
-(page.html in the look of root's «hello, agentic world»: #020834, rings, genie, iPhone with the Pult, blue #60A5FA; the bot card with
-t.me/BotFather?text=%2Fnewbot, name HelloAgenticWorldBot, username hello_agentic_world_<6>_bot + «Скопировать»; the confirm talk
-«Начать установку» in the bot; removing a node = two presses; test:install-window 8/8) · `scripts/install-agent.mjs` (pty claude
---channels, lock install-agent.json, handover; test:install-agent 5/5) · the kit's idleTick respects that lock + 937 queue fix
-(test:wake-button 12/12, 13 copies) · wake reason `installed` + `lib/node/install-handover.cjs` (live only after a core build of a node) ·
-README «How to install» = the post, fractera-launch.md, CLAUDE.md head (sealed 84ecc53ca2e9: install.sh; «репетиция» → --rehearsal).
+**934 — the install engine (the channel post's cycle), built, NOT released.** All of it is in the fork's branch `workbench`
+(`aifa-agi/web4-node-starter-kit`, HEAD 51da02fa); Fractera main and the fork's main are still 1.3.32. Pieces: old-node.mjs,
+install.sh/install.ps1, install-window (+ nine languages E6: words.js, talk.json, commands.json), install-agent + handover, README/
+fractera-launch.md/CLAUDE.md head. Rehearsal (`sh install.sh --rehearsal`, word «репетиция») proven on this Mac via the Claude Code CLI
+(~/fractera-test). ⚠️ install.ps1 has NO rehearsal switch and has never run on Windows.
+**938 — the GitHub key from Telegram, live on this node:** core 1e6ff064 + 39389d36 (kind `github`, the Fractera-writer guard, three
+windows, the Mini App row «Свой ключ элемента»); templates custom v0.3.285 / native v0.1.103 released by Roma's press and pinned; dqtfc
+(«Рома 2») took v0.3.285 and is deployed; its live screen sent (4888). His phone try of the form — not reported yet.
+**Prebuild:** green after two old 934-E4 reds fixed (ae944c93, 09b148fe).
 
-**What just happened (18:48–18:52):** Roma ran Desktop with the workbench link; its agent cloned into `~/fractera`, read CLAUDE.md (then
-without the rehearsal word) and ran the REAL install.sh → the window offered to remove THIS Mac's live node. I warned him (4841: do not
-press «Удалить», close the tab). The auto-mode classifier refused my `kill 75813` of that window (pid 75813, ~/fractera) — it may still
-run with the OLD one-press page; never work around that refusal. Fixed in a1f3ebf8 (the word in CLAUDE.md + the second press).
+**Now (12:51, 09.12):** fractera.ai's main agent asked (via Roma, file for-mac-windows-test-question) what to test on Windows. My answer
+(file sent to Roma, msgs 4–5): the real pass from `https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench`, no rehearsal on
+Windows; «Старт» is the bot's, not the channel's (his pinned post says «канал»). fractera.ai's agent will lead the Windows test with Roma
+and send measurements back as a file.
 
-**Next action, exactly (21:10, after the core build 26e98a5f):** 938 is live on this node — templates custom v0.3.285 / native v0.1.103
-released and pinned (c28c5e11, 26e98a5f), dqtfc took v0.3.285 and is deployed, its live GitHub screen sent to Roma (4888). Waiting for his
-try from the phone (the row → the form; a bad key refused). Then: the Windows real pass of 934 (a card with the workbench link WITHOUT
-«репетиция» when he sits at it), the full prebuild, ONE Fractera release with 934 + 938 (Fractera main first, then the fork's main;
-pattern logs/873-release.sh) — after it fractera.ai's root gets the form, enters its own GitHub key and its agent makes the install
-button (task already with fractera.ai's main agent).
+**Next action:** wait for the Windows measurements; fix what install.ps1 stumbles on (in the core, workbench), re-prebuild; then ONE
+Fractera release with 934 + 938 (Fractera main first, then the fork's main; pattern logs/873-release.sh; the classifier refuses my own
+pushes to Fractera → a run card «Выполнить» like logs/938-*.sh). After the release: fractera.ai updates, its root takes its own GitHub key
+in the new form, its agent makes the install button (ru → t.me/hello_agentic_world, others → _<lang>, any other → _en; Roma 4858).
+Open card: none. The old install windows on this Mac (pids 75813 ~/fractera — the one-press removal!, 90260 rehearsal) may still run.
 
-**E6 — nine languages (Roma 4853, 19:30; plan in 934-engine-plan.md):** the window (`scripts/install-window/words.js`, browser's
-list), the bot's first talk (`talk.json`, Telegram language) and the bot menu (`commands.json` what.<lang>) in ru en de es fr it pt tr zh,
-else English; test:install-window 11/11, check:agent-kits green (934-E2's four unmarked sends marked 639 — the prebuild would have failed),
-eyes de/tr/zh/fr screenshots looked at; `npm run eyes -- --locale <tag>` is new. The node's panel and its own service lines stay en/ru —
-a separate step after the release, his word first.
-
-**Clues to keep:** Roma 4806 — one short question at a time, no stream of replies (memory no-message-storm); a question = a card, the
-last message. Measured: the CLI in a clean home is NOT signed in (Desktop sharing unmeasured). Telegram usernames: letters, digits, _
-only. The test bed: `/private/tmp/claude-501/s/062015533784/scratchpad/e1/` (clone + clean home with Node, CLI, Bun, plugin). Never run
-the install window in this core's folder (it refuses: launch.json started) and never press «Удалить» against `/Users/romanbolshiyanov/
-web4-node-starter-kit`. Step 937 summary: completed-steps/937-sleeping-bot-queue.md (rides the next core build).
+**Clues:** one card at a time, a question is a card and the last message; no message storm; mocks at 390 px before a release
+(scratchpad pattern m938/build.py from 929's live markup); never read element code (git -C WEB4-ITEMS/... was refused as oversight);
+template releases and Fractera pushes only by Roma's run-card press.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
