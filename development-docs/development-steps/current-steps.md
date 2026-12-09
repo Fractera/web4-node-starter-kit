@@ -35,6 +35,10 @@ Unproven on Windows: the real npm base, the Claude sign-in, the install agent's 
 **Open:** fractera.ai's live proof of 939 (market/stripe «Обновить» tiles after its update); the backlog entry «a second node under
 another macOS user» (ports machine-wide). Battery: 50 old cards here close with one «Понятно».
 
+**19:35 Roma 133** rejected the rows («избыточно кнопок … слева название, справа иконка скопировать и иконка Reload … имя нет смысла
+давать редактировать») → redrawn (InputGroup, icon buttons + Tooltip), committed; release card f85c34e2 withdrawn; build card for
+logs/940-core-build-2.sh waits; after the build: screenshot the tab at 390 px for Roma FIRST, then the 1.3.34 run card.
+
 **Clues:** a core build or rebuild ONLY after Roma's explicit yes — the classifier refuses my own `serve.mjs rebuild`; give him a run
 card `bash logs/<step>-core-build.sh` (spawn-free inside). A card is the last message; while Roma talks a design over — no «беру?»
 card (his 31: «я не сказал тебе делать я с тобой разговариваю»). One checklist message edited in place, not a stream.
