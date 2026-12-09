@@ -5,14 +5,14 @@
     "en": [
       "A new node installs from one link: an install window opens in the browser and your own Telegram bot leads the rest. On Windows it runs in the system’s own PowerShell.",
       "The Pult shows «Система»: memory, disk and, on a laptop, the battery. Telegram warns at 20, 10 and 5 % with one card that replaces the last.",
-      "«Понятно» pressed while the computer is offline hides the card at once; repeating notices no longer pile up.",
+      "Notices that repeat no longer pile up; an element behind its version gets an «Update» card in the Pult, and a report to Fractera is sent from the phone.",
       "An element’s GitHub key is given from Telegram in a secure form of its own, checked by GitHub before it is kept.",
       "Messages to a sleeping bot reach its agent with their time when it wakes; Telegram’s «Назад» works on every Mini App screen."
     ],
     "ru": [
       "Новый узел ставится по одной ссылке: в браузере открывается окно установки, дальше ведёт ваш бот в Telegram. На Windows работает в штатном PowerShell.",
       "В Пульте есть «Система»: память, диск, а на ноутбуке и батарея. При 20, 10 и 5 % приходит одно уведомление, новое заменяет прежнее.",
-      "«Понятно» без сети сразу скрывает карточку, а повторяющиеся уведомления больше не копятся.",
+      "Повторяющиеся уведомления не копятся. Отставший элемент получает в Пульте карточку «Обновить», а отчёт в Fractera отправляется с телефона.",
       "Ключ GitHub для элемента передаётся из Telegram через свою защищённую форму, GitHub проверяет его до сохранения.",
       "Сообщения спящему боту доходят до агента со своим временем; кнопка «Назад» работает на всех экранах Mini App."
     ]
