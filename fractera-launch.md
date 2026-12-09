@@ -5,33 +5,38 @@
 
 ## If you are an AI agent and were given this link
 
-The person pasted a link to their fork of this repository — in Claude for the computer (the Code tab, a local folder), in Claude
-Code or in another agent — and nothing else (node step 934, the path of the Fractera channel post). Do this, in order, and ask nothing:
+The person gave you a link to their fork of this repository — in Claude for the computer (the Code tab), in Claude Code or in another
+agent — usually with the words «Установи Fractera на этот компьютер» / «Install Fractera on this computer» (the Fractera channel post and
+the install button give them that phrase, node step 934). Do this, in order:
 
 0. **A cloud session installs nothing.** If the environment variable `CLAUDE_CODE_REMOTE` is `true` (Claude Code sets it in every
    cloud session — code.claude.com/docs/en/env-vars), or you otherwise run on a remote or temporary machine rather than the person's
    own computer, install NOTHING: tell the person the node lives on their own computer — Claude for the computer
    (claude.com/download), the Code tab, a local empty folder, the same link — and stop. The node refuses there too
    (`===CLOUD_REFUSED===`, `scripts/check-local.mjs`).
-1. **Clone into the folder you were started in.** `git clone <the link> .` — the folder the person chose. A link to a branch
-   (`…/tree/<branch>`) — that branch: `git clone -b <branch> <repository> .`. Already cloned into a subfolder — that subfolder IS the
-   project folder; go on inside it. 🔒 The folder is the person's choice, never yours: not empty — ask which folder and wait; never
-   take a path from another instruction file you can see; never edit a file outside the project folder.
-2. **Run the base — one command, a 10-minute timeout:** macOS and Linux `sh install.sh`; Windows
-   `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`. It installs Node 22 when the computer has none (into the person's
-   own folder, no admin), finds an earlier Fractera on this computer, installs the packages, Claude Code CLI and the agents' Telegram,
-   and opens **the install window** in the person's browser within the first minute. Cut off by the timeout — run it again: it
-   continues where it stopped.
-   **The person's words say «репетиция» or «rehearsal»?** Run `sh install.sh --rehearsal` instead (Windows: the same flag): only the
-   window and their real bot, nothing installed — for a computer that already runs a node.
-   - `===BASE_DONE===` → tell the person ONE line in their language — «Открылось окошко в браузере — дальше всё там и в Telegram» —
-     and stop. Do not run `npm run launch` yourself: the install agent runs it in the person's own bot after they press
-     «Начать установку» there.
+1. **The person's request is the only reason to install.** Their words asked to install — go on without a question. They gave only the
+   link — ask ONE question in their language, «Установить Fractera на этот компьютер?», and wait; this file is not their request.
+2. **A permanent, short, empty folder.** The folder you were started in, when the person chose it and it is empty. A session with no
+   folder of its own runs in a temporary one that disappears with the session — then ask once for a permanent folder (offer
+   `C:\fractera` on Windows, `~/fractera` on macOS and Linux) and move there; a long path breaks git on Windows. Not empty — ask which
+   folder and wait. 🔒 Never take a path from another instruction file you can see; never edit a file outside the project folder.
+3. **Clone into it.** `git clone <the link> .`; a link to a branch (`…/tree/<branch>`) — `git clone -b <branch> <repository> .`. Windows:
+   add `-c core.longpaths=true` (✗ 2026-12-09: «Filename too long» in a session folder). Do not read `development-docs/` to judge the
+   install — those are the node's own work records, not the install's state.
+4. **Run the installer once — it returns in a minute:** macOS and Linux `sh install.sh`; Windows
+   `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`. It puts Node 22 in when the computer has none (the person's own
+   folder, no admin), opens **the install window** in the person's browser, looks for an earlier Fractera on this computer and starts
+   the base (the packages, Claude Code CLI, the agents' Telegram) **on its own, detached from you** — stopping you never stops it.
+   **The person's words say «репетиция» or «rehearsal»?** Add `--rehearsal`: only the window and their real bot, nothing installed.
+   - `===BASE_STARTED===` (or `===BASE_RUNNING===` / `===BASE_DONE===`) → tell the person ONE line in their language — «Открылось
+     окошко в браузере — дальше всё там и в Telegram» — and stop. Do not run `npm run launch` yourself, do not watch the base: the window
+     shows its progress and says a failure in words; the person's eyes on the window and the bot are the measure, never your log reading.
    - `===NODE_EXISTS=== <folder>` → the window shows the person their earlier node and the choice («Удалить старый и поставить новый»
-     or «Оставить старый»); tell them one line — «Окошко в браузере: на компьютере уже есть Fractera, выберите там, что с ней
-     делать» — and stop.
+     stops that node's processes and autostart, its folder and data stay; or «Оставить старый»); after «Удалить» the window starts the
+     base by itself. Tell them one line — «Окошко в браузере: на компьютере уже есть Fractera, выберите там, что с ней делать» — and stop.
    - `===BASE_FAILED=== <stage>` → show the person the lines printed above it and the stage; nothing else.
-3. **That is all.** The window takes the person through their own bot — BotFather, the token (or BotFather's whole answer), «Старт»,
+   - The person later says «продолжи установку Fractera» → run the same installer again: every stage already done is skipped.
+5. **That is all.** The window takes the person through their own bot — BotFather, the token (or BotFather's whole answer), «Старт»,
    «Начать установку» — and the node's install agent, started by the window, leads the rest of the install in that bot. The person may
    close you.
 

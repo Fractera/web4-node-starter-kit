@@ -5,11 +5,12 @@ on your PC or VPS, including AI agents with a context window of 1,000,000,000+ t
 through Telegram, right from your phone.
 
 > **AI agent given this link?** Read **[fractera-launch.md](fractera-launch.md)**. In short: in a cloud session
-> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing; otherwise clone the link into the
-> folder you were started in (a `…/tree/<branch>` link — that branch) and run **`sh install.sh`** (Windows:
-> `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`) with a 10-minute timeout. Ask nothing. It opens the install window
-> in the person's browser; tell them that in one line and stop — the window and their own Telegram bot lead the rest. The person's
-> words say «репетиция» / «rehearsal» — `sh install.sh --rehearsal`: the same window and bot, nothing installed.
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
+> request is the reason to install (their words «Установи Fractera на этот компьютер», or ONE question of yours when they gave only the
+> link); clone into a permanent, short, empty folder (Windows: `git clone -c core.longpaths=true …`; a `…/tree/<branch>` link — that
+> branch) and run **`sh install.sh`** (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`). It returns in a minute
+> with `===BASE_STARTED===`: the install window is open in the person's browser and the base runs on its own; tell them that in one line
+> and stop — the window and their own Telegram bot lead the rest. The person's words say «репетиция» / «rehearsal» — add `--rehearsal`.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Reverse_engineering-E11D48?style=for-the-badge" alt="Reverse engineering">

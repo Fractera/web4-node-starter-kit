@@ -13,12 +13,13 @@
 import { createServer } from 'node:http'
 import { randomBytes } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
-import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { findOldNodes, removeOldNode } from './old-node.mjs'
+import { findOldNodes } from './old-node.mjs'
+import { detach as startBase, readState as baseRun, LOG as BASE_LOG, LOGS as BASE_LOGS } from './install-base.mjs'
 import { tokenFrom } from '../lib/hosting/server-telegram.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -49,37 +50,60 @@ export function openBrowser(url) {
 function claudeBin() {
   const own = join(homedir(), '.local', 'bin', IS_WIN ? 'claude.exe' : 'claude')
   if (existsSync(own)) return own
-  const found = (spawnSync(IS_WIN ? 'where' : '/usr/bin/which', ['claude'], { encoding: 'utf8', windowsHide: true }).stdout ?? '').split(/\r?\n/)[0].trim()
-  return found || null
+  const lines = (spawnSync(IS_WIN ? 'where' : '/usr/bin/which', ['claude'], { encoding: 'utf8', windowsHide: true }).stdout ?? '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+  // Windows: npm's global install gives `claude.cmd` beside a shell script `claude` that Windows cannot run — the .exe, else the .cmd
+  return (IS_WIN ? lines.find((l) => /\.exe$/i.test(l)) ?? lines.find((l) => /\.cmd$/i.test(l)) : lines[0]) ?? null
 }
+// 934-W2: Node 22 refuses to start a .cmd without a shell (EINVAL) — such a CLI is started through cmd, its arguments are fixed words
+const claudeOpts = (bin) => (IS_WIN && !/\.exe$/i.test(bin) ? { shell: true } : {})
+// one answer per 15 s: `claude auth status` costs a process start (seconds on Windows) and the page asks every two seconds
+let signed = { at: 0, v: null }
 function claudeSignedIn() {
   if (REHEARSAL) return true
+  if (Date.now() - signed.at < 15_000) return signed.v
   const bin = claudeBin()
   if (!bin) return null // the CLI is still being installed (the base)
-  const r = spawnSync(bin, ['auth', 'status'], { encoding: 'utf8', timeout: 20_000, windowsHide: true })
-  try { return JSON.parse(r.stdout).loggedIn === true } catch { return null }
+  const r = spawnSync(bin, ['auth', 'status'], { encoding: 'utf8', timeout: 20_000, windowsHide: true, ...claudeOpts(bin) })
+  let v = null
+  try { v = JSON.parse(r.stdout).loggedIn === true } catch { /* not yet */ }
+  signed = { at: Date.now(), v }
+  return v
 }
 // 934-E2 (Roma, card 9ee67c95: «непонятно то ли 30 секунд то ли 3 минуты … он сразу его закроет»): the base's stages, live, from
 // install.sh's own log — node, the search for an earlier Fractera, Claude Code, the packages, the agents' Telegram — and the time since
 // it began. Order as they really pass: preinstall puts the CLI in before the packages land.
 const STEPS = ['node', 'check', 'claude', 'packages', 'telegram']
-function baseState() {
+export function baseState() {
   if (REHEARSAL) return rehearsalBase()
-  const stamp = readJson(join(ROOT, 'logs', 'launch.json')) ?? {}
+  const stamp = readJson(join(BASE_LOGS, 'launch.json')) ?? {}
   const done = Boolean(stamp.base) && existsSync(join(ROOT, 'node_modules'))
-  let log = ''
-  try { log = readFileSync(join(ROOT, 'logs', 'install-base.log'), 'utf8') } catch { /* not begun */ }
-  const begun = [...log.matchAll(/^### (\S+) install\.sh begins/gm)].pop()?.[1] ?? null
-  const tail = begun ? log.slice(log.lastIndexOf(`### ${begun}`)) : ''
+  const log = readLog()
+  // 934-W2: the base's own file says when it began and how it ended (scripts/install-base.mjs); the log's «begins» line of a shell is
+  // the fallback for a base started the old way (✗ 2026-12-09: the window knew only «install.sh begins», install.ps1 writes its own name)
+  const run = baseRun()
+  const begun = run?.at ?? [...log.matchAll(/^### (\S+) install\.(?:sh|ps1) begins/gm)].pop()?.[1] ?? null
+  const from = run?.at ? log.lastIndexOf(`### ${run.at}`) : begun ? log.lastIndexOf(`### ${begun}`) : -1
+  const tail = from >= 0 ? log.slice(from) : ''
   const skipped = /пакеты уже стоят/.test(tail)
   const marks = {
     node: true,
-    check: done || /===LAUNCH_STEP=== 2\/6/.test(tail),
+    // the base starts only after the search for an earlier node — its own file is the proof the search passed
+    check: done || Boolean(run) || /===LAUNCH_STEP=== 2\/6/.test(tail),
     claude: done || skipped || /===CLAUDE_CLI_(INSTALLED|PRESENT|FAILED)===/.test(tail),
     packages: done || skipped || /added \d+ packages|up to date/.test(tail),
     telegram: done || /===TELEGRAM_READY===/.test(tail),
   }
-  return stepsOf(marks, done, begun ? Date.parse(begun) : null)
+  const out = stepsOf(marks, done, begun ? Date.parse(begun) : null)
+  if (!done && run?.state === 'failed') out.failed = run.stage || 'base'
+  return out
+}
+// 934-W2 (✗ 2026-12-09, defect H): the log is read whatever wrote it — a BOM dropped, and the NUL bytes of a UTF-16LE stretch (PowerShell
+// 5.1's `*>>` after ANSI lines) removed, so every ASCII mark is seen again; the base itself now writes UTF-8 only
+export function readLog(file = BASE_LOG) {
+  let buf
+  try { buf = readFileSync(file) } catch { return '' }
+  if (buf.includes(0)) buf = Buffer.from(buf.filter((b) => b !== 0))
+  return buf.toString('utf8').replace(/^\uFEFF/, '').replace(/\uFFFD?\uFEFF/g, '')
 }
 function stepsOf(marks, done, since) {
   const steps = {}
@@ -107,6 +131,31 @@ async function qrOf(link) {
     q.data.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x} ${y}h1v1h-1z` }))
     return { size: q.size, d }
   } catch { return null } // `uqr` arrives with the base: the page shows the link first, the QR a minute later
+}
+
+function removeThenBase(s) {
+  const folder = s.old.folder
+  const logLine = (t) => { try { appendFileSync(BASE_LOG, t, 'utf8') } catch { /* the window still answers */ } }
+  const once = () => new Promise((done) => {
+    const c = spawn(process.execPath, [join(ROOT, 'scripts', 'old-node.mjs'), '--remove', folder, '--yes'], { cwd: ROOT, env: process.env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
+    let out = ''
+    const take = (b) => { out += b.toString('utf8'); logLine(b.toString('utf8')) }
+    c.stdout.on('data', take); c.stderr.on('data', take)
+    c.on('error', (e) => done({ code: 1, out: e.message }))
+    c.on('close', (code) => done({ code: code ?? 1, out }))
+  })
+  logLine(`### ${new Date().toISOString()} old node removal: ${folder}\n`)
+  ;(async () => {
+    let r = await once()
+    if (r.code !== 0 && /pm2/.test(r.out) && /не нашлось/.test(r.out)) {
+      await new Promise((done) => spawn(process.execPath, [join(ROOT, 'scripts', 'ensure-pm2.mjs')], { cwd: ROOT, stdio: 'ignore', windowsHide: true }).on('close', done).on('error', done))
+      r = await once()
+    }
+    s.removing = false
+    if (r.code !== 0) { s.removeFailed = (/===OLD_NODE_FAILED=== (.+)/.exec(r.out)?.[1] ?? 'not-removed').slice(0, 300); return }
+    s.oldChoice = 'removed'
+    logLine(`base after the removal: ${startBase()}\n`)
+  })()
 }
 
 // ── the bot ───────────────────────────────────────────────────────────────────
@@ -250,19 +299,20 @@ export async function serve({ port = 0, open = true } = {}) {
       const mark = readJson(join(TG, 'activation.json'))?.nonce
       const link = bot?.username ? `https://t.me/${bot.username}${mark ? `?start=${mark}` : ''}` : null
       const base = baseState()
-      return send(res, 200, { rehearsal: REHEARSAL, searching: base.steps.check !== 'done', base, old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, keptFolder: s.oldChoice === 'keep' ? s.old?.folder ?? null : null, claude: claudeSignedIn(), login: s.login, suggested: bot ? null : suggestedBot(), bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, confirmed: s.confirmed ?? null, agent: s.agent ?? null })
+      // 934-W2 (✗ 2026-12-09, defect H): the window searched for an earlier node itself when it started (`s.old`), so the bot never waits
+      // for the base's own search — only a rehearsal plays the search by the clock
+      return send(res, 200, { rehearsal: REHEARSAL, searching: REHEARSAL && base.steps.check !== 'done', removing: Boolean(s.removing), removeFailed: s.removeFailed ?? null, base, old: s.oldChoice ? null : s.old, oldChoice: s.oldChoice, keptFolder: s.oldChoice === 'keep' ? s.old?.folder ?? null : null, claude: claudeSignedIn(), login: s.login, suggested: bot ? null : suggestedBot(), bot: bot ? { username: bot.username, name: bot.name } : null, admitted: admitted(), link, qr: link && mark ? await qrOf(link) : null, confirmed: s.confirmed ?? null, agent: s.agent ?? null })
     }
     if (req.method === 'POST' && door === 'old') {
       const { act } = await body(req)
       if (!s.old || !['remove', 'keep'].includes(act)) return send(res, 400, { error: 'bad-act' })
       if (act === 'keep') { s.oldChoice = 'keep'; return send(res, 200, { ok: true, kept: s.old.folder }) }
-      let r = removeOldNode(s.old.folder)
-      if (r.reason === 'no-pm2') { spawnSync(process.execPath, [join(ROOT, 'scripts', 'ensure-pm2.mjs')], { stdio: 'ignore', windowsHide: true }); r = removeOldNode(s.old.folder) }
-      if (!r.ok) return send(res, 500, { error: 'not-removed', left: r.left })
-      s.oldChoice = 'removed'
-      // the base goes on by itself — the same command, detached from this window
-      spawn(IS_WIN ? 'powershell' : 'sh', IS_WIN ? ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(ROOT, 'install.ps1')] : [join(ROOT, 'install.sh')], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref()
-      return send(res, 200, { ok: true, removed: r.removed.length })
+      if (s.removing) return send(res, 200, { ok: true, removing: true })
+      // 934-W2 (✗ 2026-12-09, defects D, E: the computer «froze» and the base never went on): the removal runs in its own process, so this
+      // window keeps answering («Снимаю старый узел…»); its result and every line go to the base's log; then the base starts by itself
+      s.removing = true; s.removeFailed = null
+      removeThenBase(s)
+      return send(res, 200, { ok: true, removing: true })
     }
     if (req.method === 'POST' && door === 'token') {
       const r = await keepToken((await body(req)).text)
@@ -274,10 +324,10 @@ export async function serve({ port = 0, open = true } = {}) {
       if (!bin) return send(res, 409, { error: 'cli-not-yet' })
       if (s.login?.running) return send(res, 200, { ok: true, running: true, url: s.login.url })
       s.login = { running: true, url: null }
-      const child = spawn(bin, ['auth', 'login', '--claudeai'], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
+      const child = spawn(bin, ['auth', 'login', '--claudeai'], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, ...claudeOpts(bin) })
       const grab = (c) => { const m = /https:\/\/\S+/.exec(String(c)); if (m && !s.login.url) s.login.url = m[0] }
       child.stdout.on('data', grab); child.stderr.on('data', grab)
-      child.on('close', (code) => { s.login = { running: false, url: null, code } })
+      child.on('close', (code) => { s.login = { running: false, url: null, code }; signed.at = 0 })
       return send(res, 200, { ok: true, running: true })
     }
     return send(res, 404, { error: 'not-found' })
@@ -310,8 +360,10 @@ if (isMain) {
     process.exit(2)
   }
   const was = readJson(STATE)
-  const alive = (() => { try { return was?.pid && process.kill(was.pid, 0) } catch (e) { return e.code === 'EPERM' } })()
-  if (alive && was.url) { openBrowser(was.url); console.log(`===WINDOW=== ${was.url}`); process.exit(0) }
+  const pidLives = (() => { try { return was?.pid && process.kill(was.pid, 0) } catch (e) { return e.code === 'EPERM' } })()
+  // 934-W2 (✗ 2026-12-09, defect G): Windows reuses pids — a live pid proves nothing; the window lives only when its own page answers
+  const answers = pidLives && was?.url ? await fetch(`${was.url}state`, { signal: AbortSignal.timeout(2000) }).then((r) => r.ok).catch(() => false) : false
+  if (answers) { openBrowser(was.url); console.log(`===WINDOW=== ${was.url}`); process.exit(0) }
   const { url } = await serve({ open: !process.argv.includes('--no-open') && !process.env.FRACTERA_WINDOW_NO_OPEN })
   console.log(`===WINDOW=== ${url}`)
 }

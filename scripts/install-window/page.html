@@ -131,11 +131,16 @@ function steps(base, s) {
 
 function card(s) {
   if (s.oldChoice === 'keep') return ['kept', `<h2>${W.keptTitle}</h2><p>${esc(W.keptText(s.keptFolder ?? ''))}</p>`]
+  // 934-W2 (✗ 2026-12-09, defects D, E): the removal runs in its own process — the window says so and keeps answering; a failure in words
+  if (s.removing) return ['removing', `<h2>${W.removingTitle}</h2><p class="muted">${W.removingText}</p>`]
+  if (s.removeFailed && s.old) return ['remove-failed', `<h2>${W.removeFailedTitle}</h2><p>${W.removeFailedText}</p><p class="muted">${esc(s.removeFailed)}</p>`]
   if (s.old && sure) return ['old-sure', `<h2>${W.sureTitle}</h2><p class="loss">${esc(W.sureText(s.old.folder))}</p><div class="row"><button class="btn danger" data-act="remove-yes">${W.sure}</button><button class="btn ghost" data-act="back">${W.back}</button></div>`]
   if (s.old) {
     const meta = [s.old.folder, s.old.running ? W.running : W.stopped, s.old.elements != null ? `${W.elements}: ${s.old.elements}` : ''].filter(Boolean).join(' · ')
     return ['old', `<h2>${W.oldTitle}</h2><p class="muted">${esc(meta)}</p><p class="loss">${W.loss}</p><div class="row"><button class="btn primary" data-act="remove">${W.remove}</button><button class="btn ghost" data-act="keep">${W.keep}</button></div><details><summary>${W.more}</summary>${W.oldMore}</details>`]
   }
+  // a base that stopped is said in words, never left as a spinning step (✗ 2026-12-09: half an hour of «поиск»)
+  if (s.base?.failed) return [`base-failed-${s.base.failed}`, `<h2>${W.baseFailedTitle}</h2><p>${W.baseFailedText} <code>${esc(s.base.failed)}</code></p>`]
   if (s.searching && !s.bot) return ['search', `<h2>${W.searchTitle}</h2><p class="muted">${W.searchText}</p>`]
   if (!s.bot) return ['bot', `<h2>${W.botTitle}</h2><ol class="list"><li><span>${W.s1}<span class="copyrow"><a class="btn primary copy" href="https://t.me/BotFather?text=%2Fnewbot" target="_blank" rel="noopener">${W.s1btn}</a></span></span></li><li><span>${W.s2}<span class="copyrow"><code>${esc(s.suggested?.name)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.name)}">${W.copy}</button></span></span></li><li><span>${W.s3}<span class="copyrow"><code>${esc(s.suggested?.username)}</code><button class="btn ghost copy" data-copy="${esc(s.suggested?.username)}">${W.copy}</button></span></span></li><li><span>${W.s4}</span></li></ol><textarea id="token" placeholder="${W.field}" aria-label="${W.field}" spellcheck="false" autocomplete="off"></textarea><div class="row"><button class="btn primary" data-act="token">${W.connect}</button></div><p class="err" id="err" role="alert"></p><details><summary>${W.more}</summary>${W.botMore}</details>`]
   if (!s.admitted) {

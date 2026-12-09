@@ -578,6 +578,13 @@ try {
     assert.equal(out.told, 0, 'no bot on this node — nobody told, the words still go to the panel'); assert.match(out.text, /^🟢|^🟠/)
     assert.equal(existsSync(held), false, 'the held message is the update\'s — taken by its last word')
   })
+  // 934-W6: the installer end to end on the system's own shell — on the Windows runner that is Windows PowerShell 5.1, the shell of the
+  // first real Windows run that failed (2026-12-09); it rides here because the workflow file is not ours to edit (no `workflow` scope)
+  await t('934-W6: install.sh / install.ps1 end to end — the base detached, its log UTF-8, the window without an endless search', () => {
+    const r = spawnSync(process.execPath, [join(REPO, 'scripts', 'install-e2e.test.mjs')], { encoding: 'utf8', env: process.env, timeout: 600_000 })
+    assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`)
+    assert.match(r.stdout, /===INSTALL_E2E_OK===|install-e2e: skipped/)
+  })
   await t('no temporary copy of this test run is left behind', () => assert.equal(ours(), 0))
 } finally {
   for (const s of stubs) killAll(s)

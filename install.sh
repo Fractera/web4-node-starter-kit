@@ -4,7 +4,10 @@
 # computer has none (no admin), an old node on this computer found first (`scripts/old-node.mjs`), then `node scripts/launch.mjs --base`
 # — the packages, Claude Code CLI, Bun and the Telegram plugin by their own scripts, under the same marks as `npm run launch`, so the full
 # launch later skips them. Every stage skips what is done: a cut-off run is simply run again.
-# Markers for the agent: ===BASE_DONE=== · ===NODE_EXISTS=== <folder> (exit 3) · ===BASE_FAILED=== <stage> (exit 1) · ===CLOUD_REFUSED===.
+# 934-W1 (the Windows pass, 2026-12-09, defect J): the base runs DETACHED (`scripts/install-base.mjs --detach`) — stopping the agent never
+# stops it; the agent hears only that it started, the person follows it in the install window, which says a failure in words.
+# Markers for the agent: ===BASE_STARTED=== (or ===BASE_RUNNING=== / ===BASE_DONE===) · ===NODE_EXISTS=== <folder> (exit 3) ·
+# ===BASE_FAILED=== <stage> (exit 1) · ===CLOUD_REFUSED===.
 # Windows: install.ps1, the same stages.
 set -u
 # 934-E2 (Roma, Telegram 4812): `--rehearsal` — the same window and the same bot, nothing installed: the stages pass by the clock.
@@ -78,12 +81,7 @@ if [ -n "$old" ]; then
   exit 3
 fi
 
-# 3. The packages (check-local, npm install with Claude Code CLI, Bun, the Telegram plugin) — `launch.mjs --base`, its marks shared.
-echo '3/3 пакеты, Claude Code CLI и Telegram агентов (2–5 минут)'
-node scripts/launch.mjs --base >> "$LOG" 2>&1
-rc=$?
-if [ "$rc" -ne 0 ]; then
-  stage=$(grep '===LAUNCH_FAILED===' "$LOG" | tail -n 1 | sed 's/^.*=== //')
-  fail "${stage:-base}"
-fi
-echo '===BASE_DONE==='
+# 3. The packages (check-local, npm install with Claude Code CLI, Bun, the Telegram plugin) — `launch.mjs --base`, its marks shared, run
+# by scripts/install-base.mjs on its own: it writes this log in UTF-8 and its state in logs/install-base.json for the window.
+echo '3/3 пакеты, Claude Code CLI и Telegram агентов (2–5 минут) — идут сами, ход виден в окне установки'
+node scripts/install-base.mjs --detach || fail base-start

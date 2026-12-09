@@ -76,8 +76,12 @@ export function channelUp(since) {
 function claudeCommand() {
   const own = process.env.FRACTERA_CLAUDE_BIN // a test's stand-in
   if (own) return own.endsWith('.mjs') ? [process.execPath, [own]] : [own, []]
-  const bin = [join(homedir(), '.local', 'bin', process.platform === 'win32' ? 'claude.exe' : 'claude')].find(existsSync)
-    ?? ((spawnSync(process.platform === 'win32' ? 'where' : '/usr/bin/which', ['claude'], { encoding: 'utf8' }).stdout ?? '').split(/\r?\n/)[0].trim() || null)
+  const win = process.platform === 'win32'
+  const lines = (spawnSync(win ? 'where' : '/usr/bin/which', ['claude'], { encoding: 'utf8', windowsHide: true }).stdout ?? '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+  const bin = [join(homedir(), '.local', 'bin', win ? 'claude.exe' : 'claude')].find(existsSync)
+    ?? (win ? lines.find((l) => /\.exe$/i.test(l)) ?? lines.find((l) => /\.cmd$/i.test(l)) : lines[0]) ?? null
+  // 934-W2: npm's global install on Windows gives claude.cmd — a terminal starts it through cmd.exe, never by itself
+  if (bin && win && /\.cmd$/i.test(bin)) return [process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', bin]]
   return bin ? [bin, []] : null
 }
 
