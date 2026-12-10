@@ -1727,9 +1727,10 @@ async function claudeLogin(service, { do: what, code } = {}) {
         // the account by itself, and a sleeping one takes it at its next start. 944-7: ALWAYS, not only after a stop — an account changed
         // while its limit was not used up left every live agent on the old one, silently
         // ✗ 2026-12-10 15:51, 15:53, 15:59 (Roma 337): the browser gave the SAME account three times, the form said «Готово» and the limit stayed —
-        // nothing changed: the stop stays, nobody restarts, the form says it
-        if (st.stateOf(process.cwd(), svc).state === 'limit' && moves().sameAccount(process.cwd(), svc, email)) {
-          console.log(`[claude] ${svc}: the sign-in gave the same account — its limit stays`)
+        // nothing changed: the stop stays, nobody restarts, the form says it — with a limit or without one; only an account Claude refused
+        // (inactive, none) is really renewed by its own sign-in
+        if (['ok', 'limit'].includes(st.stateOf(process.cwd(), svc).state) && moves().sameAccount(process.cwd(), svc, email)) {
+          console.log(`[claude] ${svc}: the sign-in gave the same account — nothing changed`)
           return 'same'
         }
         st.clear(process.cwd(), login)

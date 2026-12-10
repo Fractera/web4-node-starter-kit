@@ -153,7 +153,7 @@ await test('a proven sign-in restarts the live sessions whether the account stoo
   const body = src.slice(at, src.indexOf('void reviveLogin(login)', at) + 24)
   assert.match(body, /\n\s*void reviveLogin\(login\)/)
   assert.doesNotMatch(body, /if \(st\.clear/)
-  assert.match(body, /=== 'limit' && moves\(\)\.sameAccount[\s\S]*return 'same'[\s\S]*st\.clear/, 'the same account keeps its stop and restarts nobody')
+  assert.match(body, /\['ok', 'limit'\]\.includes\([\s\S]*moves\(\)\.sameAccount[\s\S]*return 'same'[\s\S]*st\.clear/, 'the same account keeps its stop and restarts nobody')
 })
 
 // ✗ 2026-12-10 15:18: a conversation copied in the terminal got its own id, the record kept the old one — the build brought 12:00 back
