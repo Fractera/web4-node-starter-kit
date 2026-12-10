@@ -71,7 +71,8 @@ mount.cjs and entry.cjs together; 2) the limit's menu held the terminal after th
 then continue automatically», the paid options are never buttons (NOT seen live: what that option does after the reset); 3) a card stayed while
 the agent worked (the quiet look never came) or after a restart; 4) the same account again: no «Готово», the stop stays, nobody restarts, a new
 link and «Аккаунт не сменился».
-He set the model opus · max at 16:10 — the session restarts after the turn. NEXT: his press on the build card (logs/944-7-core-build.sh) → builtAt →
+He set the model opus · max at 16:10 — the session restarts after the turn. Committed 4eef9f9d; told him the checklist and the test (354). NEXT: his press on the build card bbbfea43 (logs/944-7-core-build.sh; after the
+build `ask-person -- done bbbfea43`) → builtAt →
 card of step 4: he switches a711…→his other account once; success = the form names the OTHER e-mail, the log «restarted on the new sign-in», I answer.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
