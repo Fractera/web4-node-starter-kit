@@ -28,9 +28,9 @@ RELEASE.json 1.3.36 a17ae23b, core prebuild RC=0 (logs/944-prebuild.log). The ru
 
 Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
 
-**945 (NEW, intake new-steps/945-cards-in-a-queue-one-task-at-a-time-draft.md — read it first):** Roma 239 (11:34, verbatim in the
+**945 (NEW, intake new-steps/945/945-intake.md, plan 945/945-main.md — read it first):** Roma 239 (11:34, verbatim in the
 intake): it is the PRINCIPLE OF LINKED CARDS, not the factory — several steps → a checklist (✅/🔴, «шаг 3 из 4») inside the one card of the
-current step, by importance, the next card after a checked close. Mock sent (Telegram 242–244, logs/945-mocks/), WAITING for «да»/«поправь».
+current step, by importance, the next card after a checked close. Mock sent (Telegram 242–244, logs/945-mocks/); Roma 245 (11:42): «Превосходно» — building now, plan 945/945-main.md.
 The law «One answer, one task» is ALREADY in CLAUDE.md §6 (sealed) and element-instruction.src.md §7 (both templates take it with 945's
 release: `npm run instruction:element -- templates`, commit in both workshops, dry releases) — extend it with the checklist after his yes.
 After his yes: the plan new-steps/945/ (person-asks: `list` = a checklist of linked cards, the front only, `after`, release on a checked
