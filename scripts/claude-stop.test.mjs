@@ -81,5 +81,16 @@ test('a plan word Claude has not got is never shown', () => {
   rmSync(root, { recursive: true, force: true })
 })
 
+test('944-5: after a sign-in ends a stop, only the agents on that login with a live session come back', () => {
+  const root = node()
+  own(root, 'shop', 'claude_pro')
+  const live = new Set(['build', 'data', 'shop'])
+  const cur = (id) => (live.has(id) ? { id } : null)
+  assert.deepEqual(stop.liveOn(root, 'node', cur), ['build', 'data'], 'shop runs on its own account — not the node\'s')
+  assert.deepEqual(stop.liveOn(root, 'own-shop', cur), ['shop'])
+  assert.deepEqual(stop.liveOn(root, 'node', () => null), [], 'nobody live — nobody restarted (negative)')
+  rmSync(root, { recursive: true, force: true })
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('===CLAUDE_STOP_OK===')
