@@ -49,8 +49,12 @@ account → Julia presses again. Then close 942 (summary completed-steps/942-mai
 **2026-12-10 DAY PLAN (Roma 202–223):** 944 (a stopped subscription: plan new-steps/944/, mocks logs/944-mocks) → 943 (install makes
 the factory first, draft) → the Windows repeat. Roma still to update fractera.ai to 1.3.35 (the server proof of 942).
 **944 in work:** 944-1 committed 52c3d983 (lib/agent-kit/claude-stop.cjs stopOf), 944-2 committed 857f00b2 (stop-line lineFor, per chat,
-buttons, resetWords; 20 tests). NEXT: 944-3 the Pult one screen (page.cjs, claude-signin.cjs, state.ts stop) + a native's Mini App
-(element-page.cjs) → 944-5 measure «together» → 944-4 custom template → 944-6 mocks/build/release.
+buttons, resetWords; 20 tests). 944-3 committed 8bc6761b (csStop one screen: Pult + native Mini App; real-code screenshots logs/944-mocks/real-*.png sent),
+944-5 committed b92ccc61 (a sign-in ending a stop restarts live sessions on that login, bridge master + 13 copies). NEXT: 944-4 the custom
+template's Mini App (load interface-design/use-primitives/use-shadcn first; workshop data/workshop/fractera-custom-item-starter:
+tg/_libs/admin-only.ts viewer, tg/api/agent/route.ts passes viewer, a new tg-claude-stop.client.tsx full-screen layer from
+tg-home-agent.client.tsx, words in tg-agent.i18n.ts) → 944-6 (RELEASE 1.3.36 + custom v0.3.287, one run card: template release + core
+build like logs/942-release-templates-and-core-build.sh).
 
 **(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
 report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
