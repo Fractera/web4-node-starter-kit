@@ -6,6 +6,7 @@ import { requireRoles } from "@/lib/auth/require-roles"
 import { isTemporaryPublicAddress } from "@/lib/auth/temporary-address"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import asks from "@/lib/node/person-asks.cjs"
+import personLists from "@/lib/node/person-lists.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import { closeAsk, knownElement as known, saveSecret, type Ask, type Saved } from "@/lib/node/person-secret-save"
 import mainChannel from "@/lib/node/main-channel.cjs"
@@ -19,6 +20,7 @@ import { fileAction } from "@/lib/node/person-ask-files"
 import vault from "@/lib/node/caller-vault.cjs"
 import { elementPassport } from "@/lib/a2a/element-passport"
 import cardCancel from "@/lib/node/card-cancel.cjs"
+import terminalQuestion from "@/lib/node/terminal-question.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 
 // ДЕЙСТВИЕ ЧЕЛОВЕКА (узел, шаг 761-16). GET — открытые запросы (главного агента — `npm run ask-person` ядра; агента элемента — его
@@ -39,11 +41,21 @@ export async function GET(req: NextRequest) {
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
   const lang = lang2(req)
+  // 942-2: every bot of the node, as Telegram knows it (short-kept answers) — a dead one is retired and said once; 945-5: the factory is
+  // asked FIRST and the cards of one sweep become one chain before any is sent (the factory, then the bots that wait for it)
+  await sweepBots(ROOT).catch(() => null)
   // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait here too (once; nothing when it is there)
   await startCards.ensureStartCards(ROOT).catch(() => null)
   // 902-6: the panel asks — the network is there; a stuck «идёт сборка» button or result is set again (at most once a minute)
   void buildNotice.heal(ROOT).catch(() => null)
-  const list = (asks.cards(ROOT) as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string; files?: { name: string; type: string; size: number }[] })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply, files }) => ({
+  // 945-3: a card that shows now and waited to be sent goes (a safety net for a close made elsewhere)
+  await asksTg.release(ROOT).catch(() => null)
+  // 945-4 (Roma 140: «давай работать по очереди»; 239): one card per asker — the queue's shown ones, each with its checklist and the count
+  // of its asker's cards behind it
+  const q = asks.queue(ROOT) as { shown: (Ask & { checklist?: string })[]; waiting: (Ask & { checklist?: string })[] }
+  const lastOf = new Map(q.shown.map((a) => [a.by ?? "build", a.id]))
+  const behind = (a: Ask & { checklist?: string }) => (lastOf.get(a.by ?? "build") === a.id ? q.waiting.filter((x) => (x.by ?? "build") === (a.by ?? "build") && (!a.checklist || x.checklist !== a.checklist)).length : 0)
+  const list = (q.shown as (Ask & { action?: string; report?: string; claimedAt?: string | null; again?: string | null; check?: string; answer?: boolean; reply?: string; files?: { name: string; type: string; size: number }[]; checklist?: string; options?: unknown })[]).map(({ id, text, href, why, hint, copy, by, secret, signin, action, report, at, claimedAt, again, check, answer, reply, files, checklist, options }) => ({
     // 893-7: a claimed card shows «Проверяю…», the asker's «again» its words
     claimedAt: claimedAt ?? null, again: again ?? null,
     // 901-2: a card that takes the person's text answer, and what they wrote last (shown again in the field)
@@ -63,20 +75,23 @@ export async function GET(req: NextRequest) {
     signin: signin === "architect" ? "architect" : null,
     // 781-5: a request whose button does the act (the autostart)
     action: action === "autostart" ? "autostart" : null,
+    // 944-7: the buttons of a terminal question — their labels
+    options: Array.isArray(options) ? (options as { label: string }[]).map((o) => o.label) : null,
+    // 945: the checklist of linked steps (✅/🔴, «шаг N из M») and «после этой — ещё N»
+    checklist: personLists.view(ROOT, { id, checklist }) as { title: string; step: number; of: number; steps: { text: string; done: boolean }[] } | null,
+    more: behind({ id, by, checklist } as Ask & { checklist?: string }),
   }))
   // 781-4: the main agent's channel rides the same poll — the panel's red band shows it only in trouble (deaf, healing, failed).
   const h = mainChannel.health(ROOT, "build")
   // 899-2: whether the node already has its bot factory — the home's third action says «it is there» instead of «connect the bot first»
   // 942: as Telegram knows it (a short-kept answer: a poll costs a file read) — a dead factory leaves the books and its card names it
   const factoryReady = ((await factoryAsk.check(ROOT).catch(() => botFactory.state(ROOT))) as { ready: boolean }).ready
-  // 942-2: every bot of the node, as Telegram knows it (short-kept answers) — a dead one is retired and said once
-  await sweepBots(ROOT).catch(() => null)
   return NextResponse.json({ ok: true, asks: list, channel: mainChannel.trouble(h) ? h : null, factoryReady }, noStore)
 }
 
 /** An element agent's own requests: put, drop or list — with the node key and its id (761-16d). */
 async function fromElement(req: NextRequest, caller: Caller) {
-  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; again?: unknown; why_again?: unknown; list?: unknown; answer?: unknown }
+  let body: { from?: unknown; text?: unknown; href?: unknown; why?: unknown; hint?: unknown; copy?: unknown; copyText?: unknown; secret?: unknown; drop?: unknown; done?: unknown; again?: unknown; why_again?: unknown; list?: unknown; answer?: unknown; checklist?: unknown; checklistId?: unknown; step?: unknown; checklistDone?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const from = typeof body.from === "string" ? body.from.trim() : ""
   if (from === "build" || !known(from)) return NextResponse.json({ ok: false, reason: "from must be an element of this node" }, { status: 400, ...noStore })
@@ -86,7 +101,28 @@ async function fromElement(req: NextRequest, caller: Caller) {
     const r = refusal(caller)
     return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, ...noStore })
   }
-  if (body.list === true) return NextResponse.json({ ok: true, asks: (asks.cards(ROOT) as Ask[]).filter((a) => a.by === from) }, noStore)
+  if (body.list === true) {
+    // 945: the agent's own record — every open card with whether the person sees it now, and its open checklists
+    const q = asks.queue(ROOT, { by: from }) as { shown: Ask[]; waiting: Ask[] }
+    const shown = new Set(q.shown.map((a) => a.id))
+    return NextResponse.json({ ok: true, asks: [...q.shown, ...q.waiting].map((a) => ({ ...a, queued: !shown.has(a.id) })), checklists: personLists.openOf(ROOT, from) }, noStore)
+  }
+  // 945-6 (Roma 239: «вместо этого он должен предоставить чеклист»): an element's checklist of linked steps — its cards name it
+  if (body.checklist && typeof body.checklist === "object") {
+    const c = body.checklist as { title?: unknown; steps?: unknown }
+    const steps = Array.isArray(c.steps) ? c.steps.filter((x): x is string => typeof x === "string") : []
+    if (steps.length < 2) return NextResponse.json({ ok: false, reason: "a checklist has two or more steps — one step is one card" }, { status: 400, ...noStore })
+    try {
+      const l = personLists.create(ROOT, { by: from, title: c.title, steps }) as { id: string; title: string; steps: { text: string }[] }
+      return NextResponse.json({ ok: true, checklist: l.id, title: l.title, steps: l.steps.map((x) => x.text) }, noStore)
+    } catch (e) { return NextResponse.json({ ok: false, reason: e instanceof Error ? e.message : String(e) }, { status: 400, ...noStore }) }
+  }
+  if (body.checklistDone && typeof body.checklistDone === "object") {
+    const d = body.checklistDone as { id?: unknown; step?: unknown }
+    const l = personLists.get(ROOT, String(d.id ?? "")) as { by: string } | null
+    const ok = !!l && l.by === from && personLists.stepDone(ROOT, String(d.id), { n: Number(d.step) })
+    return NextResponse.json({ ok, ...(ok ? {} : { reason: "no open step of your checklist with this number" }) }, { status: ok ? 200 : 404, ...noStore })
+  }
   // 761-16b: the person answered «Готово · <id>» in Telegram and the element's running agent got it — it closes its own request, no wake
   if (typeof body.done === "string") {
     // 881-3: a payer's window (`market`) closes only through the core's check of the payment (`closeAsk`), never by its asker's word
@@ -117,11 +153,15 @@ async function fromElement(req: NextRequest, caller: Caller) {
     }
     // 901-5 (Roma 3152: «не только для узла но и для кастомного элемента и нативного»): an element's card may take the person's answer —
     // text, voice, files; the files lie in ITS data (data/services/<id>/person-files), which its agent reads
-    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret, answer: body.answer === true && !secret }) as Ask & { answer?: boolean }
+    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret, answer: body.answer === true && !secret, checklist: str(body.checklistId), step: typeof body.step === "number" || typeof body.step === "string" ? body.step : null }) as Ask & { answer?: boolean }
     const t = await asksTg.announce(ROOT, a, elementName(from, "ru"))
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
-    console.log(`[node/person-asks] ${from} put ${a.id}; telegram: ${t.detail}`)
-    return NextResponse.json({ ok: true, id: a.id, telegram: t.sent > 0, answer: a.answer === true }, noStore)
+    // 945-2: one card at a time — the agent hears whether the person sees it now or which card stands before it
+    const q = asks.queue(ROOT, { by: from }) as { shown: Ask[] }
+    const queued = !q.shown.some((x) => x.id === a.id)
+    const front = queued ? q.shown.find((x) => asks.rankOf(x) >= 2) ?? q.shown[0] ?? null : null
+    console.log(`[node/person-asks] ${from} put ${a.id}${queued ? ` (queued behind ${front?.id ?? "?"})` : ""}; telegram: ${t.detail}`)
+    return NextResponse.json({ ok: true, id: a.id, telegram: t.sent > 0, answer: a.answer === true, queued, ...(front ? { front: { id: front.id, text: front.text } } : {}) }, noStore)
   } catch (e) {
     return NextResponse.json({ ok: false, reason: e instanceof Error ? e.message : String(e) }, { status: 400, ...noStore })
   }
@@ -137,7 +177,7 @@ export async function POST(req: NextRequest) {
   if (isTemporaryPublicAddress(req)) return NextResponse.json({ ok: false, reason: "temporary address" }, { status: 403, ...noStore })
   const denied = await requireRoles(req, ["architect", "admin"])
   if (denied) return denied
-  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown; attach?: unknown; unattach?: unknown; cancel?: unknown }
+  let body: { id?: unknown; secret?: unknown; admin?: unknown; skip?: unknown; defer?: unknown; reply?: unknown; attach?: unknown; unattach?: unknown; cancel?: unknown; option?: unknown }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, ...noStore }) }
   const id = typeof body.id === "string" && /^[a-f0-9]{8}$/.test(body.id) ? body.id : null
   if (!id) return NextResponse.json({ ok: false, reason: "id required" }, { status: 400, ...noStore })
@@ -147,6 +187,12 @@ export async function POST(req: NextRequest) {
     const r = (await cardCancel.cancel(ROOT, id, { head: (k: string, w: string) => nodeLine.head(k, w), wake })) as { ok: boolean; reason?: string; who?: string; told?: string }
     console.log(`[node/person-asks] ${id} cancelled (window) → ${r.ok ? `${r.who}: ${r.told}` : r.reason}`)
     return r.ok ? NextResponse.json({ ok: true }, noStore) : NextResponse.json({ ok: false, reason: r.reason }, { status: r.reason === "gone" ? 410 : 409, ...noStore })
+  }
+  // 944-7 (Roma 296): the answer to a question of Claude Code standing in an agent's terminal — the same as the Pult's
+  if (body.option !== undefined) {
+    const r = (await terminalQuestion.answer(ROOT, id, Number(body.option))) as { ok: boolean; reason?: string }
+    console.log(`[node/person-asks] terminal question ${id} (window) → ${r.ok ? "pressed" : r.reason}`)
+    return NextResponse.json(r, { status: r.ok ? 200 : 409, ...noStore })
   }
   // 901-5: a file attached to an answer card in the panel, or taken back — the card stays open
   if (body.attach !== undefined || body.unattach !== undefined) {

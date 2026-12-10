@@ -20,6 +20,7 @@ import botFactory from "@/lib/node/bot-factory.cjs"
 import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import { sweepBots } from "@/lib/node/bot-sweep"
 import startCards from "@/lib/node/start-cards.cjs"
+import terminalQuestion from "@/lib/node/terminal-question.cjs"
 import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
@@ -98,10 +99,11 @@ export async function POST(req: NextRequest) {
     void buildNotice.heal(ROOT).catch(() => null)
     // 894-1: a bot made by the factory while someone waits is connected first — read only when a link waits (no Telegram call else)
     await drainFactory(ROOT).catch((e: unknown) => console.log(`[node/bot-factory] read failed — ${String((e as Error)?.message ?? e).slice(0, 160)}`))
+    // 942-2: every bot of the node as Telegram knows it — a dead one is retired, its card (a custom element) or a notice tells the architect
+    // once; 945-5: the sweep asks about the factory FIRST and makes its cards one chain before any is sent (the factory, then the bots)
+    await sweepBots(ROOT).catch(() => null)
     // 942 (Roma 166, 168): the factory as Telegram knows it (a short-kept answer) — a dead one leaves the books and its card names it
     await factoryAsk.check(ROOT).catch(() => null)
-    // 942-2: every bot of the node the same way — a dead one is retired, its card (a custom element) or a notice tells the architect once
-    await sweepBots(ROOT).catch(() => null)
     // 894-6, 899-3: the four actions to start (the factory once the node's bot is connected) — their cards wait in the Pult (once; nothing when it is there)
     await startCards.ensureStartCards(ROOT).catch(() => null)
     // 893-10: a bot card whose bot is ready (a token and an admitted chat) closes by itself — the window sees it vanish
@@ -159,6 +161,12 @@ export async function POST(req: NextRequest) {
   if (action === "attach" || action === "unattach") {
     const out = fileAction(id, action === "attach" ? { attach: (body as { file?: unknown } | null)?.file } : { unattach: (body as { name?: unknown } | null)?.name })
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  // 944-7 (Roma 296): the answer to a question of Claude Code standing in an agent's terminal — pressed there, checked on its screen
+  if (action === "answer-option") {
+    const r = (await terminalQuestion.answer(ROOT, id, Number((body as { option?: unknown } | null)?.option))) as { ok: boolean; reason?: string }
+    console.log(`[node/tg-app] terminal question ${id} → ${r.ok ? "pressed" : r.reason}`)
+    return NextResponse.json(r, { status: r.ok ? 200 : 409, headers: HEADERS })
   }
   if (action === "done" || action === "secret") {
     const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id) ?? null

@@ -144,6 +144,18 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
     }
   }, [url, ui, asks])
 
+  // 944-7 (Roma 296): the answer to a question of Claude Code — pressed in the agent's terminal; only a pressed answer closes the card
+  const option = useCallback(async (a: Ask, n: number) => {
+    setBusy(true)
+    try {
+      const r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id, option: n }) })
+      const d = (await r.json().catch(() => null)) as { ok?: boolean; reason?: string } | null
+      if (!d?.ok) { toast.error(`${ui.failedOption} (${d?.reason ?? r.status})`); return }
+      toast.success(ui.optionDone)
+      refresh()
+    } catch { toast.error(ui.failedOption) } finally { setBusy(false) }
+  }, [url, ui, refresh])
+
   // 768: a secret saved by its own field — the door already closed the request; the card only lets it go
   const saved = useCallback((a: Ask) => {
     if (held.current === a.id) held.current = null
@@ -181,7 +193,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
           onPointerEnter={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
           <PersonAskCard key={ask.id} ask={ask} index={Math.min(index, asks.length - 1)} total={asks.length} ui={ui} lang={lang} dialogUi={dialogUi} busy={busy} url={url} onSaved={saved} onHold={hold}
             onStep={(d) => { setTouched(true); setIndex((i) => (i + d + asks.length) % asks.length) }}
-            onCollapse={() => setOpen(false)} onDone={(a, reply) => { void done(a, reply) }} onCancel={(a) => { void cancel(a) }} />
+            onCollapse={() => setOpen(false)} onDone={(a, reply) => { void done(a, reply) }} onCancel={(a) => { void cancel(a) }} onOption={(a, n) => { void option(a, n) }} />
         </PopoverContent>
       </Popover>
     </div>

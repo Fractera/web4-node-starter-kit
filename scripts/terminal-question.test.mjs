@@ -1,0 +1,139 @@
+// Node step 944-7 — a question of Claude Code in an agent's terminal: read from the screen, answered by looking (Roma, Telegram 296). The
+// screens are the real ones of Claude Code 2.1.341, recorded 2026-12-10 at 120 and 60 columns on a throwaway conversation (e-mails
+// replaced); the fake terminal moves the cursor like the real dialog and, like it, loses the first arrow. No network, no model.
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const req = createRequire(import.meta.url)
+const dialog = req(join(ROOT, 'lib', 'agent-kit', 'dialog.cjs'))
+const move = req(join(ROOT, 'lib', 'agent-kit', 'account-move.cjs'))
+const tq = req(join(ROOT, 'lib', 'node', 'terminal-question.cjs'))
+const asks = req(join(ROOT, 'lib', 'node', 'person-asks.cjs'))
+const { Terminal } = req('@xterm/headless')
+const screen = req(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'screen.cjs'))
+
+let passed = 0
+const test = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.stack?.split('\n').slice(0, 4).join('\n    ') ?? e}`) } }
+
+const WIDE = [
+  '────────────────────────────────────────', '',
+  '  This session belongs to another account', '',
+  '  Started as    first@gmail.com', '  Logged in as  second@gmail.com', '',
+  '  ❯ Exit Claude Code', '    Change login', '    Copy to second@gmail.com and continue',
+  "    Continue, and don't ask again for first@gmail.com → second@gmail.com", '',
+  '  enter to confirm · esc to exit',
+]
+const NARROW = [
+  '  This session belongs to another account', '  Started as    first@gmail.com', '  Logged in as  second@gmail.com',
+  '  ❯ Exit Claude Code', '    Change login', '    Copy to second@gmail.com and continue',
+  "    Continue, and don't ask again for first@gmail.com", '    → second@gmail.com', '  enter to confirm · esc to', '  exit',
+]
+const TRUST = ['  Quick safety check: Is this a project you created or one you trust?', '  ❯ No, exit', '    Yes, I trust this folder', '  enter to confirm · esc to cancel']
+const VALUE = [' Accessing settings', ' How should Claude ask for permissions?', '', ' ❯ 1. Ask every time', '   2. Accept edits', '   3. Plan mode', '', ' enter to confirm · esc to cancel']
+
+await test('the real account question, wide and narrow: both accounts and the options (a wrapped option is its first line)', () => {
+  for (const l of [WIDE, NARROW]) {
+    const q = dialog.accountQuestion(l)
+    assert.equal(q.from, 'first@gmail.com')
+    assert.equal(q.to, 'second@gmail.com')
+    assert.deepEqual(q.options.map((o) => o.text.replace(/ → second@gmail\.com$/, '')), ['Exit Claude Code', 'Change login', 'Copy to second@gmail.com and continue', "Continue, and don't ask again for first@gmail.com"])
+    assert.deepEqual(q.options.map((o) => o.current), [true, false, false, false])
+  }
+})
+await test('no question, no options; another question is read with its words — negative', () => {
+  assert.equal(dialog.accountQuestion(['❯ hello', 'some text']), null)
+  assert.equal(dialog.otherQuestion(['some output', 'esc to interrupt']), null)
+  const o = dialog.otherQuestion(VALUE)
+  assert.match(o.words, /How should Claude ask for permissions/)
+  assert.deepEqual(o.options.map((x) => x.text), ['1. Ask every time', '2. Accept edits', '3. Plan mode'])
+})
+await test('944-7: the node sees «enter to confirm» in lower case — nothing of its own goes into a question (✗ 2.1.339+)', () => {
+  assert.equal(screen.questionOnScreen(WIDE.join('\n')), true)
+  assert.equal(screen.questionOnScreen(VALUE.join('\n')), true)
+  assert.equal(screen.trustOnScreen(TRUST.join('\n')), true)
+  assert.equal(screen.questionOnScreen('hello world'), false)
+})
+
+// a terminal that behaves like the dialog: the arrows move the cursor, the FIRST one is lost, Enter is recorded with where it stood
+function fakeSession(screenLines, { loseFirst = true } = {}) {
+  const opts = screenLines.map((x, i) => ({ i, o: /^\s*❯/.test(x) || /^\s{4}\S/.test(x) && !/^\s+→/.test(x) })).filter((x) => x.o).map((x) => x.i)
+  let cur = opts.findIndex((i) => /^\s*❯/.test(screenLines[i]))
+  let lost = loseFirst
+  const entered = []
+  const s = { cols: 120, rows: 32, vt: new Terminal({ cols: 120, rows: 32, scrollback: 0, allowProposedApi: true }) }
+  const draw = () => {
+    const l = screenLines.map((x, i) => (opts.includes(i) ? x.replace(/^(\s*)❯ /, '$1  ') : x))
+    l[opts[cur]] = l[opts[cur]].replace(/^(\s*) {2}(\S)/, '$1❯ $2')
+    s.vt.write('\x1b[2J\x1b[H' + l.join('\r\n'))
+  }
+  s.proc = { write: (k) => { if (k === '\r') { entered.push(screenLines[opts[cur]].replace(/^\s*❯?\s*/, '')); return } if (lost) { lost = false; return } cur = Math.max(0, Math.min(opts.length - 1, cur + (k === '\x1b[B' ? 1 : -1))); draw() } }
+  draw()
+  return { s, entered }
+}
+await test('chooses only by looking: the first arrow lost, the cursor checked, Enter on «Continue, and don\'t ask again» alone', async () => {
+  const { s, entered } = fakeSession(WIDE)
+  const r = await dialog.choose(s, /^Continue, and don't ask again/, { stepMs: 20 })
+  assert.equal(r.ok, true)
+  assert.equal(entered.length, 1)
+  assert.match(entered[0], /^Continue, and don't ask again/)
+})
+await test('an option that is not there presses nothing — negative', async () => {
+  const { s, entered } = fakeSession(WIDE)
+  assert.deepEqual(await dialog.choose(s, /^Delete everything/, { stepMs: 20 }), { ok: false, reason: 'no-option' })
+  assert.equal(entered.length, 0)
+  const empty = { vt: new Terminal({ cols: 80, rows: 10, allowProposedApi: true }) }
+  empty.vt.write('just text')
+  assert.deepEqual(await dialog.choose(empty, /x/, { stepMs: 20 }), { ok: false, reason: 'not-waiting' })
+})
+
+const home = mkdtempSync(join(tmpdir(), 'tq-home-'))
+process.env.CLAUDE_CONFIG_DIR = home
+writeFileSync(join(home, '.claude.json'), JSON.stringify({ oauthAccount: { emailAddress: 'first@gmail.com' } }))
+const root = () => mkdtempSync(join(tmpdir(), 'tq-'))
+
+await test('the person\'s answer in the switch form covers exactly its pair of accounts, once the sign-in is proven', () => {
+  const r = root()
+  assert.equal(move.emailOf(r, 'build'), 'first@gmail.com')
+  assert.equal(move.consentFor(r, 'build', 'first@gmail.com', 'second@gmail.com'), false)
+  move.open(r, 'build', move.emailOf(r, 'build'))
+  assert.equal(move.consentFor(r, 'build', 'first@gmail.com', 'second@gmail.com'), false, 'a form opened is not yet an answer')
+  assert.equal(move.agree(r, 'build', 'second@gmail.com')?.to, 'second@gmail.com')
+  assert.equal(move.consentFor(r, 'build', 'First@gmail.com', 'second@gmail.com'), true)
+  assert.equal(move.consentFor(r, 'build', 'first@gmail.com', 'third@gmail.com'), false, 'another account is another answer')
+  move.open(r, 'build', 'second@gmail.com')
+  assert.equal(move.agree(r, 'build', 'second@gmail.com'), null, 'the same account needs no answer')
+  rmSync(r, { recursive: true, force: true })
+})
+
+await test('a question without an answer: one urgent card with the option as a button; the press goes to the terminal; a failed press keeps the card', async () => {
+  const r = root()
+  const q = { kind: 'account', from: 'first@gmail.com', to: 'second@gmail.com', options: ['Exit Claude Code'] }
+  const a = await tq.ask(r, 'build', q)
+  const b = await tq.ask(r, 'build', q)
+  assert.equal(b.already, true, 'the same question never puts a second card')
+  const card = asks.open(r).find((x) => x.id === a.id)
+  assert.equal(asks.rankOf(card), 1, 'urgent: the agent stands until it is answered')
+  assert.match(card.why, /first@gmail\.com[\s\S]*second@gmail\.com/)
+  assert.deepEqual(card.options.map((o) => o.label), ['Go on under second@gmail.com'])
+  const pressed = []
+  globalThis.__web4AnswerQuestion = async (key, want) => { pressed.push([key, String(want)]); return pressed.length === 1 ? { ok: false, reason: 'cursor' } : { ok: true } }
+  assert.deepEqual(await tq.answer(r, a.id, 0), { ok: false, reason: 'cursor' })
+  assert.equal(asks.open(r).length, 1, 'a press that failed keeps the card')
+  assert.deepEqual(await tq.answer(r, a.id, 0), { ok: true })
+  assert.deepEqual(pressed.map((p) => p[0]), ['build', 'build'])
+  assert.match(pressed[0][1], /Continue, and don't ask again/)
+  assert.equal(asks.open(r).length, 0)
+  await tq.ask(r, 'build', q)
+  await tq.gone(r, 'build')
+  assert.equal(asks.open(r).length, 0, 'answered at the computer — the card goes')
+  delete globalThis.__web4AnswerQuestion
+  rmSync(r, { recursive: true, force: true })
+})
+
+rmSync(home, { recursive: true, force: true })
+console.log(`terminal-question: ${passed} passed${process.exitCode ? ' — FAILED' : ''}`)

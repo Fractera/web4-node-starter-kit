@@ -32,6 +32,13 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   it shows «Проверяю…» and wakes you with `⟦node · person-done · …⟧` and the card's id. Check by effect (the page, the record, the door,
   the tag), then `npm run ask-person -- done <id>` (the card disappears) or `npm run ask-person -- again <id> "<what is wrong, their
   language>"` (the card shows it and waits). Never `done` on their word alone.
+- **Several steps — ONE checklist, one card at a time** (step 945; Roma, 2026-12-10, Telegram 239: «агент хочет предложить несколько
+  карточек — вместо этого он должен предоставить чеклист … и будет выдавать по одной карточке в соответствии со степенью важности»):
+  `npm run ask-person -- checklist "<title>" --step "<step 1>" --step "<step 2>" …` — the first is the one the others need — prints its
+  id; then ONE card, `npm run ask-person -- --checklist <id> --step 1 "<the card's words>" …`, which carries the checklist (✅ done, 🔴 not
+  yet, «шаг 1 из N», «← сейчас») in the window, the Pult and Telegram. After its check (`done`) the next card goes in your next answer;
+  a step you did yourself — `npm run ask-person -- checklist-done <id> <n>`. The node shows one card per asker: a second card while one
+  shows answers `===ASK_QUEUED===` and waits unseen and unsent — name only the first task in your answer, never a list.
 - **A card holds the act, never points to it** (the owner, 2026-12-02, Telegram 2902: «Третий день подряд тебе говорю … у меня должно
   быть интерфейс для того чтобы я все настроил … где это»): before `ask-person` ask «can they finish the act inside this window?». The
   act has a screen in the node → the kind that embeds it: a key `--secret`, an element's bot `--check bot:<id>` (the window IS the bot's

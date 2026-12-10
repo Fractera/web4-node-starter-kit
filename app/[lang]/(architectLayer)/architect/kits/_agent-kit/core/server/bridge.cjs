@@ -28,6 +28,8 @@ const os = require('node:os')
 // 552-4: режимы сессии (первое слово запроса, группы навыков, ключ сессии) — один модуль ядра, общий с прибором `check:modes`.
 // Из корня узла, как `supervision.cjs`: у копий комплекта свой путь, а модуль один.
 const modes = require(path.join(process.cwd(), 'lib', 'agent-kit', 'modes.cjs'))
+// 944-7: the session's screen as a person sees it — a question of Claude Code read and answered by looking
+const dialog = require(path.join(process.cwd(), 'lib', 'agent-kit', 'dialog.cjs'))
 // 708: разговор, оборванный случайно, продолжается — его номер задаёт узел (`--session-id`), продолжение — `--resume` (`lib/agent-kit/resume.cjs`).
 const resume = require(path.join(process.cwd(), 'lib', 'agent-kit', 'resume.cjs'))
 // 811-5b: a custom element's agent on a dedicated server runs as its own Linux user (`lib/agent-kit/walled-session.cjs`).
@@ -467,12 +469,16 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
     born.answerTrust = true
     born.trustOk = true
   }
+  born.cols = 120
+  born.rows = 32
   child.onData((data) => {
     session.remember(born, data)
+    dialog.feed(born, data) // 944-7: the screen as a person sees it
     for (const client of born.clients) if (client.readyState === client.OPEN) client.send(data)
     watchPrompt(born)
     watchTrust(born)
     watchAsk(born)
+    watchAccount(born)
   })
   child.onExit(() => {
     // 818 (✗ 2026-11-20 23:34, the owner, Telegram 352: «пульт говорит что ты спишь … почему пульт врёт?»): a model switch or a clear stops
@@ -588,6 +594,68 @@ async function askTrust(s) {
   if (!main || main === s) return
   const id = s.service.replace(/--.*$/, '')
   pasteWhenReady(main, `[Узел: агент ${id} ждёт разрешения работать в своей папке — человека только что спросили в Telegram «Разрешить? да». Если человек соглашается, в любых словах, выполни npm run trust -- ${id} и коротко скажи ему, что готово; без его согласия не выполняй.]`, { quietMs: 1500 })
+}
+
+/**
+ * 944-7 (Roma 296: «на уровне терминала идёт блокировка? … функциями должны все это переключить?»): after a change of the Claude account
+ * Claude Code asks in the terminal «This session belongs to another account. Started as A. Logged in as B.» and sends nothing until it is
+ * answered — on the phone only «печатает» was seen. The person's answer is given in the switch form (account-move.cjs) → the node chooses
+ * «Continue, and don't ask again for A → B» itself; without that answer, and for any other question of Claude Code that stands a minute,
+ * the question goes to the person as a card with its options as buttons (lib/node/terminal-question.cjs). Never chosen blindly: the
+ * cursor is checked on the screen before Enter (dialog.cjs). Permission prompts and folder trust keep their own roads.
+ */
+const OTHER_STANDS_MS = 60_000
+function watchAccount(s) {
+  clearTimeout(s.questionTimer)
+  s.questionTimer = setTimeout(() => { void seeQuestion(s).catch((e) => console.log(`[claude] question: ${e?.message ?? e}`)) }, 1200)
+  s.questionTimer.unref?.()
+}
+const questions = () => require(path.join(process.cwd(), 'lib', 'node', 'terminal-question.cjs'))
+const moves = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'account-move.cjs'))
+async function seeQuestion(s) {
+  if (session.current(s.service) !== s) return
+  const id = modes.baseOf(s.service)
+  const l = await dialog.lines(s)
+  const q = dialog.accountQuestion(l)
+  const stream = liveScreen(s)
+  const o = q || promptOnScreen(stream) || trustOnScreen(stream) || screen.loginOnScreen(stream) ? null : dialog.otherQuestion(l)
+  const key = q ? `account:${q.from}>${q.to}` : o ? `other:${o.options.map((x) => x.text).join('|')}` : null
+  // the asked question left the screen — answered here, in the Pult or at the terminal: its card goes
+  if (s.questionKey && s.questionKey !== key) { s.questionKey = null; await questions().gone(process.cwd(), s.service).catch(() => {}) }
+  if (key !== s.questionSeen) { s.questionSeen = key; clearTimeout(s.otherTimer); s.otherTimer = null }
+  if (q) {
+    if (s.questionKey === key) return
+    s.questionKey = key
+    if (moves().consentFor(process.cwd(), id, q.from, q.to)) {
+      const r = await dialog.choose(s, /^Continue, and don't ask again/)
+      console.log(`[claude] ${id}: ${r.ok ? `the conversation goes on under ${q.to} — the person's answer in the switch form` : `the account question could not be answered (${r.reason}) — the person is asked`}`)
+      if (r.ok) return
+    }
+    await questions().ask(process.cwd(), s.service, { kind: 'account', from: q.from, to: q.to, options: q.options.map((x) => x.text) })
+    return
+  }
+  // any other question of Claude Code that stands a minute — asked once, while the same question stays on the screen
+  if (o && !s.otherTimer && s.questionKey !== key) {
+    s.otherTimer = setTimeout(() => { s.otherTimer = null; void askOther(s, key).catch(() => {}) }, OTHER_STANDS_MS)
+    s.otherTimer.unref?.()
+  }
+}
+async function askOther(s, key) {
+  if (session.current(s.service) !== s) return
+  const now = dialog.otherQuestion(await dialog.lines(s))
+  if (!now || `other:${now.options.map((x) => x.text).join('|')}` !== key) return
+  s.questionKey = key
+  await questions().ask(process.cwd(), s.service, { kind: 'other', words: now.words, options: now.options.map((x) => x.text) })
+}
+/** The person's answer from the card: their option is pressed in the terminal, checked on the screen. */
+async function answerQuestion(key, want) {
+  const s = session.current(key)
+  if (!s) return { ok: false, reason: 'no-session' }
+  const l = await dialog.lines(s)
+  if (!dialog.accountQuestion(l) && !dialog.otherQuestion(l)) return { ok: false, reason: 'not-waiting' }
+  const r = await dialog.choose(s, want)
+  console.log(`[claude] ${key}: the person's answer «${String(want).slice(0, 80)}» → ${r.ok ? 'pressed' : r.reason}`)
+  return r
 }
 
 /**
@@ -1573,6 +1641,7 @@ function onConnection(ws, service) {
       }
       if (msg.type === 'resize' && msg.cols && msg.rows) {
         try { target.resize(Number(msg.cols), Number(msg.rows)) } catch { /* процесс завершён */ }
+        if (attached) dialog.resize(attached, msg.cols, msg.rows)
       }
     })
 
@@ -1649,4 +1718,4 @@ async function claudeLogin(service, { do: what, code } = {}) {
   return { ok: false, reason: 'bad-action' }
 }
 
-module.exports = { onConnection, spawnAgent, wake, done, answerTrust, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
+module.exports = { onConnection, spawnAgent, wake, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }

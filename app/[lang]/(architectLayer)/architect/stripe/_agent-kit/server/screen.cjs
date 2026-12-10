@@ -42,7 +42,9 @@ function promptOnScreen(stream) {
 function questionOnScreen(stream) {
   if (promptOnScreen(stream) || trustOnScreen(stream)) return true
   const tail = plainScreen(String(stream).slice(-3000)).replace(/\s+/g, '')
-  return /Entertoconfirm/.test(tail) && /Escto(cancel|exit|goback)/.test(tail)
+  // 944-7 (measured 2026-12-10): Claude Code 2.1.339+ writes «enter to confirm · esc to exit» in lower case — the question was not seen,
+  // and a line of the node would go INTO it, where the cursor stands on «Exit Claude Code»
+  return /entertoconfirm/i.test(tail) && /escto(cancel|exit|goback)/i.test(tail)
 }
 
 /**

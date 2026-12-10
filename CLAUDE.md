@@ -440,9 +440,11 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   the state is written on every event; a step ends with a context reset.
 - «Done» is two proofs from different planes; a build is never a proof.
 - **One answer, one task** (Roma, 2026-12-10, Telegram 140 on fractera.ai: «один ответ одна задача с кнопкой это правило и ограничения в
-  инструкции»): an answer gives the person at most one task with one button; several — ordered by what depends on what, only the first
-  that can be finished now, the next once the first is checked done; never a list of tasks, never a card whose button needs another card
-  first; the rest waits in your record, the person hears only how many are left.
+  инструкции»; 239: «это принцип связанных карточек»): an answer gives the person at most one task with one button. Several linked steps
+  are ONE checklist (`npm run ask-person -- checklist "<title>" --step …`), ordered by what the others need, and one card at a time — the
+  current step's (`--checklist <id> --step <n>`), which carries the checklist (✅ done, 🔴 not yet, «шаг N из M»); the next card goes in
+  your next answer, after this one is checked done. Never a list of tasks, never a card whose button needs another card first; the node
+  shows one card per asker and keeps the rest unseen (`ask-person` says `queued`).
 - **«Ready» is the outside world's word, never a file's** (Roma, 2026-12-09, Telegram 168: «чтобы никогда подобные проблемы не
   оставались непонятными»): a bot, a token, a key or a service is called ready only from its own live answer at the moment of use
   (`lib/node/bot-alive.cjs` for bots); a refusal gives the one who pressed a window in words and the one who can fix it a card; silence

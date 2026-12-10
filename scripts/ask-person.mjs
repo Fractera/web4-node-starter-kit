@@ -15,6 +15,11 @@
 //   [--answer]   901-2: the card's window has a text field — the person's answer comes back in your wake line (person-done)
 //   [--signin]   777: «sign in as the architect» — the button's link is built by the node's one builder (lib/auth/sign-in-link.cjs):
 //                the sign-in form with the way back to the same panel page on the node's own domain; never an --href of yours
+// npm run ask-person -- checklist "<title>" --step "<step 1>" --step "<step 2>" …   945 (Roma 239): several linked steps are ONE checklist —
+//   it prints its id; then the card of the step that can be done now: npm run ask-person -- --checklist <id> --step <n> "<the card's words>" …
+//   The card carries the checklist (✅ done, 🔴 not yet, «шаг N из M»); the next card goes in your next answer, after this one is checked
+//   done. npm run ask-person -- checklist-done <id> <n> — a step done without a card (you did it yourself).
+//   [--after <card id>]   945: the card waits until that card closes (not shown, not sent until then)
 // npm run ask-person -- list | drop <id> | done <id> | again <id> "<what is wrong>"
 //   893-3 (Roma 2860): a card the node cannot check itself is never closed by the person's press — the press shows «Проверяю…» and
 //   wakes you; check by effect, then `done <id>` (the card disappears) or `again <id> "<why>"` (the card shows your words and waits)
@@ -28,14 +33,33 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const req = createRequire(import.meta.url)
 const asks = req(join(ROOT, 'lib', 'node', 'person-asks.cjs'))
+const lists = req(join(ROOT, 'lib', 'node', 'person-lists.cjs'))
 const tg = req(join(ROOT, 'lib', 'node', 'person-asks-telegram.cjs'))
 const args = process.argv.slice(2)
 const flag = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v ?? null }
 const has = (name) => { const i = args.indexOf(name); if (i < 0) return false; args.splice(i, 1); return true }
 
 if (args[0] === 'list') {
-  const open = asks.cards(ROOT)
-  console.log(open.length ? open.map((a) => `${a.id} · ${a.at.slice(11, 16)} UTC · ${a.text}${a.href ? ` → ${a.href}` : ''}`).join('\n') : 'no open requests')
+  // 945: whether the person sees each card now (one per asker), and the open checklists
+  const q = asks.queue(ROOT)
+  const shown = new Set(q.shown.map((a) => a.id))
+  const open = [...q.shown, ...q.waiting]
+  console.log(open.length ? open.map((a) => `${a.id} · ${a.at.slice(11, 16)} UTC · ${shown.has(a.id) ? 'SHOWN' : 'queued'} · ${a.by && a.by !== 'build' ? `${a.by} · ` : ''}${a.text}${a.href ? ` → ${a.href}` : ''}`).join('\n') : 'no open requests')
+  for (const l of lists.openOf(ROOT, 'build')) console.log(`checklist ${l.id} «${l.title}»: ${l.steps.map((x, i) => `${x.doneAt ? '✅' : '🔴'} ${i + 1}. ${x.text}${x.card ? ` [${x.card}]` : ''}`).join(' · ')}`)
+} else if (args[0] === 'checklist') {
+  // 945-6 (Roma 239: «вместо этого он должен предоставить чеклист»): the steps in their order — the first is the one the others need
+  const steps = []
+  for (let v = flag('--step'); v != null; v = flag('--step')) steps.push(v)
+  const title = args.slice(1).join(' ').trim()
+  try {
+    if (steps.length < 2) throw new Error('a checklist has two or more --step "<words>" — one step is one card')
+    const l = lists.create(ROOT, { by: 'build', title, steps })
+    console.log(`===CHECKLIST=== ${l.id} «${l.title}» — ${l.steps.map((x, i) => `${i + 1}. ${x.text}`).join(' · ')}. Now ONE card — the step that can be done now: npm run ask-person -- --checklist ${l.id} --step 1 "<the card's words>" … The card carries the checklist (✅/🔴, «шаг 1 из ${l.steps.length}»); the next card goes in your next answer, after this one is checked done. Never all the cards at once.`)
+  } catch (e) { console.log(`===ASK_REFUSED=== ${e instanceof Error ? e.message : e}`); process.exitCode = 1 }
+} else if (args[0] === 'checklist-done') {
+  const ok = lists.stepDone(ROOT, args[1] ?? '', { n: Number(args[2]) })
+  console.log(ok ? `===STEP_DONE=== ${args[1]} step ${args[2]} ✅ — the next card carries it` : '===STEP_NOT_FOUND=== no open step with this number in this checklist')
+  if (!ok) process.exitCode = 1
 } else if (args[0] === 'done') {
   // the person pressed «Готово · <id>» in Telegram and it reached you as their message: close it here (you are awake — no wake)
   const id = tg.doneId(args.slice(1).join(' ')) ?? args[1] ?? ''
@@ -81,6 +105,10 @@ if (args[0] === 'list') {
   const host = flag('--host')
   const port = flag('--port')
   const element = flag('--element')
+  // 945: the card of a checklist's step, and a card that waits for another
+  const checklist = flag('--checklist')
+  const stepN = flag('--step')
+  const after = flag('--after')
   try {
     // 778-3: the admin of a custom element — its own module puts the request (the role from the registry, the name for people)
     if (secretKind === 'element-admin') {
@@ -101,13 +129,22 @@ if (args[0] === 'list') {
       if (!p.ok) throw new Error(`--run: ${p.reason}`)
       run = p.run
     }
-    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run, answer })
+    if (checklist != null && stepN == null) throw new Error('--checklist <id> goes with --step <n>: the card of that step')
+    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run, answer, checklist, step: stepN, after })
     const t = await tg.announce(ROOT, a)
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     const how = a.secret?.kind === 'openai' ? ' The person types the key in the window or in the Telegram form (never in a chat); OpenAI checks it live, saving wakes you (person-done).' : a.secret?.kind === 'github' ? ' The person types the key in the window or in the Telegram form (never in a chat); GitHub checks it first, a key that may write to Fractera\'s own repository never becomes the node\'s key; saving wakes you with the login and the write right (person-done).' : a.secret ? ' The person types the password in the window\'s masked field (never in a chat); their browser opens the visit, and «Сохранить» wakes you (person-done).' : ''
     // 893: a card opens its window; only a checked success closes it
     const closes = a.secret || a.action || a.market || a.check ? 'it closes by its own check' : `their «Я выполнил — проверить» only claims it and wakes you (person-done): check by effect, then npm run ask-person -- done ${a.id} or again ${a.id} "<what is wrong>"`
-    console.log(`===ASK_PUT=== ${a.id} — a card in the panel and the Pult's «Ждёт подтверждения»${a.run ? ', with «Выполнить» in the Pult' : ''}${a.answer ? ', with a text field for the answer (it comes back in the wake line)' : ''}; ${closes}.${how}${t.sent ? ` Telegram (${t.detail}) — ${a.secret && t.via ? 'its form button «Ввести здесь, в Telegram»' : 'its «📲 Открыть» into the window when the node has an HTTPS address'}.` : ' No Telegram bot: the panel alone.'} The card is the last word in that chat: send your summary BEFORE ask-person, nothing after it (a later reply moves the card down — 915-10).`)
+    // 945-2 (Roma 140: «один ответ одна задача с кнопкой»): one card per asker — say only the first task; this one comes after it
+    const q = asks.queue(ROOT, { by: 'build' })
+    if (!q.shown.some((x) => x.id === a.id)) {
+      const front = q.shown.find((x) => asks.rankOf(x) >= 2) ?? q.shown[0] ?? null
+      console.log(`===ASK_QUEUED=== ${a.id} — the person sees ONE card at a time, and now it is ${front ? `«${front.text}» (${front.id})` : 'one that waits for another first'}; yours waits unseen and unsent and comes by itself right after it closes. In your answer name only that first task — never a list of tasks. Drop yours if it is not needed any more: npm run ask-person -- drop ${a.id}.`)
+      process.exit(0)
+    }
+    const v = lists.view(ROOT, a)
+    console.log(`===ASK_PUT=== ${a.id}${v ? ` — step ${v.step} of ${v.of} of «${v.title}», the checklist rides it` : ''} — a card in the panel and the Pult's «Ждёт подтверждения»${a.run ? ', with «Выполнить» in the Pult' : ''}${a.answer ? ', with a text field for the answer (it comes back in the wake line)' : ''}; ${closes}.${how}${t.sent ? ` Telegram (${t.detail}) — ${a.secret && t.via ? 'its form button «Ввести здесь, в Telegram»' : 'its «📲 Открыть» into the window when the node has an HTTPS address'}.` : ' No Telegram bot: the panel alone.'} The card is the last word in that chat: send your summary BEFORE ask-person, nothing after it (a later reply moves the card down — 915-10).`)
   } catch (e) {
     console.log(`===ASK_REFUSED=== ${e instanceof Error ? e.message : e}`)
     process.exitCode = 1

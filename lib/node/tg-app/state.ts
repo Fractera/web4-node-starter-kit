@@ -8,6 +8,7 @@ import { join } from "node:path"
 import { homedir } from "node:os"
 
 import asks from "@/lib/node/person-asks.cjs"
+import personLists from "@/lib/node/person-lists.cjs"
 import noticesStore from "@/lib/node/notices.cjs"
 import personRun from "@/lib/node/person-run.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
@@ -45,7 +46,19 @@ type Entry = { id: string; kind?: string; required?: boolean; born?: boolean }
 type Pulse = { event?: string; at?: string; last?: string; error?: string }
 export type TgAsk = { id: string; text: string; why: string | null; hint: string | null; copy: string | null; by: string; byName: string | null; at: string; secret: { kind: string; name?: string; host?: string; label?: string; for?: string; forName?: string; element?: string; elementName?: string } | null; action: string | null
   // 893-5: what the card's window needs — its page, its check, «Выполнить» with the script's text, the claim and the asker's «again»
-  bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null; answer: boolean; reply: string | null; files: { name: string; type: string; size: number }[] }
+  bot: { id: string; name: string } | null; factory: boolean; href: string | null; check: string | null; market: boolean; report: boolean; run: { cmd: string; file: string; script: string | null } | null; claimedAt: string | null; again: string | null; answer: boolean; reply: string | null; files: { name: string; type: string; size: number }[]
+  // 945 (Roma 239, the mock he accepted 245): its checklist (✅/🔴, «шаг N из M»), how many of its asker wait behind it, and a QUEUED card —
+  // not in «Ждёт подтверждения», only for its window opened from an older Telegram message
+  checklist: TgChecklist | null; more: number; queued: boolean
+  // 944-7: the buttons of a terminal question (their labels only)
+  options: string[] | null }
+/** 944-7: the labels of a terminal question's buttons, or null. */
+const optionLabels = (a: unknown): string[] | null => {
+  const o = (a as { options?: { label: string }[] | null }).options
+  return Array.isArray(o) ? o.map((x) => x.label) : null
+}
+/** 945: a card's checklist of linked steps — its place and every step done or not. */
+export type TgChecklist = { id: string; title: string; step: number; of: number; steps: { text: string; done: boolean }[] }
 /** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
 export type TgNotice = { id: string; at: string; from: string; who: string | null; kind: string; text: string }
 /**
@@ -172,7 +185,7 @@ function claudeOfAgent(id: string): TgClaude {
 export type TgOwnLimits = { fiveHour: { used: number; resetsAt: string | null } | null; sevenDay: { used: number; resetsAt: string | null } | null; at: string | null }
 export type TgNative = { name: string; description: string | null; on: boolean }
 /** 893-9: an element's own card for its Mini App — what its window needs (never another element's, never the node's keys). */
-export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null; for?: string; forName?: string } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }
+export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null; for?: string; forName?: string } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[]; checklist?: TgChecklist | null; more?: number; options?: string[] | null }
 export type TgOwnAgent = { agent: TgAgent & { signIn?: string | null }; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
 export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   const live = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === id && s.running)
@@ -183,7 +196,12 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // architect's); and «Ждёт вас» — the person's acts THIS element asked for (its windows), only their words and time.
   let email: string | null = null
   if (agent.account === "own") { try { email = masked(claudeAccount.ownEmail(ROOT, id) as string | null) } catch { email = null } }
-  const mine = (asks.cards(ROOT) as (TgOwnAsk & { by?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null })[]).filter((a) => a.by === id).map((a) => ({
+  // 945-4: one card at a time for this element too — its queue's shown ones, each with its checklist
+  const ownQ = asks.queue(ROOT, { by: id }) as { shown: { id: string; checklist?: string }[]; waiting: { id: string; checklist?: string }[] }
+  const mine = (ownQ.shown as unknown as (TgOwnAsk & { by?: string; checklist?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null })[]).map((a, i, all) => ({
+    checklist: personLists.view(ROOT, a) as TgChecklist | null,
+    options: optionLabels(a),
+    more: i === all.length - 1 ? ownQ.waiting.filter((x) => !a.checklist || x.checklist !== a.checklist).length : 0,
     id: a.id, text: a.text, at: a.at, why: a.why ?? null, hint: a.hint ?? null, href: a.href ?? null, copy: a.copy ?? null,
     secret: a.secret ? { kind: a.secret.kind, ...(a.secret.name ? { name: a.secret.name } : {}), ...(a.secret.where ? { where: a.secret.where } : {}), ...(a.secret.for ? { for: a.secret.for, forName: elementName(a.secret.for, "ru") } : {}) } : null,
     claimedAt: a.claimedAt ?? null, again: a.again ?? null,
@@ -407,7 +425,13 @@ function nodeOf(lang: Lang): TgNode {
 }
 
 export async function tgState(lang: Lang): Promise<TgState> {
-  const waiting = (asks.cards(ROOT) as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }[])
+  // 945-4 (Roma 140, 239): one card per asker — the queue's shown ones in «Ждёт подтверждения», the rest only for a window by id
+  const q = asks.queue(ROOT) as { shown: { id: string; by?: string; checklist?: string }[]; waiting: { id: string; by?: string; checklist?: string }[] }
+  const shownIds = new Set(q.shown.map((a) => a.id))
+  const lastOf = new Map(q.shown.map((a) => [a.by ?? "build", a.id]))
+  // «После этой — ещё N»: the cards of the same asker behind it, less its own checklist's (the checklist shows those itself)
+  const behind = (by: string, list: string | null) => q.waiting.filter((a) => (a.by ?? "build") === by && (!list || a.checklist !== list)).length
+  const waiting = ([...q.shown, ...q.waiting] as unknown as { id: string; text: string; why?: string | null; hint?: string | null; copy?: string | null; by?: string; at: string; secret?: TgAsk["secret"]; action?: string | null; href?: string | null; check?: string | null; market?: string | null; report?: string | null; run?: { cmd: string; file: string } | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[] }[])
     .map((a) => ({
       id: a.id, text: a.text, why: a.why ?? null, hint: a.hint ?? null, copy: a.copy ?? null, by: a.by ?? "build", at: a.at,
       byName: a.by && a.by !== "build" ? elementName(a.by, lang) : null,
@@ -424,6 +448,10 @@ export async function tgState(lang: Lang): Promise<TgState> {
       // 901-5: the attached files, names only
       files: a.answer === true && Array.isArray(a.files) ? a.files.map((f) => ({ name: f.name, type: f.type, size: f.size })) : [],
       run: a.run ? { cmd: a.run.cmd, file: a.run.file, script: personRun.scriptText(ROOT, a.run) as string | null } : null,
+      options: optionLabels(a),
+      checklist: personLists.view(ROOT, a) as TgChecklist | null,
+      more: lastOf.get(a.by ?? "build") === a.id ? behind(a.by ?? "build", (a as { checklist?: string }).checklist ?? null) : 0,
+      queued: !shownIds.has(a.id),
     }))
   const notices = (noticesStore.open(ROOT) as TgNotice[]).map(({ id, at, from, who, kind, text }) => ({ id, at, from, who, kind, text }))
   const builds = buildsOf()

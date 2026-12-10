@@ -172,6 +172,8 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
     console.log(`[node/person-asks] ${id} done (${via}) → order ${order} paid, installing ${paid.started.join(", ") || "nothing"} · no agent woken · telegram: ${tg}`)
     return { woke: "not-needed", who: waiting?.by ?? "build", tg, paid: true as const }
   }
+  // 944-7: a question in an agent's terminal closes only by a press on one of its options (terminal-question.cjs answer)
+  if (typeof waiting?.check === "string" && waiting.check.startsWith("term:")) return { notYet: "choose-option" as const }
   // 893-3: a release card — the node itself looks for the template's tag on GitHub; no tag → the card stays, said in words
   // 893-10: a bot card — closes only when the element's bot has its token and an admitted chat
   const botOf = typeof waiting?.check === "string" && waiting.check.startsWith("bot:") ? waiting.check.slice(4) : null

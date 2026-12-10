@@ -7,6 +7,7 @@
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import claudeState from "@/lib/agent-kit/claude-state.cjs"
 import elementApp from "@/lib/web4-items/element-app.cjs"
+import accountMove from "@/lib/agent-kit/account-move.cjs"
 
 type Out = { ok: true; status?: never; [k: string]: unknown } | { ok: false; reason: string; status: number }
 const ID = /^[a-z0-9][a-z0-9-]{0,39}$/
@@ -41,7 +42,11 @@ export async function claudeLoginAction(root: string, id: string, what: unknown,
   const out = await run(key, act === "code" ? { do: "code", code: typeof code === "string" ? code : "" } : { do: act })
   console.log(`[node/tg-app] claude sign-in ${act} for ${id}${key !== id ? ` (as ${key})` : ""} → ${out.ok ? "ok" : out.reason}`)
   if (!out.ok) return { ok: false, reason: String(out.reason ?? "refused"), status: out.reason === "no-agent-kit" ? 503 : 400 }
+  // 944-7 (Roma 296): Claude Code asks in the terminal whether a conversation begun under another account goes on under the new one — the
+  // form says it in plain words before «Войти» (`from`), and that press, once the new sign-in is proven, is the person's answer
+  const movesFrom = act === "start" ? (accountMove.open(root, key, accountMove.emailOf(root, key)) as string | null) : null
+  if (act === "code" && typeof out.email === "string") accountMove.agree(root, key, out.email)
   // after a checked sign-in the state reads again: the card closes by itself
   const after = act === "code" ? (claudeState.stateOf(root, id) as { state: string }).state : undefined
-  return { ...out, ok: true, ...(after ? { state: after } : {}) }
+  return { ...out, ok: true, ...(movesFrom ? { from: movesFrom } : {}), ...(after ? { state: after } : {}) }
 }

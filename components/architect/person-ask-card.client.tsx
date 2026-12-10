@@ -17,7 +17,11 @@ import { useNodePlace } from "@/components/node-state/use-node-place.client"
 import signIn from "@/lib/auth/sign-in-link.cjs"
 
 export type AskSecret = { kind: "env" | "openai" | "github" | "server-root" | "element-admin" | "bot-factory"; name?: string; where?: string | null; host?: string; port?: number; element?: string; elementName?: string; role?: string; label?: string }
-export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; zone?: boolean; files?: AskFile[] }
+export type Ask = { id: string; text: string; href: string | null; why: string | null; hint?: string | null; copy?: string | null; byName?: string | null; secret?: AskSecret | null; signin?: "architect" | null; action?: "autostart" | null; report?: string | null; claimedAt?: string | null; again?: string | null; answer?: boolean; reply?: string | null; zone?: boolean; files?: AskFile[]
+  // 945 (Roma 239): the checklist of linked steps this card is a step of, and how many of its asker's cards wait behind it
+  checklist?: { title: string; step: number; of: number; steps: { text: string; done: boolean }[] } | null; more?: number
+  // 944-7: a question of Claude Code standing in an agent's terminal — its options are the buttons
+  options?: string[] | null }
 
 type Props = {
   ask: Ask
@@ -35,11 +39,13 @@ type Props = {
   onCancel: (a: Ask) => void
   onSaved: (a: Ask) => void
   onHold: (id: string | null) => void
+  /** 944-7: the person's option — the node presses it in the agent's terminal, checked on its screen */
+  onOption: (a: Ask, n: number) => void
 }
 
 // The card is the one thing the person came for: the request's words lead (medium, foreground), the by-line and the reason are muted,
 // the hint carries the warning stripe — the only orange inside the card besides the «!», so the colour keeps its meaning.
-export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onCancel, onSaved, onHold }: Props) {
+export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url, onStep, onCollapse, onDone, onCancel, onSaved, onHold, onOption }: Props) {
   // 781-5: a request whose button does the act — the core turns the autostart on, and only then the request closes (it wakes the agent)
   const [acting, setActing] = useState(false)
   // 901-2 (Roma 3082): an answer card — the person's text, dictated or typed, goes with the press; the last answer stands in the field
@@ -86,6 +92,17 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
           </span>
         )}
       </div>
+      {/* 945 (Roma 239, the mock he accepted 245): ✅ done, 🔴 not yet, the current step in bold — one card at a time */}
+      {ask.checklist && (
+        <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2 text-sm" data-block="person-ask-checklist" data-person-ask-checklist>
+          <span className="text-xs font-medium text-muted-foreground">📋 {ask.checklist.title} · {ui.stepOf.replace("{n}", String(ask.checklist.step)).replace("{of}", String(ask.checklist.of))}</span>
+          <ol className="flex flex-col gap-0.5" data-block="person-ask-checklist-steps">
+            {ask.checklist.steps.map((s, i) => (
+              <li key={i} data-block="person-ask-checklist-step" className={i + 1 === ask.checklist?.step ? "font-semibold text-foreground" : "text-foreground"}>{s.done ? "✅" : "🔴"} {i + 1}. {s.text}</li>
+            ))}
+          </ol>
+        </div>
+      )}
       <div className="flex flex-col gap-1.5 text-sm" data-block="person-ask-body">
         {ask.byName && <span className="text-xs text-muted-foreground" data-person-ask-by>{ui.from.replace("{name}", ask.byName)}</span>}
         <span className="font-medium text-foreground text-pretty">{ask.text}</span>
@@ -113,6 +130,7 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         : <PersonAskSecret ask={ask} ui={ui} url={url} onSaved={onSaved} />)}
       <div className="flex flex-wrap items-center justify-end gap-2" data-block="person-ask-actions">
         <Button type="button" variant="ghost" size="sm" className="mr-auto text-muted-foreground" disabled={busy} onClick={() => onCancel(ask)} data-person-ask-cancel>{ui.cancel}</Button>
+        {ask.more ? <span className="basis-full order-last text-xs text-muted-foreground" data-person-ask-more>{ui.moreAfter.replace("{n}", String(ask.more))}</span> : null}
         <Button type="button" variant="ghost" size="sm" onClick={onCollapse}>{ui.collapse}</Button>
         {href && (
           href.startsWith("/")
@@ -123,7 +141,8 @@ export function PersonAskCard({ ask, index, total, ui, lang, dialogUi, busy, url
         {/* 877-3: a creator report closes by «Отправить» / «Не отправлять» in its modal — no «Готово» */}
         {ask.report && <PersonAskReport ask={ask} ui={ui} dialogUi={dialogUi} lang={lang} onSaved={onSaved} onHold={onHold} />}
         {/* 893-7 (Roma 2860): only a checked success closes a card — the press claims it, the asker checks («Проверяю…») */}
-        {!ask.secret && !ask.action && !ask.report && <Button type="button" size="sm" disabled={busy || (ask.answer === true && !reply.trim() && files.length === 0)} onClick={() => onDone(ask, ask.answer ? reply.trim() : undefined)} data-person-ask-done>{ask.claimedAt ? ui.checking : ask.answer ? ui.answerSend : ui.done}</Button>}
+        {ask.options?.map((o, i) => <Button key={i} type="button" size="sm" variant={i ? "outline" : "default"} disabled={busy} onClick={() => onOption(ask, i)} data-person-ask-option={i}>{o}</Button>)}
+        {!ask.secret && !ask.action && !ask.report && !ask.options?.length && <Button type="button" size="sm" disabled={busy || (ask.answer === true && !reply.trim() && files.length === 0)} onClick={() => onDone(ask, ask.answer ? reply.trim() : undefined)} data-person-ask-done>{ask.claimedAt ? ui.checking : ask.answer ? ui.answerSend : ui.done}</Button>}
       </div>
     </div>
   )
