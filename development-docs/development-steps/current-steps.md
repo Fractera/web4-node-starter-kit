@@ -46,6 +46,12 @@ committed; `bash logs/942-release-1335.sh --check` → RELEASE_CHECK_OK on 9d91f
 Roma updates fractera.ai → its Pult must show its own dead-factory card (the server proof) → a new factory in his new
 account → Julia presses again. Then close 942 (summary completed-steps/942-main.md, delete new-steps/942).
 
+**2026-12-10 DAY PLAN (Roma 202–223):** 944 (a stopped subscription: plan new-steps/944/, mocks logs/944-mocks) → 943 (install makes
+the factory first, draft) → the Windows repeat. Roma still to update fractera.ai to 1.3.35 (the server proof of 942).
+**944 in work:** 944-1 committed 52c3d983 (lib/agent-kit/claude-stop.cjs stopOf), 944-2 committed 857f00b2 (stop-line lineFor, per chat,
+buttons, resetWords; 20 tests). NEXT: 944-3 the Pult one screen (page.cjs, claude-signin.cjs, state.ts stop) + a native's Mini App
+(element-page.cjs) → 944-5 measure «together» → 944-4 custom template → 944-6 mocks/build/release.
+
 **(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
 report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
 `t.me/newbot/<factory>/<username>` and Telegram said «you can't access this message. You aren't a member of the chat». The link matches the
