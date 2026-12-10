@@ -1,16 +1,16 @@
 {
-  "version": "1.3.34",
-  "date": "2026-12-09",
+  "version": "1.3.35",
+  "date": "2026-12-10",
   "notes": {
     "en": [
-      "The bot’s name and username are kept on the node: the name is typed and saved, a username only from «New username» — a fresh one Telegram has not taken.",
-      "A new bot token always gets a fresh activation link, and a token of another bot than the planned one is named on the page.",
-      "Every card can be cancelled from its window, on the web and in the Pult: it leaves at once and the agent that asked hears of it."
+      "A bot is called ready only by Telegram’s own answer: a deleted bot or a reset token is found and taken off, and a card tells the architect.",
+      "When the bot factory is down, whoever presses «Create the bot» reads why in plain words instead of Telegram’s «you are not a member of the chat»; the waiting people are named on the factory’s card.",
+      "The bot’s name and username rows in the Pult match the panel: copy, and 🔄 for a fresh username inside its field — in the factory’s window too."
     ],
     "ru": [
-      "Имя бота и имя пользователя хранятся на узле: имя правится и сохраняется, а имя пользователя берётся кнопкой «Новое имя пользователя».",
-      "Новый токен бота всегда получает свежую ссылку активации, а токен не того бота страница называет.",
-      "Любую карточку можно отменить из её окна, в вебе и в Пульте: она уходит сразу, а агент, который просил, узнаёт об этом."
+      "Готовность бота узел узнаёт только у самого Telegram: удалённый бот или сброшенный токен находится и снимается, а карточка сообщает архитектору.",
+      "Если фабрика ботов не работает, тот, кто нажал «Создать бота», читает понятную причину вместо «Вы не состоите в чате», а ждущие бота названы в карточке фабрики.",
+      "Ряды имени и username бота в Пульте теперь как в панели: «копировать» и 🔄 для нового username прямо в поле, и в окне фабрики тоже."
     ]
   }
 }
