@@ -10,79 +10,42 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-09 ~21:50 Canary — written at 63 % of the window, by me for myself)
+## Letter to my next session (2026-12-10 ~11:35 Canary — written at 62 % of the window, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (`npm run person`).
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (`npm run person`). Roma's day plan (202–223): 944 → 945 (new) → 943 → the
+Windows repeat. Speak to him in Russian, warm and short; ONE task with one button per answer (his new law, below).
 
-**Released today:** 1.3.33 (3b163ce1) and 1.3.34 (02178fc4: 940 — the bot's name/username record, the rows as Roma drew them in 133:
-read-only fields with icon buttons «копировать» / «🔄» inside; a fresh activation link per token; «Отменить» on every card, web + Pult,
-lib/node/card-cancel.cjs). Both checked on GitHub (Fractera main = fork main).
+**Released yesterday/today:** 1.3.35 (942: bots believed only by Telegram) — Fractera main = fork main = f770fade; templates custom
+v0.3.286, native v0.1.104. Roma updated fractera.ai to 1.3.35: the watchdog WORKED there (dead factory + 2 dead bots found) — and showed
+my defect → step 945.
 
-**21:46 ROMA STOPPED THE FALLBACK (Telegram 150, verbatim):** «ДАК к черту сейчас запасной вариант я сейчас хочу решить основной вариант
-понять в чем проблема перестань меня заваливать сообщениями в котором я должен принять какое-то решение я обсуждаю». His 149: «Мне не
-понятен вообще этот путь расскажи мне по шагам он вообще может работать? … почему эта ссылка у юли открывает мой чат?». I answered (152):
-the four steps of the factory path; the chat behind the popup is just Julia's last open chat (with Roma), the old app read
-«newbot» as a channel and the next word as a post id; the test — open the invitation on a phone with a fresh Telegram (his own). Card
-eef484a6 withdrawn. His 153 «почему это не произошло?» → my 154 (after the reset): the path was proven on HIS phone 2 Dec (894-1); 894-3 (another person's phone) was never run before Julia; the old-Telegram guess is BROKEN: 22:02 Roma's own phone (worked 2 Dec) fails the same in fractera.ai's Pult (160). FOUND: this node's factory @throughsongs_factory_bot getMe → 401 Unauthorized, yet `bot-factory state` says ready (file only, no getMe/can_manage_bots check). New hypothesis (163): fractera.ai's factory dead or management off → Telegram reads the link as a post. Asked Roma if he revoked/deleted the factory. 164 «не верю, что создавали» → 165: proof = bot-factory-pending.json done {botId 9295146544, dqtfc, 2026-12-02T18:05Z} = @roma_2_b634_bot (a managed_bot update); button code unchanged since 2 Dec (git); the only difference is the factory → the check is getMe can_manage_bots of @fractera_factory_bot ON THAT SERVER. 166 ROOT CAUSE (Roma): his Telegram account was stolen last night, he restored a new one and DELETED all old bots → the factories (here 401, and fractera.ai's) are gone; no guard exists (state reads the file only). My leaning (167): getMe on every factoryLink + on the Pult's open (no timer) → a «Фабрика не работает» card for the architect; then audit other stored bots for the same blindness; fractera.ai needs a new factory under the new account. 168 Roma: «не нужно чтобы сейчас заработало — чтобы никогда не оставались непонятными; давай план». Measured: this Mac's bots — build alive, dqtfc @roma_2_b634_bot DEAD 401 while `npm run telegram` says «1 activated»; main-channel.cjs botExists = a file test too. PLAN sent (169, step 942 when he says «в работу»): one getMe check (alive / 401 dead / management off → try setMySettings once / silent ≠ dead), on use only, no timer; a dead factory leaves the books → the existing factory card (bot-factory-ask.cjs) with the dead @ and who waits; the presser's window instead of Telegram's error (join/page.cjs, tg-app bot-setup.cjs); every bot checked on open (Pult, panel tab, npm run telegram) → «Бот удалён — создать новый»; tests with a fake Telegram + the live stand (this Mac's dead factory); 390 px screenshots → build on his yes → release; the law into the core and template instructions on his word. NEXT: DISCUSS ONLY, build nothing, put no card — wait for his test or his question. The fallback below is ON HOLD.
+**944 (a stopped Claude subscription) — code DONE, not built.** Plan new-steps/944/ (main + substeps), intake 944-intake.md, mocks
+logs/944-mocks/. Commits: 944-1 52c3d983 (lib/agent-kit/claude-stop.cjs), 944-2 857f00b2 (stop-line lineFor/resetWords/buttonsFor),
+944-3 8bc6761b (csStop one screen: Pult + native Mini App; head(s)), 944-5 b92ccc61 (bridge reviveLogin after a sign-in, kit 13/13),
+944-4 in the custom workshop 3266895 + d7fd960 (TgStopGate, tg-claude-stop.*, viewerOfMiniApp; dry release v0.3.287 GREEN),
+RELEASE.json 1.3.36 a17ae23b, core prebuild RC=0 (logs/944-prebuild.log). The run script logs/944-release-custom-and-core-build.sh
+(custom v0.3.287 with his gh key + pin + core build detached) — its card 828081b9 was DROPPED at 11:30 so ONE build carries 944 + 945.
 
-**22:12 STEP 942 IN WORK** (Roma 170 «Вперёд» to plan 169; plan new-steps/942/): **942-1 committed 82c021ab** — the factory believed only by
-Telegram (lib/node/bot-alive.cjs, bot-factory alive/retire/addWaiter, the card names the dead bot + waiters, the presser's words on the
-invitation page and the Pult window). Live: this Mac's factory retired 22:19, card 45d322f7 «Фабрика ботов не работает» sent — Roma told
-(173) to leave it as my stand. Mocks: logs/942-mocks/mk.cjs → scratchpad pult-state/pult-press/join-ru (eyes 390, looked at, fine).
-**942-2 committed d90e7500** (sweep of every bot; live: dqtfc @roma_2_b634_bot retired 22:25, card c10b5947). Roma 176 (22:25) verbatim:
-«Так стоп ты зачем мне опять вывел старую форму в которой невозможно делать исправление названия бот и его юзер Name ? Исправляй эту форму
-она мне не подходит что же это такое одно делаем другое не делаем» → **942-5 committed b66cb12d** (the 133 rows in both Pult windows: copy +
-🔄 inside the username field; factory newUsername kept in data/node/bot-factory-suggest.json). Screenshots sent (178–182).
-Usage limit hit 2026-12-09 ~22:35; back 2026-12-10 09:09 (Roma 187: «Что у нас с фабрикой ботов? Дальнейшие шаги какие?» → my 188).
-**942-3: the law committed 4d6d98fb** (CLAUDE.md §6 sealed + element-instruction.src.md §7); workshops committed custom a1e1308, native
-6be9401; dry releases green; the real release → 403 (the node's token, as in 938) — local tags deleted, never on GitHub. Prebuild of the
-core RC=0 (logs/942-prebuild.log). Roma 189 «Поехали». Run card: `bash logs/942-release-templates-and-core-build.sh` (his gh key, custom
-v0.3.286 + native v0.1.104, pins, workbench push, the core build detached — his press = his yes to the build).
-09:31 Roma pressed: custom v0.3.286 + native v0.1.104 on GitHub, pinned (cdbf7661, 84697662), core built 84697662 (09:40, all back).
-Live: the Pult page serves factory-dead + the 🔄 row (no old text button), /api/node/join serves factoryDown, the panel's cards door
-answers factoryReady false with the two node cards. Card ff048255 closed. Native rollout of CLAUDE.md alone refused (data lacks skills
-element-power, before-a-build of earlier releases) — the elements take the law with their «Обновить» (939 tiles). RELEASE.json 1.3.35
-committed; `bash logs/942-release-1335.sh --check` → RELEASE_CHECK_OK on 9d91f578. 09:50 ✅ 1.3.35 RELEASED (card c0ebdd5f): Fractera main = fork main = f770fade (ls-remote). NEXT:
-Roma updates fractera.ai → its Pult must show its own dead-factory card (the server proof) → a new factory in his new
-account → Julia presses again. Then close 942 (summary completed-steps/942-main.md, delete new-steps/942).
+**945 (NEW, intake new-steps/945-cards-in-a-queue-one-task-at-a-time-draft.md — read it first):** cards come in a queue, one task with
+one button. Roma 140 (verbatim in the intake). The law «One answer, one task» is ALREADY in CLAUDE.md §6 (sealed f2d8e5a0be9a, commit
+below) and element-instruction.src.md §7 (both templates take it with 945's release: `npm run instruction:element -- templates`, commit
+in both workshops, dry releases). NEXT: write 945's plan (person-asks `after`/queue, the next card released on a checked close, urgent
+bypass, bot cards wait for a dead factory, a guard: one new card per agent turn, the bot card text honest), send Roma a short say-back
+with the one open question («после этой ещё N» line?) — ONE message, no card while he discusses; build after his yes; then ONE run card:
+custom v0.3.288 (944-4 + the law) + native v0.1.105 (the law) + pins + the core build; after the build: eyes on a custom element's /tg
+with a simulated stop (an own login, e.g. own-sgnou), `template offer` for this node's custom elements; then logs/944-release-1336.sh
+(copy of logs/942-release-1335.sh: 1.3.36, custom v0.3.288, native v0.1.105) → run card → close 944 and 945 (summaries, delete plans).
 
-**2026-12-10 DAY PLAN (Roma 202–223):** 944 (a stopped subscription: plan new-steps/944/, mocks logs/944-mocks) → 943 (install makes
-the factory first, draft) → the Windows repeat. Roma still to update fractera.ai to 1.3.35 (the server proof of 942).
-**944 in work:** 944-1 committed 52c3d983 (lib/agent-kit/claude-stop.cjs stopOf), 944-2 committed 857f00b2 (stop-line lineFor, per chat,
-buttons, resetWords; 20 tests). 944-3 committed 8bc6761b (csStop one screen: Pult + native Mini App; real-code screenshots logs/944-mocks/real-*.png sent),
-944-5 committed b92ccc61 (a sign-in ending a stop restarts live sessions on that login, bridge master + 13 copies). 944-4 committed in the custom workshop 3266895 + d7fd960 (parts map); its dry release v0.3.287 green. Core prebuild RC=0
-(logs/944-prebuild.log). RELEASE.json 1.3.36 committed a17ae23b. Run card: `bash logs/944-release-custom-and-core-build.sh` (his gh key,
-custom v0.3.287, pin, workbench, the core build detached). AFTER THE BUILD: serve:status = HEAD; this node's custom elements take
-v0.3.287 (`npm run template -- offer custom <id> --dry` then without; their agents merge) — proof on an own-login element (own-sgnou has
-limits) with a simulated claude-state record + eyes 390 of its /ru/tg; then logs/944-release-1336.sh (copy of 942-release-1335.sh with
-1.3.36 / v0.3.287 / v0.1.104) → run card → close 944 (summary, delete new-steps/944).
+**This Mac's cards now:** 45d322f7 «Фабрика ботов не работает» and c10b5947 «Бот для «Рома 2»» (942's live stands — 945 must hide the
+second while the factory is dead). The factory here is dead (@throughsongs_factory_bot 401, retired 2026-12-09 22:19).
 
-**(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
-report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
-`t.me/newbot/<factory>/<username>` and Telegram said «you can't access this message. You aren't a member of the chat». The link matches the
-primary source (core.telegram.org/bots/features#managed-bots; api-changelog: Bot API 9.6, April 3 2026 added t.me/newbot links) — an app
-older than that reads it as a post of @newbot. I told Roma (145): update Telegram on that phone; asked (card eef484a6, --answer): add under
-the button «Не открылось? Обновите Telegram» + a fallback — the bot by hand in @BotFather and BotFather's answer pasted right on the page
-(tokenFrom + getMe, the token in no log), the element gets the bot as through the factory. His answer wakes you; his forwarding the report
-already reads as «yes» — build it: lib/node/join/page.cjs (button ~l.129) and lib/node/join/door.ts (what === "bot" ~l.89; add
-"botToken" → the element's saveToken of the [item] kit, like lib/node/tg-app/bot-door.ts «token»). Also check `tg://newbot?…` as the
-report suggests (only from the primary source core.telegram.org/api/links). Tests with negatives; a 390 px screenshot to Roma BEFORE the
-build card; build only by his run card (`logs/941-core-build.sh` with spawn-free inside); then a release 1.3.35 by the same pattern
-(logs/940-release-1334.sh → 941-release-1335.sh, RELEASE.json 1.3.35).
+**Still open:** 943 draft (install makes the factory first; new-steps/943-install-makes-the-factory-first-draft.md); the Windows repeat
+(steps in Telegram 79, workbench = the fork's main); fractera.ai's new factory under Roma's new account, then Julia presses again.
 
-**Tonight (Roma's Windows back ~01:00 Canary):** his clean Windows repeat — steps in Telegram msg 79 (reboot; delete
-Documents\fractera-test-install and %USERPROFILE%\.fractera; C:\fractera; Claude Code in that folder; phrase «Установи Fractera на этот
-компьютер: https://github.com/aifa-agi/web4-node-starter-kit/tree/workbench»). Criterion: his window and bot, never my log reading.
-Unproven on Windows: the real npm base, the Claude sign-in, the install agent's pty with a .cmd CLI. NOTE: workbench is behind main now —
-push `git push origin HEAD:workbench` before he starts (no pre-push block for workbench).
-
-**Open:** fractera.ai's live proof of 939 (market/stripe «Обновить» tiles); backlog «a second node under another macOS user»; the Pult's
-bot setup still shows a text button «🔄 Новое имя пользователя» (not Roma's icon layout — offer once).
-
-**Clues:** a core build or rebuild ONLY after Roma's explicit yes — the classifier refuses my own `serve.mjs rebuild`; give him a run
-card `bash logs/<step>-core-build.sh`. A screen goes to Roma as a 390 px screenshot of the real page before a release. A card is the last
-message; while Roma talks a design over — no «беру?» card (31: «я не сказал тебе делать я с тобой разговариваю»). One checklist message
-edited in place. Roma's layout taste (133): a value on the left, small icons on the right inside the field, no text buttons, no hint paragraphs.
+**Clues:** the node's token gets 403 on Fractera's repos — template releases go through a run card with `gh auth token` (pattern logs/
+942-*.sh); a core build only by his press; mocks from the real markup (logs/944-mocks/mk-real.cjs) at 390 px before a release;
+claude-state records live in data/node/claude-state/<login>.json (my own turn-end clears `node`); the agent kit master is
+app/[lang]/(architectLayer)/architect/kits/_agent-kit/core → `npm run agent-kit:update -- <group>` for each of the 13 groups.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
