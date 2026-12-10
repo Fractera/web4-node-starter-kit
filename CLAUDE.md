@@ -439,6 +439,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - Development documents — in every case: step → substeps → commit → summary with the hash; a plan with substeps is agreed before code;
   the state is written on every event; a step ends with a context reset.
 - «Done» is two proofs from different planes; a build is never a proof.
+- **«Ready» is the outside world's word, never a file's** (Roma, 2026-12-09, Telegram 168: «чтобы никогда подобные проблемы не
+  оставались непонятными»): a bot, a token, a key or a service is called ready only from its own live answer at the moment of use
+  (`lib/node/bot-alive.cjs` for bots); a refusal gives the one who pressed a window in words and the one who can fix it a card; silence
+  is never death.
 - **A build is weighed before it starts** (the owner, 2026-11-22: «решить задачу с минимальным расходом токенов и времени»): a core
   build, a template release or a server update — first the cases it touches (this computer and a server; a cuid address, a renamed
   one, an own domain), each with its proof, and what else waits to ride in it; one build for all of it, a question to the architect
