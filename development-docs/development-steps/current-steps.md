@@ -10,48 +10,37 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-10 ~11:35 Canary — written at 62 % of the window, by me for myself)
+## Letter to my next session (2026-12-10 ~15:20 Canary — written at 60 % of the window, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (`npm run person`). Roma's day plan (202–223): 944 → 945 (new) → 943 → the
-Windows repeat. Speak to him in Russian, warm and short; ONE task with one button per answer (his new law, below).
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226. My conversation is 8631227e-dafe-4f3e-9780-58cf86c6748b (Roma copied it at 14:33
+from b819a9aa under a711…; the node holds the new id). Roma is tired and was lied to today — read «How Roma and I talk» and the lesson below.
 
-**Released yesterday/today:** 1.3.35 (942: bots believed only by Telegram) — Fractera main = fork main = f770fade; templates custom
-v0.3.286, native v0.1.104. Roma updated fractera.ai to 1.3.35: the watchdog WORKED there (dead factory + 2 dead bots found) — and showed
-my defect → step 945.
+**ONE task now (told him so, 301): the account switch (944-7); the cards (945) are done and ride in the same build.** Plan he knows:
+✅ 1 cards code · 🔴 2 the switch answered from the phone · 🔴 3 ONE run card, the build here · 🔴 4 he switches the account once in the Pult, we
+look that the agent goes on in the same conversation. Servers only after 4 (1.3.36).
 
-**944 (a stopped Claude subscription) — code DONE, not built.** Plan new-steps/944/ (main + substeps), intake 944-intake.md, mocks
-logs/944-mocks/. Commits: 944-1 52c3d983 (lib/agent-kit/claude-stop.cjs), 944-2 857f00b2 (stop-line lineFor/resetWords/buttonsFor),
-944-3 8bc6761b (csStop one screen: Pult + native Mini App; head(s)), 944-5 b92ccc61 (bridge reviveLogin after a sign-in, kit 13/13),
-944-4 in the custom workshop 3266895 + d7fd960 (TgStopGate, tg-claude-stop.*, viewerOfMiniApp; dry release v0.3.287 GREEN),
-RELEASE.json 1.3.36 a17ae23b, core prebuild RC=0 (logs/944-prebuild.log). The run script logs/944-release-custom-and-core-build.sh
-(custom v0.3.287 with his gh key + pin + core build detached) — its card 828081b9 was DROPPED at 11:30 so ONE build carries 944 + 945.
+**944-7 (intake 944/944-intake.md — Roma 248–296 verbatim, the measured Claude Code facts).** Built: lib/agent-kit/dialog.cjs (headless
+xterm: lines, accountQuestion, otherQuestion, choose by looking), lib/agent-kit/account-move.cjs (open/agree/consentFor,
+data/node/account-moves.json), bridge.cjs watchAccount/seeQuestion/answerQuestion + dialog.feed/resize (master kit → 13 groups updated),
+screen.cjs «enter to confirm» case-insensitive, mount.cjs __web4AnswerQuestion, lib/node/terminal-question.cjs (card `term:<key>`,
+options), person-asks options/question/rank urgent, the Pult window buttons + action answer-option, the panel card, my-agent act option,
+claude-login-door (open at start, agree at code), claude-signin.cjs the consent sentence over «Войти», @xterm/headless 6.0.0 exact.
+Tests: scripts/terminal-question.test.mjs 7/7 (real recorded screens), both in prebuild. Proven on the REAL dialog in a test pty
+(scratchpad dialog-probe.mjs, 120 and 60 cols): seen, the cursor checked, «Copy → Go Back → Exit» pressed — nothing approved.
+NOT proven yet: the whole road with his real switch — only after the build (never say «правда» before it).
 
-Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
+**945:** plan 945/945-main.md; the code in the working tree, uncommitted until the prebuild is green (logs/945-prebuild.log, RC line;
+logs/944-7-tsc.log). card-queue.test.mjs 10/10. Templates: custom workshop (945 e210d4b, 944-7 on top), native 6bac98f.
 
-**945 — CODE DONE in the core (not committed until the prebuild is green), templates committed.** Intake/plan new-steps/945/. Roma 239
-(verbatim in the intake): the PRINCIPLE OF LINKED CARDS — a checklist (✅/🔴, «шаг 3 из 4») inside the one card of the current step;
-mock sent 242–244, Roma 245 «Превосходно». Built: lib/node/person-lists.cjs (945-1), person-asks queue/after/checklist/tgWait/
-releaseSoon (945-2), person-asks-telegram release + checklist lines + passed line (945-3), node-chains.cjs «Первые шаги»/«Боты элементов»
-(945-5; sweep checks the factory FIRST, cards 'later', one release), the panel door + Pult state/page + panel card + element `mine`
-(945-4), ask-person checklist/checklist-done/--checklist --step/--after + ===ASK_QUEUED===, the element door (945-6), the law extended
-in CLAUDE.md §6 (sealed f04920dcd9c8) and element-instruction §7, skills act-with-the-person + ask-core. Proofs scripts/card-queue.test.mjs
-10/10 (in prebuild), person-asks 39, start-cards ok. Workshops: custom e210d4b (+944-4 3266895, d7fd960), native 6bac98f.
-VERSIONS: custom v0.3.287 is FREE on GitHub (the 944 dry run took no number) → custom v0.3.287 + native v0.1.105.
-NEXT: core prebuild logs/945-prebuild.log RC=0 → commit the core → dry releases (`npm run template -- release custom v0.3.287 --dry`,
-native v0.1.105 --dry) → Roma: ONE summary + ONE run card `bash logs/945-release-templates-and-core-build.sh` → after the build: eyes on the
-real Pult (this Mac: «Фабрика ботов не работает» 45d322f7 + «Бот для «Рома 2»» c10b5947 should become ONE card «Боты элементов · шаг 1
-из 2»), template offer for custom elements → 1.3.36 (logs/944-release-1336.sh from logs/942-release-1335.sh) → close 944 and 945.
-
-**This Mac's cards now:** 45d322f7 «Фабрика ботов не работает» and c10b5947 «Бот для «Рома 2»» (942's live stands — 945 must hide the
-second while the factory is dead). The factory here is dead (@throughsongs_factory_bot 401, retired 2026-12-09 22:19).
-
-**Still open:** 943 draft (install makes the factory first; new-steps/943-install-makes-the-factory-first-draft.md); the Windows repeat
-(steps in Telegram 79, workbench = the fork's main); fractera.ai's new factory under Roma's new account, then Julia presses again.
-
-**Clues:** the node's token gets 403 on Fractera's repos — template releases go through a run card with `gh auth token` (pattern logs/
-942-*.sh); a core build only by his press; mocks from the real markup (logs/944-mocks/mk-real.cjs) at 390 px before a release;
-claude-state records live in data/node/claude-state/<login>.json (my own turn-end clears `node`); the agent kit master is
-app/[lang]/(architectLayer)/architect/kits/_agent-kit/core → `npm run agent-kit:update -- <group>` for each of the 13 groups.
+NEXT: 1) prebuild RC=0 → commit the core with explicit paths (package.json + package-lock too; never APP-CONFIG / the registry);
+2) dry releases: `npm run template -- release custom v0.3.287 --dry`, `… native v0.1.105 --dry` (v0.3.287 is free on GitHub);
+3) the summary + ONE run card: `bash logs/945-release-templates-and-core-build.sh` (update its header with 944-7);
+4) after the build: `npm run session -- tail`, then tell Roma to switch the account once in the Pult (his hands), watch the bridge log
+   «the conversation goes on under …»; eyes on the Pult: this Mac's two old cards must be ONE «Боты элементов · шаг 1 из 2»;
+5) 1.3.36: logs/944-release-1336.sh from logs/942-release-1335.sh (custom v0.3.287, native v0.1.105) + RELEASE.json notes + 944-7, 945;
+6) close 944 and 945 (summaries, delete plans); then 943, the Windows repeat.
+Lesson (Roma 251): «готово» only with what is NOT live yet said in the same breath; «проверено тестами» ≠ «работает».
+Seen, not done: after every session restart the undelivered Telegram messages are replayed (Roma's 12 came three times).
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
