@@ -44,3 +44,29 @@ person's own is the ordinary case. So the screen differs by kind; to say to Roma
 - Elements on the node's subscription (root, natives, the core's own) never switch alone: their screen sends to the main agent's bot.
 - My nuances (207): an invited person on the node's subscription has no main agent — they read «the architect knows» and the architect gets
   the card; «synchronously» — prove by effect that every session on the node's login takes the new sign-in (restart or not).
+
+## Roma 208 (10:39, verbatim): «перечисли списки экранов которые мы должны сгенерировать прежде чем начнём финальная планирование
+## разработки сохраним эти списки и я думаю что начнём с этого шага потом вернёмся к Windows компьютеру»
+
+### The screens to mock (390 px, from the real Pult / Mini App markup) before the final plan
+Bot messages (Telegram chat):
+- M1 element on the node's subscription — 5-hour limit: reason + reset time + «Открыть главного агента»
+- M2 the same — weekly limit
+- M3 the same — subscription inactive (payment, expired, revoked)
+- M4 element on its own subscription — 5-hour limit: reason + reset + «Открыть приложение»
+- M5 the same — weekly limit
+- M6 the same — inactive
+- M7 the same — no account yet
+- M8 an invited person's element on the node's subscription — «Архитектор уже знает» (no button)
+- M9 the main agent's own bot — the node's subscription stopped: reason + «Открыть Пульт»
+- M10 «🟢 снова отвечает» after the fix
+Mini App (one screen while the subscription is stopped, everything else hidden):
+- S1 an element on its own subscription, limit: crimson banner + countdown, blue «Сменить аккаунт Claude», plan line, warning line
+- S2 the same, inactive: «Войти в Claude» / «Сменить аккаунт Claude»
+- S3 an element (custom or root) on the node's subscription: banner + «Открыть главного агента»
+- S4 a native element's Mini App (the core's three parts) on the node's subscription: as S3
+- S5 an invited person's Mini App on the node's subscription: «Архитектор уже знает»
+- S6 the Pult when the node's subscription stopped: banner, «Сменить аккаунт Claude», plan line, «вместе стоят: N элементов»
+- S7 the sign-in form after «Сменить аккаунт Claude» (exists — shown in sequence)
+- S8 after the sign-in: «Готово…», the screen back to normal
+Not in it: the web panel's pages (Telegram first); the plan multipliers until read on claude.com/pricing.
