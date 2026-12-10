@@ -54,7 +54,7 @@ conversation efd67451 (12:00) — the copy 8631227e (14:33) was never recorded, 
 REPAIRED, NOT BUILT: page-window.cjs askWin options branch + optNote (seen: logs/944-7-window/open.png, the press → answer-option);
 pulse.cjs keepConversation + modes.pulseHooks(mode) `turn-work` + relay + bridge (13 groups). Tests terminal-question +2.
 My conversation now: 1b55958a (recorded by hand in session-mode.json). Card c5c91ed5 was cancelled → step 3 of la7d5e55a is still 🔴.
-NEXT: prebuild logs/944-7-repair-prebuild.log RC=0 → commit → ask Roma for ONE build → he switches once in the Pult (the consent road is
+DONE: prebuild RC=0, commits af1c3085 + e1edd192, told Roma (326–327), the run card of step 3 sent (logs/944-7-core-build.sh). NEXT: his press → the build → he switches once in the Pult (the consent road is
 still NOT proven live) → only then 1.3.36. Servers untouched.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
