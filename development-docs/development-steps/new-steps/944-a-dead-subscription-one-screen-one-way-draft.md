@@ -70,3 +70,10 @@ Mini App (one screen while the subscription is stopped, everything else hidden):
 - S7 the sign-in form after «Сменить аккаунт Claude» (exists — shown in sequence)
 - S8 after the sign-in: «Готово…», the screen back to normal
 Not in it: the web panel's pages (Telegram first); the plan multipliers until read on claude.com/pricing.
+
+## Mocks sent (Roma 211 «Поехали!»; my message 212+, 2026-12-10 ~10:45)
+`logs/944-mocks/mk.cjs` (Pult CSS + static markup, Telegram-like chat) → `logs/944-mocks/*.png`: chat-node (M1–M3), chat-own (M4–M7),
+chat-other (M8, M10), chat-main (M9), S1, S2, S3 (= S4), S5, S6, S8; S7 is the existing sign-in form. Plan figures read on
+claude.com/pricing 2026-12-10: Pro $20 ($17 yearly); Max $100 — «5x Pro usage every 5 hours and every week»; Ultra $200 — «10x Pro usage
+every week», no 5-hour limit for verified accounts. The plan of an account: `claude auth status` → subscriptionType («pro» here).
+Waiting for Roma's corrections before the final plan.
