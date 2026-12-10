@@ -2,7 +2,8 @@
 // screens are the real ones of Claude Code 2.1.341, recorded 2026-12-10 at 120 and 60 columns on a throwaway conversation (e-mails
 // replaced); the fake terminal moves the cursor like the real dialog and, like it, loses the first arrow. No network, no model.
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -132,6 +133,37 @@ await test('a question without an answer: one urgent card with the option as a b
   await tq.gone(r, 'build')
   assert.equal(asks.open(r).length, 0, 'answered at the computer — the card goes')
   delete globalThis.__web4AnswerQuestion
+  rmSync(r, { recursive: true, force: true })
+})
+
+// ✗ 2026-12-10 15:28 (Roma 321): the buttons lived in askCard, the window never called it for this card — «Я выполнил — проверить», «choose-option»
+await test('the card\'s WINDOW draws the option buttons before the standard form — the person never meets «проверить» here', () => {
+  const src = req(join(ROOT, 'lib', 'node', 'tg-app', 'page-window.cjs')).SOURCE
+  const win = src.slice(src.indexOf('function askWin('), src.indexOf('function reportBox('))
+  const at = win.indexOf('else if(a.options&&a.options.length)')
+  assert.ok(at > 0, 'askWin has the options branch')
+  assert.match(win.slice(at, at + 160), /askCard\(a\)/)
+  assert.ok(at < win.indexOf('claimBtn('), 'before the form with «Я выполнил»')
+})
+
+// ✗ 2026-12-10 15:18: a conversation copied in the terminal got its own id, the record kept the old one — the build brought 12:00 back
+await test('a turn names the conversation that really runs; a work session\'s turn and a stopped record change nothing', () => {
+  const r = mkdtempSync(join(tmpdir(), 'pulse-keep-'))
+  cpSync(join(ROOT, 'lib', 'agent-kit'), join(r, 'lib', 'agent-kit'), { recursive: true })
+  const dir = join(r, 'data', 'services', 'shop')
+  mkdirSync(dir, { recursive: true })
+  const OLD = 'efd67451-9fdf-4021-b72c-f0ca0fbf9438'
+  const NEW = '8631227e-dafe-4f3e-9780-58cf86c6748b'
+  const rec = join(dir, 'session-mode.json')
+  const turn = (event, running) => {
+    writeFileSync(rec, JSON.stringify({ running, service: 'shop', conversation: OLD }))
+    spawnSync(process.execPath, [join(r, 'lib', 'agent-kit', 'pulse.cjs'), 'shop', event], { input: JSON.stringify({ session_id: NEW }) })
+    return JSON.parse(readFileSync(rec, 'utf8')).conversation
+  }
+  assert.equal(turn('turn-start', true), NEW)
+  assert.equal(turn('turn-work', true), OLD, 'a work session never takes the record')
+  assert.equal(JSON.parse(readFileSync(join(dir, 'pulse.json'), 'utf8')).last.event, 'turn-start', 'its pulse is kept all the same')
+  assert.equal(turn('turn-start', false), OLD, 'a stopped record is not touched')
   rmSync(r, { recursive: true, force: true })
 })
 

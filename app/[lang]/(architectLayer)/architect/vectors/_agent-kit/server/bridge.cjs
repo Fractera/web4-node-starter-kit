@@ -316,7 +316,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   const extra = { PreToolUse: [...(guard ? [guard] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
   let hooks = memHooks
   // 686-2: пульс — каждой сессии, и рабочей тоже: как закончился ход, записанное кодом (`lib/agent-kit/pulse.cjs`).
-  const pulse = typeof modes.pulseHooks === 'function' ? modes.pulseHooks(element) : null
+  const pulse = typeof modes.pulseHooks === 'function' ? modes.pulseHooks(element, mode) : null
   if (pulse) for (const [event, list] of Object.entries(pulse)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
   // 892-2: the window guard reaches every element's session (`modes.windowGuardHooks`; the main agent has it from the core's settings).
   const windowGuard = typeof modes.windowGuardHooks === 'function' ? modes.windowGuardHooks(element) : null

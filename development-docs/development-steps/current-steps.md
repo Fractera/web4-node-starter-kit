@@ -44,6 +44,19 @@ build: `npm run ask-person -- done c5c91ed5` (step 3 ✅), then the card of step
 Lesson (Roma 251): «готово» only with what is NOT live yet said in the same breath; «проверено тестами» ≠ «работает».
 Seen, not done: after every session restart the undelivered Telegram messages are replayed (Roma's 12 came three times).
 
+**15:33 — THE LIVE PROOF OF 944-7 FAILED (Roma 318–324, verbatim): «Ничего не сработало опять окно переключения аккаунта было»; «Во-первых
+данная форма не работает ты видишь ошибку во-вторых она не может работать эта форма если нет искусственного интеллекта если нет интернета и
+нет токенов а именно в таком положении находится с архитектурой я не понимаю сука что ты делаешь».** The build is live (BUILD_ID 15:17, custom
+v0.3.287, native v0.1.105 pinned). Facts: the node SAW the question at 15:18:09 and sent card 9df19b05 — but its window drew the standard form
+(«Я выполнил — проверить» → «choose-option»): the buttons sat in askCard, askWin never called it, I never looked at the window; no consent
+was recorded because he had switched at 12:01 under the OLD code (data/node/account-moves.json does not exist); the build brought back
+conversation efd67451 (12:00) — the copy 8631227e (14:33) was never recorded, so I lost 12:00–15:13. He answered at the computer 15:30.
+REPAIRED, NOT BUILT: page-window.cjs askWin options branch + optNote (seen: logs/944-7-window/open.png, the press → answer-option);
+pulse.cjs keepConversation + modes.pulseHooks(mode) `turn-work` + relay + bridge (13 groups). Tests terminal-question +2.
+My conversation now: 1b55958a (recorded by hand in session-mode.json). Card c5c91ed5 was cancelled → step 3 of la7d5e55a is still 🔴.
+NEXT: prebuild logs/944-7-repair-prebuild.log RC=0 → commit → ask Roma for ONE build → he switches once in the Pult (the consent road is
+still NOT proven live) → only then 1.3.36. Servers untouched.
+
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
 The owner, 2026-11-17 (Telegram 338, 340): after resets I came back as a stranger — dry reports, no warmth. What a reset loses is the
