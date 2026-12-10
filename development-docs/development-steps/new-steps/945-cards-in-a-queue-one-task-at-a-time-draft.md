@@ -11,6 +11,19 @@ Report: `development-docs/reports/from-fractera-ai-one-answer-one-task-2026-12-1
 
 ## Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
 
+## Roma 239 + 240 (2026-12-10 11:34, verbatim) — THE SHAPE: linked cards as a checklist, not only the factory
+«Подожди ну дело же не только фабрики если ты правильно меня понял то это принцип связанных карточек то есть не только с фабрика но и в
+любом другом кейсе может возникнуть такое ситуация провод хочет предложить несколько карточек вместо этого он должен предоставить чеклист в
+котором скажет что теперь нам предстоит выполнить низкое действие: 1, два, три и так далее и будет выдавать по одной карточке соответствии
+со степенью важности в каждом следующем ответе будет возвращать чеклист сколько из данных карточек уже пройдено и создавать новую карточку
+понимаешь о чем я? Это вообще не только про фабрику. Покажи мне скриншот с чек листам хочу чтобы он был и красивых и зелёных и красных
+эмоджи предположимпервый второй выполнен третий четвёртый невыполненным, потом текст мы находимся на шаги три из четыре пожалуйста
+активируйте эту карточку ну или как-нибудь да? Нарисуй играл» — 240: «Последнее слово правильно читается так: нарисуй экран».
+My say-back + the mock (Telegram 242–244, logs/945-mocks/945-telegram.png and 945-pult.png, generator logs/945-mocks/mk.cjs): several
+linked steps → a checklist inside the ONE card of the current step (✅ done, 🔴 not yet, «шаг 3 из 4»); by importance (what others need
+first); a step closed by its check → the next card with the updated checklist; agents and the node alike; urgent (a build, a payment)
+never waits. The open question «после этой ещё N» is answered by his checklist itself. WAITING for his «да» / «поправь».
+
 ## What happened (the server proof of 942 — and its defect)
 After 1.3.35 the watchdog worked on fractera.ai: it found the dead factory and two dead element bots — and put THREE cards in 0.2 s:
 «Бот для «Личный штаб»», «Бот для «f2f-marketplace»» (each promising «одним нажатием»), then «Фабрика ботов не работает». The first two

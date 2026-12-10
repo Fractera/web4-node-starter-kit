@@ -28,15 +28,15 @@ RELEASE.json 1.3.36 a17ae23b, core prebuild RC=0 (logs/944-prebuild.log). The ru
 
 Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
 
-**945 (NEW, intake new-steps/945-cards-in-a-queue-one-task-at-a-time-draft.md — read it first):** cards come in a queue, one task with
-one button. Roma 140 (verbatim in the intake). The law «One answer, one task» is ALREADY in CLAUDE.md §6 (sealed f2d8e5a0be9a, commit
-below) and element-instruction.src.md §7 (both templates take it with 945's release: `npm run instruction:element -- templates`, commit
-in both workshops, dry releases). NEXT: write 945's plan (person-asks `after`/queue, the next card released on a checked close, urgent
-bypass, bot cards wait for a dead factory, a guard: one new card per agent turn, the bot card text honest), send Roma a short say-back
-with the one open question («после этой ещё N» line?) — ONE message, no card while he discusses; build after his yes; then ONE run card:
-custom v0.3.288 (944-4 + the law) + native v0.1.105 (the law) + pins + the core build; after the build: eyes on a custom element's /tg
-with a simulated stop (an own login, e.g. own-sgnou), `template offer` for this node's custom elements; then logs/944-release-1336.sh
-(copy of logs/942-release-1335.sh: 1.3.36, custom v0.3.288, native v0.1.105) → run card → close 944 and 945 (summaries, delete plans).
+**945 (NEW, intake new-steps/945-cards-in-a-queue-one-task-at-a-time-draft.md — read it first):** Roma 239 (11:34, verbatim in the
+intake): it is the PRINCIPLE OF LINKED CARDS, not the factory — several steps → a checklist (✅/🔴, «шаг 3 из 4») inside the one card of the
+current step, by importance, the next card after a checked close. Mock sent (Telegram 242–244, logs/945-mocks/), WAITING for «да»/«поправь».
+The law «One answer, one task» is ALREADY in CLAUDE.md §6 (sealed) and element-instruction.src.md §7 (both templates take it with 945's
+release: `npm run instruction:element -- templates`, commit in both workshops, dry releases) — extend it with the checklist after his yes.
+After his yes: the plan new-steps/945/ (person-asks: `list` = a checklist of linked cards, the front only, `after`, release on a checked
+close, the Telegram message carries the checklist; bot cards after the factory; the node's own chains — start, factory→bots), code, tests;
+then ONE run card: custom v0.3.288 (944-4 + the law) + native v0.1.105 (the law) + pins + the core build; after the build: eyes on a custom
+element's /tg with a simulated stop (own-sgnou), `template offer`; then logs/944-release-1336.sh → run card → close 944 and 945.
 
 **This Mac's cards now:** 45d322f7 «Фабрика ботов не работает» and c10b5947 «Бот для «Рома 2»» (942's live stands — 945 must hide the
 second while the factory is dead). The factory here is dead (@throughsongs_factory_bot 401, retired 2026-12-09 22:19).
