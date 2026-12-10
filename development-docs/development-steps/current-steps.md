@@ -26,6 +26,8 @@ logs/944-mocks/. Commits: 944-1 52c3d983 (lib/agent-kit/claude-stop.cjs), 944-2 
 RELEASE.json 1.3.36 a17ae23b, core prebuild RC=0 (logs/944-prebuild.log). The run script logs/944-release-custom-and-core-build.sh
 (custom v0.3.287 with his gh key + pin + core build detached) — its card 828081b9 was DROPPED at 11:30 so ONE build carries 944 + 945.
 
+Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
+
 **945 (NEW, intake new-steps/945-cards-in-a-queue-one-task-at-a-time-draft.md — read it first):** cards come in a queue, one task with
 one button. Roma 140 (verbatim in the intake). The law «One answer, one task» is ALREADY in CLAUDE.md §6 (sealed f2d8e5a0be9a, commit
 below) and element-instruction.src.md §7 (both templates take it with 945's release: `npm run instruction:element -- templates`, commit

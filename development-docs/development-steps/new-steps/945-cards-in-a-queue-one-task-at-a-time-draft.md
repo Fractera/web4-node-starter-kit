@@ -9,6 +9,8 @@ Report: `development-docs/reports/from-fractera-ai-one-answer-one-task-2026-12-1
 ты мне сейчас передал это какое-то непонятная лента. Насколько я понимаю я хочу начать с первого сообщения а оно упрется в предел третьего?
 Потому что раньше мне сделаю фабрику и не смогу выполнить первые так? То есть твой ответ структурнозагнал бы пользователя в тупик?»
 
+## Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
+
 ## What happened (the server proof of 942 — and its defect)
 After 1.3.35 the watchdog worked on fractera.ai: it found the dead factory and two dead element bots — and put THREE cards in 0.2 s:
 «Бот для «Личный штаб»», «Бот для «f2f-marketplace»» (each promising «одним нажатием»), then «Фабрика ботов не работает». The first two
