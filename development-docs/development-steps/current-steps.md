@@ -42,8 +42,8 @@ v0.3.286 + native v0.1.104, pins, workbench push, the core build detached — hi
 Live: the Pult page serves factory-dead + the 🔄 row (no old text button), /api/node/join serves factoryDown, the panel's cards door
 answers factoryReady false with the two node cards. Card ff048255 closed. Native rollout of CLAUDE.md alone refused (data lacks skills
 element-power, before-a-build of earlier releases) — the elements take the law with their «Обновить» (939 tiles). RELEASE.json 1.3.35
-committed; `bash logs/942-release-1335.sh --check` → RELEASE_CHECK_OK on 9d91f578. NEXT: run card for the release → after
-===RELEASE_DONE=== Roma updates fractera.ai → its Pult must show its own dead-factory card (the server proof) → a new factory in his new
+committed; `bash logs/942-release-1335.sh --check` → RELEASE_CHECK_OK on 9d91f578. 09:50 ✅ 1.3.35 RELEASED (card c0ebdd5f): Fractera main = fork main = f770fade (ls-remote). NEXT:
+Roma updates fractera.ai → its Pult must show its own dead-factory card (the server proof) → a new factory in his new
 account → Julia presses again. Then close 942 (summary completed-steps/942-main.md, delete new-steps/942).
 
 **(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
