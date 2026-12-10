@@ -32,7 +32,9 @@ NOT proven yet: the whole road with his real switch — only after the build (ne
 **945:** plan 945/945-main.md. CORE COMMITTED 0ae8f887 (945 + 944-7, all 179 prebuild commands green, tsc 0, notes of 1.3.36 with five lines).
 Templates: custom workshop e210d4b (945) + 1275a60 (944-7), native 6bac98f; dry releases — logs/945-dry-custom.log, 945-dry-native.log (RC line).
 
-NEXT: 1) dry releases RC=0 → the summary to Roma + ONE run card `bash logs/945-release-templates-and-core-build.sh` (he presses = his yes);
+NOW (15:12): both dry releases green; the run card c5c91ed5 sent (Telegram, step 3 of the checklist la7d5e55a «Смена аккаунта и карточки»,
+steps 1–2 ✅) — his press runs logs/945-release-templates-and-core-build.sh (logs/run-c5c91ed5.log). NEXT: 1) after ===RUN_DONE=== and the
+build: `npm run ask-person -- done c5c91ed5` (step 3 ✅), then the card of step 4 `--checklist la7d5e55a --step 4` (he switches the account);
 2) after the build (I come back by myself in this conversation): logs/run-<card>.log ===RUN_DONE===, the build's builtAt, `npm run eyes` on the
    Pult — this Mac's two old cards must be ONE «Боты элементов · шаг 1 из 2»;
 3) step 4 he knows: he switches the account ONCE in the Pult («Сменить аккаунт Claude» — the form now says Claude's question); I watch the
