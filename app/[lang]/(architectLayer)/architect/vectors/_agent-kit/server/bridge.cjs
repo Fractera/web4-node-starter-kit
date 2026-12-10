@@ -1158,17 +1158,18 @@ async function onDeaf(s, element, why) {
   return restartSame(s, element, 'channel-heal')
 }
 
-/** 944-5: after a sign-in ended a stop — the live sessions on that login, one by one, in their same conversations. */
+/** 944-5: after a proven sign-in — the live sessions on that login, each in its same conversation once its turn ends (a turn is never
+ *  cut, and an agent busy for an hour never holds the others on the old account). */
 async function reviveLogin(login) {
   const stop = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-stop.cjs'))
-  for (const id of stop.liveOn(process.cwd(), login, (x) => session.current(x))) {
+  await Promise.all(stop.liveOn(process.cwd(), login, (x) => session.current(x)).map(async (id) => {
     const s = session.current(id)
-    if (!s) continue
-    const idle = await whenIdle(s, { maxMs: 10 * 60_000 })
-    if (!idle || session.current(id) !== s) continue
-    await restartSame(s, id, 'claude-signed-in').catch(() => null)
-    console.log(`[claude] ${id}: the account is signed in again — the session continues on it`)
-  }
+    if (!s) return
+    const idle = await whenIdle(s, { maxMs: 6 * 60 * 60_000 })
+    if (!idle || session.current(id) !== s) return console.log(`[claude] ${id}: not restarted after the sign-in — ${idle ? 'another session took its place' : 'its screen never went quiet'}`)
+    const r = await restartSame(s, id, 'claude-signed-in').catch(() => null)
+    console.log(`[claude] ${id}: ${r?.ok ? 'restarted on the new sign-in, the same conversation' : `did not restart on the new sign-in (${r?.reason ?? 'error'})`}`)
+  }))
 }
 
 /** 781-3: the same conversation, the same model, effort, pass and ultracode — a new process, so a new plugin. */
@@ -1704,10 +1705,12 @@ async function claudeLogin(service, { do: what, code } = {}) {
       onSignedIn: (svc) => {
         const st = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs'))
         const login = st.loginOf(process.cwd(), svc)
-        // 944-5 (Roma 206: «Все связанные нативные и кастомные элементы синхронно обновлены»): the account STOOD and is signed in again —
-        // every live session on that login restarts in its same conversation once its screen is quiet, so it runs on the new sign-in; a
-        // running Claude Code is never trusted to re-read the account by itself, and a sleeping one takes it at its next start
-        if (st.clear(process.cwd(), login)) void reviveLogin(login).catch(() => {})
+        // 944-5 (Roma 206: «Все связанные нативные и кастомные элементы синхронно обновлены»): every live session on that login restarts in
+        // its same conversation once its screen is quiet, so it runs on the new sign-in; a running Claude Code is never trusted to re-read
+        // the account by itself, and a sleeping one takes it at its next start. 944-7: ALWAYS, not only after a stop — an account changed
+        // while its limit was not used up left every live agent on the old one, silently
+        st.clear(process.cwd(), login)
+        void reviveLogin(login).catch((e) => console.log(`[claude] after the sign-in: ${e?.message ?? e}`))
       },
     })
   }

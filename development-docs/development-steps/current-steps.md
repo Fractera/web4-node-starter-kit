@@ -54,8 +54,12 @@ conversation efd67451 (12:00) — the copy 8631227e (14:33) was never recorded, 
 REPAIRED, NOT BUILT: page-window.cjs askWin options branch + optNote (seen: logs/944-7-window/open.png, the press → answer-option);
 pulse.cjs keepConversation + modes.pulseHooks(mode) `turn-work` + relay + bridge (13 groups). Tests terminal-question +2.
 My conversation now: 1b55958a (recorded by hand in session-mode.json). Card c5c91ed5 was cancelled → step 3 of la7d5e55a is still 🔴.
-DONE: prebuild RC=0, commits af1c3085 + e1edd192, told Roma (326–327), the run card of step 3 sent (logs/944-7-core-build.sh). NEXT: his press → the build → he switches once in the Pult (the consent road is
-still NOT proven live) → only then 1.3.36. Servers untouched.
+BUILT 15:45 (50ea2105, card b0861397 done, step 3 ✅): the live Pult serves the repaired window; I came back into 1b55958a by myself — the
+conversation record is PROVEN live. Walking the switch road before asking Roma I found the next hole: reviveLogin ran only after a STOP — an
+account changed while its limit was not used up left live agents on the old one. Repaired (always, in parallel), prebuild RC=0, NOT BUILT.
+~/.claude.json already approves a711…→r672… («don't ask again»): a switch that way raises no question; the consent road shows on another pair.
+NEXT: Roma presses the second build card (logs/944-7-core-build.sh) → check builtAt → the card of step 4 (`--checklist la7d5e55a --step 4`): he
+switches once in the Pult; watch logs/web4-out.log «restarted on the new sign-in, the same conversation» / «goes on under» → then 1.3.36.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 

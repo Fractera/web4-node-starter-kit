@@ -146,6 +146,15 @@ await test('the card\'s WINDOW draws the option buttons before the standard form
   assert.ok(at < win.indexOf('claimBtn('), 'before the form with «Я выполнил»')
 })
 
+// ✗ found 2026-12-10 15:47 on the way to the live proof: the restart hung on `if (st.clear(…))` — no stop, no restart, the old account
+await test('a proven sign-in restarts the live sessions whether the account stood or not', () => {
+  const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  const at = src.indexOf('onSignedIn: (svc) => {')
+  const body = src.slice(at, src.indexOf('})', at))
+  assert.match(body, /\n\s*void reviveLogin\(login\)/)
+  assert.doesNotMatch(body, /if \(st\.clear/)
+})
+
 // ✗ 2026-12-10 15:18: a conversation copied in the terminal got its own id, the record kept the old one — the build brought 12:00 back
 await test('a turn names the conversation that really runs; a work session\'s turn and a stopped record change nothing', () => {
   const r = mkdtempSync(join(tmpdir(), 'pulse-keep-'))
