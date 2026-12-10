@@ -38,9 +38,13 @@ Usage limit hit 2026-12-09 ~22:35; back 2026-12-10 09:09 (Roma 187: «Что у 
 6be9401; dry releases green; the real release → 403 (the node's token, as in 938) — local tags deleted, never on GitHub. Prebuild of the
 core RC=0 (logs/942-prebuild.log). Roma 189 «Поехали». Run card: `bash logs/942-release-templates-and-core-build.sh` (his gh key, custom
 v0.3.286 + native v0.1.104, pins, workbench push, the core build detached — his press = his yes to the build).
-AFTER THE BUILD: serve:status, /api/health = HEAD; live proof — the Pult's factory window (dead factory words, 🔄 row), the panel cards;
-`npm run instruction:element -- element <dir>` for the node's elements + verify-elements; RELEASE.json 1.3.35 + logs/942-release-1335.sh
-(pattern logs/940-release-1334.sh) → run card → Roma updates fractera.ai → its Pult shows its dead factory → he makes a new one.
+09:31 Roma pressed: custom v0.3.286 + native v0.1.104 on GitHub, pinned (cdbf7661, 84697662), core built 84697662 (09:40, all back).
+Live: the Pult page serves factory-dead + the 🔄 row (no old text button), /api/node/join serves factoryDown, the panel's cards door
+answers factoryReady false with the two node cards. Card ff048255 closed. Native rollout of CLAUDE.md alone refused (data lacks skills
+element-power, before-a-build of earlier releases) — the elements take the law with their «Обновить» (939 tiles). RELEASE.json 1.3.35
+committed; `bash logs/942-release-1335.sh --check` → RELEASE_CHECK_OK on 9d91f578. NEXT: run card for the release → after
+===RELEASE_DONE=== Roma updates fractera.ai → its Pult must show its own dead-factory card (the server proof) → a new factory in his new
+account → Julia presses again. Then close 942 (summary completed-steps/942-main.md, delete new-steps/942).
 
 **(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
 report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
