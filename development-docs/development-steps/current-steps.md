@@ -28,15 +28,19 @@ RELEASE.json 1.3.36 a17ae23b, core prebuild RC=0 (logs/944-prebuild.log). The ru
 
 Roma 235 (2026-12-10 11:28, verbatim): «Пожалуйста обработай эту претензию она касается инструкций для кастомных и нативных элементов но может быть касается в том числе ядра подумай я бы хотел запустить сборку одновременно с этим решением свою предыдущую карточку пока отмени создашь новую под готовности да?» — done as he says: card 828081b9 dropped, ONE build for 944 + 945, a new run card when ready; the law goes to the core AND both templates.
 
-**945 (NEW, intake new-steps/945/945-intake.md, plan 945/945-main.md — read it first):** Roma 239 (11:34, verbatim in the
-intake): it is the PRINCIPLE OF LINKED CARDS, not the factory — several steps → a checklist (✅/🔴, «шаг 3 из 4») inside the one card of the
-current step, by importance, the next card after a checked close. Mock sent (Telegram 242–244, logs/945-mocks/); Roma 245 (11:42): «Превосходно» — building now, plan 945/945-main.md.
-The law «One answer, one task» is ALREADY in CLAUDE.md §6 (sealed) and element-instruction.src.md §7 (both templates take it with 945's
-release: `npm run instruction:element -- templates`, commit in both workshops, dry releases) — extend it with the checklist after his yes.
-After his yes: the plan new-steps/945/ (person-asks: `list` = a checklist of linked cards, the front only, `after`, release on a checked
-close, the Telegram message carries the checklist; bot cards after the factory; the node's own chains — start, factory→bots), code, tests;
-then ONE run card: custom v0.3.288 (944-4 + the law) + native v0.1.105 (the law) + pins + the core build; after the build: eyes on a custom
-element's /tg with a simulated stop (own-sgnou), `template offer`; then logs/944-release-1336.sh → run card → close 944 and 945.
+**945 — CODE DONE in the core (not committed until the prebuild is green), templates committed.** Intake/plan new-steps/945/. Roma 239
+(verbatim in the intake): the PRINCIPLE OF LINKED CARDS — a checklist (✅/🔴, «шаг 3 из 4») inside the one card of the current step;
+mock sent 242–244, Roma 245 «Превосходно». Built: lib/node/person-lists.cjs (945-1), person-asks queue/after/checklist/tgWait/
+releaseSoon (945-2), person-asks-telegram release + checklist lines + passed line (945-3), node-chains.cjs «Первые шаги»/«Боты элементов»
+(945-5; sweep checks the factory FIRST, cards 'later', one release), the panel door + Pult state/page + panel card + element `mine`
+(945-4), ask-person checklist/checklist-done/--checklist --step/--after + ===ASK_QUEUED===, the element door (945-6), the law extended
+in CLAUDE.md §6 (sealed f04920dcd9c8) and element-instruction §7, skills act-with-the-person + ask-core. Proofs scripts/card-queue.test.mjs
+10/10 (in prebuild), person-asks 39, start-cards ok. Workshops: custom e210d4b (+944-4 3266895, d7fd960), native 6bac98f.
+VERSIONS: custom v0.3.287 is FREE on GitHub (the 944 dry run took no number) → custom v0.3.287 + native v0.1.105.
+NEXT: core prebuild logs/945-prebuild.log RC=0 → commit the core → dry releases (`npm run template -- release custom v0.3.287 --dry`,
+native v0.1.105 --dry) → Roma: ONE summary + ONE run card `bash logs/945-release-templates-and-core-build.sh` → after the build: eyes on the
+real Pult (this Mac: «Фабрика ботов не работает» 45d322f7 + «Бот для «Рома 2»» c10b5947 should become ONE card «Боты элементов · шаг 1
+из 2»), template offer for custom elements → 1.3.36 (logs/944-release-1336.sh from logs/942-release-1335.sh) → close 944 and 945.
 
 **This Mac's cards now:** 45d322f7 «Фабрика ботов не работает» and c10b5947 «Бот для «Рома 2»» (942's live stands — 945 must hide the
 second while the factory is dead). The factory here is dead (@throughsongs_factory_bot 401, retired 2026-12-09 22:19).
