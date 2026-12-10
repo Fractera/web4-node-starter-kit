@@ -1,16 +1,16 @@
 {
-  "version": "1.3.35",
+  "version": "1.3.36",
   "date": "2026-12-10",
   "notes": {
     "en": [
-      "A bot is called ready only by Telegram’s own answer: a deleted bot or a reset token is found and taken off, and a card tells the architect.",
-      "When the bot factory is down, whoever presses «Create the bot» reads why in plain words instead of Telegram’s «you are not a member of the chat»; the waiting people are named on the factory’s card.",
-      "The bot’s name and username rows in the Pult match the panel: copy, and 🔄 for a fresh username inside its field — in the factory’s window too."
+      "When a Claude subscription stops, the bot says why (the 5-hour or the weekly limit, a refused or a missing account), when it resets on your clock, and where to fix it — with one button.",
+      "While the account stands, the Pult and every element’s Mini App show one screen: the reason with a countdown, «Change the Claude account» or «Sign in», your plan and what Max or Ultra would give.",
+      "Elements on the node’s subscription send you to the main agent; once you sign in again, every agent on it comes back in its own conversation."
     ],
     "ru": [
-      "Готовность бота узел узнаёт только у самого Telegram: удалённый бот или сброшенный токен находится и снимается, а карточка сообщает архитектору.",
-      "Если фабрика ботов не работает, тот, кто нажал «Создать бота», читает понятную причину вместо «Вы не состоите в чате», а ждущие бота названы в карточке фабрики.",
-      "Ряды имени и username бота в Пульте теперь как в панели: «копировать» и 🔄 для нового username прямо в поле, и в окне фабрики тоже."
+      "Когда подписка Claude встаёт, бот говорит почему (лимит 5 часов, недельный лимит, подписка не принята или аккаунта нет), когда сброс по вашим часам и где это лечится, с одной кнопкой.",
+      "Пока аккаунт стоит, Пульт и приложение каждого элемента показывают один экран: причина с обратным отсчётом, «Сменить аккаунт Claude» или «Войти», ваш тариф и что дали бы Max или Ultra.",
+      "Элементы на подписке узла отправляют к главному агенту; как только вы снова вошли, каждый агент на ней возвращается в свой разговор."
     ]
   }
 }
