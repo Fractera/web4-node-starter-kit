@@ -38,10 +38,10 @@ await t('the measured stop of fractera.ai: one line in the main bot, the second 
   for (let i = 0; i < 6; i++) assert.equal(await line.run(root, 'build', 'stop', stop('oauth_org_not_allowed'), tg), 'already')
   assert.equal(tg.out.length, 1)
   assert.equal(tg.out[0].bot, 'TOKEN-build')
-  assert.match(tg.out[0].text, /Главный агент не может ответить: Claude не принимает подписку/)
+  // 944-2: the main bot says the node's subscription is refused, who stands, the cause only as Claude says it, and where — the Pult
+  assert.match(tg.out[0].text, /Claude не принимает подписку узла: главный агент стоит/)
   assert.match(tg.out[0].text, /обычно причина в просроченной оплате/)
-  assert.match(tg.out[0].text, /https:\/\/claude\.ai\/settings\/billing/)
-  assert.match(tg.out[0].text, /\/ru\/build\/subscription \(откроется только на этом компьютере\)/)
+  assert.match(tg.out[0].text, /Войти заново или другим своим аккаунтом — в Пульте/)
 })
 await t('every account error is said; a server error, a long answer and an unknown one are not (negative)', async () => {
   for (const e of ['oauth_org_not_allowed', 'billing_error', 'account_on_hold', 'authentication_failed', 'rate_limit']) assert.equal(await line.run(node(), 'build', 'stop', stop(e), telegram()), 'sent', e)
@@ -56,11 +56,12 @@ await t('the cause is said only when Claude names it; nothing of the session is 
   const due = telegram(); await line.run(node(), 'build', 'stop', stop('billing_error'), due)
   assert.doesNotMatch(due.out[0].text, /API|ключ/i)
 })
-await t('a limit: Claude\'s own reset time, and never another account or a payment', async () => {
+await t('a limit with nothing measured: Claude\'s own reset time, never a payment or its other words (944-2: the Pult is where to switch)', async () => {
   const tg = telegram()
   await line.run(node(), 'build', 'stop', stop('rate_limit', "You've hit your 5-hour limit · resets 3:10pm (Atlantic/Canary) · out of usage credits"), tg)
   assert.match(tg.out[0].text, /лимит обновится: 3:10pm \(Atlantic\/Canary\)\./)
-  assert.doesNotMatch(tg.out[0].text, /https?:|аккаунт|credits|войдите/i)
+  assert.match(tg.out[0].text, /Сменить аккаунт или посмотреть тарифы — в Пульте/)
+  assert.doesNotMatch(tg.out[0].text, /https?:|credits|оплат/i)
   const week = telegram(); await line.run(node(), 'build', 'stop', stop('rate_limit', 'limit · resets Dec 4, 11am (Europe/Madrid)'), week)
   assert.match(week.out[0].text, /обновится: Dec 4, 11am \(Europe\/Madrid\)\./)
   for (const said of ['API Error: Rate limit reached', 'resets SECRET word at evil.example', 'resets 5 secrets']) {
@@ -131,28 +132,70 @@ await t('898-5: the main bot\'s line opens the Pult\'s sign-in window; the words
   const root = node(); https(root); const tg = telegram()
   assert.equal(await line.run(root, 'build', 'stop', stop('authentication_failed'), tg), 'sent')
   const b = button(tg.out[0])
-  assert.equal(b.text, 'Войти в Claude'); assert.equal(b.web_app.url, 'https://abc.trycloudflare.com/api/node/tg-app?lang=ru&open=claude:build')
-  assert.match(tg.out[0].text, /кнопкой ниже: форма откроется прямо в Telegram/); assert.doesNotMatch(tg.out[0].text, /только на этом компьютере/)
+  assert.equal(b.text, 'Открыть Пульт'); assert.equal(b.web_app.url, 'https://abc.trycloudflare.com/api/node/tg-app?lang=ru&open=claude:build')
+  assert.match(tg.out[0].text, /в Пульте/); assert.doesNotMatch(tg.out[0].text, /только на этом компьютере/)
 })
 await t('898-5: an element on its own account — its own bot opens the core\'s sign-in page under its own signature', async () => {
   const root = node(); https(root); bot(root, 'fc4vk'); registry(root, [{ id: 'fc4vk', kind: 'user' }]); const tg = telegram()
   assert.equal(await line.run(root, 'fc4vk', 'stop', stop('authentication_failed', '', 'own'), tg), 'sent')
   assert.equal(button(tg.out[0]).web_app.url, 'https://abc.trycloudflare.com/api/node/tg-app?el=fc4vk&view=claude&lang=ru')
 })
-await t('898-5: a custom element on the node\'s account — its bot gets NO sign-in button (the node\'s account is the architect\'s); a native\'s does', async () => {
+await t('944-2 (Roma 206): a custom element and a native on the node\'s account — never a sign-in of the node\'s account from their bots; «Открыть главного агента»', async () => {
   const root = node(); https(root); bot(root, 'fc4vk'); bot(root, 'market'); registry(root, [{ id: 'fc4vk', kind: 'user' }, { id: 'market', kind: 'native' }]); const tg = telegram()
+  writeFileSync(join(root, 'data', 'services', 'build', 'channel', 'telegram', 'bot.json'), JSON.stringify({ username: 'Node_main_bot' }))
   await line.run(root, 'fc4vk', 'stop', stop('authentication_failed', '', 'node'), tg)
   await line.run(root, 'market', 'stop', stop('authentication_failed', '', 'node'), tg)
   const byBot = Object.fromEntries(tg.out.map((m) => [m.bot, m]))
-  assert.equal(button(byBot['TOKEN-fc4vk']), undefined)
-  assert.match(button(byBot['TOKEN-market']).web_app.url, /\?el=market&view=claude/)
+  for (const b of ['TOKEN-fc4vk', 'TOKEN-market']) {
+    assert.deepEqual(button(byBot[b]), { text: 'Открыть главного агента', url: 'https://t.me/Node_main_bot' }, b)
+    assert.match(byBot[b].text, /Почините её у главного агента — все элементы оживут вместе/)
+    assert.equal(button(byBot[b]).web_app, undefined, 'no sign-in window of the node\'s account from an element\'s bot')
+  }
 })
 await t('898-5: «Not logged in» on the start screen — its own words, the button; a limit never gets a sign-in button', async () => {
   const root = node(); https(root); const tg = telegram()
   assert.equal(await line.run(root, 'build', 'stop', stop('not_logged_in', ''), tg), 'sent')
-  assert.match(tg.out[0].text, /не может начать работу: Claude Code не вошёл в аккаунт/); assert.ok(button(tg.out[0]))
+  assert.match(tg.out[0].text, /Главный агент не вошёл в аккаунт Claude/); assert.ok(button(tg.out[0]))
   const lim = node(); https(lim); const tl = telegram()
-  await line.run(lim, 'build', 'stop', stop('rate_limit', 'resets 3pm'), tl); assert.equal(tl.out[0].reply_markup, undefined)
+  await line.run(lim, 'build', 'stop', stop('rate_limit', 'resets 3pm'), tl)
+  assert.deepEqual(button(tl.out[0]), { text: 'Открыть Пульт', web_app: { url: 'https://abc.trycloudflare.com/api/node/tg-app?lang=ru' } }, '944-2: a limit opens the Pult itself')
+})
+
+// 944-2: the lines of the mocks M1–M9 — why, when (on the person's wall), where, and to whom
+const claudeState = (root, login, rec) => { mkdirSync(join(root, 'data', 'node', 'claude-state'), { recursive: true }); writeFileSync(join(root, 'data', 'node', 'claude-state', `${login}.json`), JSON.stringify(rec)) }
+const measured = (root, login, l) => { mkdirSync(join(root, 'data', 'node', 'limits'), { recursive: true }); writeFileSync(join(root, 'data', 'node', 'limits', `${login}.json`), JSON.stringify(l)) }
+const zone = (root, tz) => writeFileSync(join(root, 'data', 'services', 'build', 'channel', 'telegram', 'zone.json'), JSON.stringify({ tz }))
+const soon = (h) => new Date(Date.now() + h * 3600_000).toISOString()
+await t('944-2 M2: the weekly limit of the node\'s subscription — the architect gets «Открыть главного агента», the invited person «архитектор уже знает» and no button', async () => {
+  const root = node({ chats: ['11'] }); https(root); zone(root, 'UTC'); bot(root, 'site', { chats: ['11', '77'] }); registry(root, [{ id: 'site', kind: 'user' }]); const tg = telegram()
+  writeFileSync(join(root, 'data', 'services', 'build', 'channel', 'telegram', 'bot.json'), JSON.stringify({ username: 'Node_main_bot' }))
+  claudeState(root, 'node', { state: 'limit', at: new Date().toISOString(), until: null })
+  measured(root, 'node', { fiveHour: { used: 30, resetsAt: soon(2) }, sevenDay: { used: 100, resetsAt: soon(50) } })
+  assert.equal(await line.run(root, 'site', 'stop', stop('rate_limit', '', 'node'), tg), 'sent')
+  const byChat = Object.fromEntries(tg.out.map((m) => [m.chat_id, m]))
+  assert.match(byChat['11'].text, /исчерпан недельный лимит подписки Claude\.\nСброс в /)
+  assert.match(byChat['11'].text, /обновите её там, и все элементы оживут вместе/)
+  assert.deepEqual(button(byChat['11']), { text: 'Открыть главного агента', url: 'https://t.me/Node_main_bot' })
+  assert.match(byChat['77'].text, /Архитектор уже знает\. Напишите снова после сброса/)
+  assert.equal(byChat['77'].reply_markup, undefined)
+})
+await t('944-2 M4/M6: an element on its own account — «Открыть приложение» into its own Mini App; the 5-hour limit named with its reset', async () => {
+  const root = node(); https(root); zone(root, 'UTC'); bot(root, 'shop'); registry(root, [{ id: 'shop', kind: 'user' }]); const tg = telegram()
+  mkdirSync(join(root, 'data', 'services', 'shop', 'claude'), { recursive: true }); writeFileSync(join(root, 'data', 'services', 'shop', 'claude', '.claude.json'), JSON.stringify({ oauthAccount: { emailAddress: 's@x.io', organizationType: 'claude_pro' } }))
+  claudeState(root, 'own-shop', { state: 'limit', at: new Date().toISOString(), until: null })
+  measured(root, 'own-shop', { fiveHour: { used: 100, resetsAt: soon(1) }, sevenDay: { used: 50, resetsAt: soon(90) } })
+  await line.run(root, 'shop', 'stop', stop('rate_limit', '', 'own'), tg)
+  assert.match(tg.out[0].text, /исчерпан лимит 5 часов вашей подписки Claude\.\nСброс (сегодня|завтра) в \d\d:\d\d\./)
+  assert.match(tg.out[0].text, /В приложении — сменить аккаунт или посмотреть тарифы/)
+  assert.equal(button(tg.out[0]).text, 'Открыть приложение'); assert.ok(button(tg.out[0]).web_app.url.startsWith('https://abc.trycloudflare.com/'))
+})
+await t('944-2: the reset on the person\'s wall — today, tomorrow, a weekday with its date; a broken time says nothing (negative)', async () => {
+  const now = Date.parse('2026-12-10T12:00:00Z')
+  assert.equal(line.resetWords('2026-12-10T14:30:00Z', 'Atlantic/Canary', 'ru', now), 'сегодня в 14:30')
+  assert.equal(line.resetWords('2026-12-11T09:00:00Z', 'UTC', 'ru', now), 'завтра в 09:00')
+  assert.equal(line.resetWords('2026-12-12T09:00:00Z', 'UTC', 'ru', now), 'в субботу, 12 декабря, в 09:00')
+  assert.equal(line.resetWords('2026-12-12T09:00:00Z', 'UTC', 'en', now), 'on Saturday 12 December, at 09:00')
+  assert.equal(line.resetWords('not a time', 'UTC', 'ru', now), null)
 })
 
 // Part 2 — the real hook, started the way Claude Code starts it (JSON on stdin), in a copy of the core's files.
