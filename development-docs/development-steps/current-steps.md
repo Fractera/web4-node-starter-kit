@@ -71,9 +71,11 @@ mount.cjs and entry.cjs together; 2) the limit's menu held the terminal after th
 then continue automatically», the paid options are never buttons (NOT seen live: what that option does after the reset); 3) a card stayed while
 the agent worked (the quiet look never came) or after a restart; 4) the same account again: no «Готово», the stop stays, nobody restarts, a new
 link and «Аккаунт не сменился».
-He set the model opus · max at 16:10 — the session restarts after the turn. Committed 4eef9f9d; told him the checklist and the test (354). NEXT: his press on the build card bbbfea43 (logs/944-7-core-build.sh; after the
-build `ask-person -- done bbbfea43`) → builtAt →
-card of step 4: he switches a711…→his other account once; success = the form names the OTHER e-mail, the log «restarted on the new sign-in», I answer.
+He set the model opus · max at 16:10 — the session restarts after the turn. Committed 4eef9f9d; told him the checklist and the test (354). **BUILT 16:32 (6ac56711): the form's new words and the buttons' wiring are in the
+running core; I came back by myself in the same conversation.** NEXT: the card of step 4 of la7d5e55a — he signs claude.ai out of a711…, in with
+his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
+«restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. Seen, not done: his choice opus · max (16:19) came back
+from the build as high; the temporary address is dead since 14:24 (own domain throughsongs.com answers) — `serve:publish` after his test.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
