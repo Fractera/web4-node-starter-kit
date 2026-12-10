@@ -33,6 +33,7 @@ import bases from "@/lib/auth/sign-in-bases.cjs"
 import { elementMemory } from "@/lib/web4-items/machine"
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import claudeState from "@/lib/agent-kit/claude-state.cjs"
+import claudeStop from "@/lib/agent-kit/claude-stop.cjs"
 
 import { elementMaySignIn } from "@/lib/node/tg-app/claude-login-door"
 import invites from "@/lib/node/invites.cjs"
@@ -53,7 +54,10 @@ export type TgNotice = { id: string; at: string; from: string; who: string | nul
  * Read from the node's records: the model and effort from the session's settings, the account from the agent's pulse, the bot from its
  * channel. `null` — not known yet (the default model, an agent that never ran).
  */
-export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string | null; effort: string | null; ultracode: boolean; account: "node" | "own" | null; email: string | null; bot: string | null; botReady: boolean; claude: TgClaude }
+export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string | null; effort: string | null; ultracode: boolean; account: "node" | "own" | null; email: string | null; bot: string | null; botReady: boolean; claude: TgClaude; stop: TgStop | null }
+/** 944-1: why the agent cannot work now (`lib/agent-kit/claude-stop.cjs`) — the kind, the reset, whose subscription, its plan, how many
+ *  agents stand on it, and the main agent's chat for those on the node's subscription. Null while the account works. */
+export type TgStop = { kind: "five" | "week" | "inactive" | "none"; until: string | null; login: "node" | "own"; plan: string | null; together: number; mainBot: string | null }
 /** 898-2: the state of the Claude account the agent runs on — noted by the node where it saw a refused call, cleared by a good turn
  *  (`lib/agent-kit/claude-state.cjs`). `until` — a limit's reset. Never a word of the session. */
 export type TgClaude = { state: "ok" | "none" | "inactive" | "limit"; until: string | null; at: string | null }
@@ -138,7 +142,21 @@ function agentOf(id: string, live: boolean): TgAgent {
     bot: typeof bot === "string" && /^[A-Za-z0-9_]{3,64}$/.test(bot) ? bot : null,
     botReady: Array.isArray(admitted) && admitted.length > 0,
     claude: claudeOfAgent(id),
+    stop: stopOfAgent(id),
   }
+}
+
+function stopOfAgent(id: string): TgStop | null {
+  try {
+    const s = claudeStop.stopOf(ROOT, id) as { kind: TgStop["kind"]; until: string | null; login: "node" | "own"; plan: string | null; together: string[] } | null
+    return s ? { kind: s.kind, until: s.until, login: s.login, plan: s.plan, together: s.together.length, mainBot: s.login === "node" ? mainBotLink() : null } : null
+  } catch { return null }
+}
+
+/** The main agent's chat — where the node's subscription is renewed (944, Roma 206). */
+function mainBotLink(): string | null {
+  const u = readJson<{ username?: unknown } | null>(join(ROOT, "data", "services", "build", "channel", "telegram", "bot.json"), null)?.username
+  return typeof u === "string" && /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(u) ? `https://t.me/${u}` : null
 }
 
 function claudeOfAgent(id: string): TgClaude {
