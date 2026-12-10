@@ -33,8 +33,14 @@ invitation page and the Pult window). Live: this Mac's factory retired 22:19, ca
 «Так стоп ты зачем мне опять вывел старую форму в которой невозможно делать исправление названия бот и его юзер Name ? Исправляй эту форму
 она мне не подходит что же это такое одно делаем другое не делаем» → **942-5 committed b66cb12d** (the 133 rows in both Pult windows: copy +
 🔄 inside the username field; factory newUsername kept in data/node/bot-factory-suggest.json). Screenshots sent (178–182).
-NEXT: 942-3 the law (CLAUDE.md §6 + seal; element-instruction.src.md §7 → templates release + elements) → 942-4: ask «Ухожу на сборку,
-10–20 минут — можно?» as a card → build → release 1.3.35.
+Usage limit hit 2026-12-09 ~22:35; back 2026-12-10 09:09 (Roma 187: «Что у нас с фабрикой ботов? Дальнейшие шаги какие?» → my 188).
+**942-3: the law committed 4d6d98fb** (CLAUDE.md §6 sealed + element-instruction.src.md §7); workshops committed custom a1e1308, native
+6be9401; dry releases green; the real release → 403 (the node's token, as in 938) — local tags deleted, never on GitHub. Prebuild of the
+core RC=0 (logs/942-prebuild.log). Roma 189 «Поехали». Run card: `bash logs/942-release-templates-and-core-build.sh` (his gh key, custom
+v0.3.286 + native v0.1.104, pins, workbench push, the core build detached — his press = his yes to the build).
+AFTER THE BUILD: serve:status, /api/health = HEAD; live proof — the Pult's factory window (dead factory words, 🔄 row), the panel cards;
+`npm run instruction:element -- element <dir>` for the node's elements + verify-elements; RELEASE.json 1.3.35 + logs/942-release-1335.sh
+(pattern logs/940-release-1334.sh) → run card → Roma updates fractera.ai → its Pult shows its dead factory → he makes a new one.
 
 **(ON HOLD) step 941:** an invitation's bot step is a dead end on an older Telegram. Roma's video (Telegram 144) + fractera.ai's
 report development-docs/reports/from-fractera-ai-invite-bot-link-2026-12-09.md: on Julia's iPhone «Получить Telegram-бота» opened
