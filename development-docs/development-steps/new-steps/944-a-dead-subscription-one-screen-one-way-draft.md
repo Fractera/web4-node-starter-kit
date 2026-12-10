@@ -31,3 +31,16 @@ Agent. … при входе, чтобы не пудрить пользоват�
 At a LIMIT, «switch to another account» is a way around the provider's limits (Usage Policy «Do Not Abuse Our Platform»): the lawful
 ways are the reset time and a bigger plan. At INACTIVE (payment, expired, revoked) — signing in again or with another account of the
 person's own is the ordinary case. So the screen differs by kind; to say to Roma before any design.
+
+## Roma 206 (2026-12-10 10:38, verbatim) — decisions
+«мы не можем отказать пользователю вправе переключиться на другой аккаунт. Это инструмент создается не для бесконечных переключений а для
+того чтобы возможно попробовать наш проект подписки а затем когда он понравится и создать для этого проекта специальные собственные
+подписку. Можно сделать лёгкое уведомление … что не рекомендуется бесконечно переключаться между аккаунтами состоит риск блокировки … так
+как корень, нативные элементы, ядро должны быть у нас над подписки так как это по сути часть одного проекта то возможно пользователь
+который войдёт в любой из этих времён должен получить информацию. Вы работаете на найденной подписке вместе с главным агентом ядра.
+Рекомендуется перейти в вашего главного агента (ссылка Telegram) чтобы обновить подписку в нём. Все связанные нативные и кастомные
+элементы синхронно обновлены.»
+- So: «Сменить аккаунт Claude» stays at every kind, with a light one-line warning (own accounts only; endless switching risks a block).
+- Elements on the node's subscription (root, natives, the core's own) never switch alone: their screen sends to the main agent's bot.
+- My nuances (207): an invited person on the node's subscription has no main agent — they read «the architect knows» and the architect gets
+  the card; «synchronously» — prove by effect that every session on the node's login takes the new sign-in (restart or not).
