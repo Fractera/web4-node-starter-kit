@@ -605,14 +605,19 @@ async function askTrust(s) {
  * cursor is checked on the screen before Enter (dialog.cjs). Permission prompts and folder trust keep their own roads.
  */
 const OTHER_STANDS_MS = 60_000
+const BUSY_LOOK_MS = 5000
 function watchAccount(s) {
+  const look = (busy) => { s.lookedAt = Date.now(); void seeQuestion(s, busy).catch((e) => console.log(`[claude] question: ${e?.message ?? e}`)) }
   clearTimeout(s.questionTimer)
-  s.questionTimer = setTimeout(() => { void seeQuestion(s).catch((e) => console.log(`[claude] question: ${e?.message ?? e}`)) }, 1200)
+  s.questionTimer = setTimeout(() => look(false), 1200)
   s.questionTimer.unref?.()
+  // ✗ 2026-12-10 16:09: a working agent prints all the time, the quiet look never came and an answered question kept its card — while the
+  // screen moves, a look every 5 s only closes a card; a question is asked and answered on a quiet screen alone
+  if (Date.now() - (s.lookedAt ?? 0) > BUSY_LOOK_MS) look(true)
 }
 const questions = () => require(path.join(process.cwd(), 'lib', 'node', 'terminal-question.cjs'))
 const moves = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'account-move.cjs'))
-async function seeQuestion(s) {
+async function seeQuestion(s, busy = false) {
   if (session.current(s.service) !== s) return
   const id = modes.baseOf(s.service)
   const l = await dialog.lines(s)
@@ -620,8 +625,10 @@ async function seeQuestion(s) {
   const stream = liveScreen(s)
   const o = q || promptOnScreen(stream) || trustOnScreen(stream) || screen.loginOnScreen(stream) ? null : dialog.otherQuestion(l)
   const key = q ? `account:${q.from}>${q.to}` : o ? `other:${o.options.map((x) => x.text).join('|')}` : null
-  // the asked question left the screen — answered here, in the Pult or at the terminal: its card goes
-  if (s.questionKey && s.questionKey !== key) { s.questionKey = null; await questions().gone(process.cwd(), s.service).catch(() => {}) }
+  // the asked question left the screen — answered here, in the Pult or at the terminal: its card goes; a card left by the session before this
+  // one (a restart) goes at the first look
+  if (s.questionKey !== key && (s.questionKey || !s.questionSwept)) { s.questionKey = null; s.questionSwept = true; await questions().gone(process.cwd(), s.service).catch(() => {}) }
+  if (busy) return
   if (key !== s.questionSeen) { s.questionSeen = key; clearTimeout(s.otherTimer); s.otherTimer = null }
   if (q) {
     if (s.questionKey === key) return
@@ -634,6 +641,16 @@ async function seeQuestion(s) {
     await questions().ask(process.cwd(), s.service, { kind: 'account', from: q.from, to: q.to, options: q.options.map((x) => x.text) })
     return
   }
+  // the menu of a used-up limit (✗ 2026-12-10 15:58–16:09, Roma 343, 346: it held the terminal after the limit had come back, until Escape at
+  // the computer): the node takes «Wait here, then continue automatically» — nothing is bought; the Pult says the limit and its end
+  if (o && dialog.limitMenu(o)) {
+    if ((s.limitTries ?? 0) < 2) {
+      s.limitTries = (s.limitTries ?? 0) + 1
+      const r = await dialog.choose(s, dialog.limitWait(o))
+      console.log(`[claude] ${id}: the limit's menu — ${r.ok ? `«${r.text}» pressed by the node` : `not pressed (${r.reason})`}`)
+      if (r.ok) return
+    }
+  } else s.limitTries = 0
   // any other question of Claude Code that stands a minute — asked once, while the same question stays on the screen
   if (o && !s.otherTimer && s.questionKey !== key) {
     s.otherTimer = setTimeout(() => { s.otherTimer = null; void askOther(s, key).catch(() => {}) }, OTHER_STANDS_MS)
@@ -645,7 +662,7 @@ async function askOther(s, key) {
   const now = dialog.otherQuestion(await dialog.lines(s))
   if (!now || `other:${now.options.map((x) => x.text).join('|')}` !== key) return
   s.questionKey = key
-  await questions().ask(process.cwd(), s.service, { kind: 'other', words: now.words, options: now.options.map((x) => x.text) })
+  await questions().ask(process.cwd(), s.service, { kind: 'other', words: now.words, options: now.options.map((x) => x.text).filter((t) => !dialog.PAID.test(t)) })
 }
 /** The person's answer from the card: their option is pressed in the terminal, checked on the screen. */
 async function answerQuestion(key, want) {
@@ -1702,13 +1719,19 @@ async function claudeLogin(service, { do: what, code } = {}) {
       spawnShell: (svc) => loginShell(svc, { quiet: true }),
       extractLink: (b) => extractAuthUrl(b)?.url ?? null,
       bin: claudeBin,
-      onSignedIn: (svc) => {
+      onSignedIn: (svc, email) => {
         const st = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs'))
         const login = st.loginOf(process.cwd(), svc)
         // 944-5 (Roma 206: «Все связанные нативные и кастомные элементы синхронно обновлены»): every live session on that login restarts in
         // its same conversation once its screen is quiet, so it runs on the new sign-in; a running Claude Code is never trusted to re-read
         // the account by itself, and a sleeping one takes it at its next start. 944-7: ALWAYS, not only after a stop — an account changed
         // while its limit was not used up left every live agent on the old one, silently
+        // ✗ 2026-12-10 15:51, 15:53, 15:59 (Roma 337): the browser gave the SAME account three times, the form said «Готово» and the limit stayed —
+        // nothing changed: the stop stays, nobody restarts, the form says it
+        if (st.stateOf(process.cwd(), svc).state === 'limit' && moves().sameAccount(process.cwd(), svc, email)) {
+          console.log(`[claude] ${svc}: the sign-in gave the same account — its limit stays`)
+          return 'same'
+        }
         st.clear(process.cwd(), login)
         void reviveLogin(login).catch((e) => console.log(`[claude] after the sign-in: ${e?.message ?? e}`))
       },

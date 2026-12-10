@@ -139,9 +139,10 @@ function create(deps) {
       end(service, `the status does not show a sign-in · ${st ? 'loggedIn false' : 'no loggedIn in the answer'} · the shell printed: «${tail}»`)
       return { ok: false, reason: 'not-signed-in' }
     }
-    try { deps.onSignedIn?.(service) } catch { /* the state is cleared by the next good turn anyway */ }
+    let same = false // the same account signed in again while its limit is used up — not a switch (944-7)
+    try { same = deps.onSignedIn?.(service, st.email) === 'same' } catch { /* the state is cleared by the next good turn anyway */ }
     end(service, 'signed in')
-    return { ok: true, email: st.email }
+    return { ok: true, email: st.email, ...(same ? { same: true } : {}) }
   }
 
   /** Is a sign-in waiting for this account? Never the link's state beyond «there is one». */

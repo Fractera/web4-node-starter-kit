@@ -149,10 +149,11 @@ await test('the card\'s WINDOW draws the option buttons before the standard form
 // ✗ found 2026-12-10 15:47 on the way to the live proof: the restart hung on `if (st.clear(…))` — no stop, no restart, the old account
 await test('a proven sign-in restarts the live sessions whether the account stood or not', () => {
   const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
-  const at = src.indexOf('onSignedIn: (svc) => {')
-  const body = src.slice(at, src.indexOf('})', at))
+  const at = src.indexOf('onSignedIn: (svc, email) => {')
+  const body = src.slice(at, src.indexOf('void reviveLogin(login)', at) + 24)
   assert.match(body, /\n\s*void reviveLogin\(login\)/)
   assert.doesNotMatch(body, /if \(st\.clear/)
+  assert.match(body, /=== 'limit' && moves\(\)\.sameAccount[\s\S]*return 'same'[\s\S]*st\.clear/, 'the same account keeps its stop and restarts nobody')
 })
 
 // ✗ 2026-12-10 15:18: a conversation copied in the terminal got its own id, the record kept the old one — the build brought 12:00 back
@@ -173,6 +174,36 @@ await test('a turn names the conversation that really runs; a work session\'s tu
   assert.equal(turn('turn-work', true), OLD, 'a work session never takes the record')
   assert.equal(JSON.parse(readFileSync(join(dir, 'pulse.json'), 'utf8')).last.event, 'turn-start', 'its pulse is kept all the same')
   assert.equal(turn('turn-start', false), OLD, 'a stopped record is not touched')
+  rmSync(r, { recursive: true, force: true })
+})
+
+// ✗ 2026-12-10 16:09 (Roma 343): mount.cjs asked the kit for answerQuestion, entry.cjs never gave it — every press «Узел ещё не готов»
+await test('everything mount.cjs calls on a kit is exported by the kit\'s entry', () => {
+  const mount = readFileSync(join(ROOT, 'lib', 'agent-kit', 'mount.cjs'), 'utf8')
+  const entry = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'entry.cjs'), 'utf8')
+  const out = entry.slice(entry.indexOf('module.exports')).match(/\w+/g)
+  const used = [...new Set([...mount.matchAll(/typeof (?:kit|main)\.(\w+)/g)].map((m) => m[1]))]
+  assert.ok(used.includes('answerQuestion') && used.length > 5)
+  assert.deepEqual(used.filter((n) => !out.includes(n)), [])
+})
+
+const LIMIT = ['  What do you want to do?', '', '  ❯ 1. Stop and wait for limit to reset', '    2. Wait here, then continue automatically shortly', '    3. Switch to usage credits', '    4. Upgrade your plan', '', '  enter to confirm · esc to cancel']
+await test('the limit\'s menu: the node waits, never buys; another question is not it — negative', async () => {
+  const q = dialog.otherQuestion(LIMIT)
+  assert.equal(dialog.limitMenu(q), true)
+  assert.equal(dialog.limitMenu(dialog.otherQuestion(VALUE)), false)
+  const { s, entered } = fakeSession(LIMIT)
+  assert.equal((await dialog.choose(s, dialog.limitWait(q), { stepMs: 20 })).ok, true)
+  assert.deepEqual(entered, ['2. Wait here, then continue automatically shortly'])
+  assert.deepEqual(q.options.map((o) => o.text).filter((t) => !dialog.PAID.test(t)).length, 2)
+})
+
+await test('the same account again is not a switch; another one is — negative', () => {
+  const r = root()
+  assert.equal(move.sameAccount(r, 'build', 'first@gmail.com'), false, 'no form was opened')
+  move.open(r, 'build', 'first@gmail.com')
+  assert.equal(move.sameAccount(r, 'build', 'First@gmail.com'), true)
+  assert.equal(move.sameAccount(r, 'build', 'second@gmail.com'), false)
   rmSync(r, { recursive: true, force: true })
 })
 

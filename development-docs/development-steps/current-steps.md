@@ -61,6 +61,19 @@ account changed while its limit was not used up left live agents on the old one.
 NEXT: Roma presses the second build card (logs/944-7-core-build.sh) → check builtAt → the card of step 4 (`--checklist la7d5e55a --step 4`): he
 switches once in the Pult; watch logs/web4-out.log «restarted on the new sign-in, the same conversation» / «goes on under» → then 1.3.36.
 
+**16:00–16:30 — HIS SECOND LIVE TEST FAILED (Roma 337, 343, 346, 350; the limit of a711… was used up 15:50–16:00).** Verbatim 350: «при
+переключении на другой аккаунт дефакто я остаюсь на том же аккаунте хотя получаю уведомления окей Ром, ты переключился. … раньше он
+переключался возможно что-то изменилось?» Measured: three sign-ins (15:51, 15:53, 15:59), each time `claude auth status` said a711… — the same
+account; login-runner.cjs and Claude Code (2.1.341) are the same as at 12:01, when r672→a711 worked; so the browser gave a711 (which account it
+held — not seen by the node, an inference). REPAIRED, NOT BUILT, prebuild RC=0 (logs/944-7-prebuild.log), terminal-question 13/13, the form seen:
+1) entry.cjs never exported answerQuestion — the card's buttons could not work at all (log «no-agent-kit» 16:09, 16:10); a test now holds
+mount.cjs and entry.cjs together; 2) the limit's menu held the terminal after the reset until Escape at the computer — the node presses «Wait here,
+then continue automatically», the paid options are never buttons (NOT seen live: what that option does after the reset); 3) a card stayed while
+the agent worked (the quiet look never came) or after a restart; 4) the same account again: no «Готово», the stop stays, nobody restarts, a new
+link and «Аккаунт не сменился».
+He set the model opus · max at 16:10 — the session restarts after the turn. NEXT: his press on the build card (logs/944-7-core-build.sh) → builtAt →
+card of step 4: he switches a711…→his other account once; success = the form names the OTHER e-mail, the log «restarted on the new sign-in», I answer.
+
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
 The owner, 2026-11-17 (Telegram 338, 340): after resets I came back as a stranger — dry reports, no warmth. What a reset loses is the
