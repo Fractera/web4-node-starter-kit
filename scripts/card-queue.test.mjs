@@ -37,7 +37,7 @@ globalThis.fetch = async (url, init) => {
   // 639: остаётся — a stub: the node's card message, recorded, nothing goes to Telegram
   // 947-3: a card's close edits its own message — the closing words are recorded like a send
   if (u.endsWith('/editMessageText')) { edited.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true, result: true })) }
-  if (u.endsWith('/sendMessage')) { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true, result: { message_id: sent.length } })) }
+  if (u.endsWith('/sendMessage')) { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true, result: { message_id: sent.length } })) } // 639: остаётся — the stub records it, nothing goes to Telegram
   const a = answers[token] ?? 'alive'
   if (a === 'dead') return new Response(JSON.stringify({ ok: false, error_code: 401, description: 'Unauthorized' }), { status: 401 })
   return new Response(JSON.stringify({ ok: true, result: { id: 1, is_bot: true, username: token === FAC ? 'node_factory_bot' : 'x_bot', can_manage_bots: token === FAC } }))
