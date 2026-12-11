@@ -110,8 +110,8 @@ new-steps/946-the-agent-hears-the-person-while-it-waits.md. Committed, NOT built
 session, relay `guard-wait`); 946-2 56f1a724 the busy line (busy-line.cjs + bridge watchBusy: transcript queue → one node line after 20 s; replayed
 on the real transcript 12-10 16:02 → sent 16:02:30, cleared 16:09:40); 946-3 a4f84221 a permission timeout is said to the main agent; 946-4
 0f9609cc a report without «done» (pulse → report-wake.cjs, 45 s grace) and the end of a deployment the main agent started wake it. Also waiting
-in the same build: 2dac6662 (stop line 3 s, consent to the agreed account). NOT done: the «Прервать и ответить» button (unmeasured). NEXT: the
-prebuild (logs/946-prebuild.log RC) → the morning card «собрать» (logs/946-core-build.sh) → live proofs: a foreground loop refused in my own
+in the same build: 2dac6662 (stop line 3 s, consent to the agreed account). NOT done: the «Прервать и ответить» button (unmeasured). NOW: prebuild RC=0 (logs/946-prebuild.log), summary sent (422),
+the build card f77f859e waits (logs/946-core-build.sh) → live proofs: a foreground loop refused in my own
 session; a message during a background wait answered; then the summaries and 1.3.37.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
