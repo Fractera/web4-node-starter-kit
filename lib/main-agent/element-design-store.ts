@@ -156,6 +156,11 @@ export async function approveSkill(element: string, target: DesignTarget, mark: 
   await schema(element)
   return setsOf(element).approve(target, mark, why)
 }
+/** 950-3: every target of this element that has a set — the studio's «Дизайны проектов» list. */
+export async function designTargets(element: string): Promise<{ target: string; title: string | null; count: number; open: boolean; winner: string | null }[]> {
+  await schema(element)
+  return setsOf(element).targets()
+}
 export async function triedSkills(element: string, target: DesignTarget): Promise<Record<string, { set: number; won: boolean }>> {
   await schema(element)
   return setsOf(element).tried(target)

@@ -10,78 +10,44 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 13:13 UTC — written at 62 % of the window, by me for myself)
+## Letter to my next session (2026-12-11 14:35 UTC — written at 58 % of the window, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226. The node runs on Roma's admin@fractera.ai account. Conversation 8ceec8bd-….
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai). Conversation 9715329c-….
 
-**NOW (13:40 UTC) — step 949, fractera.ai's report on «Личный штаб» (aq1he), Telegram 498 (file in data/services/build/channel/telegram/inbox/):**
-- 949-1 DONE, 8c85a89e: a conversation the person started never takes the birth's first-session mark (mount.cjs; test
-  first-session-person, negative control; in prebuild). It touches lib/ → the 1.3.38 no-build card 6d6d84be would refuse → dropped; a card
-  asked Roma's yes for a core build (card ad998bbe) — answer still open.
-- 949-2 CODED (not committed until prebuild green, logs/949-prebuild.log): Roma 504 — «зачем я буду что-то переправлять на сервер? После
-  того как ты сделаешь исправление я удалю элементы повторю из цикла заново. Ты также проверил … нативного стартового шаблона» → no server
-  facts; cause found in code: the factory connects the bot before its person opened the chat, Telegram refuses a per-chat button for an
-  unknown chat (measured: «user not found»), the refusal was swallowed, and the channel-start refresh runs only on `/start <nonce>` (a
-  factory bot never has it). Fix: tg-menu `ensureElement` + record `okChats`; called by the node's reader on an admitted person's message
-  (kit telegram.cjs, rolled to all 14 groups by agent-kit:update) and by an element's «done» (mount.cjs); the factory logs its answer.
-  Test menu-first-chat (13). Natives born on the node are kind user → the factory serves them too → same fix; first-session fix is core,
-  template-agnostic. RELEASE.json 1.3.38 got a 4th line. NEXT: prebuild green → commit → card for the core build (Roma's yes) → build →
-  `bash logs/947-release-1338.sh --check` → run card → Roma deletes the test elements and repeats the cycle on fractera.ai.
-- 13:30 Roma 506: TZ from aq1he «витрина навыков дизайна, до 5 звёздочек» (inbox file 1796995692268-AgADuCEAAvom4VA.md); my say-back and
-  picks sent (msg 507: skills.sh page, his order skills→brief, per element, install at launch, cap 5 in the door, one tool, mock first).
-  Roma 508: «перед следующим обновлением … проработали возможность работать с дизайном внутри нашего мини приложения … только стартового
-  кастомного шаблона … прислал скриншоты экраны прежде чем запускать разработку». → build card ad998bbe DROPPED (one build for all later);
-  card 9ff254b4 (prototypes: all at once / one by one, my pick «б») is now shown. NEXT: 390-px mocks of the Mini App design screens from
-  the template's real tg markup (workshop fractera-custom-item-starter, tg/_components tg-row etc.; earlier mocks logs/944-mocks) → send
-  to Roma → only after his yes: code (template + core door), then ONE build, then 1.3.38 with 949 + design.
-- 949-2 committed 77de3566 (prebuild RC=0). 13:42 step 950 (design in the custom template's Mini App): Roma 512 — «Дизайн» is a row of
-  «Строительство», the design screens open from it. Six 390-px mocks from root's real /tg markup (logs/950-mocks: mk.py, serve.cjs proxy
-  on 127.0.0.1:28950, S1…S6.png) sent (msgs 517–523): row Дизайн · hub (skills N/5 → brief → prototypes → approved) · skills list (star
-  left, «Сайт» right, lazy 10, bar N/5 + toast) · 5/5 max toast · prototypes one by one (variant б) · one prototype (phone/computer,
-  «Поправить», «Утвердить»). Card 511fdbc0 asks «строить так?»; card 9ff254b4 dropped (folded in). NEXT on his yes: plan 950 with
-  substeps (template workshop: menu row + 4 screens + core door for paged skills and the 5-cap) → agree → code → ONE core build → 1.3.38.
-- 13:55 Roma's answer on 511fdbc0: screens approved, but first a research «где архитектурно в app … агент должен как рыба в воде … дерево
-  маршрутов … навык дерева … README … папка доступна архитектору или администратору элемента?». Sent logs/950-mocks/950-research-ru.md
-  (msgs 527–528): prototypes already live in template `prototypes/_pages/<id>/`; new `tg/_pages/design/{skills,prototypes}` + README,
-  widget `widget-dynamic-tg-design`, virtual `/tg/design/prototypes/<id>`, door `tg/api/design` → core `/api/node/my-design` (+ element-doors
-  for the wall), 5-cap in the core door (also the desktop door); HOLE: `prototypes/layout.tsx` ROLES ["architect"] only → widen to
-  PROTECTED_GROUP_ROLES.admin + proxy ELEMENT_ADMIN_BRANCHES; menu.json build item `rows` replaces hard-coded UNDER_BUILD and clears
-  check:tg-menu's warning on github/deploy/keys (a failure from the next tag). Skills to update: telegram-mini-app §3d, use-element-tree,
-  use-design, prototypes README. Card 0b8f0087 asks «согласен — пишу план шага?». NEXT on yes: plan 950 (English, new-steps) with substeps.
-- 14:00 Roma 530 (design is not only the element's own face: designs of the own page AND of projects — a textbook, a page to order;
-  5 skills is per run, not for life; the design tool must serve Projects; «если пользователи задают вопросы связанные с дизайном его
-  отрисовать в соответствующую вкладку») + 531 («почему во вкладку Telegram? … плюсы и минусы … tg, основной проект или своя вкладка
-  прототипа дизайна?»). Card 0b8f0087 DROPPED (structure reopened; while he talks a design over — no card). Sent
-  logs/950-mocks/950-home-ru.md (my pick: own branch `design/` grown from `prototypes/`, Mini App keeps one nav row; two routes
-  `design/site` = code+pin+build, `design/projects` = data artifacts of a project file (HTML prototype + package), one tool with a run
-  target; ≤5 skills per run, unlimited runs, «чемпион и претенденты»; chat = remote, tab = canvas; admin/design brief+tokens move into
-  design/site; core tab becomes a frame onto the element's studio later). Asked in text: HTML + package now, PDF print layout next?
-- 14:10 Roma 536 «Итак мы готовы начать разработку?» → plan written: new-steps/950/950-main.md (D1 own branch design/, D2 prototypes/
-  and admin/design STAY — correction of 950-home-ru §6–7: 17 template files + every live element's own prototype folders; D3 project
-  designs = artifact kind `artifact-design`; D4 ≤5 per set + champion; D5 PDF later; D7 menu `rows` also fixes Back from «Ключи»).
-  Substeps 950-1 core sets+cap+my-design door → 950-2 branch+lock → 950-3 screens → 950-4 tg row+rows → 950-5 project artifacts →
-  950-6 skills → 950-7 release. Card asks the plan's yes. NEXT on yes: 950-1.
-- 14:01 Roma «Да» on the plan (card 41c41759). 950-1 DONE 5402646e: lib/main-agent/design-sets.mjs (sets ≤5 in the INSERT, champion,
-  one open set per target, adopt the old test marks), element-design-store.ts wired, element-design-actions.ts (shared by the computer
-  tab and the new door), app/api/node/my-design (element key; GET state / ?library=1 pages of 10; POST star/unstar/next/approve; file
-  targets next/approve → 501 until 950-5), element-doors + my-design, computer tab 409 + words.limit. Tests design-sets 28, studio-door
-  20, node-key-split 40, check:api, tsc green. Live proof DEFERRED to the build of 950-7. NEXT: 950-2 in the template workshop
-  (data/workshop/fractera-custom-item-starter at v0.3.287, clean): branch design/ + lock (layout, proxy ELEMENT_ADMIN_BRANCHES +
-  design, prototypes; prototypes/layout → PROTECTED_GROUP_ROLES.admin) + design/api → core my-design.
-- 950-2 DONE in the template workshop b0125f1 (not pushed): branch design/ (layout admin lock + data-tg-app, page, [...slug], _data,
-  _pages site/projects/skills as text placeholders, README map, CLAUDE.md, required READMEs, _widgets/index empty WIDGETS/VIRTUAL),
-  door design/api/studio → core my-design (private in A2A card), proxy ELEMENT_ADMIN_BRANCHES + design, prototypes; prototypes layout,
-  _data meta, shot door, pages door, page-lock → admin category; gate tg-open for design. Template prebuild green. NEXT: 950-3 screens
-  (move tg/_components rows/head/group/note to components/tg/, hub, skills, set, prototype; Sonner toasts; eyes 390 both themes).
-- Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
-  кастомный элемент для внешнего пользователя я ещё пока не тестировал».
+**NOW — step 950, the design studio of a custom element** (plan: new-steps/950/950-main.md — read it first; its checklists are marked).
+Roma's words: 506 (TZ of aq1he: lazy 10, star left, «Посмотреть сайт» right, max 5, toasts; the 5th toast verbatim: «Вы добавили
+максимальное количество навыков для сравнительного анализа. Перейдите к заполнению брифа и загрузите референсы»), 508 («перед следующим
+обновлением … дизайном внутри нашего мини приложения … только стартового кастомного шаблона … скриншоты экраны прежде чем запускать
+разработку» — done, S1–S6 approved, logs/950-mocks), 530 (two routes: own page + projects; 5 per set, not for life; design for projects —
+a textbook; «если пользователи задают вопросы связанные с дизайном его отрисовать в соответствующую вкладку»), 531 (not inside the Telegram
+tab → own branch), 536 «Итак мы готовы начать разработку?» → plan → his «Да» (card 41c41759).
+- 950-1 DONE core 5402646e (+ state 7492f729): design-sets.mjs, store, element-design-actions.ts, /api/node/my-design, element-doors.
+- 950-2 DONE template workshop b0125f1 (data/workshop/fractera-custom-item-starter, branch main, NOT pushed): branch design/, one admin
+  lock for design and prototypes everywhere, door design/api/studio.
+- 950-3 COMMITTED — template workshop fe35980, core (targets) in the commit after this letter; the template's whole prebuild is OWED:
+  template: components/tg/{tg-row.tsx,tg-list.tsx,tg-tone.ts,parts.json,README.md} (moved from tg/_components, 23 importers fixed,
+  @part cards); design/_libs/{studio.ts,words.i18n.ts,marks.ts}; design/_components/design-head.tsx; widgets hub, skills, site
+  (+prototype-screen.tsx VIRTUAL `/design/site/<id>`, prototype.client.tsx), projects; _widgets/index.tsx registry; page bodies → widgets.
+  core: design-sets `targets()`, store `designTargets`, my-design `?targets=1`, test design-sets 30.
+  Guards run green: page-sequence, shadcn-parts, typography, protected; template tsc result in scratchpad 950-3-tsc.log (read RC).
+  Visual: shells seen at 390 via `next dev -p 28951` in the workshop (heads, rows, tabs, blue button fine). Filled states NOT seen — a
+  scratch proxy broke the dev page's hydration (Turbopack websocket); I stopped after 3 tries. Do NOT repeat it: the filled screens are
+  proven on a real element after the build (950-7), or by `next build && next start` of the workshop behind a mock core.
+- NEXT: template prebuild (background; fix what it names, e.g. parts-dup) → 950-4 (tg «Строительство» fifth row «Дизайн» → /design/site;
+  menu.json `rows` on «Строительство» [quiz, study, github, deploy] and «Настройки» [keys]; tg-bridge parentOf reads rows instead of
+  UNDER_BUILD; check-tg-menu counts rows — clears its warning on github/deploy/keys) → 950-5 (core `_tools/artifact-design`, sandboxed
+  iframe; template tool:take; `prototype new … --file`; file targets next/approve in my-design) → 950-6 (skills use-design,
+  telegram-mini-app §3d, use-element-tree, use-page-tree; READMEs prototypes/ and admin/_pages/design) → 950-7 (template prebuild,
+  tree-manifest, tag v0.3.288, pin, rollout; ONE core build only after Roma's explicit yes; eyes S1–S6 on a real element both themes →
+  screenshots to Roma; RELEASE.json 1.3.38 + a studio line; release script; Roma updates fractera.ai, then aifa.dev, repeats the
+  «Личный штаб» cycle).
+- 1.3.38 also carries 949 (8c85a89e first-session, 77de3566 factory menu button). No open cards (check `npm run ask-person -- list`).
 
-**Done today:** 944-7 account switch proven live; 946 closed (completed-steps/946-main.md), 1.3.36 and 1.3.37 released; 947, 947-2 in 1.3.37.
-**Owed:** completed-steps/947-main.md (after his eyes see a closed card lose its button on a server); summaries of 944 and 945 (plans in
-new-steps/944, 945); the «Прервать и ответить» button; «busy» for walled elements; then his 453: the bot factory and the Windows install.
-**Flaky test fixed twice today:** stop-line's real-hook part — now counts only market's own lines (20932aa0). If it fails again, it is timing.
-**Rules learned:** never «у всех» from one road — git grep every road first; my wait guard refuses foreground waits over 60 s — background +
-end the turn; Claude Code's classifier refuses my own run of a release script — always Roma's press.
+**Clues paid for today:** the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.
+Raw `<button>` is refused (check:shadcn-parts) → `Button`; a bare `<header>` is refused (raw-page-header). A new branch door must be in
+`private` of OWN-SERVICE-PROPS/A2A-CARD.json; app/api/pages/pages.test.mjs has its own branch table; `npm run build:parts-map` after a
+new layout or part. Long runs (prebuild, tsc, eyes loops) — always background, never a foreground wait over 60 s. Before a core build:
+ask «Ухожу на сборку, 10–20 минут — можно?» and wait.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 

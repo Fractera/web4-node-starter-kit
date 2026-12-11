@@ -88,8 +88,12 @@ A design question in the chat lands on its canvas — the tab — and the chat g
   референсы»; Sonner toasts «можете добавить ещё N» / the max text (506 verbatim).
 - Set (S5): prototypes one by one, «Собрать следующий»; prototype (S6): phone / computer, «Поправить» (to the chat with its mark),
   «Утвердить этот дизайн». «Бриф и референсы», «Цвета и шрифты» → `/admin/design` as it is.
-- [ ] eyes 390 px light and dark of each screen on this Mac's custom element, side by side with S1–S6.
-- [ ] a click-through: stars 1→6 (the 6th refused by the door, the toast says so), unstar, «Дальше»; console clean.
+- Code committed: template workshop fe35980 (screens, components/tg with @part cards), core (`?targets=1`, design-sets 30 ✅, tsc ✅).
+  Guards green: page-sequence, shadcn-parts, typography, protected; template tsc clean for the new files.
+- [~] eyes 390: the shells seen in the workshop's `next dev` (heads, rows, tabs, the blue button) ✅; the filled states — on a real
+  element after the build (950-7): a scratch proxy broke the dev page's hydration, stopped after 3 tries.
+- [ ] a click-through: stars 1→6 (the 6th refused by the door, the toast says so), unstar, «Дальше»; console clean — after 950-7's build.
+- [ ] the template's whole prebuild after 950-3 — owed (next session, first).
 
 ### 950-4 Template: the Mini App's row and the menu's `rows`
 - `widget-dynamic-tg-build`: the fifth row «Дизайн» (its state line from `my-design`) → `/design/site`.

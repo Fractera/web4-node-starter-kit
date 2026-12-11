@@ -57,6 +57,13 @@ const marks = ['a/x@one', 'b/y@two', 'c/z@three', 'd/w@four', 'e/v@five', 'f/u@s
   const t = await sets.tried('site')
   ok(t[marks[3]].won === true && t[marks[0]].won === false && t[marks[0]].set === v.history[0].id, 'the library knows who won and who lost in which set')
 
+  // 950-3: the targets that have a set — the site (closed + a new open one) and a project file
+  const ts = await sets.targets()
+  const site = ts.find((x) => x.target === 'site')
+  const file = ts.find((x) => x.target === 'file:thr_42')
+  ok(site && site.open && site.count === 1 && site.winner === marks[3], 'the site: an open set with its champion, the last winner')
+  ok(file && file.open && file.count === 1 && file.winner === null, 'a project file: its own open set, no winner yet')
+
   // one open set per target, even when two calls open at once
   const [p, q] = await Promise.all([sets.open('file:thr_7'), sets.open('file:thr_7')])
   ok(p.id === q.id, 'two opens at once give one set')

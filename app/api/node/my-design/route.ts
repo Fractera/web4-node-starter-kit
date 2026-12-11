@@ -5,7 +5,7 @@ import { callerOf, refusal } from "@/lib/node/caller"
 import { designLibrary, pageOf } from "@/lib/main-agent/design-skills.mjs"
 import { TARGET } from "@/lib/main-agent/design-sets.mjs"
 import { nextPrototype, pinPrototype, studioState } from "@/lib/main-agent/element-design-actions"
-import { approveSkill, designView, starSkill, triedSkills, unstarSkill, type DesignTarget } from "@/lib/main-agent/element-design-store"
+import { approveSkill, designTargets, designView, starSkill, triedSkills, unstarSkill, type DesignTarget } from "@/lib/main-agent/element-design-store"
 
 // THE DESIGN STUDIO OF AN ELEMENT ASKS THE CORE (node step 950-1; Roma 2026-12-11, Telegram 506, 530, 531, the plan's «Да» on card 41c41759).
 // Only the element's OWN key (`X-Node-Key`), only its own space — the caller is named by the key (`lib/node/caller.ts`), never by a word of
@@ -37,6 +37,7 @@ export async function GET(req: NextRequest) {
   const target = targetOf(q.get("target"))
   if (!target) return json({ ok: false, reason: "bad-target" }, 400)
   try {
+    if (q.get("targets") === "1") return json({ ok: true, targets: await designTargets(id) })
     if (q.get("library") === "1") {
       const [list, view, tried] = await Promise.all([designLibrary(process.cwd(), q.get("q") ?? ""), designView(id, target), triedSkills(id, target)])
       return json({ ok: true, target, limit: view.limit, count: view.set?.count ?? 0, left: view.set?.left ?? view.limit, ...pageOf(list, Number(q.get("cursor") ?? 0), Number(q.get("limit") ?? 10), { starred: view.set?.skills ?? [], tried }) })
