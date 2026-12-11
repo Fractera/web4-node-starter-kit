@@ -48,6 +48,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   PROTECTED_GROUP_ROLES.admin + proxy ELEMENT_ADMIN_BRANCHES; menu.json build item `rows` replaces hard-coded UNDER_BUILD and clears
   check:tg-menu's warning on github/deploy/keys (a failure from the next tag). Skills to update: telegram-mini-app §3d, use-element-tree,
   use-design, prototypes README. Card 0b8f0087 asks «согласен — пишу план шага?». NEXT on yes: plan 950 (English, new-steps) with substeps.
+- 14:00 Roma 530 (design is not only the element's own face: designs of the own page AND of projects — a textbook, a page to order;
+  5 skills is per run, not for life; the design tool must serve Projects; «если пользователи задают вопросы связанные с дизайном его
+  отрисовать в соответствующую вкладку») + 531 («почему во вкладку Telegram? … плюсы и минусы … tg, основной проект или своя вкладка
+  прототипа дизайна?»). Card 0b8f0087 DROPPED (structure reopened; while he talks a design over — no card). Sent
+  logs/950-mocks/950-home-ru.md (my pick: own branch `design/` grown from `prototypes/`, Mini App keeps one nav row; two routes
+  `design/site` = code+pin+build, `design/projects` = data artifacts of a project file (HTML prototype + package), one tool with a run
+  target; ≤5 skills per run, unlimited runs, «чемпион и претенденты»; chat = remote, tab = canvas; admin/design brief+tokens move into
+  design/site; core tab becomes a frame onto the element's studio later). Asked in text: HTML + package now, PDF print layout next?
 - Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
   кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
