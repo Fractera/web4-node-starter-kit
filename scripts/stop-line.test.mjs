@@ -220,7 +220,7 @@ for (const d of ['node', 'web4-items', 'auth']) cpSync(join(ROOT, 'lib', d), joi
 const sentDir = join(copy, 'sent'); mkdirSync(sentDir)
 const stub = join(copy, 'stub.cjs')
 writeFileSync(stub, `globalThis.fetch = async (url, init) => { require('node:fs').writeFileSync(require('node:path').join(${JSON.stringify(sentDir)}, process.hrtime.bigint() + '.json'), JSON.stringify({ bot: /bot(TOKEN-[a-z0-9]+)/.exec(url)?.[1], ...JSON.parse(init.body) })); return { json: async () => ({ ok: true }) } }\n`)
-const env = { ...process.env, NODE_OPTIONS: `--require ${stub}` }
+const env = { ...process.env, NODE_OPTIONS: `--require ${stub}`, STOP_LINE_REPEAT_MS: '600000' }
 delete env.CLAUDE_CONFIG_DIR
 const hook = (id, event, body) => { const r = spawnSync(process.execPath, [join(copy, 'lib', 'agent-kit', 'pulse.cjs'), id, event], { input: JSON.stringify({ session_id: 's', ...body }), env }); assert.equal(r.status, 0) }
 const sent = () => readdirSync(sentDir).sort().map((f) => JSON.parse(readFileSync(join(sentDir, f), 'utf8')))
@@ -233,6 +233,9 @@ await t('the real hook: the main agent, a native and a custom element, each in i
   assert.deepEqual(got.map((x) => x.bot).sort(), ['TOKEN-build', 'TOKEN-fc4vk', 'TOKEN-market'])
   assert.equal(JSON.parse(readFileSync(join(copy, 'data', 'services', 'market', 'pulse.json'), 'utf8')).history.length, 2)
 })
+// 946 (✗ the core build 2026-12-11 10:31, a slow machine after a boot): with the 3 s repeat a second stop more than 3 s later is answered
+// again (part 1 proves it); this part holds one outage's lines — the repeat is set out of reach for its hooks
+env.STOP_LINE_REPEAT_MS = '600000'
 await t('the real hook: the same stop again — nothing; a good turn — one «answers again»; a second good turn — nothing', async () => {
   hook('market', 'turn-start', {}); hook('market', 'turn-error', fail('oauth_org_not_allowed'))
   assert.equal((await until(4)).length, 3)
