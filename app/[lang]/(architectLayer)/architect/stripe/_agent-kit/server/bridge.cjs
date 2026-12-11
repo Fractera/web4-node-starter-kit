@@ -651,7 +651,7 @@ async function seeQuestion(s, busy = false) {
     if (r.ok) return
   }
   // the menu of a used-up limit (✗ 2026-12-10 15:58–16:09, Roma 343, 346: it held the terminal after the limit had come back, until Escape at
-  // the computer): the node takes «Wait here, then continue automatically» — nothing is bought; the Pult says the limit and its end
+  // the computer): the node takes «Stop and wait for limit to reset» (dialog.limitWait) — nothing is bought; the Pult says the limit and its end
   if (o && dialog.limitMenu(o)) {
     // ✗ 2026-12-11 01:33 (Roma 391, the screen: «Привет», «А чего ты не отвечаешь», «печатает»): a session that STARTS on a used-up limit
     // shows this menu before any turn — no refused turn, so the pulse never said it; the node's «wait» queued his words in silence. The menu

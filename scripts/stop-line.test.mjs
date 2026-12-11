@@ -32,7 +32,7 @@ const telegram = (ok = true) => {
 const DUE = "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead"
 const stop = (error, last = DUE, login = 'node') => ({ error, last, login })
 
-await t('the measured stop of fractera.ai: one line in the main bot, the second message says nothing', async () => {
+await t('the measured stop of fractera.ai: one line in the main bot; a burst of refused turns says nothing more', async () => {
   const root = node(); const tg = telegram()
   assert.equal(await line.run(root, 'build', 'stop', stop('oauth_org_not_allowed'), tg), 'sent')
   for (let i = 0; i < 6; i++) assert.equal(await line.run(root, 'build', 'stop', stop('oauth_org_not_allowed'), tg), 'already')
@@ -42,6 +42,20 @@ await t('the measured stop of fractera.ai: one line in the main bot, the second 
   assert.match(tg.out[0].text, /Claude не принимает подписку узла: главный агент стоит/)
   assert.match(tg.out[0].text, /обычно причина в просроченной оплате/)
   assert.match(tg.out[0].text, /Войти заново или другим своим аккаунтом — в Пульте/)
+})
+// Roma 2026-12-11 (393): «тут опять я пишу просто в никуда» — each later message of his is answered again
+await t('a message written later, after the quiet gap, is answered again — only in the agent\'s own bot (negative: a neighbour)', async () => {
+  const root = node(); const tg = telegram()
+  assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit', 'resets 11am (Atlantic/Canary)'), tg), 'sent')
+  const f = join(root, 'data', 'node', 'stops', 'build-node.json')
+  const back = () => { const r = JSON.parse(readFileSync(f, 'utf8')); r.lastAt = new Date(Date.now() - line.REPEAT_MS - 1000).toISOString(); writeFileSync(f, JSON.stringify(r)) }
+  back()
+  assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit', 'resets 11am (Atlantic/Canary)'), tg), 'sent')
+  assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit'), tg), 'already', 'within the gap — one answer')
+  back()
+  assert.equal(await line.run(root, 'data', 'stop', stop('rate_limit'), tg), 'already', 'a neighbour on the main bot never repeats')
+  assert.equal(tg.out.length, 2)
+  assert.match(tg.out[1].text, /лимит/)
 })
 await t('every account error is said; a server error, a long answer and an unknown one are not (negative)', async () => {
   for (const e of ['oauth_org_not_allowed', 'billing_error', 'account_on_hold', 'authentication_failed', 'rate_limit']) assert.equal(await line.run(node(), 'build', 'stop', stop(e), telegram()), 'sent', e)

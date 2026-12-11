@@ -194,7 +194,7 @@ await test('the limit\'s menu: the node waits, never buys; another question is n
   assert.equal(dialog.limitMenu(dialog.otherQuestion(VALUE)), false)
   const { s, entered } = fakeSession(LIMIT)
   assert.equal((await dialog.choose(s, dialog.limitWait(q), { stepMs: 20 })).ok, true)
-  assert.deepEqual(entered, ['2. Wait here, then continue automatically shortly'])
+  assert.deepEqual(entered, ['1. Stop and wait for limit to reset'], 'Stop: each later message is a refused turn the node answers')
   assert.deepEqual(q.options.map((o) => o.text).filter((t) => !dialog.PAID.test(t)).length, 2)
 })
 
