@@ -17,15 +17,15 @@ const body = designBody({
 const d = designOf(body)
 check('the html comes back as written (a ``` inside takes a longer fence)', d.html === HTML, d.html)
 check('the tokens come back parsed', d.tokens?.color?.primary === '#2563eb' && d.tokens?.font?.heading === 'Lora', d.tokens)
-check('the rules keep the text and both pictures, without the two blocks', d.rules.includes('Спокойный синий') && d.rules.includes('![Телефон](media:abcd1234ef)') && d.rules.includes('![Компьютер](media:ffff0000aa)') && !d.rules.includes('```') && !d.rules.includes('<h1>'), d.rules)
+check('the rules keep the text and both pictures, without the two fences', d.rules.includes('Спокойный синий') && d.rules.includes('![Телефон](media:abcd1234ef)') && d.rules.includes('![Компьютер](media:ffff0000aa)') && !d.rules.includes('```') && !d.rules.includes('<h1>'), d.rules)
 check('a fence is one backtick longer than the longest run inside', fenceFor('a ``` b') === '````' && fenceFor('plain') === '```', [fenceFor('a ``` b'), fenceFor('plain')])
 const files = packageFiles(d)
 check('the package: prototype.html, tokens.json, DESIGN.md', files.map((f) => f.name).join() === 'prototype.html,tokens.json,DESIGN.md' && JSON.parse(files[1].text).color.primary === '#2563eb', files.map((f) => f.name))
 
 const plain = designOf('# Только правила\n\nБез прототипа.')
-check('a body without blocks is its rules alone — no page, no tokens', plain.html === null && plain.tokens === null && plain.rules.startsWith('# Только правила'), plain)
+check('a body without fences is its rules alone — no page, no tokens', plain.html === null && plain.tokens === null && plain.rules.startsWith('# Только правила'), plain)
 const other = designOf('```json\n{"a":1}\n```\n\n```html\n<p>x</p>\n```')
-check('negative: a json block not named «tokens» is not the tokens; the first html block is the page', other.tokens === null && other.html === '<p>x</p>', other)
+check('negative: a json fence not named «tokens» is not the tokens; the first html fence is the page', other.tokens === null && other.html === '<p>x</p>', other)
 const broken = designOf('```json tokens\n{not json\n```')
 check('negative: tokens that are not JSON stay text and parse to null', broken.tokensText === '{not json' && broken.tokens === null, broken)
 

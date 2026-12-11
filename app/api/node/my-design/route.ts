@@ -5,7 +5,7 @@ import { callerOf, refusal } from "@/lib/node/caller"
 import { designLibrary, pageOf } from "@/lib/main-agent/design-skills.mjs"
 import { TARGET } from "@/lib/main-agent/design-sets.mjs"
 import { nextPrototype, pinPrototype, studioState } from "@/lib/main-agent/element-design-actions"
-import { approveSkill, designTargets, designView, starSkill, triedSkills, unstarSkill, type DesignTarget } from "@/lib/main-agent/element-design-store"
+import { approveFilePrototype, approveSkill, designTargets, designView, madeFilePrototype, starSkill, triedSkills, unstarSkill, type DesignTarget } from "@/lib/main-agent/element-design-store"
 
 // THE DESIGN STUDIO OF AN ELEMENT ASKS THE CORE (node step 950-1; Roma 2026-12-11, Telegram 506, 530, 531, the plan's «Да» on card 41c41759).
 // Only the element's OWN key (`X-Node-Key`), only its own space — the caller is named by the key (`lib/node/caller.ts`), never by a word of
@@ -13,7 +13,9 @@ import { approveSkill, designTargets, designView, starSkill, triedSkills, unstar
 // skills — the sixth gets 409 `limit-5` from the store itself (`lib/main-agent/design-sets.mjs`). GET — the target's set, its members
 // with their prototypes and the history; `?library=1` — the library by pages of ten with the set's stars and what each skill did before.
 // POST {act}: `star` {target, skill}, `unstar` {target, mark}, `next` {target} — the agent builds ONE prototype (Roma: «по одному»),
-// `approve` {target, prototype, why}. A project file's prototypes and winner arrive with 950-5 (the artifact kind); its set works now.
+// `approve` {target, prototype, why}. 950-8: a project file's prototype is data — `next` wakes the design pass with `--file`, the
+// element's `prototype done` reports `made` {target, prototype, artifact} itself (its script, never the studio's door), and `approve`
+// names the set's winner with no pin and no build.
 export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
@@ -69,10 +71,18 @@ export async function POST(req: NextRequest) {
       if (!MARK.test(mark)) return json({ ok: false, reason: "bad-skill" }, 400)
       return json({ ...(await unstarSkill(id, target, mark)), target })
     }
-    if ((act === "next" || act === "approve") && target !== "site") return json({ ok: false, reason: "file-target-later", error: "a project file's prototypes arrive with step 950-5" }, 501)
     if (act === "next") {
-      const r = await nextPrototype(req.nextUrl.origin, id)
+      const r = await nextPrototype(req.nextUrl.origin, id, target)
       return json(r.ok === false ? r : await studioState(id, target), r.ok === false ? 409 : 200)
+    }
+    if (act === "made") {
+      if (target === "site") return json({ ok: false, reason: "site-is-code", error: "a prototype of the site is read from its own folder" }, 400)
+      const r = await madeFilePrototype(id, target, str(body.prototype, 48), str(body.artifact, 48))
+      return json(r.ok ? { ...(await studioState(id, target)), made: r } : r, r.ok ? 200 : 409)
+    }
+    if (act === "approve" && target !== "site") {
+      const r = await approveFilePrototype(id, target, str(body.prototype, 48), str(body.why, 300) || null)
+      return json(r.ok ? { ...(await studioState(id, target)), winner: r.winner, artifact: r.artifact } : r, r.ok ? 200 : 409)
     }
     if (act === "approve") {
       const r = await pinPrototype(id, str(body.prototype, 48))

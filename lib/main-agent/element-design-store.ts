@@ -165,6 +165,31 @@ export async function triedSkills(element: string, target: DesignTarget): Promis
   await schema(element)
   return setsOf(element).tried(target)
 }
+
+// ── 950-8: a project file's prototypes — data, each an artifact of its file (`design-sets.mjs` holds the rules) ─────────────────────
+export type FileTarget = `file:${string}`
+export type FileMember = { mark: string; champion: boolean; prototype: string | null; artifact: string | null; status: "ready" | "building" | "missing" | "waiting" }
+type Refusal = { ok: false; reason: string }
+export async function fileMembers(element: string, target: FileTarget): Promise<FileMember[]> {
+  await schema(element)
+  return setsOf(element).fileMembers(target) as Promise<FileMember[]>
+}
+export async function pendingFilePrototypes(element: string): Promise<{ prototype: string; target: string; mark: string }[]> {
+  await schema(element)
+  return setsOf(element).pendingFiles()
+}
+export async function requestFilePrototype(element: string, target: FileTarget, mark: string, prototype: string): Promise<{ ok: true; set: number; prototype: string } | Refusal> {
+  await schema(element)
+  return setsOf(element).requestFile(target, mark, prototype) as Promise<{ ok: true; set: number; prototype: string } | Refusal>
+}
+export async function madeFilePrototype(element: string, target: FileTarget, prototype: string, artifact: string): Promise<{ ok: true; set: number; mark: string; artifact: string } | Refusal> {
+  await schema(element)
+  return setsOf(element).made(target, prototype, artifact) as Promise<{ ok: true; set: number; mark: string; artifact: string } | Refusal>
+}
+export async function approveFilePrototype(element: string, target: FileTarget, prototype: string, why: string | null): Promise<{ ok: true; set: number; winner: string; artifact: string | null } | Refusal> {
+  await schema(element)
+  return setsOf(element).approveFile(target, prototype, why) as Promise<{ ok: true; set: number; winner: string; artifact: string | null } | Refusal>
+}
 export async function addRef(element: string, mark: string, url: string, mediaId: string | null, caption: string | null): Promise<void> {
   await schema(element)
   await sql(element, "INSERT INTO design_refs (mark, url, media_id, caption, added_at) VALUES (?, ?, ?, ?, ?)", [mark, url, mediaId, caption, new Date().toISOString()])

@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 17:20 UTC — after 950-5, by me for myself)
+## Letter to my next session (2026-12-11 15:47 UTC — after 950-8, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai). Conversation 9715329c-….
 
@@ -28,30 +28,22 @@ tab → own branch), 536 «Итак мы готовы начать разраб�
   (@part, both layouts; the studio with `top`); tg-back-anywhere (928) steps aside on `data-tg-app` pages — it used to take the studio's
   Back into history (about:blank); lib/tg-back.mjs + test; lib/design/{studio,marks}.ts. Live proof: logs/950-mocks/950-4-back-proof.mjs (+ 950-4-S1.png, 950-4-S2.png)
   (playwright from the core, channel chrome, a recording TelegramWebviewProxy stub, `next dev -p 28951` in the workshop) — 10 ✓.
-- 950-5 DONE: core 8f59d8eb + the next commit (tool artifact-design v1.0.1, scripts/artifact-design.test.mjs 15 in prebuild, frame probe
-  logs/950-mocks/950-5-frame-probe.mjs 6 with its negative control), template 9daa6fe (tool taken by lib/parts/take.mjs, prototype
-  new/done --file into SERVICE_DATA_DIR/design, corePost, scripts/prototype-file.test.mjs 10). Summary completed-steps/950-5.md.
-  Found, not mine: core test:tools-lifecycle fails (npm run create needs --quiz-file).
-- NEXT: 950-8 — core my-design: `next` for file:<id> (wake text with `prototype new … --file`), `made` {target, prototype, artifact}
-  kept as the run's result, `approve` of a file = the set's winner (no pin); studioState gives a file member status + artifact.
-  Template: the set screen for any target (virtual /design/projects/<file>), a file member's row → its artifact's page (the studio's
-  door maps artifact id → page from the element's projects tree), the projects list leads into each file's set. Then 950-6, 950-7.
-  Decided while reading (do not re-derive): design_runs has PRIMARY KEY (prototype, kind) and NO target — a file run must not live
-  there (a site run and a file run of the same skill would collide; readDesign maps an unknown kind to «generate»). → a new table in
-  the element's space, e.g. design_file_prototypes (prototype PK, target, mark, artifact NULL, requested_at, made_at NULL), its SQL in
-  design-sets.mjs style so scripts/design-sets.test.mjs (node:sqlite) proves it; `busy` = the site's busy OR a file one pending (one
-  design pass at a time). The 501 «file-target-later» is at app/api/node/my-design/route.ts:72; nextPrototype/pinPrototype live in
-  lib/main-agent/element-design-actions.ts (generatePrototype's wake text is the pattern; the file one says `npm run prototype -- new
-  <id> --skill "<mark>" --file <file id>` … `done <id>`). The template's done already POSTs {act:"made", target, prototype, artifact}
-  (scripts/prototype-file.mjs) and keeps `page` in its prototype.json. For the artifact's page: `===PROJECTS_ARTIFACT=== <id> … · page
-  <path>` is printed by scripts/projects.mjs (pageOf(file, id)); find a lib the studio door can call to map id → page at read time.
-- (old) NEXT: 950-5 (core `_tools/artifact-design`, sandboxed iframe `allow-scripts` never same-origin; template `tool:take`; `prototype new …
-  --file <file id>` writes the file's artifact, no code; file targets next/approve in my-design; `/design/projects` lists sets by file)
-  → 950-6 (template skills use-design, telegram-mini-app §3d — the studio's row and Back, use-element-tree, use-page-tree; READMEs of
-  prototypes/ and admin/_pages/design) → 950-7 (template prebuild, tree-manifest — TREE_DEBT 4 now: the old tg/_components rows and
-  bridge; tag v0.3.288, pin, rollout; ONE core build only after Roma's explicit yes; eyes S1–S6 on a real element both themes →
-  screenshots to Roma; RELEASE.json 1.3.38 + a studio line; release script; Roma updates fractera.ai, then aifa.dev, repeats the
-  «Личный штаб» cycle).
+- 950-5 DONE: core 8f59d8eb + 49ca14e9, template 9daa6fe — summary completed-steps/950-5.md.
+- 950-8 DONE (2026-12-11 15:47 UTC): template d459420 (workshop, not pushed), core — the commit with completed-steps/950-8.md (pushed to
+  workbench). Core: table design_file_prototypes in design-sets.mjs (requestFile / made / fileMembers / approveFile / pendingFiles),
+  my-design `made` + file `next`/`approve`, the pure wake texts lib/main-agent/design-wake.mjs, one design pass (busy) for site + files,
+  a «missing» member is asked again. Template: design/_components/{target-sets,prototype-view}.client.tsx serve both targets, virtual
+  /design/projects/<file>[/<prototype>], the door names file + artifact pages from its own tree (design/_libs/file-pages.ts,
+  lib/design/pages.mjs), shots of a file prototype from SERVICE_DATA_DIR/design/<id> (lib/design/work-dir.mjs).
+  Proofs: design-sets 57, design-studio-door 30, template design-studio 45, live logs/950-mocks/950-8-file-proof.mjs 20 ✓ (workshop
+  next dev + real tree + the core's real sets logic behind a stub; screens 950-8-S5-file.png, 950-8-S6-file.png).
+- NEXT: 950-6 — template skills `use-design` (two routes, sets, champion, «chat = remote, tab = canvas»: a design answer lands on its
+  canvas and goes with `reply --open`; a file's order `prototype new … --file` … `done`, its screens /design/projects/<file>),
+  `telegram-mini-app` §3d (the row «Дизайн» opens the studio; no design screens inside `tg/`), `use-element-tree`, `use-page-tree`;
+  READMEs of `prototypes/` and `admin/_pages/design/`; the template's skill guards green; one live behaviour run on this Mac's element
+  («сделай обложку учебника») only with its price named to Roma first. Then 950-7 (template prebuild → tag v0.3.288 → pin → rollout;
+  ONE core build after Roma's explicit yes; eyes S1–S6 + the file screens on a real element both themes → screenshots to Roma;
+  RELEASE.json 1.3.38 + a studio line; release script; Roma updates fractera.ai, then aifa.dev).
 - 1.3.38 also carries 949 (8c85a89e first-session, 77de3566 factory menu button). No open cards (check `npm run ask-person -- list`).
 
 **Clues paid for today:** the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.

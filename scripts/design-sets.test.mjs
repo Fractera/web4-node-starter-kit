@@ -97,4 +97,60 @@ const marks = ['a/x@one', 'b/y@two', 'c/z@three', 'd/w@four', 'e/v@five', 'f/u@s
   ok((await loose.view('site')).set.count === 6, 'negative control: without the cap the sixth is written')
 }
 
-console.log(`===DESIGN_SETS_OK=== ${passed} checks: five per set in the INSERT, sets unlimited, the champion seated, targets apart`)
+{
+  // 950-8: a project file's prototypes — the core asks for ONE of a member, the element's report makes it ready with its artifact, the
+  // person's approve names the winner (no pin); each refusal is paired with the same call passing once the state allows it.
+  const { sql, now } = space()
+  const sets = designSets(sql, { now })
+  const T = 'file:mh2k9x01ab3c4d'
+  const ART = 'mh2kaa00f00d1234'
+  for (const m of marks.slice(0, 3)) await sets.star(T, m)
+  await sets.star('site', marks[4])
+
+  ok((await sets.requestFile('site', marks[4], 'site-a1b2')).reason === 'not-a-file', 'the site is never asked for a file prototype')
+  ok((await sets.requestFile(T, marks[5], 'six-a1b2')).reason === 'not-in-set', 'a skill outside the set is not asked')
+  ok((await sets.requestFile('file:thr_none', marks[0], 'one-a1b2')).reason === 'no-open-set', 'a file without an open set is not asked')
+  const asked = await sets.requestFile(T, marks[0], 'one-a1b2')
+  ok(asked.ok && asked.prototype === 'one-a1b2', 'a member of the open set is asked')
+  let m = await sets.fileMembers(T)
+  ok(m[0].status === 'building' && m[0].prototype === 'one-a1b2' && m[0].artifact === null, 'the asked member is being built')
+  ok(m[1].status === 'waiting' && m[1].prototype === null, 'the others wait')
+  ok((await sets.pendingFiles()).map((r) => r.prototype).join() === 'one-a1b2', 'the element\'s one design pass is busy')
+
+  ok((await sets.approveFile(T, 'one-a1b2')).reason === 'not-ready', 'a prototype being built is not approved')
+  ok((await sets.made(T, 'nobody-1234', ART)).reason === 'not-requested', 'a run the core never asked is not recorded')
+  ok((await sets.made('file:thr_other', 'one-a1b2', ART)).reason === 'wrong-target', 'a report naming another target is refused')
+  ok((await sets.made(T, 'one-a1b2', 'NOT an id')).reason === 'bad-artifact', 'an artifact id outside its form is refused')
+  ok((await sets.made('site', 'one-a1b2', ART)).reason === 'not-a-file', 'the site is reported by its folder, never by «made»')
+  const other = designSets(space().sql, { now })
+  ok((await other.made(T, 'one-a1b2', ART)).reason === 'not-requested', 'another element\'s space never knows this run')
+  ok((await sets.fileMembers(T))[0].status === 'building', 'the refusals wrote nothing')
+
+  const done = await sets.made(T, 'one-a1b2', ART)
+  ok(done.ok && done.mark === marks[0] && done.artifact === ART, 'the element\'s report is recorded')
+  m = await sets.fileMembers(T)
+  ok(m[0].status === 'ready' && m[0].artifact === ART, 'the member is ready with its artifact')
+  ok((await sets.pendingFiles()).length === 0, 'and the design pass is free')
+
+  ok((await sets.approveFile(T, 'ghost-0000')).reason === 'not-in-set', 'an unknown prototype is not a winner')
+  ok((await sets.approveFile('site', 'one-a1b2')).reason === 'not-a-file', 'the site\'s winner is pinned, never approved here')
+  const won = await sets.approveFile(T, 'one-a1b2', 'reads well in print')
+  ok(won.ok && won.winner === marks[0] && won.artifact === ART, 'the ready member wins with its artifact')
+  const v = await sets.view(T)
+  ok(v.set === null && v.history[0].winner === marks[0] && v.history[0].why === 'reads well in print', 'the file\'s set is closed with its winner and why')
+  ok((await sets.view('site')).set.count === 1, 'the site\'s set is untouched')
+
+  await sets.star(T, marks[3])
+  m = await sets.fileMembers(T)
+  ok(m[0].mark === marks[0] && m[0].champion && m[0].status === 'ready' && m[0].artifact === ART, 'the champion defends with the artifact it won with')
+  ok(m[1].mark === marks[3] && m[1].status === 'waiting', 'the challenger waits for its prototype')
+
+  await sets.requestFile(T, marks[3], 'four-c3d4')
+  ok((await sets.fileMembers(T))[1].status === 'building', 'the challenger is being built')
+  ok((await sets.fileMembers(T, 0))[1].status === 'missing' && (await sets.pendingFiles(0)).length === 0, 'after its time a run is missing and the pass free')
+
+  const again = await sets.approveFile(T, 'one-a1b2', 'still the best')
+  ok(again.ok && (await sets.view(T)).history.length === 2 && (await sets.view(T)).history[0].winner === marks[0], 'the champion may keep its title')
+}
+
+console.log(`===DESIGN_SETS_OK=== ${passed} checks: five per set in the INSERT, sets unlimited, the champion seated, targets apart, a file's prototypes asked, made and approved`)

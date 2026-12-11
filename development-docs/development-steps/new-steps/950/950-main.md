@@ -1,6 +1,6 @@
 # 950 — the design studio of a custom element: its own branch, two routes, sets of up to five skills
 
-Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1 … 950-5 (`completed-steps/950-1…5.md`).
+Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1 … 950-5 and 950-8 (`completed-steps/950-1…5.md`, `950-8.md`).
 
 ## Roma's words (2026-12-11, Telegram, verbatim)
 - 506 (the TZ of aq1he's agent): skills load lazily by 10; a star on the left keeps a skill for analysis, «Посмотреть сайт» on the right
@@ -156,17 +156,39 @@ targets end to end (the core's «next»/«approve», the studio's screen of a fi
 - Template: the studio's set screen works for any target — `/design/site` for the face, a virtual `/design/projects/<file>` for a file;
   a file member's row opens its artifact's page (the studio's door names the address from the element's own projects tree); the
   projects list leads into each file's set.
-- [ ] core tests (`design-studio-door.test.mjs` + the store's real SQL): file `next` → the wake text carries `--file <id>`; `made` →
-  the member is ready with its artifact; `approve` closes the file's set with its winner; negatives — `made` for another element's
-  prototype or for a target the set does not hold is refused; `approve` of a member without a ready prototype is refused.
-- [ ] template: the studio's door maps an artifact id to its page and never forwards an id of another element; eyes 390 of the file's
-  set screen in the workshop (shell) — the filled one on a real element after 950-7.
+- Decided while building (each with why):
+  - a file run lives in its own table `design_file_prototypes` (prototype PK, target, set_id, mark, artifact, requested_at, made_at) in
+    `design-sets.mjs` — `design_runs` has no target in its key; `made` completes ONLY a run the core asked for, of that target (another
+    element's space never knows it); `busy` = the site's busy OR a file run pending — one design pass per element.
+  - a member whose prototype went missing (asked, nothing in two hours) is asked again after the waiting ones — before, «missing» was a
+    dead end for the site too (unstar + star kept the same run). One line in `nextPrototype`, both targets.
+  - a file member's row opens the FILE's prototype screen (S6 for a file: the two pictures, «Открыть дизайн целиком» → the artifact's page,
+    «Утвердить»), not the artifact page directly — the approve needs a place, and S6 is the screen Roma approved for the site; the
+    artifact's page stays the one place where the design is seen whole.
+  - the core keeps only the artifact's id and never reads the element's projects store; the template's door adds the file's title and the
+    artifact's page from its own tree (`design/_libs/file-pages.ts`, pure rule `lib/design/pages.mjs`): an artifact of another file gets no page.
+  - the set island and the prototype view moved to `design/_components/` (`target-sets.client.tsx`, `prototype-view.client.tsx`):
+    widgets never import each other, and the site's widget and the projects' screens draw the same two.
+  - a file prototype's pictures are served by the same door as the site's (`/api/prototypes/<id>/shot`), its second place the work folder
+    in the element's data — one path rule for the script and the server, `lib/design/work-dir.mjs`.
+- [x] core tests: `design-sets.test.mjs` 57 (27 new, real SQL) — asked, made, ready with its artifact, approved, the champion defends;
+  negatives paired with passing calls — not-requested, wrong-target, another element's space, not-ready, not-in-set; two mutations
+  caught. `design-studio-door.test.mjs` 30 — the file's wake text carries `--file <id>` and no commit (negative: the site's text). ✅
+- [x] template: `design-studio.test.mjs` 45 — the door maps an artifact id to its page only for its own file (mutation caught), never
+  forwards an id, has no «made»; prebuild green. Live (better than the shell the plan asked): `logs/950-mocks/950-8-file-proof.mjs`
+  20 ✓ — the workshop's `next dev` at 390 with a real tree and the core's real sets logic behind a stub: the file's set and S6 filled,
+  the artifact page opened and drawn, the approve with the key and no id; negatives — another file's artifact, no picture, building. ✅
+- [ ] the core's half live and the filled screens on a real element — after the one core build of 950-7.
+- Template `d459420`, core — the commit with `completed-steps/950-8.md`.
 
 ### 950-6 Template: the agent's laws
 - Skills `use-design` (two routes, sets, champion, «chat = remote, tab = canvas» — every design answer lands on its canvas and goes with
   `reply --open`), `telegram-mini-app` §3d (the fifth row opens the studio; no design screens inside `tg/`), `use-element-tree`,
   `use-page-tree`; READMEs of `prototypes/` and `admin/_pages/design/` (opened from the studio). The champion is seated by the core's
   store since 950-1.
+- Core skill `design-and-settings-of-elements` (found in 950-8: it knows only the computer tab and `npm run design`): the element's own
+  studio, its two routes, sets of five, a project's design is data; a design request for a project file goes to the element's agent,
+  which answers on the canvas with the button (the 4 Dec lesson: a law goes to the node and to the elements in the same step).
 - [ ] the template's skill guards green; one live behaviour run on this Mac's element («сделай обложку учебника») — its price named
   first: the agent finds the target and answers with the button.
 

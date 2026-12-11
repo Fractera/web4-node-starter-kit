@@ -65,6 +65,12 @@ export function prototypeShot(element: string, id: string, size: "desktop" | "mo
   return null
 }
 
+/** 950-8: умеет ли шаблон элемента дизайн ФАЙЛА проекта — `npm run prototype -- new … --file` (кастомный шаблон v0.3.288). */
+export function fileDesignSupported(element: string): boolean {
+  const root = elementDir(element)
+  return Boolean(root && existsSync(join(root, "scripts", "prototype-file.mjs")))
+}
+
 /** Лежит ли навык в папке навыков элемента (`.claude/skills/<имя>/SKILL.md`) — тогда передавать его не нужно. */
 export function elementHasSkill(element: string, name: string): boolean {
   const root = elementDir(element)
