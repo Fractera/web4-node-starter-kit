@@ -10,36 +10,29 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 16:12 UTC — after 950-8 and 950-6, by me for myself)
+## Letter to my next session (2026-12-11 16:40 UTC — 950-7 under way, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai).
 
-**NOW — step 950, the design studio of a custom element** (plan: new-steps/950/950-main.md — read it first; its checklists are marked).
-Roma's words: 506 (lazy 10, star left, «Посмотреть сайт» right, max 5, toasts; the 5th toast verbatim), 508 (screens before
-development — S1–S6 approved, logs/950-mocks), 530 (two routes: own page + projects; 5 per set, not for life; a textbook's design),
-531 (own branch, not the Telegram tab), 536 → plan → «Да» (card 41c41759); **card 2eec9ecd, 16:09 UTC: «Утверждаю»** — the two new
-file screens (950-8-S5-file.png, 950-8-S6-file.png).
-- DONE 950-1 … 950-6 and 950-8 — summaries completed-steps/950-1…6.md, 950-8.md. Template workshop
-  data/workshop/fractera-custom-item-starter, branch main: b0125f1, fe35980, 9b4b653, 4a4dc94, 9daa6fe, d459420 (950-8), 0911b77
-  (950-6) — ahead of origin, NOT pushed, NO tag yet. Core main: … 41485e86 (950-8), d09b54d4 (950-6) — pushed to workbench only.
-- What 950-8/950-6 built, in one breath: a file's design set end to end (core: table design_file_prototypes in design-sets.mjs,
-  my-design `made` + a file's `next`/`approve`, pure wake texts design-wake.mjs; template: design/_components target-sets +
-  prototype-view for both targets, virtual /design/projects/<file>[/<prototype>], the door names file + artifact pages from its own tree,
-  shots from SERVICE_DATA_DIR/design/<id>), and the agent's laws (use-design «chat = remote, tab = canvas»; `projects reply --open
-  design | design:site | design:<file id>`; telegram-mini-app five rows; the core's design-and-settings-of-elements knows the studio).
-- **NEXT — 950-7, the release (a clean window, this letter first):**
-  1. Load skill `release-template`; the template's whole prebuild (green at 0911b77) → tag **v0.3.288** on the workshop's main → push
-     the template (branch + tag) → the core's pin of the custom template → rollout to this node's custom elements (each its next patch
-     tag and pin — the skill says how). One line to Roma when the rollout starts (no message storm).
-  2. ONE core build (it carries 949's 8c85a89e/77de3566 and 950's core parts): first a card «Ухожу на сборку, 10–20 минут — можно?» and
-     wait for his explicit yes (skills before-a-build, core-build-return; memory no-build-while-person-command-runs).
-  3. After the build, the live checks owed (each in the plan): 950-1 the door with an element's own key (a neighbour's refused); 950-3
-     stars 1→6 click-through, the 6th refused with its toast; 950-4 the row's state and Back in the real Telegram; 950-5 a real artifact
-     page at 390; 950-8 the core's half live and the filled file screens; S1–S6 + the two file screens on a real element in both themes →
-     screenshots to Roma; 950-6's behaviour run («сделай обложку учебника») only after naming its price to Roma.
-  4. RELEASE.json 1.3.38 (949 + the studio, ≤ 5 lines) → a release script (pattern logs/934-release-1333.sh) → `--check` green → a run
-     card «Выполнить» → after ===RELEASE_DONE=== Roma updates fractera.ai (deletes the test elements, repeats the «Личный штаб» cycle),
-     then aifa.dev (memory server-window-after-release-done).
+**NOW — 950-7, the release of the design studio** (plan new-steps/950/950-main.md §950-7: its case matrix and checklist, marked).
+Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card 2eec9ecd «Утверждаю» (the two file screens). DONE 950-1 … 950-6,
+950-8 (summaries completed-steps/950-*.md); template workshop main 0911b77 (b0125f1 … d459420, 0911b77).
+- DONE 16:12–16:40: the template's dry release v0.3.288 green (29 tests again 3 days ahead); skill classes strict OK. The node's token gets
+  403 on Fractera's template repository (as in 938–945) → `scripts/template.mjs` proves the right BEFORE the prebuild and the tag, a
+  refused push takes back a tag GitHub never got (fb735770; the leftover local tag dd6483e deleted, never published). RELEASE.json 1.3.38
+  has the studio's 5th line; `logs/950-7-release-1338.sh` = the 947 script with custom v0.3.288. Core prebuild green on fb735770.
+- WAITS: Roma's run card «Выполнить» = `bash logs/950-7-release-custom-and-core-build.sh` — v0.3.288 with his gh key, the pin, the
+  workbench push, the core build detached (the press is his yes to the build).
+- **WHEN I COME BACK from the build** (the node's line):
+  1. `npm run serve:status`; /api/health commit = HEAD (the pin commit); `logs/run-<card>.log` — `===PUSH_LATER===` → `git push origin
+     main:workbench`; `git ls-remote …custom-item-starter.git 'refs/tags/v0.3.288^{}'` = 0911b77….
+  2. root first («Личный штаб»): `npm run template -- offer custom root --dry` → read → without `--dry` (its agent merges, `reply-core`)
+     → `npm run template -- taken custom root v0.3.288` → push the core → `POST /api/node/deploy {ids:["root"]}` → live. Then dqtfc («Рома
+     2») the same. One at a time: the node's 5-hour window was 76 % at 16:13 (reset 20:10) — check `npm run where` before each.
+  3. The live checks owed (plan: 950-1, 950-3, 950-4, 950-5, 950-8 lines «after 950-7») on root; S1–S6 + the two file screens at 390 in
+     both themes → ONE message to Roma with the screenshots; 950-6's behaviour run only after naming its price.
+  4. `bash logs/950-7-release-1338.sh --check` → green → a run card «Выполнить» → after ===RELEASE_DONE=== tell Roma: fractera.ai (deletes
+     the test elements, repeats the «Личный штаб» cycle), then aifa.dev (memory server-window-after-release-done).
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
@@ -104,39 +97,3 @@ the store's `forget` door erases a node's messages/bookmarks — never reuse tha
 - A browser tab opened before an update keeps the OLD bundle: ask for ⌘R before judging a banner (2253 vs 2258).
 - At a start before the network, GitHub is silent: the owner verdict now holds (queue b, 70f4fe28); if the system part was restored over
   work anyway — `npm run owner -- --fresh`, then `git checkout --` the restored files from HEAD.
-
-**16:50 release 1.3.33 prepared** (Roma 85: «какие задачи … донесли на GitHub чтобы сервера могли обновиться»): 133 commits since 1.3.32
-(927–938). RELEASE.json 1.3.33 committed (check:release OK). Script logs/934-release-1333.sh — `--check` passes every check except the
-expected one: the running build 26e98a5f lacks the notices fix + package.json → a core build first. Card b18a4b88 asks Roma's yes for
-the build. Then: build (detached, skill before-a-build / core-build-return) → `--check` green → a run card «Выполнить» for the script →
-Roma updates fractera.ai and aifa.dev. Tonight: his clean Windows repeat.
-**16:52 core build started on Roma's yes (card b18a4b88 «Выполнить»)**, detached: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`.
-WHEN I COME BACK: `npm run serve:status`; /api/health commit must be HEAD (the notices fix + check:ps1); prove the battery fix by effect
-(a grouped notice: add two battery notices in a temp root → one open — or the Pult); then `bash logs/934-release-1333.sh --check` → green →
-a run card «Выполнить» for `bash logs/934-release-1333.sh` (npm run ask-person -- --run? pattern of logs/938-*.sh cards) → after
-===RELEASE_DONE=== tell Roma the servers can update (fractera.ai, aifa.dev). The 50 stale battery cards here: one «Понятно» closes all.
-**16:58 back from the build:** core b81ff138 = HEAD, all elements online, dqtfc returned. Effect: the live Pult page serves the fix
-(flushSeenLater ×2, the offline reason). `logs/934-release-1333.sh --check` → ===RELEASE_CHECK_OK===. Run card 5ba4a701 «Выполнить»
-(bash logs/934-release-1333.sh) waits for Roma. After ===RELEASE_DONE===: verify Fractera main = fork main = b81ff138 on GitHub, tell
-Roma the servers may update (fractera.ai, aifa.dev; memory server-window-after-release-done). Then tonight: his clean Windows repeat.
-**17:10 step 939 opened** (two fractera.ai reports, Roma 93 holds 1.3.33 for them): plan in new-steps/939-…md, told Roma (msg 97).
-Run card 5ba4a701 (release) stays open — the script refuses while the code differs from the build. Next: 939-1a lag module.
-**17:16 step 939 coded** — 939-2 (commits up to the JSDoc fix) and 939-1 (last commit): tests report-act 4/4, element-lag 4/4, tg-app 27,
-creator-channel, prebuild green. Preview screenshots (lag tile, report window) sent to Roma. Roma 98: «в работу. Потом сборка» →
-core build now (detached). WHEN BACK: serve:status, /api/health = HEAD, the live Pult page has lagTile + reportBox, then
-`bash logs/934-release-1333.sh --check` (RELEASE.json notes: add one line for 939? max 5 lines — fold) → the run card 5ba4a701 is still
-open; if the check is green tell Roma it is ready to press. Untested live: a real lag (none on this node) and a real report send.
-**17:24 back:** built 863989c0, live Pult serves lagTile + reportBox + the offline fix, 15 processes online, dqtfc returned. Notes 1.3.33
-fold 939 in. `--check` green on fb9e1125. Old run card 5ba4a701 closed (named b81ff138); a new run card for the same script waits.
-After ===RELEASE_DONE===: GitHub Fractera main = fork main; tell Roma: servers may update (fractera.ai first — its market/stripe tiles
-appear in its Pult). Tonight: the clean Windows repeat.
-**17:39 ✅ Fractera 1.3.33 RELEASED** (Roma's press, run card bdb3473b, logs/run-bdb3473b.log RUN_RC=0): Fractera main = fork main = workbench
-= 3b163ce1 (checked with ls-remote). Told Roma (msg 108): update fractera.ai, then aifa.dev. Live proof of 939-1 waits: fractera.ai's
-Pult must show «Обновить» tiles for market (v0.1.0→v0.1.13) and stripe (v1.3.49→v1.3.55). Tonight: Roma's clean Windows repeat
-(steps in Telegram msg 79; link workbench = 3b163ce1). Backlog: a second node under another macOS user (ports machine-wide).
-**19:35 step 940 coded, commit f9dcccb8** (Roma 113–114, 119/121; he waits for the update — his server work is blocked on a bot): 940-1
-the bot's name/username record + «Новое имя пользователя» (web tab via the master agent kit rolled out to 13 groups, Pult bot setup,
-install window), a new token drops the stale activation link, the other-bot line; 940-2 «Отменить» on every card (web + Pult,
-lib/node/card-cancel.cjs, node line person-cancelled; elements queued, never woken; Claude sign-in kept). Tests 940 3/3, prebuild green.
-NEXT: core build (detached) → eyes on a real element's Telegram tab (localhost) + Pult preview → RELEASE.json 1.3.34 + a release script
-copied from logs/934-release-1333.sh (version 1.3.34) → run card → Roma updates his servers.
