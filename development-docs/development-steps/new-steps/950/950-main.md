@@ -1,6 +1,6 @@
 # 950 — the design studio of a custom element: its own branch, two routes, sets of up to five skills
 
-Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1, 950-2, 950-3, 950-4 (`completed-steps/950-1…4.md`).
+Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1 … 950-5 (`completed-steps/950-1…5.md`).
 
 ## Roma's words (2026-12-11, Telegram, verbatim)
 - 506 (the TZ of aq1he's agent): skills load lazily by 10; a star on the left keeps a skill for analysis, «Посмотреть сайт» on the right
@@ -135,16 +135,19 @@ targets end to end (the core's «next»/«approve», the studio's screen of a fi
   (the element's tokens as the start), and says the order; `done <id>` checks tokens, DESIGN.md, prototype.html (size, `<html`),
   shots/mobile.png and desktop.png, writes the body and the artifact (`npm run projects -- artifact <file> … --tool artifact-design`),
   then tells the core `made` (950-8 records it; until then a refusal is printed, the data stays). `--dry` writes the body only.
-- [ ] pure: `designOf` splits the shape (rules, two pictures, tokens, html) and survives a body without fences; the frame's sandbox is
-  exactly `allow-scripts` and the CSP is first in the srcdoc; negative — a sandbox string with `allow-same-origin` is refused by the
-  module's own check.
-- [ ] live: a browser page frames a prototype with the module's own attributes; the prototype's script tries the page's cookie,
-  `localStorage`, `parent.document` and a `fetch` — nothing reaches it, the attempts are refused; negative control — the same frame with
-  `allow-same-origin` and no CSP reads the cookie (so the probe can see a leak).
-- [ ] data, not code: `new … --file` and `done --dry` leave `git status` clean; negative — `new <id> --skill …` (the site) writes under
-  `app/[lang]/(protectedLayer)/prototypes/_pages/`.
-- [ ] the core's and the template's guards green (tools map, parts map, artifact kinds, check:api untouched); tsc on the touched files.
+- [x] pure: core `scripts/artifact-design.test.mjs` 15 ✓ (in the core's prebuild) — the shape reads back, a ``` inside takes a longer
+  fence, a body without blocks is its rules; negatives — allow-same-origin, top navigation, escaping popups and a sandbox without
+  scripts are caught, a json block not named tokens is not the tokens.
+- [x] live: `logs/950-mocks/950-5-frame-probe.mjs` 6 ✓ — a real http origin with a cookie and localStorage frames a probe with the
+  tool's own FRAME_SANDBOX and frameDoc: cookie, storage, parent.document refused, the fetch home refused, 0 hits on the server;
+  negative control — allow-same-origin without the policy reads the page's cookie and its fetch arrives.
+- [x] data, not code: template `scripts/prototype-file.test.mjs` 10 ✓ (in prebuild without `--site`) — new --file and done --dry
+  write only into the data folder, `git status` exactly as before; negatives — a bad file id refused, done names every missing part;
+  the tool's own reader takes the body back; `--site` negative control — a site prototype writes under `prototypes/_pages/`, removed.
+- [x] guards: core tools-map 16, parts-map, parts-dup, i18n (the new dictionary 2/2), lang-delivery, shadcn-parts, tools-protocol
+  17/17 both templates. Found: core `test:tools-lifecycle` fails before this step — `npm run create` now needs `--quiz-file`.
 - [ ] eyes 390 of a real artifact page — on a real element after 950-7 (the workshop has no projects store).
+- Core 8f59d8eb + the commit with `completed-steps/950-5.md`; template 9daa6fe (tool v1.0.1 — its words fixed for the template's rule).
 
 ### 950-8 Core + template: a project file's sets end to end
 - Core `my-design`: `next` for `file:<id>` wakes the element's design pass for ONE prototype of that file (`prototype new … --file`);

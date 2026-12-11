@@ -46,10 +46,10 @@ export type Design = {
   tokens: Record<string, unknown> | null
 }
 
-/** A fenced block: its fence, its info words and its text; the closing fence repeats the opening one. */
+/** A fenced part: its fence, its info words and its text; the closing fence repeats the opening one. */
 const FENCE = /^(`{3,}|~{3,})[ \t]*([^\n]*)\n([\s\S]*?)\n\1[ \t]*$/gm
 
-/** The body split into its parts. The first ```html block (named `prototype` or not) is the page, the first ```json block named `tokens`
+/** The body split into its parts. The first ```html fence (named `prototype` or not) is the page, the first ```json fence named `tokens`
  *  are the tokens; a body without them is still drawn — its rules alone. */
 export function designOf(body: string): Design {
   const text = String(body ?? "")

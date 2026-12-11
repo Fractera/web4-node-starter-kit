@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 16:30 UTC — usage limit reached mid 950-5, by me for myself)
+## Letter to my next session (2026-12-11 17:20 UTC — after 950-5, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai). Conversation 9715329c-….
 
@@ -28,14 +28,14 @@ tab → own branch), 536 «Итак мы готовы начать разраб�
   (@part, both layouts; the studio with `top`); tg-back-anywhere (928) steps aside on `data-tg-app` pages — it used to take the studio's
   Back into history (about:blank); lib/tg-back.mjs + test; lib/design/{studio,marks}.ts. Live proof: logs/950-mocks/950-4-back-proof.mjs (+ 950-4-S1.png, 950-4-S2.png)
   (playwright from the core, channel chrome, a recording TelegramWebviewProxy stub, `next dev -p 28951` in the workshop) — 10 ✓.
-- 950-5 IN WORK (plan rewritten in 950-main.md; 950-8 cut out of it — file targets end to end). DONE and committed as WIP: core
-  `_tools/artifact-design/` (types: designOf/designBody/frameDoc/FRAME_SANDBOX/sandboxProblem/packageFiles; i18n registered in
-  check-i18n; client: phone/computer as two Buttons — the native template has no Tabs), TOOLS.json 16, PARTS.json; guards green:
-  tools-map, parts-map, parts-dup, i18n (mine OK; 44 old failures not mine), lang-delivery, shadcn-parts, tools-protocol 17/17 both.
-  Found: test:tools-lifecycle fails before my change (`npm run create` now needs --quiz-file). NOT done yet: the pure test of the
-  types (node 22.19 strips types: import the .ts), the live frame probe (cookie/localStorage/parent/fetch; negative allow-same-origin),
-  the template take (lib/parts/take.mjs planTake/doTake, source core → workshop), prototype new/done --file (SERVICE_DATA_DIR/design/<id>),
-  the git-clean test. Then 950-8.
+- 950-5 DONE: core 8f59d8eb + the next commit (tool artifact-design v1.0.1, scripts/artifact-design.test.mjs 15 in prebuild, frame probe
+  logs/950-mocks/950-5-frame-probe.mjs 6 with its negative control), template 9daa6fe (tool taken by lib/parts/take.mjs, prototype
+  new/done --file into SERVICE_DATA_DIR/design, corePost, scripts/prototype-file.test.mjs 10). Summary completed-steps/950-5.md.
+  Found, not mine: core test:tools-lifecycle fails (npm run create needs --quiz-file).
+- NEXT: 950-8 — core my-design: `next` for file:<id> (wake text with `prototype new … --file`), `made` {target, prototype, artifact}
+  kept as the run's result, `approve` of a file = the set's winner (no pin); studioState gives a file member status + artifact.
+  Template: the set screen for any target (virtual /design/projects/<file>), a file member's row → its artifact's page (the studio's
+  door maps artifact id → page from the element's projects tree), the projects list leads into each file's set. Then 950-6, 950-7.
 - (old) NEXT: 950-5 (core `_tools/artifact-design`, sandboxed iframe `allow-scripts` never same-origin; template `tool:take`; `prototype new …
   --file <file id>` writes the file's artifact, no code; file targets next/approve in my-design; `/design/projects` lists sets by file)
   → 950-6 (template skills use-design, telegram-mini-app §3d — the studio's row and Back, use-element-tree, use-page-tree; READMEs of
