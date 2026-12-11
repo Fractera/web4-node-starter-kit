@@ -40,6 +40,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   left, «Сайт» right, lazy 10, bar N/5 + toast) · 5/5 max toast · prototypes one by one (variant б) · one prototype (phone/computer,
   «Поправить», «Утвердить»). Card 511fdbc0 asks «строить так?»; card 9ff254b4 dropped (folded in). NEXT on his yes: plan 950 with
   substeps (template workshop: menu row + 4 screens + core door for paged skills and the 5-cap) → agree → code → ONE core build → 1.3.38.
+- 13:55 Roma's answer on 511fdbc0: screens approved, but first a research «где архитектурно в app … агент должен как рыба в воде … дерево
+  маршрутов … навык дерева … README … папка доступна архитектору или администратору элемента?». Sent logs/950-mocks/950-research-ru.md
+  (msgs 527–528): prototypes already live in template `prototypes/_pages/<id>/`; new `tg/_pages/design/{skills,prototypes}` + README,
+  widget `widget-dynamic-tg-design`, virtual `/tg/design/prototypes/<id>`, door `tg/api/design` → core `/api/node/my-design` (+ element-doors
+  for the wall), 5-cap in the core door (also the desktop door); HOLE: `prototypes/layout.tsx` ROLES ["architect"] only → widen to
+  PROTECTED_GROUP_ROLES.admin + proxy ELEMENT_ADMIN_BRANCHES; menu.json build item `rows` replaces hard-coded UNDER_BUILD and clears
+  check:tg-menu's warning on github/deploy/keys (a failure from the next tag). Skills to update: telegram-mini-app §3d, use-element-tree,
+  use-design, prototypes README. Card 0b8f0087 asks «согласен — пишу план шага?». NEXT on yes: plan 950 (English, new-steps) with substeps.
 - Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
   кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
