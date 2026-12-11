@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { noticeWords, type NoticeKind } from "./notice.i18n"
 import notices from "@/lib/node/notices.cjs"
+import noticeRetract from "@/lib/node/notice-retract.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
 
@@ -47,8 +48,8 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   const text = n.text.trim()
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
-  let kept: { id: string } | null = null
-  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text }) as { id: string } | null } catch { /* the carousel is not a condition of sending */ }
+  let kept: { id: string; replaced?: unknown[] } | null = null
+  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text }) as { id: string; replaced?: unknown[] } | null } catch { /* the carousel is not a condition of sending */ }
   let token = ""
   let chats: string[] = []
   try { token = (readFileSync(join(tgDir(root), ".env"), "utf8").match(/^TELEGRAM_BOT_TOKEN=(.+)$/m)?.[1] ?? "").trim() } catch { /* бот не подключён */ }
@@ -73,8 +74,10 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
         body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
         signal: AbortSignal.timeout(10_000),
       })
-      const j = (await r.json().catch(() => null)) as { ok?: boolean; description?: string } | null
+      const j = (await r.json().catch(() => null)) as { ok?: boolean; description?: string; result?: { message_id?: number } } | null
       if (j?.ok) sent += 1
+      // 947-2: its message is kept, so a repeat or «Понятно» of a grouped signal takes it out of the chat
+      if (j?.ok && kept && typeof j.result?.message_id === "number") notices.setMsg(root, kept.id, "build", chat, j.result.message_id)
       else why = j?.description ?? `HTTP ${r.status}`
     } catch (e) {
       why = (e as Error).message
@@ -83,6 +86,8 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   // 893-9 (Roma 2880, 2882): an element with its own bot hears its own event there too — the push comes from ITS bot, «Открыть» leads
   // into its own Mini App's window; the main chat and the Pult keep the duplicate, and «Понятно» in either closes it in both (one store)
   const own = n.from !== "build" ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang) : 0
+  // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
+  if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
   return sent ? { ok: true, sent, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, detail: `Telegram did not take it: ${why}` }
 }
@@ -106,7 +111,9 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
         body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
         signal: AbortSignal.timeout(10_000),
       })
-      if (((await r.json().catch(() => null)) as { ok?: boolean } | null)?.ok) n += 1
+      const j = (await r.json().catch(() => null)) as { ok?: boolean; result?: { message_id?: number } } | null
+      if (j?.ok) n += 1
+      if (j?.ok && id && typeof j.result?.message_id === "number") notices.setMsg(root, id, from, chat, j.result.message_id)
     } catch { /* the main chat already has it */ }
   }
   return n

@@ -21,6 +21,7 @@ import factoryAsk from "@/lib/node/bot-factory-ask.cjs"
 import { sweepBots } from "@/lib/node/bot-sweep"
 import startCards from "@/lib/node/start-cards.cjs"
 import terminalQuestion from "@/lib/node/terminal-question.cjs"
+import noticeRetract from "@/lib/node/notice-retract.cjs"
 import buildNotice from "@/lib/node/tg-build-notice.cjs"
 import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-door"
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
@@ -122,7 +123,9 @@ export async function POST(req: NextRequest) {
   // fresh (an hour), not the day the rest of the Pult accepts. The bounds live in `person-run.cjs`.
   // 893-5: «Понятно» on a notice of the second carousel
   if (action === "seen") {
-    const n = noticesStore.seen(ROOT, id)
+    const n = noticesStore.seen(ROOT, id) as { group?: unknown[] } | null
+    // 947-2 (Roma 452): «Понятно» on a repeating signal takes all its messages out of the chat
+    if (n?.group?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(ROOT, n.group).catch(() => null)
     return n ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no("gone", 410)
   }
   // 940-2 (Roma 119/121): «Отменить» on a card — gone at once; the main agent is woken, an element hears it in its sleeping bot's queue

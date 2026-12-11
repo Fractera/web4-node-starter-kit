@@ -10,6 +10,7 @@ import noticesStore from "@/lib/node/notices.cjs"
 import webapp from "@/lib/node/telegram-webapp.cjs"
 import { closeAsk, type Ask } from "@/lib/node/person-secret-save"
 import terminalQuestion from "@/lib/node/terminal-question.cjs"
+import noticeRetract from "@/lib/node/notice-retract.cjs"
 import { fileAction } from "@/lib/node/person-ask-files"
 
 const ROOT = process.cwd()
@@ -23,7 +24,9 @@ const no = (reason: string, status = 400): Out => ({ status, body: { ok: false, 
 export async function ownCardAct(element: string, act: string, id: string, lang: "ru" | "en", form: { reply?: unknown; file?: unknown; name?: unknown; option?: unknown } = {}): Promise<Out> {
   if (!/^[a-f0-9]{8}$/.test(id)) return no("id required")
   if (act === "seen") {
-    const n = noticesStore.seen(ROOT, id, { from: element })
+    const n = noticesStore.seen(ROOT, id, { from: element }) as { group?: unknown[] } | null
+    // 947-2 (Roma 452): «Понятно» on a repeating signal takes all its messages out of the chat
+    if (n?.group?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(ROOT, n.group).catch(() => null)
     return n ? { status: 200, body: { ok: true } } : no("gone", 410)
   }
   const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id && a.by === element) ?? null
