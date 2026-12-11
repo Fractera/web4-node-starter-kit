@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 14:35 UTC — written at 58 % of the window, by me for myself)
+## Letter to my next session (2026-12-11 15:50 UTC — rewritten after 950-4, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai). Conversation 9715329c-….
 
@@ -21,24 +21,18 @@ Roma's words: 506 (TZ of aq1he: lazy 10, star left, «Посмотреть са�
 разработку» — done, S1–S6 approved, logs/950-mocks), 530 (two routes: own page + projects; 5 per set, not for life; design for projects —
 a textbook; «если пользователи задают вопросы связанные с дизайном его отрисовать в соответствующую вкладку»), 531 (not inside the Telegram
 tab → own branch), 536 «Итак мы готовы начать разработку?» → plan → his «Да» (card 41c41759).
-- 950-1 DONE core 5402646e (+ state 7492f729): design-sets.mjs, store, element-design-actions.ts, /api/node/my-design, element-doors.
-- 950-2 DONE template workshop b0125f1 (data/workshop/fractera-custom-item-starter, branch main, NOT pushed): branch design/, one admin
-  lock for design and prototypes everywhere, door design/api/studio.
-- 950-3 COMMITTED — template workshop fe35980, core (targets) in the commit after this letter; the template's whole prebuild is OWED:
-  template: components/tg/{tg-row.tsx,tg-list.tsx,tg-tone.ts,parts.json,README.md} (moved from tg/_components, 23 importers fixed,
-  @part cards); design/_libs/{studio.ts,words.i18n.ts,marks.ts}; design/_components/design-head.tsx; widgets hub, skills, site
-  (+prototype-screen.tsx VIRTUAL `/design/site/<id>`, prototype.client.tsx), projects; _widgets/index.tsx registry; page bodies → widgets.
-  core: design-sets `targets()`, store `designTargets`, my-design `?targets=1`, test design-sets 30.
-  Guards run green: page-sequence, shadcn-parts, typography, protected; template tsc result in scratchpad 950-3-tsc.log (read RC).
-  Visual: shells seen at 390 via `next dev -p 28951` in the workshop (heads, rows, tabs, blue button fine). Filled states NOT seen — a
-  scratch proxy broke the dev page's hydration (Turbopack websocket); I stopped after 3 tries. Do NOT repeat it: the filled screens are
-  proven on a real element after the build (950-7), or by `next build && next start` of the workshop behind a mock core.
-- NEXT: template prebuild (background; fix what it names, e.g. parts-dup) → 950-4 (tg «Строительство» fifth row «Дизайн» → /design/site;
-  menu.json `rows` on «Строительство» [quiz, study, github, deploy] and «Настройки» [keys]; tg-bridge parentOf reads rows instead of
-  UNDER_BUILD; check-tg-menu counts rows — clears its warning on github/deploy/keys) → 950-5 (core `_tools/artifact-design`, sandboxed
-  iframe; template tool:take; `prototype new … --file`; file targets next/approve in my-design) → 950-6 (skills use-design,
-  telegram-mini-app §3d, use-element-tree, use-page-tree; READMEs prototypes/ and admin/_pages/design) → 950-7 (template prebuild,
-  tree-manifest, tag v0.3.288, pin, rollout; ONE core build only after Roma's explicit yes; eyes S1–S6 on a real element both themes →
+- 950-1 DONE core 5402646e (+ state 7492f729) · 950-2 DONE template b0125f1 · 950-3 DONE template fe35980 + 9b4b653 (the prebuild's
+  fixes), core b06d5578 · 950-4 DONE template 4a4dc94 — summaries completed-steps/950-1…4.md (950-1…3 written today, they were owed).
+  Template workshop = data/workshop/fractera-custom-item-starter, branch main, ahead of origin, NOT pushed (the tag is 950-7).
+- 950-4 in one line: «Дизайн» third in «Строительство» → /design (hub = S2); menu.json `rows`; the bridge is components/tg/tg-bridge.client.tsx
+  (@part, both layouts; the studio with `top`); tg-back-anywhere (928) steps aside on `data-tg-app` pages — it used to take the studio's
+  Back into history (about:blank); lib/tg-back.mjs + test; lib/design/{studio,marks}.ts. Live proof: logs/950-mocks/950-4-back-proof.mjs (+ 950-4-S1.png, 950-4-S2.png)
+  (playwright from the core, channel chrome, a recording TelegramWebviewProxy stub, `next dev -p 28951` in the workshop) — 10 ✓.
+- NEXT: 950-5 (core `_tools/artifact-design`, sandboxed iframe `allow-scripts` never same-origin; template `tool:take`; `prototype new …
+  --file <file id>` writes the file's artifact, no code; file targets next/approve in my-design; `/design/projects` lists sets by file)
+  → 950-6 (template skills use-design, telegram-mini-app §3d — the studio's row and Back, use-element-tree, use-page-tree; READMEs of
+  prototypes/ and admin/_pages/design) → 950-7 (template prebuild, tree-manifest — TREE_DEBT 4 now: the old tg/_components rows and
+  bridge; tag v0.3.288, pin, rollout; ONE core build only after Roma's explicit yes; eyes S1–S6 on a real element both themes →
   screenshots to Roma; RELEASE.json 1.3.38 + a studio line; release script; Roma updates fractera.ai, then aifa.dev, repeats the
   «Личный штаб» cycle).
 - 1.3.38 also carries 949 (8c85a89e first-session, 77de3566 factory menu button). No open cards (check `npm run ask-person -- list`).

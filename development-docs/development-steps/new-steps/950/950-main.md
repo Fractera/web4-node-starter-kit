@@ -1,6 +1,6 @@
 # 950 — the design studio of a custom element: its own branch, two routes, sets of up to five skills
 
-Status: PLAN, waiting for Roma's yes (Telegram 536: «Итак мы готовы начать разработку?»). No code yet.
+Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1, 950-2, 950-3, 950-4 (`completed-steps/950-1…4.md`).
 
 ## Roma's words (2026-12-11, Telegram, verbatim)
 - 506 (the TZ of aq1he's agent): skills load lazily by 10; a star on the left keeps a skill for analysis, «Посмотреть сайт» on the right
@@ -93,14 +93,29 @@ A design question in the chat lands on its canvas — the tab — and the chat g
 - [~] eyes 390: the shells seen in the workshop's `next dev` (heads, rows, tabs, the blue button) ✅; the filled states — on a real
   element after the build (950-7): a scratch proxy broke the dev page's hydration, stopped after 3 tries.
 - [ ] a click-through: stars 1→6 (the 6th refused by the door, the toast says so), unstar, «Дальше»; console clean — after 950-7's build.
-- [ ] the template's whole prebuild after 950-3 — owed (next session, first).
+- [x] the template's whole prebuild after 950-3 — green after three fixes it named (5 block ids, `data-app-column` on the four studio
+  widgets, PARTS.json); template 9b4b653. `===TREE_DEBT=== 3` (the moved tg/_components rows) is the release's tree-manifest (950-7).
 
-### 950-4 Template: the Mini App's row and the menu's `rows`
-- `widget-dynamic-tg-build`: the fifth row «Дизайн» (its state line from `my-design`) → `/design/site`.
-- `menu.json`: `rows` on «Строительство» (`quiz`, `study`, `github`, `deploy`) and on «Настройки» (`keys`); `tg-bridge` `parentOf` reads
-  them (no hard-coded `UNDER_BUILD`); `check:tg-menu` counts them.
-- [ ] `test:tg-menu`; `check:tg-menu` → `===TG_MENU_OK===`; negative — a folder in no item and no `rows` → the warning.
-- [ ] eyes 390: S1 with «Дизайн»; Back from «Ключи» → «Настройки».
+### 950-4 Template: the Mini App's row, the menu's `rows` and one Telegram bridge for both branches
+- `widget-dynamic-tg-build`: the row «Дизайн» THIRD, as the approved mock S1 (pink tile, palette; «навыки для сравнения не выбраны»),
+  an island like «Развёртывание» reading the studio's door → `/design` — the hub IS S2 (title «Дизайн», the site's path 1–4); the earlier
+  line «→ /design/site» contradicted the mocks S1 → S2 Roma approved.
+- `menu.json`: `rows` on «Строительство» (`quiz`, `study`, `github`, `deploy`) and on «Настройки» (`keys`); the layout passes them to the
+  bridge as a map (no hard-coded `UNDER_BUILD`, no menu shipped to the browser); `check:tg-menu` counts them and refuses a malformed one.
+- Found while planning: the studio has NO Telegram bridge — opened from a chat button it never says `web_app_ready` nor takes Telegram's
+  theme, and Back runs a stale handler of the unmounted Mini App (`parentOf("/ru/design", "/ru/tg")` → home). So the bridge moves to
+  `components/tg/tg-bridge.client.tsx` (@part, both branches mount it; `top` — where Back leads from a branch's own home: the studio →
+  «Строительство»); its place effect (917/918) stays in the Mini App as `tg/_components/tg-place.client.tsx`; `parentOf` is a pure
+  `lib/tg-back.mjs` with its test. The studio's door client `studio.ts` and `marks.ts` move to `lib/design/` (the row and the studio
+  read the same door; never released, so no element carries the old paths).
+- [x] `lib/tg-back.test.mjs` 25 ✓ (the cases named here + every `data-tg-app` layout mounts the bridge); two mutations caught.
+- [x] `test:check-tg-menu` 15 ✓ (4 rows samples, 3 negatives); `check:tg-menu` → `===TG_MENU_OK=== 9 items` (it warned on 3).
+- [x] the template's whole prebuild green; tsc — no error in the touched files.
+- [x] live 390, the workshop's `next dev` with a recording Telegram stub — 10 ✓: S1 «Дизайн» third, it opens `/design`, Back from the
+  hub → «Строительство», from «Ключи» → «Настройки», a directly opened studio screen → hub → «Строительство»; negative: home hides
+  Back. The first run failed there and found `tg-back-anywhere` (928) taking the studio's Back into history — fixed in the same commit.
+- [ ] the row's live state line and Back inside the real Telegram — on a real element after 950-7.
+- Template commit 4a4dc94; summary `completed-steps/950-4.md`.
 
 ### 950-5 Core + template: project designs as data
 - Core tool `_tools/artifact-design` (kit kind): the HTML in `<iframe sandbox="allow-scripts">` (never same-origin), the package's parts.
