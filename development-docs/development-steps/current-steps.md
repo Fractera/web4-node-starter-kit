@@ -76,7 +76,12 @@ running core; I came back by myself in the same conversation.** **The old task w
 2026-12-11 01:15): the live switch did NOT happen** — the link was given 16:50, no key came, the form closed 17:00, the node is still on a711….
 944-7 stays unproven live, 1.3.36 waits. 01:16 he asked for the next step → told him (366): the third
 build first (the honest «Аккаунт не сменился» without a limit; prebuild RC=0 on 9361281e), BUILT 2026-12-11 01:23 (eace3eb3, the new words are in the running
-bundle). NOW: the card of step 4 again — the live switch; success = the OTHER e-mail in the green line + «Привет» answered. The test when he returns to it: he signs claude.ai out of a711…, in with
+bundle). **THE LIVE SWITCH IS PROVEN (2026-12-11 01:27–01:30, Roma 374, 376): a711… → admin@fractera.ai
+from the Pult; log «restarted on the new sign-in, the same conversation» and «goes on under admin@fractera.ai — the person's answer»; ~/.claude.json
+admin@…, limits 0 %; I answer him in the same conversation 8ceec8bd. Step 4 of la7d5e55a ✅ (card db51e780 done).** One more hole seen live and
+repaired (NOT built): Claude Code 2.1.341 asks a SECOND «Continue this session as B? Continue · Go Back» — it went to his phone as a card and his
+press worked (401af75d «pressed»); now the node answers it from the same consent (account-move consentTo, test 14/14). NEXT: 1.3.36 rides this
+fix (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не
 сменился» only while a limit stands — without one the same account still gets the green line (repaired in the code, rides in the next build, the

@@ -641,6 +641,15 @@ async function seeQuestion(s, busy = false) {
     await questions().ask(process.cwd(), s.service, { kind: 'account', from: q.from, to: q.to, options: q.options.map((x) => x.text) })
     return
   }
+  // ✗ 2026-12-11 01:28 (Roma's live switch): after «Continue, and don't ask again» Claude Code 2.1.341 asks once more «Continue this session
+  // as B? … Continue · Go Back» — the same answer the person gave in the switch form, so the node gives it
+  const again = o && /Continue this session as ([^\s?]+@[^\s?]+)\?/i.exec(o.words)
+  if (again && moves().consentTo(process.cwd(), id, again[1]) && (s.againTries ?? 0) < 2) {
+    s.againTries = (s.againTries ?? 0) + 1
+    const r = await dialog.choose(s, /^Continue$/)
+    console.log(`[claude] ${id}: «Continue this session as ${again[1]}?» — ${r.ok ? 'Continue pressed: the person\'s answer in the switch form' : `not pressed (${r.reason})`}`)
+    if (r.ok) return
+  }
   // the menu of a used-up limit (✗ 2026-12-10 15:58–16:09, Roma 343, 346: it held the terminal after the limit had come back, until Escape at
   // the computer): the node takes «Wait here, then continue automatically» — nothing is bought; the Pult says the limit and its end
   if (o && dialog.limitMenu(o)) {

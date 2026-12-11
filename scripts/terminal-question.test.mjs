@@ -207,5 +207,21 @@ await test('the same account again is not a switch; another one is — negative'
   rmSync(r, { recursive: true, force: true })
 })
 
+// ✗ 2026-12-11 01:28: the second confirmation of Claude Code 2.1.341 after the account question went to the phone as a card
+const AGAIN = ['  Continue this session as second@gmail.com?', '  Continuing this conversation in a new account shares its history, including the files that Claude read, with that account.', '', '  ❯ Continue', '    Go Back', '', '  enter to confirm · esc to cancel']
+await test('the second «Continue this session as B?» is the same answer: read, pressed only for the agreed account — negative', async () => {
+  const r = root()
+  const q = dialog.otherQuestion(AGAIN)
+  assert.equal(/Continue this session as ([^\s?]+@[^\s?]+)\?/i.exec(q.words)?.[1], 'second@gmail.com')
+  assert.equal(move.consentTo(r, 'build', 'second@gmail.com'), false, 'no answer yet')
+  move.open(r, 'build', 'first@gmail.com'); move.agree(r, 'build', 'second@gmail.com')
+  assert.equal(move.consentTo(r, 'build', 'Second@gmail.com'), true)
+  assert.equal(move.consentTo(r, 'build', 'third@gmail.com'), false)
+  const { s, entered } = fakeSession(AGAIN)
+  assert.equal((await dialog.choose(s, /^Continue$/, { stepMs: 20 })).ok, true)
+  assert.deepEqual(entered, ['Continue'])
+  rmSync(r, { recursive: true, force: true })
+})
+
 rmSync(home, { recursive: true, force: true })
 console.log(`terminal-question: ${passed} passed${process.exitCode ? ' — FAILED' : ''}`)
