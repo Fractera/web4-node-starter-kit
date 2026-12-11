@@ -211,7 +211,11 @@
       "kind": "user",
       "address": "root",
       "adminRole": "elementAdmin001",
-      "app": "project"
+      "app": "project",
+      "templateTaken": {
+        "version": "v0.3.288",
+        "at": "2026-12-11T16:30:34.791Z"
+      }
     }
   ]
 }
