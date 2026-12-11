@@ -91,7 +91,12 @@ logs/944-build-and-release.sh (the build, then logs/944-release-1336.sh by itsel
 the release's --check passed all but «build first». **RELEASED 2026-12-11 02:10: ===RELEASE_DONE=== Fractera 1.3.36, Fractera main = fork main = 2f24de49 (ls-remote both); core built 02:07
 on 2f24de49; card 0be24a9b done; prove:build-wall OK, check:bundle-requires OK; CI three-os push run 48696082617 in progress (the scheduled
 macOS failure of 12-10 18:23 = «job not acquired», GitHub's). Batch vs server-wall: kit bridge (questions, limit menu, stop-line from the core's
-process — as noteLoginScreen already does), the login door's emailOf → walledEmail (helper run), new dependency @xterm/headless. NEXT: Roma
+process — as noteLoginScreen already does), the login door's emailOf → walledEmail (helper run), new dependency @xterm/headless. THE DEAD-ACCOUNT RETEST on 1.3.36 here (02:26–02:29): his three messages waited behind the two account
+questions (cards, he pressed), then went as ONE refused turn → the node's line sent 02:28:25 ✅; his «Привет» 02:28:30 → refused, swallowed by the
+20 s gap ✗; the account question «a711 → bolshiyanov» (the conversation STARTED as a711) came as a card, the consent was admin → bolshiyanov ✗.
+Repaired, NOT built, NOT released (next release): REPEAT_MS 3 s; consentTo for the account question. Roma 413 verbatim: «ты можешь
+зафиксировать что главное агент отработал в идеале. У нас остается не протестированные проблемы на уровне элемента собственно ради которых я и
+начинал весь в процессе но это уже не сегодня». NEXT: Roma
 updates fractera.ai, then aifa.dev (told, 02:2x); the walled-bot gate = «привет» to a walled element's bot on fractera.ai after its update. Then 1.3.36 rides both fixes (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не

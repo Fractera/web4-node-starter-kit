@@ -633,7 +633,8 @@ async function seeQuestion(s, busy = false) {
   if (q) {
     if (s.questionKey === key) return
     s.questionKey = key
-    if (moves().consentFor(process.cwd(), id, q.from, q.to)) {
+    // ✗ 2026-12-11 02:26: a conversation STARTED as A, moved to B, asked again on C as «A → C» — the person's answer names where it goes (C)
+    if (moves().consentFor(process.cwd(), id, q.from, q.to) || moves().consentTo(process.cwd(), id, q.to)) {
       const r = await dialog.choose(s, /^Continue, and don't ask again/)
       console.log(`[claude] ${id}: ${r.ok ? `the conversation goes on under ${q.to} — the person's answer in the switch form` : `the account question could not be answered (${r.reason}) — the person is asked`}`)
       if (r.ok) return

@@ -52,6 +52,7 @@ await t('a message written later, after the quiet gap, is answered again — onl
   back()
   assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit', 'resets 11am (Atlantic/Canary)'), tg), 'sent')
   assert.equal(await line.run(root, 'build', 'stop', stop('rate_limit'), tg), 'already', 'within the gap — one answer')
+  assert.ok(line.REPEAT_MS <= 5000, 'a message written seconds after the answer is answered too (✗ 20 s, 2026-12-11)')
   back()
   assert.equal(await line.run(root, 'data', 'stop', stop('rate_limit'), tg), 'already', 'a neighbour on the main bot never repeats')
   assert.equal(tg.out.length, 2)

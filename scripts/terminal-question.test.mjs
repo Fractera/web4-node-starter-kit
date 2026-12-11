@@ -217,6 +217,8 @@ await test('the second «Continue this session as B?» is the same answer: read,
   move.open(r, 'build', 'first@gmail.com'); move.agree(r, 'build', 'second@gmail.com')
   assert.equal(move.consentTo(r, 'build', 'Second@gmail.com'), true)
   assert.equal(move.consentTo(r, 'build', 'third@gmail.com'), false)
+  const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  assert.match(src, /consentFor\(process\.cwd\(\), id, q\.from, q\.to\) \|\| moves\(\)\.consentTo\(process\.cwd\(\), id, q\.to\)/, 'the account question started under an older account is the same answer')
   const { s, entered } = fakeSession(AGAIN)
   assert.equal((await dialog.choose(s, /^Continue$/, { stepMs: 20 })).ok, true)
   assert.deepEqual(entered, ['Continue'])
