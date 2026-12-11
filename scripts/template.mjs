@@ -180,6 +180,9 @@ if (cmd === 'release') {
   console.log(`release ${kind} ${version}: ${guards.length} prebuild guard(s), one by one`)
   const broke = runGuards(shop, guards)
   if (broke) fail('FAIL', `guard ${broke}`)
+  // 950-7: the starting tree's snapshot is made from the very commit that gets the tag — a moved file left in it is a TREE_DEBT in
+  // every element that takes the release (✗ custom v0.3.288: four tg/_components files moved in 950-3, root's agent found the debt).
+  if (existsSync(join(shop, 'scripts', 'tree-manifest.mjs'))) execFileSync(process.execPath, ['scripts/tree-manifest.mjs'], { cwd: shop, stdio: 'ignore', windowsHide: true })
   // A generating step of prebuild (a tree snapshot, a map) that changed a file means the commit is stale: the tag would not be what was checked.
   const after = uncommitted()
   if (after.length) fail('FAIL', `prebuild changed files — commit them and release again: ${after.join(', ')}`)
