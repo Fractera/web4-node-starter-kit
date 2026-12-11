@@ -20,6 +20,7 @@ Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Close
 - 531: «почему … решил положить дизайны во вкладку Telegram? Подумай хорошенько … плюсы и минусы … во вкладке Telegram или … основного
   проекта или вообще нужно просто создать соответствующую вкладку прототипа дизайна?»
 - 536: «Итак мы готовы начать разработку?»
+- card 2eec9ecd (2026-12-11 16:09 UTC), on the two NEW screens of a file (`logs/950-mocks/950-8-S5-file.png`, `950-8-S6-file.png`): «Утверждаю».
 
 ## The shape (said back in 534, mocks S1–S6 approved, logs/950-mocks)
 One design STUDIO per custom element, its own branch of real pages (phone and computer alike); the Mini App keeps one row «Дизайн» in

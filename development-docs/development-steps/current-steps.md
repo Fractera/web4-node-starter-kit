@@ -10,49 +10,41 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 15:47 UTC — after 950-8, by me for myself)
+## Letter to my next session (2026-12-11 16:12 UTC — after 950-8 and 950-6, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai). Conversation 9715329c-….
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai).
 
 **NOW — step 950, the design studio of a custom element** (plan: new-steps/950/950-main.md — read it first; its checklists are marked).
-Roma's words: 506 (TZ of aq1he: lazy 10, star left, «Посмотреть сайт» right, max 5, toasts; the 5th toast verbatim: «Вы добавили
-максимальное количество навыков для сравнительного анализа. Перейдите к заполнению брифа и загрузите референсы»), 508 («перед следующим
-обновлением … дизайном внутри нашего мини приложения … только стартового кастомного шаблона … скриншоты экраны прежде чем запускать
-разработку» — done, S1–S6 approved, logs/950-mocks), 530 (two routes: own page + projects; 5 per set, not for life; design for projects —
-a textbook; «если пользователи задают вопросы связанные с дизайном его отрисовать в соответствующую вкладку»), 531 (not inside the Telegram
-tab → own branch), 536 «Итак мы готовы начать разработку?» → plan → his «Да» (card 41c41759).
-- 950-1 DONE core 5402646e (+ state 7492f729) · 950-2 DONE template b0125f1 · 950-3 DONE template fe35980 + 9b4b653 (the prebuild's
-  fixes), core b06d5578 · 950-4 DONE template 4a4dc94 — summaries completed-steps/950-1…4.md (950-1…3 written today, they were owed).
-  Template workshop = data/workshop/fractera-custom-item-starter, branch main, ahead of origin, NOT pushed (the tag is 950-7).
-- 950-4 in one line: «Дизайн» third in «Строительство» → /design (hub = S2); menu.json `rows`; the bridge is components/tg/tg-bridge.client.tsx
-  (@part, both layouts; the studio with `top`); tg-back-anywhere (928) steps aside on `data-tg-app` pages — it used to take the studio's
-  Back into history (about:blank); lib/tg-back.mjs + test; lib/design/{studio,marks}.ts. Live proof: logs/950-mocks/950-4-back-proof.mjs (+ 950-4-S1.png, 950-4-S2.png)
-  (playwright from the core, channel chrome, a recording TelegramWebviewProxy stub, `next dev -p 28951` in the workshop) — 10 ✓.
-- 950-5 DONE: core 8f59d8eb + 49ca14e9, template 9daa6fe — summary completed-steps/950-5.md.
-- 950-8 DONE (2026-12-11 15:47 UTC): template d459420 (workshop, not pushed), core — the commit with completed-steps/950-8.md (pushed to
-  workbench). Core: table design_file_prototypes in design-sets.mjs (requestFile / made / fileMembers / approveFile / pendingFiles),
-  my-design `made` + file `next`/`approve`, the pure wake texts lib/main-agent/design-wake.mjs, one design pass (busy) for site + files,
-  a «missing» member is asked again. Template: design/_components/{target-sets,prototype-view}.client.tsx serve both targets, virtual
-  /design/projects/<file>[/<prototype>], the door names file + artifact pages from its own tree (design/_libs/file-pages.ts,
-  lib/design/pages.mjs), shots of a file prototype from SERVICE_DATA_DIR/design/<id> (lib/design/work-dir.mjs).
-  Proofs: design-sets 57, design-studio-door 30, template design-studio 45, live logs/950-mocks/950-8-file-proof.mjs 20 ✓ (workshop
-  next dev + real tree + the core's real sets logic behind a stub; screens 950-8-S5-file.png, 950-8-S6-file.png).
-- 950-6 DONE (2026-12-11): template 0911b77 (workshop, not pushed), core — the commit with completed-steps/950-6.md.
-  The law «chat = remote, tab = canvas» got its tool: `npm run projects -- reply … --open design | design:site | design:<file id>`
-  (pure studioOpenOf in lib/design/pages.mjs). Skills: template use-design (studio section; description ≤ 440 — check:skill-process,
-  the design pass's list 27 760 of 28 000), telegram-mini-app (five rows, «Дизайн» → /design), use-element-tree, use-page-tree; READMEs
-  prototypes/ (it still said «architect only») and admin/_pages/design/; core design-and-settings-of-elements (the element's studio).
-- NEXT: 950-7. FIRST send Roma the two NEW screens (not among the approved S1–S6): logs/950-mocks/950-8-S5-file.png (a file's set) and
-  950-8-S6-file.png (a file's prototype) — one card «утверждаешь экраны дизайна файла?» (memory mock-before-release). After his yes:
-  template prebuild → tag v0.3.288 → the core's pin → rollout to the node's custom elements (skill release-template); ONE core build only
-  after his explicit «Ухожу на сборку, 10–20 минут — можно?» yes; then the live checks owed: 950-1 the door with an element's own key (a
-  neighbour's refused), 950-3 stars 1→6 click-through, 950-4 the row's state and Back in real Telegram, 950-5 a real artifact page at 390,
-  950-8 the core's half live and the filled file screens, S1–S6 + the file screens on a real element in both themes → screenshots to
-  Roma; 950-6's behaviour run («сделай обложку учебника») with its price named first; RELEASE.json 1.3.38 + a studio line; release
-  script; Roma updates fractera.ai, then aifa.dev.
-- 1.3.38 also carries 949 (8c85a89e first-session, 77de3566 factory menu button). No open cards (check `npm run ask-person -- list`).
+Roma's words: 506 (lazy 10, star left, «Посмотреть сайт» right, max 5, toasts; the 5th toast verbatim), 508 (screens before
+development — S1–S6 approved, logs/950-mocks), 530 (two routes: own page + projects; 5 per set, not for life; a textbook's design),
+531 (own branch, not the Telegram tab), 536 → plan → «Да» (card 41c41759); **card 2eec9ecd, 16:09 UTC: «Утверждаю»** — the two new
+file screens (950-8-S5-file.png, 950-8-S6-file.png).
+- DONE 950-1 … 950-6 and 950-8 — summaries completed-steps/950-1…6.md, 950-8.md. Template workshop
+  data/workshop/fractera-custom-item-starter, branch main: b0125f1, fe35980, 9b4b653, 4a4dc94, 9daa6fe, d459420 (950-8), 0911b77
+  (950-6) — ahead of origin, NOT pushed, NO tag yet. Core main: … 41485e86 (950-8), d09b54d4 (950-6) — pushed to workbench only.
+- What 950-8/950-6 built, in one breath: a file's design set end to end (core: table design_file_prototypes in design-sets.mjs,
+  my-design `made` + a file's `next`/`approve`, pure wake texts design-wake.mjs; template: design/_components target-sets +
+  prototype-view for both targets, virtual /design/projects/<file>[/<prototype>], the door names file + artifact pages from its own tree,
+  shots from SERVICE_DATA_DIR/design/<id>), and the agent's laws (use-design «chat = remote, tab = canvas»; `projects reply --open
+  design | design:site | design:<file id>`; telegram-mini-app five rows; the core's design-and-settings-of-elements knows the studio).
+- **NEXT — 950-7, the release (a clean window, this letter first):**
+  1. Load skill `release-template`; the template's whole prebuild (green at 0911b77) → tag **v0.3.288** on the workshop's main → push
+     the template (branch + tag) → the core's pin of the custom template → rollout to this node's custom elements (each its next patch
+     tag and pin — the skill says how). One line to Roma when the rollout starts (no message storm).
+  2. ONE core build (it carries 949's 8c85a89e/77de3566 and 950's core parts): first a card «Ухожу на сборку, 10–20 минут — можно?» and
+     wait for his explicit yes (skills before-a-build, core-build-return; memory no-build-while-person-command-runs).
+  3. After the build, the live checks owed (each in the plan): 950-1 the door with an element's own key (a neighbour's refused); 950-3
+     stars 1→6 click-through, the 6th refused with its toast; 950-4 the row's state and Back in the real Telegram; 950-5 a real artifact
+     page at 390; 950-8 the core's half live and the filled file screens; S1–S6 + the two file screens on a real element in both themes →
+     screenshots to Roma; 950-6's behaviour run («сделай обложку учебника») only after naming its price to Roma.
+  4. RELEASE.json 1.3.38 (949 + the studio, ≤ 5 lines) → a release script (pattern logs/934-release-1333.sh) → `--check` green → a run
+     card «Выполнить» → after ===RELEASE_DONE=== Roma updates fractera.ai (deletes the test elements, repeats the «Личный штаб» cycle),
+     then aifa.dev (memory server-window-after-release-done).
+- Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
+  core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
+- Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
 
-**Clues paid for today:** the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.
+**Clues paid for today:** a substep closes on the core's WHOLE prebuild, never the guards it touched (950-8 found it red since morning: `check:steps` wants «Surfaces seen:» with logs/eyes/*.png in a summary naming a .tsx; the words guard refuses «block» for a code fence; template `check:skill-process` — a description ≤ 440, the design pass's list ≤ 28 000). The workshop's live proof: NODE_DOMAIN_FILE=<dir>/data/x.json with <dir>/logs/runtime.json {port} points its door at a stub; APP_DB_PATH and SERVICE_DATA_DIR keep the tree and pictures in the scratchpad. the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.
 Raw `<button>` is refused (check:shadcn-parts) → `Button`; a bare `<header>` is refused (raw-page-header). A new branch door must be in
 `private` of OWN-SERVICE-PROPS/A2A-CARD.json; app/api/pages/pages.test.mjs has its own branch table; `npm run build:parts-map` after a
 new layout or part. Long runs (prebuild, tsc, eyes loops) — always background, never a foreground wait over 60 s. Before a core build:
