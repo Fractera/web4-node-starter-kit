@@ -56,10 +56,16 @@ A design question in the chat lands on its canvas — the tab — and the chat g
 - `app/api/node/my-design/route.ts` — the element's own door (its key names it; only its own space): state of a target, the library by 10
   with a cursor and words, star / unstar, «next» (wakes its design pass for ONE prototype), approve (`site` → pin; `file` → winner).
 - `lib/node/element-doors.mjs` + the new door (the server's wall lets it through); the desktop door `/api/node/element-design` gets the cap.
-- [ ] stub test: stars 1–5 pass, 6th → 409 `limit-5`; unstar + star passes; two targets keep separate counts; the library gives 10 + a
-  cursor; negative control — the cap removed → the test fails.
-- [ ] live: the door with this Mac's custom element key → state + a page of 10; a neighbour's key → refused.
-- [ ] the wall list test (element doors) green.
+- [x] real-SQL test (`scripts/design-sets.test.mjs`, node:sqlite — the same statements): stars 1–5 pass, the 6th refused and not
+  written; unstar + star passes; two targets keep separate counts; the champion seated; one open set per target; the past adopted;
+  negative control — the cap lifted writes a sixth. 28 checks ✅
+- [x] library and doors (`scripts/design-studio-door.test.mjs`): one list, pages of 10 with stars and «проиграл», the 10-minute keep
+  (negative: after 10 min searched again), «Сайт» (skills.sh → GitHub → none), the door names its caller by the key and reads no id
+  (negative: a body id is caught), 409 on a refused star, the computer tab keeps the cap and shows why. 20 checks ✅
+- [x] the wall list test (`node-key-split`, 40) green; `check:api` green; `tsc --noEmit` green.
+- [ ] live: the door with an element's own key → state + a page of 10; a neighbour's key → refused — DEFERRED to after the one core
+  build of 950-7 (the node runs only in production; the studio of 950-3 is the first real caller).
+- Champion seating lives in the store (`design-sets.mjs` `open`), not in `prototype.mjs` — one place for every caller.
 
 ### 950-2 Template: the branch `design/` and one lock
 - `design/`: `layout.tsx` (AccessGate with `PROTECTED_GROUP_ROLES.admin`, no site chrome — the Mini App's way), `_data/` (the hub),
@@ -98,8 +104,8 @@ A design question in the chat lands on its canvas — the tab — and the chat g
 ### 950-6 Template: the agent's laws
 - Skills `use-design` (two routes, sets, champion, «chat = remote, tab = canvas» — every design answer lands on its canvas and goes with
   `reply --open`), `telegram-mini-app` §3d (the fifth row opens the studio; no design screens inside `tg/`), `use-element-tree`,
-  `use-page-tree`; READMEs of `prototypes/` and `admin/_pages/design/` (opened from the studio). `prototype.mjs`: a new set seats the
-  champion first.
+  `use-page-tree`; READMEs of `prototypes/` and `admin/_pages/design/` (opened from the studio). The champion is seated by the core's
+  store since 950-1.
 - [ ] the template's skill guards green; one live behaviour run on this Mac's element («сделай обложку учебника») — its price named
   first: the agent finds the target and answers with the button.
 

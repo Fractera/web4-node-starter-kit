@@ -95,6 +95,7 @@ const EN = {
   mobile: "phone",
   readyAt: "ready {time}",
   template: "This element's template does not make test pages yet — it needs the custom template v0.3.179 or newer.",
+  limit: "At most 5 skills in one comparison. Remove one to add another — or approve a winner and start the next comparison.",
   failed: "Did not work:",
 }
 const RU: typeof EN = {
@@ -187,6 +188,7 @@ const RU: typeof EN = {
   mobile: "телефон",
   readyAt: "готова {time}",
   template: "Шаблон этого элемента ещё не умеет тестовые страницы — нужен кастомный шаблон v0.3.179 или новее.",
+  limit: "Не больше 5 навыков в одном сравнении. Уберите один, чтобы добавить другой, — или утвердите победителя и начните следующее сравнение.",
   failed: "Не получилось:",
 }
 export type ElementDesignWords = typeof EN

@@ -17,11 +17,13 @@ export function DesignSkillsStep({ item, lang, api, cards, words, onSee, onNext 
   item: string; lang: string; api: DesignApi; cards: Card[]; words: ElementDesignWords; onSee: (key: string) => void; onNext: () => void
 }) {
   const [library, setLibrary] = useState<number | null>(null)
+  const [refused, setRefused] = useState(false)
   const skills = useMemo(() => api.state?.skills ?? [], [api.state])
   const inProject = useMemo(() => new Set(skills.map((s) => s.mark)), [skills])
+  // 950-1: a saved skill takes a place in the comparison — at most five (Roma 506); the sixth is not saved and the step says why
   const choose = async (s: FoundSkill) => {
     const r = await api.act({ action: "add-skill", skill: s })
-    if (r.ok) await api.act({ action: "set-test", mark: s.mark, test: true })
+    setRefused(!r.ok && "reason" in r && r.reason === "limit-5")
   }
   return (
     <section data-block="esk01" data-design-panel="skills" className="flex flex-col gap-8">
@@ -32,6 +34,7 @@ export function DesignSkillsStep({ item, lang, api, cards, words, onSee, onNext 
         <DesignSaved skills={skills} cards={cards} base={api.base} lang={lang} words={words} onSee={onSee}
           onRemove={(mark) => void api.act({ action: "remove-skill", mark })} />
       ) : null}
+      {refused ? <Small data-block="esk03">{words.limit}</Small> : null}
       <DesignSearch item={item} lang={lang} words={words} inProject={inProject} onAdd={(s) => void choose(s)} onLibrary={setLibrary} />
       <StepNext label={words.flow.next.brief} onNext={onNext} />
     </section>

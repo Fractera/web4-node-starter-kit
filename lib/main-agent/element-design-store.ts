@@ -1,6 +1,7 @@
 import "server-only"
 import { dataService } from "@/lib/fractera/data-service"
 import { elementKeyOf } from "@/lib/element-key.cjs"
+import { SETS_SCHEMA, designSets } from "@/lib/main-agent/design-sets.mjs"
 
 // ВЫБОР ДИЗАЙНА ЭЛЕМЕНТА В БАЗЕ УЗЛА (узел, шаг 711-2, 711-3, 711-5). Владелец 2026-11-09: «из общего числа навыков в граф добавить
 // кандидатов в скилы элемента – из общего числа скилл добавленных в элемент выбрать несколько кандидатов на тест – для каждого кандидата
@@ -41,6 +42,8 @@ const SCHEMA = [
     requested_at TEXT NOT NULL,
     PRIMARY KEY (prototype, kind)
   )`,
+  // 950-1: the sets («заходы») of at most five skills per target — `lib/main-agent/design-sets.mjs`
+  ...SETS_SCHEMA,
 ]
 
 const ELEMENT = /^[a-z][a-z0-9-]{0,39}$/
@@ -62,11 +65,21 @@ async function sql(element: string, statement: string, params: unknown[] = []): 
   return body.rows ?? []
 }
 
+/** 950-1: the sets of this element, over its own space. */
+function setsOf(element: string) {
+  return designSets((statement: string, params: unknown[] = []) => sql(element, statement, params))
+}
+
 const ready = new Map<string, Promise<void>>()
 function schema(element: string): Promise<void> {
   let p = ready.get(element)
   if (!p) {
-    p = (async () => { for (const statement of SCHEMA) await sql(element, statement) })().catch((e) => { ready.delete(element); throw e })
+    p = (async () => {
+      for (const statement of SCHEMA) await sql(element, statement)
+      // 950-1: the computer tab's «saved for testing» marks become the first set of `site`, once, as they are
+      const old = (await sql(element, "SELECT mark FROM design_skills WHERE test = 1 ORDER BY added_at")).map((x) => String(x.mark))
+      await setsOf(element).adopt(old)
+    })().catch((e) => { ready.delete(element); throw e })
     ready.set(element, p)
   }
   return p
@@ -85,13 +98,16 @@ const num = (v: unknown) => (typeof v === "number" ? v : v === null || v === und
 
 export async function readDesign(element: string): Promise<{ skills: DesignSkillRow[]; refs: DesignRefRow[]; runs: DesignRunRow[] }> {
   await schema(element)
-  const [s, r, u] = await Promise.all([
+  const [s, r, u, site] = await Promise.all([
     sql(element, "SELECT * FROM design_skills ORDER BY added_at"),
     sql(element, "SELECT * FROM design_refs ORDER BY id"),
     sql(element, "SELECT * FROM design_runs ORDER BY requested_at DESC"),
+    setsOf(element).view("site"),
   ])
+  // 950-1: «saved for testing» is now «in the open set of the site» — one truth, the set
+  const inSet = new Set(site.set?.skills ?? [])
   return {
-    skills: s.map((x) => ({ mark: String(x.mark), name: String(x.name), origin: String(x.origin), source: (x.source as string) ?? null, summary: (x.summary as string) ?? null, licence: (x.licence as string) ?? null, stars: num(x.stars), installs: num(x.installs), scripts: Number(x.scripts ?? 0), test: Number(x.test) === 1, addedAt: String(x.added_at) })),
+    skills: s.map((x) => ({ mark: String(x.mark), name: String(x.name), origin: String(x.origin), source: (x.source as string) ?? null, summary: (x.summary as string) ?? null, licence: (x.licence as string) ?? null, stars: num(x.stars), installs: num(x.installs), scripts: Number(x.scripts ?? 0), test: inSet.has(String(x.mark)), addedAt: String(x.added_at) })),
     refs: r.map((x) => ({ id: Number(x.id), mark: String(x.mark), url: String(x.url), mediaId: (x.media_id as string) ?? null, caption: (x.caption as string) ?? null, addedAt: String(x.added_at) })),
     runs: u.map((x) => ({ prototype: String(x.prototype), mark: String(x.mark), kind: x.kind === "pin" || x.kind === "build" ? x.kind : "generate", requestedAt: String(x.requested_at) })),
   }
@@ -107,10 +123,42 @@ export async function removeSkill(element: string, mark: string): Promise<void> 
   await schema(element)
   await sql(element, "DELETE FROM design_skills WHERE mark = ?", [mark])
   await sql(element, "DELETE FROM design_refs WHERE mark = ?", [mark])
+  await setsOf(element).unstar("site", mark)
 }
-export async function setTest(element: string, mark: string, test: boolean): Promise<void> {
+export async function setTest(element: string, mark: string, test: boolean): Promise<{ ok: boolean; reason?: string; count?: number; left?: number }> {
   await schema(element)
-  await sql(element, "UPDATE design_skills SET test = ? WHERE mark = ?", [test ? 1 : 0, mark])
+  return test ? setsOf(element).star("site", mark) : setsOf(element).unstar("site", mark)
+}
+
+// ── 950-1: sets of a target — the element's studio and the computer tab alike ────────────────────────────────────────────────
+export type DesignTarget = "site" | `file:${string}`
+export type SetView = {
+  target: string; limit: number
+  set: { id: number; champion: string | null; skills: string[]; count: number; left: number; createdAt: string } | null
+  history: { id: number; winner: string | null; why: string | null; skills: string[]; createdAt: string; closedAt: string | null }[]
+}
+export async function designView(element: string, target: DesignTarget): Promise<SetView> {
+  await schema(element)
+  return setsOf(element).view(target) as Promise<SetView>
+}
+/** A star into the open set of the target; a skill that got its place is saved with what the library knows of it. */
+export async function starSkill(element: string, target: DesignTarget, s: Omit<DesignSkillRow, "test" | "addedAt">): Promise<{ ok: boolean; reason?: string; count: number; left: number }> {
+  await schema(element)
+  const r = await setsOf(element).star(target, s.mark)
+  if (r.ok) await addSkill(element, s)
+  return r
+}
+export async function unstarSkill(element: string, target: DesignTarget, mark: string): Promise<{ ok: boolean; count: number; left: number }> {
+  await schema(element)
+  return setsOf(element).unstar(target, mark)
+}
+export async function approveSkill(element: string, target: DesignTarget, mark: string, why: string | null): Promise<{ ok: boolean; reason?: string }> {
+  await schema(element)
+  return setsOf(element).approve(target, mark, why)
+}
+export async function triedSkills(element: string, target: DesignTarget): Promise<Record<string, { set: number; won: boolean }>> {
+  await schema(element)
+  return setsOf(element).tried(target)
 }
 export async function addRef(element: string, mark: string, url: string, mediaId: string | null, caption: string | null): Promise<void> {
   await schema(element)
