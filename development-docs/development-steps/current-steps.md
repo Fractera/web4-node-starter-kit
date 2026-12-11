@@ -45,6 +45,16 @@ Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card
   ящике. Представь мне два дизайна экранов». My mocks (583): logs/eyes/950-9-mock-drawer.png, 950-9-mock-build.png (scratchpad mock/*.js
   on root's live markup); asked «Так строим?». Also open: the home's «Нативные элементы» block — remove or rows that open (my 579).
   Nothing built until his yes; then a plan (step 951?) → template v0.3.289 (with the tree snapshot fix 45e6043) → release 1.3.38.
+- **17:00 CONFIRMED SHAPE (my say-back 590, Roma 591 «Да, архитектуру построим сразу правильно включая кнопку добавить. Нажать на кнопку
+  добавить может выводить стандартные интерфейс с текстом скоро»):** drawer = home 1:1, in order: (1) «Ваш сайт • Приложение» — ONE, fold:
+  «Открыть сайт», «Строительство» (quiz, reverse, design, site settings = CONFIG moved here from «Элемент», GitHub, deploy); (2)
+  «Telegram-приложения» — MANY (a shop, a booking…), fold: the list + «Добавить»; one app → its screen: «Открыть в Telegram» + its OWN
+  «Строительство» (same spirit as the site's); (3) «Android», (4) «iOS» — the same (list + «Добавить», each app: open + its building);
+  (5) «Проекты» with Cron, Geo; «Гаджеты» (очки, наушники, телефон — stubs); «Telegram-боты» (fold, one bot); «Пользователи»;
+  «Настройки». «Элемент» gone; the home's «Нативные элементы» removed (my proposal 579/588, not objected). «Добавить» → the standard
+  screen «скоро». NEXT: mocks at 390 of home + drawer + «Telegram-приложения» opened + «Добавить» (scratchpad mock/*.js, root's live markup)
+  → his yes → a plan (step 951) → template v0.3.289 (+ tree snapshot 45e6043) → offer root/dqtfc → release 1.3.38. The node's 5-hour
+  window hit 100 % at 17:00 (reset 20:10) — I may be cut off; resume from here.
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
