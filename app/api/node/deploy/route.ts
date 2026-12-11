@@ -30,9 +30,10 @@ const ROLES = ["architect", "admin"] as const
 const ROOT = process.cwd()
 
 // 337-1: скрипт запускается ВНЕ дерева процессов ядра (`scripts/spawn-free.mjs`): перезапуск ядра его больше не убивает.
-function startFree(script: string, args: string[]): void {
+function startFree(script: string, args: string[], env?: Record<string, string>): void {
   spawnSync(process.execPath, [join(ROOT, "scripts", "spawn-free.mjs"), join(ROOT, "scripts", script), ...args], {
     cwd: ROOT,
+    ...(env ? { env: { ...process.env, ...env } } : {}),
     windowsHide: true,
     stdio: "ignore",
     timeout: 10_000,
@@ -232,6 +233,7 @@ export async function POST(req: NextRequest) {
   // 353-1: предпросмотр, ждущий «Принять»/«Отклонить», держит соседнюю папку — развёртывание этого элемента запрещено.
   const waiting = ids.filter((x) => previewLock.pendingPreview(ROOT, x))
   if (waiting.length > 0) return NextResponse.json({ ok: false, reason: "preview-pending", ids: waiting }, { status: 409 })
-  startFree("deploy-elements.mjs", ids)
+  // 946-4: the main agent (the node's key) started it — its end wakes the main agent with the outcome, no polling
+  startFree("deploy-elements.mjs", ids, caller && "node" in caller ? { FRACTERA_DEPLOY_BY: "build" } : undefined)
   return NextResponse.json({ ok: true, started: ids })
 }

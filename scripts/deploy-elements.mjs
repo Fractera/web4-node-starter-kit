@@ -141,3 +141,10 @@ if (state.results.some((r) => r.ok)) {
 }
 // 460-3: хоть один отказ — код выхода 1 (вызывающий — дверь или человек в терминале — видит провал, а не «готово»).
 if (state.results.some((r) => !r.ok)) process.exitCode = 1
+// 946-4 (fractera.ai 2026-12-10: «конец выкладки приходится высматривать опросом»): started by the main agent — its end wakes it
+if (process.env.FRACTERA_DEPLOY_BY === 'build') {
+  const req = createRequire(import.meta.url)
+  const nodeLine = req('../lib/agent-kit/node-line.cjs')
+  const said = state.results.map((r) => `${r.id} ${r.ok ? 'deployed' : `failed: ${String(r.note ?? 'see logs/deploy-live.log').slice(0, 160)}`}`).join('; ')
+  await req('../lib/deploy/agent-return.cjs').wakeMainByNode(ROOT, `${nodeLine.head('deploy', 'build')}Node: the deployment you started has ended — ${said || 'nothing ran'}. Look at it (npm run eyes) before you report.`).catch(() => null)
+}
