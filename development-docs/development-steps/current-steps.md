@@ -19,7 +19,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 his word — his «да» covers exactly these five). Staging `data/workshop/design-showcase` (local git, `public/`, recipe
 `skills/next-design-preview/SKILL.md` + `brief.md` — read BOTH whole, and NOTHING of the other previews' html: the brief's competition).
 The queue (catalog id → slug), the first without `public/<slug>/index.html` is yours:
-1. `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` → `ui-ux-pro-max`
+1. `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` → `ui-ux-pro-max` — done 2026-12-11 (staging 546de2b, Telegram 690/691; by its data tables, its scripts not run; shots with --no-js = the final state, a --full shot needs --no-js or the scroll reveals stay hidden)
 2. `alchaincyf/huashu-design@huashu-design` → `huashu-design`
 3. `bencium/bencium-marketplace@bencium-innovative-ux-designer` → `bencium-innovative-ux-designer`
 4. `wshobson/agents@brand-landingpage` → `brand-landingpage`
