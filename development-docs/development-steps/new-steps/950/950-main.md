@@ -73,9 +73,13 @@ A design question in the chat lands on its canvas — the tab — and the chat g
   `README.md` + `CLAUDE.md` (the map: what is code — prototypes, pin; what is data — sets, project artifacts; where each result goes).
 - `design/api/*` → the core's `my-design` with the element's key (as `tg/api/build` → `my-build`).
 - `proxy.ts`: `ELEMENT_ADMIN_BRANCHES` + `design`, `prototypes`; `prototypes/layout.tsx` → the admin category (the hole of 950 research).
-- [ ] test: the element's admin role opens `/design` and `/prototypes/<id>`; a guest → sign-in; signed in without the role → home with
-  `no-access`; negative — the old `["architect"]` fails the admin case.
-- [ ] `check:routes`, `check:tree`, `check:page-composition` green.
+- [x] template test `scripts/design-studio.test.mjs` (31): the edge, both layouts, the prototypes' list page, the page locks, the pages
+  door, the shot door and the studio's door all hold the admin category; the door checks the role on GET and POST and forwards no id;
+  inside Telegram `/design` takes the launch, a plain browser the form; negatives — the old architect-only sign, a branch outside the
+  table, a forwarded id. `admin-pages-gate` 12 samples (5 new). ✅
+- [x] the template's whole prebuild green (58 guards: routes 96 in the closed list, pages, A2A card with the door private, parts map,
+  shadcn); `tsc` — no error in the new files (6 old ones: stale `.next/types` of a removed branch, `own-site.test.mts`). ✅
+- Template commit b0125f1 (workshop, not pushed — 950-7).
 
 ### 950-3 Template: the studio's screens S2–S6
 - The Mini App's row, head, group and note move from `tg/_components` to `components/tg/` (one owner, both branches import; parts cards).

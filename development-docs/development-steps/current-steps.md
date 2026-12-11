@@ -68,6 +68,11 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   20, node-key-split 40, check:api, tsc green. Live proof DEFERRED to the build of 950-7. NEXT: 950-2 in the template workshop
   (data/workshop/fractera-custom-item-starter at v0.3.287, clean): branch design/ + lock (layout, proxy ELEMENT_ADMIN_BRANCHES +
   design, prototypes; prototypes/layout → PROTECTED_GROUP_ROLES.admin) + design/api → core my-design.
+- 950-2 DONE in the template workshop b0125f1 (not pushed): branch design/ (layout admin lock + data-tg-app, page, [...slug], _data,
+  _pages site/projects/skills as text placeholders, README map, CLAUDE.md, required READMEs, _widgets/index empty WIDGETS/VIRTUAL),
+  door design/api/studio → core my-design (private in A2A card), proxy ELEMENT_ADMIN_BRANCHES + design, prototypes; prototypes layout,
+  _data meta, shot door, pages door, page-lock → admin category; gate tg-open for design. Template prebuild green. NEXT: 950-3 screens
+  (move tg/_components rows/head/group/note to components/tg/, hub, skills, set, prototype; Sonner toasts; eyes 390 both themes).
 - Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
   кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
