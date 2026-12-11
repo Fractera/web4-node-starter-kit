@@ -88,7 +88,11 @@ claude-state limit + stop-line once per session (test 15/15). The account cards 
 но тут опять я пишу просто в никуда» → 23610e1a: the menu press is «Stop and wait» (each message a refused turn), stop-line answers every later
 message in the agent's own bot (≥ 20 s apart); prebuild RC=0. Roma 394: «давай сделаем эту вещь и зальем обновления» → ONE press card:
 logs/944-build-and-release.sh (the build, then logs/944-release-1336.sh by itself; log logs/944-build-and-release.log, look for RELEASE_DONE);
-the release's --check passed all but «build first». After RELEASE_DONE: the servers' update window (his press). Then 1.3.36 rides both fixes (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
+the release's --check passed all but «build first». **RELEASED 2026-12-11 02:10: ===RELEASE_DONE=== Fractera 1.3.36, Fractera main = fork main = 2f24de49 (ls-remote both); core built 02:07
+on 2f24de49; card 0be24a9b done; prove:build-wall OK, check:bundle-requires OK; CI three-os push run 48696082617 in progress (the scheduled
+macOS failure of 12-10 18:23 = «job not acquired», GitHub's). Batch vs server-wall: kit bridge (questions, limit menu, stop-line from the core's
+process — as noteLoginScreen already does), the login door's emailOf → walledEmail (helper run), new dependency @xterm/headless. NEXT: Roma
+updates fractera.ai, then aifa.dev (told, 02:2x); the walled-bot gate = «привет» to a walled element's bot on fractera.ai after its update. Then 1.3.36 rides both fixes (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не
 сменился» only while a limit stands — without one the same account still gets the green line (repaired in the code, rides in the next build, the
