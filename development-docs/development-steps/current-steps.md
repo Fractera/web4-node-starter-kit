@@ -36,6 +36,15 @@ tab → own branch), 536 «Итак мы готовы начать разраб�
   kept as the run's result, `approve` of a file = the set's winner (no pin); studioState gives a file member status + artifact.
   Template: the set screen for any target (virtual /design/projects/<file>), a file member's row → its artifact's page (the studio's
   door maps artifact id → page from the element's projects tree), the projects list leads into each file's set. Then 950-6, 950-7.
+  Decided while reading (do not re-derive): design_runs has PRIMARY KEY (prototype, kind) and NO target — a file run must not live
+  there (a site run and a file run of the same skill would collide; readDesign maps an unknown kind to «generate»). → a new table in
+  the element's space, e.g. design_file_prototypes (prototype PK, target, mark, artifact NULL, requested_at, made_at NULL), its SQL in
+  design-sets.mjs style so scripts/design-sets.test.mjs (node:sqlite) proves it; `busy` = the site's busy OR a file one pending (one
+  design pass at a time). The 501 «file-target-later» is at app/api/node/my-design/route.ts:72; nextPrototype/pinPrototype live in
+  lib/main-agent/element-design-actions.ts (generatePrototype's wake text is the pattern; the file one says `npm run prototype -- new
+  <id> --skill "<mark>" --file <file id>` … `done <id>`). The template's done already POSTs {act:"made", target, prototype, artifact}
+  (scripts/prototype-file.mjs) and keeps `page` in its prototype.json. For the artifact's page: `===PROJECTS_ARTIFACT=== <id> … · page
+  <path>` is printed by scripts/projects.mjs (pageOf(file, id)); find a lib the studio door can call to map id → page at read time.
 - (old) NEXT: 950-5 (core `_tools/artifact-design`, sandboxed iframe `allow-scripts` never same-origin; template `tool:take`; `prototype new …
   --file <file id>` writes the file's artifact, no code; file targets next/approve in my-design; `/design/projects` lists sets by file)
   → 950-6 (template skills use-design, telegram-mini-app §3d — the studio's row and Back, use-element-tree, use-page-tree; READMEs of
