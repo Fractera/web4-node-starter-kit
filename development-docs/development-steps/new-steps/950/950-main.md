@@ -117,12 +117,47 @@ A design question in the chat lands on its canvas — the tab — and the chat g
 - [ ] the row's live state line and Back inside the real Telegram — on a real element after 950-7.
 - Template commit 4a4dc94; summary `completed-steps/950-4.md`.
 
-### 950-5 Core + template: project designs as data
-- Core tool `_tools/artifact-design` (kit kind): the HTML in `<iframe sandbox="allow-scripts">` (never same-origin), the package's parts.
-- Template: `npm run tool:take -- artifact-design`; `npm run prototype -- new <id> --skill <mark> --file <file id>` writes the file's
-  artifact (data, storage) and no code; `prototype done` checks the package; `/design/projects` lists the sets by file.
-- [ ] test: a `--file` prototype leaves `git status` clean (negative: a `site` prototype writes under `app/`).
-- [ ] a script inside the frame cannot read the page's cookies or storage (eyes console); eyes 390 of the artifact.
+### 950-5 Core + template: a project's design is an artifact (the kind and the data path)
+Sliced in two while planning (one result each): 950-5 — the artifact kind and the way a file prototype becomes data; 950-8 — the file
+targets end to end (the core's «next»/«approve», the studio's screen of a file's set).
+- The body of `artifact-design` is MARKDOWN in a fixed shape, so the projects store's picture upload works unchanged (`![…](<path>)` →
+  `media:<id>`): the rules of DESIGN.md as text, the phone and computer pictures, ```` ```json tokens ```` and ```` ```html prototype ````
+  fences. ≤ 200 000 characters (BODY_MAX) — `done` refuses a bigger prototype with the reason.
+- Core tool `_tools/artifact-design` (artifact kind, scope any, its recipe names `tool-artifact-markdown`): `types/artifact-design.ts` —
+  the pure parse (`designOf(body)` → rules, pictures, tokens, html) and the frame's attributes (`FRAME_SANDBOX = "allow-scripts"`, never
+  `allow-same-origin`; a CSP meta `connect-src 'none'; form-action 'none'` put first into the srcdoc, so a script of the prototype can
+  neither read the page nor send anything); `client/artifact-design.client.tsx` — «Телефон | Компьютер» (the computer view is 1280 px
+  scaled to the column), the package — prototype.html, tokens.json, DESIGN.md as downloads — and the rules with the pictures through
+  the Markdown part.
+- Template: the tool taken by the core's own take (`lib/parts/take.mjs` `planTake`/`doTake`, the door's code — the workshop has no
+  element key), `build:tools-map` → the kinds map knows it. `npm run prototype -- new <id> --skill <mark> --file <file id>` makes the
+  work folder in the element's DATA (`SERVICE_DATA_DIR/design/<id>/`, outside git): prototype.json (target `file:<id>`), tokens.json
+  (the element's tokens as the start), and says the order; `done <id>` checks tokens, DESIGN.md, prototype.html (size, `<html`),
+  shots/mobile.png and desktop.png, writes the body and the artifact (`npm run projects -- artifact <file> … --tool artifact-design`),
+  then tells the core `made` (950-8 records it; until then a refusal is printed, the data stays). `--dry` writes the body only.
+- [ ] pure: `designOf` splits the shape (rules, two pictures, tokens, html) and survives a body without fences; the frame's sandbox is
+  exactly `allow-scripts` and the CSP is first in the srcdoc; negative — a sandbox string with `allow-same-origin` is refused by the
+  module's own check.
+- [ ] live: a browser page frames a prototype with the module's own attributes; the prototype's script tries the page's cookie,
+  `localStorage`, `parent.document` and a `fetch` — nothing reaches it, the attempts are refused; negative control — the same frame with
+  `allow-same-origin` and no CSP reads the cookie (so the probe can see a leak).
+- [ ] data, not code: `new … --file` and `done --dry` leave `git status` clean; negative — `new <id> --skill …` (the site) writes under
+  `app/[lang]/(protectedLayer)/prototypes/_pages/`.
+- [ ] the core's and the template's guards green (tools map, parts map, artifact kinds, check:api untouched); tsc on the touched files.
+- [ ] eyes 390 of a real artifact page — on a real element after 950-7 (the workshop has no projects store).
+
+### 950-8 Core + template: a project file's sets end to end
+- Core `my-design`: `next` for `file:<id>` wakes the element's design pass for ONE prototype of that file (`prototype new … --file`);
+  `made` {target, prototype, artifact} — the element's report, kept as the run's result (status ready, the artifact's id); `approve` for
+  a file — the winner of its set (no pin, no build). `studioState` gives a file member its prototype's status and artifact.
+- Template: the studio's set screen works for any target — `/design/site` for the face, a virtual `/design/projects/<file>` for a file;
+  a file member's row opens its artifact's page (the studio's door names the address from the element's own projects tree); the
+  projects list leads into each file's set.
+- [ ] core tests (`design-studio-door.test.mjs` + the store's real SQL): file `next` → the wake text carries `--file <id>`; `made` →
+  the member is ready with its artifact; `approve` closes the file's set with its winner; negatives — `made` for another element's
+  prototype or for a target the set does not hold is refused; `approve` of a member without a ready prototype is refused.
+- [ ] template: the studio's door maps an artifact id to its page and never forwards an id of another element; eyes 390 of the file's
+  set screen in the workshop (shell) — the filled one on a real element after 950-7.
 
 ### 950-6 Template: the agent's laws
 - Skills `use-design` (two routes, sets, champion, «chat = remote, tab = canvas» — every design answer lands on its canvas and goes with
@@ -144,5 +179,6 @@ A design question in the chat lands on its canvas — the tab — and the chat g
 - Print layouts (PDF) for projects.
 
 ## Order
-950-1 → 950-2 → 950-3 → 950-4 → 950-5 → 950-6 → 950-7; each substep its own commits, its checklist marked here; one template tag and one
-core build at the end. Several sessions: a letter in current-steps.md before every reset.
+950-1 → 950-2 → 950-3 → 950-4 → 950-5 → 950-8 → 950-6 → 950-7 (950-8 was cut out of 950-5 while planning it; the number is the next
+free one, the order is what the work needs); each substep its own commits, its checklist marked here; one template tag and one core
+build at the end. Several sessions: a letter in current-steps.md before every reset.

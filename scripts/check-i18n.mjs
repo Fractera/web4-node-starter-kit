@@ -51,6 +51,7 @@ const FILES = [
   ["_tools/translations-dialog/types/translations-dialog.i18n.ts", "TranslationsUi", 2],
   // 912-3: the chat timeline — a tool any element takes (its Telegram Mini App first)
   ["_tools/thread-timeline/types/thread-timeline.i18n.ts", "ThreadTimelineUi", 2],
+  ["_tools/artifact-design/types/artifact-design.i18n.ts", "DesignUi", 2],
   // Слова публичного каталога и подписи движка материалов.
   ["lib/content/page-ui.ts", "PageUi", 2],
   ["lib/content/post-body-ui.ts", "PostBodyUi", 2],
