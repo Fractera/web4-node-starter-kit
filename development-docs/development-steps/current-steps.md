@@ -84,7 +84,11 @@ press worked (401af75d «pressed»); now the node answers it from the same conse
 opened the LIMIT menu at the session's start (not «inactive»), the node pressed «Wait … 11am» — and his «Привет», «А чего ты не отвечаешь» met
 only «печатает» (his screen 391): no turn was refused, so neither the pulse nor the Pult knew. Repaired, NOT built: the menu itself is the stop —
 claude-state limit + stop-line once per session (test 15/15). The account cards and the same-account words worked live. He came back to admin@
-01:36. NEXT: 1.3.36 rides both fixes (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
+01:36. Roma 393 verbatim: «мои сообщения по нашей задумке должны возвращать в сообщениях фиксированные сообщения об отсутствии токенов? Согласен
+но тут опять я пишу просто в никуда» → 23610e1a: the menu press is «Stop and wait» (each message a refused turn), stop-line answers every later
+message in the agent's own bot (≥ 20 s apart); prebuild RC=0. Roma 394: «давай сделаем эту вещь и зальем обновления» → ONE press card:
+logs/944-build-and-release.sh (the build, then logs/944-release-1336.sh by itself; log logs/944-build-and-release.log, look for RELEASE_DONE);
+the release's --check passed all but «build first». After RELEASE_DONE: the servers' update window (his press). Then 1.3.36 rides both fixes (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не
 сменился» only while a limit stands — without one the same account still gets the green line (repaired in the code, rides in the next build, the
