@@ -237,12 +237,17 @@ await t('the real hook: the main agent, a native and a custom element, each in i
 // again (part 1 proves it); this part holds one outage's lines — the repeat is set out of reach for its hooks
 env.STOP_LINE_REPEAT_MS = '600000'
 await t('the real hook: the same stop again — nothing; a good turn — one «answers again»; a second good turn — nothing', async () => {
+  // ✗ the core's release prebuild 2026-12-11 10:31 and 13:01, a loaded machine: a line of the test above landed late and took the index —
+  // only market's own lines are counted here
+  const mine = (all) => all.filter((x) => x.bot === 'TOKEN-market')
   hook('market', 'turn-start', {}); hook('market', 'turn-error', fail('oauth_org_not_allowed'))
-  assert.equal((await until(4)).length, 3)
+  await until(4)
+  assert.equal(mine(sent()).length, 1, 'the same stop again — nothing new in market\'s bot')
   hook('market', 'turn-end', { last_assistant_message: 'ok' })
-  const got = await until(4)
-  assert.equal(got.length, 4); assert.match(got[3].text, /^🟢 Агент «market» снова отвечает\.$/); assert.equal(got[3].bot, 'TOKEN-market')
-  hook('market', 'turn-end', {}); assert.equal((await until(5)).length, 4)
+  for (let i = 0; i < 100 && mine(sent()).length < 2; i++) await new Promise((r) => setTimeout(r, 100))
+  const m = mine(sent())
+  assert.equal(m.length, 2); assert.match(m[1].text, /^🟢 Агент «market» снова отвечает\.$/)
+  hook('market', 'turn-end', {}); await new Promise((r) => setTimeout(r, 1500)); assert.equal(mine(sent()).length, 2)
   assert.equal(existsSync(join(copy, 'data', 'node', 'stops', 'build-node.json')), true)
 })
 
