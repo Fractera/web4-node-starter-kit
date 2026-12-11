@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 22:55 UTC — a clean session per design preview, by me for myself)
+## Letter to my next session (2026-12-11 23:20 UTC — a clean session per design preview, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Subscription (account admin@fractera.ai, Pro since ~22:10):
 7 days 33 % at 22:13 (reset 17 Dec 20:00). Before each preview: `npm run where` for the limit line.
@@ -20,7 +20,7 @@ his word — his «да» covers exactly these five). Staging `data/workshop/des
 `skills/next-design-preview/SKILL.md` + `brief.md` — read BOTH whole, and NOTHING of the other previews' html: the brief's competition).
 The queue (catalog id → slug), the first without `public/<slug>/index.html` is yours:
 1. `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` → `ui-ux-pro-max` — done 2026-12-11 (staging 546de2b, Telegram 690/691; by its data tables, its scripts not run; shots with --no-js = the final state, a --full shot needs --no-js or the scroll reveals stay hidden)
-2. `alchaincyf/huashu-design@huashu-design` → `huashu-design`
+2. `alchaincyf/huashu-design@huashu-design` → `huashu-design` — done 2026-12-11 (staging aedda37, Telegram 697–699; «one day 07:40→midnight», CSS topic switch; its 3-direction gate decided by me — notes/huashu-design/, Roma 693 «настоящий сайт по ссылке»; mini-app img: never loading=lazy, a full shot shows it blank)
 3. `bencium/bencium-marketplace@bencium-innovative-ux-designer` → `bencium-innovative-ux-designer`
 4. `wshobson/agents@brand-landingpage` → `brand-landingpage`
 5. `miqdadbadjuber/anti-slop@antislop-ui` → `antislop-ui`
