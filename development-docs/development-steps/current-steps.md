@@ -61,6 +61,13 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   designs = artifact kind `artifact-design`; D4 ≤5 per set + champion; D5 PDF later; D7 menu `rows` also fixes Back from «Ключи»).
   Substeps 950-1 core sets+cap+my-design door → 950-2 branch+lock → 950-3 screens → 950-4 tg row+rows → 950-5 project artifacts →
   950-6 skills → 950-7 release. Card asks the plan's yes. NEXT on yes: 950-1.
+- 14:01 Roma «Да» on the plan (card 41c41759). 950-1 DONE 5402646e: lib/main-agent/design-sets.mjs (sets ≤5 in the INSERT, champion,
+  one open set per target, adopt the old test marks), element-design-store.ts wired, element-design-actions.ts (shared by the computer
+  tab and the new door), app/api/node/my-design (element key; GET state / ?library=1 pages of 10; POST star/unstar/next/approve; file
+  targets next/approve → 501 until 950-5), element-doors + my-design, computer tab 409 + words.limit. Tests design-sets 28, studio-door
+  20, node-key-split 40, check:api, tsc green. Live proof DEFERRED to the build of 950-7. NEXT: 950-2 in the template workshop
+  (data/workshop/fractera-custom-item-starter at v0.3.287, clean): branch design/ + lock (layout, proxy ELEMENT_ADMIN_BRANCHES +
+  design, prototypes; prototypes/layout → PROTECTED_GROUP_ROLES.admin) + design/api → core my-design.
 - Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
   кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
