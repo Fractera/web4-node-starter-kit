@@ -55,6 +55,12 @@ Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card
   screen «скоро». NEXT: mocks at 390 of home + drawer + «Telegram-приложения» opened + «Добавить» (scratchpad mock/*.js, root's live markup)
   → his yes → a plan (step 951) → template v0.3.289 (+ tree snapshot 45e6043) → offer root/dqtfc → release 1.3.38. The node's 5-hour
   window hit 100 % at 17:00 (reset 20:10) — I may be cut off; resume from here.
+- **17:25 SHAPE v3 after Roma 597/602 (verbatim: new-steps/951/951-roma-words.md):** home = drawer: «Ваш сайт • Приложение» ONE row → a
+  screen with two blocks («Открыть сайт»; «Строительство»: quiz, reverse, design, site settings, GitHub, deploy) → «Проекты», Cron, Geo →
+  «Telegram-боты» → «Пользователи», «Настройки». Settings get two groups: «Приложения» (Telegram, Android, iOS — while a kind has no app it
+  lives here; with its first app it moves to home/drawer under the site, row → «Открыть» + its «Строительство») and «Гаджеты» (очки,
+  наушники, телефон-автоответчик — each opens a window «Скоро» with Roma's text; also his hint for Telegram apps). No «Добавить» on home.
+  Mocks sent 603–607 (logs/eyes/950-9-mock-{home,drawer,settings,modal}.png); asked «Так строим?».
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
