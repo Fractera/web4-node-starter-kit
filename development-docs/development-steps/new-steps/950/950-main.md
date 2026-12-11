@@ -225,9 +225,16 @@ targets end to end (the core's «next»/«approve», the studio's screen of a fi
 - [x] dry release custom v0.3.288 — `===TEMPLATE_DRY_OK===`, 29 tests again with the clock 3 days ahead; skill classes strict OK.
 - [x] the fix: a release with the node's token → `===TEMPLATE_NO_RIGHT===` in 2 s, 0 guards run, no local tag (negative control: the
   same run before the fix ran the whole prebuild and left tag v0.3.288 → dd6483e in the workshop, 16:13).
-- [ ] Roma's press: v0.3.288 on GitHub = 0911b77, the pin alone in its commit, workbench pushed, the core build started.
-- [ ] after the build: `/api/health` = HEAD, every element online, the agents that ran came back.
-- [ ] `offer` root and dqtfc (dry first) → their merges reported → `taken` → deploy → live.
+- [x] Roma's press (card 23febaeb, RUN_RC=0): v0.3.288^{} on GitHub = 0911b77, pin b326077f, workbench pushed, the build started.
+- [x] after the build: `/api/health` = b326077f = HEAD, release 1.3.38, every element online (cache, stripe off as before).
+- [x] root: `offer` (136 paths) → its merge 36f5ebd, no conflicts, prebuild RC=0 → `taken` 4de0ba48 → deploy 106 s, no downtime.
+  Its report found TREE_DEBT 4 (the snapshot named the files 950-3 moved) → workshop 45e6043 regenerated it, and `template release` now
+  makes the snapshot from the commit it tags (49ceef1d; dry v0.3.289 green). dqtfc — after 20:10 (the 5-hour window 85 %).
+- [x] live on root (localhost, eyes 390 `--telegram`): the hub drawn from the core's door with root's key; the library 108 skills;
+  stars 1→5 pass, the 6th → 409 from the door, its row dimmed, the toast says Roma's 506 words; the hub «отобрано 5 из 5 · 0 готово · 5
+  в очереди», the Mini App's «Дизайн» third «отобрано 5 из 5»; unstarred back to «ещё не выбраны»; no agent woken; console clean
+  except the expected 409. Negatives: the core's `my-design` without a key / with a wrong key → 401; from the internet `/ru/design` →
+  307 to the Telegram sign-in, the studio's door → 401. Pictures: logs/eyes/950-7-*.png, 2026-12-11T16-33-44-971Z.png (the toast).
 - [ ] the live checks owed by 950-1, 950-3, 950-4, 950-5, 950-8 (each above) and S1–S6 + the file screens in both themes → Roma.
 - [ ] RELEASE.json 1.3.38 with the studio's line → `logs/950-7-release-1338.sh --check` green → a run card → `===RELEASE_DONE===`.
 
