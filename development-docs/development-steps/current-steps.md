@@ -121,7 +121,7 @@ session; a message during a background wait answered; then the summaries and 1.3
 вопрос ответ и последние активности которые не предстоит сделать») committed 5fd05381: a card's close edits its own message (no button, the
 outcome above the question), cards before 947 close as before. 1.3.37 prepared: RELEASE.json, logs/946-release-1337.sh (--check: all but
 «build first»), one press logs/946-build-and-release.sh (build → release, log logs/946-build-and-release.log). prebuild RC=0 on 5fd05381.
-NEXT: his press → RELEASE_DONE → servers (fractera.ai then aifa.dev; «привет» to a walled bot after) → 947 seen live on the next card close.
+947-2 850f9002 (Roma 452: the battery's repeats leave the chat together). prebuild RC=0 on it. NEXT: his press → RELEASE_DONE → servers (fractera.ai then aifa.dev; «привет» to a walled bot after) → 947 seen live on the next card close.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 

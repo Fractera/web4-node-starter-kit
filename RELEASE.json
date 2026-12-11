@@ -7,14 +7,14 @@
       "If your message waits while the agent is busy, the node says so within 20 seconds — who is busy, with what, for how long — once, and the line vanishes after the answer.",
       "An element's report wakes the main agent even without «done»; the end of a deployment it started wakes it too; a permission question that ran out is said to it.",
       "While an account stands, every message you write is answered within seconds; Claude's question about the account a conversation began under is answered by the node.",
-      "A closed card loses its button in the chat too — the question stays with its outcome; a failed core build no longer sends you to a log."
+      "Closed cards and repeated signals leave the chat: a card loses its button, the battery's repeats go together; a failed build never sends you to a log."
     ],
     "ru": [
       "Агент с ботом больше не глохнет в долгом ожидании: команда дольше минуты или цикл ожидания запрещены — он ждёт в фоне и продолжает читать вас.",
       "Если ваше сообщение ждёт, пока агент занят, узел через 20 секунд сам скажет, кто занят, чем и сколько уже — один раз, после ответа строка исчезнет.",
       "Отчёт элемента будит главного агента даже без «закончил», конец начатой им выкладки тоже; сгоревший вопрос о разрешении ему называется.",
       "Пока аккаунт стоит, на каждое ваше сообщение приходит ответ за секунды; вопрос Claude об аккаунте, на котором начался разговор, узел закрывает сам.",
-      "Закрытая карточка теряет кнопку и в чате: вопрос остаётся с итогом; упавшая сборка ядра больше не отправляет вас в журнал."
+      "Закрытые карточки и повторы сигналов уходят из ленты: у карточки исчезает кнопка, повторы о батарее уходят вместе; упавшая сборка не шлёт вас в журнал."
     ]
   }
 }
