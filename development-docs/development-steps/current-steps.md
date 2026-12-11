@@ -37,6 +37,14 @@ Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card
      both themes → ONE message to Roma with the screenshots; 950-6's behaviour run only after naming its price.
   4. `bash logs/950-7-release-1338.sh --check` → green → a run card «Выполнить» → after ===RELEASE_DONE=== tell Roma: fractera.ai (deletes
      the test elements, repeats the «Личный штаб» cycle), then aifa.dev (memory server-window-after-release-done).
+- **16:35 root live** (plan §950-7 marked): stars, the 5-cap with Roma's toast, locks — proven; dqtfc after 20:10 (5-hour window 96 % at 16:44).
+- **NEW SHAPE from Roma (Telegram 562, 578, 580) — the element's Mini App, template v0.3.289:** 580 verbatim core: «вкладка элемент по сути
+  вообще не нужна … место вкладки элемент нужно сделать вкладку например пользователя … CONFIG … перенести на вкладку строительство …
+  Telegram … вынести в отдельную группу Telegram боты … Сайт или приложения: Telegram мини приложения – заглушка, iOS – заглушка, Android –
+  заглушка … Гаджеты: Умные очки, Наушники, Телефон – заглушки … Telegram боты — раскрывашка, единственный бот … Пользователи … в левом
+  ящике. Представь мне два дизайна экранов». My mocks (583): logs/eyes/950-9-mock-drawer.png, 950-9-mock-build.png (scratchpad mock/*.js
+  on root's live markup); asked «Так строим?». Also open: the home's «Нативные элементы» block — remove or rows that open (my 579).
+  Nothing built until his yes; then a plan (step 951?) → template v0.3.289 (with the tree snapshot fix 45e6043) → release 1.3.38.
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
