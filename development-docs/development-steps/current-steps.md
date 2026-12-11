@@ -21,12 +21,11 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
 - DONE: custom v0.3.289 on GitHub (= 1b2cb0c), pinned, core c2fd8919 = HEAD built and live, workbench = it; card 3dbd1286 closed. In the
   build: the design studio's core (950), the door `/api/node/my-domain`, my-keys and my-build let through a server's gate (a defect of
   927/929 read in the code, not measured on a server). The studio proven live on root (v0.3.288): stars, the cap, locks.
-- **18:15 `offer custom root` sent** (v0.3.288 → v0.3.289, 52 paths): its «done» wakes me (supervision) → `npm run state -- root` → its prebuild
-  RC=0 → `npm run close -- root` → `npm run template -- taken custom root v0.3.289` → push workbench → `node scripts/deploy-elements.mjs root` (in the
-  background, ~2 min).
-- THEN live on root, http://localhost:24683/ru/<screen> (the owner at this machine passes without sign-in), `npm run eyes -- … --width 390 --height 844
-  --telegram` with `--dark` AND `--light`: tg, tg/build, tg/domain (root must say why it has no name), tg/settings, tg/settings?soon=glasses,
-  tg/apps-telegram. DARK WAS NEVER SEEN for 951. Two or three pictures to Roma in ONE message.
+- DONE: root took v0.3.289 (its 614d500, prebuild RC=0, no conflicts), deployed, builtAt 18:16:46 UTC, agent off, b1a88ade in the core. Six
+  Mini App screens seen live on root at 390 px in dark AND light, no console errors (logs/951-eyes/sheet-{dark,light}.png): tg, build, domain
+  (root says «стоит на домене самого узла»), settings, the glasses dialog, apps-telegram. Seen, not fixed: the title «Telegram-приложения» is cut
+  at 390 px. Root's finding: a full `tsc --noEmit` gives TS5097 in `lib/own-site.test.mts:5` of the template (its prebuild does not catch it).
+  Both wait for the next template release.
 - THEN `bash logs/951-release-1338.sh --check` → green → ONE run card «Выполнить» `bash logs/951-release-1338.sh` (commit nothing to the core while
   it waits) → after ===RELEASE_DONE=== tell Roma: fractera.ai (he deletes the test elements, repeats the «Личный штаб» cycle), then aifa.dev.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
