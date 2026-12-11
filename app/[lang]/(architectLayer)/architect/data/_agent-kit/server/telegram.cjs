@@ -650,6 +650,10 @@ async function idleTick(service) {
       // Чужим узел не отвечает: список допущенных — единственная граница бота.
       continue
     }
+    // 949-2 (✗ 2026-12-11, fractera.ai, a factory bot without «Приложение»): the factory connects a bot before its person ever opened the
+    // chat, and Telegram refuses a button for a chat that does not exist yet — the admitted person's message is the first moment it can
+    // hold. Once per chat (the module's record), never on the main bot.
+    if (!activated && service !== 'build') void Promise.resolve(globalThis.__web4TgMenu?.ensureElement?.(ROOT, String(service).split('--')[0], sender)).catch(() => null)
     // 597-4: the main agent's bot gets the node's menu in this person's chat at the moment of the link (scope chat stands above the
     // plugin's own menu).
     if (activated && service === 'build') {

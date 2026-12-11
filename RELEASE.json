@@ -5,12 +5,14 @@
     "en": [
       "Whoever closes a card — you, the node, an agent, an element — its button leaves the Telegram chat; the question stays with its outcome.",
       "The element at the root of your domain is called your Personal Headquarters in the panel, the Pult and the bot.",
-      "The bot factory's window offers a free username from its first look, never a bare name that is already taken."
+      "The bot factory's window offers a free username from its first look, never a bare name that is already taken.",
+      "A bot made by the bot factory shows its «App» button from your first message; your first «hello» to a new element no longer closes its session."
     ],
     "ru": [
       "Кто бы ни закрыл карточку — вы, узел, агент или элемент, — её кнопка уходит из ленты Telegram, а вопрос остаётся с итогом.",
       "Элемент в корне вашего домена называется «Личный штаб» — в панели, Пульте и боте.",
-      "Окно фабрики ботов сразу предлагает свободный username, а не голое имя, которое уже занято."
+      "Окно фабрики ботов сразу предлагает свободный username, а не голое имя, которое уже занято.",
+      "Бот из фабрики ботов показывает кнопку «Приложение» с вашего первого сообщения; ваш первый «Привет» новому элементу больше не закрывает его сессию."
     ]
   }
 }

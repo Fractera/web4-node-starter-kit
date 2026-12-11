@@ -84,8 +84,11 @@ async function connect(root: string, m: Made): Promise<{ ok: boolean; reason?: s
   await factory.restrict(root, bot.id, architect.filter((x) => x !== String(creator.id)))
   if (typeof creator.language_code === "string" && creator.language_code) setPersonLang(element, creator.language_code, "factory")
   startIdlePoller(element)
-  const g = globalThis as { __web4TgMenu?: { refreshElement?: (root: string, id: string) => Promise<unknown> }; __web4TgAdmitted?: (id: string) => unknown }
-  await g.__web4TgMenu?.refreshElement?.(root, element)?.catch?.(() => null)
+  const g = globalThis as { __web4TgMenu?: { refreshElement?: (root: string, id: string) => Promise<{ ok?: boolean; state?: string; why?: string } | null> }; __web4TgAdmitted?: (id: string) => unknown }
+  // 949-2: the person has not opened the new bot's chat yet — Telegram may refuse the button now; the node's reader sets it at their
+  // first message (tg-menu ensureElement). The answer is logged: a silent refusal cost a server report (2026-12-11, aq1he).
+  const menu = await Promise.resolve(g.__web4TgMenu?.refreshElement?.(root, element)).catch((e: unknown) => ({ ok: false, state: "error", why: String(e) }))
+  console.log(`[node/bot-factory] ${element}: the «App» button — ${menu ? `${menu.state}${menu.ok ? "" : ` (not yet: ${menu.why ?? "?"}; set at the person's first message)`}` : "the menu module is not mounted"}`)
   // admitted while its session runs without the channel — the bridge restarts the same conversation with it (846), as the reader does
   try { await Promise.resolve(g.__web4TgAdmitted?.(element)) } catch { /* the next session starts with the channel anyway */ }
   if (slots.grouped(element)) {

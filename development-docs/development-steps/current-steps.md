@@ -14,18 +14,31 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226. The node runs on Roma's admin@fractera.ai account. Conversation 8ceec8bd-….
 
-**NOW — two things wait for Roma:**
-1. Card 6d6d84be «Выпустить Fractera 1.3.38 (без сборки)» → runs `bash logs/947-release-1338.sh` (the core is ALREADY built at 7b8a5bfa; HEAD
-   20932aa0 differs only in scripts/; `--check` gave RELEASE_CHECK_OK). On his press (person-done): read logs/run-6d6d84be.log for
-   ===RELEASE_DONE===, ls-remote both mains = HEAD, `npm run ask-person -- done 6d6d84be`, then tell him: update fractera.ai, then aifa.dev.
-   1.3.38 holds: 947-3 (43324f4d) every road that closes a card edits its Telegram message (person-asks done/drop → tgCloseSoon, once by
-   tgClaim) · 948 (61b18871) root shown as «Личный штаб» / «Personal Headquarters» (Roma 472, 475, his yes on screenshots «Согласовано мне
-   нравится как выглядят в работу»; name only, role untouched) · 948-2 (2a596ce2) the bot factory's window offers a random username from its
-   first show (Roma 484).
-2. A question for fractera.ai's main agent (my message 495, Roma forwards it): his new custom element for the architect «Личный штаб» on the
-   server — (a) no Mini App button in its bot; (b) at 13:09 «Привет» got «Агент завершил работу, контекст сброшен…» and no answer. Wait for its
-   for-mac-…md; do not guess. Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал
-   и фабрика поднялась и кастомный элемент для внешнего пользователя я ещё пока не тестировал».
+**NOW (13:40 UTC) — step 949, fractera.ai's report on «Личный штаб» (aq1he), Telegram 498 (file in data/services/build/channel/telegram/inbox/):**
+- 949-1 DONE, 8c85a89e: a conversation the person started never takes the birth's first-session mark (mount.cjs; test
+  first-session-person, negative control; in prebuild). It touches lib/ → the 1.3.38 no-build card 6d6d84be would refuse → dropped; a card
+  asked Roma's yes for a core build (card ad998bbe) — answer still open.
+- 949-2 CODED (not committed until prebuild green, logs/949-prebuild.log): Roma 504 — «зачем я буду что-то переправлять на сервер? После
+  того как ты сделаешь исправление я удалю элементы повторю из цикла заново. Ты также проверил … нативного стартового шаблона» → no server
+  facts; cause found in code: the factory connects the bot before its person opened the chat, Telegram refuses a per-chat button for an
+  unknown chat (measured: «user not found»), the refusal was swallowed, and the channel-start refresh runs only on `/start <nonce>` (a
+  factory bot never has it). Fix: tg-menu `ensureElement` + record `okChats`; called by the node's reader on an admitted person's message
+  (kit telegram.cjs, rolled to all 14 groups by agent-kit:update) and by an element's «done» (mount.cjs); the factory logs its answer.
+  Test menu-first-chat (13). Natives born on the node are kind user → the factory serves them too → same fix; first-session fix is core,
+  template-agnostic. RELEASE.json 1.3.38 got a 4th line. NEXT: prebuild green → commit → card for the core build (Roma's yes) → build →
+  `bash logs/947-release-1338.sh --check` → run card → Roma deletes the test elements and repeats the cycle on fractera.ai.
+- 13:30 Roma 506: TZ from aq1he «витрина навыков дизайна, до 5 звёздочек» (inbox file 1796995692268-AgADuCEAAvom4VA.md); my say-back and
+  picks sent (msg 507: skills.sh page, his order skills→brief, per element, install at launch, cap 5 in the door, one tool, mock first).
+  Roma 508: «перед следующим обновлением … проработали возможность работать с дизайном внутри нашего мини приложения … только стартового
+  кастомного шаблона … прислал скриншоты экраны прежде чем запускать разработку». → build card ad998bbe DROPPED (one build for all later);
+  card 9ff254b4 (prototypes: all at once / one by one, my pick «б») is now shown. NEXT: 390-px mocks of the Mini App design screens from
+  the template's real tg markup (workshop fractera-custom-item-starter, tg/_components tg-row etc.; earlier mocks logs/944-mocks) → send
+  to Roma → only after his yes: code (template + core door), then ONE build, then 1.3.38 with 949 + design.
+- 949-2 still UNCOMMITTED: read logs/949-prebuild.log (RC line) — green → commit lib/node/tg-menu.cjs, lib/agent-kit/mount.cjs,
+  lib/node/tg-app/factory-door.ts, kit telegram.cjs + 14 group copies + agent-kit.json, scripts/menu-first-chat.test.mjs, package.json,
+  RELEASE.json (explicit paths).
+- Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
+  кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
 **Done today:** 944-7 account switch proven live; 946 closed (completed-steps/946-main.md), 1.3.36 and 1.3.37 released; 947, 947-2 in 1.3.37.
 **Owed:** completed-steps/947-main.md (after his eyes see a closed card lose its button on a server); summaries of 944 and 945 (plans in
