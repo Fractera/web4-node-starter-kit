@@ -223,7 +223,8 @@ t('847 every core door the custom template calls with its own key passes the gat
   for (const f of files) {
     const text = readFileSync(join(W, f), 'utf8')
     if (!/x-node-key|x-element-key/i.test(text)) continue
-    for (const m of text.matchAll(/\$\{core\}(\/api\/[a-z0-9/_-]+)/gi)) if (!passes(m[1].replace(/\/+$/, ''))) lost.push(`${f}: ${m[1]}`)
+    // 951-4: every base a keyed file writes before the path — `${core}`, `${url}`, `${at}` (✗ my-keys and my-build were `${url}`, unseen)
+    for (const m of text.matchAll(/\$\{(?:core|url|at)\}(\/api\/[a-z0-9/_-]+)/gi)) if (!passes(m[1].replace(/\/+$/, ''))) lost.push(`${f}: ${m[1]}`)
   }
   assert.deepEqual(lost, [])
 })

@@ -4,16 +4,16 @@
   "notes": {
     "en": [
       "Whoever closes a card — you, the node, an agent, an element — its button leaves the Telegram chat; the question stays with its outcome.",
-      "The element at the root of your domain is called your Personal Headquarters in the panel, the Pult and the bot.",
-      "The bot factory's window offers a free username from its first look, never a bare name that is already taken.",
-      "A bot made by the bot factory shows its «App» button from your first message; your first «hello» to a new element no longer closes its session.",
+      "The element at the root of your domain is called your Personal Headquarters; the bot factory offers only a free username, and its bot shows «App» from your first message.",
+      "An element's Mini App is simpler: the home screen mirrors the menu, the site and its building are one screen, apps and gadgets live in Settings.",
+      "New «Domain» in the Mini App: give the site a readable name instead of its id, or connect a domain already added in the panel (on a server).",
       "Every custom element has its own design studio: up to five design skills compared in one round, the winner kept, a design for the site or for any project file, from your phone too."
     ],
     "ru": [
       "Кто бы ни закрыл карточку — вы, узел, агент или элемент, — её кнопка уходит из ленты Telegram, а вопрос остаётся с итогом.",
-      "Элемент в корне вашего домена называется «Личный штаб» — в панели, Пульте и боте.",
-      "Окно фабрики ботов сразу предлагает свободный username, а не голое имя, которое уже занято.",
-      "Бот из фабрики ботов показывает кнопку «Приложение» с вашего первого сообщения; ваш первый «Привет» новому элементу больше не закрывает его сессию.",
+      "Элемент в корне домена называется «Личный штаб»; фабрика ботов предлагает только свободный username, а её бот показывает «Приложение» с первого сообщения.",
+      "Mini App элемента стало проще: главная повторяет меню, сайт и его строительство — один экран, приложения и гаджеты живут в «Настройках».",
+      "Новый раздел «Домен» в Mini App: дайте сайту понятное имя вместо идентификатора или подключите домен, уже добавленный в панели (на сервере).",
       "У каждого кастомного элемента своя дизайн-студия: до пяти навыков дизайна в одном заходе, победитель остаётся, дизайн для сайта или любого файла проекта, и с телефона тоже."
     ]
   }
