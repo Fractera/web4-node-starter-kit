@@ -56,4 +56,6 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
   documents and skills do not.
 - Instructions of elements are generated, never edited by hand in an element: the generator and the sealed source live in the core.
 - No force push. lagrix and other elements outside the template's kind — only when the owner names them.
-- Without write access the release stops at the dry push with `===TEMPLATE_NO_RIGHT===` — say so, do not look for another key.
+- Without write access the release stops at the dry push with `===TEMPLATE_NO_RIGHT===`, before the prebuild and the tag — say so, do not
+  look for another key. On the owner's node the node's token gets 403 on Fractera's repositories: the release rides in his run card with
+  `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` for that one run, his press is his word (pattern `logs/945-release-templates-and-core-build.sh`).

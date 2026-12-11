@@ -72,13 +72,23 @@ const RETIRED_INTO_CUSTOM = { 'fractera-root-starter': 'https://github.com/Fract
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
 
-// Push main + a tag with the node's token; a dry push first proves the right.
-function push(dir, repo, tag) {
+// The right of a key is proven only by a push: a dry push of main with the node's token.
+function canPush(dir, repo) {
   const t = token()
   if (!t) fail('NO_RIGHT', 'no GITHUB_TOKEN in data/node/github/.env')
   const url = authUrl(repo, t)
   try { git(dir, ['-c', 'credential.helper=', 'push', '--dry-run', '-q', url, 'HEAD:refs/heads/main']) } catch (e) { fail('NO_RIGHT', mask(e.stderr || e.message, t).trim().split('\n').pop()) }
-  try { git(dir, ['-c', 'credential.helper=', 'push', '-q', url, 'HEAD:refs/heads/main', `refs/tags/${tag}`]) } catch (e) { fail('PUSH_FAIL', mask(e.stderr || e.message, t).trim().split('\n').pop()) }
+  return [url, t]
+}
+
+// Push main + a tag; the right was proven before the tag was made (release). A refused push takes back the local tag GitHub never got:
+// the next run must not stop on «tag exists» (✗ 2026-12-11, custom v0.3.288: a 403 left the tag in the workshop for the owner's press).
+function push(dir, repo, tag) {
+  const [url, t] = canPush(dir, repo)
+  try { git(dir, ['-c', 'credential.helper=', 'push', '-q', url, 'HEAD:refs/heads/main', `refs/tags/${tag}`]) } catch (e) {
+    if (gitOk(ROOT, ['-c', 'credential.helper=', 'ls-remote', '--tags', url, `refs/tags/${tag}`]) === '') gitOk(dir, ['tag', '-d', tag])
+    fail('PUSH_FAIL', mask(e.stderr || e.message, t).trim().split('\n').pop())
+  }
   const remote = mask(git(ROOT, ['-c', 'credential.helper=', 'ls-remote', url, `refs/tags/${tag}^{}`, 'refs/heads/main']), t)
   const tagCommit = (remote.split('\n').find((l) => l.endsWith(`${tag}^{}`)) ?? '').split(/\s+/)[0]
   if (tagCommit !== git(dir, ['rev-parse', 'HEAD'])) fail('PUSH_FAIL', `tag ${tag} on GitHub is not HEAD`)
@@ -161,6 +171,8 @@ if (cmd === 'release') {
   if (dirty.length) fail('FAIL', `commit or drop first: ${dirty.join(', ')}`)
   if (gitOk(shop, ['rev-parse', '-q', '--verify', `refs/tags/${version}`])) fail('FAIL', `tag ${version} exists — a tag is never moved; take the next patch`)
   if (gitOk(shop, ['ls-remote', '--tags', 'origin', `refs/tags/${version}`])) fail('FAIL', `tag ${version} is on GitHub already`)
+  // 950-7: the right before the prebuild and the tag — a refusal costs no prebuild and leaves no tag behind.
+  if (!DRY) canPush(shop, pin.repo)
   git(shop, ['fetch', '--quiet', 'origin', 'main'])
   if (gitOk(shop, ['merge-base', '--is-ancestor', 'origin/main', 'HEAD']) === null) fail('FAIL', 'GitHub main has commits this clone does not — pull first')
   if (!existsSync(join(shop, 'node_modules'))) fail('FAIL', `no node_modules — npm run template -- clone ${kind} --install (a release runs the whole prebuild)`)

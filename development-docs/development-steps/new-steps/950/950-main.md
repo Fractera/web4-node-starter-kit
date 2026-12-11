@@ -205,10 +205,31 @@ targets end to end (the core's «next»/«approve», the studio's screen of a fi
 - Template `0911b77`, core — the commit with `completed-steps/950-6.md`; both prebuilds green.
 
 ### 950-7 Release
-- Template prebuild green → tag v0.3.288 → the core's pin → rollout to the node's custom elements (skill `release-template`).
-- ONE core build (Roma's explicit yes) with 949 and 950's core parts; screenshots of S1–S6 from a real element to Roma before the release.
+- Template prebuild green → tag v0.3.288 → the core's pin → this node's born custom elements (root, dqtfc) take it by `offer` (skill
+  `release-template` 859: a born element is never rolled into) → `taken` → deploy each.
+- ONE core build with 949 and 950's core parts; screenshots of S1–S6 from a real element to Roma before the release.
 - RELEASE.json 1.3.38 + the studio's line → the release script → Roma updates fractera.ai (deletes the test elements, repeats the
   cycle), then aifa.dev.
+- Found (16:13): the node's token gets 403 on Fractera's template repository (as in 938–945) → the release rides in Roma's run card with
+  his gh key for one run, his press = his yes to the build (`logs/950-7-release-custom-and-core-build.sh`, pattern 945). My first try
+  left a local tag the press would have stopped on → `scripts/template.mjs` proves the right BEFORE the prebuild and the tag, and a
+  refused push takes back a tag GitHub never got; skill `release-template` says both.
+- Case matrix (skill `before-a-build`):
+  | Cell | Proof before the build | After the build |
+  |---|---|---|
+  | this computer: studio → its door `design/api` → the core's `my-design` by the element's key | door 30, sets 57, studio 49 | live state + a page of 10 with root's key; dqtfc's key never reads root's space |
+  | a server: the wall lets `my-design` through | node-key-split 40 (the wall list) | only on fractera.ai after Roma's update — a server element's studio opens |
+  | the internet: `/design` and its door without a session | studio 49 (the admin lock), admin-pages-gate 12 | curl root's `/ru/design` → sign-in; its door → refused |
+  | Telegram: the row «Дизайн», Back | 950-4 live with a stub (10 ✓) | eyes `--telegram` 390 on root; the real phone — Roma |
+  | address: cuid / own domain | the door is loopback by key — no address in it | root lives on throughsongs.com (own domain) |
+- [x] dry release custom v0.3.288 — `===TEMPLATE_DRY_OK===`, 29 tests again with the clock 3 days ahead; skill classes strict OK.
+- [x] the fix: a release with the node's token → `===TEMPLATE_NO_RIGHT===` in 2 s, 0 guards run, no local tag (negative control: the
+  same run before the fix ran the whole prebuild and left tag v0.3.288 → dd6483e in the workshop, 16:13).
+- [ ] Roma's press: v0.3.288 on GitHub = 0911b77, the pin alone in its commit, workbench pushed, the core build started.
+- [ ] after the build: `/api/health` = HEAD, every element online, the agents that ran came back.
+- [ ] `offer` root and dqtfc (dry first) → their merges reported → `taken` → deploy → live.
+- [ ] the live checks owed by 950-1, 950-3, 950-4, 950-5, 950-8 (each above) and S1–S6 + the file screens in both themes → Roma.
+- [ ] RELEASE.json 1.3.38 with the studio's line → `logs/950-7-release-1338.sh --check` green → a run card → `===RELEASE_DONE===`.
 
 ## Not in 950 (backlog)
 - The core's computer tab «Строительство → Дизайн» opens the element's studio instead of its own copy — one tool everywhere (until then
