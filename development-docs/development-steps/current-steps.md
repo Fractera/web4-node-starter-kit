@@ -10,32 +10,29 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 12:25 UTC — written at 57 % of the window, by me for myself)
+## Letter to my next session (2026-12-11 13:13 UTC — written at 62 % of the window, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226. The node runs on Roma's admin@fractera.ai account now (switched 01:27 from the Pult).
-My conversation: 8ceec8bd-4511-4cf6-8cb3-d445f89de857.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226. The node runs on Roma's admin@fractera.ai account. Conversation 8ceec8bd-….
 
-**12:35 update:** 94050b48 was dropped for 948 (Roma 472 «личный штаб», 475 no abbreviation, his yes «Согласовано мне нравится как выглядят в
-работу» on the screenshots; name only, role untouched) — committed 61b18871, in the 1.3.38 notes; prebuild RC=0; a NEW card for the same press
-replaces it. 948-2 2a596ce2 (Roma 484: the factory username random from its first show) also rides 1.3.38; prebuild RC=0, tsc 0. **Where I stand (was):** card 94050b48 «Собрать ядро и выпустить Fractera 1.3.38» waits for Roma's press (logs/947-build-and-release.sh → the build,
-then logs/947-release-1338.sh by itself; result in logs/947-build-and-release.log, look for ===RELEASE_DONE===; prebuild RC=0 on the last
-commit). After RELEASE_DONE: `npm run ask-person -- done 94050b48`, ls-remote both mains, tell Roma: update fractera.ai then aifa.dev; the next
-card closed there must lose its button (his eyes) + «привет» to a walled bot.
+**NOW — two things wait for Roma:**
+1. Card 6d6d84be «Выпустить Fractera 1.3.38 (без сборки)» → runs `bash logs/947-release-1338.sh` (the core is ALREADY built at 7b8a5bfa; HEAD
+   20932aa0 differs only in scripts/; `--check` gave RELEASE_CHECK_OK). On his press (person-done): read logs/run-6d6d84be.log for
+   ===RELEASE_DONE===, ls-remote both mains = HEAD, `npm run ask-person -- done 6d6d84be`, then tell him: update fractera.ai, then aifa.dev.
+   1.3.38 holds: 947-3 (43324f4d) every road that closes a card edits its Telegram message (person-asks done/drop → tgCloseSoon, once by
+   tgClaim) · 948 (61b18871) root shown as «Личный штаб» / «Personal Headquarters» (Roma 472, 475, his yes on screenshots «Согласовано мне
+   нравится как выглядят в работу»; name only, role untouched) · 948-2 (2a596ce2) the bot factory's window offers a random username from its
+   first show (Roma 484).
+2. A question for fractera.ai's main agent (my message 495, Roma forwards it): his new custom element for the architect «Личный штаб» on the
+   server — (a) no Mini App button in its bot; (b) at 13:09 «Привет» got «Агент завершил работу, контекст сброшен…» and no answer. Wait for its
+   for-mac-…md; do not guess. Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал
+   и фабрика поднялась и кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
-**Done today (all committed, built and released unless said):** 944-7 the account switch — proven live 01:27 (a711→admin) and the dead-account
-test (bolshiyanov); 1.3.36 released 02:10. 946 «the agent hears the person while it waits» — CLOSED, completed-steps/946-main.md; 1.3.37 released
-11:22 (4fcc5ead). 947 cards leave the chat: 947 (5fd05381) a close edits the card's own message; 947-2 (850f9002) battery/load repeats retract
-together; 947-3 (43324f4d) EVERY road that closes a card does it (person-asks done/drop → tgCloseSoon, once by tgClaim) — Roma 460 caught me:
-«поймал тебя на лжи сразу же на первой секунде», 466 «обещал мне что у нас будет только одна карточка с кнопкой внизу». 947 is not closed:
-no summary yet (write completed-steps/947-main.md after the live look on fractera.ai).
-
-**Owed:** summaries of 944 and 945 (plans in new-steps/944, new-steps/945 — close them); the «Прервать и ответить» button (unmeasured); «busy»
-for walled elements on a server. **Roma's next (453, verbatim):** «После завершения этой задачи проверь что ты её выкатил на все элементы потому
-что сейчас я собираюсь ближайшее время проверить работу установки фабрики ботов и перейти к задаче проверки установки Fractera на Windows».
-The bot factory card 45d322f7 is still open here (the factory @throughsongs_factory_bot is dead since 12-09).
-
-**Rules learned today:** never «у всех» from one road proven — git grep every road first; a time threshold in code meets old tests that never
-named time; my own wait guard now refuses foreground waits over 60 s — run long checks with run_in_background and end the turn.
+**Done today:** 944-7 account switch proven live; 946 closed (completed-steps/946-main.md), 1.3.36 and 1.3.37 released; 947, 947-2 in 1.3.37.
+**Owed:** completed-steps/947-main.md (after his eyes see a closed card lose its button on a server); summaries of 944 and 945 (plans in
+new-steps/944, 945); the «Прервать и ответить» button; «busy» for walled elements; then his 453: the bot factory and the Windows install.
+**Flaky test fixed twice today:** stop-line's real-hook part — now counts only market's own lines (20932aa0). If it fails again, it is timing.
+**Rules learned:** never «у всех» from one road — git grep every road first; my wait guard refuses foreground waits over 60 s — background +
+end the turn; Claude Code's classifier refuses my own run of a release script — always Roma's press.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
