@@ -34,9 +34,12 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   card 9ff254b4 (prototypes: all at once / one by one, my pick «б») is now shown. NEXT: 390-px mocks of the Mini App design screens from
   the template's real tg markup (workshop fractera-custom-item-starter, tg/_components tg-row etc.; earlier mocks logs/944-mocks) → send
   to Roma → only after his yes: code (template + core door), then ONE build, then 1.3.38 with 949 + design.
-- 949-2 still UNCOMMITTED: read logs/949-prebuild.log (RC line) — green → commit lib/node/tg-menu.cjs, lib/agent-kit/mount.cjs,
-  lib/node/tg-app/factory-door.ts, kit telegram.cjs + 14 group copies + agent-kit.json, scripts/menu-first-chat.test.mjs, package.json,
-  RELEASE.json (explicit paths).
+- 949-2 committed 77de3566 (prebuild RC=0). 13:42 step 950 (design in the custom template's Mini App): Roma 512 — «Дизайн» is a row of
+  «Строительство», the design screens open from it. Six 390-px mocks from root's real /tg markup (logs/950-mocks: mk.py, serve.cjs proxy
+  on 127.0.0.1:28950, S1…S6.png) sent (msgs 517–523): row Дизайн · hub (skills N/5 → brief → prototypes → approved) · skills list (star
+  left, «Сайт» right, lazy 10, bar N/5 + toast) · 5/5 max toast · prototypes one by one (variant б) · one prototype (phone/computer,
+  «Поправить», «Утвердить»). Card 511fdbc0 asks «строить так?»; card 9ff254b4 dropped (folded in). NEXT on his yes: plan 950 with
+  substeps (template workshop: menu row + 4 screens + core door for paged skills and the 5-cap) → agree → code → ONE core build → 1.3.38.
 - Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
   кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
