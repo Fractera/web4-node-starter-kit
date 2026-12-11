@@ -105,6 +105,15 @@ whole prebuild not run on it yet); until then the e-mail in the green line is th
 (opus · max) goes with the session, the next one takes the folder's effort (666, 674; bridge resetMode) — whether a build should keep it is his
 question, I called it a defect to him (360), correct it; the temporary address is dead since 14:24 (own domain throughsongs.com answers) — `serve:publish` after his test.
 
+**946 (2026-12-11 02:35–03:4x, night work on Roma's 419/420 «работай сегодня без остановки … Я ушел»): plan in
+new-steps/946-the-agent-hears-the-person-while-it-waits.md. Committed, NOT built: 946-1 85cd0d46 the wait guard (guard-wait.cjs, every channel
+session, relay `guard-wait`); 946-2 56f1a724 the busy line (busy-line.cjs + bridge watchBusy: transcript queue → one node line after 20 s; replayed
+on the real transcript 12-10 16:02 → sent 16:02:30, cleared 16:09:40); 946-3 a4f84221 a permission timeout is said to the main agent; 946-4
+0f9609cc a report without «done» (pulse → report-wake.cjs, 45 s grace) and the end of a deployment the main agent started wake it. Also waiting
+in the same build: 2dac6662 (stop line 3 s, consent to the agreed account). NOT done: the «Прервать и ответить» button (unmeasured). NEXT: the
+prebuild (logs/946-prebuild.log RC) → the morning card «собрать» (logs/946-core-build.sh) → live proofs: a foreground loop refused in my own
+session; a message during a background wait answered; then the summaries and 1.3.37.
+
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
 The owner, 2026-11-17 (Telegram 338, 340): after resets I came back as a stranger — dry reports, no warmth. What a reset loses is the
