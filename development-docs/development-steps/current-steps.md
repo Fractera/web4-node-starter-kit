@@ -10,82 +10,34 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 16:19 UTC — 950-7 under way, by me for myself)
+## Letter to my next session (2026-12-11 18:16 UTC — after the core build c2fd8919, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai).
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). **The subscription: the 7-day window is at 96 % (18:13, reset 14 Dec
+21:00), the 5-hour one at 22 % (reset 22:40)** — the session runs on another Claude account since 17:47 (the rule was told on 29 Nov, never
+again). Told Roma at 18:16. Work short: check `npm run where` before each wake of an agent; the main work first, polish never.
 
-**NOW — 950-7, the release of the design studio** (plan new-steps/950/950-main.md §950-7: its case matrix and checklist, marked).
-Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card 2eec9ecd «Утверждаю» (the two file screens). DONE 950-1 … 950-6,
-950-8 (summaries completed-steps/950-*.md); template workshop main 0911b77 (b0125f1 … d459420, 0911b77).
-- DONE 16:12–16:19: the template's dry release v0.3.288 green (29 tests again 3 days ahead); skill classes strict OK. The node's token gets
-  403 on Fractera's template repository (as in 938–945) → `scripts/template.mjs` proves the right BEFORE the prebuild and the tag, a
-  refused push takes back a tag GitHub never got (fb735770; the leftover local tag dd6483e deleted, never published). RELEASE.json 1.3.38
-  has the studio's 5th line; `logs/950-7-release-1338.sh` = the 947 script with custom v0.3.288. Core prebuild green on fb735770.
-- WAITS (16:19; Roma 560 «Это финальная сборка?» → 561: the one core build of 950; a second only if a live check finds a defect in the core's half): Roma's run card **23febaeb** «Выполнить» = `bash logs/950-7-release-custom-and-core-build.sh` — v0.3.288 with his gh key, the pin, the
-  workbench push, the core build detached (the press is his yes to the build).
-- **16:28 BACK from the build:** core b326077f = HEAD (the pin), release 1.3.38 in /api/health, every element online (cache, stripe off
-  as before); v0.3.288^{} on GitHub = 0911b77; workbench = b326077f; run card 23febaeb closed (RUN_RC=0). 16:29 `offer custom root`
-  (v0.3.283 → v0.3.288, 136 paths) — its agent merges; dqtfc waits (the 5-hour window 85 % at 16:28, reset 20:10). Roma 562 asked about
-  «a few empty screens» in the Mini App's design; my 563: template screens → v0.3.289 after mocks at 390; asked where — no answer yet.
-- **WHEN I COME BACK from the build** (the node's line):
-  1. `npm run serve:status`; /api/health commit = HEAD (the pin commit); `logs/run-<card>.log` — `===PUSH_LATER===` → `git push origin
-     main:workbench`; `git ls-remote …custom-item-starter.git 'refs/tags/v0.3.288^{}'` = 0911b77….
-  2. root first («Личный штаб»): `npm run template -- offer custom root --dry` → read → without `--dry` (its agent merges, `reply-core`)
-     → `npm run template -- taken custom root v0.3.288` → push the core → `POST /api/node/deploy {ids:["root"]}` → live. Then dqtfc («Рома
-     2») the same. One at a time: the node's 5-hour window was 76 % at 16:13 (reset 20:10) — check `npm run where` before each.
-  3. The live checks owed (plan: 950-1, 950-3, 950-4, 950-5, 950-8 lines «after 950-7») on root; S1–S6 + the two file screens at 390 in
-     both themes → ONE message to Roma with the screenshots; 950-6's behaviour run only after naming its price.
-  4. `bash logs/950-7-release-1338.sh --check` → green → a run card «Выполнить» → after ===RELEASE_DONE=== tell Roma: fractera.ai (deletes
-     the test elements, repeats the «Личный штаб» cycle), then aifa.dev (memory server-window-after-release-done).
-- **16:35 root live** (plan §950-7 marked): stars, the 5-cap with Roma's toast, locks — proven; dqtfc after 20:10 (5-hour window 96 % at 16:44).
-- **NEW SHAPE from Roma (Telegram 562, 578, 580) — the element's Mini App, template v0.3.289:** 580 verbatim core: «вкладка элемент по сути
-  вообще не нужна … место вкладки элемент нужно сделать вкладку например пользователя … CONFIG … перенести на вкладку строительство …
-  Telegram … вынести в отдельную группу Telegram боты … Сайт или приложения: Telegram мини приложения – заглушка, iOS – заглушка, Android –
-  заглушка … Гаджеты: Умные очки, Наушники, Телефон – заглушки … Telegram боты — раскрывашка, единственный бот … Пользователи … в левом
-  ящике. Представь мне два дизайна экранов». My mocks (583): logs/eyes/950-9-mock-drawer.png, 950-9-mock-build.png (scratchpad mock/*.js
-  on root's live markup); asked «Так строим?». Also open: the home's «Нативные элементы» block — remove or rows that open (my 579).
-  Nothing built until his yes; then a plan (step 951?) → template v0.3.289 (with the tree snapshot fix 45e6043) → release 1.3.38.
-- **17:00 CONFIRMED SHAPE (my say-back 590, Roma 591 «Да, архитектуру построим сразу правильно включая кнопку добавить. Нажать на кнопку
-  добавить может выводить стандартные интерфейс с текстом скоро»):** drawer = home 1:1, in order: (1) «Ваш сайт • Приложение» — ONE, fold:
-  «Открыть сайт», «Строительство» (quiz, reverse, design, site settings = CONFIG moved here from «Элемент», GitHub, deploy); (2)
-  «Telegram-приложения» — MANY (a shop, a booking…), fold: the list + «Добавить»; one app → its screen: «Открыть в Telegram» + its OWN
-  «Строительство» (same spirit as the site's); (3) «Android», (4) «iOS» — the same (list + «Добавить», each app: open + its building);
-  (5) «Проекты» with Cron, Geo; «Гаджеты» (очки, наушники, телефон — stubs); «Telegram-боты» (fold, one bot); «Пользователи»;
-  «Настройки». «Элемент» gone; the home's «Нативные элементы» removed (my proposal 579/588, not objected). «Добавить» → the standard
-  screen «скоро». NEXT: mocks at 390 of home + drawer + «Telegram-приложения» opened + «Добавить» (scratchpad mock/*.js, root's live markup)
-  → his yes → a plan (step 951) → template v0.3.289 (+ tree snapshot 45e6043) → offer root/dqtfc → release 1.3.38. The node's 5-hour
-  window hit 100 % at 17:00 (reset 20:10) — I may be cut off; resume from here.
-- **17:25 SHAPE v3 after Roma 597/602 (verbatim: new-steps/951/951-roma-words.md):** home = drawer: «Ваш сайт • Приложение» ONE row → a
-  screen with two blocks («Открыть сайт»; «Строительство»: quiz, reverse, design, site settings, GitHub, deploy) → «Проекты», Cron, Geo →
-  «Telegram-боты» → «Пользователи», «Настройки». Settings get two groups: «Приложения» (Telegram, Android, iOS — while a kind has no app it
-  lives here; with its first app it moves to home/drawer under the site, row → «Открыть» + its «Строительство») and «Гаджеты» (очки,
-  наушники, телефон-автоответчик — each opens a window «Скоро» with Roma's text; also his hint for Telegram apps). No «Добавить» on home.
-  Mocks sent 603–607 (logs/eyes/950-9-mock-{home,drawer,settings,modal}.png); asked «Так строим?».
-- **17:50 STEP 951 CODED** (Roma 608 «Одобряю полностью пожалуйста работу»; plan new-steps/951/951-main.md): workshop f401337, whole
-  prebuild RC=0, dry release custom v0.3.289 green, real screens seen at 390 light (logs/eyes/951-*.png, sent 614–618; dark not yet).
-  WAITS: Roma's run card = `bash logs/951-release-custom-0289.sh` (his gh key, the pin, the workbench push; NO core build). THEN: `offer
-  custom root` → `taken` → deploy (`node scripts/deploy-elements.mjs root`, background) → live eyes light + dark, drawer, Back →
-  dqtfc after 20:10 → `logs/950-7-release-1338.sh`: its custom pin check must become v0.3.289, RELEASE.json 1.3.38 names the new Mini App
-  (5 lines at most — fold) → `--check` → run card. The session restarted at ~17:47 on another Claude account (the rule was told 29 Nov).
-- **18:00 951-4 «ДОМЕН» asked (Roma 621–624), the run card 18b1181d WITHDRAWN** — nothing of v0.3.289 is published; one release with the domain.
-  Measured in the code: rename = `POST /api/architect/items/<id>/address` (checkAddress/setAddress → moveSubdomain, repo, folder by
-  element-move.mjs, the bots' buttons by tg-menu.cjs); own domain = `/api/architect/items/<id>/domain` + `/api/domain/list` (server only,
-  809-1 `extraDomainsAllowed`). Both want the panel's session; an element's key has NO door → a new core door (list ELEMENT_DOORS, guard
-  node-key-split) → ONE more core build (told him, I had promised none). Open risks to prove: the rename moves the folder and stops the
-  element that asked; an open agent terminal refuses the move. Mocks sent (logs/eyes/951-mock-site-domain.png, 951-mock-domain.png), asked
-  «Строим так?»; no code until his yes. root: no rename (it stands at the node's domain).
-- **18:07 951-4 «ДОМЕН» DONE IN CODE** (Roma 628 «Отлично»): template 1b2cb0c (dry release v0.3.289 green), core 8897596c (prebuild RC=0, tsc
-  0 errors). Live with a stub core 12 ✓ (scratchpad/stub/{core,click}.mjs). DEFECT fixed on the way: my-keys and my-build stood in no list
-  of the gate (a server stopped «Ключи», «GitHub», «Развёртывание»; read in the code, not measured on a server). RELEASE.json 1.3.38 folded.
-  WAITS: Roma's card = `bash logs/951-release-custom-and-core-build.sh` (release + pin + core build).
-  **WHEN I COME BACK:** serve:status; /api/health = HEAD; the tag v0.3.289^{} = 1b2cb0c → `npm run template -- offer custom root` → after its
-  report `close`, `taken custom root v0.3.289`, `node scripts/deploy-elements.mjs root` (background) → eyes `--dark` AND `--light` at 390
-  (DARK NOT SEEN YET: my own Playwright shots came out light): tg, tg/build, tg/domain (root says why no name), tg/settings, the window
-  «Скоро», tg/apps-telegram → dqtfc the same after 20:10 → the rename FOR REAL on dqtfc, the name with Roma first: the new address answers,
-  the old does not, the bot's button follows, the agent asleep. → `bash logs/951-release-1338.sh --check` → a run card → the servers.
-- Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
-  core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
-- Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
+**NOW — 950-7 + 951, the release 1.3.38** (plans new-steps/950/950-main.md §950-7, new-steps/951/951-main.md; Roma's words verbatim in
+new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 628 «Отлично»).
+- DONE: custom v0.3.289 on GitHub (= 1b2cb0c), pinned, core c2fd8919 = HEAD built and live, workbench = it; card 3dbd1286 closed. In the
+  build: the design studio's core (950), the door `/api/node/my-domain`, my-keys and my-build let through a server's gate (a defect of
+  927/929 read in the code, not measured on a server). The studio proven live on root (v0.3.288): stars, the cap, locks.
+- **18:15 `offer custom root` sent** (v0.3.288 → v0.3.289, 52 paths): its «done» wakes me (supervision) → `npm run state -- root` → its prebuild
+  RC=0 → `npm run close -- root` → `npm run template -- taken custom root v0.3.289` → push workbench → `node scripts/deploy-elements.mjs root` (in the
+  background, ~2 min).
+- THEN live on root, http://localhost:24683/ru/<screen> (the owner at this machine passes without sign-in), `npm run eyes -- … --width 390 --height 844
+  --telegram` with `--dark` AND `--light`: tg, tg/build, tg/domain (root must say why it has no name), tg/settings, tg/settings?soon=glasses,
+  tg/apps-telegram. DARK WAS NEVER SEEN for 951. Two or three pictures to Roma in ONE message.
+- THEN `bash logs/951-release-1338.sh --check` → green → ONE run card «Выполнить» `bash logs/951-release-1338.sh` (commit nothing to the core while
+  it waits) → after ===RELEASE_DONE=== tell Roma: fractera.ai (he deletes the test elements, repeats the «Личный штаб» cycle), then aifa.dev.
+- Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
+  address answers, the old does not, the bot's button follows — promised to him in 629. On a server: an own domain attached, «Ключи»,
+  «GitHub», «Развёртывание» open. 950's filled prototype screens and 950-6's behaviour run — a model's work, the price to Roma first, not
+  while the week stands at 96 %. «Назад» in the real Telegram — Roma's phone.
+- Facts: `lib/tg-apps.mjs` `placeOf` moves a kind of apps home with its first app (apps cannot be made yet); «Добавить» and gadgets open
+  `?soon=<id>`; Roma writes the «Скоро» texts further himself (592). Proof with a stub core — logs/951-proof/{core,click}.mjs (dev 25611,
+  stub 25612, env NODE_DOMAIN_FILE / SETTINGS_SECRET=stub-key); mocks over live markup — Playwright page.evaluate, then a screenshot.
+  Bash here: a foreground wait is refused by the node — run_in_background and end the turn.
+- No open cards of mine.
 
 **Clues paid for today:** a substep closes on the core's WHOLE prebuild, never the guards it touched (950-8 found it red since morning: `check:steps` wants «Surfaces seen:» with logs/eyes/*.png in a summary naming a .tsx; the words guard refuses «block» for a code fence; template `check:skill-process` — a description ≤ 440, the design pass's list ≤ 28 000). The workshop's live proof: NODE_DOMAIN_FILE=<dir>/data/x.json with <dir>/logs/runtime.json {port} points its door at a stub; APP_DB_PATH and SERVICE_DATA_DIR keep the tree and pictures in the scratchpad. the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.
 Raw `<button>` is refused (check:shadcn-parts) → `Button`; a bare `<header>` is refused (raw-page-header). A new branch door must be in
