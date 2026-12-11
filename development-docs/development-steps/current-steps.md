@@ -67,6 +67,13 @@ Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card
   custom root` → `taken` → deploy (`node scripts/deploy-elements.mjs root`, background) → live eyes light + dark, drawer, Back →
   dqtfc after 20:10 → `logs/950-7-release-1338.sh`: its custom pin check must become v0.3.289, RELEASE.json 1.3.38 names the new Mini App
   (5 lines at most — fold) → `--check` → run card. The session restarted at ~17:47 on another Claude account (the rule was told 29 Nov).
+- **18:00 951-4 «ДОМЕН» asked (Roma 621–624), the run card 18b1181d WITHDRAWN** — nothing of v0.3.289 is published; one release with the domain.
+  Measured in the code: rename = `POST /api/architect/items/<id>/address` (checkAddress/setAddress → moveSubdomain, repo, folder by
+  element-move.mjs, the bots' buttons by tg-menu.cjs); own domain = `/api/architect/items/<id>/domain` + `/api/domain/list` (server only,
+  809-1 `extraDomainsAllowed`). Both want the panel's session; an element's key has NO door → a new core door (list ELEMENT_DOORS, guard
+  node-key-split) → ONE more core build (told him, I had promised none). Open risks to prove: the rename moves the folder and stops the
+  element that asked; an open agent terminal refuses the move. Mocks sent (logs/eyes/951-mock-site-domain.png, 951-mock-domain.png), asked
+  «Строим так?»; no code until his yes. root: no rename (it stands at the node's domain).
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
