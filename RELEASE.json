@@ -1,12 +1,13 @@
 {
   "version": "1.3.36",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "notes": {
     "en": [
       "When a Claude subscription stops, the bot says why (the 5-hour or the weekly limit, a refused or a missing account), when it resets on your clock, and where to fix it — with one button.",
       "While the account stands, the Pult and every element’s Mini App show one screen: the reason with a countdown, «Change the Claude account» or «Sign in», your plan and what Max or Ultra would give.",
       "Elements on the node’s subscription send you to the main agent; once you sign in again, every agent on it comes back in its own conversation.",
       "A change of the Claude account is finished from the phone: the form asks Claude’s question, the node answers it in the terminal as you said. Any other question stopping an agent comes as a card.",
+      "An agent whose account stands never leaves you in silence: each message you write gets the node’s line with the reason and the way out, and a sign-in that gave the same account says so instead of «Done».",
       "Several linked tasks come as one checklist: one card at a time, ✅ done and 🔴 waiting, the next one right after the check. The bot factory goes before the bots that need it."
     ],
     "ru": [
@@ -14,6 +15,7 @@
       "Пока аккаунт стоит, Пульт и приложение каждого элемента показывают один экран: причина с обратным отсчётом, «Сменить аккаунт Claude» или «Войти», ваш тариф и что дали бы Max или Ultra.",
       "Элементы на подписке узла отправляют к главному агенту; как только вы снова вошли, каждый агент на ней возвращается в свой разговор.",
       "Смена аккаунта Claude заканчивается с телефона: форма задаёт вопрос Claude, узел передаёт ваш ответ в терминал. Любой другой вопрос, который останавливает агента, приходит карточкой с кнопками.",
+      "Агент, чей аккаунт стоит, больше не молчит: на каждое ваше сообщение узел отвечает строкой с причиной и выходом, а вход, который дал тот же аккаунт, так и говорит, а не «Готово».",
       "Несколько связанных дел приходят одним чеклистом: одна карточка за раз, ✅ сделано и 🔴 ждёт, следующая сразу после проверки. Фабрика ботов идёт раньше ботов, которым она нужна."
     ]
   }
