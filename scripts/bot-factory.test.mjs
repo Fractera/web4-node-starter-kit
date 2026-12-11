@@ -416,5 +416,12 @@ await test('942-2: sweep — a dead element bot is retired (the person\'s things
   } finally { globalThis.fetch = saved; rmSync(root, { recursive: true, force: true }) }
 })
 
+// 948-2 (✗ fractera.ai 2026-12-11, Roma 484): the window first showed the bare «fractera_factory_bot» (taken) — the random part came only after ⟳
+await test('the factory window\'s first username already carries its random part and is kept; never the bare «<node>_factory_bot»', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../lib/node/tg-app/factory-door.ts', import.meta.url), 'utf8')
+  assert.match(src, /username: keptUsername\(root\) \?\? freshUsername\(root, lang\)/)
+  assert.doesNotMatch(src, /`\$\{base\.slice\(0, 20\)\}_factory_bot`/)
+  assert.match(src, /function freshUsername[\s\S]*_factory_\$\{randomBytes\(2\)\.toString\("hex"\)\}_bot[\s\S]*writeFileSync\(suggestFile\(root\)/)
+})
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\nbot-factory: all passed')

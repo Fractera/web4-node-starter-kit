@@ -177,6 +177,16 @@ function keptUsername(root: string): string | null {
   try { const u = (JSON.parse(readFileSync(suggestFile(root), "utf8")) as { username?: unknown }).username; return typeof u === "string" && /^[a-z][a-z0-9_]{3,28}bot$/.test(u) ? u : null } catch { return null }
 }
 
+// 948-2 (Roma 2026-12-11, Telegram 484, fractera.ai's window: «юзер Name представленные по умолчанию для нового узла не содержал cuid и только
+// после того как я обновил он появился … пользователи … скопируют и столкнуться с проблемой»): the bare «<node>_factory_bot» is taken on
+// most nodes (fractera_factory_bot was) — the first show already carries the random part, and it is kept, so the window shows it again
+function freshUsername(root: string, lang: Lang): string {
+  const username = `${nodeSlug(root, lang).slice(0, 15).replace(/_+$/, "")}_factory_${randomBytes(2).toString("hex")}_bot`
+  mkdirSync(join(root, "data", "node"), { recursive: true })
+  writeFileSync(suggestFile(root), `${JSON.stringify({ username, at: new Date().toISOString() })}\n`)
+  return username
+}
+
 /** POST {action:'factory', do: 'state'|'token'|'card'|'newUsername', token?} — the factory card's window and the bot card's «Сделать фабрику». */
 export async function factoryAction(root: string, what: unknown, token: unknown, lang: Lang): Promise<Out> {
   if (what === "state") {
@@ -184,13 +194,10 @@ export async function factoryAction(root: string, what: unknown, token: unknown,
     let node = ""
     try { node = metaForLang(lang).siteName.trim() } catch { /* no name */ }
     const base = nodeSlug(root, lang)
-    return { ok: true, ready: s.ready, username: s.username, suggest: { name: fill(WORDS[lang].factoryName, { node: node || base }).slice(0, 64), username: keptUsername(root) ?? `${base.slice(0, 20)}_factory_bot` } }
+    return { ok: true, ready: s.ready, username: s.username, suggest: { name: fill(WORDS[lang].factoryName, { node: node || base }).slice(0, 64), username: keptUsername(root) ?? freshUsername(root, lang) } }
   }
   if (what === "newUsername") {
-    const username = `${nodeSlug(root, lang).slice(0, 15).replace(/_+$/, "")}_factory_${randomBytes(2).toString("hex")}_bot`
-    mkdirSync(join(root, "data", "node"), { recursive: true })
-    writeFileSync(suggestFile(root), `${JSON.stringify({ username, at: new Date().toISOString() })}\n`)
-    return { ok: true, username }
+    return { ok: true, username: freshUsername(root, lang) }
   }
   if (what === "token") {
     const saved = (await factory.save(root, typeof token === "string" ? token : "")) as { ok: boolean; username?: string; reason?: string; waited?: { name: string; account: string | null }[] }
