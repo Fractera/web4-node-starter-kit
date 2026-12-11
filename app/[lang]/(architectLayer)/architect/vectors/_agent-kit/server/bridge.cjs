@@ -653,6 +653,20 @@ async function seeQuestion(s, busy = false) {
   // the menu of a used-up limit (✗ 2026-12-10 15:58–16:09, Roma 343, 346: it held the terminal after the limit had come back, until Escape at
   // the computer): the node takes «Wait here, then continue automatically» — nothing is bought; the Pult says the limit and its end
   if (o && dialog.limitMenu(o)) {
+    // ✗ 2026-12-11 01:33 (Roma 391, the screen: «Привет», «А чего ты не отвечаешь», «печатает»): a session that STARTS on a used-up limit
+    // shows this menu before any turn — no refused turn, so the pulse never said it; the node's «wait» queued his words in silence. The menu
+    // is the stop: noted for the Pult (red «Лимит исчерпан») and said once in the bot with its reset (stop-line reads only the reset time)
+    if (!s.limitTold) {
+      s.limitTold = true
+      try {
+        const st = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs'))
+        const login = st.loginOf(process.cwd(), id)
+        st.note(process.cwd(), login, 'limit', { from: 'start', error: 'rate_limit' })
+        const line = require(path.join(process.cwd(), 'lib', 'agent-kit', 'stop-line.cjs'))
+        void line.run(process.cwd(), id, 'stop', { error: 'rate_limit', last: o.words, login: login === 'node' ? 'node' : 'own' }).catch(() => null)
+        console.log(`[claude] ${id}: the session started on a used-up limit — the Pult and the bot are told`)
+      } catch (e) { console.log(`[claude] ${id}: the limit could not be told (${e?.message ?? e})`) }
+    }
     if ((s.limitTries ?? 0) < 2) {
       s.limitTries = (s.limitTries ?? 0) + 1
       const r = await dialog.choose(s, dialog.limitWait(o))

@@ -223,5 +223,17 @@ await test('the second «Continue this session as B?» is the same answer: read,
   rmSync(r, { recursive: true, force: true })
 })
 
+// ✗ 2026-12-11 01:33 (Roma 391): a session started on a used-up limit — the menu came before any turn, the chat saw «печатает» only
+await test('the limit\'s menu is a stop: noted for the Pult and said in the bot, once per session', () => {
+  const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  const at = src.indexOf('if (o && dialog.limitMenu(o)) {')
+  const body = src.slice(at, src.indexOf('dialog.choose(s, dialog.limitWait(o))', at))
+  assert.match(body, /if \(!s\.limitTold\)/)
+  assert.match(body, /st\.note\(process\.cwd\(\), login, 'limit'/)
+  assert.match(body, /line\.run\(process\.cwd\(\), id, 'stop', \{ error: 'rate_limit'/)
+  const sl = req(join(ROOT, 'lib', 'agent-kit', 'stop-line.cjs'))
+  assert.equal(sl.kindOf('rate_limit'), 'limit')
+})
+
 rmSync(home, { recursive: true, force: true })
 console.log(`terminal-question: ${passed} passed${process.exitCode ? ' — FAILED' : ''}`)

@@ -80,8 +80,11 @@ bundle). **THE LIVE SWITCH IS PROVEN (2026-12-11 01:27–01:30, Roma 374, 376): 
 from the Pult; log «restarted on the new sign-in, the same conversation» and «goes on under admin@fractera.ai — the person's answer»; ~/.claude.json
 admin@…, limits 0 %; I answer him in the same conversation 8ceec8bd. Step 4 of la7d5e55a ✅ (card db51e780 done).** One more hole seen live and
 repaired (NOT built): Claude Code 2.1.341 asks a SECOND «Continue this session as B? Continue · Go Back» — it went to his phone as a card and his
-press worked (401af75d «pressed»); now the node answers it from the same consent (account-move consentTo, test 14/14). NEXT: 1.3.36 rides this
-fix (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
+press worked (401af75d «pressed»); now the node answers it from the same consent (account-move consentTo, test 14/14). THE DEAD-ACCOUNT TEST (01:32–01:36, Roma 381–391): bolshiyanov@gmail.com signed in, the node restarted me on it; Claude Code
+opened the LIMIT menu at the session's start (not «inactive»), the node pressed «Wait … 11am» — and his «Привет», «А чего ты не отвечаешь» met
+only «печатает» (his screen 391): no turn was refused, so neither the pulse nor the Pult knew. Repaired, NOT built: the menu itself is the stop —
+claude-state limit + stop-line once per session (test 15/15). The account cards and the same-account words worked live. He came back to admin@
+01:36. NEXT: 1.3.36 rides both fixes (prebuild, then the release card logs/944-release-1336.sh), then the servers; then close 944/945 summaries; the bot factory card. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не
 сменился» only while a limit stands — without one the same account still gets the green line (repaired in the code, rides in the next build, the
