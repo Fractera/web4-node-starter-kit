@@ -3,17 +3,17 @@
   "date": "2026-12-11",
   "notes": {
     "en": [
-      "When a Claude subscription stops, the bot says why (the 5-hour or the weekly limit, a refused or a missing account), when it resets on your clock, and where to fix it — with one button — and every message you write while it stands gets that answer again, never silence.",
+      "When a Claude subscription stops, the bot says why, when it resets on your clock and where to fix it — and answers every message you write meanwhile, never silence.",
       "While the account stands, the Pult and every element’s Mini App show one screen: the reason with a countdown, «Change the Claude account» or «Sign in», your plan and what Max or Ultra would give.",
       "Elements on the node’s subscription send you to the main agent; once you sign in again, every agent on it comes back in its own conversation.",
-      "A change of the Claude account is finished from the phone: the form asks Claude’s question, the node answers it in the terminal as you said. Any other question stopping an agent comes as a card. A sign-in that gave the same account says so instead of «Done».",
+      "A change of the Claude account is finished from the phone: the node answers Claude’s questions as you said, and a sign-in that gave the same account says so.",
       "Several linked tasks come as one checklist: one card at a time, ✅ done and 🔴 waiting, the next one right after the check. The bot factory goes before the bots that need it."
     ],
     "ru": [
-      "Когда подписка Claude встаёт, бот говорит почему (лимит 5 часов, недельный лимит, подписка не принята или аккаунта нет), когда сброс по вашим часам и где это лечится, с одной кнопкой, и на каждое ваше сообщение, пока он стоит, приходит тот же ответ, а не тишина.",
+      "Когда подписка Claude встаёт, бот говорит почему, когда сброс по вашим часам и где это лечится, и отвечает на каждое ваше сообщение, а не молчит.",
       "Пока аккаунт стоит, Пульт и приложение каждого элемента показывают один экран: причина с обратным отсчётом, «Сменить аккаунт Claude» или «Войти», ваш тариф и что дали бы Max или Ultra.",
       "Элементы на подписке узла отправляют к главному агенту; как только вы снова вошли, каждый агент на ней возвращается в свой разговор.",
-      "Смена аккаунта Claude заканчивается с телефона: форма задаёт вопрос Claude, узел передаёт ваш ответ в терминал. Любой другой вопрос, который останавливает агента, приходит карточкой с кнопками. Если вход дал тот же аккаунт, форма так и скажет, а не «Готово».",
+      "Смена аккаунта Claude заканчивается с телефона: на вопросы Claude узел отвечает так, как вы решили, а если вход дал тот же аккаунт, форма это скажет.",
       "Несколько связанных дел приходят одним чеклистом: одна карточка за раз, ✅ сделано и 🔴 ждёт, следующая сразу после проверки. Фабрика ботов идёт раньше ботов, которым она нужна."
     ]
   }
