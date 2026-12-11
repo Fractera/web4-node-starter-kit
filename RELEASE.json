@@ -1,20 +1,20 @@
 {
-  "version": "1.3.36",
+  "version": "1.3.37",
   "date": "2026-12-11",
   "notes": {
     "en": [
-      "When a Claude subscription stops, the bot says why, when it resets on your clock and where to fix it — and answers every message you write meanwhile, never silence.",
-      "While the account stands, the Pult and every element’s Mini App show one screen: the reason with a countdown, «Change the Claude account» or «Sign in», your plan and what Max or Ultra would give.",
-      "Elements on the node’s subscription send you to the main agent; once you sign in again, every agent on it comes back in its own conversation.",
-      "A change of the Claude account is finished from the phone: the node answers Claude’s questions as you said, and a sign-in that gave the same account says so.",
-      "Several linked tasks come as one checklist: one card at a time, ✅ done and 🔴 waiting, the next one right after the check. The bot factory goes before the bots that need it."
+      "An agent with a Telegram bot never goes deaf in a long wait: a command over a minute or a wait loop is refused — it waits in the background and keeps reading you.",
+      "If your message waits while the agent is busy, the node says so within 20 seconds — who is busy, with what, for how long — once, and the line vanishes after the answer.",
+      "An element's report wakes the main agent even without «done»; the end of a deployment it started wakes it too; a permission question that ran out is said to it.",
+      "While an account stands, every message you write is answered within seconds; Claude's question about the account a conversation began under is answered by the node.",
+      "A failed core build no longer sends you to a log: the main agent reads the cause and tells you."
     ],
     "ru": [
-      "Когда подписка Claude встаёт, бот говорит почему, когда сброс по вашим часам и где это лечится, и отвечает на каждое ваше сообщение, а не молчит.",
-      "Пока аккаунт стоит, Пульт и приложение каждого элемента показывают один экран: причина с обратным отсчётом, «Сменить аккаунт Claude» или «Войти», ваш тариф и что дали бы Max или Ultra.",
-      "Элементы на подписке узла отправляют к главному агенту; как только вы снова вошли, каждый агент на ней возвращается в свой разговор.",
-      "Смена аккаунта Claude заканчивается с телефона: на вопросы Claude узел отвечает так, как вы решили, а если вход дал тот же аккаунт, форма это скажет.",
-      "Несколько связанных дел приходят одним чеклистом: одна карточка за раз, ✅ сделано и 🔴 ждёт, следующая сразу после проверки. Фабрика ботов идёт раньше ботов, которым она нужна."
+      "Агент с ботом больше не глохнет в долгом ожидании: команда дольше минуты или цикл ожидания запрещены — он ждёт в фоне и продолжает читать вас.",
+      "Если ваше сообщение ждёт, пока агент занят, узел через 20 секунд сам скажет, кто занят, чем и сколько уже — один раз, после ответа строка исчезнет.",
+      "Отчёт элемента будит главного агента даже без «закончил», конец начатой им выкладки тоже; сгоревший вопрос о разрешении ему называется.",
+      "Пока аккаунт стоит, на каждое ваше сообщение приходит ответ за секунды; вопрос Claude об аккаунте, на котором начался разговор, узел закрывает сам.",
+      "Упавшая сборка ядра больше не отправляет вас в журнал: главный агент сам читает причину и рассказывает."
     ]
   }
 }
