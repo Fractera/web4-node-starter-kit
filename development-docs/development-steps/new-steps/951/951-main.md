@@ -37,5 +37,5 @@ Status: IN WORK since Roma's «Одобряю полностью пожалуй�
 - [~] (light seen in the workshop's `next dev`; dark, the drawer and the apps screen — on root) eyes 390 light + dark: home, drawer, the site screen, settings, a gadget window — match the approved mocks.
 - [ ] the whole template prebuild RC=0; v0.3.289 on GitHub; root takes it; live on root.
 - [x] `scripts/my-domain.test.mjs` 19; node-key-split 40 with the wider reading, a forgotten door caught.
-- [ ] the screen live with a stub core (row, name check, rename, attach on a second tap, home, agent, root; dark) → both prebuilds RC=0.
+- [x] the screen live with a stub core 12 ✓ (row, name check, rename, attach on a second tap, home, agent, root); both prebuilds RC=0. Dark — on root.
 - [ ] after the core build: root says why it has no name; «Рома 2» renamed for real — the new address answers, the old does not.

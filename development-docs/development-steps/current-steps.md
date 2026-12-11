@@ -74,14 +74,15 @@ Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card
   node-key-split) → ONE more core build (told him, I had promised none). Open risks to prove: the rename moves the folder and stops the
   element that asked; an open agent terminal refuses the move. Mocks sent (logs/eyes/951-mock-site-domain.png, 951-mock-domain.png), asked
   «Строим так?»; no code until his yes. root: no rename (it stands at the node's domain).
-- **18:05 951-4 approved (Roma 628 «Отлично») and CODED, not committed until both prebuilds are green.** Core: door `/api/node/my-domain`,
-  lib/web4-items/{my-domain-rules.mjs, element-own-domain.ts, element-rename.ts} (the panel's rename uses the same followRename), ELEMENT_DOORS
-  + my-domain AND my-build, my-keys (DEFECT found: «Ключи», «GitHub», «Развёртывание» of 927/929 stood in no list — a server's gate stopped
-  them; the guard node-key-split now reads `${url}` and `${at}` too, mutation caught), scripts/my-domain.test.mjs 19. Template: tg/domain
-  screen + row + tg/api/domain. Live proof with a stub core: scratchpad/stub/{core,click}.mjs (dev 25611, stub 25612).
-  THEN: commit both; new script = logs/951-release-custom-0289.sh with the new workshop commit + the core build (pattern
-  logs/950-7-release-custom-and-core-build.sh) → ONE card → after the build: offer root → deploy → live; the rename for real on dqtfc
-  («Рома 2», name with Roma) — it must be proven by effect: new address answers, the old does not, the bot's button, the agent asleep.
+- **18:07 951-4 «ДОМЕН» DONE IN CODE** (Roma 628 «Отлично»): template 1b2cb0c (dry release v0.3.289 green), core 8897596c (prebuild RC=0, tsc
+  0 errors). Live with a stub core 12 ✓ (scratchpad/stub/{core,click}.mjs). DEFECT fixed on the way: my-keys and my-build stood in no list
+  of the gate (a server stopped «Ключи», «GitHub», «Развёртывание»; read in the code, not measured on a server). RELEASE.json 1.3.38 folded.
+  WAITS: Roma's card = `bash logs/951-release-custom-and-core-build.sh` (release + pin + core build).
+  **WHEN I COME BACK:** serve:status; /api/health = HEAD; the tag v0.3.289^{} = 1b2cb0c → `npm run template -- offer custom root` → after its
+  report `close`, `taken custom root v0.3.289`, `node scripts/deploy-elements.mjs root` (background) → eyes `--dark` AND `--light` at 390
+  (DARK NOT SEEN YET: my own Playwright shots came out light): tg, tg/build, tg/domain (root says why no name), tg/settings, the window
+  «Скоро», tg/apps-telegram → dqtfc the same after 20:10 → the rename FOR REAL on dqtfc, the name with Roma first: the new address answers,
+  the old does not, the bot's button follows, the agent asleep. → `bash logs/951-release-1338.sh --check` → a run card → the servers.
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
