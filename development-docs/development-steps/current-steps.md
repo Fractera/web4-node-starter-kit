@@ -116,6 +116,13 @@ longer sends Roma to a log, his 433); prebuild RC=0 again; BUILT 10:56 (58d8e199
 ≤60 s foreground command, he writes, the node's line must come after 20 s), then summaries, 1.3.37 → live proofs: a foreground loop refused in my own
 session; a message during a background wait answered; then the summaries and 1.3.37.
 
+**2026-12-11 11:1x: 946 CLOSED (completed-steps/946-main.md; 946-1 and 946-2 proven live, 946-3/4 by tests). 947 (Roma 450 verbatim: «лента
+завалена избыточными сообщениями с кнопками … а я что забыл выполнить это действие … я хочу в ленте видеть ранее важные сообщения в формате
+вопрос ответ и последние активности которые не предстоит сделать») committed 5fd05381: a card's close edits its own message (no button, the
+outcome above the question), cards before 947 close as before. 1.3.37 prepared: RELEASE.json, logs/946-release-1337.sh (--check: all but
+«build first»), one press logs/946-build-and-release.sh (build → release, log logs/946-build-and-release.log). prebuild RC=0 on 5fd05381.
+NEXT: his press → RELEASE_DONE → servers (fractera.ai then aifa.dev; «привет» to a walled bot after) → 947 seen live on the next card close.
+
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
 The owner, 2026-11-17 (Telegram 338, 340): after resets I came back as a stranger — dry reports, no warmth. What a reset loses is the
