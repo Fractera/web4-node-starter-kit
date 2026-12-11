@@ -87,5 +87,12 @@ await t('an element is named; the transcript is found by Claude Code\'s own fold
   const w = src.slice(src.indexOf('function watchBusy('), src.indexOf('s.busyTimer = setInterval'))
   assert.ok(w.indexOf('const busy = require') < w.indexOf('busy.fresh()'), 'the module is loaded before its first use')
 })
+// ✗ 2026-12-11 10:59 (Roma's screen 446): the line said «запускаю -s» — the progress phrase took npm's own flag for the script
+await t('the phrase names the script, never npm\'s flags — negative: the old «-s»', () => {
+  const p = req(join(ROOT, 'lib', 'agent-kit', 'progress.cjs'))
+  assert.deepEqual(p.phraseOf('Bash', { command: 'npm run -s prove:build-wall 2>&1 | tail -1' }), ['npm', 'prove:build-wall'])
+  assert.deepEqual(p.phraseOf('Bash', { command: 'npm run -s -q check:x' }), ['npm', 'check:x'])
+  assert.deepEqual(p.phraseOf('Bash', { command: 'npm run --silent person' }), ['person'])
+})
 rmSync(tmp, { recursive: true, force: true })
 console.log(`===BUSY_LINE_TEST${process.exitCode ? '_FAILED' : '_OK'}=== ${passed} passed`)
