@@ -61,6 +61,12 @@ Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card
   lives here; with its first app it moves to home/drawer under the site, row → «Открыть» + its «Строительство») and «Гаджеты» (очки,
   наушники, телефон-автоответчик — each opens a window «Скоро» with Roma's text; also his hint for Telegram apps). No «Добавить» on home.
   Mocks sent 603–607 (logs/eyes/950-9-mock-{home,drawer,settings,modal}.png); asked «Так строим?».
+- **17:50 STEP 951 CODED** (Roma 608 «Одобряю полностью пожалуйста работу»; plan new-steps/951/951-main.md): workshop f401337, whole
+  prebuild RC=0, dry release custom v0.3.289 green, real screens seen at 390 light (logs/eyes/951-*.png, sent 614–618; dark not yet).
+  WAITS: Roma's run card = `bash logs/951-release-custom-0289.sh` (his gh key, the pin, the workbench push; NO core build). THEN: `offer
+  custom root` → `taken` → deploy (`node scripts/deploy-elements.mjs root`, background) → live eyes light + dark, drawer, Back →
+  dqtfc after 20:10 → `logs/950-7-release-1338.sh`: its custom pin check must become v0.3.289, RELEASE.json 1.3.38 names the new Mini App
+  (5 lines at most — fold) → `--check` → run card. The session restarted at ~17:47 on another Claude account (the rule was told 29 Nov).
 - Proof scripts to reuse: logs/950-mocks/950-4-back-proof.mjs (Telegram stub, Back), 950-8-file-proof.mjs (workshop next dev + a stub
   core computed by the core's real design-sets.mjs + a seeded tree) — after the build the stub is replaced by the real core.
 - Open cards: the node's own «Фабрика ботов не работает» checklist (45d322f7, c10b5947 since 2026-12-09) — real, Roma's act; not mine.
