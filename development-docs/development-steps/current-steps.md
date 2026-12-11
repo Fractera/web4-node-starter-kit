@@ -21,7 +21,7 @@ his word — his «да» covers exactly these five). Staging `data/workshop/des
 The queue (catalog id → slug), the first without `public/<slug>/index.html` is yours:
 1. `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` → `ui-ux-pro-max` — done 2026-12-11 (staging 546de2b, Telegram 690/691; by its data tables, its scripts not run; shots with --no-js = the final state, a --full shot needs --no-js or the scroll reveals stay hidden)
 2. `alchaincyf/huashu-design@huashu-design` → `huashu-design` — done 2026-12-11 (staging aedda37, Telegram 697–699; «one day 07:40→midnight», CSS topic switch; its 3-direction gate decided by me — notes/huashu-design/, Roma 693 «настоящий сайт по ссылке»; mini-app img: never loading=lazy, a full shot shows it blank)
-3. `bencium/bencium-marketplace@bencium-innovative-ux-designer` → `bencium-innovative-ux-designer`
+3. `bencium/bencium-marketplace@bencium-innovative-ux-designer` → `bencium-innovative-ux-designer` — done 2026-12-11 (staging 4ea7463, Telegram 703–706; «possession»: every your/yours italic in the owner's ink, hung in the margin; Literata only, added to assets/fonts; its A–J gate decided by me — notes/bencium-innovative-ux-designer/ROUND-2-CONTEXT.md)
 4. `wshobson/agents@brand-landingpage` → `brand-landingpage`
 5. `miqdadbadjuber/anti-slop@antislop-ui` → `antislop-ui`
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
@@ -30,7 +30,7 @@ ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/p
 (run_in_background), `node scripts/eyes.mjs http://127.0.0.1:25690/<slug>/ --width 393 --height 852 --out …/phone.png` and 1440×900
 desktop.png, plus 360×640 overflow; 404s: `cp data/workshop/design-showcase/tools/miss.mjs scripts/.miss-tmp.mjs && node scripts/.miss-tmp.mjs <slug>; rm scripts/.miss-tmp.mjs` (it needs the core's playwright).
 Then: the entry in `public/index.json`, `git commit` in the staging, ONE Telegram reply to Roma: which skill (source, licence), what its world
-is in one line, the phone picture. Then update this queue line («done: …»), commit current-steps.md, and
+is in one line, and the WHOLE page — never the first screen only (Roma 700: «где сам сайт … есть другие экраны?»): `eyes --full --no-js` at 393, laid out in columns as one picture (a playwright page with background-position slices, ~2500 px a column), and say plainly there is no public link until substep 4. Card 84a21f58 (23:25) asks him: a temporary link from the Mac now, or the showcase born on designs.fractera.ai first — WAIT for his answer before the next preview. Then update this queue line («done: …»), commit current-steps.md, and
 `npm run session -- clear --continue` — the next preview in the next clean session. After the 5th: tell Roma, next substep 4 (the birth of
 the native «Витрина дизайнов» on fractera.ai — text for its agent; plan new-steps/954/954-main.md).
 
