@@ -75,7 +75,8 @@ He set the model opus · max at 16:10 — the session restarts after the turn. C
 running core; I came back by myself in the same conversation.** **The old task was cancelled by the person (card f184c77d,
 2026-12-11 01:15): the live switch did NOT happen** — the link was given 16:50, no key came, the form closed 17:00, the node is still on a711….
 944-7 stays unproven live, 1.3.36 waits. 01:16 he asked for the next step → told him (366): the third
-build first (the honest «Аккаунт не сменился» without a limit; prebuild RC=0 on 9361281e), its run card logs/944-7-core-build.sh, then the switch. The test when he returns to it: he signs claude.ai out of a711…, in with
+build first (the honest «Аккаунт не сменился» without a limit; prebuild RC=0 on 9361281e), BUILT 2026-12-11 01:23 (eace3eb3, the new words are in the running
+bundle). NOW: the card of step 4 again — the live switch; success = the OTHER e-mail in the green line + «Привет» answered. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не
 сменился» only while a limit stands — without one the same account still gets the green line (repaired in the code, rides in the next build, the
