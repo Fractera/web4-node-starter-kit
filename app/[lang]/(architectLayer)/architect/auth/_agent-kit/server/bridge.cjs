@@ -506,6 +506,9 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
     telegram.sessionEnded(service)
     startQueuedPass(element)
   })
+  // 946-2: a message of the person waiting in the queue of a busy session gets one line of the node (not behind a wall: its transcript is
+  // the element's own 0600 file)
+  if (viaChannel && mode !== 'work' && !walled) watchBusy(born, element)
   // 781-1 (✗ 2026-11-18 10:21: a start from the terminal page with the plugin skipped was counted as hearing — nobody read the bot):
   // every session launched with the channel is watched — a held first task by `watchChannel`, any other start by `watchHearing` itself.
   if (holdFirst) watchChannel(born, element, firstPrompt, { t0, callerTells })
@@ -615,6 +618,30 @@ async function askTrust(s) {
  * cursor is checked on the screen before Enter (dialog.cjs). Permission prompts and folder trust keep their own roads.
  */
 const OTHER_STANDS_MS = 60_000
+/** 946-2 (✗ fractera.ai 2026-12-10: five minutes of «Ну?» unanswered): every 5 s, while this session lives, the node looks at its queue. */
+const QUEUE_LOOK_MS = Number(process.env.AGENT_QUEUE_LOOK_MS) || 5000
+function watchBusy(s, element) {
+  const busy = require(path.join(process.cwd(), 'lib', 'agent-kit', 'busy-line.cjs'))
+  const since = Date.now()
+  const state = busy.fresh()
+  let running = false
+  s.busyTimer = setInterval(() => {
+    if (session.current(s.service) !== s) { clearInterval(s.busyTimer); return }
+    if (running) return
+    running = true
+    void (async () => {
+      const io = busy.telegramOf(process.cwd(), element)
+      if (!io) return
+      const conv = resume.readMode(process.cwd(), element)?.conversation
+      const home = ownClaudeDir(element) || process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')
+      let stopped = false
+      try { stopped = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-state.cjs')).stateOf(process.cwd(), element).state !== 'ok' } catch { /* unknown — busy */ }
+      const r = await busy.tick({ root: process.cwd(), element, file: busy.transcriptOf(home, s.cwd, conv), since, state, stopped, ...io })
+      if (r === 'sent') console.log(`[busy] ${element}: the person waits in the queue — the node said the agent is busy`)
+    })().catch(() => {}).finally(() => { running = false })
+  }, QUEUE_LOOK_MS)
+  s.busyTimer.unref?.()
+}
 const BUSY_LOOK_MS = 5000
 function watchAccount(s) {
   const look = (busy) => { s.lookedAt = Date.now(); void seeQuestion(s, busy).catch((e) => console.log(`[claude] question: ${e?.message ?? e}`)) }
