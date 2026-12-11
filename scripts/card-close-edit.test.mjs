@@ -22,7 +22,7 @@ globalThis.fetch = async (url, init) => {
   const method = String(url).split('/').pop()
   const body = init?.body ? JSON.parse(init.body) : {}
   calls.push({ method, body })
-  return { status: 200, json: async () => (method === 'sendMessage' ? { ok: true, result: { message_id: ++nextId } } : { ok: true, result: true }) }
+  return { status: 200, json: async () => (method === 'sendMessage' ? { ok: true, result: { message_id: ++nextId } } : { ok: true, result: true }) } // 639: остаётся — the test's fake Telegram
 }
 const tmp = mkdtempSync(join(tmpdir(), 'card-edit-'))
 let n = 0
@@ -60,7 +60,7 @@ await t('a card from before 947 (no message kept) — the closing line as before
   asks.setTg(root, a.id, { via: 'build', sent: 1 })
   calls.length = 0
   assert.equal(await tg.closed(root, asks.done(root, a.id), 'closed'), 'ok')
-  assert.deepEqual(calls.map((c) => c.method), ['sendMessage'])
+  assert.deepEqual(calls.map((c) => c.method), ['sendMessage']) // 639: остаётся — the old closing line, asserted
 })
 await t('a card moved down keeps its record; a closed card is never sent again with its button', async () => {
   const root = node()
