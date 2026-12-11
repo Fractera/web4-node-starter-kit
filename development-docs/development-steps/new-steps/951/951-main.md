@@ -25,8 +25,17 @@ Status: IN WORK since Roma's «Одобряю полностью пожалуй�
 - 951-3 proofs and release: template tests (tg-menu, tg-back, the new test), the whole prebuild, eyes 390 both themes against the mocks →
   Roma; v0.3.289 (with the tree snapshot 45e6043) by his run card; offer root/dqtfc; deploy; live; RELEASE 1.3.38 names it.
 
+- 951-4 «Домен» (Roma 621–624, the mocks approved in 628): the row under «Настройки сайта» → `tg/domain`: where the site answers, a readable
+  name (the panel's rename, 325-3), a domain of the node's list (324-3; a dedicated server only, 809-1). The core door `/api/node/my-domain`
+  names the caller by its key; the rename answers first and works after (`after`): the move takes the old address and stops the very server
+  that carries the answer. Refused: root, no node domain, a move, a deploy, a preview, a live agent. An app of its own sees only free
+  domains and its own — never a neighbour's. Needs ONE core build.
+
 ## Checklist (marked when run)
 - [x] `check:tg-menu` green with the new menu; `tg-back` test: Back from the site screen → home, from an apps screen → «Настройки».
 - [x] `tg-apps` test (6, a mutation caught): no apps → settings, one app → home (negative: a kind never named → settings).
 - [~] (light seen in the workshop's `next dev`; dark, the drawer and the apps screen — on root) eyes 390 light + dark: home, drawer, the site screen, settings, a gadget window — match the approved mocks.
 - [ ] the whole template prebuild RC=0; v0.3.289 on GitHub; root takes it; live on root.
+- [x] `scripts/my-domain.test.mjs` 19; node-key-split 40 with the wider reading, a forgotten door caught.
+- [ ] the screen live with a stub core (row, name check, rename, attach on a second tap, home, agent, root; dark) → both prebuilds RC=0.
+- [ ] after the core build: root says why it has no name; «Рома 2» renamed for real — the new address answers, the old does not.
