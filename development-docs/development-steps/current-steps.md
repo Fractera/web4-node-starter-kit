@@ -10,19 +10,23 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 16:40 UTC — 950-7 under way, by me for myself)
+## Letter to my next session (2026-12-11 16:19 UTC — 950-7 under way, by me for myself)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner; his node runs on admin@fractera.ai).
 
 **NOW — 950-7, the release of the design studio** (plan new-steps/950/950-main.md §950-7: its case matrix and checklist, marked).
 Roma's words for 950: 506, 508, 530, 531, 536 → «Да» (card 41c41759); card 2eec9ecd «Утверждаю» (the two file screens). DONE 950-1 … 950-6,
 950-8 (summaries completed-steps/950-*.md); template workshop main 0911b77 (b0125f1 … d459420, 0911b77).
-- DONE 16:12–16:40: the template's dry release v0.3.288 green (29 tests again 3 days ahead); skill classes strict OK. The node's token gets
+- DONE 16:12–16:19: the template's dry release v0.3.288 green (29 tests again 3 days ahead); skill classes strict OK. The node's token gets
   403 on Fractera's template repository (as in 938–945) → `scripts/template.mjs` proves the right BEFORE the prebuild and the tag, a
   refused push takes back a tag GitHub never got (fb735770; the leftover local tag dd6483e deleted, never published). RELEASE.json 1.3.38
   has the studio's 5th line; `logs/950-7-release-1338.sh` = the 947 script with custom v0.3.288. Core prebuild green on fb735770.
-- WAITS: Roma's run card «Выполнить» = `bash logs/950-7-release-custom-and-core-build.sh` — v0.3.288 with his gh key, the pin, the
+- WAITS (16:19; Roma 560 «Это финальная сборка?» → 561: the one core build of 950; a second only if a live check finds a defect in the core's half): Roma's run card **23febaeb** «Выполнить» = `bash logs/950-7-release-custom-and-core-build.sh` — v0.3.288 with his gh key, the pin, the
   workbench push, the core build detached (the press is his yes to the build).
+- **16:28 BACK from the build:** core b326077f = HEAD (the pin), release 1.3.38 in /api/health, every element online (cache, stripe off
+  as before); v0.3.288^{} on GitHub = 0911b77; workbench = b326077f; run card 23febaeb closed (RUN_RC=0). 16:29 `offer custom root`
+  (v0.3.283 → v0.3.288, 136 paths) — its agent merges; dqtfc waits (the 5-hour window 85 % at 16:28, reset 20:10). Roma 562 asked about
+  «a few empty screens» in the Mini App's design; my 563: template screens → v0.3.289 after mocks at 390; asked where — no answer yet.
 - **WHEN I COME BACK from the build** (the node's line):
   1. `npm run serve:status`; /api/health commit = HEAD (the pin commit); `logs/run-<card>.log` — `===PUSH_LATER===` → `git push origin
      main:workbench`; `git ls-remote …custom-item-starter.git 'refs/tags/v0.3.288^{}'` = 0911b77….
