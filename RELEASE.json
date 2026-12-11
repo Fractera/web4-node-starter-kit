@@ -3,10 +3,12 @@
   "date": "2026-12-11",
   "notes": {
     "en": [
-      "Whoever closes a card — you, the node, an agent, an element — its button leaves the Telegram chat; the question stays with its outcome."
+      "Whoever closes a card — you, the node, an agent, an element — its button leaves the Telegram chat; the question stays with its outcome.",
+      "The element at the root of your domain is called your Personal Headquarters in the panel, the Pult and the bot."
     ],
     "ru": [
-      "Кто бы ни закрыл карточку — вы, узел, агент или элемент, — её кнопка уходит из ленты Telegram, а вопрос остаётся с итогом."
+      "Кто бы ни закрыл карточку — вы, узел, агент или элемент, — её кнопка уходит из ленты Telegram, а вопрос остаётся с итогом.",
+      "Элемент в корне вашего домена называется «Личный штаб» — в панели, Пульте и боте."
     ]
   }
 }
