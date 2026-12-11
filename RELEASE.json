@@ -1,20 +1,12 @@
 {
-  "version": "1.3.37",
+  "version": "1.3.38",
   "date": "2026-12-11",
   "notes": {
     "en": [
-      "An agent with a Telegram bot never goes deaf in a long wait: a command over a minute or a wait loop is refused — it waits in the background and keeps reading you.",
-      "If your message waits while the agent is busy, the node says so within 20 seconds — who is busy, with what, for how long — once, and the line vanishes after the answer.",
-      "An element's report wakes the main agent even without «done»; the end of a deployment it started wakes it too; a permission question that ran out is said to it.",
-      "While an account stands, every message you write is answered within seconds; Claude's question about the account a conversation began under is answered by the node.",
-      "Closed cards and repeated signals leave the chat: a card loses its button, the battery's repeats go together; a failed build never sends you to a log."
+      "Whoever closes a card — you, the node, an agent, an element — its button leaves the Telegram chat; the question stays with its outcome."
     ],
     "ru": [
-      "Агент с ботом больше не глохнет в долгом ожидании: команда дольше минуты или цикл ожидания запрещены — он ждёт в фоне и продолжает читать вас.",
-      "Если ваше сообщение ждёт, пока агент занят, узел через 20 секунд сам скажет, кто занят, чем и сколько уже — один раз, после ответа строка исчезнет.",
-      "Отчёт элемента будит главного агента даже без «закончил», конец начатой им выкладки тоже; сгоревший вопрос о разрешении ему называется.",
-      "Пока аккаунт стоит, на каждое ваше сообщение приходит ответ за секунды; вопрос Claude об аккаунте, на котором начался разговор, узел закрывает сам.",
-      "Закрытые карточки и повторы сигналов уходят из ленты: у карточки исчезает кнопка, повторы о батарее уходят вместе; упавшая сборка не шлёт вас в журнал."
+      "Кто бы ни закрыл карточку — вы, узел, агент или элемент, — её кнопка уходит из ленты Telegram, а вопрос остаётся с итогом."
     ]
   }
 }
