@@ -15,7 +15,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226. The node runs on Roma's admin@fractera.ai account now (switched 01:27 from the Pult).
 My conversation: 8ceec8bd-4511-4cf6-8cb3-d445f89de857.
 
-**Where I stand:** card 94050b48 «Собрать ядро и выпустить Fractera 1.3.38» waits for Roma's press (logs/947-build-and-release.sh → the build,
+**12:35 update:** 94050b48 was dropped for 948 (Roma 472 «личный штаб», 475 no abbreviation, his yes «Согласовано мне нравится как выглядят в
+работу» on the screenshots; name only, role untouched) — committed 61b18871, in the 1.3.38 notes; prebuild RC=0; a NEW card for the same press
+replaces it. **Where I stand (was):** card 94050b48 «Собрать ядро и выпустить Fractera 1.3.38» waits for Roma's press (logs/947-build-and-release.sh → the build,
 then logs/947-release-1338.sh by itself; result in logs/947-build-and-release.log, look for ===RELEASE_DONE===; prebuild RC=0 on the last
 commit). After RELEASE_DONE: `npm run ask-person -- done 94050b48`, ls-remote both mains, tell Roma: update fractera.ai then aifa.dev; the next
 card closed there must lose its button (his eyes) + «привет» to a walled bot.
