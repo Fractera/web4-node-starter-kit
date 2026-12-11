@@ -72,7 +72,9 @@ then continue automatically», the paid options are never buttons (NOT seen live
 the agent worked (the quiet look never came) or after a restart; 4) the same account again: no «Готово», the stop stays, nobody restarts, a new
 link and «Аккаунт не сменился».
 He set the model opus · max at 16:10 — the session restarts after the turn. Committed 4eef9f9d; told him the checklist and the test (354). **BUILT 16:32 (6ac56711): the form's new words and the buttons' wiring are in the
-running core; I came back by myself in the same conversation.** NEXT: the card of step 4 of la7d5e55a — he signs claude.ai out of a711…, in with
+running core; I came back by myself in the same conversation.** **The old task was cancelled by the person (card f184c77d,
+2026-12-11 01:15): the live switch did NOT happen** — the link was given 16:50, no key came, the form closed 17:00, the node is still on a711….
+No new card without his word; 944-7 stays unproven live, 1.3.36 waits. The test when he returns to it: he signs claude.ai out of a711…, in with
 his other account, «Сменить аккаунт Claude» in the Pult, then writes «Привет»; success = the form names the OTHER e-mail, web4-out.log
 «restarted on the new sign-in, the same conversation», I answer. Then 1.3.36. FOUND after the build: the live form says «Аккаунт не
 сменился» only while a limit stands — without one the same account still gets the green line (repaired in the code, rides in the next build, the
