@@ -27,6 +27,7 @@ const BOT_B = '7000000004:AAHshopshopshopshopshopshopshopsho1'
 
 // Telegram, stubbed: getMe by token (alive · dead · silent), every sendMessage recorded
 let sent = []
+let edited = []
 let answers = {}
 let offline = false
 globalThis.fetch = async (url, init) => {
@@ -34,6 +35,8 @@ globalThis.fetch = async (url, init) => {
   const u = String(url)
   const token = /\/bot([^/]+)\//.exec(u)?.[1] ?? ''
   // 639: остаётся — a stub: the node's card message, recorded, nothing goes to Telegram
+  // 947-3: a card's close edits its own message — the closing words are recorded like a send
+  if (u.endsWith('/editMessageText')) { edited.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true, result: true })) }
   if (u.endsWith('/sendMessage')) { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true, result: { message_id: sent.length } })) }
   const a = answers[token] ?? 'alive'
   if (a === 'dead') return new Response(JSON.stringify({ ok: false, error_code: 401, description: 'Unauthorized' }), { status: 401 })
@@ -98,12 +101,11 @@ await test('2 — the factory made and checked → the first bot card (✅ 1, �
   await tick()
   assert.equal(sent.length, 2)
   assert.match(sent[1].text, /✅ 2\. Бот для «shop»\n🔴 <b>3\. Бот для «shtab»<\/b>/)
-  const last = asks.done(root, cardOf(root, 'bot:shtab').id)
+  edited = []
+  asks.done(root, cardOf(root, 'bot:shtab').id)
   await tick()
-  last.tg = { via: 'build', sent: 1 }
-  sent = []
-  await tg.closed(root, last, 'closed')
-  assert.match(sent[0].text, /✅ «Боты элементов» пройден: 3 из 3/)
+  // 947-3: the close itself edits the card's message — the passed line rides it, no second message
+  assert.match(edited.at(-1)?.text ?? '', /✅ «Боты элементов» пройден: 3 из 3/)
   rmSync(root, { recursive: true, force: true })
 })
 
