@@ -37,13 +37,19 @@ tab → own branch), 536 «Итак мы готовы начать разраб�
   lib/design/pages.mjs), shots of a file prototype from SERVICE_DATA_DIR/design/<id> (lib/design/work-dir.mjs).
   Proofs: design-sets 57, design-studio-door 30, template design-studio 45, live logs/950-mocks/950-8-file-proof.mjs 20 ✓ (workshop
   next dev + real tree + the core's real sets logic behind a stub; screens 950-8-S5-file.png, 950-8-S6-file.png).
-- NEXT: 950-6 — template skills `use-design` (two routes, sets, champion, «chat = remote, tab = canvas»: a design answer lands on its
-  canvas and goes with `reply --open`; a file's order `prototype new … --file` … `done`, its screens /design/projects/<file>),
-  `telegram-mini-app` §3d (the row «Дизайн» opens the studio; no design screens inside `tg/`), `use-element-tree`, `use-page-tree`;
-  READMEs of `prototypes/` and `admin/_pages/design/`; the template's skill guards green; one live behaviour run on this Mac's element
-  («сделай обложку учебника») only with its price named to Roma first. Then 950-7 (template prebuild → tag v0.3.288 → pin → rollout;
-  ONE core build after Roma's explicit yes; eyes S1–S6 + the file screens on a real element both themes → screenshots to Roma;
-  RELEASE.json 1.3.38 + a studio line; release script; Roma updates fractera.ai, then aifa.dev).
+- 950-6 DONE (2026-12-11): template 0911b77 (workshop, not pushed), core — the commit with completed-steps/950-6.md.
+  The law «chat = remote, tab = canvas» got its tool: `npm run projects -- reply … --open design | design:site | design:<file id>`
+  (pure studioOpenOf in lib/design/pages.mjs). Skills: template use-design (studio section; description ≤ 440 — check:skill-process,
+  the design pass's list 27 760 of 28 000), telegram-mini-app (five rows, «Дизайн» → /design), use-element-tree, use-page-tree; READMEs
+  prototypes/ (it still said «architect only») and admin/_pages/design/; core design-and-settings-of-elements (the element's studio).
+- NEXT: 950-7. FIRST send Roma the two NEW screens (not among the approved S1–S6): logs/950-mocks/950-8-S5-file.png (a file's set) and
+  950-8-S6-file.png (a file's prototype) — one card «утверждаешь экраны дизайна файла?» (memory mock-before-release). After his yes:
+  template prebuild → tag v0.3.288 → the core's pin → rollout to the node's custom elements (skill release-template); ONE core build only
+  after his explicit «Ухожу на сборку, 10–20 минут — можно?» yes; then the live checks owed: 950-1 the door with an element's own key (a
+  neighbour's refused), 950-3 stars 1→6 click-through, 950-4 the row's state and Back in real Telegram, 950-5 a real artifact page at 390,
+  950-8 the core's half live and the filled file screens, S1–S6 + the file screens on a real element in both themes → screenshots to
+  Roma; 950-6's behaviour run («сделай обложку учебника») with its price named first; RELEASE.json 1.3.38 + a studio line; release
+  script; Roma updates fractera.ai, then aifa.dev.
 - 1.3.38 also carries 949 (8c85a89e first-session, 77de3566 factory menu button). No open cards (check `npm run ask-person -- list`).
 
 **Clues paid for today:** the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.

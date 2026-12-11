@@ -36,6 +36,16 @@ starts the session of that pass with its own skills) or X's terminal and Telegra
 and another does not, in the person's words: a new section is code — the element is built once (beside the running version, switched in
 seconds); a new page made of sections the element already has, other words or another order is page data — no build.
 
+## The element's own design studio (node step 950; the owner, Telegram 506, 530, 531)
+
+A custom element of template v0.3.288 or newer carries its own studio `/<lang>/design` (its admin and the architect; inside Telegram —
+the row «Дизайн» of «Строительство»): sets of up to five design skills for ONE target — its own look (`site`: a prototype is code, the
+winner is pinned, a build) or a file of its Projects (`file:<id>` — a cover, a textbook: the prototype is data, an artifact of that
+file; the winner is named, no build). The core keeps the sets in the element's own space and holds the cap — the element's door
+`/api/node/my-design` with its own key; the tab above writes the same store for `site`. A design request about a project's file goes to
+that element's agent (`route-to-element`): it answers on the canvas with the studio's button (`npm run projects -- reply … --open
+design:<file id>`); you never draw a project's design yourself.
+
 ## The design path from Telegram (the owner 2026-11-10: «создания проекта прямо из Telegram в том числе и дизайна»)
 
 The same actions as the tab, through the same door: `npm run design -- <element> <command>`.

@@ -1,6 +1,6 @@
 # 950 — the design studio of a custom element: its own branch, two routes, sets of up to five skills
 
-Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1 … 950-5 and 950-8 (`completed-steps/950-1…5.md`, `950-8.md`).
+Status: IN WORK since Roma's «Да» (card 41c41759, after Telegram 536). Closed: 950-1 … 950-6 and 950-8 (`completed-steps/950-1…6.md`, `950-8.md`); open: 950-7.
 
 ## Roma's words (2026-12-11, Telegram, verbatim)
 - 506 (the TZ of aq1he's agent): skills load lazily by 10; a star on the left keeps a skill for analysis, «Посмотреть сайт» on the right
@@ -189,8 +189,19 @@ targets end to end (the core's «next»/«approve», the studio's screen of a fi
 - Core skill `design-and-settings-of-elements` (found in 950-8: it knows only the computer tab and `npm run design`): the element's own
   studio, its two routes, sets of five, a project's design is data; a design request for a project file goes to the element's agent,
   which answers on the canvas with the button (the 4 Dec lesson: a law goes to the node and to the elements in the same step).
-- [ ] the template's skill guards green; one live behaviour run on this Mac's element («сделай обложку учебника») — its price named
-  first: the agent finds the target and answers with the button.
+- Found while writing the law: the agent had no button onto the studio — `projects reply --open` knew only the Mini App's files. Added
+  `--open design | design:site | design:<file id>` (pure `studioOpenOf` in `lib/design/pages.mjs`, the file named from the tree).
+- [x] the button for real: `design-studio.test.mjs` 49 (4 new: the studio, the site, a file's designs named by its title; NEGATIVE — a
+  folder, no file, a strange word give none); the real CLI on the 950-8 tree: `reply … --open design:<file>` reaches the sending (stops
+  only at «no bot connected» in the workshop), an unknown file and `design:../etc` refused before sending. ✅
+- [x] skills: template `use-design` (the studio section, «chat = remote, tab = canvas», the file order, a request row; description),
+  `telegram-mini-app` (five rows of «Строительство», «Дизайн» → `/design`, no design screen in `tg/`; `artifact-design` only by `done`),
+  `use-element-tree` (design/, prototypes/, tg/ in the tree), `use-page-tree` (the branches, screens without a folder); READMEs of
+  `prototypes/` (the admin category since 950-2 — it still said «architect only» — and «opened from the studio») and
+  `admin/_pages/design/`; core `design-and-settings-of-elements` (the element's own studio). Guards — the two prebuilds below.
+- [ ] the live behaviour run on this Mac's element («сделай обложку учебника»: the agent finds the target and answers with the button)
+  — after 950-7's rollout (the element must carry these skills), its price named to Roma first.
+- Template `0911b77`, core — the commit with `completed-steps/950-6.md`; both prebuilds green.
 
 ### 950-7 Release
 - Template prebuild green → tag v0.3.288 → the core's pin → rollout to the node's custom elements (skill `release-template`).
