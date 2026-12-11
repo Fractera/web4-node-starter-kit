@@ -166,6 +166,13 @@ function guardHook() {
   return { matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: process.execPath, args: [file.replace(/\\/g, '/'), process.cwd().replace(/\\/g, '/')], timeout: 10 }] }
 }
 
+/** 946-1: the wait guard (`lib/agent-kit/guard-wait.cjs`) — a session that talks to a person never holds the foreground over a minute. */
+function waitGuardHook() {
+  const file = path.join(process.cwd(), 'lib', 'agent-kit', 'guard-wait.cjs')
+  if (!existsSync(file)) return null
+  return { matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: process.execPath, args: [file.replace(/\\/g, '/')], timeout: 10 }] }
+}
+
 /**
  * 615-2: ход работы в Telegram (`lib/agent-kit/progress.cjs`) — фоновые хуки (`async`): каждое действие — строка черновика в чате бота,
  * ответ `reply` закрывает черновик. Агента не задерживают.
@@ -313,7 +320,10 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   // процесса, — куда писать (свой бот, чат главного агента для элемента, которого он ведёт, или никуда), хук решает при событии: запись
   // «включил главный агент» появляется уже после рождения сессии.
   const progress = mode !== 'work' ? progressHooks(element) : null
-  const extra = { PreToolUse: [...(guard ? [guard] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
+  // 946-1 (✗ fractera.ai 2026-12-10: ten minutes deaf in one foreground wait): every session with a Telegram channel, the main agent and
+  // every element (behind a wall the relay carries it, name `guard-wait`)
+  const waitGuard = viaChannel ? waitGuardHook() : null
+  const extra = { PreToolUse: [...(guard ? [guard] : []), ...(waitGuard ? [waitGuard] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
   let hooks = memHooks
   // 686-2: пульс — каждой сессии, и рабочей тоже: как закончился ход, записанное кодом (`lib/agent-kit/pulse.cjs`).
   const pulse = typeof modes.pulseHooks === 'function' ? modes.pulseHooks(element, mode) : null
