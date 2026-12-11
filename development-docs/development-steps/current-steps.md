@@ -111,7 +111,9 @@ session, relay `guard-wait`); 946-2 56f1a724 the busy line (busy-line.cjs + brid
 on the real transcript 12-10 16:02 → sent 16:02:30, cleared 16:09:40); 946-3 a4f84221 a permission timeout is said to the main agent; 946-4
 0f9609cc a report without «done» (pulse → report-wake.cjs, 45 s grace) and the end of a deployment the main agent started wake it. Also waiting
 in the same build: 2dac6662 (stop line 3 s, consent to the agreed account). NOT done: the «Прервать и ответить» button (unmeasured). The build of 10:31 FAILED on stop-line's real-hook test (the 3 s repeat after a boot) → fixed 6dbc0add (+ the failed-build line no
-longer sends Roma to a log, his 433); prebuild RC=0 again; card f77f859e dropped, a new build card sent → live proofs: a foreground loop refused in my own
+longer sends Roma to a log, his 433); prebuild RC=0 again; BUILT 10:56 (58d8e199, card e1790205 done). 946-1 PROVEN LIVE in my own session: a foreground
+`for … sleep` refused by the hook with its reason; the same loop with run_in_background passed. NEXT: 946-2 live with Roma («готов» → I hold a
+≤60 s foreground command, he writes, the node's line must come after 20 s), then summaries, 1.3.37 → live proofs: a foreground loop refused in my own
 session; a message during a background wait answered; then the summaries and 1.3.37.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
