@@ -56,6 +56,11 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   `design/site` = code+pin+build, `design/projects` = data artifacts of a project file (HTML prototype + package), one tool with a run
   target; ≤5 skills per run, unlimited runs, «чемпион и претенденты»; chat = remote, tab = canvas; admin/design brief+tokens move into
   design/site; core tab becomes a frame onto the element's studio later). Asked in text: HTML + package now, PDF print layout next?
+- 14:10 Roma 536 «Итак мы готовы начать разработку?» → plan written: new-steps/950/950-main.md (D1 own branch design/, D2 prototypes/
+  and admin/design STAY — correction of 950-home-ru §6–7: 17 template files + every live element's own prototype folders; D3 project
+  designs = artifact kind `artifact-design`; D4 ≤5 per set + champion; D5 PDF later; D7 menu `rows` also fixes Back from «Ключи»).
+  Substeps 950-1 core sets+cap+my-design door → 950-2 branch+lock → 950-3 screens → 950-4 tg row+rows → 950-5 project artifacts →
+  950-6 skills → 950-7 release. Card asks the plan's yes. NEXT on yes: 950-1.
 - Roma 493 verbatim: «нативный элементы я ещё не тестировал создание, кастомные элемент для архитектора я тестировал и фабрика поднялась и
   кастомный элемент для внешнего пользователя я ещё пока не тестировал».
 
