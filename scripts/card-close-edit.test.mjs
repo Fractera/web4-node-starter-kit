@@ -77,5 +77,21 @@ await t('a card moved down keeps its record; a closed card is never sent again w
   assert.deepEqual(await progress.cardsDown(root, 'build', 'TOKEN-build', '11', now + 50), [], 'closed — not moved, not resent')
   assert.equal(calls.length, 0)
 })
+// 947-3 (✗ fractera.ai 2026-12-11 12:06, Roma 460, 466): the delete door closed the card by asks.done alone — its button stayed live
+await t('ANY road that closes a card takes its button away — done or drop with no explicit call; an explicit call after it does nothing', async () => {
+  await new Promise((r) => setTimeout(r, 50)) // the closes of the tests above finish first
+  for (const [how, word] of [['done', /^✓ Закрыто в пульте/], ['drop', /^✓ Запрос снят/]]) {
+    const root = node()
+    const a = asks.add(root, { text: 'Удалить «Аня · учёба и дела»', by: 'build' })
+    const s = await tg.announce(root, a); asks.setTg(root, a.id, { via: s.via, sent: s.sent })
+    calls.length = 0
+    const closedCard = asks[how](root, a.id)
+    await new Promise((r) => setTimeout(r, 50))
+    assert.deepEqual(calls.map((c) => c.method), ['editMessageText'], how + ' ' + JSON.stringify(calls).slice(0, 300))
+    assert.match(calls[0].body.text, word)
+    assert.equal(await tg.closed(root, closedCard, 'closed'), 'already', 'once per card')
+    assert.equal(calls.length, 1)
+  }
+})
 rmSync(tmp, { recursive: true, force: true })
 console.log(`===CARD_CLOSE_EDIT_TEST${process.exitCode ? '_FAILED' : '_OK'}=== ${passed} passed`)
