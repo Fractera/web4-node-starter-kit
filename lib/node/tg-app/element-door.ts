@@ -13,6 +13,11 @@ import choice from "@/lib/node/tg-app/model-choice.cjs"
 import { elementAppOf } from "@/lib/node/tg-app/state"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 import { elementKeys, keyEntry } from "@/lib/node/element-keys"
+import { ownCardAct } from "@/lib/node/tg-app/own-card-act"
+import { transcribeVoice } from "@/lib/node/person-ask-files"
+import asks from "@/lib/node/person-asks.cjs"
+import cardCancel from "@/lib/node/card-cancel.cjs"
+import nodeLine from "@/lib/agent-kit/node-line.cjs"
 
 type Lang = "en" | "ru"
 type Out = { ok: true; status?: never; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -28,7 +33,7 @@ export function elementHtml(id: string, lang: Lang, view: string | null = null):
   return elementAppOf(id, lang) ? elementPage.html(lang, id) : null
 }
 
-export async function elementAction(root: string, id: string, lang: Lang, body: { initData?: unknown; action?: unknown; model?: unknown; effort?: unknown; do?: unknown; code?: unknown; name?: unknown } | null): Promise<Out> {
+export async function elementAction(root: string, id: string, lang: Lang, body: { initData?: unknown; action?: unknown; model?: unknown; effort?: unknown; do?: unknown; code?: unknown; name?: unknown; act?: unknown; id?: unknown; reply?: unknown; file?: unknown; option?: unknown; audio?: unknown; type?: unknown } | null): Promise<Out> {
   const bot = asksTg.bot(root, id) as { token: string; chats: string[] } | null
   if (!bot) return { ok: false, reason: "no-bot", status: 409 }
   const signed = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: DAY_S }) as { ok: boolean; user?: string; reason?: string }
@@ -45,6 +50,26 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
   if (body?.action === "key") {
     const out = keyEntry(id, typeof body.name === "string" ? body.name.trim() : "", lang, (app as { name?: string }).name ?? id)
     return out.body.ok ? { ok: true, ...out.body } : { ok: false, reason: String(out.body.reason ?? "refused"), status: out.status }
+  }
+  // 955 (Roma 825, 836): «Ждёт вас» of a native's Mini App — the acts on ITS OWN cards and notices (own-card-act.ts, the engine a custom
+  // element's /tg uses), «Отменить» on its own card, and the voice of an answer (the node's one transcription)
+  if (body?.action === "card") {
+    const act = typeof body.act === "string" ? body.act : ""
+    const cardId = typeof body.id === "string" ? body.id : ""
+    if (act === "cancel") {
+      const mine = (asks.open(root) as { id: string; by?: string }[]).some((a) => a.id === cardId && a.by === id)
+      if (!mine) return { ok: false, reason: "gone", status: 410 }
+      const wake = (globalThis as { __web4AgentWake?: (s: string, o: Record<string, unknown>) => Promise<{ ok: boolean }> }).__web4AgentWake ?? null
+      const r = (await cardCancel.cancel(root, cardId, { head: (k: string, w: string) => nodeLine.head(k, w), wake })) as { ok: boolean; reason?: string }
+      console.log(`[node/tg-app] ${id} card ${cardId} cancelled from its Mini App → ${r.ok ? "ok" : r.reason}`)
+      return r.ok ? { ok: true } : { ok: false, reason: r.reason ?? "refused", status: r.reason === "gone" ? 410 : 409 }
+    }
+    const out = await ownCardAct(id, act, cardId, lang, { reply: body.reply, file: body.file, name: body.name, option: body.option })
+    return out.status === 200 ? { ok: true, ...out.body } : { ok: false, reason: String(out.body.reason ?? "refused"), status: out.status }
+  }
+  if (body?.action === "transcribe") {
+    const out = await transcribeVoice({ audio: body.audio, type: body.type }, lang) as { ok: boolean; reason?: string; status?: number; card?: unknown; [k: string]: unknown }
+    return out.ok ? { ...out, ok: true } : { ok: false, reason: String(out.reason ?? "refused"), status: out.status ?? 400 }
   }
   if (body?.action === "chat") {
     try {

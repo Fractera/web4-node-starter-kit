@@ -228,7 +228,7 @@ function signInOf(id: string, lang: Lang): string | null {
 /** 853 (Roma 2026-11-24 via the fractera.ai server's agent, approved 1296): a NATIVE element's Mini App is the core's three parts — its
  *  agent's token use (context window and the account's limits), its site and the way back to its chat. Null for a custom element (its
  *  Mini App is its own `/tg`) and for an id the registry does not know. */
-export type TgElementApp = { id: string; name: string; site: string | null; live: boolean; agent: TgAgent; context: TgOwnAgent["context"]; limits: TgOwnLimits | null; quiz: (QuizGlance & { href: string | null }) | null }
+export type TgElementApp = { id: string; name: string; site: string | null; live: boolean; agent: TgAgent; context: TgOwnAgent["context"]; limits: TgOwnLimits | null; quiz: (QuizGlance & { href: string | null }) | null; asks: TgOwnAsk[]; notices: TgNotice[] }
 export function elementAppOf(id: string, lang: Lang = "en"): TgElementApp | null {
   const e = (readJson<{ services?: Entry[] }>(paths.REGISTRY_FILE, {}).services ?? []).find((x) => x.id === id)
   // ✗ 2026-11-25 (Roma: the marketplace has no button): a native BORN on the node is kind `user` — the passport decides, as everywhere
@@ -239,7 +239,8 @@ export function elementAppOf(id: string, lang: Lang = "en"): TgElementApp | null
   const glance = quizGlance(id)
   const base = (asksTg as { httpsBase: (root: string) => string | null }).httpsBase(ROOT)
   const quiz = glance ? { ...glance, href: base ? `${base}/${lang}/${addressOf(id) ?? id}/build/product-design/quiz` : null } : null
-  return { id, name: elementName(id, lang), site: siteOf(id), live: own.live, agent: own.agent, context: own.context, limits: own.limits, quiz }
+  // 955 (Roma 825, 833): its own cards and notices — «Ждёт вас» of its Mini App, the same as a custom element's (ownAgentOf, 893-9)
+  return { id, name: elementName(id, lang), site: siteOf(id), live: own.live, agent: own.agent, context: own.context, limits: own.limits, quiz, asks: own.asks, notices: own.notices }
 }
 
 /** 841 (the owner, Telegram 963: «вкладку нативной элементы внутри кастомного элемента … показываем например два и пишем ещё»): the node's
