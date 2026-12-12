@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { Check, Github, Plus, Search } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { H4, H5, Small } from "@/components/ui/typography"
@@ -65,6 +66,11 @@ export function DesignSearch({ item, lang, words, inProject, onAdd, onLibrary }:
                         <span data-block="edq13" className={`truncate font-medium text-foreground ${SMALL}`}>
                           {s.name}<span className="font-normal text-muted-foreground"> · {s.source}</span>
                         </span>
+                        {s.preview ? (
+                          <Badge data-block="edq17" variant="outline" asChild>
+                            <a href={s.preview.url} target="_blank" rel="noopener noreferrer" aria-label={`${words.previewOpen}: ${s.name}`} data-design-preview>{words.preview}</a>
+                          </Badge>
+                        ) : null}
                         <span data-block="edq14" className={`line-clamp-1 text-muted-foreground ${SMALL}`} title={s.summary}>{s.summary}</span>
                         {meta(s) ? <span data-block="edq15" className={`text-muted-foreground ${SMALL}`}>{meta(s)}</span> : null}
                       </div>

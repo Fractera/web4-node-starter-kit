@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { githubOf, siteOf } from "@/lib/main-agent/design-skills.mjs"
+import { designPreviews, previewKey } from "@/lib/main-agent/design-previews.mjs"
 import { filePrototypeText, sitePrototypeText } from "@/lib/main-agent/design-wake.mjs"
 import { addRun, designView, fileMembers, pendingFilePrototypes, readDesign, requestFilePrototype, type DesignSkillRow, type DesignTarget, type FileTarget } from "@/lib/main-agent/element-design-store"
 import { elementHasSkill, elementPrototypes, fileDesignSupported } from "@/lib/main-agent/element-prototypes"
@@ -46,7 +47,9 @@ export async function designState(element: string) {
   const pending = design.runs.filter((r) => r.kind === "generate" && now - Date.parse(r.requestedAt) < RUN_TTL_MS && !protos.list.some((p) => p.id === r.prototype))
   const busy = pending.length > 0 || files.length > 0 || protos.list.some((p) => !p.archived && p.status === "draft")
   // 715-1: every skill with its GitHub repository; `building` — the test pages after which the core is building the element now
-  const skills = design.skills.map((s) => ({ ...s, github: githubOf(process.cwd(), s.origin, s.source, s.name), site: skillSite(s.origin, s.source, s.name) }))
+  // 958: and its living page on the showcase, when it has one (the core's copy of the showcase's list, kept an hour)
+  const previews = await designPreviews(process.cwd()).catch(() => ({} as Record<string, { url: string; made: string | null }>))
+  const skills = design.skills.map((s) => ({ ...s, github: githubOf(process.cwd(), s.origin, s.source, s.name), site: skillSite(s.origin, s.source, s.name), preview: previews[previewKey(s.source, s.name)] ?? null }))
   const building = design.runs.filter((r) => r.kind === "build" && now - Date.parse(r.requestedAt) < BUILD_TTL_MS).map((r) => r.prototype)
   return { ok: true as const, ...design, skills, prototypes: protos.list, supported: protos.supported, pending: pending.map((r) => r.prototype), busy, building, limits: limitsOf(element) }
 }

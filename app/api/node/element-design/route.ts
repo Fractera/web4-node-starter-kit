@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { requireRoles } from "@/lib/auth/require-roles"
 import { idOfAddress } from "@/lib/web4-items/element-address"
 import { searchDesignSkills } from "@/lib/main-agent/design-skills.mjs"
+import { designPreviews, withPreviews } from "@/lib/main-agent/design-previews.mjs"
 import { designState as state, generatePrototype, pinPrototype } from "@/lib/main-agent/element-design-actions"
 import { addRef, approveSkill, removeRef, removeSkill, setTest, starSkill } from "@/lib/main-agent/element-design-store"
 import { prototypeShot } from "@/lib/main-agent/element-prototypes"
@@ -41,7 +42,11 @@ export async function GET(req: NextRequest) {
     return png ? new NextResponse(new Uint8Array(png), { headers: { "Content-Type": "image/png", ...NO_STORE } }) : json({ ok: false }, 404)
   }
   try {
-    if (q.has("q")) return json({ ok: true, ...(await searchDesignSkills(process.cwd(), q.get("q") ?? "")) })
+    if (q.has("q")) {
+      // 958: the same «Превью» as the element's studio — the showcase's living pages joined to every source
+      const [found, map] = await Promise.all([searchDesignSkills(process.cwd(), q.get("q") ?? ""), designPreviews(process.cwd()).catch(() => ({}))])
+      return json({ ok: true, ...found, own: withPreviews(found.own, map), base: withPreviews(found.base, map), catalog: withPreviews(found.catalog, map) })
+    }
     return json(await state(element))
   } catch (e) {
     return json({ ok: false, error: String(e instanceof Error ? e.message : e).slice(0, 300) }, 502)

@@ -3,10 +3,13 @@ export type Origin = "own" | "base" | "catalog"
 export type FoundSkill = {
   mark: string; name: string; origin: Origin; source: string; summary: string; why: string
   licence: string | null; stars: number | null; installs: number | null; scripts: number; url: string | null; github: string | null
+  /** 958: the skill's living page on the showcase, or null */
+  preview?: { url: string; made: string | null } | null
 }
 export type ProjectSkill = {
   mark: string; name: string; origin: Origin; source: string | null; summary: string | null; licence: string | null
   stars: number | null; installs: number | null; scripts: number; test: boolean; addedAt: string; github: string | null
+  preview?: { url: string; made: string | null } | null
 }
 export type DesignRef = { id: number; mark: string; url: string; mediaId: string | null; caption: string | null; addedAt: string }
 export type DesignRun = { prototype: string; mark: string; kind: "generate" | "pin" | "build"; requestedAt: string }

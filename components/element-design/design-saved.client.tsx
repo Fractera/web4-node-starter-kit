@@ -1,6 +1,7 @@
 "use client"
 
 import { Eye, Github, X } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { H4, Small } from "@/components/ui/typography"
 import type { ElementDesignWords } from "@/app/[lang]/(architectLayer)/_i18n/element-design.i18n"
@@ -32,6 +33,11 @@ export function DesignSaved({ skills, cards, base, lang, words, onSee, onRemove 
               <li data-block="esv05" key={s.mark} data-saved-skill={s.mark} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
                 <div data-block="esv06" className="flex min-w-0 flex-col gap-0.5">
                   <span data-block="esv07" className={`truncate font-medium text-foreground ${SMALL}`}>{s.name}</span>
+                  {s.preview ? (
+                    <Badge data-block="esv10" variant="outline" asChild>
+                      <a href={s.preview.url} target="_blank" rel="noopener noreferrer" aria-label={`${words.previewOpen}: ${s.name}`} data-design-preview>{words.preview}</a>
+                    </Badge>
+                  ) : null}
                   <span data-block="esv08" className={`truncate text-muted-foreground ${SMALL}`}>{s.source ?? words.groups[s.origin]}</span>
                 </div>
                 <div data-block="esv09" className="flex shrink-0 items-center gap-1">
