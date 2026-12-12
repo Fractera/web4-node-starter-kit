@@ -53,6 +53,15 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    gate pictures kept in notes/huashu-design/v2/. Lessons: mac12 needs ENGINE.md's two tricks; in a flex column `container-type`
    + align-items:start collapses a box to 0 width; design_lint on copies in notes/ reports false broken images — lint the served page.
 8. **NEXT, its own clean session: REBUILD `bencium-innovative-ux-designer`** — the same as 7 (its scripts: check imports, then a card for Roma's yes; its gate goes to Roma). After 8: tell Roma, next substep 4.
+   **PROGRESS 2026-12-12 02:40:** no scripts in it. v1 kept (notes/bencium-innovative-ux-designer/v1-{desktop,phone}.png, v1-index.html.keep;
+   v1-phone-full still owed — serve the kept html from a temp public folder). Skill v3.1.5 read whole (copies in notes/…/skill-src/).
+   Round 1 per its law: notes/…/v2/EVIDENCE.md, round-1/A–J.html + capsules/ (withheld until his reaction) + fonts/ (OFL, independent:
+   Commit Mono, Gidole, Junicode, Monaspace, Departure Mono, Velvetyne ×6), send/ = self-contained copies (fonts inlined) sent to Roma in
+   Telegram 771–781, card 99a82c51 (staging 5572db9). LAW 14: Claude never renders/screenshots A–J. WAITING: his visual reaction + an explicit lock («фиксирую X»);
+   none fits → another ten. After the lock: ROUND-2-CONTEXT.md (replace v1's) from the capsule → the landing under 75/25 + living scene
+   (a job not yet used: not Publish, Pay, memory→reminder, shop sign) + loud, motion allowed in Round 2; NO SVG anywhere; compare-v1-v2.png;
+   index.json entry + fingerprint + rebuilt. Roma 768 «еще два осталось до 5» — ask after bencium whether brand-landingpage and antislop-ui
+   get the same rebuild (they were built under 75/25 already).
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
