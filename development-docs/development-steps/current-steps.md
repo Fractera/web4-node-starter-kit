@@ -148,6 +148,9 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    answer sent, Проверяю…, Back, deep link, key → form, notices). scripts/native-cards.test.mjs 14 (negative control red). Whole prebuild
    RC=0. Commits 92577be3 (menu) + 826a4b02 (cards). NEXT: card «Ухожу на сборку?» → serve:rebuild → live on i9eon: Roma makes its bot in the
    factory (one tap) → /start + Привет → «Приложение» at once; a card from i9eon (ask-person as that element) → «📲 Открыть» → answer.
+   **10:15 UTC:** Roma's yes (card 79a314e9). Build 1 cut (started inside my session — run it via `node scripts/spawn-free.mjs
+   scripts/serve.mjs rebuild`); build 2 FAILED on the words guard («block» in element-cards.cjs comments — my prebuild passed because the
+   file was untracked: `git add` before the prebuild). Fixed 5cdd51d8, whole prebuild RC=0, build 3 started detached.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
