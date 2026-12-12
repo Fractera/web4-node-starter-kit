@@ -119,6 +119,10 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    to its branch `showcase-import` with the gh key here (public/ 9.5 MB + .claude/skills/next-design-preview/{SKILL.md,brief.md}; NOT
    notes/ 36 MB, NOT HANDOFF), tell Roma it is there for the showcase's agent; check designs.fractera.ai/antislop-ui/ = 200 and
    index.json lists 11 from the outside after its deploy. Then substep 5 (the studio's «Превью»: core + template release).
+   **08:58 UTC:** repo Fractera/web4-node-starter-kit-designs (private, born from native v0.1.105; Roma 813). Branch `showcase-import`
+   pushed (c3b1cdd; GitHub shows index.json with 11, antislop-ui/ files); public/favicon.ico left out (app/favicon.ico exists); card
+   c6e97221 done. WAITS: Roma's word to the showcase's agent to merge + serve (/<slug>/ rewrite past app/[lang], CORS on index.json,
+   X-Robots-Tag) + deploy; then I check designs.fractera.ai/antislop-ui/ = 200 and /index.json = 11 from the outside.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
