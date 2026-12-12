@@ -48,12 +48,11 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    dir-1 item 3 FIXED; dir-2 BUILT 00:22 (polish item 3 OPEN — see polish-log); then dir-3 (D are.na — competitors tracked) at
    public/_hd-dir-3/, each from spec + its own card only. Engine env: `. scratchpad/huashu/hd.sh` (recreate per ENGINE.md if the
    scratchpad was cleared). Temp public/_hd-dir-* folders are deleted after Roma's choice (copies in notes/huashu-design/v2/design-demos/).
-   **After the reset:** all three drafts built, polished once, through design_lint check/compare/ledger check (staging b1314a8);
-   gate shown — Telegram 759–761 + card c9703d18 «which direction» (my pick 1, the signs). WAIT for his answer (Phase 6). Then:
-   notes/huashu-design/v2/direction-approved.md (his words), learn.py add --kind preference for any taste words, build the final at
-   public/huashu-design/index.html from the chosen draft with ≥2 polish rounds (polish.py shot --mobile), 393/1440/360 shots,
-   compare-v1-v2.png (tools/compare.mjs), index.json entry + fingerprint + rebuilt, ledger add, delete public/_hd-dir-*, one Telegram reply.
-8. **Then, its own clean session: REBUILD `bencium-innovative-ux-designer`** — the same as 7. After 8: tell Roma, next substep 4.
+   **DONE 2026-12-12 01:55:** Roma chose «Ночная улица вывесок» (card c9703d18); final at public/huashu-design/ (staging d95ac95):
+   3 polish rounds, 360/820/1440/393 clean, no 404; compare-v1-v2.png sent; index.json fingerprint + rebuilt; ledger add. Drafts and
+   gate pictures kept in notes/huashu-design/v2/. Lessons: mac12 needs ENGINE.md's two tricks; in a flex column `container-type`
+   + align-items:start collapses a box to 0 width; design_lint on copies in notes/ reports false broken images — lint the served page.
+8. **NEXT, its own clean session: REBUILD `bencium-innovative-ux-designer`** — the same as 7 (its scripts: check imports, then a card for Roma's yes; its gate goes to Roma). After 8: tell Roma, next substep 4.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
