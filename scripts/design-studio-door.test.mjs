@@ -14,8 +14,8 @@ let passed = 0
 const ok = (c, what) => { assert.ok(c, what); passed++ }
 
 // «Сайт» of a skill: skills.sh, else GitHub, else none
-ok(siteOf({ url: 'https://skills.sh/a/b/c', github: 'https://github.com/a/b' }) === 'https://skills.sh/a/b/c', 'skills.sh first')
-ok(siteOf({ url: null, github: 'https://github.com/a/b' }) === 'https://github.com/a/b', 'then GitHub')
+ok(siteOf({ url: 'https://skills.sh/a/b/c', github: 'https://github.com/a/b' }) === 'https://github.com/a/b', 'the author\'s GitHub, never skills.sh (958, Roma 913)')
+ok(siteOf({ url: 'https://skills.sh/a/b/c', github: null }) === null, 'skills.sh alone — no «Сайт» (negative)')
 ok(siteOf({ url: 'javascript:alert(1)', github: 'http://evil' }) === null, 'nothing else is a site (negative)')
 
 // one list: own, then base, then catalog, each once

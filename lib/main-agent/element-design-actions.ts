@@ -35,10 +35,9 @@ function limitsOf(element: string): { fiveHour: number | null; sevenDay: number 
   }
 }
 
-/** A skill's «Сайт» (950-1): its skills.sh page for a catalog skill, else its GitHub, else none. */
+/** A skill's «Сайт» (950-1): its author's repository on GitHub, else none — never skills.sh (958, Roma 913). */
 export function skillSite(origin: string, source: string | null, name: string): string | null {
-  const url = origin === "catalog" && source && /^[\w.-]+\/[\w.-]+$/.test(source) ? `https://skills.sh/${source}/${name}` : null
-  return siteOf({ url, github: githubOf(process.cwd(), origin, source, name) })
+  return siteOf({ github: githubOf(process.cwd(), origin, source, name) })
 }
 
 export async function designState(element: string) {
