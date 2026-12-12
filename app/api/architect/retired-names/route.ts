@@ -1,4 +1,4 @@
-// @api the old names of renamed elements: list who still redirects, release one now (node step 957)
+// @api list the old names of renamed elements and release one now
 import { NextRequest, NextResponse } from "next/server"
 import { requireRoles } from "@/lib/auth/require-roles"
 import { isTemporaryPublicAddress } from "@/lib/auth/temporary-address"
