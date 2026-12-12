@@ -3340,6 +3340,8 @@
         "components/dashboard/node-passport.client.tsx",
         "components/dashboard/subscriptions-board.client.tsx",
         "components/deploy/deploy-board.client.tsx",
+        "components/element-design/design-saved.client.tsx",
+        "components/element-design/design-search.client.tsx",
         "components/element-design/design-status.tsx",
         "components/element-docs/product-quiz.client.tsx",
         "components/element-docs/quiz-items.client.tsx",
