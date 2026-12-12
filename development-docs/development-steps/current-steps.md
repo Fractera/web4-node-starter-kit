@@ -101,6 +101,13 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    (REIMAGINE) fixed the look, the truth table the words.
 10. **NEXT, its own clean session: REBUILD `antislop-ui`** — the same as 7–9 (its Delivery Gate / dials go to Roma unless loud decides;
    his delegation «От моего имени ответь на все вопросы» was for brand-landingpage only). After 10: tell Roma, next substep 4.
+   **PROGRESS 10 (2026-12-12 03:15 his clock):** v1 kept (notes/antislop-ui/v1-{desktop,phone,phone-full}.png, v1-index.html.keep).
+   Skill + core read whole (notes/antislop-ui/*.upstream.md). No scripts in it (antislop-pixel is another skill, not ours). Its engine:
+   mode = during (we build; no ~/.config/antislop/settings.json); dials 3/3/3 by loud; the R-37 direction gate (wizard step 3: his
+   direction / «пиши сам» with the AI-taste warning / skip = draft 1/1/1) → card 7ae558b1 WAITS (v1's sin: I took 710's words, given
+   for brand-landingpage). After his answer: notes/antislop-ui/v2/DESIGN.md transcribed from his words (never invented), Design Read
+   line, R-31 reasons file, page under 75/25 + living scene (a job not yet used: not Publish, Pay, memory→reminder, shop sign, voice
+   note filed, book→course) + loud, full Delivery Gate report in notes/antislop-ui/v2/GATE.md, compare-v1-v2.png, index.json.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
