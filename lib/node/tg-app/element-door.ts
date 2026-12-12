@@ -68,8 +68,9 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
     return out.status === 200 ? { ok: true, ...out.body } : { ok: false, reason: String(out.body.reason ?? "refused"), status: out.status }
   }
   if (body?.action === "transcribe") {
-    const out = await transcribeVoice({ audio: body.audio, type: body.type }, lang) as { ok: boolean; reason?: string; status?: number; card?: unknown; [k: string]: unknown }
-    return out.ok ? { ...out, ok: true } : { ok: false, reason: String(out.reason ?? "refused"), status: out.status ?? 400 }
+    const out = (await transcribeVoice({ audio: body.audio, type: body.type }, lang)) as { ok: boolean; text?: string; reason?: string; status?: number; card?: unknown }
+    if (out.ok) return { ok: true, text: out.text ?? "" }
+    return { ok: false, reason: String(out.reason ?? "refused"), status: out.status ?? 400 }
   }
   if (body?.action === "chat") {
     try {
