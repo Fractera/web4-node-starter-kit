@@ -9,7 +9,7 @@ import { envValue } from "@/lib/web4-items/element-delete"
 import { serviceUrl } from "@/lib/microservices/registry"
 import { domainRecord } from "@/lib/web4-items/element-domain"
 import { startStaticCopy } from "@/lib/web4-items/static-copy-start.cjs"
-import { activeRetired, retireName, sweepRetired } from "@/lib/web4-items/retired-names.mjs"
+import { activeRetired, releaseRetired, retireName, sweepRetired } from "@/lib/web4-items/retired-names.mjs"
 
 // ПОДДОМЕН ПЕРЕЕЗЖАЕТ ВМЕСТЕ С АДРЕСОМ ЭЛЕМЕНТА (решение владельца 2026-10-01: «Да, переноси поддомен при переименовании и убери
 // старый dhndy»). 🪦 Отменяет «поддомен не трогается» шага 325-3: с 325-8 поддомен элемента = его адрес, и после переименования
@@ -104,4 +104,49 @@ function coreService(): string {
     const rt = JSON.parse(readFileSync(join(process.cwd(), "logs", "runtime.json"), "utf8")) as { port?: number }
     return typeof rt.port === "number" ? `http://localhost:${rt.port}` : ""
   } catch { return "" }
+}
+
+/**
+ * «Освободить сейчас» (957, found in its live proof 2026-12-12: `release` dropped only the record — the old name stayed in the tunnel
+ * pointing at the core, its DNS record stayed, and no later rename took it away, so a released name showed the core's pages for good).
+ * Now the record, the name's route and its record go together. 🔒 Only a redirect route (service = the core) is dropped, never a live
+ * element's route; only this tunnel's CNAME; on a dedicated server — the A record by the node's Cloudflare key, then nginx forgets it.
+ */
+export async function dropRetiredName(host: string): Promise<{ released: boolean; to?: string; steps: Step[] }> {
+  const root = process.cwd()
+  const h = String(host || "").trim().toLowerCase()
+  const was = releaseRetired(root, h) as { to?: string } | null
+  if (!was) return { released: false, steps: [{ step: "record", ok: false, detail: "not-in-record" }] }
+  const steps: Step[] = [{ step: "record", ok: true, detail: h }]
+  let domain: { zone?: string; tunnelId?: string; via?: string } | null = null
+  try { domain = JSON.parse(readFileSync(join(root, "logs", "domain.json"), "utf8")) } catch { /* узел без домена */ }
+  const key = envValue("CLOUDFLARE_API_TOKEN")
+  const zoneName = domain?.zone ?? ""
+  if (!zoneName || !h.endsWith(`.${zoneName}`) || !key) {
+    steps.push({ step: "route", ok: true, detail: !key ? "no-cloudflare-key" : "outside-the-node-zone" })
+    return { released: true, to: was.to, steps }
+  }
+  const zone = await zoneByName(key, zoneName)
+  if (!zone?.ok || !zone.result) return { released: true, to: was.to, steps: [...steps, { step: "route", ok: false, detail: "cloudflare-unreachable" }] }
+  if (roadOf(domain ?? {}, placeKind(root)) === "server") {
+    const del = await deleteDnsRecords(key, zone.result.id, h)
+    steps.push({ step: "dns-old", ok: del.ok, detail: del.ok ? `${h}:${del.result}` : (del as { reason?: string }).reason })
+    const r = spawnSync(process.execPath, [join(root, "scripts", "spawn-free.mjs"), join(root, "scripts", "dedicated-server", "name-up.mjs")], { cwd: root, stdio: "ignore", timeout: 10_000, windowsHide: true })
+    steps.push({ step: "nginx", ok: r.status === 0, detail: "name-up-started" })
+    return { released: true, to: was.to, steps }
+  }
+  const core = coreService()
+  const account = domain?.tunnelId ? await accountOfZone(key, zone.result.id) : null
+  if (!core || !domain?.tunnelId || !account?.ok) return { released: true, to: was.to, steps: [...steps, { step: "route", ok: false, detail: "no-tunnel" }] }
+  const rules = await getIngress(key, account.result, domain.tunnelId)
+  if (!rules.ok) return { released: true, to: was.to, steps: [...steps, { step: "route", ok: false, detail: rules.reason }] }
+  const mine = rules.result.some((r) => r.hostname === h && r.service === core)
+  if (mine) {
+    const put = await setIngress(key, account.result, domain.tunnelId, rules.result.filter((r) => !(r.hostname === h && r.service === core)))
+    steps.push({ step: "route", ok: put.ok, detail: put.ok ? `${h}:dropped` : put.reason })
+    if (!put.ok) return { released: true, to: was.to, steps }
+  } else steps.push({ step: "route", ok: true, detail: `${h}:none` })
+  const del = await deleteTunnelRecord(key, zone.result.id, h, domain.tunnelId)
+  steps.push({ step: "dns-old", ok: del.ok, detail: del.ok ? `${h}:${del.result}` : del.reason })
+  return { released: true, to: was.to, steps }
 }

@@ -6,7 +6,8 @@
 // redirecting at once and is free for another element. No model.
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
-import { activeRetired, releaseRetired, retireName } from '../lib/web4-items/retired-names.mjs'
+import { readFileSync } from 'node:fs'
+import { activeRetired, retireName } from '../lib/web4-items/retired-names.mjs'
 import { addressOf } from '../lib/web4-items/address-file.mjs'
 import { primaryZone } from '../lib/hosting/hostnames.mjs'
 import { placeKind } from '../lib/hosting/place.mjs'
@@ -33,9 +34,16 @@ if (cmd === 'list' || !cmd) {
     console.log(r.status === 0 ? 'nginx learns it now (name-up started); its certificate comes when the name points here' : 'name-up did not start — run: node scripts/dedicated-server/name-up.mjs')
   } else console.log('this computer: the tunnel routes it at the next rename of an element (the core\'s proxy answers it then)')
 } else if (cmd === 'release') {
-  const was = releaseRetired(ROOT, String(a ?? ''))
-  console.log(was ? `===RETIRED_RELEASED=== ${a} no longer redirects to ${was.to}; it is free` : `===RETIRED_FAIL=== ${a} is not in the record`)
-  if (!was) process.exit(1)
+  // 957 live proof: dropping only the record left the name's tunnel route and DNS record behind — the core's door takes all three
+  const host = String(a ?? '').trim().toLowerCase()
+  let port = 24680
+  try { port = JSON.parse(readFileSync(join(ROOT, 'logs', 'runtime.json'), 'utf8')).port || port } catch { /* the default port */ }
+  const key = /^SETTINGS_SECRET=["']?([^"'\r\n]*)/m.exec((() => { try { return readFileSync(join(ROOT, '.env.local'), 'utf8') } catch { return '' } })())?.[1] ?? ''
+  const r = await fetch(`http://127.0.0.1:${port}/api/architect/retired-names`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Node-Key': key }, body: JSON.stringify({ release: host }), signal: AbortSignal.timeout(60_000) })
+    .then((x) => x.json()).catch((e) => ({ ok: false, error: `the core did not answer: ${e.message}` }))
+  if (r.ok) console.log(`===RETIRED_RELEASED=== ${host} no longer redirects to ${r.to}; it is free · ${(r.steps ?? []).map((s) => `${s.step}:${s.ok ? 'ok' : 'FAIL'}${s.detail ? ` ${s.detail}` : ''}`).join(' · ')}`)
+  else console.log(`===RETIRED_FAIL=== ${host}: ${r.error ?? (r.steps ?? []).map((s) => s.detail).join(', ')}`)
+  if (!r.ok) process.exit(1)
 } else {
   console.log('npm run retired-names -- list | keep-old <element id> <old host> | release <host>')
   process.exit(1)
