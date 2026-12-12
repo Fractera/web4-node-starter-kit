@@ -151,6 +151,14 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    **10:15 UTC:** Roma's yes (card 79a314e9). Build 1 cut (started inside my session — run it via `node scripts/spawn-free.mjs
    scripts/serve.mjs rebuild`); build 2 FAILED on the words guard («block» in element-cards.cjs comments — my prebuild passed because the
    file was untracked: `git add` before the prebuild). Fixed 5cdd51d8, whole prebuild RC=0, build 3 started detached.
+   Build 3 FAILED on the type check (element-door transcribe return; my tsc ran through `timeout`, absent on this Mac — RC 127 read as
+   clean). Fixed cbea90fa, tsc RC=0, prebuild RC=0, build 4 OK — the core runs cbea90fa.
+   **955 DONE 2026-12-12 10:45 UTC (Roma 851: «Тест прошел превосходно я не обнаружил ни одной ошибки фиксируй успешное выполнение»).**
+   Live proof on i9eon «Тест бота» (@test_bota_d387_bot, factory-made): connect 10:42:22 refused (user not found, expected); his first
+   message → «Приложение» held at 10:42:58 (36 s later — inside the old 60-s window, the hole of 949-2 closed; logs/tg-menu-elements.json
+   okChats [his chat]); i9eon's own card fa7f8fc8 answered from Telegram 10:44:31 (claimed via telegram — the native window works).
+   Commits 92577be3, 826a4b02, 5cdd51d8, cbea90fa. NEXT: these reach fractera.ai only with a Fractera release (core) + the server's update
+   — offered to Roma, his word decides; i9eon is a disposable test element — its deletion is his press (loss sheet), offered.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
