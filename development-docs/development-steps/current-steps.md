@@ -21,7 +21,7 @@ proxy/retired.ts (308 + CORS, OPTIONS 204; proxy.ts matcher now lets files with 
 old hosts stay in the ingress → the core, DNS kept, expired dropped; server: old A records kept, retireName of `${from}.${zone}`),
 hostnames.mjs retired rows (optional) + nginx.mjs 308/CORS block, element-address.ts (another's live old name is taken),
 scripts/retired-names.mjs (list | keep-old <id> <old> | release <host>), scripts/retired-names.test.mjs 18 (negative control red).
-NEXT, in order: (1) card 30f532c1 «Ухожу на сборку?» is PUT (15:40) — his yes wakes me → build DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`
+NEXT, in order: (1) card 30f532c1 answered «Да» 16:02 UTC → build STARTED DETACHED 16:03 (check logs/core-build.log; if I wake mid-way, read it, never start a second one); how: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`
 (never inside my session: it cuts itself); read logs/core-build.log on failure. (2) live proof here: rename the test element i9eon «Тест
 бота» (POST /api/architect/items/i9eon/address or its page) → `curl -sI https://<old>.throughsongs.com/x?y=1` = 308 to the new with
 /x?y=1, the same content; then rename back. (3) the UI line on the element's address page «Старый адрес … ведёт сюда до …» + «Освободить
