@@ -45,7 +45,7 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    shots + a card «which direction» (Phase 6 — stop and wait).
    **00:17 — paused at the 5-hour limit (94 %, reset 01:10):** dir-1 (F) built at public/_hd-dir-1/ (staging aff9e69), polish round 1
    done but item 3 of polish-log.md still OPEN (chalk board + notices = «text and boxes» on phone screens 9–10). Next: fix item 3,
-   then dir-2 (A Hattori misregistration — a book becomes a course) at public/_hd-dir-2/, dir-3 (D are.na — competitors tracked) at
+   dir-1 item 3 FIXED; dir-2 BUILT 00:22 (polish item 3 OPEN — see polish-log); then dir-3 (D are.na — competitors tracked) at
    public/_hd-dir-3/, each from spec + its own card only. Engine env: `. scratchpad/huashu/hd.sh` (recreate per ENGINE.md if the
    scratchpad was cleared). Temp public/_hd-dir-* folders are deleted after Roma's choice (copies in notes/huashu-design/v2/design-demos/).
 8. **Then, its own clean session: REBUILD `bencium-innovative-ux-designer`** — the same as 7. After 8: tell Roma, next substep 4.
