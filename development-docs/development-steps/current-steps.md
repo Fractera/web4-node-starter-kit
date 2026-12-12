@@ -113,7 +113,12 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    Competitor A prices → chart + table → «Approve 2 changes»; dark data-flow band; Gate PASS with click-through; 360/393/820/1440 no
    overflow, no 404. Lessons: a full-width absolute band must live in its own wrapper or body text lands on the gradient; a 1-column
    tablet width needs the desktop overlap padding cut; the core's playwright has no headless shell here — `channel:'chrome'`.
-   **ALL FIVE REBUILT.** NEXT: substep 4 (the native «Витрина дизайнов» on fractera.ai) — only on Roma's word (told him, Telegram).
+   **ALL FIVE REBUILT.** Substep 4 STARTED on Roma's word (Telegram 803 «Делай до конца», 03:18 UTC): handoff text for fractera.ai's
+   main agent (staging HANDOFF-fractera.md, 9e9ceed; sent Telegram 804–805 for him to forward) — birth `create --native` «Витрина
+   дизайнов» designs.fractera.ai, its repo by its own button. Card c6e97221 WAITS for the repo name (owner/name). Then: push the staging
+   to its branch `showcase-import` with the gh key here (public/ 9.5 MB + .claude/skills/next-design-preview/{SKILL.md,brief.md}; NOT
+   notes/ 36 MB, NOT HANDOFF), tell Roma it is there for the showcase's agent; check designs.fractera.ai/antislop-ui/ = 200 and
+   index.json lists 11 from the outside after its deploy. Then substep 5 (the studio's «Превью»: core + template release).
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
