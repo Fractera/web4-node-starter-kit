@@ -68,7 +68,8 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    no SVG. Lesson: `.row{display:grid}` beats the [hidden] attribute — add `[hidden]{display:none!important}`; no decoding=async on the
    mini-app img for full shots. Card «характер B сохранился?» (the skill’s freeze step) — card a2b3cb33 (Telegram 785–786 with the comparison); yes → freeze +
    notes/…/STYLEGUIDE.html (self-contained, in B's language, with its copyable prompts), a correction → fix the landing.
-9. **NEXT after the freeze: REBUILD `brand-landingpage`, then 10. `antislop-ui`** — the same as 7–8 (Roma 768 «Прекрасная разница , еще
+   **FROZEN 02:30:** Roma «Ok» (card a2b3cb33); notes/bencium-innovative-ux-designer/STYLEGUIDE.html (staging b38cffc), sent to him.
+9. **NEXT, its own clean session: REBUILD `brand-landingpage`, then 10. `antislop-ui`** — the same as 7–8 (Roma 768 «Прекрасная разница , еще
    два осталось до 5» — the five previews all through the new rule; each in its own clean session; its gate/interview to Roma). After
    10: tell Roma, next substep 4.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
