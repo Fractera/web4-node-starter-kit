@@ -57,7 +57,7 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    v1-phone-full still owed — serve the kept html from a temp public folder). Skill v3.1.5 read whole (copies in notes/…/skill-src/).
    Round 1 per its law: notes/…/v2/EVIDENCE.md, round-1/A–J.html + capsules/ (withheld until his reaction) + fonts/ (OFL, independent:
    Commit Mono, Gidole, Junicode, Monaspace, Departure Mono, Velvetyne ×6), send/ = self-contained copies (fonts inlined) sent to Roma in
-   Telegram 771–781, card 99a82c51 (staging 5572db9). LAW 14: Claude never renders/screenshots A–J. WAITING: his visual reaction + an explicit lock («фиксирую X»);
+   Telegram 771–781, card 99a82c51 (staging 5572db9). LAW 14: Claude never renders/screenshots A–J. Roma picked B (card 99a82c51, 02:09); B capsule shown (Telegram 783); WAITING the explicit lock, card 4813bd42 «фиксирую B?»;
    none fits → another ten. After the lock: ROUND-2-CONTEXT.md (replace v1's) from the capsule → the landing under 75/25 + living scene
    (a job not yet used: not Publish, Pay, memory→reminder, shop sign) + loud, motion allowed in Round 2; NO SVG anywhere; compare-v1-v2.png;
    index.json entry + fingerprint + rebuilt. Roma 768 «еще два осталось до 5» — ask after bencium whether brand-landingpage and antislop-ui
