@@ -37,6 +37,17 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    Card e0b74f56 waits: «да» / «да + codex» / «нет». Then: references/modules/web.md + directions.md + workflow.md; the 3-direction gate —
    6 direction cards, 3 full drafts (design-demos/), each 1 polish round → a card to Roma to choose → final with ≥2 polish rounds.
    Roma 752 answered (Telegram 754): the rules are not on servers yet — substep 7 of 954-main (showcase repo + template use-design).
+   **00:20:** card e0b74f56 answered «Запускай родные скрипты» (no Codex). Engine runs — HOW in notes/huashu-design/v2/ENGINE.md (mac12:
+   system node + a Chrome wrapper). v2 project = notes/huashu-design/v2/: spec.md, directions.md (6 cards; picked F HK street signs →
+   a shop on your domain, A Hattori misregistration → a book becomes a course, D are.na definition list → competitors tracked), refs/.
+   NEXT: build design-demos/dir-1..3.html (each reads only spec + its own card; assets ../../../../public/assets via a temp copy in
+   public/_hd/), polish.py shot --mobile 1 round each, design_lint check/compare/ledger check, then ONE Telegram reply with the three
+   shots + a card «which direction» (Phase 6 — stop and wait).
+   **00:17 — paused at the 5-hour limit (94 %, reset 01:10):** dir-1 (F) built at public/_hd-dir-1/ (staging aff9e69), polish round 1
+   done but item 3 of polish-log.md still OPEN (chalk board + notices = «text and boxes» on phone screens 9–10). Next: fix item 3,
+   then dir-2 (A Hattori misregistration — a book becomes a course) at public/_hd-dir-2/, dir-3 (D are.na — competitors tracked) at
+   public/_hd-dir-3/, each from spec + its own card only. Engine env: `. scratchpad/huashu/hd.sh` (recreate per ENGINE.md if the
+   scratchpad was cleared). Temp public/_hd-dir-* folders are deleted after Roma's choice (copies in notes/huashu-design/v2/design-demos/).
 8. **Then, its own clean session: REBUILD `bencium-innovative-ux-designer`** — the same as 7. After 8: tell Roma, next substep 4.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
