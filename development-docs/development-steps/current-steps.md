@@ -159,6 +159,12 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    okChats [his chat]); i9eon's own card fa7f8fc8 answered from Telegram 10:44:31 (claimed via telegram — the native window works).
    Commits 92577be3, 826a4b02, 5cdd51d8, cbea90fa. NEXT: these reach fractera.ai only with a Fractera release (core) + the server's update
    — offered to Roma, his word decides; i9eon is a disposable test element — its deletion is his press (loss sheet), offered.
+   **13:00–15:00 UTC:** my limit reset; Roma «Поехали» → card 59fa23a0 (templates 953) re-offered, then release 1.3.39 = 953 + 955.
+   **Intake 15:00 UTC (Roma forwarded fractera.ai's two letters, Telegram 870–871):** pre-steps/2026-12-12-handover-letter-form.md (956: a
+   hand-over form core→element and i2i — «ready when» with numbers, traps, what is the receiver's to decide, an answer before the work, one
+   check, a journal) and pre-steps/2026-12-12-showcase-address-and-rename-redirect.md (the showcase is design.fractera.ai now — 954-main
+   contract updated, /index.json 200, the old name 000; 957: a renamed element's old name dies silently — keep it as a 308 redirect for a
+   time, path+query+CORS, its end date seen in settings).
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`

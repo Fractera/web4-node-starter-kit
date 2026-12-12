@@ -6,8 +6,8 @@ Asked: Roma 674, 676 (the brief `954-fractera-brief.md`), 678 (the recipe travel
 Serves: none
 
 ## The contract
-- Address: `designs.fractera.ai/<slug>/` — slug = the catalog skill (`pbakaus/impeccable@impeccable` → `impeccable`; a clash → `<owner>-<skill>`).
-- `designs.fractera.ai/index.json` — the one link «skill → page»: `{ previews: [{ id: "<catalog id>", slug, page, shots: { desktop,
+- Address: `design.fractera.ai/<slug>/` (renamed from designs. on 2026-12-12 14:42 UTC, Roma «design.fractera.ai, 100 % безусловно») — slug = the catalog skill (`pbakaus/impeccable@impeccable` → `impeccable`; a clash → `<owner>-<skill>`).
+- `design.fractera.ai/index.json` — the one link «skill → page»: `{ previews: [{ id: "<catalog id>", slug, page, shots: { desktop,
   phone }, made, source, licence }] }`. A preview exists only if it is in this list.
 - Every preview: Yulia's text, the nine sections in her order, the truth table applied, self-contained static HTML, noindex.
 
