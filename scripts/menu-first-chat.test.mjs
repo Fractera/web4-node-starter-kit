@@ -38,10 +38,11 @@ try {
   const rec0 = JSON.parse(readFileSync(join(root, 'logs', 'tg-menu-elements.json'), 'utf8'))[el]
   ok(Array.isArray(rec0.okChats) && rec0.okChats.length === 0, 'the record says no chat holds the button')
 
-  // the person writes «Привет» — the node's reader asks for THAT chat: set now
+  // the person writes «Привет» seconds after the refused connect — the node's reader asks for THAT chat: set now, inside the retry window
+  // (955 ✗ 2026-12-12 09:07, fractera.ai: the 60-s window answered «retry-later» to /start and «Привет», and the session took the bot after)
   known.add(111)
   calls.length = 0
-  const r1 = await menu.ensureElement(root, el, '111', opts)
+  const r1 = await menu.ensureElement(root, el, '111', { dirOf, fetchImpl, retryMs: 60_000 })
   ok(r1.state === 'mini-app' && calls.some(([c, t]) => c === 111 && t === 'web_app'), 'the first message of an admitted person sets the button in their chat')
   const rec1 = JSON.parse(readFileSync(join(root, 'logs', 'tg-menu-elements.json'), 'utf8'))[el]
   ok(rec1.okChats.includes('111') && !rec1.okChats.includes('222'), 'the record holds the chat that took it')
@@ -61,6 +62,19 @@ try {
   calls.length = 0
   ok((await menu.ensureElement(root, el, null, opts)).state === 'held' && calls.length === 0, 'then «done» costs nothing')
 
+  // 955: a record of another target is not «held» — the default menu set while the element had no Mini App, or another host
+  const el2 = 'el955'
+  at(`data/services/${el2}/channel/telegram/.env`, 'TELEGRAM_BOT_TOKEN=123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_-12\n')
+  at(`data/services/${el2}/channel/telegram/access.json`, JSON.stringify({ allowFrom: ['111'] }))
+  const d0 = await menu.refreshElement(root, el2, { dirOf, fetchImpl })
+  ok(d0.ok === true && d0.state === 'default', 'no Mini App yet — the default menu, recorded as held for 111')
+  at(`items/${el2}/app/[lang]/(protectedLayer)/tg/_data/menu.json`, '{}')
+  calls.length = 0
+  const d1 = await menu.ensureElement(root, el2, '111', opts)
+  ok(d1.state === 'mini-app' && calls.some(([c, t]) => c === 111 && t === 'web_app'), 'the Mini App appeared — the old default record does not hold it back')
+  calls.length = 0
+  ok((await menu.ensureElement(root, el2, '111', opts)).state === 'held' && calls.length === 0, 'then held again for the new target')
+
   // negative: the main bot and an element without a bot are never touched
   ok((await menu.ensureElement(root, 'build', '111', opts)).state === 'not-an-element', 'never the main bot')
   ok((await menu.ensureElement(root, 'nobot949', null, opts)).state === 'no-bot', 'no bot — nothing')
@@ -72,6 +86,9 @@ try {
   ok(allowed > 0 && wire > allowed && wire < kit.indexOf("if (activated && service === 'build') {"), 'the reader asks after the admitted-person check, before the admissions')
   const mount = readFileSync(join(ROOT, 'lib', 'agent-kit', 'mount.cjs'), 'utf8')
   ok(/modes\.baseOf\(service\) !== 'build'\) void Promise\.resolve\(globalThis\.__web4TgMenu\?\.ensureElement\?\.\(process\.cwd\(\), modes\.baseOf\(service\)\)\)/.test(mount), 'an element\'s «done» asks for every admitted chat')
+  // 955: a session started with the channel takes the bot from the node's reader — the button is asked for at that moment
+  const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  ok(/if \(viaChannel && element !== 'build'\) void Promise\.resolve\(globalThis\.__web4TgMenu\?\.ensureElement\?\.\(process\.cwd\(\), element\)\)/.test(bridge), 'a channel session start asks for the button')
   const door = readFileSync(join(ROOT, 'lib', 'node', 'tg-app', 'factory-door.ts'), 'utf8')
   ok(/console\.log\(`\[node\/bot-factory\] \$\{element\}: the «App» button/.test(door) && !/refreshElement\?\.\(root, element\)\?\.catch\?\.\(\(\) => null\)/.test(door), 'the factory logs the answer instead of swallowing it')
 } finally { rmSync(root, { recursive: true, force: true }) }

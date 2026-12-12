@@ -123,6 +123,17 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    pushed (c3b1cdd; GitHub shows index.json with 11, antislop-ui/ files); public/favicon.ico left out (app/favicon.ico exists); card
    c6e97221 done. WAITS: Roma's word to the showcase's agent to merge + serve (/<slug>/ rewrite past app/[lang], CORS on index.json,
    X-Robots-Tag) + deploy; then I check designs.fractera.ai/antislop-ui/ = 200 and /index.json = 11 from the outside.
+   **09:20 UTC:** the showcase agent merged (33f9a29) and served (40ab8c6): /index.json 200 with CORS * + X-Robots-Tag, files 200;
+   /<slug>/ → 500 (/<slug>/index.html 200) — card e14931e2 «again» with that defect for its agent.
+   **955 (opened 09:16, Roma 816, research while the server works):** a factory bot of a native element on fractera.ai — no «Приложение»,
+   no dialog. Found in code: tg-menu ensureElement's 60-s retry window swallowed the person's first messages after the refused connect,
+   and once a session runs with the channel the node's reader never sees a message again (telegram.cjs running() → return); «held»
+   trusted a record of another target. Fixed (uncommitted): lib/node/tg-menu.cjs (window only for chat-less calls, held = same target and
+   host), bridge.cjs (a channel session start asks ensureElement) + agent-kit:update ×13, scripts/menu-first-chat.test.mjs 17 checks (the
+   old code fails it: negative control). The dialog: hypothesis — the showcase agent was merging in a session without the channel; the
+   factory's admission restart (846 channelAfterAdmission, after the turn) took the queue («Привет»), the buttons went off, «Да» and «Ты
+   меня слышишь?» went to a busy session. NEXT: ask Roma «Ухожу на сборку?» → core build → a test native element here + his one tap in
+   the factory → live proof of both → whole prebuild → commit → release to fractera.ai.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`

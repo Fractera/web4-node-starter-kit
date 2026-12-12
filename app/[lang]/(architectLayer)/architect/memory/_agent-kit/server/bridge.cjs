@@ -513,6 +513,9 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   // every session launched with the channel is watched — a held first task by `watchChannel`, any other start by `watchHearing` itself.
   if (holdFirst) watchChannel(born, element, firstPrompt, { t0, callerTells })
   else if (viaChannel) watchHearing(born, element, { t0, heard: false })
+  // 955 (✗ 2026-12-12, fractera.ai, a factory bot without «Приложение»): from now on this session reads the bot, not the node — the node's
+  // reader will not see the person's next message, so the button is set here where it does not hold yet (one call per chat, tg-menu).
+  if (viaChannel && element !== 'build') void Promise.resolve(globalThis.__web4TgMenu?.ensureElement?.(process.cwd(), element)).catch(() => null)
   // The log names who started it: the node's wakes say so themselves; the terminal page, a session command and a heal did not (10:21).
   if (!holdFirst) console.log(`[agents/start] ${service}: сессия запущена${viaChannel ? ' с каналом Telegram' : ''}${continueLast ? ', тот же разговор' : ''}`)
   return { ok: true, session: born }
