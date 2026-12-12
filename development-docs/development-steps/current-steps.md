@@ -72,6 +72,35 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
 9. **NEXT, its own clean session: REBUILD `brand-landingpage`, then 10. `antislop-ui`** — the same as 7–8 (Roma 768 «Прекрасная разница , еще
    два осталось до 5» — the five previews all through the new rule; each in its own clean session; its gate/interview to Roma). After
    10: tell Roma, next substep 4.
+   **PROGRESS 9 (2026-12-12 02:45 his clock):** v1 kept (notes/brand-landingpage/v1-{desktop,phone,phone-full}.png, v1-index.html.keep).
+   Skill read whole (notes/brand-landingpage/skill-src/, 4 files). Its engine = Google Stitch (@google/stitch-sdk 0.3.5, STITCH_API_KEY;
+   docs stitch.google.com, render only signed in). v1's sin: every brand pick after the adjectives was MINE (dark, emerald, Sora/DM Sans,
+   sharp, Supabase). The core cannot take a Stitch key (person-secrets.cjs:123 «the core asks no keys») → the way is Stitch's web app in
+   Roma's Chrome (extension connected). Interview checklist l656ed921 (7 steps: Stitch · admired site · light/dark · colour · font ·
+   shape · confirm), one card at a time; card 77fa9dad (step 1, Stitch yes/no) WAITS. Roma's B1 adjectives stand (Telegram 710:
+   технологично, ИИ/чат, эффективность, явно). Loud → colorVariant VIBRANT. Then: Stitch (or the skill's tables) → page under 75/25 +
+   living scene (a job not yet used: not Publish, Pay, memory→reminder, shop sign, voice note filed) → compare-v1-v2.png, index.json.
+   **02:40:** Roma delegated the whole interview (77fa9dad «От моего имени ответь на все вопросы»); answers in
+   notes/brand-landingpage/v2/.stitch/{metadata.json,DESIGN.md}: LIGHT, #1E40AF VIBRANT, GEIST/PLUS_JAKARTA_SANS, ROUND_FULL, admired Vercel.
+   Stitch opened in his Chrome (tab 2116221331, signed in) → «Additional Terms of Service» gate = his consent → card 6b621af7 WAITS
+   («Continue» himself, or «без Stitch» → the skill's tables). After it: Phase 2 in the web app (design system), Phase 3 prompt by the
+   skill's template (6-8 sentences, ≤6 sections), export HTML → .stitch/designs/desktop-v1.html, then our page from it + living scene.
+   **02:55:** Roma pressed Continue himself (6b621af7 done). Stitch project 6744354919438242959 «Fractera Landing Page» (the Google
+   account in his Chrome is named Iuliia). Stitch made its design system + desktop-v1 (copied via Export → Code to Clipboard → pbpaste:
+   .stitch/designs/desktop-v1.html, Tailwind CDN + Google Fonts; full shot desktop-v1-full.png). Verdict on Roma's behalf (he delegated
+   all questions): split hero = banned twin, false facts (any model, $0 local, desktop app, $20–40) → the skill's «looks like a template»
+   → REIMAGINE 3 variants asked in Stitch's chat (02:57). NEXT: export the variants (select a screen → Export → Code to Clipboard →
+   pbpaste → desktop-v2-option-a/b/c.html), pick per his standing rules, then our self-contained page (no CDN: fonts self-hosted woff2,
+   Tailwind → plain CSS), Yulia's facts by the truth table, living scene, loud. Temp public/_stitch/ — delete at the end.
+   **DONE 2026-12-12 03:05:** Stitch REIMAGINE gave 3 concepts (Approval Gate / Live Thread / Command Flow, desktop-v2-option-a..c.html +
+   full shots); picked C «The Command Flow» on Roma's behalf (loudest, not a twin, room for the scene). Final public/brand-landingpage/
+   (staging 568940b): blue rounded poster + giant Geist headline, scene = book PDF → course outline → «Yes, build it»; 360/393/820/1440 no
+   overflow, no 404, console clean, reduced motion → result; fonts geist + plus-jakarta-sans added (fontsource, OFL); compare-v1-v2.png;
+   temp _stitch* deleted. Lessons: Stitch's web app works without a key — Export → «Code to Clipboard» → pbpaste; its app is a
+   cross-origin iframe (no JS read); its first screen came as the banned split hero and with false facts — the skill's own loop
+   (REIMAGINE) fixed the look, the truth table the words.
+10. **NEXT, its own clean session: REBUILD `antislop-ui`** — the same as 7–9 (its Delivery Gate / dials go to Roma unless loud decides;
+   his delegation «От моего имени ответь на все вопросы» was for brand-landingpage only). After 10: tell Roma, next substep 4.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
