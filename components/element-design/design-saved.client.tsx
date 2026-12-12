@@ -1,8 +1,10 @@
 "use client"
 
+import type { ReactElement } from "react"
 import { Eye, Github, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { H4, Small } from "@/components/ui/typography"
 import type { ElementDesignWords } from "@/app/[lang]/(architectLayer)/_i18n/element-design.i18n"
 import { DesignStatus } from "./design-status"
@@ -48,9 +50,11 @@ export function DesignSaved({ skills, cards, base, lang, words, onSee, onRemove 
                       <Eye aria-hidden />
                     </a>
                   ) : (
-                    <Button size="icon-sm" variant="ghost" aria-label={`${words.toCompare}: ${s.name}`} title={words.toCompare} onClick={() => onSee(best?.key ?? s.mark)} data-design-see>
-                      <Eye aria-hidden />
-                    </Button>
+                    <Tip text={words.toCompare}>
+                      <Button size="icon-sm" variant="ghost" aria-label={`${words.toCompare}: ${s.name}`} onClick={() => onSee(best?.key ?? s.mark)} data-design-see>
+                        <Eye aria-hidden />
+                      </Button>
+                    </Tip>
                   )}
                   {s.github ? (
                     <a href={s.github} target="_blank" rel="noopener noreferrer" aria-label={`${words.github}: ${s.name}`} title={words.github}
@@ -58,9 +62,11 @@ export function DesignSaved({ skills, cards, base, lang, words, onSee, onRemove 
                       <Github aria-hidden />
                     </a>
                   ) : null}
-                  <Button size="icon-sm" variant="ghost" onClick={() => onRemove(s.mark)} aria-label={`${words.remove}: ${s.name}`} title={words.remove} data-design-remove>
-                    <X aria-hidden />
-                  </Button>
+                  <Tip text={words.remove}>
+                    <Button size="icon-sm" variant="ghost" onClick={() => onRemove(s.mark)} aria-label={`${words.remove}: ${s.name}`} data-design-remove>
+                      <X aria-hidden />
+                    </Button>
+                  </Tip>
                 </div>
               </li>
             )
@@ -68,5 +74,17 @@ export function DesignSaved({ skills, cards, base, lang, words, onSee, onRemove 
         </ul>
       )}
     </section>
+  )
+}
+
+/** 958: a hint on an icon button — shadcn's Tooltip, never `title=` (check:shadcn-parts). */
+function Tip({ text, children }: { text: string; children: ReactElement }) {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent>{text}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 }
