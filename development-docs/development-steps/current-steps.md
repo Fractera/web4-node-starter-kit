@@ -141,6 +141,13 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    вас». Plan: element-page gets «Ждёт вас» + the Pult's card window (page-window.cjs SOURCE) for its own cards via element-door actions on
    ownCardAct (893-9 engine); the card message gets web_app `…/api/node/tg-app?el=<id>&open=ask:<id>`. Mock logs/955-mock/{1,2}.png sent
    (Telegram 827–829); card 9fac9e1d waits for his yes. Test native element i9eon «Тест бота» born (delete after the check).
+   **09:55 UTC:** Roma 833 (block after the fuel card, mock 1b) → 836 «Давай запускай эту работу». Built: element-cards.cjs (the Pult's
+   page-window SOURCE shimmed: call → element door «card»/«transcribe», render → window over the page or home), element-page «Ждёт вас»
+   after the fuel, element-door card acts (own-card-act + own cancel + voice), state asks/notices, person-asks-telegram «📲 Открыть» for
+   natives (`?el=<id>&open=ask:<id>`), page-window a.self drops the name. UI driven in Chrome on the new html (logs/955-ui: tile, window,
+   answer sent, Проверяю…, Back, deep link, key → form, notices). scripts/native-cards.test.mjs 14 (negative control red). Whole prebuild
+   RC=0. Commits 92577be3 (menu) + 826a4b02 (cards). NEXT: card «Ухожу на сборку?» → serve:rebuild → live on i9eon: Roma makes its bot in the
+   factory (one tap) → /start + Привет → «Приложение» at once; a card from i9eon (ask-person as that element) → «📲 Открыть» → answer.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
