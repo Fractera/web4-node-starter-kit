@@ -24,3 +24,10 @@ Serves: none
 5. The studio: the core reads index.json (`lib/main-agent/design-skills.mjs`, a `preview` field; silent when Fractera is down); the custom
    template's button «Превью» opens it in the Telegram WebView; template release + core release.
 6. From then on: Roma tells the showcase's bot «сделай следующий навык» — one preview a request.
+7. **The rules travel everywhere** (Roma 752, 2026-12-12: «хочу быть на 100% уверен что та последняя настройка … будет применяться всегда и
+   потом уедет на сервер»). Today they live only in the staging's `brief.md` §3 + `skills/next-design-preview/SKILL.md` step 2 (local git,
+   no remote; `data/` never rides a core update). Two roads: (a) substep 4 carries the staging into the showcase's repository on
+   fractera.ai — every next preview there is built by the same files; (b) the custom template's `use-design` studio (an element's own
+   design trial on any node) has NONE of them (checked 2026-12-12: no engine-runs, no 75/25, no loud, no living scene) — they go into
+   it in the person's words (the person's text = WHAT, the skill = HOW; its engine for real, scripts after the person's yes; loud by
+   default; a living scene beside the headline), a template release + rollout, after the huashu/bencium rebuilds confirm the rule.
