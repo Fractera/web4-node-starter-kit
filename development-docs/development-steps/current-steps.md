@@ -62,6 +62,15 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    (a job not yet used: not Publish, Pay, memory→reminder, shop sign) + loud, motion allowed in Round 2; NO SVG anywhere; compare-v1-v2.png;
    index.json entry + fingerprint + rebuilt. Roma 768 «еще два осталось до 5» — ask after bencium whether brand-landingpage and antislop-ui
    get the same rebuild (they were built under 75/25 already).
+   **DONE 2026-12-12 02:55:** B locked (cards 99a82c51 «B», 4813bd42 «Yes»); landing at public/bencium-innovative-ux-designer/ (staging
+   46418e1): the page as a memory index in Commit Mono, entries in alphabetical order of keys, living scene = a voice note filed into
+   two topics + «File it»; ROUND-2-CONTEXT.md (constitution), compare-v1-v2.png, 360/393/820/1440 no overflow, no 404, console clean,
+   no SVG. Lesson: `.row{display:grid}` beats the [hidden] attribute — add `[hidden]{display:none!important}`; no decoding=async on the
+   mini-app img for full shots. Card «характер B сохранился?» (the skill’s freeze step) — card a2b3cb33 (Telegram 785–786 with the comparison); yes → freeze +
+   notes/…/STYLEGUIDE.html (self-contained, in B's language, with its copyable prompts), a correction → fix the landing.
+9. **NEXT after the freeze: REBUILD `brand-landingpage`, then 10. `antislop-ui`** — the same as 7–8 (Roma 768 «Прекрасная разница , еще
+   два осталось до 5» — the five previews all through the new rule; each in its own clean session; its gate/interview to Roma). After
+   10: tell Roma, next substep 4.
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
