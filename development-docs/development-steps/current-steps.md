@@ -134,6 +134,13 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    factory's admission restart (846 channelAfterAdmission, after the turn) took the queue («Привет»), the buttons went off, «Да» and «Ты
    меня слышишь?» went to a busy session. NEXT: ask Roma «Ухожу на сборку?» → core build → a test native element here + his one tap in
    the factory → live proof of both → whole prebuild → commit → release to fractera.ai.
+   **09:35 UTC:** SUBSTEP 4 DONE — designs.fractera.ai: all 11 /<slug>/ = 200 from the outside, /index.json 200 with CORS *,
+   X-Robots-Tag noindex (card e14931e2 done). NEXT of 954: substep 5 (the studio's «Превью»).
+   955 widened (Roma 821–825): the button appeared on fractera.ai once its agent woke (done hook); the real gap — a NATIVE element's card has
+   no «📲 Открыть» (person-asks-telegram.cjs gives ownUrl only to non-natives) and its core-drawn Mini App (element-page.cjs) has no «Ждёт
+   вас». Plan: element-page gets «Ждёт вас» + the Pult's card window (page-window.cjs SOURCE) for its own cards via element-door actions on
+   ownCardAct (893-9 engine); the card message gets web_app `…/api/node/tg-app?el=<id>&open=ask:<id>`. Mock logs/955-mock/{1,2}.png sent
+   (Telegram 827–829); card 9fac9e1d waits for his yes. Test native element i9eon «Тест бота» born (delete after the check).
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
