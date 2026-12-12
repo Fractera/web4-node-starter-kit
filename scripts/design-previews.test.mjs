@@ -75,7 +75,7 @@ try {
   mode = 'down'
   ok(Object.keys(await designPreviews(root, { fetchFn, now })).length === 0, 'a broken disk copy — as no copy (negative)')
   // the library joins on every ask, even from its 10-minute keep
-  const lib = await designLibrary(root, 'x', { search: async () => ({ own: [], base, catalog }), now, previews: async () => map })
+  const lib = await designLibrary(root, 'x', { search: async () => ({ own: [], base, catalog }), now, previews: async () => map, fresh: async () => [] })
   ok(lib[0].preview && lib.length === 3, 'the library carries «preview» and puts it first')
 } finally { rmSync(root, { recursive: true, force: true }) }
 

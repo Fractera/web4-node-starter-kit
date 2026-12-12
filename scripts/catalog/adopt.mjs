@@ -15,6 +15,7 @@ import { markAll } from './mark.mjs'
 import { findInCatalog } from '../../lib/agent-kit/skills/catalog.mjs'
 import { archivePathOf, idOf, repoDirOf, suggestedDir } from '../../lib/agent-kit/skills/suggested.mjs'
 import { ownDir, readOwn, writeOwn } from '../../lib/agent-kit/skills/own.mjs'
+import { freshCardsCopy } from '../../lib/agent-kit/skills/catalog-fresh.mjs'
 
 const readJsonl = (file) => (existsSync(file) ? readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l)) : [])
 const readJson = (file, fallback) => { try { return JSON.parse(readFileSync(file, 'utf8')) } catch { return fallback } }
@@ -334,7 +335,9 @@ const rawPath = (p) => String(p).split('/').map(encodeURIComponent).join('/')
 /** The catalog's card of an id, or null. */
 function catalogCard(root, id) {
   const file = join(root, 'lib', 'agent-kit', 'skills', 'catalog', 'cards.jsonl')
-  return readJsonl(file).find((c) => String(c.id).toLowerCase() === String(id).toLowerCase()) ?? null
+  const same = (c) => String(c.id).toLowerCase() === String(id).toLowerCase()
+  // 958-5: a card Fractera marked after this node's catalog (its fresh file, read live into data/node) is handed the same way, by its fingerprint
+  return readJsonl(file).find(same) ?? freshCardsCopy(root).find(same) ?? null
 }
 
 /** Every file of the store's copy into `stage`, each blob checked; then the folder's fingerprint against the card. → { from } | { error } */
@@ -413,7 +416,7 @@ async function handCatalogSkill(card, { root, to, said, scriptsYes, store, fetch
   if (!COPYABLE.includes(card.licence)) return { error: `${card.id}: its licence (${card.licence ?? 'none named'}) allows no copy — the catalog gives the card and its link only: ${card.url ?? `https://github.com/${card.source}`}` }
   if (card.scripts?.length && !scriptsYes) return { error: `${card.id} holds scripts (${card.scripts.join(', ')}) — installed only after the person's separate yes: add --scripts-yes` }
   let rel
-  try { rel = store ?? JSON.parse(readFileSync(join(root, 'lib', 'agent-kit', 'skills', 'catalog', 'release.json'), 'utf8')).store } catch { rel = null }
+  try { rel = store ?? card.store ?? JSON.parse(readFileSync(join(root, 'lib', 'agent-kit', 'skills', 'catalog', 'release.json'), 'utf8')).store } catch { rel = null }
   const stage = join(dirname(archivePathOf(root, idOf(card.source.toLowerCase(), card.skill))), card.skill)
   const fresh = () => { rmSync(stage, { recursive: true, force: true }); mkdirSync(stage, { recursive: true }) }
   let got

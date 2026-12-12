@@ -36,10 +36,10 @@ ok(p3.items.length === 5 && p3.next === null, 'the last page ends the list')
 let calls = 0
 let t = 0
 const search = async () => { calls++; return found }
-await designLibrary('/node', 'Серьёзный  сайт', { search, now: () => t, previews: async () => ({}) })
-await designLibrary('/node', 'серьёзный сайт', { search, now: () => t + 60_000, previews: async () => ({}) })
+await designLibrary('/node', 'Серьёзный  сайт', { search, now: () => t, previews: async () => ({}), fresh: async () => [] })
+await designLibrary('/node', 'серьёзный сайт', { search, now: () => t + 60_000, previews: async () => ({}), fresh: async () => [] })
 ok(calls === 1, 'the same words within ten minutes — one search')
-await designLibrary('/node', 'серьёзный сайт', { search, now: () => t + 11 * 60_000, previews: async () => ({}) })
+await designLibrary('/node', 'серьёзный сайт', { search, now: () => t + 11 * 60_000, previews: async () => ({}), fresh: async () => [] })
 ok(calls === 2, 'after ten minutes — searched again (negative control)')
 
 // the element's door: its own key only, its own space only
