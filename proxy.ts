@@ -1,5 +1,6 @@
-import type { NextRequest, NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { nodePlace, placeKind } from "@/lib/hosting/place.mjs";
+import { retired } from "./proxy/retired";
 import { computerProxy } from "./proxy/computer";
 import { serverProxy } from "./proxy/server";
 
@@ -21,13 +22,16 @@ function choose(): Proxy {
 }
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  const moved = retired(request);
+  if (moved) return moved;
+  // the matcher lets files with an extension in only for the redirect above — everything else of theirs is served as before
+  if (/\./.test(request.nextUrl.pathname)) return NextResponse.next();
   chosen ??= choose();
   return chosen(request);
 }
 
-// Match API routes (for the auth gate) AND content pages (for language routing).
-// Exclude Next internals and any file with an extension (static assets, the
-// webmanifest, favicons) — those are served directly.
+// Match API routes (for the auth gate) AND content pages (for language routing). Next internals are excluded; a file with an extension
+// (static assets, the webmanifest, favicons) enters only so a retired name can redirect it (957) — `proxy` serves it as before.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|.*\\..*).*)"],
+  matcher: ["/((?!_next/static|_next/image).*)"],
 };

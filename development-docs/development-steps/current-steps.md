@@ -10,10 +10,36 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 23:20 UTC — a clean session per design preview, by me for myself)
+## Letter to my next session (2026-12-12 15:40 UTC — after 954-3/954-4/955 done, 957 coded; by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Subscription (account admin@fractera.ai, Pro since ~22:10):
-7 days 33 % at 22:13 (reset 17 Dec 20:00). Before each preview: `npm run where` for the limit line.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Before heavy work: `npm run where` for the limit line
+(15:00: 5 h low, 7 days ~66 %, reset 17 Dec 20:00).
+
+**NOW — 957 (Roma 875 «Сделай это» on the plan new-steps/957/957-main.md):** code done and staged/committed (see the commit «957: …»):
+lib/web4-items/retired-names.mjs (record data/node/retired-names.json, 90 days, re-point, sweep, release, retiredFor with mtime cache),
+proxy/retired.ts (308 + CORS, OPTIONS 204; proxy.ts matcher now lets files with a dot in, served as before), element-subdomain.ts (tunnel:
+old hosts stay in the ingress → the core, DNS kept, expired dropped; server: old A records kept, retireName of `${from}.${zone}`),
+hostnames.mjs retired rows (optional) + nginx.mjs 308/CORS block, element-address.ts (another's live old name is taken),
+scripts/retired-names.mjs (list | keep-old <id> <old> | release <host>), scripts/retired-names.test.mjs 18 (negative control red).
+NEXT, in order: (1) card «Ухожу на сборку?» (a yes per build) → build DETACHED: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`
+(never inside my session: it cuts itself); read logs/core-build.log on failure. (2) live proof here: rename the test element i9eon «Тест
+бота» (POST /api/architect/items/i9eon/address or its page) → `curl -sI https://<old>.throughsongs.com/x?y=1` = 308 to the new with
+/x?y=1, the same content; then rename back. (3) the UI line on the element's address page «Старый адрес … ведёт сюда до …» + «Освободить
+сейчас» — a 390-px mock to Roma FIRST (load interface-design, use-primitives, use-shadcn before .tsx). (4) release 1.3.39 = 953 + 955 +
+957: needs card 59fa23a0 «Выполнить» (templates custom v0.3.290 + native v0.1.106, `bash logs/953-release-templates.sh`, his gh key) —
+SHOWN, waiting since 2026-12-11 22:22. Then the servers' update (his button), then on fractera.ai `npm run retired-names -- keep-old tiho3
+tiho3` and `… keep-old tiho3 designs` (by its main agent — a forwarded text, or the server update's own step) and prove
+designs.fractera.ai/antislop-ui/?x=1 → design.fractera.ai/antislop-ui/?x=1. (5) 956 — the hand-over form (intake
+pre-steps/2026-12-12-handover-letter-form.md): plan first, his yes, then code; meanwhile I write every task letter to an element by it
+(the person's words · frozen · yours to decide · traps · ready when (numbers) · what I checked / only I can check).
+**Done today:** 954-3 all five previews rebuilt (75/25, engine, loud, living scene); 954-4 the showcase live — now
+https://design.fractera.ai (renamed by Roma 14:42 UTC; 954-main contract updated; studio «Превью» = substep 5 reads /index.json there);
+955 native cards + App button from the first message, live-proven on i9eon (Roma 851 «Тест прошел превосходно … фиксируй»).
+**Clues paid today:** no `timeout` on this Mac (RC 127 read as clean); `git add` new files BEFORE the prebuild (the words guard reads
+tracked files only — «block» in a comment or a variable fails the core build); a core build started from my session cuts itself.
+i9eon is disposable — delete by Roma's press (loss sheet card) when he says.
+
+### The earlier letter (2026-12-11 23:20 UTC), kept for its queue and clues
 
 **NOW — 954-3: five design previews, ONE per clean session** (Roma 688 «Да поехали» to the five in 685; the law of 953: one heavy job per
 his word — his «да» covers exactly these five). Staging `data/workshop/design-showcase` (local git, `public/`, recipe

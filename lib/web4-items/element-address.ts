@@ -6,6 +6,7 @@ import { listDrafts, RESERVED_NAMES } from "@/lib/web4-items/drafts"
 import { builtInDraft, builtInIds } from "@/lib/web4-items/built-in-elements"
 import { isElementAddress } from "@/lib/web4-items/dns-label.mjs"
 import { addressOf } from "@/lib/web4-items/address-file.mjs"
+import { activeRetired } from "@/lib/web4-items/retired-names.mjs"
 import { ARCHITECT_PATHS } from "@/app/[lang]/(architectLayer)/_lib/architect-menu"
 
 // АДРЕС WEB4 ЭЛЕМЕНТА В ЯДРЕ ПРИ НЕИЗМЕННОМ id (325-3). Решения владельца 2026-09-27: «Адрес, id неизменен» и «Только ядро» —
@@ -50,6 +51,9 @@ function taken(name: string, forId: string): boolean {
   if (RESERVED_NAMES.has(name) || CORE_PATHS.includes(name)) return true
   if (ARCHITECT_PATHS.some((p) => p.split("/")[2] === name)) return true
   if (registryIds().includes(name)) return true
+  // 957: another element's old name still redirects to it — taken until its date or «Освободить сейчас» (`npm run retired-names -- release`);
+  // an element may always take its own old name back
+  if (Object.entries(activeRetired(process.cwd())).some(([h, r]) => h.split(".")[0] === name && r.id !== forId)) return true
   return listDrafts().some((d) => d.id === name || (d.id !== forId && addressOf(d.id) === name))
 }
 
