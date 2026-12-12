@@ -29,7 +29,7 @@ scripts/retired-names.mjs (list | keep-old <id> <old> | release <host>), scripts
 957: needs card 59fa23a0 «Выполнить» (templates custom v0.3.290 + native v0.1.106, `bash logs/953-release-templates.sh`, his gh key) —
 SHOWN, waiting since 2026-12-11 22:22. Then the servers' update (his button), then on fractera.ai `npm run retired-names -- keep-old tiho3
 tiho3` and `… keep-old tiho3 designs` (by its main agent — a forwarded text, or the server update's own step) and prove
-designs.fractera.ai/antislop-ui/?x=1 → design.fractera.ai/antislop-ui/?x=1. (5) 956 — the hand-over form (intake
+designs.fractera.ai/antislop-ui/?x=1 → design.fractera.ai/antislop-ui/?x=1. (4b) **958 — «Превью» badges in the design studio** (fractera.ai's letter, Telegram 890, Roma 621/623 «Да» there): plan new-steps/958/958-main.md written 19:30 UTC, its card goes AFTER card 65bad99b is answered (one card at a time); rides 1.3.39. (5) 956 — the hand-over form (intake
 pre-steps/2026-12-12-handover-letter-form.md): plan first, his yes, then code; meanwhile I write every task letter to an element by it
 (the person's words · frozen · yours to decide · traps · ready when (numbers) · what I checked / only I can check).
 **Done today:** 954-3 all five previews rebuilt (75/25, engine, loud, living scene); 954-4 the showcase live — now
