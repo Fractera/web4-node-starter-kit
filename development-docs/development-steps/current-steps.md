@@ -108,6 +108,12 @@ The queue (catalog id → slug), the first without `public/<slug>/index.html` is
    for brand-landingpage). After his answer: notes/antislop-ui/v2/DESIGN.md transcribed from his words (never invented), Design Read
    line, R-31 reasons file, page under 75/25 + living scene (a job not yet used: not Publish, Pay, memory→reminder, shop sign, voice
    note filed, book→course) + loud, full Delivery Gate report in notes/antislop-ui/v2/GATE.md, compare-v1-v2.png, index.json.
+   **DONE 2026-12-12 03:25 his clock:** Roma «В стиле страйп» (card 7ae558b1) → notes/antislop-ui/v2/DESIGN.md (R-30 lifted by his ask;
+   no Stripe asset/copy/hex). Page (staging 8f89d56): slanted gradient band, Hanken Grotesk 650/300, navy + one accent #5B50F0, scene =
+   Competitor A prices → chart + table → «Approve 2 changes»; dark data-flow band; Gate PASS with click-through; 360/393/820/1440 no
+   overflow, no 404. Lessons: a full-width absolute band must live in its own wrapper or body text lands on the gradient; a 1-column
+   tablet width needs the desktop overlap padding cut; the core's playwright has no headless shell here — `channel:'chrome'`.
+   **ALL FIVE REBUILT.** NEXT: substep 4 (the native «Витрина дизайнов» on fractera.ai) — only on Roma's word (told him, Telegram).
 The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
 `url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
 ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
