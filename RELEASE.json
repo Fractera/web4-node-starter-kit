@@ -1,20 +1,12 @@
 {
-  "version": "1.3.39",
-  "date": "2026-12-12",
+  "version": "1.3.40",
+  "date": "2026-12-13",
   "notes": {
     "en": [
-      "In «Building → Design» a skill with a living page shows «Preview»: tap the row and see a whole page made in its style. New pages arrive by themselves.",
-      "«Site» of a design skill now opens its author's repository on GitHub, never a catalog page.",
-      "A renamed element keeps its old address for 90 days: old links lead to the new one with the same path.",
-      "Agents never start heavy work on their own: the product quiz, a study or a design round begin only on your word.",
-      "Your custom elements get the new studio after a template update: the main agent offers it to each one — answer «yes»."
+      "A fix of an update check that failed when the weekly limit's reset fell on a Tuesday; everything from 1.3.39 stays."
     ],
     "ru": [
-      "В «Строительство → Дизайн» у навыков с живой страницей теперь есть «Превью»: нажмите на строку и посмотрите целую страницу в его стиле. Новые страницы приходят сами.",
-      "«Сайт» у навыка дизайна теперь ведёт в репозиторий автора на GitHub, а не на страницу каталога.",
-      "Переименованный элемент 90 дней сохраняет старый адрес: старые ссылки ведут на новый с тем же путём.",
-      "Агенты больше не начинают тяжёлую работу сами: квиз продукта, исследование или раунд дизайна — только по вашему слову.",
-      "Ваши кастомные элементы получат новую студию после обновления шаблона: главный агент предложит его каждому — ответьте «да»."
+      "Исправлена проверка обновления, которая падала, если сброс недельного лимита выпадал на вторник; всё из 1.3.39 остаётся."
     ]
   }
 }

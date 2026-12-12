@@ -188,7 +188,7 @@ await t('944-2 M2: the weekly limit of the node\'s subscription — the architec
   measured(root, 'node', { fiveHour: { used: 30, resetsAt: soon(2) }, sevenDay: { used: 100, resetsAt: soon(50) } })
   assert.equal(await line.run(root, 'site', 'stop', stop('rate_limit', '', 'node'), tg), 'sent')
   const byChat = Object.fromEntries(tg.out.map((m) => [m.chat_id, m]))
-  assert.match(byChat['11'].text, /исчерпан недельный лимит подписки Claude\.\nСброс в /)
+  assert.match(byChat['11'].text, /исчерпан недельный лимит подписки Claude\.\nСброс во? \S/)
   assert.match(byChat['11'].text, /обновите её там, и все элементы оживут вместе/)
   assert.deepEqual(button(byChat['11']), { text: 'Открыть главного агента', url: 'https://t.me/Node_main_bot' })
   assert.match(byChat['77'].text, /Архитектор уже знает\. Напишите снова после сброса/)
