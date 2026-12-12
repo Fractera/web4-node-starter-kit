@@ -29,7 +29,7 @@ export type ElementSettingsUi = {
   domainLadder: {
     locked: string; steps: { list: string; connect: string; records: string; cert: string; primary: string }
     free: string; connected: string; recordsOk: string; recordsLead: string; recordsWait: string; recheck: string; rechecking: string; certOk: string; primaryDone: string
-    more: string; home: string; homeLink: string; danger: string; detach: string; detachTitle: string; detachText: string; cancel: string; refused: Record<string, string>
+    more: string; home: string; danger: string; detach: string; detachTitle: string; detachText: string; cancel: string; refused: Record<string, string>
   }
   config: Card
   /** 713-3: `lineOn`/`lineOff` — the CONFIG link as one line on top of «Site settings». */
@@ -193,8 +193,7 @@ const DICT: Record<string, ElementSettingsUi> = {
       recordsWait: "Asking public DNS…", recheck: "Check again", rechecking: "Checking…",
       certOk: "HTTPS works · until {date}", primaryDone: "{primary}; the other address answers 301",
       more: "More",
-      home: "An element's own domains are connected on a dedicated server; on a home computer the element lives at its address on the node's domain.",
-      homeLink: "Dedicated server activation",
+      home: "To manage your own domains, open the panel on a computer and sign in with the architect's login and password.",
       danger: "Danger zone", detach: "Disconnect the domain", detachTitle: "Disconnect {domain}?",
       detachText: "The site stops opening at {domain}; the element lives at {subdomain} again.", cancel: "Cancel",
       refused: { "domains-on-server-only": "An element's own domain is connected only on a dedicated server." },
@@ -424,8 +423,7 @@ const DICT: Record<string, ElementSettingsUi> = {
       recordsWait: "Спрашиваю публичные DNS…", recheck: "Проверить снова", rechecking: "Проверяю…",
       certOk: "HTTPS работает · до {date}", primaryDone: "{primary}, второй адрес отвечает 301",
       more: "Подробнее",
-      home: "Собственные домены элементов подключаются на выделенном сервере; на домашнем компьютере элемент живёт по своему адресу на домене узла.",
-      homeLink: "Активация выделенного сервера",
+      home: "Чтобы управлять своими доменами, откройте панель на компьютере и войдите под логином и паролем архитектора.",
       danger: "Опасная зона", detach: "Отключить домен", detachTitle: "Отключить {domain}?",
       detachText: "Сайт перестанет открываться на {domain}; элемент снова будет жить на {subdomain}.", cancel: "Отмена",
       refused: { "domains-on-server-only": "Собственный домен элемента подключается только на выделенном сервере." },

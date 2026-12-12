@@ -415,7 +415,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       ? <div className="my-4 flex flex-col gap-6" data-block="element-domain-page">
           <div className="flex flex-col gap-3" data-block="element-domain-home" data-place="home">
             <ElementAddress id={item} lang={lang} ui={sui} current={slug} internet={address} />
-            <p className="text-sm text-muted-foreground">{sui.domainLadder.home} <a className="font-medium text-primary underline-offset-4 hover:underline" href={`/${lang}/architect/hosting/hosting`}>{sui.domainLadder.homeLink}</a></p>
+            <p className="text-sm text-muted-foreground">{sui.domainLadder.home}</p>
           </div>
           <div className="flex flex-col gap-6" data-block="element-domain-server" data-place="server">
             <ElementDomainLadder id={item} lang={lang} ui={sui} record={domainRecord(item)} dialogUi={appDialogUi(lang)} domainWords={serverDomainWords(lang)}
