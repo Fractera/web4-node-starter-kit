@@ -31,11 +31,11 @@ ru/en notes per template release (not done yet).
 db26831c).** Live proofs: eyes door as dqtfc (own key via element-call-key) → 200 + PNG of its /ru; root's from → 403; neighbour URL →
 400; --out → 400; no/fake key → 401. my-agent dqtfc → card d7dd81f2 «Обновить/Пропустить на сутки» with notes; i9eon skip → card gone
 (snooze cleared after); update-look at 23:22, a second open within the hour did not look again. Not yet: Roma's «Обновить» on a live
-element (an agent's merge on its subscription) and the card seen in a real element Mini App. Release 1.3.42: RELEASE.json written,
-logs/962-release-1342.sh. Then the servers update ONCE (1.3.41+1.3.42); the 134 checks (fractera.ai's script) later.
+element (an agent's merge on its subscription) and the card seen in a real element Mini App. RELEASED Fractera 1.3.42 = Fractera main = fork main = 5579ff4f
+(logs/962-release-1342.sh). Now the servers update ONCE (1.3.41+1.3.42); the 134 checks (fractera.ai's script) later.
 
 **NEXT, in order:**
-1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
+1. Card «обнови fractera.ai до 1.3.42» (dropped ab14fd3b; one update brings 1.3.41+1.3.42) → then aifa.dev the same way. Before/after a walled element bot «привет».
 2. On fractera.ai (by its main agent, a letter through Roma): delete its crutch `watch.mjs`; `npm run retired-names -- keep-old tiho3 tiho3`
    and `… keep-old tiho3 designs` (957, still open); prove designs.fractera.ai/antislop-ui/?x=1 → 308 → design.fractera.ai/antislop-ui/?x=1.
 3. Checklist l30c6cc7e step 3: offer the new custom template to born custom elements here (`npm run template -- offer custom <id> --dry`
