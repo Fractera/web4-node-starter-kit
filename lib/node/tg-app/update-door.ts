@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import { bannerView } from "@/lib/deploy/update-banner.mjs"
-import { startUpdate, update, updateBody } from "@/lib/deploy/update-state"
+import { lookHourly, startUpdate, update, updateBody } from "@/lib/deploy/update-state"
 
 export type TgRelease = { kind: string; now: string | null; next: string | null; behindBy: number; notes: string[]; start: boolean }
 type Out = { ok: true; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -24,6 +24,8 @@ const SHOWN = new Set(["forkBehind", "nodeBehind", "failed", "refused", "interru
 let cache: { at: number; body: Awaited<ReturnType<typeof updateBody>> } | null = null
 
 async function facts(fresh = false) {
+  // 962-2: the Pult's open looks into the fork at most once an hour — a release is seen without anybody's «Проверить снова»
+  if (await lookHourly()) fresh = true
   if (fresh || !cache || Date.now() - cache.at > 60_000) cache = { at: Date.now(), body: await updateBody(1) }
   return cache.body
 }

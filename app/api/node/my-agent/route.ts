@@ -5,6 +5,7 @@ import { listServices } from "@/lib/microservices/registry"
 import { ownAgentOf } from "@/lib/node/tg-app/state"
 import choice from "@/lib/node/tg-app/model-choice.cjs"
 import { ownCardAct } from "@/lib/node/tg-app/own-card-act"
+import { lookHourly } from "@/lib/deploy/update-state"
 
 // СВОЙ АГЕНТ ЭЛЕМЕНТА (узел, шаг 821; владелец 2026-11-21, макет v2 — «идеально», Telegram 438): Mini App элемента показывает карточку
 // своего агента — работает, ждёт или спит, модель и усилие, своя подписка или узла, бот — и заполнение его контекстного окна. GET с
@@ -23,6 +24,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, reason: "service must be an element of this node" }, { status: 400, headers: HEADERS })
   }
   const lang = req.nextUrl.searchParams.get("lang") === "ru" ? "ru" : "en"
+  // 962-2: an element's Mini App opening looks into the fork too, at most once an hour (the node's Pult then shows a release at once)
+  await lookHourly()
   return NextResponse.json({ ok: true, service: id, ...ownAgentOf(id, lang) }, { headers: HEADERS })
 }
 

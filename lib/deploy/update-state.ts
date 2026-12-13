@@ -1,10 +1,11 @@
 // The node's update state, one source for the panel's banner door (`app/api/node/update`) and the Telegram Pult (core step 932-3).
 // Moved from the door unchanged (632-4, 815, 839-4, 873-6): GET's body — the fork behind Fractera (`logs/origin.json`), the node behind its
-// fork (`git rev-list`), the update record (`data/node/node-update.json`), the release now and next (`RELEASE.json` in git). No network.
+// fork (`git rev-list`), the update record (`data/node/node-update.json`), the release now and next (`RELEASE.json` in git). No network —
+// except `lookHourly` (962-2): a person's open of the Pult or an element's Mini App looks into the fork at most once an hour.
 // 🛑 The children's environment is cleaned (ANTI-PATTERNS: a child of the Next server would not read its own `.env.local` otherwise).
 import { spawn } from "node:child_process"
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { dirname, join } from "node:path"
 
 export const ROOT = process.cwd()
 const STATE = join(ROOT, "data", "node", "node-update.json")
@@ -73,4 +74,32 @@ export async function updateBody(lines = 8) {
  *  `take` (875) — «Взять версию Fractera» for files changed both here and in Fractera. */
 export async function startUpdate(take = false): Promise<void> {
   await sh(process.execPath, [join(ROOT, "scripts", "spawn-free.mjs"), join(ROOT, "scripts", "node-update-run.mjs"), ...(take ? ["--take-fractera"] : [])], 10_000)
+}
+
+/** 962-2 (Roma 972–974: «я открою пульт любого сервера и увижу что пора обновляться»): a Pult or an element's Mini App opening looks into
+ *  the fork — `check-origin` (the fork against Fractera) and `git fetch origin` (the node against its fork), with the template workshops'
+ *  tags — at most once an hour; the network is touched only by a person's open, never by a timer. One look at a time. */
+const LOOK = join(ROOT, "data", "node", "update-look.json")
+const HOUR = 60 * 60 * 1000
+let looking: Promise<boolean> | null = null
+export function lookHourly(now = Date.now()): Promise<boolean> {
+  let at = 0
+  try { at = Number((JSON.parse(readFileSync(LOOK, "utf8")) as { at?: number }).at) || 0 } catch { /* never looked */ }
+  if (now - at < HOUR) return Promise.resolve(false)
+  if (update()?.state === "running") return Promise.resolve(false)
+  if (looking) return looking
+  looking = (async () => {
+    try {
+      mkdirSync(dirname(LOOK), { recursive: true })
+      writeFileSync(LOOK, JSON.stringify({ at: now }) + "\n")
+      await sh(process.execPath, [join(ROOT, "scripts", "check-origin.mjs")], 30_000)
+      await sh("git", ["fetch", "--quiet", "origin"], 30_000)
+      const shop = join(ROOT, "data", "workshop")
+      for (const d of existsSync(shop) ? readdirSync(shop) : []) {
+        if (/^fractera-(custom|native)-item-starter$/.test(d) && existsSync(join(shop, d, ".git"))) await sh("git", ["-C", join(shop, d), "fetch", "--quiet", "--tags", "origin"], 30_000)
+      }
+      return true
+    } catch { return false } finally { looking = null }
+  })()
+  return looking
 }

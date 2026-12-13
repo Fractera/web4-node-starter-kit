@@ -19,7 +19,7 @@ import paths from "@/lib/web4-items/paths.cjs"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import { isNativeElement } from "@/lib/a2a/element-passport"
 import { pultRelease, type TgRelease } from "@/lib/node/tg-app/update-door"
-import { laggingNow } from "@/lib/node/tg-app/lag-door"
+import { bornCard, laggingNow } from "@/lib/node/tg-app/lag-door"
 import { pultSystem, type TgSystem } from "@/lib/node/tg-app/system-door"
 import { list as sessions } from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/session.cjs"
 import contextWindow from "@/lib/agent-kit/context-window.cjs"
@@ -95,7 +95,7 @@ export type TgNode = { name: string | null; place: "home" | "server" | "unknown"
 /** 818 (the owner, Telegram 374–378: the server's panel said «идёт сборка ядра», its Pult «узел в сети · агент спит · Разбудить»): the
  *  node's update — the same record the terminal's watcher reads (`data/node/node-update.json`, a dead pid is no update). */
 export type TgUpdate = { running: boolean; stage: string | null; since: string | null }
-export type TgLag = { id: string; name: string; base: string; target: string; merging: boolean }
+export type TgLag = { id: string; name: string; base: string; target: string; merging: boolean; born?: boolean; card?: string; kind?: string }
 export type TgState = { update: TgUpdate | null; release: TgRelease | null; lagging: TgLag[]; system: TgSystem | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; notices: TgNotice[]; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
 
 const readJson = <T>(file: string, fallback: T): T => {
@@ -212,7 +212,10 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // 893-9 (Roma 2880: «задача не может быть оценена как завершенное если она не имеет те же самые инструменты для кастомных элементов»):
   // the element's own notices for its second carousel
   const own = (noticesStore.open(ROOT) as TgNotice[]).filter((n) => n.from === id).map(({ id: nid, at, from, who, kind, text }) => ({ id: nid, at, from, who, kind, text }))
-  return { agent: { ...agent, email, signIn: signInOf(id, lang) }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: mine, notices: own, natives: nativesOf(lang) }
+  // 962-3 (Roma 974, mocks 986–988): a born element behind its template — the core's card «Обновить» / «Пропустить на сутки» stands
+  // first in its own «Ждёт вас»; it comes from the core, so an element that is behind sees it without new code of its own
+  const update = bornCard(id, lang) as TgOwnAsk | null
+  return { agent: { ...agent, email, signIn: signInOf(id, lang) }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: update ? [update, ...mine] : mine, notices: own, natives: nativesOf(lang) }
 }
 
 /** 898-6: the core's sign-in page for this element's own bot (`?el=<id>&view=claude`, that bot's signature) — its Mini App opens it from

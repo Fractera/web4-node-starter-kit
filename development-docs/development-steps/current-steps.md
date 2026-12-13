@@ -25,7 +25,7 @@ the walled journal) = Fractera main = fork main = ae2eb314.** Both servers were 
 only after a fetch (button «Проверить снова», main-agent session start, core start) — my offer: fetch on Pult open, at most once an hour.
 (c) Hole 2: element-lag.cjs skips `born` elements — a person's old custom elements never get a tile; Roma wants a banner IN the element's
 Mini App → window «что нового» → «Обновить» / «Пропустить на сутки». Element-style mocks 986–988 approved (989: «Вот отлично … запускаю
-в работу», he updates the servers ONCE with both; card ab14fd3b dropped). Plan new-steps/962-updates-seen-everywhere.md (core-only:
+в работу», he updates the servers ONCE with both; card ab14fd3b dropped). Plan new-steps/962/962-main.md (core-only:
 the element's «Ждёт вас» = core's my-agent asks; options since custom v0.3.287) sent 991, card 5f69f733 waits for his yes → code.
 
 **NEXT, in order:**

@@ -36,6 +36,7 @@
 // a key is proven only by a push). The token is never printed.
 import { execFileSync, execSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { premergeRows } from '../lib/web4-items/skill-rows.mjs'
@@ -68,7 +69,8 @@ if (!cmd || !KINDS[kind]) fail('USAGE', 'npm run template -- clone|status|releas
 const pinFile = join(ROOT, 'WEB4-ITEMS-REGISTRY', KINDS[kind])
 const pin = readJson(pinFile, null)
 // 915-4: retired templates whose live elements take the custom template by `offer` (the history is shared) — the name → its repository.
-const RETIRED_INTO_CUSTOM = { 'fractera-root-starter': 'https://github.com/Fractera/fractera-root-starter.git' }
+// 962: one map, kept in lib/web4-items/template-lag.cjs (the cards of born elements behind their template read it too)
+const { RETIRED_INTO_CUSTOM } = createRequire(import.meta.url)('../lib/web4-items/template-lag.cjs')
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
 

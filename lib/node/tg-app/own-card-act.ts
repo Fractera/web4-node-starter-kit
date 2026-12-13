@@ -12,6 +12,7 @@ import { closeAsk, type Ask } from "@/lib/node/person-secret-save"
 import terminalQuestion from "@/lib/node/terminal-question.cjs"
 import noticeRetract from "@/lib/node/notice-retract.cjs"
 import { fileAction } from "@/lib/node/person-ask-files"
+import { bornAct, bornCard } from "@/lib/node/tg-app/lag-door"
 
 const ROOT = process.cwd()
 type Out = { status: number; body: Record<string, unknown> }
@@ -28,6 +29,15 @@ export async function ownCardAct(element: string, act: string, id: string, lang:
     // 947-2 (Roma 452): «Понятно» on a repeating signal takes all its messages out of the chat
     if (n?.group?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(ROOT, n.group).catch(() => null)
     return n ? { status: 200, body: { ok: true } } : no("gone", 410)
+  }
+  // 962-4: the core's own card of this element behind its template — option 0 «Обновить», 1 «Пропустить на сутки»; an element older than
+  // the card's options (template v0.3.287) has one button, its «done» — read as «Обновить», as the card's words say
+  const update = bornCard(element, lang)
+  if (update && update.id === id) {
+    const what = act === "option" ? (Number(form.option) === 1 ? "skip" : Number(form.option) === 0 ? "go" : null) : act === "done" ? "go" : null
+    if (!what) return no("bad-act")
+    const out = bornAct(element, what, "element")
+    return out.ok ? { status: 200, body: out } : no(out.reason, out.status)
   }
   const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id && a.by === element) ?? null
   if (!ask) return no("gone", 410)
