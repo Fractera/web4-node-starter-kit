@@ -1,12 +1,16 @@
 {
-  "version": "1.3.40",
+  "version": "1.3.41",
   "date": "2026-12-13",
   "notes": {
     "en": [
-      "A fix of an update check that failed when the weekly limit's reset fell on a Tuesday; everything from 1.3.39 stays."
+      "An agent's turn cut by a lost connection or an overload now goes on by itself in the same conversation: after 30 s, 2 and 10 minutes; after three cuts in an hour you are told.",
+      "A task the main agent gives an element has a term (60 minutes by default): with no «done» and no report by then, the main agent learns what the node sees.",
+      "On a dedicated server the conversation of an element can be read again right after its context was cleared."
     ],
     "ru": [
-      "Исправлена проверка обновления, которая падала, если сброс недельного лимита выпадал на вторник; всё из 1.3.39 остаётся."
+      "Ход агента, оборванный потерей связи или перегрузкой, теперь продолжается сам в том же разговоре: через 30 с, 2 и 10 минут; после трёх обрывов за час вам скажут.",
+      "У задачи главного агента элементу есть срок (по умолчанию 60 минут): если к нему нет ни «закончил», ни отчёта, главный агент узнаёт, что видит узел.",
+      "На выделенном сервере разговор элемента снова читается сразу после очистки его контекста."
     ]
   }
 }
