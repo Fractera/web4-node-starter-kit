@@ -24,8 +24,9 @@ the walled journal) = Fractera main = fork main = ae2eb314.** Both servers were 
 (channel lines are isMeta+origin.kind channel — the guards were blind to Telegram turns). (b) Hole 1: a server's Pult/banner show a release
 only after a fetch (button «Проверить снова», main-agent session start, core start) — my offer: fetch on Pult open, at most once an hour.
 (c) Hole 2: element-lag.cjs skips `born` elements — a person's old custom elements never get a tile; Roma wants a banner IN the element's
-Mini App → window «что нового» → «Обновить» (merge + deploy, conflict to its agent) / «Пропустить на сутки». Mocks sent (978–981,
-scratchpad 962/mk.py); waiting for his «так рисуем?». Then a plan → his yes → code (custom element's /tg is template code → a release).
+Mini App → window «что нового» → «Обновить» / «Пропустить на сутки». Element-style mocks 986–988 approved (989: «Вот отлично … запускаю
+в работу», he updates the servers ONCE with both; card ab14fd3b dropped). Plan new-steps/962-updates-seen-everywhere.md (core-only:
+the element's «Ждёт вас» = core's my-agent asks; options since custom v0.3.287) sent 991, card 5f69f733 waits for his yes → code.
 
 **NEXT, in order:**
 1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
