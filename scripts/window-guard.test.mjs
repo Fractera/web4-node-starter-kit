@@ -152,4 +152,19 @@ t('892-5 negative: another agent\'s window, a closed one, or a window of another
   assert.equal(g.verdict(SAFE, turn).pass, false) // no waiting known — as before
 })
 
+// 962 (Roma 965/966/969, 2026-12-13): a turn from Telegram that answers only in the terminal is unseen on the phone. Claude Code writes the
+// channel message as isMeta with origin.kind 'channel' — the real shape of the transcript line.
+const tgMsg = (chat) => ({ type: 'user', isMeta: true, origin: { kind: 'channel', server: 'plugin:telegram:telegram' }, message: { role: 'user', content: `<channel source="plugin:telegram:telegram" chat_id="${chat}" message_id="965" user="r">\nКоротко ответь\n</channel>` } })
+const replied = (chat) => ({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', name: 'mcp__plugin_telegram_telegram__reply', input: { chat_id: chat, text: 'Да' } }] } })
+t('962 a Telegram turn answered only in the terminal is unanswered', () => {
+  const turn = g.turnOf([user('⟦node · context-reset⟧'), said('Продолжаю'), tgMsg('929'), ran('git grep x'), result(), said('Да, есть баннер')])
+  assert.equal(turn.channel, '929')
+  assert.equal(g.unanswered(turn), true)
+})
+t('962 negative: a Telegram reply, a terminal turn, another meta line', () => {
+  assert.equal(g.unanswered(g.turnOf([tgMsg('929'), replied('929'), said('ok')])), false)
+  assert.equal(g.unanswered(g.turnOf([tgMsg('929'), replied('929'), user('из терминала'), said('ok')])), false)
+  assert.equal(g.unanswered(g.turnOf([user('из терминала'), said('ok'), { type: 'user', isMeta: true, message: { role: 'user', content: 'meta' } }])), false)
+})
+
 console.log(`window-guard: ${passed} passed${process.exitCode ? ', FAILED' : ''}`)

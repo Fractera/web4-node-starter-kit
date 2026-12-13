@@ -3,6 +3,7 @@
 //   start  (SessionStart) — one line of context: here a person's act is the window; Claude Code's own «!» advice does not apply.
 //   stop   (Stop)         — the turn's text asks the person to act by hand and the turn put no window → the stop is refused (exit 2,
 //                           stderr to the agent). stop_hook_active → allowed and logged: never a loop.
+//                           962: a turn that came from Telegram and sent no Telegram reply → the stop is refused once with the way.
 //   reply  (PreToolUse on the Telegram reply) — the same check on the reply's text → denied with the way.
 // Every refusal and every conscious deviation goes to data/node/window-guard.jsonl (outside git). Pure logic: lib/agent-kit/window-guard.cjs.
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs"
@@ -57,6 +58,13 @@ if (mode === "start") {
 
 if (mode === "stop") {
   const t = turn()
+  // 962: the turn came from the person's Telegram and nothing went back there — the answer is unseen on the phone. Refused once.
+  if (guard.unanswered?.(t)) {
+    if (call?.stop_hook_active === true) { log("telegram-unanswered-let-through", { chat: t.channel }); process.exit(0) }
+    log("telegram-unanswered", { chat: t.channel })
+    process.stderr.write(`This turn came from the person's Telegram (chat_id ${t.channel}) and you sent nothing back there: your terminal text is unseen on the phone. Send your answer with the Telegram reply tool to chat_id ${t.channel} now (step 962).\n`)
+    process.exit(2)
+  }
   const text = t.texts.join("\n\n")
   const v = guard.verdict(text, t, waiting())
   if (v.pass) {
