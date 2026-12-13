@@ -27,6 +27,12 @@ ownAgentOf asks; Pult lag tile two buttons. Build card e115d012 waits for his ye
 skip, tile; Roma presses «Обновить»), then release 1.3.42 → servers update once (1.3.41+1.3.42). 962-5b: release-template skill — plain
 ru/en notes per template release (not done yet).
 
+**963 (Roma 998, 1001: fractera.ai's file «eyes for every element and an outside reviewer», kept in data/services/build/channel/telegram/
+inbox/1797202594287-AgAD9SEAAntz-VA.md):** his decision — work started by the node → I review; an element's own work → its own eyes and
+review-page on its own fuel, the core never woken. Plan sent 1002, card 1e540eb5: (1) core door POST /api/node/eyes, element key, own
+addresses only; (2) both templates' eyes.mjs through it + an instruction line for both (two template releases); (3) the 134 checks later,
+when fractera.ai sends its script. Build card e115d012 dropped: ONE build for 962 + 963 after his yes.
+
 **NEXT, in order:**
 1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
 2. On fractera.ai (by its main agent, a letter through Roma): delete its crutch `watch.mjs`; `npm run retired-names -- keep-old tiho3 tiho3`
