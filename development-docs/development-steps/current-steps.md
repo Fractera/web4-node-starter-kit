@@ -21,7 +21,7 @@ the walled journal) = Fractera main = fork main = ae2eb314.** Both servers were 
 960 live-proven here on i9eon (fake server_error → continued after 30 s; fake rate_limit → untouched; its side effects cleaned).
 
 **NEXT, in order:**
-1. Card «обнови fractera.ai до 1.3.41» (put with this letter) → then aifa.dev the same way. Before/after a walled element bot «привет».
+1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
 2. On fractera.ai (by its main agent, a letter through Roma): delete its crutch `watch.mjs`; `npm run retired-names -- keep-old tiho3 tiho3`
    and `… keep-old tiho3 designs` (957, still open); prove designs.fractera.ai/antislop-ui/?x=1 → 308 → design.fractera.ai/antislop-ui/?x=1.
 3. Checklist l30c6cc7e step 3: offer the new custom template to born custom elements here (`npm run template -- offer custom <id> --dry`
