@@ -150,6 +150,7 @@ const RULES = {
   'app/api/node/notice/route.ts': ['actsFor(caller, from)'],
   'app/api/node/person-asks/route.ts': ['actsFor(caller, from)'],
   'app/api/node/browser/route.ts': ['actsFor(caller, from)'],
+  'app/api/node/eyes/route.ts': ['actsFor(caller, from)', 'eyesDoor.ownPath(body.path)'],
   'app/api/node/first-task/route.ts': ['actsFor(caller, body?.from)', 'if (isNode(callerOf(req.headers))) return null'],
   'app/api/node/review-inbox/route.ts': ['actsFor(caller, row.from)'],
   'app/api/node/a2a-log/route.ts': ['actsFor(caller, rec?.to)', 'params.set("element", own)'],
