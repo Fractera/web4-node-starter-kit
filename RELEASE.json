@@ -1,16 +1,18 @@
 {
-  "version": "1.3.41",
+  "version": "1.3.42",
   "date": "2026-12-13",
   "notes": {
     "en": [
-      "An agent's turn cut by a lost connection or an overload now goes on by itself in the same conversation: after 30 s, 2 and 10 minutes; after three cuts in an hour you are told.",
-      "A task the main agent gives an element has a term (60 minutes by default): with no «done» and no report by then, the main agent learns what the node sees.",
-      "On a dedicated server the conversation of an element can be read again right after its context was cleared."
+      "An update is seen where you look: the Pult and every element's app check for a new release when you open them, at most once an hour — no button needed.",
+      "An element created earlier and behind its template shows «Update» / «Skip for a day» in its own app and in the Pult; «Update» gives the merge to its own agent, then it goes live again.",
+      "Every element can look at its own pages, on a server too, and reviews them on its own subscription before showing them to you.",
+      "An answer to a message from Telegram always goes back to Telegram."
     ],
     "ru": [
-      "Ход агента, оборванный потерей связи или перегрузкой, теперь продолжается сам в том же разговоре: через 30 с, 2 и 10 минут; после трёх обрывов за час вам скажут.",
-      "У задачи главного агента элементу есть срок (по умолчанию 60 минут): если к нему нет ни «закончил», ни отчёта, главный агент узнаёт, что видит узел.",
-      "На выделенном сервере разговор элемента снова читается сразу после очистки его контекста."
+      "Обновление видно там, куда вы смотрите: Пульт и приложение каждого элемента сами проверяют новый релиз при открытии, не чаще раза в час — без кнопок.",
+      "Элемент, созданный раньше и отставший от шаблона, показывает в своём приложении и в Пульте «Обновить» / «Пропустить на сутки»; «Обновить» поручает слияние его агенту.",
+      "Каждый элемент может сам посмотреть на свои страницы, и на сервере тоже, и проверяет их на своей подписке, прежде чем показать вам.",
+      "Ответ на сообщение из Telegram всегда уходит в Telegram."
     ]
   }
 }

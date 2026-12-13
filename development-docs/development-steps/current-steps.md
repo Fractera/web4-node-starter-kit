@@ -27,12 +27,12 @@ ownAgentOf asks; Pult lag tile two buttons. Build card e115d012 waits for his ye
 skip, tile; Roma presses «Обновить»), then release 1.3.42 → servers update once (1.3.41+1.3.42). 962-5b: release-template skill — plain
 ru/en notes per template release (not done yet).
 
-**963 (Roma 1004: «построил сейчас»):** core 531ec72d — POST /api/node/eyes (element key, own path only, listed in ELEMENT_DOORS),
-the self-review law in the element instruction source; templates committed in the workshops (custom 8ea6fe1, native 0ed9f09: eyes.mjs
-through the door when the core script is unreadable, use-eyes, CLAUDE.md), dry releases green (custom v0.3.291, native v0.1.107).
-Prebuild green, prove:build-wall OK. ONE run card (logs/962-963-release-templates-and-core-build.sh): releases with his gh key → pins →
-workbench push → core build. After it: live proofs (eyes door: own path → PNG, neighbour → 400, fake key → 401; 962 cards), then
-Fractera 1.3.42 release, servers update once. The 134 checks (fractera.ai's script) — a later step.
+**962+963 BUILT (run card 457e4406, 23:21 UTC: custom v0.3.291, native v0.1.107 released and pinned 0199ae0f/db26831c, core built
+db26831c).** Live proofs: eyes door as dqtfc (own key via element-call-key) → 200 + PNG of its /ru; root's from → 403; neighbour URL →
+400; --out → 400; no/fake key → 401. my-agent dqtfc → card d7dd81f2 «Обновить/Пропустить на сутки» with notes; i9eon skip → card gone
+(snooze cleared after); update-look at 23:22, a second open within the hour did not look again. Not yet: Roma's «Обновить» on a live
+element (an agent's merge on its subscription) and the card seen in a real element Mini App. Release 1.3.42: RELEASE.json written,
+logs/962-release-1342.sh. Then the servers update ONCE (1.3.41+1.3.42); the 134 checks (fractera.ai's script) later.
 
 **NEXT, in order:**
 1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
