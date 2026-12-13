@@ -20,6 +20,13 @@ stop-line test accepted «Сброс во вторник»), **1.3.41 (960: a cu
 the walled journal) = Fractera main = fork main = ae2eb314.** Both servers were on 1.3.40 (958 live there: Roma's screenshot, 10 «Превью» first).
 960 live-proven here on i9eon (fake server_error → continued after 30 s; fake rate_limit → untouched; its side effects cleaned).
 
+**NOW — 962 (Roma 965–976, 13 Dec 22:10–22:20):** (a) DONE 2302103a: the Stop guard refuses a Telegram turn answered only in the terminal
+(channel lines are isMeta+origin.kind channel — the guards were blind to Telegram turns). (b) Hole 1: a server's Pult/banner show a release
+only after a fetch (button «Проверить снова», main-agent session start, core start) — my offer: fetch on Pult open, at most once an hour.
+(c) Hole 2: element-lag.cjs skips `born` elements — a person's old custom elements never get a tile; Roma wants a banner IN the element's
+Mini App → window «что нового» → «Обновить» (merge + deploy, conflict to its agent) / «Пропустить на сутки». Mocks sent (978–981,
+scratchpad 962/mk.py); waiting for his «так рисуем?». Then a plan → his yes → code (custom element's /tg is template code → a release).
+
 **NEXT, in order:**
 1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
 2. On fractera.ai (by its main agent, a letter through Roma): delete its crutch `watch.mjs`; `npm run retired-names -- keep-old tiho3 tiho3`
