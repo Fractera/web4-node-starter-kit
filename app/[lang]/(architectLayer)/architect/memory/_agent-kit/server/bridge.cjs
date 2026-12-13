@@ -824,6 +824,8 @@ const perSessionMb = () => Number(process.env.AGENT_SESSION_MB) || 300
 // not. One check per task, model-free: the conversation file and the screen, no polling of the agent.
 const MAIN_FROM = 'main agent'
 const startCheckMs = () => Number(process.env.AGENT_START_CHECK_MS) || 3 * 60_000
+// 960: a task's term — `npm run task … --within <min>` (1–720), else 60 min (or AGENT_TASK_TERM_MIN)
+const termMs = (within) => (Number(within) >= 1 ? Math.min(Number(within), 720) : Number(process.env.AGENT_TASK_TERM_MIN) || 60) * 60_000
 const hhmm = (ms) => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` }
 
 
@@ -858,7 +860,7 @@ function tellMain(kind, element, words) {
 }
 
 /** A task into a live session: the trust question answered when the main agent leads; never dropped silently. */
-function deliver(live, element, text, { confirmed, from, about } = {}) {
+function deliver(live, element, text, { confirmed, from, about, within } = {}) {
   const byMain = from === MAIN_FROM
   if (byMain && confirmed && trustOnScreen(liveScreen(live))) {
     live.trustOk = true
@@ -870,7 +872,7 @@ function deliver(live, element, text, { confirmed, from, about } = {}) {
   // 850-3: a task of the main agent is never pasted into a running turn — the person may be mid-dialogue in the element's bot.
   void pasteWhenReady(live, text, { quietMs: 500, maxMs: byMain ? 10 * 60_000 : 120_000, ready: () => !questionOnScreen(liveScreen(live)), ...(byMain ? { busy: () => turnRunning(live) } : {}) }).then((ok) => {
     if (!byMain) return
-    if (ok) return watchStart(live, element, at, about)
+    if (ok) { watchTerm(live, element, at, about, within); return watchStart(live, element, at, about) }
     if (session.current(live.service) !== live) return tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена — его сессии больше нет. Разбуди его той же задачей: npm run task -- ${element} "<задача>".`)
     if (live.notPasted === 'busy') return tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена: его ход шёл все 30 мин, а в ход узел не вставляет (850-3). Дай задачу снова, когда он закончит: npm run task -- ${element} "<задача>".`)
     tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена за 10 мин — на его экране вопрос: «${questionLine(liveScreen(live))}». Реши его (npm run permit — если это вопрос разрешения) и дай задачу снова: npm run task -- ${element} "<задача>".`)
@@ -896,6 +898,26 @@ function watchStart(s, element, at, about) {
     if (held) void telegram.tellHeld(element, hhmm(j.waiting.since)).catch(() => {})
     tellMain('not-started', element, `Узел: агент элемента ${element} не начал работу через ${Math.round(startCheckMs() / 60000)} мин после твоей задачи («${about ?? ''}», ${hhmm(at)}): ${why}. Реши сейчас: вопрос разрешения — npm run permit; доверие папке — npm run trust -- ${element}; ${held ? `сообщения человека стоят за строкой ввода — npm run close -- ${element}, затем npm run task -- ${element} "<его сообщения дословно, они в журнале элемента: queue-operation enqueue>"` : `хода нет или сессии нет — npm run task -- ${element} "<задача>" ещё раз`}.`)
   }, startCheckMs())
+  t.unref?.()
+}
+
+/** 960 (fractera.ai 2026-12-13: a turn that dies with no hook — the process killed, a connection hanging — is seen by nobody): a task of
+ *  the main agent has a term. When it passes with no «done» and no report since the task, the node looks ONCE at the session and the pulse
+ *  and tells the main agent what it sees. One question set in advance, as `watchStart` — never a poll. */
+function watchTerm(s, element, at, about, within) {
+  const ms = termMs(within)
+  const t = setTimeout(() => {
+    const read = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')) } catch { return null } }
+    if ((s.doneAt ?? 0) >= at) return console.log(`[agents/term] ${s.service}: «закончил» до срока — тишина`)
+    const rep = read(path.join(process.cwd(), 'data', 'services', element, 'core-report.json'))
+    if (rep && Date.parse(rep.at) >= at) return console.log(`[agents/term] ${s.service}: отчёт до срока — тишина`)
+    const same = session.current(s.service) === s
+    const pulse = read(path.join(process.cwd(), 'data', 'services', element, 'pulse.json'))?.last ?? null
+    const now = !same ? 'его сессии больше нет' : turnRunning(s) ? 'его ход идёт сейчас (на экране работа)' : 'сессия жива и ждёт у строки ввода'
+    const sign = pulse ? `${pulse.event} в ${hhmm(Date.parse(pulse.at))}${pulse.error ? ` (${pulse.error})` : ''}` : 'пульса нет'
+    console.log(`[agents/term] ${s.service}: срок ${Math.round(ms / 60000)} мин прошёл — ${now}; пульс: ${sign}`)
+    tellMain('task-term', element, `Узел: срок задачи элементу ${element} («${about ?? ''}», ${hhmm(at)}, ${Math.round(ms / 60000)} мин) прошёл без «закончил» и без отчёта. Сейчас: ${now}; последний знак пульса — ${sign}. Посмотри: npm run where, npm run session -- tail ${element}; затем дай следующий шаг, продолжи его или скажи человеку.`)
+  }, ms)
   t.unref?.()
 }
 
@@ -1316,7 +1338,7 @@ function freshPid(file, since) {
  * РАЗБУДИТЬ АГЕНТА СЛУЖБЫ БЕЗ БРАУЗЕРА (409-1). Сессия жива — только вставить текст. Свободной памяти меньше нормы на сессию —
  * отказ с цифрами, ничего не рождается (задача ждёт). Открытая потом страница терминала видит этот же экран.
  */
-async function wake(element, { text, from, about, declineUrl, confirmed, taskUrls = [], model, effort, ultracode = false, callerTells = false, continueLast = false, fromQueue = false } = {}) {
+async function wake(element, { text, from, about, declineUrl, confirmed, taskUrls = [], model, effort, ultracode = false, callerTells = false, continueLast = false, fromQueue = false, within } = {}) {
   const urls = [declineUrl, ...taskUrls].filter(Boolean)
   // 552-4 (владелец 2026-10-20: «каждый из этих процессов может отправлять первое слово»): у элемента с группами навыков запрос
   // идёт в сессию своего процесса по первому слову; слова нет — строительство, и это пишется в журнал узла. Ключ сессии
@@ -1357,7 +1379,7 @@ async function wake(element, { text, from, about, declineUrl, confirmed, taskUrl
     if (await closedForChannel(live, service, element, confirmed)) continueLast = true
     else {
       rememberTasks(live, urls)
-      if (text && task) deliver(live, element, text, { confirmed, from, about })
+      if (text && task) deliver(live, element, text, { confirmed, from, about, within })
       // 615-6: вставка узла (надзор, запрос элемента) в живую сессию главного агента — после неё человеку положен доклад (`done` сторожит).
       if (text && task && from && modes.baseOf(service) === MAIN_AGENT) live.nodePasteAt = Date.now()
       return { ok: true, already: true }
@@ -1392,7 +1414,7 @@ async function wake(element, { text, from, about, declineUrl, confirmed, taskUrl
   r.session.viaWake = true
   r.session.trustOk = Boolean(confirmed)
   // 736: a task of the main agent is checked — did the agent start it (`watchStart`).
-  if (text && task && from === MAIN_FROM) watchStart(r.session, element, Date.now(), about)
+  if (text && task && from === MAIN_FROM) { const at = Date.now(); watchStart(r.session, element, at, about); watchTerm(r.session, element, at, about, within) }
   // 409-5 (владелец: «timeout more then 60 min»): через 60 минут от пробуждения — вопрос «закрыть терминал?». Только для
   // пробуждённых сессий; сама сессия не закрывается — закрывает агент по ответу человека. Переменная — для прибора.
   const born = r.session
@@ -1450,6 +1472,7 @@ function languageRule(service, base) {
 async function done(service, { close = false, reviewed = false } = {}) {
   const live = session.current(service)
   if (!live) return { ok: false, reason: 'no-session' }
+  live.doneAt = Date.now() // 960: a task's term is quiet after «done»
   // 615-6 (✗ 2026-10-30 14:42: главный агент в разговоре выключил себя, не доложив ответ storage): в разговоре с человеком закрыться
   // нельзя, пока после вставки узла не было ответа в Telegram. Время ответа пишет хук хода (`progress.cjs`, PostToolUse reply).
   if (close && modes.baseOf(service) === MAIN_AGENT && live.byPerson && live.nodePasteAt && lastReplyAt(MAIN_AGENT) < live.nodePasteAt) {

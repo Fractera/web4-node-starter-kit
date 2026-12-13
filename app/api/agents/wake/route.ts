@@ -7,6 +7,7 @@ import supervision from "@/lib/web4-items/supervision.cjs"
 import { telegramConnected } from "@/lib/a2a/telegram-relay"
 import agentReturn from "@/lib/deploy/agent-return.cjs"
 import resume from "@/lib/agent-kit/resume.cjs"
+import turnCut from "@/lib/agent-kit/turn-cut.cjs"
 import installHandover from "@/lib/node/install-handover.cjs"
 import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import signInBases from "@/lib/auth/sign-in-bases.cjs"
@@ -24,7 +25,7 @@ export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
 
-type Wake = (service: string, opts: { text?: string; from?: string; about?: string; declineUrl?: string; confirmed?: boolean; continueLast?: boolean }) => Promise<Record<string, unknown> & { ok: boolean }>
+type Wake = (service: string, opts: { text?: string; from?: string; about?: string; declineUrl?: string; confirmed?: boolean; continueLast?: boolean; within?: number }) => Promise<Record<string, unknown> & { ok: boolean }>
 // 548-11: `supervised: true` — поручение главного агента элементу, который архитектор отдал ему под надзор
 // (`data/node/supervision.json`, `lib/web4-items/supervision.cjs`): включается без вопроса в Telegram — человек этот вопрос уже
 // решил, выбрав надзор. Нет записи надзора — флаг ничего не меняет.
@@ -34,7 +35,7 @@ export async function POST(req: NextRequest) {
   if (!caller) {
     return NextResponse.json({ ok: false, reason: refusal(null).reason }, { status: 401, headers: HEADERS })
   }
-  let body: { service?: unknown; reason?: unknown; text?: unknown; from?: unknown; about?: unknown; declineUrl?: unknown; supervised?: unknown }
+  let body: { service?: unknown; reason?: unknown; text?: unknown; from?: unknown; about?: unknown; declineUrl?: unknown; supervised?: unknown; within?: unknown }
   try { body = await req.json() } catch {
     return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, headers: HEADERS })
   }
@@ -101,6 +102,20 @@ export async function POST(req: NextRequest) {
     console.log(`[agents/wake] ${service} reason=session-lost → ${out.ok ? (out.already ? "already" : "started") : out.reason}`)
     return NextResponse.json(out, { status: out.ok ? 200 : out.reason === "memory" ? 503 : 409, headers: HEADERS })
   }
+  // 960 (fractera.ai 2026-12-13: tiho3 stood 45 minutes after «Connection lost mid-response», nobody woken): `turn-cut` — the pulse's
+  // sleeper (`lib/agent-kit/turn-cut.cjs`) continues a turn cut by the connection, an overload or a too long answer, in the SAME running
+  // conversation. Only when the pulse's last word is still that fresh cut and the session still runs; the key already limits an element
+  // to its own agent (wakeAllowed). Never a start of a closed session.
+  if (body.reason === "turn-cut") {
+    const cut = turnCut.cutOf(process.cwd(), service)
+    const running = resume.readMode(process.cwd(), service)?.running === true
+    if (!cut || !running) {
+      return NextResponse.json({ ok: false, reason: !cut ? "no fresh cut turn in its pulse" : "its session is not running" }, { status: 409, headers: HEADERS })
+    }
+    const out = await wake(service, { text, confirmed: true, continueLast: true })
+    console.log(`[agents/wake] ${service} reason=turn-cut (${cut.error} at ${cut.at}) → ${out.ok ? (out.already ? "continued" : "started") : out.reason}`)
+    return NextResponse.json(out, { status: out.ok ? 200 : out.reason === "memory" ? 503 : 409, headers: HEADERS })
+  }
   // 934-E4: the install agent of a fresh node handed the person's bot over (`scripts/install-agent.mjs` left a fresh mark,
   // `lib/node/install-handover.cjs`) — the main agent wakes at once, its first words in that same chat; the install was the consent. Only
   // the main agent and only once: the mark is consumed.
@@ -139,7 +154,9 @@ export async function POST(req: NextRequest) {
   // own key, only for its own agent.
   const pressed = body.reason === "mini-app-search" && me === service
   const confirmed = (body.supervised === true && supervision.byMain(service)) || created || alarm || byMainAgent || pressed
-  const out = await wake(service, { text, from: str(body.from, 120), about: str(body.about, 600), declineUrl: str(body.declineUrl, 300), ...(confirmed ? { confirmed: true } : {}) })
+  // 960: a task's term in minutes (`npm run task … --within`), 1–720; none — the bridge's default
+  const within = typeof body.within === "number" && body.within >= 1 && body.within <= 720 ? Math.round(body.within) : undefined
+  const out = await wake(service, { text, from: str(body.from, 120), about: str(body.about, 600), declineUrl: str(body.declineUrl, 300), ...(confirmed ? { confirmed: true } : {}), ...(within ? { within } : {}) })
   console.log(`[agents/wake] ${service} reason=${String(body.reason ?? "-").slice(0, 32)} → ${out.ok ? (out.pending ? "asked in Telegram" : out.already ? "already" : "started") : out.reason}`)
   const status = out.ok ? 200 : out.reason === "memory" ? 503 : out.reason === "no-agent-kit" || out.reason === "no-agent-dir" ? 404 : 409
   return NextResponse.json(out, { status, headers: HEADERS })

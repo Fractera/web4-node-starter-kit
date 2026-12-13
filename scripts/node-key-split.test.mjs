@@ -312,6 +312,7 @@ const READERS = {
   'scripts/health-watch.mjs': 'the core\'s notice door (933: the laptop battery at 20, 10, 5 %)',
   'scripts/main-agent-cli.mjs': 'the core\'s doors',
   'scripts/node-commands.mjs': 'the core\'s doors',
+  'lib/agent-kit/turn-cut.cjs': 'the core\'s wake door — a cut turn of the main agent goes on with the node\'s key; an element\'s with its own key first (960)',
   'scripts/retired-names.mjs': 'the core\'s retired-names door — «release» drops the old name\'s route and DNS record with it (957)',
   'scripts/install-agent.mjs': 'the core\'s wake door — the install agent hands the bot to the main agent (934-E4)',
 }

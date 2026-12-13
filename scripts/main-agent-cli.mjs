@@ -715,13 +715,24 @@ if (cmd === 'session') {
   const e = target ? registry().find((s) => s.id === target || addressOf(s.id) === target) : null
   if (target && !e) fail(`no element ${target} in the registry`)
   const service = e ? e.id : 'build'
+  // 960 (fractera.ai 2026-12-13): after `session -- clear` on a walled server the new journal is fe-<id>'s own 0600 file and these two
+  // readers died with a bare EACCES trace. The elements open their Claude folders to the node first (as at every core build), and a journal
+  // still closed is named, never a trace.
+  const openJournals = () => { if (e) try { require('../lib/hosting/element-wall.cjs').openClaudeFolders(ROOT) } catch { /* no wall here */ } }
+  const closedJournal = (err) => fail(err?.code === 'EACCES' || err?.code === 'EPERM'
+    ? `${service}: its journal is closed to the core (${err.code}, the wall of a dedicated server) — the element opens it at the next core build; a look as the element: sudo -n /usr/local/sbin/fractera-element run ${service} -- /usr/bin/tail -c 4000 <the journal>`
+    : `${service}: the journal could not be read — ${err?.message ?? err}`)
   if (what === 'context') {
     // 788-1: one reading for the CLI and the Telegram Pult's gauge — lib/agent-kit/context-window.cjs.
     const folder = e ? itemDir(e.id) : ROOT
     const own = e ? join(ROOT, 'data', 'services', e.id, 'claude') : null
-    const dir = folder ? journalDir(folder, e?.id ?? null) : null
-    if (!dir || !existsSync(dir) || !readdirSync(dir).some((f) => f.endsWith('.jsonl'))) fail(`${service}: no session journal yet — the agent has not talked to a model in its folder`)
-    const c = require('../lib/agent-kit/context-window.cjs').read(folder, { ownConfigDir: own })
+    openJournals()
+    let c = null
+    try {
+      const dir = folder ? journalDir(folder, e?.id ?? null) : null
+      if (!dir || !existsSync(dir) || !readdirSync(dir).some((f) => f.endsWith('.jsonl'))) fail(`${service}: no session journal yet — the agent has not talked to a model in its folder`)
+      c = require('../lib/agent-kit/context-window.cjs').read(folder, { ownConfigDir: own })
+    } catch (err) { closedJournal(err) }
     if (!c) fail(`${service}: the session has no model answer yet — context is empty`)
     const n = (x) => x.toLocaleString('en-US').replace(/,/g, ' ')
     const sid = c.session.slice(0, 8)
@@ -736,7 +747,9 @@ if (cmd === 'session') {
     const folder = e ? itemDir(e.id) : ROOT
     const resume = require('../lib/agent-kit/resume.cjs')
     const own = e ? join(ROOT, 'data', 'services', e.id, 'claude') : null
-    const t = folder ? resume.tail(folder, { id: resume.readMode(ROOT, service)?.conversation ?? null, configDir: own && existsSync(own) ? own : null, turns: Number(flag('--turns')) || 12 }) : null
+    openJournals()
+    let t = null
+    try { t = folder ? resume.tail(folder, { id: resume.readMode(ROOT, service)?.conversation ?? null, configDir: own && existsSync(own) ? own : null, turns: Number(flag('--turns')) || 12 }) : null } catch (err) { closedJournal(err) }
     if (!t) fail(`${service}: no conversation on disk yet`)
     console.log(`===SESSION_TAIL=== ${service} · conversation ${t.id.slice(0, 8)} · ${t.file}\n\n${t.text || '(no words in its last turns)'}`)
     process.exit(0)
@@ -847,7 +860,10 @@ if (cmd === 'task') {
   const work = has('--work')
   const dry = has('--dry')
   const skill = flag('--skill')
-  const skip = new Set(rest.flatMap((w, i) => (w === '--work' || w === '--dry' ? [i] : w === '--skill' || w === '--lang' ? [i, i + 1] : [])))
+  const skip = new Set(rest.flatMap((w, i) => (w === '--work' || w === '--dry' ? [i] : w === '--skill' || w === '--lang' || w === '--within' ? [i, i + 1] : [])))
+  // 960: the task's term — when it passes with no «done» and no report, the node looks once and tells you what it sees (60 min by default)
+  const within = flag('--within') ? Math.round(Number(String(flag('--within')).replace(/m(in)?$/, ''))) : null
+  if (within !== null && !(within >= 1 && within <= 720)) fail('--within <minutes>: 1 to 720')
   const [id, ...words] = rest.filter((_, i) => !skip.has(i))
   // 694 (владелец 2026-11-08: «на каком языке ты отвечаешь на том языке должны отвечать элементы»): каждая задача несёт язык разговора
   // с человеком; `--lang <код>` его задаёт и запоминает (`lib/main-agent/talk-lang.cjs`), дверь `person-lang` пишет его элементу.
@@ -908,7 +924,7 @@ if (cmd === 'task') {
   // (reply-core), а «закончил» ушёл архитектору. Теперь задача сама ставит один цикл надзора, если его нет; после цикла узел его снимает.
   // Не опрос: событие «закончил» (§6 — ни таймеров, ни опросов без слова архитектора).
   if (!work && !dry && !supervision.byMain(id, ROOT)) supervision.set(id, 'main', { max: 1, root: ROOT })
-  const body = { service: id, text: modes.withWord(work ? text + langLine + REPORT_LAST : text + langLine, work ? 'work' : 'build'), from: 'main agent', about: firstSentence(said, 300), reason: work ? 'main-agent-job' : 'main-agent-task', supervised: supervision.byMain(id, ROOT) }
+  const body = { service: id, text: modes.withWord(work ? text + langLine + REPORT_LAST : text + langLine, work ? 'work' : 'build'), from: 'main agent', about: firstSentence(said, 300), reason: work ? 'main-agent-job' : 'main-agent-task', supervised: supervision.byMain(id, ROOT), ...(within ? { within } : {}) }
   if (dry) {
     console.log(`===TASK_DRY=== ${id} → session ${session}${work && !grouped ? ' (this element has no skill groups: one session, the job goes into it with its word)' : ''}\n${body.text}`)
     process.exit(0)
@@ -1061,7 +1077,10 @@ if (cmd === 'where') {
     // (навык назван в тексте: `--skill` у `task` — навык A2A-карточки, не агента).
     const ask = `; спросить: npm run task -- ${e.id} "skill answer-the-leader — where does development stand?" --work`
     const midStep = ['building', 'checking', 'planning'].includes(dev?.state)
-    if (pulse?.event === 'turn-error') loud.push(`⛔ ${name}: ход оборван (${pulse.error}) в ${hhmm(pulse.at)}${pulse.details ? ` — ${firstSentence(pulse.details, 80)}` : ''}${pulse.last ? `; последнее: «${firstSentence(pulse.last, 80)}»` : ''}${midStep ? ask : ''}`)
+    // 960: how long the cut has stood and how many times the node continued it (`lib/agent-kit/turn-cut.cjs`, its count in the element's space)
+    const cutTries = (readJson(join(ROOT, 'data', 'services', e.id, 'turn-cut.json'), null)?.tries ?? []).filter((x) => Date.now() - Date.parse(x) < 3_600_000).length
+    const cutStood = pulse?.event === 'turn-error' ? Math.max(0, Math.round((Date.now() - Date.parse(pulse.at)) / 60_000)) : 0
+    if (pulse?.event === 'turn-error') loud.push(`⛔ ${name}: ход оборван (${pulse.error}) в ${hhmm(pulse.at)}, стоит ${cutStood} мин, продолжен узлом ${cutTries} раз${pulse.details ? ` — ${firstSentence(pulse.details, 80)}` : ''}${pulse.last ? `; последнее: «${firstSentence(pulse.last, 80)}»` : ''}${midStep ? ask : ''}`)
     // 686-9 (замер 2026-11-08 18:08: s8y6x отчитался в 16:15:29, узел закрыл его по его же «закончил», хук конца хода не успел — сводка
     // сказала «обрезан»): отчёт ядру (`reply-core` → `data/services/<id>/core-report.json`) после начала хода — ход закончен.
     else if (pulse?.event === 'turn-start' && !live.has(e.id) && (() => { const r = readJson(join(ROOT, 'data', 'services', e.id, 'core-report.json'), null); return r && Date.parse(r.at) >= Date.parse(pulse.at) })()) {
