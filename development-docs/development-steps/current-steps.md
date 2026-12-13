@@ -27,11 +27,12 @@ ownAgentOf asks; Pult lag tile two buttons. Build card e115d012 waits for his ye
 skip, tile; Roma presses «Обновить»), then release 1.3.42 → servers update once (1.3.41+1.3.42). 962-5b: release-template skill — plain
 ru/en notes per template release (not done yet).
 
-**963 (Roma 998, 1001: fractera.ai's file «eyes for every element and an outside reviewer», kept in data/services/build/channel/telegram/
-inbox/1797202594287-AgAD9SEAAntz-VA.md):** his decision — work started by the node → I review; an element's own work → its own eyes and
-review-page on its own fuel, the core never woken. Plan sent 1002, card 1e540eb5: (1) core door POST /api/node/eyes, element key, own
-addresses only; (2) both templates' eyes.mjs through it + an instruction line for both (two template releases); (3) the 134 checks later,
-when fractera.ai sends its script. Build card e115d012 dropped: ONE build for 962 + 963 after his yes.
+**963 (Roma 1004: «построил сейчас»):** core 531ec72d — POST /api/node/eyes (element key, own path only, listed in ELEMENT_DOORS),
+the self-review law in the element instruction source; templates committed in the workshops (custom 8ea6fe1, native 0ed9f09: eyes.mjs
+through the door when the core script is unreadable, use-eyes, CLAUDE.md), dry releases green (custom v0.3.291, native v0.1.107).
+Prebuild green, prove:build-wall OK. ONE run card (logs/962-963-release-templates-and-core-build.sh): releases with his gh key → pins →
+workbench push → core build. After it: live proofs (eyes door: own path → PNG, neighbour → 400, fake key → 401; 962 cards), then
+Fractera 1.3.42 release, servers update once. The 134 checks (fractera.ai's script) — a later step.
 
 **NEXT, in order:**
 1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
