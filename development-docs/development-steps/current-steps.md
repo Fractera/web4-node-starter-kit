@@ -20,13 +20,12 @@ stop-line test accepted «Сброс во вторник»), **1.3.41 (960: a cu
 the walled journal) = Fractera main = fork main = ae2eb314.** Both servers were on 1.3.40 (958 live there: Roma's screenshot, 10 «Превью» first).
 960 live-proven here on i9eon (fake server_error → continued after 30 s; fake rate_limit → untouched; its side effects cleaned).
 
-**NOW — 962 (Roma 965–976, 13 Dec 22:10–22:20):** (a) DONE 2302103a: the Stop guard refuses a Telegram turn answered only in the terminal
-(channel lines are isMeta+origin.kind channel — the guards were blind to Telegram turns). (b) Hole 1: a server's Pult/banner show a release
-only after a fetch (button «Проверить снова», main-agent session start, core start) — my offer: fetch on Pult open, at most once an hour.
-(c) Hole 2: element-lag.cjs skips `born` elements — a person's old custom elements never get a tile; Roma wants a banner IN the element's
-Mini App → window «что нового» → «Обновить» / «Пропустить на сутки». Element-style mocks 986–988 approved (989: «Вот отлично … запускаю
-в работу», he updates the servers ONCE with both; card ab14fd3b dropped). Plan new-steps/962/962-main.md (core-only:
-the element's «Ждёт вас» = core's my-agent asks; options since custom v0.3.287) sent 991, card 5f69f733 waits for his yes → code.
+**NOW — 962 (Roma 965–993, 13 Dec):** 962-1 2302103a (Telegram-turn guard). 962-2..5 code 46a2e00e (prebuild green): `lookHourly`
+(lib/deploy/update-state.ts) on Pult/element-app open; lib/web4-items/template-lag.cjs (born elements behind their pin, card id =
+sha1(962:id:target)[0:8], skip 24 h, offer via scripts/template-offer-run.mjs, settle → `taken` + deploy in lag-door); element card in
+ownAgentOf asks; Pult lag tile two buttons. Build card e115d012 waits for his yes. After the build: live proofs (dqtfc card via my-agent,
+skip, tile; Roma presses «Обновить»), then release 1.3.42 → servers update once (1.3.41+1.3.42). 962-5b: release-template skill — plain
+ru/en notes per template release (not done yet).
 
 **NEXT, in order:**
 1. Card ab14fd3b «обнови fractera.ai до 1.3.41» (PUT 22:07, Roma answers «готово» in chat) → then aifa.dev the same way. Before/after a walled element bot «привет».
