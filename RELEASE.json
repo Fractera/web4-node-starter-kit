@@ -1,18 +1,12 @@
 {
-  "version": "1.3.42",
-  "date": "2026-12-13",
+  "version": "1.3.43",
+  "date": "2026-12-14",
   "notes": {
     "en": [
-      "An update is seen where you look: the Pult and every element's app check for a new release when you open them, at most once an hour — no button needed.",
-      "An element created earlier and behind its template shows «Update» / «Skip for a day» in its own app and in the Pult; «Update» gives the merge to its own agent, then it goes live again.",
-      "Every element can look at its own pages, on a server too, and reviews them on its own subscription before showing them to you.",
-      "An answer to a message from Telegram always goes back to Telegram."
+      "A skill of your own in your node no longer stops an update: the check before the build tests only Fractera's skills (the update to 1.3.42 stopped on it on a server)."
     ],
     "ru": [
-      "Обновление видно там, куда вы смотрите: Пульт и приложение каждого элемента сами проверяют новый релиз при открытии, не чаще раза в час — без кнопок.",
-      "Элемент, созданный раньше и отставший от шаблона, показывает в своём приложении и в Пульте «Обновить» / «Пропустить на сутки»; «Обновить» поручает слияние его агенту.",
-      "Каждый элемент может сам посмотреть на свои страницы, и на сервере тоже, и проверяет их на своей подписке, прежде чем показать вам.",
-      "Ответ на сообщение из Telegram всегда уходит в Telegram."
+      "Ваш собственный навык на узле больше не останавливает обновление: проверка перед сборкой судит только навыки Fractera (на сервере обновление до 1.3.42 остановилось именно на этом)."
     ]
   }
 }

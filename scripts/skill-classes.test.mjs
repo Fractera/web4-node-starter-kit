@@ -12,9 +12,16 @@ const GUARD = join(ROOT, 'scripts', 'check-skill-classes.mjs')
 const SKILLS = join(ROOT, '.claude', 'skills')
 let failed = 0
 const check = (name, ok, out = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); if (!ok) { failed++; console.log(out.split('\n').slice(-6).join('\n')) } }
+// 964 (fractera.ai 2026-12-14, 1.3.40 → 1.3.42 rolled back): only the skills Fractera released — the ones git tracks. A person's own
+// skill folder (CLAUDE.md §6) is not in git; copied here it was judged by the owner's strict rules and stopped every update of that node.
+const released = (() => {
+  const r = spawnSync('git', ['ls-files', '--', '.claude/skills/*/SKILL.md'], { cwd: ROOT, encoding: 'utf8' })
+  if (r.status !== 0) return null
+  return new Set(r.stdout.split('\n').map((l) => l.split('/')[2]).filter(Boolean))
+})()
 const copy = () => {
   const dir = mkdtempSync(join(tmpdir(), 'skill-classes-'))
-  for (const n of readdirSync(SKILLS)) if (existsSync(join(SKILLS, n, 'SKILL.md'))) { mkdirSync(join(dir, n)); copyFileSync(join(SKILLS, n, 'SKILL.md'), join(dir, n, 'SKILL.md')) }
+  for (const n of readdirSync(SKILLS)) if (existsSync(join(SKILLS, n, 'SKILL.md')) && (!released || released.has(n))) { mkdirSync(join(dir, n)); copyFileSync(join(SKILLS, n, 'SKILL.md'), join(dir, n, 'SKILL.md')) }
   return dir
 }
 // 910-8: an empty workshop folder of its own — a node's leftover template copy never decides this test (✗ 1.3.21 on fractera.ai)
@@ -42,7 +49,7 @@ try {
   const w = mkdtempSync(join(tmpdir(), 'shops-')); dirs.push(w)
   mkdirSync(join(w, 'fractera-native-item-starter', '.claude', 'skills', 'build-skills', 'skills', 'use-i2i'), { recursive: true })
   writeFileSync(join(w, 'fractera-native-item-starter', '.claude', 'skills', 'build-skills', 'skills', 'use-i2i', 'SKILL.md'), '---\nname: use-i2i\ndescription: probe\n---\n')
-  const shop = (...extra) => { const r = spawnSync(process.execPath, [GUARD, '--workshops', w, ...extra], { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') } }
+  const shop = (...extra) => { const r = spawnSync(process.execPath, [GUARD, '--core-skills', a, '--workshops', w, ...extra], { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') } }
   const r4 = shop('--as-other-node')
   check('a template copy on another person\'s node is a debt, never a failure', r4.code === 0 && r4.out.includes('not the owner\'s, not checked'), r4.out)
   const r5 = shop('--as-owner-node')
