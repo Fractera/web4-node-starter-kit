@@ -45,11 +45,11 @@ function page(lang: "en" | "ru", site: string, nonce: string, error?: string) {
   const checks = STATEMENTS[lang].map((s, i) => `<label><input type="checkbox" name="c${i}" value="1"> ${esc(s)}</label>`).join("")
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(w.title)}</title><style>
+:root{color-scheme:only light}
 body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#111;background:#fff}
 h1{font-size:22px} .site{font-family:ui-monospace,monospace;background:#f3f3f3;padding:2px 6px;border-radius:4px}
 label{display:block;margin:10px 0} input[type=text]{font:inherit;padding:6px 8px;width:100%;box-sizing:border-box;margin-top:6px}
 button{margin-top:16px;font:inherit;padding:8px 14px;cursor:pointer} .err{color:#b42318;margin-top:12px}
-@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.site{background:#222}}
 </style></head><body>
 <h1>${esc(w.title)}: <span class="site">${esc(site)}</span></h1><p>${esc(w.lead)}</p>
 <form method="post">${checks}<input type="hidden" name="site" value="${esc(site)}"><input type="hidden" name="nonce" value="${esc(nonce)}">

@@ -5,6 +5,7 @@ import asks from "@/lib/node/person-asks.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import webapp from "@/lib/node/telegram-webapp.cjs"
 import back from "@/lib/node/tg-app/back.cjs"
+import day from "@/lib/node/tg-app/day.cjs"
 import { closeAsk, saveSecret, type Ask } from "@/lib/node/person-secret-save"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 
@@ -96,8 +97,7 @@ ${ask.secret?.kind === "github" && ask.secret.where ? `<p class="lead">${esc(w.g
   return `<!doctype html><html lang="${lang}"${mail ? ' class="mail"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(w.title)}</title>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#111;--hint:#6b7280;--btn:#2481cc;--btnfg:#fff;--field:#f3f4f6}
-@media (prefers-color-scheme:dark){:root{--bg:#17212b;--fg:#f5f5f5;--hint:#8b9aa7;--field:#242f3d}}
+:root{color-scheme:only light;--bg:#fff;--fg:#111;--hint:#6b7280;--btn:#2481cc;--btnfg:#fff;--field:#f3f4f6}
 *{box-sizing:border-box}body{margin:0;padding:20px 16px;font:16px/1.45 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
 h1{font-size:20px;margin:0 0 8px}.lead{color:var(--hint);margin:0 0 16px}label{display:block;font-size:14px;margin:0 0 6px}
 .row{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;padding:12px;border-radius:10px;border:1px solid transparent;background:var(--field);color:var(--fg)}
@@ -105,7 +105,7 @@ button{font:inherit;font-weight:600;padding:12px 16px;border:0;border-radius:10p
 button:disabled{opacity:.5}.ghost{width:auto;margin:0;background:var(--field);color:var(--fg);font-weight:500}
 a{color:var(--btn)}.err{color:#e5484d;min-height:1.2em;margin:8px 0 0}.ok{color:#30a46c;margin:12px 0 0}
 #m{width:100%}.gap{margin-top:14px}.ghost.wide{width:100%;margin-top:10px}
-html.mail{color-scheme:light;--bg:#fff;--fg:#111827;--hint:#6b7280;--btn:#2563eb;--btnfg:#fff;--field:#eff6ff}body.mail{padding:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--field)}.mail .top{background:var(--bg);padding:17px 16px 10px;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+html.mail{--bg:#fff;--fg:#111827;--hint:#6b7280;--btn:#2563eb;--btnfg:#fff;--field:#eff6ff}body.mail{padding:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--field)}.mail .top{background:var(--bg);padding:17px 16px 10px;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
 .mail #back{display:inline-flex;align-items:center;gap:8px;width:auto;margin:-4px 0 -2px;padding:4px 0;background:none;color:var(--btn);font-weight:400}.mail h1{font-size:18px;line-height:1.3;margin:0}.mail .top p{color:var(--hint);font-size:14px;margin:2px 0 0}
 .mail main{flex:1;padding:20px 12px}.mail h2{font-size:22px;line-height:1.25;margin:0 6px 12px}.mail h2 label{display:inline;font-size:inherit;margin:0}.mail .card{background:var(--bg);border-radius:14px;padding:14px;display:flex}.mail .card input{border-color:color-mix(in srgb,var(--fg) 28%,transparent);background:transparent}
 .mail .safe{color:var(--hint);font-size:14px;margin:14px 6px 0;text-wrap:pretty}.mail .err,.mail .ok{margin:10px 6px 0}.mail .dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding:12px 12px calc(12px + env(safe-area-inset-bottom))}.mail .dock button{margin:0;border-radius:13px}
@@ -114,9 +114,8 @@ html.mail{color-scheme:light;--bg:#fff;--fg:#111827;--hint:#6b7280;--btn:#2563eb
 (function(){
 var C=${cfg};var h=new URLSearchParams(location.hash.slice(1));var init=h.get('tgWebAppData')||'';
 // 1004: the Mini App never wears Telegram's night, its step 4 of 5 neither
-function day(t){var x=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(t.bg_color||'');return !!x&&(parseInt(x[1],16)*299+parseInt(x[2],16)*587+parseInt(x[3],16)*114)/1000>=128}
 function post(t,d){try{if(window.TelegramWebviewProxy)return window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d||{}));if(window.external&&'notify'in window.external)return window.external.notify(JSON.stringify({eventType:t,eventData:d||{}}));window.parent.postMessage(JSON.stringify({eventType:t,eventData:d||{}}),'*')}catch(e){}}
-try{var th=JSON.parse(h.get('tgWebAppThemeParams')||'{}');if(C.mail&&!day(th))th={};var r=document.documentElement.style;if(th.bg_color)r.setProperty('--bg',th.bg_color);if(th.text_color)r.setProperty('--fg',th.text_color);if(th.hint_color)r.setProperty('--hint',th.hint_color);if(th.button_color)r.setProperty('--btn',th.button_color);if(th.button_text_color)r.setProperty('--btnfg',th.button_text_color);if(th.secondary_bg_color)r.setProperty('--field',th.secondary_bg_color)}catch(e){}
+${day.FORM}
 post('web_app_ready');post('web_app_expand');
 // 927 (Roma, Telegram 4511: «не работает кнопка вернуться назад … пришлось перегружать приложение»): Telegram's «Назад» over this form —
 // back to the Mini App screen that opened it (its «Ключи», a card), or the form closes when it was opened straight from the bot's button

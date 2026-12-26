@@ -15,7 +15,7 @@ A step or a substep closes on **two** proofs from different planes — otherwise
 |---|---|
 | the tree | is the code well-formed — guards, types, structure |
 | the wire | what the node actually answers — status, headers, body of a door or a page |
-| the eye | what a person sees — a real browser, both themes, a narrow screen, a real mouse |
+| the eye | what a person sees — a real browser, a narrow screen, a real mouse |
 | the data | what was written — a row, a file, a commit, a tag on GitHub |
 | the story | is this the thing that was ASKED for — the owner's word |
 

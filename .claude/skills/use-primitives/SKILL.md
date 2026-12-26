@@ -113,7 +113,7 @@ the build, is a **tool** — `_tools/`, `use-tools`.
 
 - `npm run check:typography`, `check:dialogs`, `check:contrast`, `check:layout` — each guards a
   different primitive's territory.
-- Open the thing in **both themes** and in a narrow window; then reach it with the keyboard alone —
+- Open the thing in the day theme (the only one, step 1004) and in a narrow window; then reach it with the keyboard alone —
   Tab in, Escape out. A window you cannot leave without a mouse is broken however it looks.
 - If you wrote something that felt like it should already exist, say so in your report: that is how
   the missing primitive gets noticed instead of being re-invented a fourth time.

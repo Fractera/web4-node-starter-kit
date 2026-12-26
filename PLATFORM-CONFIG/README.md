@@ -2,7 +2,8 @@
 
 Holds `platform-config.json`: the owner's feature switches. Ten booleans under `features` —
 `topMenu`, `footerPages`, `cookieBanner`, `offlineCache`, `auth`, `breadcrumbs`, `faq`,
-`themeToggle`, `widthToggle`, `languageSwitcher` — plus the parallel-routing mode.
+`themeToggle`, `widthToggle`, `languageSwitcher` — plus the parallel-routing mode. `themeToggle` is still read and
+draws nothing: one theme, the day one (step 1004).
 
 ## How it works
 

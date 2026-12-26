@@ -314,8 +314,8 @@ type only when the owner has confirmed the number is hard, never on your own rea
 
 - `check:sections` — every kind has a specimen, colours are tokens, fills carry their pairs.
 - `check:typography`, `check:layout`, `check:contrast` — text through the primitives, no size that
-  shrinks as the screen grows, contrast that survives both themes.
-- Open the catalogue page and look at the specimen in **both** themes and in a narrow window.
+  shrinks as the screen grows, contrast that holds in the day theme, the only one (step 1004).
+- Open the catalogue page and look at the specimen in a wide and in a narrow window.
 - Read the page you built with JavaScript off: a server renderer plus an island degrades visibly; a
   renderer that drew nothing without scripts is the mistake this layer is shaped to prevent.
 

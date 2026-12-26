@@ -67,6 +67,7 @@ const light = args.includes('--light')
 const theme = dark ? 'dark' : light ? 'light' : null
 const context = await browser.newContext({ viewport: { width, height }, colorScheme: dark ? 'dark' : 'light', javaScriptEnabled: !noJs, ...(locale ? { locale } : {}) })
 // 🔒 ТЕМА — ВЫБОРОМ ПОСЕТИТЕЛЯ, НЕ ТОЛЬКО СХЕМОЙ СИСТЕМЫ. ✗ Измерено 2026-11-12 (725, живая проверка вкладки «Инструменты»):
+// (с шага 1004 у наших страниц одна тема, дневная: `--dark` — телефон ночью, и страница обязана выглядеть на нём так же)
 // `--dark` ставил лишь `prefers-color-scheme`, а тема по умолчанию — «light» (`NEXT_PUBLIC_DEFAULT_THEME`, `shell-init.tsx`) и
 // схему системы не читает — каждый «тёмный» скриншот был светлым, и проверка «обе темы» молча проверяла одну. Теперь «глаза» ставят
 // cookie выбора `fractera-theme` (тот же, что пишет переключатель, `shared-prefs.ts`) в ту тему, что названа в строке ===EYES===.

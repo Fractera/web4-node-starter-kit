@@ -2,29 +2,6 @@
   "_": "Cards of the reusable parts of this folder (node step 725-1). One card per part; the map is lib/parts/PARTS.json.",
   "parts": [
     {
-      "id": "theme-init",
-      "kind": "composite",
-      "path": "components/theme-init.tsx",
-      "export": "ThemeInit",
-      "what": {
-        "en": "The theme script that runs before the first paint, so a dark page never flashes light; a re-export of the shell's init.",
-        "ru": "Скрипт темы до первой отрисовки, чтобы тёмная страница не мигала светлой; переадресация к инициализации оболочки."
-      },
-      "how": "Put <ThemeInit /> in the <head> of a layout that owns <html>.",
-      "words": {
-        "en": [
-          "theme script",
-          "dark mode flash",
-          "theme init"
-        ],
-        "ru": [
-          "скрипт темы",
-          "мигание темы",
-          "тёмная тема при загрузке"
-        ]
-      }
-    },
-    {
       "id": "not-found-content",
       "kind": "composite",
       "path": "components/not-found-content.tsx",
@@ -117,21 +94,22 @@
       "id": "theme-provider",
       "kind": "composite",
       "path": "components/shell/theme-provider.client.tsx",
-      "export": "ThemeProvider, useTheme",
+      "export": "ThemeProvider",
       "what": {
-        "en": "The theme provider of the shell: light, dark or system, kept in the browser, the class on <html>.",
-        "ru": "Поставщик темы оболочки: светлая, тёмная или системная, хранится в браузере, класс на <html>."
+        "en": "One theme, the day one: takes the class dark off <html> whoever puts it there; no cookie, no system scheme and no switch names a theme.",
+        "ru": "Одна тема, дневная: снимает класс dark с <html>, кто бы его ни поставил; ни cookie, ни схема системы, ни переключатель тему не выбирают."
       },
-      "how": "Wrap the body in <ThemeProvider>; read with useTheme().",
+      "how": "Wrap the body in <ThemeProvider>; there is nothing to read from it.",
       "words": {
         "en": [
           "theme provider",
-          "dark mode"
+          "day theme",
+          "light theme only"
         ],
         "ru": [
           "тема",
-          "тёмная тема",
-          "переключение темы"
+          "дневная тема",
+          "только светлая тема"
         ]
       }
     }

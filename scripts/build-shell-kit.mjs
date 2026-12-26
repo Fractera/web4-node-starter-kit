@@ -37,7 +37,7 @@ const common = {
   jsx: 'automatic',
   tsconfig: join(ROOT, 'tsconfig.json'),
   plugins: [shims],
-  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_DEFAULT_THEME': 'undefined' },
+  define: { 'process.env.NODE_ENV': '"production"' },
   logOverride: { 'module-level-directive': 'silent' },
   legalComments: 'none',
   write: false,

@@ -42,8 +42,7 @@ function page(w: Words, lang: string, head: string, lead: string, link: { href: 
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(w.title)}</title>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#111;--hint:#6b7280;--btn:#2481cc;--btnfg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#17212b;--fg:#f5f5f5;--hint:#8b9aa7}}
+:root{color-scheme:only light;--bg:#fff;--fg:#111;--hint:#6b7280;--btn:#2481cc;--btnfg:#fff}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,system-ui,sans-serif}
 main{max-width:420px;margin:0 auto;padding:32px 20px}
 h1{font-size:22px;margin:0 0 8px}

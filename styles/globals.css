@@ -21,6 +21,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* 1004 (Roma, the owner of Fractera, 2026-12-23: «Не нужно использовать ночную тему … во все приложения»): THE DAY THEME ONLY. Nothing puts
+   `.dark` on <html> any more (components/shell/theme-provider.client.tsx takes it off), so the dark half of the tokens stays written and
+   unused; the browser's own controls, scrollbars and its forced night look follow this line. Guard: scripts/check-day-theme.mjs. */
+:root {
+  color-scheme: only light;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

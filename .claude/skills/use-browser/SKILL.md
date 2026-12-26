@@ -47,8 +47,9 @@ It prints the browser, the answer and the title, the screenshot path (`logs/eyes
 
 ## 4. Reading a page like a person
 
-- Both themes (`--dark`, `--light`) and a narrow window (`--width 390`) for anything a visitor sees. Without a flag the eyes are a FRESH
-  visitor — no saved theme, a light system — so a page's own default shows (922-5: a forced «light» once made a false defect).
+- A narrow window (`--width 390`) for anything a visitor sees. One theme, the day one (step 1004; Roma, 2026-12-23): `--dark` is a phone in
+  the night, and our page must look the same on it; a dark picture is never sent to him. Without a flag the eyes are a FRESH visitor — no
+  saved theme, a light system (922-5: a forced «light» once made a false defect).
 - An element's Telegram Mini App — `--telegram`: the page believes it runs inside Telegram's WebView and draws what only Telegram shows
   («Перейти в чат»); without it the shot lacks the very button the person asked for (912-3, Roma 3650).
 - Open what the person opens: `--click "Личный кабинет"` before measuring a drawer; measure the title AND the close button.

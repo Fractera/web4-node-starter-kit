@@ -3,7 +3,6 @@ import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/providers/theme-provider.client";
-import { ThemeInit } from "@/components/theme-init";
 import { AppWidthInit } from "@/components/app-width-init";
 import { buildDesignCss } from "@/lib/design-css";
 import { DrawerProvider } from "@/providers/drawer-provider.client";
@@ -61,10 +60,9 @@ export async function generateMetadata(
 export function generateViewport(): Viewport {
   const cfg = getAppConfig();
   return {
-    themeColor: [
-      { media: "(prefers-color-scheme: light)", color: cfg.themeColors.light },
-      { media: "(prefers-color-scheme: dark)", color: cfg.themeColors.dark },
-    ],
+    // 1004: the day theme only — the browser's bar, its own controls and its forced night look follow the page, never the device
+    themeColor: cfg.themeColors.light,
+    colorScheme: "only light",
   };
 }
 
@@ -124,7 +122,6 @@ export default async function LangLayout({
           <link key={href} rel="stylesheet" href={href} />
         ))}
 
-        <ThemeInit />
         {/* Заставки iOS: без них Safari рисует при запуске установленного
             приложения белый экран — на тёмной теме это выглядит поломкой. */}
         <IosSplash />
@@ -150,7 +147,7 @@ export default async function LangLayout({
           {/* Always-present menu shell (step 160): each menu renders nothing until a
               group enables its slot. DrawerProvider shares the left/right open state
               between the header toggle icons and the drawer panels (sub-step 3).
-              Footer is always present (site furniture + theme/language). */}
+              Footer is always present (site furniture + width/language). */}
           <DrawerProvider>
             <TopMenu lang={lang} />
             {/* 🔒 ПОЛОСА-ПОДСКАЗКА НА ВСЕХ СТРАНИЦАХ — решение владельца

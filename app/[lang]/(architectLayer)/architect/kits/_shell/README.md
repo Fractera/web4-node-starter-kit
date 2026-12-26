@@ -12,8 +12,9 @@ has the sign-in button and the footer has the series of buttons: languages, scre
 - header: project name (links to the project root from any surface), the project menu with two levels and the
   reserved inert buttons, sign-in / account drawer, mobile menu;
 - footer: footer pages when the architect switched them on (public pages — the law applies as to any site), the
-  name linking to the project root, address, socials, width, theme, language;
-- theme, width and language are the visitor's choice for the **whole project**: a cookie on the project domain
+  name linking to the project root, address, socials, width, language;
+- one theme, the day one, on every page that wears the shell (step 1004): no switch, no script, no system scheme;
+- width and language are the visitor's choice for the **whole project**: a cookie on the project domain
   (`.<zone>`; without a domain a host-only cookie, which every port of the machine shares). Switched on any page —
   switched on all. A choice made before 285 in one address is lifted into that cookie on first read.
 
@@ -23,7 +24,7 @@ has the sign-in button and the footer has the series of buttons: languages, scre
 <site>/components/shell/              THE SOURCE — the site element (root, born from the custom template since 915), never a copy
   project-header.tsx project-footer.tsx     the view; reads NO config, draws a ShellData object
   shell-menu / shell-account / shell-toggles / language-switcher (.client)   the islands
-  theme-provider.client.tsx shared-prefs.ts safe-storage.ts               theme and the shared choice
+  theme-provider.client.tsx shared-prefs.ts safe-storage.ts               the day theme and the shared choice
   shell-types.ts shell-href.ts shell-me.client.ts socials.tsx temporary-host.ts
   remote-shell.ts                     services: load ShellData from the site's door at build
 <site>/lib/shell/site-shell-data.ts   the site builds ShellData from its own settings
@@ -78,9 +79,8 @@ export default async function LangLayout({ children, params }: { children: React
 }
 ```
 
-Put the theme and width scripts before paint in `<head>` (the site's `components/theme-init.tsx` and
-`app-width-init.tsx` read the shared cookie through `READ_PREF_JS` from `shared-prefs.ts`), otherwise the page
-flashes the default theme before the island applies the choice.
+Put the width script before paint in `<head>` (the site's `app-width-init.tsx` reads the shared cookie through
+`READ_PREF_JS` from `shared-prefs.ts`), otherwise the page jumps from the default width to the chosen one.
 
 ## When it changes
 
@@ -88,7 +88,7 @@ flashes the default theme before the island applies the choice.
 |---|---|---|
 | menu, footer pages, socials, switches in the site's settings | site deployment | site deployment, then the service's (read at its build) |
 | the view (`components/shell/` of the site) | site release | `shell-kit:add`, commit, tag, deploy — the guard shows the debt until then |
-| a visitor switches theme / width / language | at once, on every open page after reload | the same cookie |
+| a visitor switches width / language | at once, on every open page after reload | the same cookie |
 
 ## Extend it
 
@@ -101,8 +101,7 @@ flashes the default theme before the island applies the choice.
 
 ## What it does not do
 
-No drawers left/right (site-only, passed as `leftSlot` / `rightSlot`); no cookie banner (the site's own); the
-default theme of a first visit still comes from each surface's `NEXT_PUBLIC_DEFAULT_THEME`.
+No drawers left/right (site-only, passed as `leftSlot` / `rightSlot`); no cookie banner (the site's own); no dark theme.
 
 ## Remove it
 

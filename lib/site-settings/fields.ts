@@ -240,7 +240,6 @@ export const SECTIONS: readonly Section[] = [
       { path: "pwa.startUrl", type: "text" },
       { path: "pwa.scope", type: "text" },
       { path: "themeColors.light", type: "color" },
-      { path: "themeColors.dark", type: "color" },
     ],
   },
   {

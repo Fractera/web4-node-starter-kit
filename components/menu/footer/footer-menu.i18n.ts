@@ -4,16 +4,13 @@
 //
 // HEADINGS (the two footer-area titles) cover the FULL language catalogue (82, see
 // config/translations/language-metadata.ts) — same reach as the rest of the localized
-// product. CHROME (copyright + theme labels) stays en/es/ru for now. Any language missing
+// product. CHROME (copyright) stays en/es/ru for now. Any language missing
 // from a map falls back to English.
 
 export type FooterLabels = {
   footerPages: string;   // heading over the footer-page navigation (every group on the footer slot)
   pageSections: string;  // heading over the home-page section scroll links (home only)
   rights: string;
-  system: string;
-  light: string;
-  dark: string;
   social: string;        // aria-label/title for the mobile social-links hamburger
 };
 
@@ -23,10 +20,10 @@ const HEADINGS: Record<string, { footerPages: string; pageSections: string }> = 
   ru: { footerPages: "Страницы футера", pageSections: "Разделы страницы" },
 };
 
-// Copyright + theme-toggle labels. Kept at en/es/ru (English fallback) — extend as needed.
-const CHROME: Record<string, { rights: string; system: string; light: string; dark: string; social: string }> = {
-  en: { rights: "All rights reserved.", system: "Theme: system", light: "Theme: light", dark: "Theme: dark", social: "Social links" },
-  ru: { rights: "Все права защищены.", system: "Тема: системная", light: "Тема: светлая", dark: "Тема: тёмная", social: "Соцсети" },
+// Copyright. Kept at en/es/ru (English fallback) — extend as needed.
+const CHROME: Record<string, { rights: string; social: string }> = {
+  en: { rights: "All rights reserved.", social: "Social links" },
+  ru: { rights: "Все права защищены.", social: "Соцсети" },
 };
 
 export function footerLabels(lang: string): FooterLabels {

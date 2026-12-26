@@ -57,7 +57,7 @@ Measured in a browser on a live server, 2026-08-20 — not inferred from the cod
 | `cookieBanner` | off | `app/[lang]/layout.tsx`, footer menu (the "Cookie settings" button) |
 | `auth` | on | `components/menu/account/account-config.ts` |
 | `offlineCache` | on | `app/[lang]/layout.tsx` |
-| `themeToggle` | on | footer menu — **both clusters**, desktop and mobile |
+| `themeToggle` | on | nowhere since step 1004: one theme, the day one; the switch is still read and draws nothing |
 | `widthToggle` | on | footer menu, desktop cluster |
 | `languageSwitcher` | on | footer menu — **both clusters** |
 | `socials` | on | footer menu — the row of network icons |

@@ -19,7 +19,8 @@ import type { ShellData } from "@/components/shell/shell-types"
 // 🎯 Слово владельца 2026-10-21: «единственное что нам нужно это та самая кнопка войти, которая превращается в кнопку мой аккаунт и
 // содержит оранжевую точку … я бы предпочёл иметь собственное меню для страницы архитектора». Отсюда: меню проекта из CONFIG здесь
 // не показывается (`top: []`), вкладку «Все проекты» ставит островок (`navSlot`), кнопка кабинета есть ВСЕГДА — сторона из
-// настроек, иначе справа. Подвал — только переключатели темы, ширины и языка (владелец: «Только переключатели (Рекомендую)»).
+// настроек, иначе справа. Подвал — только переключатели ширины и языка (владелец: «Только переключатели (Рекомендую)»); темы нет: она
+// одна, дневная (1004).
 // 🪦 285-3 «шапка ядра = шапка проекта» (данные — дверь сайта `/api/shell/<язык>` на сборке) снята шагом 553.
 export function coreShellData(lang: string): ShellData {
   const cfg = getAppConfig()
@@ -51,14 +52,11 @@ export function coreShellData(lang: string): ShellData {
         { href: `/${lang}/architect`, label: top.architectGroup, roles: [...ARCHITECT_LAYER_ROLES] },
       ],
     },
-    toggles: { theme: featureOn("themeToggle"), width: featureOn("widthToggle"), language: featureOn("languageSwitcher") },
+    toggles: { width: featureOn("widthToggle"), language: featureOn("languageSwitcher") },
     words: {
       menu: top.menu,
       footerPages: ui.footerPages,
       rights: ui.rights,
-      system: ui.system,
-      light: ui.light,
-      dark: ui.dark,
       social: ui.social,
       wide: width.wide,
       normal: width.normal,
