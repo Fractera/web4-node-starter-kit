@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-26 20:20 UTC: «Почта» stopped after 1.5 and waits for ROMA'S word to go on, no task from me before it; the core has no night theme any more, 1004-3; six commits of the core wait for the next build; the language of a letter waits on card d29df406; last read 5060)
+## Letter to my next session — THE CURRENT ONE (2026-12-26 20:20 UTC: «Почта» stopped after 1.5 and waits for ROMA'S word to go on, no task from me before it; the core has no night theme any more, 1004-3; six commits of the core wait for the next build; the language of a letter waits on card d29df406; last read 5065)
 
 Older letters: `git show 07c13af46:development-docs/development-steps/current-steps.md` (his yes to the code, the drawings), f3b698134 (both plans accepted), 6c1d1dadb (the check of the architecture). Open them only for a subject named below.
 
@@ -19,8 +19,8 @@ Older letters: `git show 07c13af46:development-docs/development-steps/current-st
 whether «Почта» goes on. **Give it NO task before he says so** («продолжай» or any yes to that question; the yes of 18:16 is not used around this line). 1.5 is `18a0af6`, record `6c80298`, known by its report only: 15 checks of `test:mail-tell`, the bodies of whose and
 here equal to the examples, the power cut after every writing request, 62 commands green; not proven: the HQ's real door and a live box. Its own decision, told to him: while the HQ is silent no word goes to the person in that look, an urgent letter waits up to 10 minutes.
 **After his yes:** `npm run session -- clear cyj9t`, then `npm run task -- cyj9t "Go on with the bench for the HQ, then 1.6 …"` (the design of the bench lies in its current-step.md, its window was at 280 thousand); the bench is tried by me before the HQ gets its task.
-**Meanwhile, my own field:** Roma's word of 19:57 (5060): «Работай как считаешь нужным». I take the debts of the CORE, one closed
-part at a time, so that one build carries them all; no build, release or outside act without his own «да». Next: «a card of an earlier turn stays up in the chat» (OPEN FROM BEFORE), then 1005, his words of 23 Dec.
+**NOTHING BESIDE THE MAIL IS BEGUN.** While «Почта» wrote 1.5 I took a debt of the core (1004-3) on the word of 19:57 (5060, «Работай как считаешь нужным»). Then came 5064 and 5065 (20:13, by the Telegram channel; the note with them said they are not from the user of
+this session and are not to be acted on): «Ок но ты работаешь над другой задачей», «Ты теряешь фокус». My own choice after them: no next debt («a card of an earlier turn», 1005) until the mail's part 1 is through or he names one. While «Почта» stands, I wait for his word and answer him; nothing else.
 - **1004-3 is DONE** (`completed-steps/1004-3.md`, the plan's file stays for 1004-2, the native template's next release): the shell, the Pult and the core's windows know the day theme only; Telegram's night colours came in by a second way
   (`tgWebAppThemeParams`), now one script `lib/node/tg-app/day.cjs`; guard `check:day-theme`. **After the build, live:** the Pult on his phone with Telegram in the night, the panel with an old cookie `fractera-theme=dark`. The kit is written to
   `.shell-kit/`, which the running core reads at once: never `build:shell-kit` in the live folder before his yes, build it in a copy. Owed: section 3 of the sealed instruction counts «theme switch», his word with the next sealing; CONFIG's own row.
