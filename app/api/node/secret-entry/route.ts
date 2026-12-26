@@ -92,8 +92,8 @@ ${ask.secret?.kind === "github" && ask.secret.where ? `<p class="lead">${esc(w.g
 <button type="button" id="save" disabled>${esc(w.save)}</button>
 <p id="ok" class="ok" role="status"></p>`
     : `<h1>${esc(w.title)}</h1><p class="err">${esc(w.gone)}</p>`
-  const cfg = JSON.stringify({ t: token, admin, quiet: (ask as (Ask & { quiet?: boolean }) | null)?.quiet === true, w: { save: mail?.go ?? w.save, saving: w.saving, show: w.show, hide: w.hide, saved: w.saved, savedBack: w.savedBack, failed: w.failed, errors: { ...w.errors, ...w.adminErrors }, skipped: w.skipped, adminSaved: w.adminSaved, created: w.created, added: w.added } }).replace(/</g, "\\u003c")
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const cfg = JSON.stringify({ t: token, admin, mail: !!mail, quiet: (ask as (Ask & { quiet?: boolean }) | null)?.quiet === true, w: { save: mail?.go ?? w.save, saving: w.saving, show: w.show, hide: w.hide, saved: w.saved, savedBack: w.savedBack, failed: w.failed, errors: { ...w.errors, ...w.adminErrors }, skipped: w.skipped, adminSaved: w.adminSaved, created: w.created, added: w.added } }).replace(/</g, "\\u003c")
+  return `<!doctype html><html lang="${lang}"${mail ? ' class="mail"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(w.title)}</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--fg:#111;--hint:#6b7280;--btn:#2481cc;--btnfg:#fff;--field:#f3f4f6}
@@ -105,16 +105,18 @@ button{font:inherit;font-weight:600;padding:12px 16px;border:0;border-radius:10p
 button:disabled{opacity:.5}.ghost{width:auto;margin:0;background:var(--field);color:var(--fg);font-weight:500}
 a{color:var(--btn)}.err{color:#e5484d;min-height:1.2em;margin:8px 0 0}.ok{color:#30a46c;margin:12px 0 0}
 #m{width:100%}.gap{margin-top:14px}.ghost.wide{width:100%;margin-top:10px}
-body.mail{padding:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--field)}.mail .top{background:var(--bg);padding:20px 16px 12px;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.mail #back{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0 0 4px;padding:4px 0;background:none;color:var(--btn);font-weight:400}.mail h1{font-size:18px;line-height:1.3;margin:0}.mail .top p{color:var(--hint);font-size:14px;margin:2px 0 0}
+html.mail{color-scheme:light;--bg:#fff;--fg:#111827;--hint:#6b7280;--btn:#2563eb;--btnfg:#fff;--field:#eff6ff}body.mail{padding:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--field)}.mail .top{background:var(--bg);padding:17px 16px 10px;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.mail #back{display:inline-flex;align-items:center;gap:8px;width:auto;margin:-4px 0 -2px;padding:4px 0;background:none;color:var(--btn);font-weight:400}.mail h1{font-size:18px;line-height:1.3;margin:0}.mail .top p{color:var(--hint);font-size:14px;margin:2px 0 0}
 .mail main{flex:1;padding:20px 12px}.mail h2{font-size:22px;line-height:1.25;margin:0 6px 12px}.mail h2 label{display:inline;font-size:inherit;margin:0}.mail .card{background:var(--bg);border-radius:14px;padding:14px;display:flex}.mail .card input{border-color:color-mix(in srgb,var(--fg) 28%,transparent);background:transparent}
 .mail .safe{color:var(--hint);font-size:14px;margin:14px 6px 0;text-wrap:pretty}.mail .err,.mail .ok{margin:10px 6px 0}.mail .dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding:12px 12px calc(12px + env(safe-area-inset-bottom))}.mail .dock button{margin:0;border-radius:13px}
 </style></head><body${mail ? ' class="mail"' : ""} data-block="secret-entry">${body}
 <script>
 (function(){
 var C=${cfg};var h=new URLSearchParams(location.hash.slice(1));var init=h.get('tgWebAppData')||'';
+// 1004: the Mini App never wears Telegram's night, its step 4 of 5 neither
+function day(t){var x=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(t.bg_color||'');return !!x&&(parseInt(x[1],16)*299+parseInt(x[2],16)*587+parseInt(x[3],16)*114)/1000>=128}
 function post(t,d){try{if(window.TelegramWebviewProxy)return window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d||{}));if(window.external&&'notify'in window.external)return window.external.notify(JSON.stringify({eventType:t,eventData:d||{}}));window.parent.postMessage(JSON.stringify({eventType:t,eventData:d||{}}),'*')}catch(e){}}
-try{var th=JSON.parse(h.get('tgWebAppThemeParams')||'{}');var r=document.documentElement.style;if(th.bg_color)r.setProperty('--bg',th.bg_color);if(th.text_color)r.setProperty('--fg',th.text_color);if(th.hint_color)r.setProperty('--hint',th.hint_color);if(th.button_color)r.setProperty('--btn',th.button_color);if(th.button_text_color)r.setProperty('--btnfg',th.button_text_color);if(th.secondary_bg_color)r.setProperty('--field',th.secondary_bg_color)}catch(e){}
+try{var th=JSON.parse(h.get('tgWebAppThemeParams')||'{}');if(C.mail&&!day(th))th={};var r=document.documentElement.style;if(th.bg_color)r.setProperty('--bg',th.bg_color);if(th.text_color)r.setProperty('--fg',th.text_color);if(th.hint_color)r.setProperty('--hint',th.hint_color);if(th.button_color)r.setProperty('--btn',th.button_color);if(th.button_text_color)r.setProperty('--btnfg',th.button_text_color);if(th.secondary_bg_color)r.setProperty('--field',th.secondary_bg_color)}catch(e){}
 post('web_app_ready');post('web_app_expand');
 // 927 (Roma, Telegram 4511: «не работает кнопка вернуться назад … пришлось перегружать приложение»): Telegram's «Назад» over this form —
 // back to the Mini App screen that opened it (its «Ключи», a card), or the form closes when it was opened straight from the bot's button
@@ -142,7 +144,7 @@ eye.addEventListener('click',function(){var v=k.type==='password';k.type=v?'text
 k.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!s.disabled)s.click()});
 s.addEventListener('click',function(){
   s.disabled=true;s.textContent=C.w.saving;e.textContent='';
-  fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:C.t,initData:init,secret:k.value})})
+  fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:C.t,initData:init,secret:C.mail?k.value.replace(/[^!-~]+/g,''):k.value})})
   .then(function(r){return r.json().catch(function(){return{ok:false,reason:String(r.status)}})})
   .then(function(d){
     if(d&&d.ok){k.value='';k.disabled=true;eye.disabled=true;s.style.display='none';o.textContent=(tgCanBack?C.w.savedBack:C.w.saved).replace('{tail}',d.tail?' (…'+d.tail+')':'');setTimeout(function(){if(tgCanBack){post('web_app_setup_back_button',{is_visible:false});history.back()}else post('web_app_close')},1500);return}
