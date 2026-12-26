@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-26 13:20 UTC: WE BUILD, a fresh subscription since 13:16; last read 4931, my answer 4933 with the screens of the offers, he owes «Экраны такие?»)
+## Letter to my next session — THE CURRENT ONE (2026-12-26 13:20 UTC: WE BUILD, a fresh subscription since 13:16; last read 4939, my answer 4940; FIRST read the two living documents, the order at the end of «How Roma and I talk»)
 
 Older letters: `git show f23930259:development-docs/development-steps/current-steps.md` (12:00, the whole story of the drawings, 4888 in short), `9db7f2407` (his words of the morning 4809–4835), `923f6f424` (WHAT WAS AGREED about the mail, THE ROUTER'S TEXT). Open them only for a subject named below.
 
@@ -17,7 +17,7 @@ Older letters: `git show f23930259:development-docs/development-steps/current-st
 
 **🔴 4936 (13:19), FIRST NOW: the LANDINGS.** «Хорошо [= his yes to the offers' screens], эти экраны обновили свои лендинги? Дай ссылку на лендинг про почту, хочу быть уверен что там есть все новые экраны в том числе о том как активировать почту при помощи управления браузером и о ярлыках и о сортировке и создании превью». Answered in 4937: the page is half new (new text, old pictures: `public/` comes only with a deploy), do not check by it yet; PROMISED «можно смотреть» with both links after I have looked at every new screen myself. Nothing was sent to him in Telegram since.
 - **cyj9t:** ready at 13:29 (028baa7, 61 screens, the gallery moved to `/images/gallery-2/`), **its DEPLOY RUNS since 13:29:46** (`logs/deploy-state.json`; carries 6.1–6.3 too: harmless, no box is connected and the live core knows no pack `mail-rule` before its build). NEXT: when it is over, `builtAt` of :24701/api/health, every picture of `gallery-2` through https://cyj9t.throughsongs.com answers 200, a sheet of screens 1–2, 5–13, 29–34 LOOKED AT (the last time only my eyes found the old pictures; lazy pictures: fetch the files, `eyes` shows a blank), the page itself at 390 and 1280. Then tell it «deployed» with `npm run task` (it does not write into its folder until then; after that 6.4, 6.7).
-- **feakv:** writes its page (`logs/1015/task-browser-doc.txt`, three drawings), has not reported. Then the same: deploy (never two at once, `curl -X POST localhost:24680/api/node/deploy -H 'content-type: application/json' -d '{"ids":["feakv"]}'`), look, `npm run describe:publish` in its own session.
+- **feakv:** READY at 13:30 (e595d3a, 38 screens; new 5, 12, 13, 21), supervision ended, no new task. NEXT, after cyj9t's deploy: deploy (never two at once, `curl -X POST localhost:24680/api/node/deploy -H 'content-type: application/json' -d '{"ids":["feakv"]}'`), look, `npm run describe:publish` in its own session.
 - **Then ONE message to him:** the two links, which screens are where (mail: the connection with the agent in the browser, the rules and labels, the groups, the offers), honestly what is only drawn and not built. The offers' «Вернуть «Рассылки и офферы»» is MINE, name it.
 
 **MY SIDE OF THE OFFERS IS COMMITTED:** core `w-1015-orders` ce5b452ed (the pack `mail-offers`, haiku, 18 of 18, ten spoiled answers refused, forty letters 25 s; a copy in cyj9t's `pack/next/`), template `w-1015-reply` c5158658 (types and tests green; NOT seen by eye). 6.7 of cyj9t is approved (13:22), section 5.1 of the contract says what the HQ does. NEXT after the landings: the bench: `bash logs/1015/build.sh` (≈ 3 min, only when no deploy runs), `node logs/1015/serve-waits.mjs 25811`, `node logs/1015/rules-look.mjs 25811` (new, never run; `mail-stand.mjs` knows the rules, groups, mailings), the stills beside `agreed/`.
@@ -107,6 +107,8 @@ two unlike things glued into one card «to save room», the browser's live butto
 **Facts:** `claude auth status` → `email` (the agent's own Claude account; on a server each element its own); recall by meaning MIN_SCORE
 0.4 (expected 0.451–0.692, unrelated ≤0.348), 0.12–0.19 s per message; working-process laws file = `.claude/modes/work.md` (32 lines);
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
+
+**26 Dec 13:31 (4939, my yes 4940), HIS STANDING ORDER, EVERY SESSION:** «ты пожалуйста смотри всегда этот документ после того как обновишь сессию прям запомни я именно для этого его и делаю». After this letter, before any work: `sh logs/read-doc.sh https://browser.throughsongs.com/ru` and `… https://cyj9t.throughsongs.com/ru` (the whole text, ≈ 31 and 38 thousand characters; only the part being built if the work is one of them); the pictures only of the screens I build now, right before them; then the built screen beside the drawn one.
 
 ## Measured — do not measure again (evergreen only)
 
