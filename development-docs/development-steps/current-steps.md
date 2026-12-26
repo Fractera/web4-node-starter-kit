@@ -9,13 +9,14 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-26 15:50 UTC: a DESIGN TALK about how the mail handles a letter, NOTHING is being built; last read 4961, mine 4962–4964)
+## Letter to my next session — THE CURRENT ONE (2026-12-26 16:05 UTC: a DESIGN TALK about how the mail handles a letter, NOTHING is being built; last read 4965, mine up to the answer on simple signs)
 
 Older letters: `git show 7b4b23f26:development-docs/development-steps/current-steps.md` (the whole day: the drawings, the release, the offers, the facts for the HQ, the talk word for word); before it f23930259, 9db7f2407, 923f6f424. Open them only for a subject named below.
 
 **ALL IS LIVE.** The core c87fa5324 (built 14:49), custom v0.3.342, native v0.1.113, «Рома 2» kub97 cbd8d6c, «Браузер» feakv e595d3a, «Почта» cyj9t 1b21b57 at `https://mailbox.throughsongs.com/ru` (renamed at 15:03 by his «Да», the old address goes on by 308 until March; the id is cyj9t, its agent is asleep, the supervision of both is off). No card of mine is open. He has the list of what to press (4952); his Gmail is NOT connected yet: the box holds an address without a key.
 
 **🔴 THE TALK (4957, 4959, 4961).** He read the page of the mail and struck at its architecture: no sieve by code, Jev or bare Haiku at the gate, Sonnet for the topic and the matter, the tie in the database, the summary and the letter's number in the graph, no copy of the text, the summary first and a button for the letter. My answer: do not delete, redo the middle. Then files and passwords. **EVERYTHING IS WRITTEN in `new-steps/1015-the-path-of-a-letter.md`: read it first**, it has his words, the scheme, who decides what, where things lie, files, passwords, my trial of the locks, the order of work and section 12, what goes onto the page. Sent at 15:4x: my opinion with two stills (`logs/1015/path/{path,files}.png`) and one question: «Файлы и пароли так, или что-то поменять?»
+**4965, his idea:** a script by simple signs (a door code ≤ 8 characters, a password longer), is there a skill. Answered: no skill for letters; the signs are in CredSweeper (Samsung, MIT); `logs/1015/signs-trial.mjs` hid 19 of 20, spoiled 0 of 152; so a letter with a login AND a password, a key or a sign-in code is stopped by CODE and no model sees it, a door code stays alive in the matter (section 7 rewritten). My open question to him: show the door code right in the summary? (my pick: yes). The two stills of 15:4x show the older three locks: redraw only if he asks.
 
 **NEXT, by his answer.**
 - A «да» or a correction → the marks of the document (🟠 → ✅), then ONE whole task to cyj9t: section 12 onto its page, his words quoted, no small messages; look with `eyes`, deploy, one link to him. He ordered it: «прежде чем продолжим все наши размышления должны лечь документации».
