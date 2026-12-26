@@ -468,6 +468,16 @@
             "by": "Roma, Telegram 4748 and 4776",
             "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
           }
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 53193,
+          "history": 54,
+          "why": "the law of the window: every call re-reads the whole session, so an element's builder resets at about 250 thousand tokens and after every closed part (core step 1020)",
+          "raise": {
+            "by": "Roma, Telegram 4926",
+            "words": "пожалуйста пропиши проблему с которой ты столкнулся в генеральной инструкции по строительству она должна уйти на каждый сервер приходить к тебе и к строителю каждого кастомного элемента"
+          }
         }
       ]
     }
