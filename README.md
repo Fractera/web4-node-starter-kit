@@ -66,9 +66,7 @@ service can be built and replaced alone. The steps were counted in `package.json
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | Microservices for AI agents: a separate server for every solution">
-
-## Microservices for AI agents: a separate server for every solution
+## <img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | Microservices for AI agents: a separate server for every solution">Microservices for AI agents: a separate server for every solution
 
 *Your shop, your site, your search and your memory do not share a roof.*
 
@@ -88,9 +86,7 @@ and the checks in place.
 
 [More about microservices for AI agents](https://fractera.ai/en/ai-workspace-architect/microservices-for-ai-agents)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | AI agent orchestrator: the core holds one standard">
-
-## AI agent orchestrator: the core holds one standard
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | AI agent orchestrator: the core holds one standard">AI agent orchestrator: the core holds one standard
 
 *The core introduces services to each other, and programs, not promises, keep the order.*
 
@@ -109,9 +105,7 @@ another.
 
 [More about the AI agent orchestrator](https://fractera.ai/en/ai-workspace-architect/ai-agent-orchestrator)
 
-<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent inside every service">
-
-## A Claude Code agent inside every service
+## <img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent inside every service">A Claude Code agent inside every service
 
 *Every agent minds its own business and remembers its own talks.*
 
@@ -130,9 +124,7 @@ laws and are good at different things.
 
 [More about Claude Code agents](https://fractera.ai/en/ai-workspace-architect/claude-code-agents)
 
-<img align="left" width="150" height="164" src="public/images/readme/zero-token-architecture.webp" alt="Fractera | Zero token architecture: code runs what repeats">
-
-## Zero token architecture: code runs what repeats
+## <img align="left" width="150" height="164" src="public/images/readme/zero-token-architecture.webp" alt="Fractera | Zero token architecture: code runs what repeats">Zero token architecture: code runs what repeats
 
 *Think once with a model, then let a program do it every day.*
 
@@ -152,9 +144,7 @@ and a sign-in check already written.
 
 [More about zero token architecture](https://fractera.ai/en/ai-workspace-architect/zero-token-architecture)
 
-<img align="left" width="150" height="164" src="public/images/readme/which-ai-model-for-which-task.webp" alt="Fractera | Which AI model for which task">
-
-## Which AI model for which task
+## <img align="left" width="150" height="164" src="public/images/readme/which-ai-model-for-which-task.webp" alt="Fractera | Which AI model for which task">Which AI model for which task
 
 *Do not pay the price of an architect for a reminder.*
 
@@ -172,9 +162,7 @@ asks for no key.
 
 [More about choosing the model](https://fractera.ai/en/ai-workspace-architect/which-ai-model-for-which-task)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-memory.webp" alt="Fractera | AI agent memory: from a file on disk to deep memory">
-
-## AI agent memory: from a file on disk to deep memory
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-memory.webp" alt="Fractera | AI agent memory: from a file on disk to deep memory">AI agent memory: from a file on disk to deep memory
 
 *The cheapest place is searched first, the expensive one last.*
 
@@ -193,9 +181,7 @@ the reply costs one model call at the most.
 
 [More about AI agent memory](https://fractera.ai/en/ai-workspace-architect/ai-agent-memory)
 
-<img align="left" width="150" height="164" src="public/images/readme/knowledge-graph-without-llm.webp" alt="Fractera | Knowledge graph and vectors without an LLM">
-
-## Knowledge graph and vectors without an LLM
+## <img align="left" width="150" height="164" src="public/images/readme/knowledge-graph-without-llm.webp" alt="Fractera | Knowledge graph and vectors without an LLM">Knowledge graph and vectors without an LLM
 
 *The processor you already own does this work, with no key.*
 
@@ -214,9 +200,7 @@ documented doors.
 
 [More about the knowledge graph](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm)
 
-<img align="left" width="150" height="164" src="public/images/readme/auth-and-roles.webp" alt="Fractera | Auth and roles for AI apps: one sign-in, 14 roles">
-
-## Auth and roles for AI apps: one sign-in, 14 roles
+## <img align="left" width="150" height="164" src="public/images/readme/auth-and-roles.webp" alt="Fractera | Auth and roles for AI apps: one sign-in, 14 roles">Auth and roles for AI apps: one sign-in, 14 roles
 
 *You write the app, and somebody else already stands at the door.*
 
@@ -235,9 +219,7 @@ whole domain.
 
 [More about auth and roles](https://fractera.ai/en/ai-workspace-architect/auth-and-roles)
 
-<img align="left" width="150" height="164" src="public/images/readme/nextjs-boilerplate.webp" alt="Fractera | Next.js boilerplate where pages are ready before the request">
-
-## Next.js boilerplate where pages are ready before the request
+## <img align="left" width="150" height="164" src="public/images/readme/nextjs-boilerplate.webp" alt="Fractera | Next.js boilerplate where pages are ready before the request">Next.js boilerplate where pages are ready before the request
 
 *The page was finished before the visitor came, and the database can rest.*
 
@@ -256,9 +238,7 @@ separately, through a door that looks at the role.
 
 [More about the Next.js boilerplate](https://fractera.ai/en/ai-workspace-architect/nextjs-boilerplate)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-project-management.webp" alt="Fractera | AI project management by time and place">
-
-## AI project management by time and place
+## <img align="left" width="150" height="164" src="public/images/readme/ai-project-management.webp" alt="Fractera | AI project management by time and place">AI project management by time and place
 
 *You say a sentence, and it finds its hour in your day.*
 
@@ -277,9 +257,7 @@ your own is added without a build.
 
 [More about AI project management](https://fractera.ai/en/ai-workspace-architect/ai-project-management)
 
-<img align="left" width="150" height="164" src="public/images/readme/mail.webp" alt="Fractera | AI email agent: a letter finds its matter">
-
-## AI email agent: a letter finds its matter
+## <img align="left" width="150" height="164" src="public/images/readme/mail.webp" alt="Fractera | AI email agent: a letter finds its matter">AI email agent: a letter finds its matter
 
 *People write to you, and you see ready matters and replies in Telegram.*
 
@@ -299,9 +277,7 @@ against a second copy of a letter lie in `lib/mail`.
 
 [More about the AI email agent](https://fractera.ai/en/starters/mail)
 
-<img align="left" width="150" height="164" src="public/images/readme/browser.webp" alt="Fractera | AI browser agent: sites, prices and forms">
-
-## AI browser agent: sites, prices and forms
+## <img align="left" width="150" height="164" src="public/images/readme/browser.webp" alt="Fractera | AI browser agent: sites, prices and forms">AI browser agent: sites, prices and forms
 
 *Most sites have no API, so the agent opens the page.*
 
@@ -321,9 +297,7 @@ are data: they do not change the goal.
 
 [More about the AI browser agent](https://fractera.ai/en/starters/browser)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-skills.webp" alt="Fractera | AI agent skills: a catalog of 3,240 checked ones">
-
-## AI agent skills: a catalog of 3,240 checked ones
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-skills.webp" alt="Fractera | AI agent skills: a catalog of 3,240 checked ones">AI agent skills: a catalog of 3,240 checked ones
 
 *Before inventing, the agent asks how others did it.*
 
@@ -341,9 +315,7 @@ composes one out of the best pieces.
 
 [More about AI agent skills](https://fractera.ai/en/ai-workspace-architect/ai-agent-skills)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-workspace-for-teams.webp" alt="Fractera | AI workspace for teams: an agent for every employee">
-
-## AI workspace for teams: an agent for every employee
+## <img align="left" width="150" height="164" src="public/images/readme/ai-workspace-for-teams.webp" alt="Fractera | AI workspace for teams: an agent for every employee">AI workspace for teams: an agent for every employee
 
 *Tell the main agent about a new person, and their desk is ready in minutes.*
 
@@ -362,9 +334,7 @@ between 5 and 8 minutes.
 
 [More about the AI workspace for teams](https://fractera.ai/en/ai-workspace-architect/ai-workspace-for-teams)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-microservices-marketplace.webp" alt="Fractera | A marketplace of microservices for AI agents">
-
-## A marketplace of microservices for AI agents
+## <img align="left" width="150" height="164" src="public/images/readme/ai-microservices-marketplace.webp" alt="Fractera | A marketplace of microservices for AI agents">A marketplace of microservices for AI agents
 
 *Buy a solved problem and put it on the shelf with your own.*
 
@@ -383,9 +353,7 @@ not yet watched a paid purchase go the whole way.
 
 [More about the marketplace of microservices](https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace)
 
-<img align="left" width="150" height="164" src="public/images/readme/run-ai-agents-locally.webp" alt="Fractera | Run AI agents locally: room for a thousand services that sleep">
-
-## Run AI agents locally: room for a thousand services that sleep
+## <img align="left" width="150" height="164" src="public/images/readme/run-ai-agents-locally.webp" alt="Fractera | Run AI agents locally: room for a thousand services that sleep">Run AI agents locally: room for a thousand services that sleep
 
 *A thousand addresses, and only the busy ones use memory.*
 
@@ -404,9 +372,7 @@ measurement.
 
 [More about running AI agents locally](https://fractera.ai/en/ai-workspace-architect/run-ai-agents-locally)
 
-<img align="left" width="150" height="164" src="public/images/readme/home-server-vs-vps.webp" alt="Fractera | Home server vs VPS for AI agents">
-
-## Home server vs VPS for AI agents
+## <img align="left" width="150" height="164" src="public/images/readme/home-server-vs-vps.webp" alt="Fractera | Home server vs VPS for AI agents">Home server vs VPS for AI agents
 
 *Begin on the laptop, and rent a server on the day you need one.*
 
@@ -425,9 +391,7 @@ put a new node there, made from your fork and with its certificates.
 
 [More about the home server and the VPS](https://fractera.ai/en/ai-workspace-architect/home-server-vs-vps)
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-security.webp" alt="Fractera | AI agent security: a wall and a person's last word">
-
-## AI agent security: a wall and a person's last word
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-security.webp" alt="Fractera | AI agent security: a wall and a person's last word">AI agent security: a wall and a person's last word
 
 *We wrote a program that attacks the wall, and we run it.*
 
