@@ -247,7 +247,11 @@
         {
           "at": "2026-12-26",
           "bytes": 4014,
-          "why": "a raise, decided by the core's main agent for the screens 13 and 14 the owner agreed («Хорошо отправляй работу», Telegram 4776): several wishes in one message, whom to answer asked instead of guessed, the minute of a reminder (step 1015, part 3)"
+          "why": "several wishes in one message, whom to answer asked instead of guessed, the minute of a reminder: the agreed screens 13 and 14 (step 1015, part 3)",
+          "raise": {
+            "by": "the core's main agent, by the screens Roma agreed",
+            "words": "Хорошо отправляй работу"
+          }
         }
       ]
     },
