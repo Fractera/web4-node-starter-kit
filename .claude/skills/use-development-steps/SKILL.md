@@ -40,8 +40,10 @@ The test that replaces all others: «if the power went off right now, what of th
 The file is rewritten in place, never appended as a chronicle; a section «measured — do not measure again» survives every reset.
 
 **Nothing is compacted — you reset yourself (step 700).** Compaction loses silently and is off in every node session. The node counts
-your window: from 55 % a line `⟦node · context-window · …⟧` comes with the person's message. It is a judgement, not a threshold — a small
-last task that fits is finished first; a long or new piece of work starts in a clean window; from 85 % — now, at the nearest boundary.
+your window: from 250 thousand tokens a line `⟦node · context-window · …⟧` comes with the person's message. Every call re-reads the whole
+window, so its size is the price of a step (Roma, 2026-12-26, 4924). A small last task that fits is finished first; a long or new piece of
+work starts in a clean window; from 400 thousand — now, at the nearest boundary. Inside a long turn no line comes: measure yourself at
+every commit (`npm run session -- context`) and reset at the end of a closed part.
 Then three moves, without asking the person:
 1. **The letter to your next session** — the section `## Letter to my next session` at the top of `current-steps.md`, rewritten whole,
    «written by me for myself»: where I stand (step, substep, the last commit with its hash) · the person's words of this session

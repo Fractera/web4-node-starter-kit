@@ -66,4 +66,23 @@ t('no journal folder or no answer yet — null (negative)', () => {
 })
 rmSync(home, { recursive: true, force: true })
 
+// 1020: the line to the agent is told by TOKENS — every call re-reads the window (Roma, 2026-12-26, Telegram 4924, 4926).
+const win = req(join(ROOT, 'lib', 'agent-kit', 'window.cjs'))
+t('a window of a million: silent at 249 thousand, asks at 250, «NOW» at 400 (it was silent until 550)', () => {
+  const rec = (tokens) => ({ used: Math.floor(tokens / 10_000), size: 1_000_000, tokens })
+  assert.equal(win.line('build', rec(249_999)), '')
+  assert.match(win.line('build', rec(250_000)), /re-reads all of it\. Decide/)
+  assert.doesNotMatch(win.line('build', rec(399_999)), /reset NOW/)
+  assert.match(win.line('build', rec(400_000)), /reset NOW.*session -- clear --continue/)
+  assert.match(win.line('cyj9t', rec(400_000)), /reset NOW.*npm run reset/)
+})
+t('a small window keeps its shares; a record without tokens is counted by its share; no size — by the share', () => {
+  assert.equal(win.level({ used: 54, size: 200_000, tokens: 108_000 }), '')
+  assert.equal(win.level({ used: 55, size: 200_000, tokens: 110_000 }), 'ask')
+  assert.equal(win.level({ used: 85, size: 200_000, tokens: 170_000 }), 'now')
+  assert.equal(win.level({ used: 25, size: 1_000_000 }), 'ask')
+  assert.equal(win.level({ used: 30 }), '')
+  assert.equal(win.line('build', null), '')
+})
+
 console.log(process.exitCode ? '===CONTEXT_WINDOW_FAILED===' : `===CONTEXT_WINDOW_OK=== ${passed} passed`)

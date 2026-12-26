@@ -412,6 +412,13 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   screen inside and nothing else; what it costs → the person's «да» to what they have not seen yet → `npm run plan -- approve` → the code.
   `npm run task` sends no code work without it, and the elements' guard refuses the write (`npm run plan -- on`). It leaves the goal — stop
   it at once. An app of its own answers to its own person. Skill `supervise-element`, «The plan gate».
+- **The window is the bill** (Roma, 2026-12-26, Telegram 4926: «Такая стратегия экономии токенов очень важна … такой расход … просто
+  чудовищный»; ✗ that day 140 million tokens re-read in two and a half hours, 72 % by the main agent: 300 calls in a window grown to 600
+  thousand): every call re-reads the whole session, so a step costs what the window holds. Reset at about 250 thousand tokens and at the
+  end of every closed part of a long work — the letter, the commit, `npm run session -- clear --continue`; a new piece of work never
+  starts in a big window. Several acts in one call; long output cut at its source; a file already read is not read again; a wait is one
+  background wait, never polling. An element is woken with one whole task, not with small messages, and reset between its parts
+  (`npm run session -- clear <id>`, its record first). Saving never cuts a check, a proof or the person's answer.
 - Subagents are forbidden, except in a skill with the line «Subagent: allowed» and in a session the person confirmed as ultracode in
   Telegram (Opus → Ultracode → «Продолжить»): only there workflows and subagents run, until «выключить» — skill `ultracode-session`.
 - The model by kind of work: Haiku — a simple action, Sonnet — text, Opus — code.
