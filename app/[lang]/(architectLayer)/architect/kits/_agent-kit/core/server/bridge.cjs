@@ -894,6 +894,12 @@ function watchAccount(s) {
 }
 const questions = () => require(path.join(process.cwd(), 'lib', 'node', 'terminal-question.cjs'))
 const moves = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'account-move.cjs'))
+/** 1015 (Roma 4873): the Personal HQ hears that the account was changed and asks the person's browser whether it still answers — `lib/node/claude-moved.cjs`: once for one account, for the login «Браузер» runs on. */
+function tellMoved(service, email) {
+  void require(path.join(process.cwd(), 'lib', 'node', 'claude-moved.cjs')).tell(process.cwd(), service, email)
+    .then((r) => { if (r.told || r.why === 'silent') console.log(`[claude] ${service}: the account was changed — the Personal HQ ${r.told ? 'was told' : 'is silent'}`) })
+    .catch((e) => console.log(`[claude] ${service}: the Personal HQ was not told: ${e?.message ?? e}`))
+}
 async function seeQuestion(s, busy = false) {
   if (session.current(s.service) !== s) return
   const id = modes.baseOf(s.service)
@@ -910,6 +916,7 @@ async function seeQuestion(s, busy = false) {
   if (q) {
     if (s.questionKey === key) return
     s.questionKey = key
+    tellMoved(id, q.to) // a /login typed in a terminal has no other sign
     // ✗ 2026-12-11 02:26: a conversation STARTED as A, moved to B, asked again on C as «A → C» — the person's answer names where it goes (C)
     if (moves().consentFor(process.cwd(), id, q.from, q.to) || moves().consentTo(process.cwd(), id, q.to)) {
       const r = await dialog.choose(s, /^Continue, and don't ask again/)
@@ -2088,6 +2095,7 @@ async function claudeLogin(service, { do: what, code } = {}) {
           console.log(`[claude] ${svc}: the sign-in gave the same account — nothing changed`)
           return 'same'
         }
+        if (!moves().sameAccount(process.cwd(), svc, email)) tellMoved(svc, email)
         st.clear(process.cwd(), login)
         // 1007: the old account's numbers hold nobody back now; the builds and matters they held go on too (`mount.cjs`, each in its own runner)
         renewedRule().forget(process.cwd(), login, email)
