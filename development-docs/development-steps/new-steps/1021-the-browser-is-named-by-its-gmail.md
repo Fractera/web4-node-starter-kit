@@ -1,0 +1,49 @@
+# 1021 — the browser is named by its Gmail. A plan and a still, not a line of code
+
+Written by the core's main agent in the night of 26–27 December 2026. It waits for Roma's own yes; by his word (answered in 5094, 5099, 5101) it goes after the mail.
+
+## His words (26 December, 23:13–23:26, by the Telegram channel)
+5091–5104: «откуда я знаю что такое браузер один и браузер два … показывать gmail с которым связан браузер» · «оба должны показывать браузер с каким Gmail подключён и где мне искать инструмент управления браузером» · «все что касается адресов
+электронной почты и идентификации браузера не работает вообще» · «из-за того что не подключён браузер управление я не смогу сделать подключение почты значит это тупик» · his way out where no name can be had: open a tab in the browser we are
+connected to and ask «Увидели это?».
+
+## What is wrong today
+1. The choice, the end of the window and the home's row say «Browser 1». The contract (`plan-5-contract.md`, §4) forbade to read Chrome's folder, so «Браузер» answered «cannot be named by its gmail», and I accepted it: my mistake.
+2. The helper's model is not given the state: under five green ticks it writes «не могу подтвердить, что браузер подключён», and it names a key in English.
+3. After the end the keys of the step before still hang below.
+4. Nothing says where the browser is governed from.
+
+## The way: a mark of our own
+«Браузер» opens its practice page at the end of the connection anyway. The page gets a one-time mark in its address and writes it into the browser's store of OUR address. The store lies on the disk inside the folder of the profile, in a folder
+named by the address. The core looks for the mark in that one folder of each profile, and the profile that holds it is the one; its name and Gmail stand in `Local State`, which `lib/node/browser.cjs` → `profiles()` reads already.
+
+**Measured, 26 December, 23:48** (Chrome 150, a folder of its own with two profiles, never his): found 10 and 19 ms after the page wrote it, in the right profile alone; the other profile and a mark never written: nothing. The store:
+`<profile>/IndexedDB/http_localhost_<port>.indexeddb.leveldb/000003.log`. **It cannot be guessed instead:** seven profiles on his Mac, the folder of the Claude extension stands in five.
+
+1. «Браузер»: a mark of 24 signs, the page opened by the extension in that browser with `?m=<mark>`.
+2. The page writes it and shows whose browser it is; the tab may be closed.
+3. «Браузер» → the core, a door for it alone: `{ mark }` → `{ found, profile, google }`. The core reads the folder of our one address in every profile, then two fields of `Local State`, nothing else.
+4. Kept by the id the extension gives the browser: `{ google, profile, at }`. A known id is not asked about again; a new one is asked when the window opens or the person presses «Проверить сейчас».
+5. Several browsers: one opening in each unknown one, then the window names them all. «Не знаю, покажи мне их» opens the pages again: on each its Gmail in large letters.
+
+**Where it gives no Gmail:** a profile without a Google account → the profile's name alone. Another computer or a node on a server → no disk to look at: the page itself asks «Увидели это?» with one field, «Как назвать этот браузер?»; his words stay by the id.
+**Looked at and refused:** the extension's own storage (its id lies there beside the sign-in to Claude) · the history of the person · a guess by what is left.
+
+## The stills (`sh logs/1021/draw.sh`: `still.mjs`, `sheet.mjs`; the live screens with made-up people; `logs/1021/shots/sheet.png`)
+1 the choice by Gmail · 2 the end: whose browser, where it is governed from, the key «Управление браузером» in the place of the dead «Попробовать вместе · скоро» · 3 the helper answers what the code knows · 4 the home's row, the Gmail first ·
+5 «Работа в браузере» · 6 the page on the computer.
+
+## Who does what
+- **The core:** `whoseMark(address, mark)` beside `profiles()`, the door for «Браузер» alone, a test with two profiles of a Chrome of its own. Chrome, Edge, Brave, Arc, each by its own folder; macOS, Windows, Linux by the same shape.
+- **«Браузер»:** the mark, the page, `browser: { id, name, google, profile }` in `/api/state`, `was` and `browsers`; the helper's one question gets the state, the step and the names of the keys in the language of the person.
+- **The custom template:** `BrowserState` (`lib/browser/face.ts`), `nameOf` (`lib/browser/moved.mjs`), the choice, the end and the keys after it (`connect.client.tsx`: `closed` when done too), the home's row, the page «Работа в браузере», the
+  window of the Google key («Создаём ключ вместе») by the same name; `authuser=<gmail>` in the address of Google's page.
+
+**Price, an estimate:** about 15 thousand tokens of writing in the core, 30 in «Браузер», 25 in the template; one core build (it rides with the next one), one release of the template, two deploys. A running check costs what it costs today.
+
+## What proves it
+Two profiles → each named right, crossed never · a mark never written → `found: false` · another element asks → 403 · the page closed at once → still found · a profile with no Google account → its name · the extension off → the old words, no wrong
+Gmail · an old «Браузер» or an old core → the screens as today. Live, by his own press: the choice of two, the end, the row.
+
+## Not known, asked of his Chrome alone
+Does the extension ask a permission of its own when a page of ours is opened in a browser not chosen yet; does the answer for a public address (`https_<name>_0.indexeddb.leveldb`) come as fast as for the loopback; what his two browsers are.
