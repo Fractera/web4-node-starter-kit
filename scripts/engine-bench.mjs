@@ -7,7 +7,8 @@
 // Core step 1015, part 2: `mail-ask` — a question of the person about their own mail answered out of the letters: what they want, which letters it stands on, what is said, and when the text of a letter or a search is asked for first.
 // Core step 1015, part 3: `mail-draft` — a reply written in the person's name out of a correspondence and their few words: only what they said, its meaning in their language, the lines and the day it belongs to; or the one question without which it cannot be written.
 // Core step 1015, part 4: `mail-rule` — the person's own words about which letters go together, understood as a rule with its label, and the letters that fit it; `mail-sort` says of every letter which rules it fits.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule [--only <id>] [--lanes 6] [--model sonnet --effort low]
+// Core step 1015, 6.7: `mail-offers` — the mailings of the person's own box told in one phrase, with one line for each, only what stands in them; one call for all the new ones.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers [--only <id>] [--lanes 6] [--model sonnet --effort low]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -19,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -195,10 +196,41 @@ export function gradeRule(w, d, c) {
   if (Boolean(w.english) === /[а-яё]/i.test(d.text)) f.push(`another language: ${d.text}`)
   return f
 }
-const inputOf = (c) => (pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+/** The very words the mail gives with its mailings (the native mail, step 6.7; its own inputs lie in `mail-offers.inputs.json` of its data folder). */
+export function offersOf(c, b) {
+  const words = LANGUAGE[c.words ?? 'ru']
+  return [`DAY ${b.day}`, `WORDS ${words}`, ...(c.rules?.length ? [`RULES ${c.rules.length}`, ...c.rules] : []), ...(c.stands?.length ? [`STANDS ${c.stands.length}`, ...c.stands] : []), `OFFERS ${c.of.length}`,
+    ...c.of.flatMap((id, i) => { const l = b.letters[id]; return [`=== ${i + 1} ===`, `FROM ${l.who} <${l.from}>`, `AT ${l.at}`, `SUBJECT ${l.subject}`, ...l.text.split('\n').filter(Boolean).map((x) => `| ${x}`)] }), '=== END ===', `Every "line" and "phrase" in ${words}.`].join('\n')
+}
+/** The mailings against what is wanted of them: a deal lost, a number from nowhere or a day that is another one tomorrow is a failure, the taste of a line is not. */
+export function gradeOffers(w, d, c) {
+  const f = [], has = (re, t) => new RegExp(re, 'i').test(t), got = d.offers ?? [], phrase = String(d.phrase ?? '').trim(), words = c.words ?? 'ru'
+  if (got.map((o) => o.n).join() !== c.of.map((_, i) => i + 1).join()) return [`the numbers ${got.map((o) => o.n)}`]
+  const by = Object.fromEntries(c.of.map((id, i) => [id, got[i]])), deals = c.of.filter((id) => by[id].deal)
+  if (deals.join() !== c.of.filter((id) => w.deal.includes(id)).join()) f.push(`deals are ${deals.join() || 'none'}`)
+  if (d.deals !== w.deals) f.push(`counts ${d.deals}`)
+  for (const [id, o] of Object.entries(by)) {
+    const l = bench.letters[id], line = String(o.line ?? '').trim(), known = new Set(numbersOf(`${l.subject} ${l.text}`)), stray = numbersOf(line).filter((n) => !known.has(n))
+    if (!line || line.length > 75) f.push(`${id}: ${line.length} characters`)
+    if (stray.length) f.push(`${id}: numbers from nowhere ${stray}`)
+    if (w.until && (o.until ?? '') !== (w.until[id] ?? '')) f.push(`${id}: until ${o.until}`)
+    if (w.rules && [...(o.rules ?? [])].sort().join() !== (w.rules[id] ?? []).join()) f.push(`${id}: rules ${o.rules}`)
+    for (const re of w.line?.[id] ?? []) if (!has(re, line)) f.push(`${id}: does not say ${re}: ${line}`)
+    if (words === 'ru' && !/[а-яё]/i.test(line)) f.push(`${id}: another language: ${line}`)
+  }
+  const all = `${phrase}\n${got.map((o) => o.line).join('\n')}`
+  if (!phrase || phrase.length > 80) f.push(`the phrase has ${phrase.length} characters`)
+  if (words === 'ru' && !/[а-яё]/i.test(phrase)) f.push(`the phrase in another language`)
+  for (const re of w.phrase ?? []) if (!has(re, phrase)) f.push(`the phrase does not say ${re}: ${phrase}`)
+  for (const re of w.notPhrase ?? []) if (has(re, phrase)) f.push(`the phrase says ${re}: ${phrase}`)
+  for (const re of w.silent ?? []) if (has(re, all)) f.push(`says ${re}`)
+  if (/(^|[^а-яёa-z])(сегодня|завтра|послезавтра|today|tomorrow|hoy|mañana)(?![а-яёa-z])/i.test(all)) f.push('a day that is another one tomorrow')
+  return f
+}
+const inputOf = (c) => (pack === 'mail-offers' ? offersOf(c, bench) : pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
 const times = []
 // ── mail-sort: one call holds ten letters ──

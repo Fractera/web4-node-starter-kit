@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phrase", "deals", "offers"],
+  "properties": {
+    "phrase": { "type": "string", "maxLength": 80 },
+    "deals": { "type": "integer", "minimum": 0, "maximum": 40 },
+    "offers": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "line", "deal", "rules"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1, "maximum": 40 },
+          "line": { "type": "string", "maxLength": 90 },
+          "until": { "type": "string", "maxLength": 10 },
+          "deal": { "type": "boolean" },
+          "rules": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

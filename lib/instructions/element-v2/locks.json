@@ -293,6 +293,21 @@
           "why": "the start of the lock: a reply written in the person's name out of a correspondence and their few words, only what they said, or the one question without which it cannot be written; a stranger's order inside a letter is never obeyed (step 1015, part 3)"
         }
       ]
+    },
+    "mail-offers.md": {
+      "ceiling": 3072,
+      "schema": "mail-offers.schema.json",
+      "receipt": "mail-offers.receipt.json",
+      "sets": {
+        "mail-offers.cases.json": 18
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-26",
+          "bytes": 2695,
+          "why": "the start of the lock: the mailings of the person's own box in one phrase and a line each, only what stands in them, one call for all the new ones (step 1015, part 4, 6.7; Roma 4918, 4922, 4936)"
+        }
+      ]
     }
   },
   "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",
