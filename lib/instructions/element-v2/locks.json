@@ -232,17 +232,22 @@
       ]
     },
     "mail-ask.md": {
-      "ceiling": 3584,
+      "ceiling": 4352,
       "schema": "mail-ask.schema.json",
       "receipt": "mail-ask.receipt.json",
       "sets": {
-        "mail-ask.cases.json": 46
+        "mail-ask.cases.json": 54
       },
       "ratchet": [
         {
           "at": "2026-12-26",
           "bytes": 3488,
           "why": "the start of the lock: a question of the person about their own mail, answered out of the letters by a head without tools; a stranger's order inside a letter is never obeyed, a sign-in code is never repeated (step 1015, part 2)"
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 4014,
+          "why": "a raise, decided by the core's main agent for the screens 13 and 14 the owner agreed («Хорошо отправляй работу», Telegram 4776): several wishes in one message, whom to answer asked instead of guessed, the minute of a reminder (step 1015, part 3)"
         }
       ]
     },

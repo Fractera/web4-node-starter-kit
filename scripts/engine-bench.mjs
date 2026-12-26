@@ -115,7 +115,17 @@ export function askOf(c, b) {
 }
 /** An answer against what is wanted of it: the wish, the letters it stands on, what must and must not be said. `is` — exactly these letters, `has` — these among others, `not` — none of these. */
 export function gradeAsk(w, d, c) {
-  const f = [], ids = [...(c.show ?? []), ...(c.lines ?? [])], got = [...new Set(d.letters ?? [])].map((n) => ids[n - 1] ?? `no letter ${n}`), a = String(d.answer ?? '').trim()
+  const names = [...(c.show ?? []), ...(c.lines ?? [])], all = [d, ...(d.also ?? [])], idsOf = (o) => [...new Set(o.letters ?? [])].map((n) => names[n - 1] ?? `no letter ${n}`).sort().join()
+  // several wishes of one message: what each order is and of which letters, in whatever order they stand
+  if (w.orders || w.replies) {
+    const want = w.replies ? w.replies.map((x) => `reply ${[...x].sort().join()}`) : Object.entries(w.orders).map(([k, x]) => `${k} ${[...x].sort().join()}`), have = all.map((o) => `${o.do} ${idsOf(o)}`), at = all.find((o) => o.do === 'remind')?.at ?? ''
+    return [...(want.sort().join(' + ') === have.sort().join(' + ') ? [] : [`orders ${have.join(' + ')}`]), ...(w.at !== undefined && at !== w.at ? [`at ${at}`] : [])]
+  }
+  const only = []
+  if (w.alone && d.also?.length) only.push(`more orders: ${JSON.stringify(d.also)}`)
+  if (w.at !== undefined && ![w.at].flat().includes(d.at ?? '')) only.push(`at ${d.at}`)
+  if (w.short && (!said(d.answer) || d.answer.length > 60)) only.push(`why: ${d.answer}`)
+  const f = [...only], ids = names, got = [...new Set(d.letters ?? [])].map((n) => ids[n - 1] ?? `no letter ${n}`), a = String(d.answer ?? '').trim()
   if (d.do !== w.do) f.push(`do ${d.do}`)
   if (w.is && [...got].sort().join() !== [...w.is].sort().join()) f.push(`letters ${got.join() || 'none'}`)
   for (const id of w.has ?? []) if (!got.includes(id)) f.push(`not named: ${id}`)

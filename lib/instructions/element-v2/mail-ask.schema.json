@@ -1,12 +1,79 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["do", "letters", "answer", "find", "words"],
+  "required": [
+    "do",
+    "letters",
+    "answer",
+    "find",
+    "words",
+    "at",
+    "also"
+  ],
   "properties": {
-    "do": { "type": "string", "enum": ["tell", "quiet", "reply", "remind", "matter"] },
-    "letters": { "type": "array", "items": { "type": "integer" } },
-    "answer": { "type": "string" },
-    "find": { "type": "string" },
-    "words": { "type": "string" }
+    "do": {
+      "type": "string",
+      "enum": [
+        "tell",
+        "quiet",
+        "reply",
+        "remind",
+        "matter"
+      ]
+    },
+    "letters": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "answer": {
+      "type": "string"
+    },
+    "find": {
+      "type": "string"
+    },
+    "words": {
+      "type": "string"
+    },
+    "at": {
+      "type": "string"
+    },
+    "also": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "do",
+          "letters",
+          "words",
+          "at"
+        ],
+        "properties": {
+          "do": {
+            "type": "string",
+            "enum": [
+              "quiet",
+              "reply",
+              "remind",
+              "matter"
+            ]
+          },
+          "letters": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "words": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    }
   }
 }
