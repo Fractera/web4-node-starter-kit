@@ -50,8 +50,9 @@ export function entryForRegistry(id: string, kind: string): Entry | null {
 export function nodeEntries(): NodeEntry[] {
   const out: NodeEntry[] = []
   for (const s of listServices() as unknown as { id: string; kind?: string; a2a?: Entry; off?: unknown }[]) {
-    // 567: выключенный элемент соседям не предлагается — его порт молчит намеренно.
-    if (power.isOff(s)) continue
+    // 567: выключенный элемент соседям не предлагается — его порт молчит намеренно. Спящий предлагается: привратник будит его первым
+    // вызовом. ✗ 26 Dec 2026: this line was older than the sleep (663) and hid the sleeping too, so the door never said «by-rule» (671-3).
+    if (power.switchedOff(s)) continue
     const kind = s.kind === "user" ? "user" : "core"
     const live = readPassport(s.id, kind)
     const url = serviceUrl(s.id)
@@ -107,7 +108,7 @@ function offEntries(): NodeEntry[] {
   const out: NodeEntry[] = []
   for (const s of listServices() as unknown as { id: string; kind?: string }[]) {
     const off = power.offOf(s)
-    if (!off) continue
+    if (!off || power.asleep(s)) continue
     const entry = entryForRegistry(s.id, s.kind === "user" ? "user" : "core")
     if (entry) out.push({ ...entry, id: s.id, url: serviceUrl(s.id), state: "off", off: power.reasonIn(off, "en") })
   }

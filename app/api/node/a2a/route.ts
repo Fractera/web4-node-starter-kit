@@ -15,15 +15,15 @@ import power from "@/lib/web4-items/element-power.cjs"
 // элемента читают одну и ту же папку, поэтому не расходятся.
 export const dynamic = "force-dynamic"
 
-// 671-3 (670-8, «the caller waits»): спит ли сосед — `by-rule` (усыпило правило нагрузки, привратник держит порт и будит на первый
+// 671-3 (670-8, «the caller waits»): спит ли сосед — `by-rule` (`power.asleep`: усыпило правило или рождён спящим, привратник держит порт и будит на первый
 // вызов: вызывающий ждёт холодный старт и повторяет) или `off` (выключил человек: вызов отказывает сразу, с причиной). Реестр читается
 // заново на каждый запрос — признак меняется без перезапуска ядра.
 type Sleep = { sleep: "by-rule" | "off"; reason: string } | { sleep: null }
 function sleepOf(id: string): Sleep {
   try {
     const s = ((power.readRegistry().services ?? []) as { id: string }[]).find((x) => x.id === id)
-    const off = power.offOf(s) as { byRule?: boolean } | null
-    return off ? { sleep: off.byRule ? "by-rule" : "off", reason: power.reasonIn(off, "en") } : { sleep: null }
+    const off = power.offOf(s)
+    return off ? { sleep: power.asleep(s) ? "by-rule" : "off", reason: power.reasonIn(off, "en") } : { sleep: null }
   } catch { return { sleep: null } }
 }
 const withTelegram = <T extends { id: string }>(e: T) => ({ ...e, telegram: telegramConnected(e.id), ...sleepOf(e.id) })

@@ -3,7 +3,7 @@
 // 🎯 Владелец 2026-11-06: «кастомные элементы могли бы отключаться если памяти мало и при обращении к ним активироваться … не случится ли
 // так что мы отключим этого агента а он не сможет принять заявку а2а»; выбор в окне — «Привратник (Рекомендую)».
 // Соседи и A2A стучатся в элемент прямо на его порт (`127.0.0.1:<порт>`, двери `X-Node-Key`) — спящий отвечал бы «соединение
-// отклонено». Привратник слушает порты элементов, которые УСЫПИЛО ПРАВИЛО НАГРУЗКИ (`off.byRule`) и чей паспорт разрешает
+// отклонено». Привратник слушает порты СПЯЩИХ элементов (`power.asleep`: усыпило правило нагрузки или рождён спящим) и чей паспорт разрешает
 // пробуждение (`power.wakeOnCall`): первое соединение он принимает и придерживает, отпускает порт, будит элемент
 // (`element-power on --by-rule`), ждёт его двери здоровья и передаёт придержанное соединение элементу байт в байт.
 // 🔒 Не трогает: элемент, выключенный человеком (его выбор), `never` и `manual` (у них нет `wakeOnCall`), работающий элемент.
@@ -43,14 +43,13 @@ async function waitHealthy(port, health) {
   }
   return false
 }
-/** Кого сторожить: усыплённые правилом элементы с `wakeOnCall`. */
+/** Кого сторожить: спящие элементы с `wakeOnCall` — усыплённые правилом и рождённые спящими. */
 function sleepers() {
   let services = []
   try { services = power.readRegistry(ROOT).services || [] } catch { return new Map() }
   const out = new Map()
   for (const s of services) {
-    const off = power.offOf(s)
-    if (!off || !off.byRule || !Number.isInteger(s.port)) continue
+    if (!power.asleep(s) || !Number.isInteger(s.port)) continue
     if (readElementProps(paths.entryDir(s))?.power?.wakeOnCall !== true) continue
     out.set(s.id, s)
   }
@@ -111,7 +110,7 @@ function refresh() {
   for (const [id, entry] of want) if (!guarded.has(id)) guard(id, entry)
 }
 
-log('привратник пущен: сторожит порты элементов, усыплённых правилом нагрузки (wakeOnCall)')
+log('привратник пущен: сторожит порты спящих элементов (wakeOnCall)')
 refresh()
 let timer = null
 try {

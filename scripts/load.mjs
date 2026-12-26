@@ -65,6 +65,7 @@ const rows = services.map((s) => {
     offReason: off ? power.reasonIn(off, 'ru') : null,
     // 663-3: усыплён правилом нагрузки (`off.byRule`) и его вес в тот момент — по ним правило вернёт элемент.
     byRuleOff: Boolean(off?.byRule),
+    asleep: power.asleep(s), // it wakes on a call: put to bed by the rule, or born asleep
     offMb: Number.isFinite(off?.mb) ? off.mb : null,
     mb: (server?.mb || 0) + (legacyWatch?.mb || 0),
     nextEntry: next ? { at: next.at.toISOString(), local: `${calendar.ymd(next.at)} ${calendar.hm(next.at)}`, id: next.schedule.id, event: next.schedule.event } : null,
@@ -109,7 +110,7 @@ for (const r of [...rows].sort((a, b) => b.mb - a.mb)) {
     r.calledBy.length ? `его зовут: ${r.calledBy.join(', ')}` : null,
   ].filter(Boolean).join(' · ') || '—'
   const cls = CLASS[r.switch] + (r.wakeOnCall ? '+вызов' : '')
-  const st = r.status === 'off' ? `выключен${r.byRuleOff ? ' (правило)' : ''}` : r.status
+  const st = r.status === 'off' ? r.asleep ? `спит${r.byRuleOff ? ' (правило)' : ''}` : 'выключен' : r.status
   console.log(`${r.id.padEnd(13)} ${cls.padEnd(9)} ${String(r.mb).padStart(4)}  ${st.padEnd(14)} ${r.switch === 'never' ? 'не засыпает' : loss}`)
 }
 for (const c of core) console.log(`${c.name.replace('fractera-', '').padEnd(13)} ${'ядро'.padEnd(9)} ${String(c.mb).padStart(4)}  ${c.status}`)

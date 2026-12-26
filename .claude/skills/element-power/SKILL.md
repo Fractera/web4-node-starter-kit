@@ -27,6 +27,10 @@ more than 1 GB is free.
 - **manual** — stripe (off by default until its keys): only a person's word.
 - Off by default (the owner, 2026-11-06: «as default turn of both Stripe + Redis»): stripe and cache. Cache, once a person turns it on,
   is an `auto` element below.
+- **Born asleep** — `asleep: true` beside `default: "off"` and `wakeOnCall: true` in the passport: it holds no memory until somebody calls
+  it, then it wakes by itself (Geochron, by the owner's word of 2026-12-18). The menu says «asleep», neighbours see it, its own calendar
+  wakes it, an update puts it back to sleep. ✗ Without that word `default: "off"` means «waits for a person's word» — no call wakes the
+  cache or stripe, whatever `wakeOnCall` says: never read `wakeOnCall` as «asleep» (`power.asleep` / `power.switchedOff` answer it).
 - **auto** + `wakeOnCall` — embeddings, graph, memory, vectors, cache, config, design, sections, every custom element: the rule may put them to sleep.
 
 ## The load — `npm run load`
@@ -48,7 +52,7 @@ It runs at the core's start, after a build, before an agent session and after a 
 
 ## Waking (step 663-4)
 
-- **A call** — the gatekeeper (`fractera-gatekeeper`) listens on the port of an asleep `wakeOnCall` element; the first call starts it and
+- **A call** — the gatekeeper (`fractera-gatekeeper`) listens on the port of an asleep `wakeOnCall` element, put to bed by the rule or born asleep; the first call starts it and
   is answered after its cold start (seconds); a call that arrives during those seconds gets a refusal. Measured on the owner's Mac
   (670-1): sections woke in 2.9 s, a second call 1 s into it was refused at once — the neighbour's client waits and retries (the owner's
   choice of way, 670-8): `npm run a2a` of every element waits up to 30 s for a neighbour asleep by the rule, and a neighbour off by

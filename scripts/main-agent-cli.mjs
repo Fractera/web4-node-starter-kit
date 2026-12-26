@@ -328,7 +328,7 @@ if (cmd === 'find') {
     if (!best.length) { console.log(`Nobody in this node does «${words}» (closest by meaning: ${hits.slice(0, 2).map((h) => `${h.id} ${h.score.toFixed(2)}`).join(', ')}). Next: npm run lagrix -- ${words}`); process.exit(0) }
     for (const h of best) {
       const x = all.find((y) => y.id === h.id)
-      console.log(`- ${x.id} — ${x.short || x.role || 'no description yet'}${x.on ? '' : ` · TURNED OFF (${x.offReason}) — only the architect turns it on`} · ${self.whyOf(h)} · match ${h.score.toFixed(2)} — ${reachOf(x.id)}`)
+      console.log(`- ${x.id} — ${x.short || x.role || 'no description yet'}${x.on ? '' : x.asleep ? ' · asleep, the first call wakes it' : ` · TURNED OFF (${x.offReason}) — only the architect turns it on`} · ${self.whyOf(h)} · match ${h.score.toFixed(2)} — ${reachOf(x.id)}`)
     }
     console.log('Everything about one of them: npm run card -- <element>')
     process.exit(0)
@@ -342,7 +342,7 @@ if (cmd === 'find') {
   const role = roles()
   for (const e of entries.slice(0, 5)) {
     const id = registry().find((s) => s.id === e.address || addressOf(s.id) === e.address)?.id ?? e.address
-    const off = e.state === 'off' ? ` · TURNED OFF (${e.off || 'no reason'}) — only the architect turns it on` : ''
+    const off = e.state === 'off' ? ` · TURNED OFF (${e.off || 'no reason'}) — only the architect turns it on` : e.sleep === 'by-rule' ? ' · asleep, the first call wakes it' : ''
     console.log(`- ${e.address} — ${role[id] ?? firstSentence(e.description)} · skills: ${(e.skills ?? []).map((s) => s.id).join(', ') || '—'}${off} — ${reachOf(id)}`)
   }
   console.log('Doors and what each skill does: npm run card -- <element>')

@@ -99,11 +99,11 @@ await t('negative: a climbing name is not written, a full disk keeps the previou
 await t('at a start: the words of who is off, the rights the walls closed, the gone and the closed elements away', () => {
   chmodSync(join(root, 'data/pages/shop/site/en.html'), 0o600)
   put('data/pages/gone/site/en.html', 'x'); put('data/pages/shut/site/en.html', 'x')
-  pages.sync(root, [{ id: 'shop', off: { reason: 'x' } }, { id: 'nap', off: { byRule: true } }, { id: 'shut' }, { id: 'up' }], (e) => e.id === 'shut')
+  pages.sync(root, [{ id: 'shop', off: { reason: 'x' } }, { id: 'nap', off: { reason: 'x', byRule: true } }, { id: 'born', off: { reason: 'x', byDefault: true, asleep: true } }, { id: 'shut' }, { id: 'up' }], (e) => e.id === 'shut')
   assert.equal(statSync(join(root, 'data/pages/shop/site/en.html')).mode & 0o777, 0o644)
   for (const gone of ['gone', 'shut', 'other']) assert.ok(!existsSync(join(root, 'data/pages', gone)), gone)
   assert.ok(existsSync(join(root, 'data/pages/.off/shop.html')))
-  for (const no of ['nap', 'shut', 'up']) assert.ok(!existsSync(join(root, `data/pages/.off/${no}.html`)), `${no} is not switched off by a person`)
+  for (const no of ['nap', 'born', 'shut', 'up']) assert.ok(!existsSync(join(root, `data/pages/.off/${no}.html`)), `${no} is not switched off by a person`)
   const off = readFileSync(join(root, 'data/pages/.off/shop.html'), 'utf8')
   assert.ok(off.includes('Сайт временно выключен') && !off.includes('http-equiv="refresh"') && !/обновляется|updating<|few minutes/.test(off))
 })

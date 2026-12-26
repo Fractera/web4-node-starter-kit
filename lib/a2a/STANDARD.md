@@ -58,9 +58,11 @@ skill `serve-callers` tell an author how to build it.
 
 ## Power — `power` in `OWN-SERVICE-PROPS.json` (node step 663-1)
 
-`{ "default": "on"|"off", "switch": "never"|"manual"|"auto", "wakeOnCall": true|false, "reason": "…" | { "en": "…", … } }` — on or off
+`{ "default": "on"|"off", "switch": "never"|"manual"|"auto", "wakeOnCall": true|false, "asleep": true|false, "reason": "…" | { "en": "…", … } }` — on or off
 by default; never — the node never turns it off (auth, data, root, storage); manual — only a person's word (stripe); auto — the load rule
-may put it to sleep and `wakeOnCall` lets a call wake it. No field — manual. `reason` is required when `default` is off.
+may put it to sleep and `wakeOnCall` lets a call wake it. No field — manual. `reason` is required when `default` is off. `asleep: true`
+beside `default: "off"` and `wakeOnCall: true` — BORN ASLEEP: it holds no memory until somebody calls it, and the first call or its own
+calendar wakes it (Geochron). Without `asleep` an element off by default waits for a person's word, whatever `wakeOnCall` says (the cache).
 
 ## Built for the network — `network` in `OWN-SERVICE-PROPS.json` (node step 920-11; Roma, Telegram 4202, «Да» 4208)
 
