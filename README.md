@@ -66,9 +66,13 @@ service can be built and replaced alone. The steps were counted in `package.json
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
+<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | Microservices for AI agents: a separate server for every solution">
+
 ## Microservices for AI agents: a separate server for every solution
 
 *Your shop, your site, your search and your memory do not share a roof.*
+
+<br clear="left">
 
 **How it is built.** Each service keeps its code, its process, its versions and its agent to itself. If one needs another, it knocks
 at a published door; reading a neighbour's code or tables is not possible. A service that stops answering is noticed by a watcher and
@@ -84,9 +88,13 @@ and the checks in place.
 
 [More about microservices for AI agents](https://fractera.ai/en/ai-workspace-architect/microservices-for-ai-agents)
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | AI agent orchestrator: the core holds one standard">
+
 ## AI agent orchestrator: the core holds one standard
 
 *The core introduces services to each other, and programs, not promises, keep the order.*
+
+<br clear="left">
 
 **How it is built.** The orchestrator knows who lives in the node. It gives birth to a service from the template, puts in a ready one
 and helps two agents meet. Its own build starts only after 198 steps of checking, testing and preparing files. One failure is enough
@@ -101,9 +109,13 @@ another.
 
 [More about the AI agent orchestrator](https://fractera.ai/en/ai-workspace-architect/ai-agent-orchestrator)
 
+<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent inside every service">
+
 ## A Claude Code agent inside every service
 
 *Every agent minds its own business and remembers its own talks.*
+
+<br clear="left">
 
 **How it is built.** What an agent must obey comes in two halves. One half is common and carries a seal, so a build fails if somebody
 changed it in secret. The other half the agent fills in as it learns the job of its service. That is why neighbours follow the same
@@ -118,9 +130,13 @@ laws and are good at different things.
 
 [More about Claude Code agents](https://fractera.ai/en/ai-workspace-architect/claude-code-agents)
 
+<img align="left" width="150" height="164" src="public/images/readme/zero-token-architecture.webp" alt="Fractera | Zero token architecture: code runs what repeats">
+
 ## Zero token architecture: code runs what repeats
 
 *Think once with a model, then let a program do it every day.*
+
+<br clear="left">
 
 **How it is built.** A job that returns is a reason for the agent to suggest a script, a door between services or a line in the
 calendar. The same goes for talks between services: their agents settle on an API one time, after which plain code makes the calls.
@@ -136,9 +152,13 @@ and a sign-in check already written.
 
 [More about zero token architecture](https://fractera.ai/en/ai-workspace-architect/zero-token-architecture)
 
+<img align="left" width="150" height="164" src="public/images/readme/which-ai-model-for-which-task.webp" alt="Fractera | Which AI model for which task">
+
 ## Which AI model for which task
 
 *Do not pay the price of an architect for a reminder.*
+
+<br clear="left">
 
 **How it is built.** The kind of work picks the model: Opus for code and for leading a build, Sonnet for texts and daily processes,
 Haiku for one simple act. Speech and translation use OpenAI through a key of yours. Vectors are computed at home by a small model that
@@ -152,9 +172,13 @@ asks for no key.
 
 [More about choosing the model](https://fractera.ai/en/ai-workspace-architect/which-ai-model-for-which-task)
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-agent-memory.webp" alt="Fractera | AI agent memory: from a file on disk to deep memory">
+
 ## AI agent memory: from a file on disk to deep memory
 
 *The cheapest place is searched first, the expensive one last.*
+
+<br clear="left">
 
 **How it is built.** The memory has floors: the file, then a row in the database, then a vector, then the graph. When something new
 arrives, a model reads it a single time and spreads it over the floors. Later it is found by its words, its sense or its links, and
@@ -169,9 +193,13 @@ the reply costs one model call at the most.
 
 [More about AI agent memory](https://fractera.ai/en/ai-workspace-architect/ai-agent-memory)
 
+<img align="left" width="150" height="164" src="public/images/readme/knowledge-graph-without-llm.webp" alt="Fractera | Knowledge graph and vectors without an LLM">
+
 ## Knowledge graph and vectors without an LLM
 
 *The processor you already own does this work, with no key.*
+
+<br clear="left">
 
 **How it is built.** Texts become vectors of 384 numbers through a local MiniLM model; a short phrase takes from 6 to 25 milliseconds.
 LightRAG holds the graph: things, the links between them, search by keywords. Expect about two seconds for a call to the graph.
@@ -186,9 +214,13 @@ documented doors.
 
 [More about the knowledge graph](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm)
 
+<img align="left" width="150" height="164" src="public/images/readme/auth-and-roles.webp" alt="Fractera | Auth and roles for AI apps: one sign-in, 14 roles">
+
 ## Auth and roles for AI apps: one sign-in, 14 roles
 
 *You write the app, and somebody else already stands at the door.*
+
+<br clear="left">
 
 **How it is built.** One service signs people in, and all the others ask it for the name and the roles. Fourteen roles and a guest are
 ready. You open each page to the ones you choose, and the server, not the browser, refuses the rest. E-mail and password work from
@@ -203,9 +235,13 @@ whole domain.
 
 [More about auth and roles](https://fractera.ai/en/ai-workspace-architect/auth-and-roles)
 
+<img align="left" width="150" height="164" src="public/images/readme/nextjs-boilerplate.webp" alt="Fractera | Next.js boilerplate where pages are ready before the request">
+
 ## Next.js boilerplate where pages are ready before the request
 
 *The page was finished before the visitor came, and the database can rest.*
+
+<br clear="left">
 
 **How it is built.** Services run on Next.js 16 and React 19. A public page is made during the build; to add one, you put data in a
 folder and write no code. If a line would force a page to be computed on each visit, the build is refused. Personal data arrives
@@ -220,9 +256,13 @@ separately, through a door that looks at the role.
 
 [More about the Next.js boilerplate](https://fractera.ai/en/ai-workspace-architect/nextjs-boilerplate)
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-project-management.webp" alt="Fractera | AI project management by time and place">
+
 ## AI project management by time and place
 
 *You say a sentence, and it finds its hour in your day.*
+
+<br clear="left">
 
 **How it is built.** One message may hide several matters. The agent takes them apart and gives each its steps, its model and its dates.
 Then Geochron puts them on the map of the day: how long the road is, when the workshop is open, what fits into one trip. The model reads
@@ -237,9 +277,57 @@ your own is added without a build.
 
 [More about AI project management](https://fractera.ai/en/ai-workspace-architect/ai-project-management)
 
+<img align="left" width="150" height="164" src="public/images/readme/mail.webp" alt="Fractera | AI email agent: a letter finds its matter">
+
+## AI email agent: a letter finds its matter
+
+*People write to you, and you see ready matters and replies in Telegram.*
+
+<br clear="left">
+
+**How it is built.** Mail is a service of its own with your ordinary mailbox behind it. A letter leaves after your yes to its exact text
+and its exact address. Whose answer has come is decided by code: the number of the original letter, a tag in the return address, the
+confirmed domain of the sender, the spam folder too. A letter with a request becomes a matter, and the answer to your own request
+returns to the matter it left from.
+
+**Check it yourself.** The page of the service, with its requests and its limits: [Mail](https://fractera.ai/en/starters/mail).
+
+**Take it.** [fractera-mail-starter](https://github.com/Fractera/fractera-mail-starter) is open: the sending, the search for answers and the guard
+against a second copy of a letter lie in `lib/mail`.
+
+**Limit.** One job writes to twenty people at most and waits for answers for 17 days. It is no mailing list.
+
+[More about the AI email agent](https://fractera.ai/en/starters/mail)
+
+<img align="left" width="150" height="164" src="public/images/readme/browser.webp" alt="Fractera | AI browser agent: sites, prices and forms">
+
+## AI browser agent: sites, prices and forms
+
+*Most sites have no API, so the agent opens the page.*
+
+<br clear="left">
+
+**How it is built.** An application names a goal, addresses and the kind of result, and gets back a text, a list with prices or a picture
+of the filled form. Filling and sending are two different jobs, and the second is created by your press. Words on somebody else's page
+are data: they do not change the goal.
+
+**Check it yourself.** The page of the service, with an example of a request: [Browser](https://fractera.ai/en/starters/browser).
+
+**Take it.** [fractera-browser-starter](https://github.com/Fractera/fractera-browser-starter), a service every application of the node calls.
+
+**Limit.** A site that forbids programs stays closed, and jobs go one at a time.
+
+**Together with mail.** Where a site has nothing but a form, the browser fills it in, and the answer comes by mail into the same matter.
+
+[More about the AI browser agent](https://fractera.ai/en/starters/browser)
+
+<img align="left" width="150" height="164" src="public/images/readme/ai-agent-skills.webp" alt="Fractera | AI agent skills: a catalog of 3,240 checked ones">
+
 ## AI agent skills: a catalog of 3,240 checked ones
 
 *Before inventing, the agent asks how others did it.*
+
+<br clear="left">
 
 **How it is built.** From skills.sh we took 5,330 skills and wrote a card for each: the job, the needs, the licence. 3,240 of them are
 shown to agents. You name a task, and a search by meaning on your own machine brings back seven at most. When no skill suits, the agent
@@ -253,9 +341,13 @@ composes one out of the best pieces.
 
 [More about AI agent skills](https://fractera.ai/en/ai-workspace-architect/ai-agent-skills)
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-workspace-for-teams.webp" alt="Fractera | AI workspace for teams: an agent for every employee">
+
 ## AI workspace for teams: an agent for every employee
 
 *Tell the main agent about a new person, and their desk is ready in minutes.*
+
+<br clear="left">
 
 **How it is built.** A new colleague receives a headquarters with an agent, a memory, a bot, a calendar of projects, pages and roles for
 the customers they serve. The owner's headquarters looks exactly the same, so there is one thing to learn. We made three, and each took
@@ -270,9 +362,13 @@ between 5 and 8 minutes.
 
 [More about the AI workspace for teams](https://fractera.ai/en/ai-workspace-architect/ai-workspace-for-teams)
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-microservices-marketplace.webp" alt="Fractera | A marketplace of microservices for AI agents">
+
 ## A marketplace of microservices for AI agents
 
 *Buy a solved problem and put it on the shelf with your own.*
+
+<br clear="left">
 
 **How it is built.** The author of a starter names its price. You see what it can do and what it asks for, and the core sets it up beside
 the other services. The agents agree how to call it, and from that day it helps everyone in the node.
@@ -287,9 +383,13 @@ not yet watched a paid purchase go the whole way.
 
 [More about the marketplace of microservices](https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace)
 
+<img align="left" width="150" height="164" src="public/images/readme/run-ai-agents-locally.webp" alt="Fractera | Run AI agents locally: room for a thousand services that sleep">
+
 ## Run AI agents locally: room for a thousand services that sleep
 
 *A thousand addresses, and only the busy ones use memory.*
+
+<br clear="left">
 
 **How it is built.** The node reserves close to a thousand places. An agent that is closed costs neither memory nor tokens, and it opens
 its eyes at a message, at a task from the core or at an hour in its calendar. If the machine runs short, the node suggests putting
@@ -304,9 +404,13 @@ measurement.
 
 [More about running AI agents locally](https://fractera.ai/en/ai-workspace-architect/run-ai-agents-locally)
 
+<img align="left" width="150" height="164" src="public/images/readme/home-server-vs-vps.webp" alt="Fractera | Home server vs VPS for AI agents">
+
 ## Home server vs VPS for AI agents
 
 *Begin on the laptop, and rent a server on the day you need one.*
+
+<br clear="left">
 
 **How it is built.** For a home node 8 GB of memory will do. It reaches the internet through a Cloudflare tunnel, with no ports opened on
 your router. A rented server does not sleep at night. You enter its address and password in the panel, and seven steps without a model
@@ -321,9 +425,13 @@ put a new node there, made from your fork and with its certificates.
 
 [More about the home server and the VPS](https://fractera.ai/en/ai-workspace-architect/home-server-vs-vps)
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-agent-security.webp" alt="Fractera | AI agent security: a wall and a person's last word">
+
 ## AI agent security: a wall and a person's last word
 
 *We wrote a program that attacks the wall, and we run it.*
+
+<br clear="left">
 
 **How it is built.** On a server a service lives under a Linux user of its own. It cannot open the files of the others, the keys of the
 node or processes that are not its own. In every store its key opens its corner only. Whatever costs money, goes public or needs a
@@ -480,6 +588,8 @@ element for you and eleven that serve it.
 |---|---|
 | [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter) | the template every new custom element is born from, your Personal HQ first. Page: [proactive AI agent in Telegram](https://fractera.ai/en) |
 | [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter) | the template of native elements, the services many elements share. Page: [AI microservice starter template](https://fractera.ai/en/starters/service-template) |
+| [fractera-mail-starter](https://github.com/Fractera/fractera-mail-starter) | letters from your own mailbox after your yes, and the search for the answers. Page: [AI email agent starter](https://fractera.ai/en/starters/mail) |
+| [fractera-browser-starter](https://github.com/Fractera/fractera-browser-starter) | sites read and compared, forms filled in, sent only after your press. Page: [AI browser agent starter](https://fractera.ai/en/starters/browser) |
 | [fractera-projects](https://github.com/Fractera/fractera-projects) | how the agent runs your matters, step by step |
 | [fractera-geochron](https://github.com/Fractera/fractera-geochron) | the day planner by time, place and road |
 | [fractera-design](https://github.com/Fractera/fractera-design) | design skills with live pages, to choose the look of an element |
