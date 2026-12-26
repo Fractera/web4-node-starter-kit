@@ -52,6 +52,8 @@ and «Close» (only «Close» after a failure).
   «CUT OFF», the release waited 35 minutes).
 - **When you come back** with the node's line: `npm run serve:status`, then go on from where you stopped and tell the person the result.
   The line is a continuation of their conversation, not a task from the node — do not close yourself.
+- **An element's agent that had finished before the build comes back with no line** (1003-3): a line makes it read its whole conversation again
+  for nothing (✗ 2026-12-26: 360 thousand tokens). Only a cut turn, or one whose background work died with it, hears «go on»; never ask the others how they are.
 - **Who did not come back** (the line names them, memory was short): wake them when the person needs them — `npm run wake -- <id>`.
 - **A work session** (`<id>--work`) is not continued: one folder has one «last conversation». Its job, if unfinished, goes again —
   `npm run task -- <id> --work`.

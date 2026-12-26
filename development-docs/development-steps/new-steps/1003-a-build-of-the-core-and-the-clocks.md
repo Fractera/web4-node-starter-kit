@@ -11,11 +11,8 @@ node said «его процесс не работал (упал …)». After it
    core's start and names the build. Proofs: `late.test` 7/7, `clock-watch.test` 5/5; the element's real server: a beat seven minutes old → the entry ran, no beat → nothing.
    OWED: the native template has the same `lib/cron/runner.ts` — the same file and edits with its next release; live proof — the next core build over an entry.
 2. **An update with nothing new — DONE** (b88c6f973): `afterUpdateStopped('done')` wakes nobody. `update-wake.test` 5/5.
-3. **Claude Code's «Resume this conversation?» — NOT BUILT.** The screen: «Resume this conversation? This conversation has been inactive for 8h 58m and is 403.6k
-   tokens long. Resuming it will use about 4% of your 5-hour usage limit.» · «1. Resume» · «2. Start a new conversation  Claude can look this one up if you refer to…».
-   - `lib/agent-kit/dialog.cjs`: `resumeQuestion(o)` beside `limitMenu`; `seeQuestion` in the kit's `server/bridge.cjs` presses it right after the limit's menu
-     (`dialog.choose(s, /Start a new conversation/ | /Resume$/)`), two tries, then the card as today. The kit is one source, its copies by `npm run agent-kit:update` per group.
-   - The rule: the last turn was cut (no end in `logs/turns-<id>.jsonl`) → Resume. It ended, and the state record (`development-docs/current-step.md`; the core's
-     `current-steps.md`) is younger than that turn's start → a new conversation. It ended with no record written → Resume.
-   - Cheaper still: after a build an agent whose turn had ENDED comes back with no words at all (`wakeAfter` in `lib/deploy/agent-return.cjs` pastes
-     «core-back» to everyone — each paste reads the whole window again); only a cut turn gets them. Check first what starts a session without a text.
+3. **Claude Code's «Resume this conversation?» and the words after a build — DONE 2026-12-26** (rides in the next core build). `lib/agent-kit/last-turn.cjs`: how
+   the last turn of an agent's own conversation ended, from its pulse (`open`: background work left at its end, by the Stop hook's own fields). After a build only a cut
+   turn hears «go on»; a finished agent comes back with no words (✗ that day 14:50, «Браузер»: 360 thousand tokens to say its work was finished). The question is
+   answered by the node: ended and the state record written in that turn → «Start a new conversation», else «Resume»; two tries, then the card as before.
+   Proof: `npm run test:last-turn` 5/5, the old code red. OWED: the live proof at the next build — `logs/turns-<id>.jsonl` of a finished agent gets no line.

@@ -969,6 +969,14 @@ async function seeQuestion(s, busy = false) {
       if (r.ok) return
     }
   } else s.limitTries = 0
+  // 1003-3: «Resume this conversation?» — the last turn ended and left its state record: a new conversation; else the same one goes on
+  if (o && dialog.resumeQuestion(o) && (s.resumeTries ?? 0) < 2) {
+    s.resumeTries = (s.resumeTries ?? 0) + 1
+    const fresh = require(path.join(process.cwd(), 'lib', 'agent-kit', 'last-turn.cjs')).startsFresh(process.cwd(), id, s.cwd)
+    const r = await dialog.choose(s, fresh ? dialog.FRESH : dialog.RESUME)
+    console.log(`[claude] ${id}: «Resume this conversation?» — ${r.ok ? `«${r.text}» pressed by the node` : `not pressed (${r.reason})`}`)
+    if (r.ok) return
+  }
   // any other question of Claude Code that stands a minute — asked once, while the same question stays on the screen
   if (o && !s.otherTimer && s.questionKey !== key) {
     s.otherTimer = setTimeout(() => { s.otherTimer = null; void askOther(s, key).catch(() => {}) }, OTHER_STANDS_MS)
