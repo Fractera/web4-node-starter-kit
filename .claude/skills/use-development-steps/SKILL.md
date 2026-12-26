@@ -22,6 +22,11 @@ The CODE of a step may live elsewhere: the core, a template's workshop clone (`d
 work are fixed TOGETHER: a summary names the commit hash in every repository the step touched. A summary without a hash is an unclosed
 substep — the owner opens `completed-steps/`, sees nothing, and concludes the work is lost while it lies uncommitted elsewhere.
 
+**The living document of an element — its main page — is read too, not remembered** (Roma, 2026-12-26, Telegram 4939: «перечитывала на
+старте каждой сессии»; ✗ the browser's switch was built into the core's panel although the document showed it elsewhere). At the start of a
+session: the whole TEXT of the document of the part you build. Before a screen: its picture, that part only (pictures cost far more than
+text; words alone leave the place open). After it: the built screen beside the drawn one.
+
 ## 2. current-steps.md survives ANY break — so it is written by EVENT
 
 A break can be planned (the window fills) or sudden (power, a crash) — the sudden one gives no warning, so there is no schedule, only
