@@ -10,7 +10,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["n", "topic", "state", "request", "urgent", "line", "proof", "sure"],
+        "required": ["n", "topic", "state", "request", "urgent", "line", "proof", "sure", "rules"],
         "properties": {
           "n": { "type": "integer", "minimum": 1, "maximum": 20 },
           "topic": { "type": "string", "maxLength": 20 },
@@ -21,7 +21,8 @@
           "term": { "type": "string", "maxLength": 10 },
           "amount": { "type": "string", "maxLength": 30 },
           "proof": { "type": "string", "maxLength": 120 },
-          "sure": { "type": "boolean" }
+          "sure": { "type": "boolean" },
+          "rules": { "type": "array", "items": { "type": "string" } }
         }
       }
     }

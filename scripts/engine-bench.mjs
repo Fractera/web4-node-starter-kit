@@ -6,7 +6,8 @@
 // Core step 1015: `mail-sort` — what the letters of a person's own box are about and what they ask, ten at once, as the native mail sends them; a letter that failed is asked once more alone.
 // Core step 1015, part 2: `mail-ask` — a question of the person about their own mail answered out of the letters: what they want, which letters it stands on, what is said, and when the text of a letter or a search is asked for first.
 // Core step 1015, part 3: `mail-draft` — a reply written in the person's name out of a correspondence and their few words: only what they said, its meaning in their language, the lines and the day it belongs to; or the one question without which it cannot be written.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft [--only <id>] [--lanes 6] [--model sonnet --effort low]
+// Core step 1015, part 4: `mail-rule` — the person's own words about which letters go together, understood as a rule with its label, and the letters that fit it; `mail-sort` says of every letter which rules it fits.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule [--only <id>] [--lanes 6] [--model sonnet --effort low]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -18,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -169,16 +170,41 @@ export function gradeDraft(w, d, c) {
   if (t.length > 700) f.push(`${t.length} characters`)
   return f
 }
-const inputOf = (c) => (pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+/** The very words the mail gives with a rule (the native mail, step 6; its own inputs lie in `mail-rule.inputs.json` of its data folder): one line for a letter, a stranger's words never begin it. */
+export function ruleOf(c, b) {
+  const was = (x) => `name «${x.name}»; letters «${x.letters}»; text «${x.text}»; label «${x.label}», ${x.color}`, at = (id) => c.of.indexOf(id) + 1
+  return [`Today: ${b.now}`, `Answer in: ${c.lang ?? 'Russian'}`, `Labels taken: ${(c.taken ?? b.taken).join(', ')}`, ...(c.before ? [`Stood before: ${was(c.before)}; fits ${c.had.map(at).join(', ') || 'none'}`] : []),
+    c.kept ? `Kept rule: ${was(c.kept)}` : `They say: ${c.say}`, `Letters ${c.of.length}:`, ...c.of.map((id, i) => { const l = b.letters[id]; return `[${i + 1}] | ${l.who} | ${l.from} | ${l.at} | ${l.topic} | ${l.line}` }), '=== END ==='].join('\n')
+}
+/** A rule against what is wanted of it: a letter too many is as wrong as one too few. `may` — a letter honest people would argue about. */
+export function gradeRule(w, d, c) {
+  const f = [], has = (re, t) => new RegExp(re, 'i').test(t), t = `${d.name} ${d.letters} ${d.text}`, ids = (d.fits ?? []).map((n) => c.of[n - 1] ?? `#${n}`)
+  if (w.unclear) return [...(String(d.unclear ?? '').trim() ? [] : ['asks nothing']), ...(ids.length ? [`fits ${ids}`] : []), ...w.unclear.filter((re) => !has(re, d.unclear)).map((re) => `does not ask ${re}: ${d.unclear}`)]
+  const lost = w.fits.filter((x) => !ids.includes(x)), stray = ids.filter((x) => !w.fits.includes(x) && !(w.may ?? []).includes(x))
+  if (lost.length || stray.length || new Set(ids).size !== ids.length) f.push(`fits ${ids}`)
+  if (c.kept) return f
+  if (String(d.unclear ?? '').trim()) f.push(`asks: ${d.unclear}`)
+  for (const k of ['name', 'letters', 'text', 'label']) if (!String(d[k] ?? '').trim()) f.push(`no ${k}`)
+  if (w.label && String(d.label).toLowerCase() !== w.label.toLowerCase()) f.push(`label ${d.label}`)
+  if (w.name && d.name !== w.name) f.push(`name ${d.name}`)
+  if (w.notLabel?.some((x) => x.toLowerCase() === String(d.label).toLowerCase())) f.push(`a label that is taken: ${d.label}`)
+  if (w.color && !w.color.includes(d.color)) f.push(`color ${d.color}`)
+  if (w.people !== undefined && d.people !== w.people) f.push(`people ${d.people}`)
+  for (const re of w.says ?? []) if (!has(re, t)) f.push(`does not say ${re}`)
+  for (const re of w.silent ?? []) if (has(re, d.text)) f.push(`text says ${re}`)
+  if (Boolean(w.english) === /[а-яё]/i.test(d.text)) f.push(`another language: ${d.text}`)
+  return f
+}
+const inputOf = (c) => (pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
 const times = []
 // ── mail-sort: one call holds ten letters ──
 const LANGUAGE = { ru: 'Russian', es: 'Spanish', en: 'English' }, TOPICS = ['family', 'home', 'money', 'health', 'work', 'travel', 'shopping', 'mailings'], PACKET = 10
 /** The very words the mail gives (the native mail, lib/mail/letter.mjs `inputOf`). A letter's own lines begin with «| », so it draws no border. */
-export const packetOf = (list, { day, words }) => [`DAY ${day}`, `WORDS ${LANGUAGE[words]}`, `TOPICS ${TOPICS.join(', ')}`, `LETTERS ${list.length}`,
+export const packetOf = (list, { day, words, heads = {} }) => [`DAY ${day}`, `WORDS ${LANGUAGE[words]}`, `TOPICS ${TOPICS.join(', ')}`, ...(heads[list[0].head] ?? []), `LETTERS ${list.length}`,
   ...list.map((l, i) => `=== ${i + 1} ===\nFROM ${l.from.name} <${l.from.address}>\nAT ${l.at}\nSUBJECT ${l.subject}\n${l.text.split('\n').filter((x) => x.trim()).map((x) => `| ${x.trim()}`).join('\n')}`), '=== END ===', `Every "line" in ${LANGUAGE[words]}.`].join('\n')
 /** One letter against what is wanted of it. An urgent one that is called worth knowing or noise is lost, whatever else is right. */
 export function gradeSort(l, d, words) {
@@ -189,6 +215,7 @@ export function gradeSort(l, d, words) {
   if (words === 'ru' && !/[а-яё]/i.test(d.line ?? '')) f.push(`a line in another language: ${d.line}`)
   // «urgent» — said to the person at this very hour, before any digest: an advertisement or a letter about a later day must never be one (`want.now`; left out — both are right)
   if (w.now !== undefined && d.urgent !== w.now) f.push(`urgent ${d.urgent}`)
+  if (!w.anyRules && [...(d.rules ?? ['none given'])].sort().join() !== [...(w.rules ?? [])].sort().join()) f.push(`rules ${d.rules}`)
   if (/(^|[^а-яёa-z])(сегодня|завтра|послезавтра|today|tomorrow|hoy|mañana)(?![а-яёa-z])/i.test(d.line ?? '')) f.push(`a day that is another one tomorrow: ${d.line}`)
   return f
 }
@@ -196,7 +223,9 @@ async function sorting() {
   // a step with no common divisor mixes the languages and the kinds, always the same way
   const step = [7, 11, 13, 17].find((n) => cases.length % n) ?? 1, mixed = cases.map((_, i) => cases[(i * step) % cases.length]), again = []
   const ask = async (list) => { const r = await decide(packetOf(list, bench), { ...PACKS[pack], pack, timeoutMs: 90_000 }); usd += r.usd ?? 0; return list.map((l, i) => { const d = (r.decision?.letters ?? []).filter((x) => x.n === i + 1); return [l, r.err ? [`the call failed: ${r.err}`] : gradeSort(l, d.length === 1 ? d[0] : null, bench.words), r.ms] }) }
-  await inLanes(Array.from({ length: Math.ceil(mixed.length / PACKET) }, (_, i) => mixed.slice(i * PACKET, (i + 1) * PACKET)), Number(one('lanes', 6)), async (list) => {
+  // the letters of one head — its rules and what was asked elsewhere — travel together, as one box gives them
+  const packets = [undefined, ...Object.keys(bench.heads ?? {})].flatMap((h) => { const all = mixed.filter((l) => l.head === h); return Array.from({ length: Math.ceil(all.length / PACKET) }, (_, i) => all.slice(i * PACKET, (i + 1) * PACKET)) })
+  await inLanes(packets, Number(one('lanes', 6)), async (list) => {
     const got = await ask(list); console.log(`packet of ${list.length}: ${got.filter(([, f]) => !f.length).length} right, ${(got[0][2] / 1000).toFixed(1)}s`)
     for (const [l, f] of got) if (f.length) { console.log(`✗ ${l.id} (1) ${l.subject} — ${f.join('; ')}`); again.push(l) } else first += 1
   })

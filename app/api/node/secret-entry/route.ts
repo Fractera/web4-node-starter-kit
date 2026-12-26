@@ -50,6 +50,14 @@ const WORDS = {
 }
 type Words = (typeof WORDS)["en"]
 
+// 1015 (Roma, 2026-12-26, Telegram 4888, 4896, 4907): the key of a mailbox is step 4 of the five that connect the mail in the Mini App — the window wears that screen's own head, one field and one key at the bottom, so the
+// person never feels thrown out of the way they walk. The same form underneath: the signature, the one-time token, the vault.
+const MAIL = {
+  en: { back: "Back", title: "Connecting the mail", step: "Step 4 of 5", paste: "Paste the key", tap: "Tap and paste", safe: "This is a secure window. Neither the chat nor Claude sees the key.", go: "Connect the mail" },
+  ru: { back: "Назад", title: "Подключение почты", step: "Шаг 4 из 5", paste: "Вставьте ключ", tap: "Нажмите и вставьте", safe: "Это защищённое окно. Ключ не увидят ни чат, ни Claude.", go: "Подключить почту" },
+}
+const isMail = (ask: Ask | null) => ask?.secret?.name === "MAIL_PASSWORD"
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 const langOf = (req: NextRequest): "en" | "ru" => (req.nextUrl.searchParams.get("lang") === "ru" ? "ru" : "en")
 
@@ -57,7 +65,13 @@ const langOf = (req: NextRequest): "en" | "ru" => (req.nextUrl.searchParams.get(
 function page(w: Words, ask: Ask | null, token: string, lang: string): string {
   // 778-3: a newborn element's admin — two fields and «Пропустить»
   const admin = ask?.secret?.kind === "element-admin"
-  const body = ask && admin
+  const mail = isMail(ask) ? MAIL[lang === "ru" ? "ru" : "en"] : null
+  const body = mail
+    ? `<header class="top" data-block="secret-mail-head"><button type="button" id="back"><svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6"/></svg>${esc(mail.back)}</button><h1>${esc(mail.title)}</h1><p>${esc(mail.step)}</p></header>
+<main data-block="secret-mail-body"><h2><label for="k">${esc(mail.paste)}</label></h2><div class="card" data-block="secret-mail-card"><input id="k" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="${esc(mail.tap)}" autofocus></div>
+<button type="button" id="eye" hidden></button><p class="safe">🔒 ${esc(mail.safe)}</p><p id="err" class="err" role="alert"></p><p id="ok" class="ok" role="status"></p></main>
+<footer class="dock" data-block="secret-mail-dock"><button type="button" id="save" disabled>${esc(mail.go)}</button></footer>`
+    : ask && admin
     ? `<h1>${esc(w.adminTitle)}</h1>
 <p class="lead">${esc(w.adminLead.replace("{name}", ask.secret?.label ?? ask.secret?.element ?? ""))}</p>
 <label for="m">${esc(w.email)}</label>
@@ -78,7 +92,7 @@ ${ask.secret?.kind === "github" && ask.secret.where ? `<p class="lead">${esc(w.g
 <button type="button" id="save" disabled>${esc(w.save)}</button>
 <p id="ok" class="ok" role="status"></p>`
     : `<h1>${esc(w.title)}</h1><p class="err">${esc(w.gone)}</p>`
-  const cfg = JSON.stringify({ t: token, admin, quiet: (ask as (Ask & { quiet?: boolean }) | null)?.quiet === true, w: { save: w.save, saving: w.saving, show: w.show, hide: w.hide, saved: w.saved, savedBack: w.savedBack, failed: w.failed, errors: { ...w.errors, ...w.adminErrors }, skipped: w.skipped, adminSaved: w.adminSaved, created: w.created, added: w.added } }).replace(/</g, "\\u003c")
+  const cfg = JSON.stringify({ t: token, admin, quiet: (ask as (Ask & { quiet?: boolean }) | null)?.quiet === true, w: { save: mail?.go ?? w.save, saving: w.saving, show: w.show, hide: w.hide, saved: w.saved, savedBack: w.savedBack, failed: w.failed, errors: { ...w.errors, ...w.adminErrors }, skipped: w.skipped, adminSaved: w.adminSaved, created: w.created, added: w.added } }).replace(/</g, "\\u003c")
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(w.title)}</title>
 <style>
@@ -91,7 +105,11 @@ button{font:inherit;font-weight:600;padding:12px 16px;border:0;border-radius:10p
 button:disabled{opacity:.5}.ghost{width:auto;margin:0;background:var(--field);color:var(--fg);font-weight:500}
 a{color:var(--btn)}.err{color:#e5484d;min-height:1.2em;margin:8px 0 0}.ok{color:#30a46c;margin:12px 0 0}
 #m{width:100%}.gap{margin-top:14px}.ghost.wide{width:100%;margin-top:10px}
-</style></head><body data-block="secret-entry">${body}
+body.mail{padding:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--field)}.mail .top{background:var(--bg);padding:20px 16px 12px;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.mail #back{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0 0 4px;padding:4px 0;background:none;color:var(--btn);font-weight:400}.mail h1{font-size:18px;line-height:1.3;margin:0}.mail .top p{color:var(--hint);font-size:14px;margin:2px 0 0}
+.mail main{flex:1;padding:20px 12px}.mail h2{font-size:22px;line-height:1.25;margin:0 6px 12px}.mail h2 label{display:inline;font-size:inherit;margin:0}.mail .card{background:var(--bg);border-radius:14px;padding:14px;display:flex}.mail .card input{border-color:color-mix(in srgb,var(--fg) 28%,transparent);background:transparent}
+.mail .safe{color:var(--hint);font-size:14px;margin:14px 6px 0;text-wrap:pretty}.mail .err,.mail .ok{margin:10px 6px 0}.mail .dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding:12px 12px calc(12px + env(safe-area-inset-bottom))}.mail .dock button{margin:0;border-radius:13px}
+</style></head><body${mail ? ' class="mail"' : ""} data-block="secret-entry">${body}
 <script>
 (function(){
 var C=${cfg};var h=new URLSearchParams(location.hash.slice(1));var init=h.get('tgWebAppData')||'';
@@ -102,6 +120,7 @@ post('web_app_ready');post('web_app_expand');
 // back to the Mini App screen that opened it (its «Ключи», a card), or the form closes when it was opened straight from the bot's button
 ${back.SCRIPT}
 if(C.quiet)window.tgBeforeBack=function(){try{fetch(location.pathname,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({t:C.t,initData:init,cancel:true})})}catch(x){}};
+var bk=document.getElementById('back');if(bk)bk.addEventListener('click',function(){tgOnEvent('back_button_pressed')});
 var wh=document.getElementById('where');if(wh)wh.addEventListener('click',function(ev){ev.preventDefault();post('web_app_open_link',{url:wh.href})});
 var k=document.getElementById('k');if(!k)return;var s=document.getElementById('save'),e=document.getElementById('err'),o=document.getElementById('ok'),eye=document.getElementById('eye');
 if(C.admin){var m=document.getElementById('m'),sk=document.getElementById('skip');

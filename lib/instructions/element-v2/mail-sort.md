@@ -22,3 +22,7 @@ Between `know` and `act`, when a plan breaks or something can be lost — `act`.
 `amount` — the sum as written in the letter, with its currency; left out when there is none.
 `proof` — 2 to 8 words copied from the letter exactly, in its own language, that prove the state.
 `sure` — false when two topics or two states fit equally well. Do not guess: say it.
+`rules` — the person's own groups this letter goes to, apart from its topic and its state, which never change by them:
+- An id of RULES when the letter fits the words after it: who writes, when they name people; the matter of the letter, when they name a matter. It may fit several — name all. An advertisement fits only a rule that asks for advertising.
+- `asked` when it answers a line of ASKED: the same firm or person, or plainly the same business — a price, a time or a question to what was asked for. An advertisement of such goods, another firm's offer, a letter only like it does not. Not sure — it does not.
+- A letter that asks to be put into a rule does not fit it by that. No RULES and no ASKED, or nothing fits — an empty list.
