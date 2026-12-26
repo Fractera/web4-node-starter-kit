@@ -2,7 +2,7 @@
 //
 // Признаки — из строк самой программы `claude.exe` (2026-10-07): у диалога разрешения вопрос «Do you want to …» и вариант «No, and tell
 // Claude what to do differently»; «Yes, and don't ask again for» — у большинства; у вопроса доверия папке — «Is this a project you
-// created or one you trust?» и «Yes, I trust this folder» (с 2026-11-22 ещё «Is this a directory …» и «Yes, add it»); у прочих диалогов Claude Code — «Enter to confirm · Esc to cancel».
+// created or one you trust?» и «Yes, I trust this folder» (с 2026-11-22 ещё «Is this a directory …» и «Yes, add it», с 2026-12-26 «Trust this folder?»); у прочих диалогов Claude Code — «Enter to confirm · Esc to cancel».
 // 🛑 Ink рисует пробелы сдвигом курсора (`ESC[nC`): он заменяется пробелом до снятия управляющих последовательностей.
 //
 // 🔒 829 (✗ 2026-11-21 16:25–16:27, элемент j58fl: первое «Привет как дела» в бот нового элемента до агента не дошло): поток хранит всё
@@ -24,7 +24,9 @@ function trustOnScreen(stream) {
   // ✗ 2026-11-22 08:55–09:01 (sgnou, two tasks never started): Claude Code now asks «This session hasn't worked here before. Is this a
   // DIRECTORY you created or one you trust?» with «No, exit» first and «Yes, add it» — the old words only were known, `npm run trust`
   // answered «no question on its screen» and the agent stood. Both wordings; the answer is the same (↓ to «Yes», Enter).
-  return /Isthisa(?:project|directory)youcreatedoroneyoutrust/i.test(tail) && /Yes,(?:Itrustthisfolder|addit)/i.test(tail)
+  // ✗ 2026-12-26 (Claude Code 2.1.358, asked by `npm run test:claude-words`): the folder's question is «Trust this folder?» now, «No, exit»
+  // first; the added folder's kept its words. The third wording: the same command asks the installed version before every core build.
+  return /(?:Isthisa(?:project|directory|folder)youcreatedoroneyoutrust|trustthisfolder)\?/i.test(tail) && /Yes,(?:Itrustthisfolder|addit)/i.test(tail)
 }
 
 /** Висит ли на хвосте экрана вопрос-разрешение Claude Code. */
@@ -54,11 +56,12 @@ function questionOnScreen(stream) {
 function turnOnScreen(stream) {
   return /esctointerrupt/i.test(plainScreen(String(stream).slice(-1500)).replace(/\s+/g, ''))
 }
-/** The words of the question on the screen, one short line — for the main agent, never a guess. */
+/** The words of the question on the screen, one short line — for the main agent, never a guess. The spaces may be gone (Ink's cursor moves, the wall). */
+const ASKED = [/Do\s*you\s*want\s*to[^?]{0,160}\?/i, /Trust\s*this\s*folder\s*\?/i, /Is\s*this\s*a\s*(?:project|directory|folder)\s*you\s*created\s*or\s*one\s*you\s*trust\s*\?/i, /[^.?!]{0,120}Enter\s*to\s*confirm/i]
 function questionLine(stream) {
   const tail = plainScreen(String(stream).slice(-3000))
-  const m = /(Do you want to [^?]{0,160}\?|Is this a project you created or one you trust\?|[^.?!]{0,120}Enter to confirm)/.exec(tail)
-  return (m ? m[1] : tail.slice(-160)).trim()
+  for (const words of ASKED) { const m = words.exec(tail); if (m) return m[0].trim() }
+  return tail.slice(-160).trim()
 }
 
 /**

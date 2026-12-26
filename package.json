@@ -82,6 +82,7 @@
     "test:server-names-delete": "node scripts/server-names-delete.test.mjs",
     "test:domain-registry": "node scripts/domain-registry.test.mjs",
     "test:screen-trust": "node scripts/screen-trust.test.mjs",
+    "test:claude-words": "node scripts/claude-words.mjs",
     "test:wake-button": "node scripts/wake-button.test.mjs",
     "test:old-node": "node scripts/old-node.test.mjs",
     "test:install-window": "node scripts/install-window.test.mjs",

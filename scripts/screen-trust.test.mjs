@@ -33,6 +33,15 @@ const TRUST_DIR = [
   '❯ No, exit    Yes, add it',
   'Enter to confirm · Esc to cancel',
 ].map(ink).join('')
+// ✗ 2026-12-26: Claude Code 2.1.358 in a new folder, its screen word for word (`npm run test:claude-words`)
+const TRUST_SHORT = [
+  'Trust this folder?',
+  '/Users/x/web4-node-starter-kit/WEB4-ITEMS/user/zz',
+  'Files here can run code without asking. Learn more: https://code.claude.com/docs/en/permissions',
+  '❯ No, exit',
+  '  Yes, I trust this folder',
+  'enter to confirm · esc to cancel',
+].map(ink).join('')
 const WELCOME = [
   '╭───╮ Claude Code v2.1.330',
   '│ Opus 5.5 with high effort · Claude Pro',
@@ -107,6 +116,13 @@ await t('829: a full 256 KB buffer (seen far past its length) — only what was 
 
 await t('the new wording of the trust question («Is this a directory …», «Yes, add it») is a trust question too', () => {
   assert.equal(screen.trustOnScreen(TRUST_DIR), true)
+})
+await t('the third wording («Trust this folder?») is a trust question, with spaces and glued, and is named to the main agent in its own words', () => {
+  assert.equal(screen.trustOnScreen(TRUST_SHORT), true)
+  assert.equal(screen.trustOnScreen(TRUST_SHORT.replace(/\x1b\[1C/g, '')), true)
+  assert.equal(screen.questionLine(TRUST_SHORT), 'Trust this folder?')
+  assert.match(screen.questionLine(TRUST_DIR), /^Is this a directory you created or one you trust\?$/)
+  assert.equal(screen.trustOnScreen(ink('Files you trust in this folder?') + ink('enter to confirm · esc to cancel')), false)
 })
 await t('negative: a screen with «Yes, add it» but no trust question is not one', () => {
   assert.equal(screen.trustOnScreen(ink('Yes, add it') + ink('Enter to confirm · Esc to cancel')), false)

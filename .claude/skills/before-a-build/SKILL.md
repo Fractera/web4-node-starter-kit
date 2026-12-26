@@ -52,6 +52,8 @@ Write it into the step's plan as a table before the build; every touched cell ge
 - The types of the whole core, before every core build and in every script that starts one: `npm run check:types` → RC=0, in the
   background. The prebuild does NOT run it, and `next build` finds the first type error only with the lid already closed
   (✗ 2026-12-22: a door calling a `.cjs` helper whose default was `null`; every test green, the build lost, the agents stopped).
+- The words of the installed Claude Code: `npm run test:claude-words` → 3 of 3 (two seconds, no model). It updates itself between our
+  builds and its questions change: an agent of a new element stands on a question the node does not know (✗ 11-22, 12-10, 2026-12-26).
 
 ## 3. Batch — what else rides in this build
 
