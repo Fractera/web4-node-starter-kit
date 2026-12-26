@@ -9,9 +9,11 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-26 11:39 UTC: HE IS HERE, WE GO SCREEN BY SCREEN; last read 4903)
+## Letter to my next session — THE CURRENT ONE (2026-12-26 11:39 UTC: HE IS HERE, WE GO SCREEN BY SCREEN; last read 4907: ALL DRAWN SCREENS ARE AGREED, WE BUILD)
 
 Older letters: `git show 9db7f2407:development-docs/development-steps/current-steps.md` (10:07, his words of the morning 4809–4835 verbatim), `923f6f424` (WHAT WAS AGREED about the mail, THE ROUTER'S TEXT). Open them only for a subject named below.
+
+**4907 (12:10), HIS «GO», verbatim: «В работу эту серию обновлений , жду обновления выгрузку и обновления Rom два для полного теста».** It covers the browser (`chat2`, `sheet-app2`), the connection of the mail (`conn-n1…n5`), the rules (`rules-1…5`), the groups in the chat (`sheet-groups`), the template's release, the push and the update of «Рома 2» (kub97). NOT the core build: that is asked in one line right before it (promised him, 12:1x). Order: 1. plans of cyj9t (rules, unread by groups) and feakv (a check without a press, the browser's account) · 2. the template · 3. the bench beside the drawings · 4. the release, the core build, kub97, cyj9t, feakv · 5. call him to press.
 
 **FIRST OF ALL: WE DRAW SCREENS TOGETHER, HE DECIDES EACH** (he was furious at 4853, «такую парашу»; warm again since the drawings are explained container by container). His words of today: `git show 4974b68ff:development-docs/development-steps/current-steps.md` (4853–4885 verbatim). Drawings and their sources: `logs/1015/agreed/`.
 1. **The home: AGREED (4860 «Да», 4865 «По первому экрану ок»), CODED** — template branch `w-1015-reply` 3866a4b4 … d4b9393f: the plate «Почта не подключена» (connected today — a thin line), one row «Ждёт вас» (the node's cards, the matters' questions, the letters) and «Уведомления» above the agent, a notice that repeats a question is closed. Bench walks `still-home.mjs`, `still-reply.mjs` green. Not released.
