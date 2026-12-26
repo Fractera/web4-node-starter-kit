@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-26 16:15 UTC: the page of the mail is live, the button «Проверить почту» is to be drawn; last read 4978)
+## Letter to my next session — THE CURRENT ONE (2026-12-26 16:15 UTC: the page of the mail is live, the button «Проверить почту» is drawn and sent; last read 4983)
 
 Older letters: `git show 7b4b23f26:development-docs/development-steps/current-steps.md` (the whole day: the drawings, the release, the offers, the facts for the HQ, the talk word for word); before it f23930259, 9db7f2407, 923f6f424. Open them only for a subject named below.
 
@@ -17,7 +17,7 @@ Older letters: `git show 7b4b23f26:development-docs/development-steps/current-st
 
 **THE PAGE IS LIVE (16:09, cyj9t 60ffe95), the link is sent to Roma with the four new sections named.** Looked at by me on the public address at 390 and 1024 px (`node logs/1015/path/look.mjs`, shots beside it): no overflow, no broken picture, no console errors; the dark theme not looked at. Said to him: the door code is shown in the summary, one word from him hides it. cyj9t is turned off. Its CLAUDE.md section 11 still tells today's scheme: it changes with the code. The folder's new name made Claude ask about trust again and the node did not know the words (the debt of `screen.cjs`); Roma answered the card himself. The five-hour limit was at 96 % at 16:00, it resets at 18:10; the node does not continue a turn cut by it.
 
-**NEXT:** the still of the button «Проверить почту» (promised in 4980 and with the link); open the live screen first and draw on it. Then his reading of the page leads.
+**THE STILL OF THE BUTTON IS SENT (after his 4983 «Продолжай»):** `logs/1015/path/shots/check-1.png`, `check-2.png`, drawn by `check-button.mjs` on the live screens of kub97 with the letters of `mail-stand.mjs` (`real-mail.mjs`: the answers are replaced only inside the browser, writes refused). Three places: the empty day, a line on top of a day with letters, the mail's row of the home when there are no letters; the answer stands where the button was. **NEXT:** his word on it. Yes → the still goes into the plan of the refactoring and, as a screen, onto the mail's page. The measurement on real letters waits for his Gmail or his word; build nothing.
 
 **4978 (16:03), his words:** «правильно ли я понимаю что сейчас мы с тобой переписываем основные нововведения в лендинге, утверждаем внутри общую схему последовательность движения письма как при Hook о появлении нового письма так и при запросе проверить почту? … кнопка проверить почту должна осуществовать. Если этого раны нет то мы его тоже рисуем и после того как будет переписан документации садимся на глубокие рефакторинг … верно?» I answered yes, with this order: the page → a still of the button «Проверить почту» (on the card «Писем нет» and at the top of the mail's screen of kub97; the door `mail-look` is built, no screen calls it) → the refactoring: first the measurement on his real letters, then the plan with its price, code after his «да». I told him not to connect his Gmail before that. Three beginnings, one path: Gmail's own signal (IDLE, not built), the button, the look every ten minutes (the only one alive).
 
