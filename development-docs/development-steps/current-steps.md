@@ -21,7 +21,8 @@ Older letters: `git show f23930259:development-docs/development-steps/current-st
 
 **14:35, WHERE TO GO ON (newer than everything below).** The bench is CLOSED: every screen of 4907 seen beside its drawing, both walks green, benches stopped, `.next-mail` deleted.
 - RELEASED: custom **v0.3.342** (fcbd009a), pinned in 4b84b6a5a, `w-1015-orders` merged into main, workbench pushed; the eleven native kit copies at the master (e5a2d24be). `logs/release-1015-342.sh`, log `logs/1015/release-342.log`.
-- NATIVE **v0.1.113** (the law of the window; `lib/jobs` of cyj9t's 6dc1d3c merged with ours, 60fa932): release and pin in the background, `logs/1015/release-native-113.log` (RC=0/0). Then `template rollout native v0.1.113 <paths> --dry`, read it, roll out.
+- NATIVE **v0.1.113** RELEASED and pinned (c8ad08d, workbench pushed). NOT rolled into the preinstalled natives: every one changed its own CLAUDE.md, the rollout leaves it to its agent (`--leave-conflicts --dry` seen for bases 100 and 107). The law of the window reaches them with their next own task; no agent is woken for one line. OWED, say it to Roma honestly.
+- **THE BUILD IS ASKED: card 83087283 (14:27)**, «after «Рома 2» has taken the version, 10–20 minutes». Build only on his «да» AND after kub97's builder reports (it started at 14:21, 16–19 minutes as a rule).
 - kub97 has the offer of v0.3.342 (supervised); after its report `npm run template -- taken custom kub97 v0.3.342`.
 - cyj9t: step 6 closed, 771f3d3, waits for MY deploy; pictures 1, 2 say «Личный Штаб». After the deploy: purge Cloudflare for `/images/gallery-2/01*.webp`, `02*.webp`, then its `describe:publish`, `read-contract.mjs`.
 - NEXT: when kub97 has merged and the native is pinned, ask Roma in ONE line for the core build (a card, last of the turn). After the build: deploy cyj9t, then kub97; the live proofs (packs, `window-said.json`, a reminder with `sent:0, own:1`); then one list of what to press.
