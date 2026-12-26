@@ -307,6 +307,7 @@ try {
       q = await go(ask, head('L'), [], { spawn: mailSays(told), sendImpl: async () => ({ ok: false, why: 'blocked' }) })
       ok(!q.decision, 'negative: the bot refused the message — the agent has the words')
       ok(hook.mailOf(`===MAIL=== ${JSON.stringify({ ...told, buttons: [{ text: 'x', href: 'https://evil.example/ru/mail' }, { text: 'y', href: '//evil.example/mail' }, { text: 'z', href: '/ru/tg/settings' }, { text: '', href: '/ru/mail' }] })}`).buttons.length === 0 && hook.mailOf('mail: x') === null && hook.mailOf('===MAIL=== {') === null, '🔒 a key leads into the branch of the mail and nowhere else; a broken line is no answer')
+      ok(JSON.stringify(hook.mailOf(`===MAIL=== ${JSON.stringify({ ...told, buttons: [{ text: 'Посмотреть и отправить', href: '/ru/mail?side=chat' }, { text: 'x', href: '/ru/mail?side=chat&next=//evil.example' }] })}`).buttons) === JSON.stringify([{ text: 'Посмотреть и отправить', href: '/ru/mail?side=chat' }]), 'a reply that is ready: the key opens the talk of the mail, no other question in the address passes')
       ok(hook.markedUp('**Фонд (Norte)** ждёт 38,20 € до 3.01!\n**Илья**: *нет*', 'Смотрел 19 писем.') === '*Фонд \\(Norte\\)* ждёт 38,20 € до 3\\.01\\!\n*Илья*: \\*нет\\*\n>Смотрел 19 писем\\.', 'names bold, every other mark of a letter is only a letter, the source is a quote')
       menu.elementTarget = target
       q = await go(ask, head('L'), [], { spawn: mailSays(told) })
