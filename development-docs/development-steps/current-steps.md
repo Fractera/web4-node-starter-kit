@@ -9,13 +9,14 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-26 20:20 UTC: «Почта» writes 1.5 and the bench for the HQ since 19:54; the core has no night theme any more, 1004-3; six commits of the core wait for the next build; the language of a letter waits on card d29df406; last read 5060)
+## Letter to my next session — THE CURRENT ONE (2026-12-26 20:20 UTC: «Почта» stopped after 1.5, its bench for the HQ is not begun and waits for my task; the core has no night theme any more, 1004-3; six commits of the core wait for the next build; the language of a letter waits on card d29df406; last read 5060)
 
 Older letters: `git show 07c13af46:development-docs/development-steps/current-steps.md` (his yes to the code, the drawings), f3b698134 (both plans accepted), 6c1d1dadb (the check of the architecture). Open them only for a subject named below.
 
 **ALL IS LIVE.** The core c87fa5324 (built 14:49), custom v0.3.342, native v0.1.113, «Рома 2» kub97 cbd8d6c, «Браузер» feakv e595d3a, «Почта» cyj9t 60ffe95 at `https://mailbox.throughsongs.com/ru` (the old address goes on by 308 until March; the id is cyj9t). He has the list of what to press (4952); his Gmail is NOT connected yet.
 
-**DO THIS FIRST.** «Почта» works, its report wakes me (no report by 21:30: `npm run where`). While it writes, Roma's word of 19:57 (5060): «Работай как считаешь нужным». I take the debts of the CORE, one closed
+**DO THIS FIRST: «ПОЧТА» STANDS.** Its report came at about 20:10 (`npm run state -- cyj9t`): 1.5 is `18a0af6`, record `6c80298`; the bench is NOT begun, its window was at 280 thousand, the design of the bench lies in its current-step.md. So: the report
+against the plan and the price, `npm run session -- clear cyj9t`, then `npm run task -- cyj9t "Go on with the bench for the HQ, then 1.6 …"`; the bench is tried by me before the HQ gets its task. Then, while it writes, Roma's word of 19:57 (5060): «Работай как считаешь нужным». I take the debts of the CORE, one closed
 part at a time, so that one build carries them all; no build, release or outside act without his own «да». Next: «a card of an earlier turn stays up in the chat» (OPEN FROM BEFORE), then 1005, his words of 23 Dec.
 - **1004-3 is DONE** (`completed-steps/1004-3.md`, the plan's file stays for 1004-2, the native template's next release): the shell, the Pult and the core's windows know the day theme only; Telegram's night colours came in by a second way
   (`tgWebAppThemeParams`), now one script `lib/node/tg-app/day.cjs`; guard `check:day-theme`. **After the build, live:** the Pult on his phone with Telegram in the night, the panel with an old cookie `fractera-theme=dark`. The kit is written to
