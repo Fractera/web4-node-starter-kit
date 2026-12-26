@@ -208,11 +208,11 @@
       ]
     },
     "mail-sort.md": {
-      "ceiling": 3584,
+      "ceiling": 4608,
       "schema": "mail-sort.schema.json",
       "receipt": "mail-sort.receipt.json",
       "sets": {
-        "mail-sort.cases.json": 125
+        "mail-sort.cases.json": 142
       },
       "ratchet": [
         {
@@ -228,6 +228,30 @@
             "by": "Roma, Telegram 4776, to the whole project with its 48 screens",
             "words": "Хорошо отправляй работу"
           }
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 4297,
+          "why": "a field more, `rules`: which rules of the person a letter fits and whether it answers what they asked, in the same call, no second one for a letter; a letter never puts itself under a rule (step 1015, part 4). The ceiling rises with it, 3584 to 4608",
+          "raise": {
+            "by": "the core's main agent, by the screens of the rules Roma agreed (Telegram 4896, 4907)",
+            "words": "В работу эту серию обновлений"
+          }
+        }
+      ]
+    },
+    "mail-rule.md": {
+      "ceiling": 3328,
+      "schema": "mail-rule.schema.json",
+      "receipt": "mail-rule.receipt.json",
+      "sets": {
+        "mail-rule.cases.json": 26
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-26",
+          "bytes": 3009,
+          "why": "the start of the lock: the person's words about their letters become a rule, shown before it is kept; no letters named, one short question (step 1015, part 4)"
         }
       ]
     },
