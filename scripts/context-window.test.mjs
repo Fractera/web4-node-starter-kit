@@ -1,7 +1,8 @@
 // Node step 788: the context window — one reading for the CLI and the Telegram Pult, and the gauge's colour (the owner, 2026-11-18:
 // «максимально красный цвет достигается на отметке 75% … дальше … тёмно бордовым»). No model, no network.
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -84,5 +85,37 @@ t('a small window keeps its shares; a record without tokens is counted by its sh
   assert.equal(win.level({ used: 30 }), '')
   assert.equal(win.line('build', null), '')
 })
+
+// 1020 (Roma 4929): the hook itself, as Claude Code runs it — a copy of the file in a scratch node, so its root is the scratch.
+const node = mkdtempSync(join(tmpdir(), 'win-'))
+mkdirSync(join(node, 'lib', 'agent-kit'), { recursive: true }); mkdirSync(join(node, 'data', 'services', 'shop'), { recursive: true })
+for (const f of ['window.cjs', 'node-line.cjs']) copyFileSync(join(ROOT, 'lib', 'agent-kit', f), join(node, 'lib', 'agent-kit', f))
+const full = (tokens, session = 's1') => writeFileSync(join(node, 'data', 'services', 'shop', 'context.json'), JSON.stringify({ used: Math.floor(tokens / 10_000), size: 1_000_000, tokens, session }))
+const hook = (event, session = 's1') => spawnSync(process.execPath, [join(node, 'lib', 'agent-kit', 'window.cjs'), 'shop'], { input: JSON.stringify({ hook_event_name: event, session_id: session }), encoding: 'utf8' })
+t('a long turn: silent below 250 thousand, one line at 250, silent till 300, then one more; valid JSON of a PostToolUse hook', () => {
+  full(249_000); assert.equal(hook('PostToolUse').stdout, '')
+  full(251_000)
+  const first = JSON.parse(hook('PostToolUse').stdout).hookSpecificOutput
+  assert.equal(first.hookEventName, 'PostToolUse'); assert.match(first.additionalContext, /npm run reset/)
+  assert.equal(hook('PostToolUse').stdout, '')
+  full(299_000); assert.equal(hook('PostToolUse').stdout, '')
+  full(301_000); assert.match(hook('PostToolUse').stdout, /additionalContext/)
+  full(405_000); assert.match(hook('PostToolUse').stdout, /reset NOW/)
+})
+t('a message gets the line every time, as plain text; a fresh conversation starts anew; a foreign record says nothing', () => {
+  full(260_000, 's2')
+  assert.match(hook('UserPromptSubmit', 's2').stdout, /^⟦node · context-window/)
+  assert.match(hook('UserPromptSubmit', 's2').stdout, /^⟦node · context-window/)
+  assert.equal(hook('PostToolUse', 's2').stdout, '', 'the message has just said it')
+  assert.equal(hook('PostToolUse', 's3').stdout, '', 'the record of another conversation')
+  const broken = spawnSync(process.execPath, [join(node, 'lib', 'agent-kit', 'window.cjs'), 'shop'], { input: 'not json', encoding: 'utf8' })
+  assert.equal(broken.status, 0)
+})
+t('the bridge gives it to every session after a tool call', () => {
+  const h = req(join(ROOT, 'lib', 'agent-kit', 'modes.cjs')).pulseHooks('shop')
+  assert.match(JSON.stringify(h.PostToolUse), /window\.cjs shop/)
+  assert.match(JSON.stringify(h.UserPromptSubmit), /window\.cjs shop/)
+})
+rmSync(node, { recursive: true, force: true })
 
 console.log(process.exitCode ? '===CONTEXT_WINDOW_FAILED===' : `===CONTEXT_WINDOW_OK=== ${passed} passed`)
