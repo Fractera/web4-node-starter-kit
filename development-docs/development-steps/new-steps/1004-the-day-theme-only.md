@@ -18,7 +18,7 @@ skill writes both halves.
    *Proof:* a browser with a dark system, a kept `fractera-theme=dark` cookie and Telegram's dark parameters: the page, the home of the Mini App,
    a matter and the sign-in page are light. *Negative:* the same browser on today's main is dark.
 2. **The native template:** the same files.
-3. **The core:** the same two files; the Pult and the windows of `lib/node/tg-app/*.cjs`, `lib/node/join/page.cjs`, `api/node/{market/check,
+3. **The core — DONE 2026-12-26** (`completed-steps/1004-3.md`; rides in the next core build): the same two files; the Pult and the windows of `lib/node/tg-app/*.cjs`, `lib/node/join/page.cjs`, `api/node/{market/check,
    secret-entry,study/consent}`, `lib/auth/sign-in-closed.mjs`; CONFIG's switch and the words about it (glossary, «How it works»). Goes live with
    the next core build, on his «да».
 4. **Stills and `eyes`:** light only; `--dark` of `eyes` stays for a design skill's own check, never for a picture to him.
