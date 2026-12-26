@@ -245,6 +245,8 @@ function onlyNamed(text, command) {
   })
 }
 
+// 1015 (✗ 26 December: three questions in a day): the same edit kept in a file first, `cat > $S/f1.py <<'E'`, is the text of a Python script as well — read as one, whatever `$S` is.
+const TO_PYTHON = /^\s*cat\s+>>?\s*"?(?:\$\{?\w+\}?|[^\s"'<>$`]*)\/[\w.-]+\.py"?\s*<</
 function shellParts(command, cwd0) {
   const st = { cwd: cwd0, old: null, dirs: [], stack: [], found: [], vars: {} }
   const head = []
@@ -263,7 +265,7 @@ function shellParts(command, cwd0) {
     for (const sg of segs) if (!onlyNamed(sg.text ?? '', command)) head.push({ text: sg.text ?? line.slice(sg.start, sg.end), cwd: sg.cwd })
     for (const m of line.matchAll(HEREDOC)) {
       const sg = segs.find((s) => m.index >= s.start && m.index < s.end) ?? segs.at(-1)
-      pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index), body: [], cwd: sg ? sg.cwd : st.cwd, python: sg ? /^\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:\S*\/)?python3?(?:\s+-[A-Za-z]+)*(?:\s+-)?\s*<</.test(line.slice(sg.start, sg.end)) : false })
+      pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index), body: [], cwd: sg ? sg.cwd : st.cwd, python: sg ? /^\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:\S*\/)?python3?(?:\s+-[A-Za-z]+)*(?:\s+-)?\s*<</.test(line.slice(sg.start, sg.end)) || TO_PYTHON.test(line.slice(sg.start, sg.end)) : false })
     }
   }
   for (const cur of pending) head.push({ text: cur.body.join('\n'), cwd: cur.cwd })

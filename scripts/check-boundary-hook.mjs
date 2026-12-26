@@ -100,6 +100,8 @@ const SAMPLES = [
   ['1001: вывод строителя соседа', 'ask', bash(`cat ${RESULTS}x--builder/1fd5b9c3-d04e-5d45-9cc0-6e501dbd9988/tool-results/a.txt`)],
   ['1001: импорт в правке python, файл назван', 'allow', bash("python3 - <<'E'\np='app/api/x/route.mjs';s=open(p).read()\ns=s.replace('// x',\"import { iso } from '../../../lib/iso'\")\nopen(p,'w').write(s)\nE")],
   ['1001: импорт в правке python, файл назван вызовом', 'allow', bash("cd . && python3 - <<'E'\ndef edit(p, a, b):\n  s=open(p).read(); open(p,'w').write(s.replace(a,b))\nedit('lib/deep/a.mjs', 'x', \"const m = await import('../b.mjs')\")\nE")],
+  ['1015: правка python сперва в файл по переменной, импорт от названного файла', 'allow', bash("S=/private/tmp/s; cat > $S/f1.py <<'E'\nfrom ed import ed\ned('app/api/x/route.mjs', ('a', \"import { iso } from '../../../lib/iso.mjs'\"))\nE\npython3 $S/f1.py")],
+  ['1015: такая же правка открывает чужое сама', 'ask', bash("S=/private/tmp/s; cat > $S/f1.py <<'E'\np='app/api/x/route.mjs'\nopen('../../../x').read()\nE\npython3 $S/f1.py")],
   ['1001: та же правка, но python сам открывает чужое', 'ask', bash("python3 - <<'E'\np='app/api/x/route.mjs'\nopen('../../../x','w').write(\"import a from '../../../lib/a'\")\nE")],
   ['1001: импорт выходит из элемента и от названного файла', 'ask', bash("python3 - <<'E'\np='lib/a.mjs'\nopen(p,'w').write(\"import a from '../../other/a'\")\nE")],
   ['1001: импорт в правке python, файл не назван', 'ask', bash("python3 - <<'E'\nimport sys\nopen(sys.argv[1],'w').write(\"import a from '../../lib/a'\")\nE")],
