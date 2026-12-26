@@ -1069,7 +1069,7 @@
         "en": "Chat",
         "ru": "Чат"
       },
-      "version": "1.12.0",
+      "version": "1.13.0",
       "parts": [
         {
           "id": "tool-voice-input",
@@ -1130,7 +1130,7 @@
         "components/ui/spinner",
         "lib/utils"
       ],
-      "bodyHash": "8e64d39e95934595"
+      "bodyHash": "10fe906fed628ce7"
     },
     {
       "id": "tool-code-view",
@@ -1404,7 +1404,7 @@
         },
         {
           "id": "tool-chat",
-          "version": "1.12.0"
+          "version": "1.13.0"
         },
         {
           "id": "tool-code-view",
