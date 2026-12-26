@@ -93,7 +93,9 @@ const timeNow = (ts) => {
 async function decide(input) {
   const t0 = Date.now()
   try {
-    const { stdout } = await run('claude', ['-p', input, '--model', MODEL, '--effort', EFFORT, '--system-prompt-file', PROMPT, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: EMPTY, maxBuffer: 8 * 1024 * 1024, timeout: 300_000 })
+    const asked = run('claude', ['-p', '--model', MODEL, '--effort', EFFORT, '--system-prompt-file', PROMPT, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: EMPTY, maxBuffer: 8 * 1024 * 1024, timeout: 300_000 })
+    asked.child.stdin.end(input) // never among the arguments: a command line is read by every process of the computer
+    const { stdout } = await asked
     const out = JSON.parse(stdout)
     const u = out.usage ?? {}
     return { decision: out.structured_output ?? null, start: (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0), out: u.output_tokens ?? 0, ms: Date.now() - t0 }

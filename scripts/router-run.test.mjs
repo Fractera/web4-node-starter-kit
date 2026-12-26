@@ -1,7 +1,8 @@
 // Core step 1011-14 — how the routers and the engine's packs ask a head (lib/agent-kit/router-run.cjs): one line of text by the form, its check, the second try through the tool, the letter of the quick router.
 // No model: the program is a stand-in.
 import assert from 'node:assert/strict'
-import { chmodSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -80,6 +81,35 @@ await t('the program is read as it speaks: the answer is taken while it still cl
     assert.match((await R.decide('x', { bin: fake('mute', 'setTimeout(() => {}, 20000)'), timeoutMs: 700 })).err, /no answer in 1 s/)
     assert.match((await R.decide('x', { bin: fake('bad', 'console.error("no such model"); process.exit(3)') })).err, /no such model/)
     assert.ok((await R.decide('x', { bin: join(dir, 'absent') })).err)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+await t('🔒 the words of a person or of a letter go in by the program\'s own input: no command line of the computer shows them', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'router-words-')), log = join(dir, 'seen.jsonl'), SECRET = 'Код 4417 от сейфа, квартира Марины'
+  // a stand-in that writes down what the whole computer sees of it, and what came in by its input
+  const file = join(dir, 'claude')
+  writeFileSync(file, `#!/usr/bin/env node
+const { execFileSync } = require('node:child_process'), fs = require('node:fs')
+let ps = null
+try { ps = execFileSync('ps', ['-ww', '-o', 'args=', '-p', String(process.pid)], { encoding: 'utf8' }) } catch { /* no ps here: the arguments themselves are looked at */ }
+const input = fs.readFileSync(0, 'utf8')
+fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ argv: process.argv.slice(2), ps, input }) + '\\n')
+console.log(JSON.stringify({ type: 'result', result: process.argv.includes('--json-schema') ? '' : 'Q', structured_output: undefined, usage: {} }))\n`)
+  chmodSync(file, 0o755)
+  const seen = () => readFileSync(log, 'utf8').trim().split('\n').map((x) => JSON.parse(x)), shows = (row) => [...row.argv, row.ps ?? ''].some((x) => x.includes('4417') || x.includes('Марины'))
+  try {
+    await R.decide(SECRET, { bin: file }) // the form in text, then the form as a tool: both
+    await R.quick(SECRET, { bin: file })
+    await R.ask(SECRET, { bin: file })
+    assert.deepEqual(seen().map((x) => [x.input, shows(x), x.argv[0]]), Array(4).fill([SECRET, false, '-p']))
+    // the days are put into the input too, never lost on the way
+    await R.decide(`Time now: 2026-12-30 09:00\n${SECRET}`, { bin: file })
+    assert.match(seen().at(-1).input, /The days: Wed 2026-12-30 \(today\)[\s\S]*4417/)
+    // negative control: the old way, the words as an argument, is seen by the same look
+    execFileSync(file, ['-p', SECRET], { input: '' })
+    assert.equal(shows(seen().at(-1)), true)
+    // a head that ends before it read a long letter is an answer or an error of its own, never a broken pipe of ours
+    const deaf = join(dir, 'deaf'); writeFileSync(deaf, '#!/usr/bin/env node\nprocess.stdin.destroy(); console.error("no such model"); process.exit(3)\n'); chmodSync(deaf, 0o755)
+    assert.match((await R.decide('x'.repeat(400_000), { bin: deaf })).err, /no such model/)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 console.log(`${passed} passed`)

@@ -14,7 +14,7 @@ await t('the core chooses the model by the pack; the call is bare, on the elemen
   for (const [pack, how] of Object.entries(PACKS)) {
     const w = make({ decision: { a: 1 } }), r = await w.think('k9', { pack, input: 'секретные слова' })
     assert.deepEqual([r.ok, r.decision, w.calls[0].o.model, w.calls[0].o.effort, w.calls[0].o.pack, w.calls[0].o.env.CLAUDE_CONFIG_DIR, w.calls[0].o.bin], [true, { a: 1 }, how.model, how.effort, pack, '/own', '/bin/claude'])
-    assert.ok(bareOk(argsOf('x', how.model, how.effort, { pack })))
+    assert.ok(bareOk(argsOf(how.model, how.effort, { pack })))
   }
   assert.ok(!readFileSync(logFile(root, 'k9'), 'utf8').includes('секретные'), 'the journal has no words of the person')
 })

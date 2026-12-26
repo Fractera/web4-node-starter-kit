@@ -71,7 +71,9 @@ async function review(part, i, kitFile, empty) {
   let out = null
   let err = null
   try {
-    const { stdout } = await run('claude', ['-p', input, '--model', MODEL, '--effort', EFFORT, '--system-prompt-file', kitFile, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: empty, maxBuffer: 16 * 1024 * 1024, timeout: 900_000 })
+    const asked = run('claude', ['-p', '--model', MODEL, '--effort', EFFORT, '--system-prompt-file', kitFile, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: empty, maxBuffer: 16 * 1024 * 1024, timeout: 900_000 })
+    asked.child.stdin.end(input) // never among the arguments: a command line is read by every process of the computer
+    const { stdout } = await asked
     out = JSON.parse(stdout)
   } catch (e) { err = String(e?.message ?? e).slice(0, 400) }
   const u = out?.usage ?? {}

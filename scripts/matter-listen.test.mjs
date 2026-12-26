@@ -29,15 +29,15 @@ const hands = (decision, over = {}) => {
 const journal = () => { try { return readFileSync(join(root, 'data', 'node', 'router-live', 'k9.jsonl'), 'utf8').trim().split('\n').map((x) => JSON.parse(x)) } catch { return [] } }
 
 await t('the start is the router\'s bare one with the listener\'s own small text: no tools, no skills, the fast model', () => {
-  const a = argsOf('x', 'haiku', 'medium', { pack: 'listener' }), given = readFileSync(a[a.indexOf('--system-prompt-file') + 1], 'utf8'), FIELDS = ['place', 'when', 'spot', 'minutes', 'wait', 'what', 'displeased']
+  const a = argsOf('haiku', 'medium', { pack: 'listener' }), given = readFileSync(a[a.indexOf('--system-prompt-file') + 1], 'utf8'), FIELDS = ['place', 'when', 'spot', 'minutes', 'wait', 'what', 'displeased']
   assert.ok(bareOk(a))
   // 1011-14: the form stands in the text of the instruction, never as a tool; the second try is the tool
   assert.ok(given.startsWith(readFileSync(join(ROOT, 'lib/instructions/element-v2/listener.md'), 'utf8').trim()) && !a.includes('--json-schema'))
   assert.deepEqual(Object.keys(JSON.parse(given.trim().split('\n').at(-1)).properties), FIELDS)
-  const tool = argsOf('x', 'haiku', 'medium', { pack: 'listener', form: 'tool' })
+  const tool = argsOf('haiku', 'medium', { pack: 'listener', form: 'tool' })
   assert.ok(bareOk(tool))
   assert.deepEqual(Object.keys(JSON.parse(tool[tool.indexOf('--json-schema') + 1]).properties), FIELDS)
-  assert.match(argsOf('x', 'sonnet', 'medium').join(' '), /router-[0-9a-f]{12}\.md/, 'negative: the router still starts with its own')
+  assert.match(argsOf('sonnet', 'medium').join(' '), /router-[0-9a-f]{12}\.md/, 'negative: the router still starts with its own')
 })
 
 await t('a place and a time told → the element\'s own command with ONE word --attrs, on the element\'s own account', async () => {

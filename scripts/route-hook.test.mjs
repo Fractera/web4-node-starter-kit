@@ -58,8 +58,8 @@ ok(JSON.stringify(oldPlainOf(['m1', 'Купил шуруповёрт.', '--kind'
 ok(JSON.stringify(oldPlainOf(['m1', 'Купил шуруповёрт.', '--place-ask', 'строительный магазин'])) !== '["m1","Купил шуруповёрт."]', 'negative control: a «--flag value» pair WOULD leak into an older template\'s words')
 
 // the lock of 3271
-ok(routerRun.bareOk(routerRun.argsOf('x', 'sonnet', 'medium')), 'the router\'s start is bare')
-ok(!routerRun.bareOk(routerRun.argsOf('x', 'sonnet', 'medium').filter((a) => a !== '--disable-slash-commands')), 'negative control: a start with skills is refused')
+ok(routerRun.bareOk(routerRun.argsOf('sonnet', 'medium')), 'the router\'s start is bare')
+ok(!routerRun.bareOk(routerRun.argsOf('sonnet', 'medium').filter((a) => a !== '--disable-slash-commands')), 'negative control: a start with skills is refused')
 
 // handle — a scratch node and element
 const base = mkdtempSync(join(tmpdir(), 'route-hook-'))
