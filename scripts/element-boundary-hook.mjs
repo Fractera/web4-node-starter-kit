@@ -138,7 +138,7 @@ function pythonTextPaths(text, cwd) {
 const HEREDOC = /(?<!<)<<(?!<)(?<dash>-?)[ \t]*(?<raw>'[^'\n]*'|"[^"\n]*"|\\?[A-Za-z_][\w.-]*)/g
 const unquote = (s) => String(s).replace(/^\\/, '').replace(/^(['"])(.*)\1$/, '$2')
 
-function fileOf(line, at) {
+function fileOf(line, at, vars) {
   let start = 0
   let end = line.length
   let piped = false
@@ -151,15 +151,17 @@ function fileOf(line, at) {
   while (i < words.length && /^[A-Za-z_]\w*=/.test(words[i])) i++
   const prog = String(words[i] ?? '').replace(/^.*[\\/]/, '')
   const rest = words.slice(i + 1)
-  let file = null
+  let raw = null
   if (prog === 'cat') {
-    for (let k = 0; k < rest.length && file === null; k++) {
+    for (let k = 0; k < rest.length && raw === null; k++) {
       const m = /^1?>>?(.*)$/.exec(rest[k])
-      if (m) file = unquote(m[1] || rest[k + 1] || '')
+      if (m) raw = m[1] || rest[k + 1] || ''
     }
   } else if (prog === 'tee' && !piped) {
-    file = unquote(rest.find((w) => !w.startsWith('-')) ?? '')
+    raw = rest.find((w) => !w.startsWith('-')) ?? ''
   }
+  // 1015 (✗ 26 December, kub97: `D="app/…/letters"; cat > "$D/route.ts" <<'E'` asked the core about `../../_libs`): a name by the shell's own variable, set to plain words earlier in this very command, is known; set later, by a substitution or not here — it is not
+  const file = raw === null ? null : raw.startsWith("'") ? unquote(raw) : known(unquote(raw), vars)
   return file && !/[$`]/.test(file) ? file : null
 }
 
@@ -202,7 +204,7 @@ function scanLine(line, st) {
   let start = 0
   const close = (end, next) => {
     // 1015: the shell's own variables stand with their values, so `$P/../x` is the path it opens and no longer a riddle
-    if (end > start) { segs.push({ start, end, cwd: st.cwd, text: known(line.slice(start, end), st.vars) }); applyCd(line.slice(start, end), st) }
+    if (end > start) { segs.push({ start, end, cwd: st.cwd, vars: { ...st.vars }, text: known(line.slice(start, end), st.vars) }); applyCd(line.slice(start, end), st) }
     start = next
   }
   let q = null
@@ -222,6 +224,8 @@ function scanLine(line, st) {
       if (closing) { close(i, i + 1); Object.assign(st, st.stack.pop().outer); continue }
       const at = c === '$' ? i + 2 : i + 1
       close(i, at)
+      // 1015: `D=$(…)/x` — the assignment is cut by a substitution, so the variable is unknown and not empty
+      const half = /(?:^|\s)([A-Za-z_]\w*)=\S*$/.exec(line.slice(0, i)); if (half) delete st.vars[half[1]]
       st.stack.push({ outer: { cwd: st.cwd, vars: { ...st.vars } }, tick: c === '`' })
       if (c === '$') i++
       continue
@@ -265,7 +269,7 @@ function shellParts(command, cwd0) {
     for (const sg of segs) if (!onlyNamed(sg.text ?? '', command)) head.push({ text: sg.text ?? line.slice(sg.start, sg.end), cwd: sg.cwd })
     for (const m of line.matchAll(HEREDOC)) {
       const sg = segs.find((s) => m.index >= s.start && m.index < s.end) ?? segs.at(-1)
-      pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index), body: [], cwd: sg ? sg.cwd : st.cwd, python: sg ? /^\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:\S*\/)?python3?(?:\s+-[A-Za-z]+)*(?:\s+-)?\s*<</.test(line.slice(sg.start, sg.end)) || TO_PYTHON.test(line.slice(sg.start, sg.end)) : false })
+      pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index, sg?.vars ?? {}), body: [], cwd: sg ? sg.cwd : st.cwd, python: sg ? /^\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:\S*\/)?python3?(?:\s+-[A-Za-z]+)*(?:\s+-)?\s*<</.test(line.slice(sg.start, sg.end)) || TO_PYTHON.test(line.slice(sg.start, sg.end)) : false })
     }
   }
   for (const cur of pending) head.push({ text: cur.body.join('\n'), cwd: cur.cwd })

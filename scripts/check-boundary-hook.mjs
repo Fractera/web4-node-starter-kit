@@ -14,9 +14,11 @@ import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const NODE = join(dirname(fileURLToPath(import.meta.url)), '..')
+// 1015 (✗ 22–26 December: 18 samples of 91 stood red, for the plan gate of the live node answered before the guard): the samples speak of a node that is not there, so the guard is asked alone; the gate has its own test (`plan-gate.test.mjs`)
+const ROOT = process.argv.some((a) => ['--replay', '--consult'].includes(a)) ? NODE : join(homedir(), 'a-node-for-the-guard')
 const opt = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : '' }
-const HOOK = opt('--hook') || join(ROOT, 'scripts', 'element-boundary-hook.mjs')
+const HOOK = opt('--hook') || join(NODE, 'scripts', 'element-boundary-hook.mjs')
 const AGAINST = opt('--against')
 const fwd = (p) => p.replace(/\\/g, '/')
 const HOME_DIR = fwd(homedir())
@@ -123,6 +125,13 @@ const SAMPLES = [
   ['1015: папка элемента в переменной, шаг наружу за ней', 'ask', bash(`D=${DIR}; cat $D/../auth/package.json`)],
   ['1015: полный путь, что поднимается из своей папки в чужую', 'ask', bash(`cat ${DIR}/../auth/package.json`)],
   ['1015: полный путь с шагом вверх, но внутри своей', 'allow', bash(`cat ${DIR}/lib/../package.json`)],
+  ['1015: heredoc пишет в файл по своей переменной, папка названа словами выше', 'allow', bash("D=\"app/[lang]/(protectedLayer)/tg/api/letters\"; mkdir -p \"$D\"; cat > \"$D/route.ts\" <<'E'\nimport { x } from \"../../_libs/day\"\nE")],
+  ['1015: то же, папка названа строкой раньше', 'allow', bash("D=app/tg/api/letters\ncat > ${D}/route.ts <<'E'\nimport { x } from \"../../_libs/day\"\nE")],
+  ['1015: переменная названа после heredoc — имя неизвестно', 'ask', bash("cat > \"$D/route.ts\" <<'E'; D=app/tg/api/letters\nimport { x } from \"../../_libs/day\"\nE")],
+  ['1015: переменная из подстановки — имя неизвестно', 'ask', bash("D=$(pwd)/app/tg/api; cat > \"$D/route.ts\" <<'E'\nimport { x } from \"../../_libs/day\"\nE")],
+  ['1015: переменная в одинарных кавычках — не переменная', 'ask', bash("D=app/tg/api/letters; cat > '$D/route.ts' <<'E'\nimport { x } from \"../../_libs/day\"\nE")],
+  ['1015: своя переменная ведёт к соседу', 'ask', bash("D=../neighbour; cat > \"$D/x.mjs\" <<'E'\nhello\nE")],
+  ['1015: файл по своей переменной называет ядро', 'ask', bash(`D=lib; cat > "$D/x.mjs" <<'E'\nreadFileSync('${fwd(ROOT)}/.env.local')\nE`)],
   ['1015: heredoc пишет программу, она идёт вверх от своей папки', 'allow', bash("cat > lib/browser/run.test.mjs <<'E'\nimport { join } from 'node:path'\nconst root = join(import.meta.dirname, '..', '..')\nE")],
   ['1015: Write: new URL от самого файла', 'allow', write('scripts/mail.mjs', "const root = fileURLToPath(new URL('..', import.meta.url))")],
   ['1015: Write: от самого файла, но дальше элемента', 'ask', write('lib/a.mjs', "const root = join(import.meta.dirname, '..', '..', '..')")],
@@ -324,7 +333,7 @@ async function consult() {
   // повторно, срок, список без жетонов, главный агент не будится, идёт сборка, журнал.
   process.env.PERMISSION_WAIT_MS = '1500'
   const { createRequire } = await import('node:module')
-  const perm = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'permission.cjs'))
+  const perm = createRequire(import.meta.url)(join(NODE, 'lib', 'agent-kit', 'permission.cjs'))
   const woke = []
   let wakeOk = true
   let building = false
