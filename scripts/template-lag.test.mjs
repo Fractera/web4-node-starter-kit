@@ -30,7 +30,7 @@ w('WEB4-ITEMS-REGISTRY/web4-items.json', registry)
 for (const id of ['old', 'cur', 'nat', 'foreign']) repo(join(root, 'WEB4-ITEMS', 'user', id))
 const shop = join(root, 'data', 'workshop', 'fractera-custom-item-starter')
 repo(shop)
-for (const [tag, note] of [['v0.3.285', 'old one'], ['v0.3.287', '944: options (core step 944)'], ['v0.3.290', '958: «Превью» first; TS5097']]) git(shop, 'tag', '-a', tag, '-m', `${tag}: ${note}`)
+for (const [tag, note] of [['v0.3.285', 'old one'], ['v0.3.287', '944: options (core step 944)'], ['v0.3.290', '958: «Превью» first; TS5097\n\nru: «Превью» стоит первым']]) git(shop, 'tag', '-a', tag, '-m', `${tag}: ${note}`)
 
 const NOW = Date.parse('2026-12-13T22:00:00Z')
 t('962-3 born elements behind their pin are listed; a current, a foreign starter and a preinstalled one are not', () => {
@@ -42,11 +42,23 @@ t('962-3 born elements behind their pin are listed; a current, a foreign starter
 t('962-5 the card: versions, the notes between base and target only, clean words, two options; an element older than v0.3.287 gets the one-button line', () => {
   const c = lag.card(root, lag.bornLagging(root, { now: NOW })[0], 'ru')
   assert.equal(c.text.split('\n')[0], 'Готова версия v0.3.290 — у вас v0.3.285')
-  assert.ok(c.text.includes('• «Превью» first'), c.text)
-  assert.ok(!c.text.includes('old one') && !c.text.includes('TS5097') && !c.text.includes('core step'), c.text)
-  assert.ok(c.text.includes('• и ещё 3'), c.text) // 5 versions, 2 notes
+  assert.ok(c.text.includes('• «Превью» стоит первым'), c.text)
+  assert.ok(!c.text.includes('old one') && !c.text.includes('TS5097') && !c.text.includes('core step') && !c.text.includes('options'), c.text)
+  assert.ok(c.text.includes('• и ещё 4'), c.text) // 5 versions, one says it in Russian
   assert.ok(c.text.endsWith('элемент обновится сам.'), c.text)
   assert.deepEqual(c.options, ['Обновить', 'Пропустить на сутки'])
+})
+t('962-6 the card speaks the person\'s language only: the others are counted, a Russian subject is read as it is, a long line is cut between words', () => {
+  const item = lag.bornLagging(root, { now: NOW })[0]
+  const en = lag.card(root, item, 'en').text
+  assert.ok(en.includes('• «Превью» first') && en.includes('• options') && !en.includes('стоит'), en)
+  const none = lag.card(root, { ...item, target: 'v0.3.289' }, 'ru').text
+  assert.ok(none.includes('Версий между ними: 4.') && !none.includes('•') && !none.includes('Что нового'), none)
+  const long = `${'слово '.repeat(40)}конец`
+  git(shop, 'tag', '-a', 'v0.3.288', '-m', `v0.3.288: ${long}`)
+  const line = lag.card(root, item, 'ru').text.split('\n').find((l) => l.includes('слово'))
+  assert.ok(line.length <= 162 && line.endsWith('слово…'), line)
+  git(shop, 'tag', '-d', 'v0.3.288')
 })
 t('962-4 «Пропустить на сутки» hides it for 24 h; a day later — back; a newer pin — back at once', () => {
   lag.skip(root, 'old', 'v0.3.290', NOW)

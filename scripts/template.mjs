@@ -165,7 +165,12 @@ if (cmd === 'status') {
 
 if (cmd === 'release') {
   const version = positional[0]
-  if (!/^v\d+\.\d+\.\d+$/.test(version ?? '')) fail('USAGE', 'release <custom|native> <vX.Y.Z> [--message "…"] [--dry]')
+  if (!/^v\d+\.\d+\.\d+$/.test(version ?? '')) fail('USAGE', 'release <custom|native> <vX.Y.Z> --message "…" --ru "…" [--dry]')
+  // 962-6: a release speaks twice — its subject in English for the agents and GitHub, one line for the person who reads «Готова версия».
+  // ✗ 2026-12-26: English subjects cut in the middle of a word stood in every person's card; then a Russian subject stood on GitHub.
+  const forAgents = flag('--message') ?? '', forPerson = flag('--ru') ?? ''
+  if (!forAgents || /[а-яё]/i.test(forAgents.replace(/«[^»]*»/g, ''))) fail('USAGE', '--message "<what changed>" — in English, the person\'s words only inside «…»')
+  if (!/[а-яё]/i.test(forPerson) || forPerson.length > 160) fail('USAGE', `--ru "<what the person gets by this release>" — one Russian line of at most 160 characters (now ${forPerson.length}): the card «Готова версия» shows it`)
   if (git(shop, ['rev-parse', '--abbrev-ref', 'HEAD']) !== 'main') fail('FAIL', 'the workshop is not on main')
   // Content against HEAD after git add — not `git status`: under core.autocrlf a file rewritten with the same text but other line
   // endings shows «M» while nothing changed (measured on lib/aio/llms-extra.generated.json, 621-3).
@@ -205,7 +210,7 @@ if (cmd === 'release') {
     console.log(`===TEMPLATE_DRY_OK=== ${kind} ${version}: every guard is green; nothing tagged or pushed`)
     process.exit(0)
   }
-  git(shop, ['tag', '-a', version, '-m', `${version}: ${flag('--message') ?? 'template release'}`])
+  git(shop, ['tag', '-a', version, '-m', `${version}: ${forAgents}`, '-m', `ru: ${forPerson}`])
   push(shop, pin.repo, version)
   console.log(`===TEMPLATE_RELEASED=== ${kind} ${version} ${git(shop, ['rev-parse', '--short', 'HEAD'])} — pin it: npm run template -- pin ${kind} ${version}`)
   process.exit(0)
