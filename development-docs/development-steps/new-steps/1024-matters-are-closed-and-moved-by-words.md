@@ -43,3 +43,11 @@ Eight calls of the head `planner` (five Sonnet, three Opus), about ten cents, an
 **How it is proven.** His own ten phrases of today, word for word: one phrase closes the barbecue and the class stays as it was; the whole day in one phrase and one answer; the same by a voice note; the power cut at every write. The negatives: «не закрывай барбекю», «барбекю тогда плохо закрылось», the words of a letter close nothing; the same question never comes twice in a row. Then his own two matters on his phone.
 
 **Open:** what «на завтра» does with an hour already taken (say it, propose the nearest free one); Geochron plans no day anew here.
+
+## Found on 27 December, 12:33–12:58, after the first answer to him
+
+- **The circle came from a matter his own phrase gave birth to.** «Закрой кулинарный мастер» was heard as a NEW matter: `my5t4jcx2ceb4d32`, «Кулинарный мастер», born 12:11:00.993 by its id, the second of the phrase. The master class had been closed by his press at 12:10:29, so no question was open and the words of the day's chat fell into «a new matter». From then on every phrase (`matter: null` in the messages of `/ru/tg/api/plan?day=2026-12-27`) was read as an answer about the newborn one. So the act needs its place BEFORE «is it a new matter?», and a closed matter is found by its name too («Он уже закрыт, в 12:07»).
+- The extra matter still stands in his list. Not touched: the card asks his «да» to delete it, by its name.
+- **Opening a closed matter again exists** (`state <id> open` of the project's command, named in `lib/projects/clock.mjs:37`). What closing takes away besides the state, the hours in the clock first of all, is not looked at yet: «Вернуть» has to bring them back.
+- **The drawing is sent, 12:59** (Telegram 5179–5182, three sheets): `node logs/1024/talk.mjs [own|ill|moved|each|matter|bot]` draws the scenes in twelve seconds on the live chat of the plan, `logs/1015/six/sheet.mjs` puts them side by side, the pictures are `logs/1015/six/shots/t-*.png`. Педро, Марта and «Созвон со школой» are made up, he was told so.
+- `logs/1024/phantom.mjs` reads what the live chat of the plan holds: whose every phrase was, what question is open.
