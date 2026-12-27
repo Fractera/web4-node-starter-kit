@@ -146,8 +146,8 @@ await t('the status line of a real process: a /login is told to the core once pe
   writeFileSync(join(root, '.env.local'), 'SETTINGS_SECRET=node-key\n')
   const login = (email) => writeFileSync(join(home, '.claude.json'), JSON.stringify({ oauthAccount: { emailAddress: email } }))
   const env = { ...process.env, HOME: home, USERPROFILE: home }; delete env.CLAUDE_CONFIG_DIR; delete env.FRACTERA_CORE_URL
-  const line = (id, five) => new Promise((d) => { const c = spawn(process.execPath, [join(kit, 'limits.cjs'), id], { env }); let o = ''; c.stdout.on('data', (x) => { o += x }); c.on('close', () => d(o))
-    c.stdin.end(JSON.stringify({ rate_limits: { five_hour: { used_percentage: five, resets_at: Math.round((NOW + 3 * H) / 1000) }, seven_day: { used_percentage: 30, resets_at: Math.round((NOW + 60 * H) / 1000) } } })) })
+  const line = (id, five, session) => new Promise((d) => { const c = spawn(process.execPath, [join(kit, 'limits.cjs'), id], { env }); let o = ''; c.stdout.on('data', (x) => { o += x }); c.on('close', () => d(o))
+    c.stdin.end(JSON.stringify({ session_id: session, rate_limits: { five_hour: { used_percentage: five, resets_at: Math.round((NOW + 3 * H) / 1000) }, seven_day: { used_percentage: 30, resets_at: Math.round((NOW + 60 * H) / 1000) } } })) })
   try {
     login(OLD); await line('build', 99); await line('build', 100)
     await new Promise((d) => setTimeout(d, 700))
@@ -158,7 +158,22 @@ await t('the status line of a real process: a /login is told to the core once pe
     await line('s1f03', 100); await line('build', 4); await line('build', 5)
     await new Promise((d) => setTimeout(d, 700))
     assert.equal(got.length, 1, 'negative: the lines after it tell nobody')
-    assert.equal(JSON.parse(readFileSync(join(root, 'data', 'node', 'limits', 'node.json'), 'utf8')).fiveHour.used, 5)
+    const used = () => JSON.parse(readFileSync(join(root, 'data', 'node', 'limits', 'node.json'), 'utf8')).fiveHour.used
+    assert.equal(used(), 5)
+    // 2026-12-27, the night: sleeping sessions wrote their old per cent over the 100 %, and the main agent was restarted on a used-up limit
+    const ago = (min) => iso(Date.now() - min * 60_000)
+    await line('build', 100, 'talk-1')
+    pulse(root, 'kub97', { at: ago(90), event: 'turn-end', session: 'sleeps' })
+    assert.equal(await line('kub97', 44, 'sleeps'), '5 ч 100 % · 7 дн 30 %', 'its own terminal shows what the login\'s record knows')
+    pulse(root, 'feakv', { at: ago(1), event: 'turn-start', session: 'a worker' }, { at: ago(300), event: 'turn-end', session: 'sleeps too' })
+    await line('feakv', 60, 'sleeps too'); await line('s1f03', 12, 'nobody knows it')
+    await new Promise((d) => setTimeout(d, 700))
+    assert.equal(used(), 100, 'negative: an old number is written by none of the three'); assert.equal(got.length, 1, 'negative: and nobody is told of a fresh limit')
+    pulse(root, 'cyj9t', { at: ago(90), event: 'turn-start', session: 'works' })
+    await line('cyj9t', 20, 'works')
+    assert.ok(await until(() => got.length === 2), 'a raised plan is heard from the one who answers now'); assert.equal(used(), 20)
+    pulse(root, 'kub97', { at: iso(Date.now() + 1000), event: 'turn-end', session: 'sleeps' })
+    await line('kub97', 18, 'sleeps'); assert.equal(used(), 18, 'and from one that has answered since the record')
   } finally { core.close() }
 })
 
