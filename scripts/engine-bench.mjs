@@ -8,19 +8,21 @@
 // Core step 1015, part 3: `mail-draft` — a reply written in the person's name out of a correspondence and their few words: only what they said, its meaning in their language, the lines and the day it belongs to; or the one question without which it cannot be written.
 // Core step 1015, part 4: `mail-rule` — the person's own words about which letters go together, understood as a rule with its label, and the letters that fit it; `mail-sort` says of every letter which rules it fits.
 // Core step 1015, 6.7: `mail-offers` — the mailings of the person's own box told in one phrase, with one line for each, only what stands in them; one call for all the new ones.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers [--only <id>] [--lanes 6] [--model sonnet --effort low]
+// Core step 1015, part 2 of the mail: `mail-gate` — the entry, `mail-route` — the router; their words, their graders and their packets stand in scripts/mail-packs.mjs.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers|mail-gate|mail-route [--only <id>] [--lanes 6] [--model sonnet --effort low] [--keep <file>]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inLanes } from './ahead-fails.mjs'
 import { sha, text } from './check-packs.mjs'
+import { benchMail, PACKET as MAIL } from './mail-packs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROOT, 'lib', 'instructions', 'element-v2')
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers|mail-gate|mail-route'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -263,7 +265,16 @@ async function sorting() {
   })
   await inLanes(again, Number(one('lanes', 6)), async (l) => { const [[, f]] = await ask([l]); if (f.length) { console.log(`✗ ${l.id} (2) — ${f.join('; ')}`); bad += 1 } else console.log(`✓ at the second try ${l.id}`) })
 }
-if (pack === 'mail-sort') await sorting()
+// ── the two packs of part 2: a letter lost and a needless question are counted apart ──
+let more = {}
+async function twoPacks() {
+  const kept = [], r = await benchMail({ pack, bench, cases, how, decide, lanes: Number(one('lanes', 6)), keep: (l, d, n) => kept.push({ id: l.id, at: n, ...d }) })
+  ;({ bad, first, usd } = r); times.push(...r.times); more = { small: r.small }
+  console.log(`lost at once: ${r.lost} · small: ${r.small}`)
+  if (one('keep', null)) writeFileSync(one('keep', null), `${JSON.stringify(kept, null, 1)}\n`)
+}
+if (Object.hasOwn(MAIL, pack)) await twoPacks()
+else if (pack === 'mail-sort') await sorting()
 else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []
   for (const turn of [1, 2]) {
@@ -281,4 +292,4 @@ if (only || one('model', null)) process.exit(bad ? 1 : 0)
 if (names.some((x, i) => sha(text(file(x))) !== before[i])) { console.error('the pack changed while it was benched — no receipt'); process.exit(1) }
 if (bad) process.exit(1)
 writeFileSync(file('receipt.json'), `${JSON.stringify({ _: 'Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.', pack: `${pack}.md`, hash: before[0], schema: before[1],
-  sets: { [`${pack}.cases.json`]: { at: new Date().toISOString(), cases: cases.length, passed: cases.length, first, casesHash: before[2], model: `${PACKS[pack].model} ${PACKS[pack].effort}` } } }, null, 2)}\n`)
+  sets: { [`${pack}.cases.json`]: { at: new Date().toISOString(), cases: cases.length, passed: cases.length, first, ...more, casesHash: before[2], model: `${PACKS[pack].model} ${PACKS[pack].effort}` } } }, null, 2)}\n`)
