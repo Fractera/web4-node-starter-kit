@@ -16,3 +16,11 @@ node said «его процесс не работал (упал …)». After it
    turn hears «go on»; a finished agent comes back with no words (✗ that day 14:50, «Браузер»: 360 thousand tokens to say its work was finished). The question is
    answered by the node: ended and the state record written in that turn → «Start a new conversation», else «Resume»; two tries, then the card as before.
    Proof: `npm run test:last-turn` 5/5, the old code red. OWED: the live proof at the next build — `logs/turns-<id>.jsonl` of a finished agent gets no line.
+4. **A restart of a live session never leaves its agent standing — DONE 2026-12-27** (rides in the next core build). ✗ That day, 15:47: Roma chose Opus · max in the Mini App of
+   «Личный Штаб» while the whole run of its checks went on in the background; the node applied it at the end of the turn (15:50:01), the run died with the old process, Claude Code
+   2.1.358 only noted that in the conversation and began no turn: the agent stood until I looked at it by chance (15:52). Three restarts had the hole: another model by the
+   person's press, the Telegram channel brought back, another account signed in. Now `restartLine` (`lib/agent-kit/last-turn.cjs`), asked by the kit's bridge before the old process
+   ends: something still ran (`open`), or, at a change of the model, the turn itself had been cut → one line `⟦node · session-restarted⟧`; a finished agent, one with its own
+   `--continue` line, a worker, a turn the limit cut (`renewed.cjs` speaks to it) → no line. Proof: `npm run test:restart-wakes` 8/8 on the real bridge, three red on the old copy.
+   ✗ The first run of that test put the last release's CLAUDE.md, settings and 23 skills over mine (its lesson is in ANTI-PATTERNS): all 26 files brought back from HEAD, nothing lost.
+   OWED: the live proof after the build: a background command in an agent's session, its turn ended, another model in its Mini App → the line in its conversation within half a minute.

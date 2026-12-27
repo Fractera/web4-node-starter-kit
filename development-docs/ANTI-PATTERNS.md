@@ -7,6 +7,11 @@ warned earlier. The section stays short: a lesson that a guard or the code now h
 
 ## All systems
 
+- **A test that starts an agent's session through the real bridge works on the REAL node** (2026-12-27): `lib` is a link in its temporary root, and
+  the modules know the node by their own folder. At the start of a session the bridge brings the system part back from the last release (a temporary
+  home has no owner's key) and runs the load rule: the first run of `restart-wakes.test.mjs` put the old CLAUDE.md, the settings and 23 skills over the
+  owner's. Stand in for `lib/agent-kit/system-part.cjs` and the load rule before the bridge is loaded; the sign: `git status` grows after a test. Undo: the
+  list is in `logs/system-part.jsonl`, `git checkout HEAD -- <exactly these>`.
 - **A silent session is asked by what it printed last, not by what stands on its screen** (2026-12-27): the raw tail kept a menu answered two
   hours before, both «go on» of the clock were dropped, the journal said «ok», eight hours stood. Ask the drawn screen (`asking`, `dialog.drawn`),
   hold a line that has nobody to be told, write «ok» only of what happened. The same night: a sleeping session's status line carries OLD

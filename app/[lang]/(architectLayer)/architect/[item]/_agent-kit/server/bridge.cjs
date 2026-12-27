@@ -1334,6 +1334,15 @@ function modelLine(service, model, effort) {
 }
 
 /**
+ * 1003-4: the words for a session the node restarts in its same conversation when that cuts its work, or '' — the rule and the ✗ are in
+ * `lib/agent-kit/last-turn.cjs`. A worker (`<id>--work`) shares the element's pulse: what the pulse says is never told to it.
+ */
+function cutLine(service, why, opts) {
+  if (modes.modeOfKey(service) === 'work') return ''
+  return require(path.join(process.cwd(), 'lib', 'agent-kit', 'last-turn.cjs')).restartLine(process.cwd(), modes.baseOf(service), why, opts)
+}
+
+/**
  * 708-7: the conversation after `/clear` is born with the first message into it (the letter of `--continue`, or the person's words):
  * watch the folder until a transcript that was not there before appears, for as long as this same session lives, at most 30 minutes.
  */
@@ -1436,14 +1445,16 @@ function sessionCommand(service, { action, model, effort, ultracode = false, con
       if (!idle) return console.log(`[agents/session] ${service}: смена модели не выполнена — экран не затих или сессии уже нет`)
       const pass = live.pass
       const continueLast = hasConversation(live.cwd, ownClaudeDir(modes.baseOf(service)))
+      const words = !continueLast ? '' : cont ? modelLine(service, model, effort) : cutLine(service, `The person chose ${model}${effort ? ` (effort ${effort})` : ''} for you`)
       session.stop(service, 'model-switch')
       // Процесс завершается не мгновенно, а новая сессия той же службы при живой старой не рождается (`session.current`).
       await new Promise((r) => setTimeout(r, 1500))
       // 772-0 (✗ 2026-11-17 00:30–00:37: the main agent switched itself to Haiku mid-task; the restarted session got no prompt and sat
       // idle until the owner wrote «умер»): with `continue` the restarted session is woken with one line — through spawnAgent's first
-      // prompt, which waits for the Telegram channel like every first task (614-1).
-      const r = await spawnAgent(service, undefined, undefined, cont && continueLast ? modelLine(service, model, effort) : '', { model, effort, pass, continueLast, ultracode: want.ultra })
-      console.log(`[agents/session] ${service}: модель → ${model}${effort ? ` · ${effort}` : ''}${want.ultra ? ' · ultracode' : ''}, ${r.ok ? (continueLast ? `тот же разговор продолжен${cont ? ' и разбужен строкой узла' : ''}` : 'разговора не было — новая сессия') : `не запустилась — ${r.reason}`}`)
+      // prompt, which waits for the Telegram channel like every first task (614-1). Without it — the person's own choice — only a session
+      // whose work the restart cut is woken (`cutLine`, 1003-4); one that waits for the person's words goes on waiting.
+      const r = await spawnAgent(service, undefined, undefined, words, { model, effort, pass, continueLast, ultracode: want.ultra })
+      console.log(`[agents/session] ${service}: модель → ${model}${effort ? ` · ${effort}` : ''}${want.ultra ? ' · ultracode' : ''}, ${r.ok ? (continueLast ? `тот же разговор продолжен${words ? ' и разбужен строкой узла' : ''}` : 'разговора не было — новая сессия') : `не запустилась — ${r.reason}`}`)
     })
     return { ok: true, scheduled: 'model', model, ultracode: ultra }
   }
@@ -1577,17 +1588,24 @@ function reviveLogin(login, { by = null, all = false } = {}) {
   }, { by, all })
 }
 
+const RESTARTED = {
+  'channel-heal': 'Your Telegram channel had gone deaf and was brought back',
+  'channel-after-bot': 'The person was admitted to your Telegram bot and your session got its channel',
+  'claude-signed-in': 'Another sign-in of Claude Code is in use on this node',
+}
 /** 781-3: the same conversation, the same model, effort, pass and ultracode — a new process, so a new plugin. */
 async function restartSame(s, element, reason) {
   const service = s.service
   const keep = { model: s.mode?.model ?? undefined, effort: s.mode?.effort && s.mode.effort !== 'default' ? s.mode.effort : undefined, ultracode: Boolean(s.mode?.ultracode), pass: s.pass ?? 'main', byPerson: s.byPerson }
   const continueLast = hasConversation(s.cwd, ownClaudeDir(modes.baseOf(service)))
+  // 1003-4: what still ran in the background dies with the old process — the agent hears it; a turn the limit cut has its own line (`renewed.cjs`)
+  const words = continueLast ? cutLine(service, RESTARTED[reason] ?? 'Your session needed a new process', { onlyOpen: true }) : ''
   health.clearPoison(process.env, claudeBackup())
   session.stop(service, reason)
   await new Promise((r) => setTimeout(r, 1500))
-  const r = await spawnAgent(service, undefined, undefined, '', { model: keep.model, effort: keep.effort, pass: keep.pass, continueLast, ultracode: keep.ultracode })
+  const r = await spawnAgent(service, undefined, undefined, words, { model: keep.model, effort: keep.effort, pass: keep.pass, continueLast, ultracode: keep.ultracode })
   if (r.ok) r.session.byPerson = keep.byPerson
-  console.log(`[channel] ${service}: перезапуск ради канала — ${r.ok ? (continueLast ? 'тот же разговор продолжен' : 'новая сессия') : `не запустился (${r.reason})`}`)
+  console.log(`[channel] ${service}: перезапуск ради канала — ${r.ok ? (continueLast ? `тот же разговор продолжен${words ? ' и разбужен строкой узла' : ''}` : 'новая сессия') : `не запустился (${r.reason})`}`)
   return r
 }
 
