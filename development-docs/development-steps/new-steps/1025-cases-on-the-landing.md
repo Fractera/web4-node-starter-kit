@@ -10,14 +10,10 @@
 
 **First a STILL of one case**, by the way of `logs/1011/browser/gallery.mjs` (the yellow numbers); his word; only then a plan.
 
-## The still (begun 27 December, stopped at 14:02 by the limit of the subscription)
+## The still of the first case (sent to Roma on 27 December, 14:12, messages 5209 to 5211; the card d54ec3c4 asks him whether the form suits)
 
-**Done:** three screens of ONE story and one phrase, live pages with made-up matters: a, the voice in Telegram and the answer; b, the plan's chat with «Предупредить Педро и Марту?» (point 7 of 1024's task, kind `tell`); c, tomorrow on paper.
-The head answers this phrase as a first message with one `move` of the whole day to tomorrow and its reason (`acts.json`, case 17), so one phrase is enough. Not drawn yet: the phones' frames, the callouts, the words above, the page around them.
-
-**Next, `logs/1025/compose.mjs`:** open `http://localhost:24692/ru`, put a new section into the page inside the browser, after `#review` and before `#compare` (my pick of the place), with the page's own classes `landing-module__RL8UXG__` + `screen`, `inner`, `kicker`, `h3`, `body`, `recipe`, `recipeLabel`, `recipeText`. The mention above is the page's own lined paper with handwriting. The callouts are gold, a line from the element to a number at the phone's right edge, the names under the phone. 1280: three phones side by side. 390: they are swiped, the edge of the next one is seen.
-
-**Words, a draft:** «Случай из жизни» · «Сломалась машина» · «Воскресенье, 09:11. На сегодня три дела, и никуда уже не доехать.» · the paper: «Вы говорите,» «Машина сломалась, давай всё на завтра».
-a «Ответ в Telegram»: 1 «Сказали голосом» · 2 «Дела встали на завтра, каждое в свой час» · 3 «Вечером врач, поэтому тренировка на час позже» · 4 «Всё можно вернуть одним нажатием».
-b «Кого предупредить»: 5 «Он помнит, кто вас ждёт» · 6 «Сначала покажет текст, отправит после вашего „да“». c «Завтра»: 7 «План на завтра собран» · 8 «Врач остался в 18:00».
-The last line: «Шесть слов, и день переехал на завтра.» · small: «Дела и имена примерные.»
+**What stands in it:** one story, one phrase. Above: «Случай из жизни», «Сломалась машина», «Воскресенье, 09:11. На сегодня три дела, и никуда уже не доехать.»; the phrase on the page's own lined paper. Below: three phones with numbered callouts, the names under each; on a phone they are swiped, the edge of the next one is seen. The last line: «Одна фраза, и три дела переехали на завтра.»
+**The screens:** a, the voice in Telegram and the answer (drawn, being built in 1024) · b, the plan's chat with «Предупредить Педро и Марту?» (drawn, commits c to f of 1024, kind `tell`) · c, tomorrow on paper (the live page, made-up matters). The head answers this very phrase with one `move` of the whole day (`acts.json`, case 17).
+**My picks, told to him:** the place, after `#review` and before `#compare`: the sky there is of one colour, so nothing around it changes; the next cases by the same form: the mail («Кто-нибудь писал сегодня про инвестиции?») and the browser («Собери список с ценами»). On the site only when the screens work live, with real screens in place of the drawn ones.
+**How it is made:** `logs/1025/case.mjs` (5 s: the three screens, 402 × 874, a mini app under Telegram's own head, the points of the callouts in `shots/pos.json`), then `logs/1025/compose.mjs` (14 s: the section is put into the LIVE landing inside the browser, nothing is written anywhere; its words are `CASE`).
+**For the build, later:** the section is kub97's code (its landing), an own plan with his «да»; the callouts by the landing's own part `callout-module`, the text by the skill `humanizer`, the pictures from the built screens.
