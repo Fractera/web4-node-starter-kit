@@ -92,6 +92,9 @@ await t('the laws: one file — the element\'s own prompt first, then matter.md 
   assert.ok(text.startsWith('THE SOUL AND THE MODE\n\n# You are the executor of ONE matter'))
   assert.ok(text.includes('npm run chat -- load --chat k9matter') && !text.includes('{chat}'))
   assert.ok(!text.includes('секретное') && !/started because|words the person wrote/.test(text), 'a resume sends the first record: no run of its own in it')
+  // 1027-5: the law about tools built at night — only for an element that holds the registry of them, and only in a matter's laws
+  const words = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'project-verbs.cjs')), el = join(dir, 'el'); assert.equal(words.growthLaw('x', { dir: el }), ''); assert.equal(words.growthLaw(null), '')
+  mkdirSync(join(el, 'scripts'), { recursive: true }); writeFileSync(join(el, 'scripts', 'growth.mjs'), ''); assert.match(words.growthLaw('x', { dir: el }), /^\n6\. \*\*A tool this element could hold itself\.[^]*growth -- offer[^]*growth -- undo/)
   const bare = m.withLaws(['--model', 'opus'], job, join(dir, 'out2'))
   assert.equal(bare[bare.length - 2], '--append-system-prompt-file', 'an element with no prompt of its own still gets the laws')
 })
