@@ -7,6 +7,10 @@ warned earlier. The section stays short: a lesson that a guard or the code now h
 
 ## All systems
 
+- **A silent session is asked by what it printed last, not by what stands on its screen** (2026-12-27): the raw tail kept a menu answered two
+  hours before, both «go on» of the clock were dropped, the journal said «ok», eight hours stood. Ask the drawn screen (`asking`, `dialog.drawn`),
+  hold a line that has nobody to be told, write «ok» only of what happened. The same night: a sleeping session's status line carries OLD
+  numbers (`renewed.heard`): a number counts from the last answer of its session, never from the minute it was drawn.
 - **A hotfix released from its own branch is merged back into `main` the same day** (2026-12-23): 1.3.46 went to Fractera and the fork as three commits, `main` got the same fixes as others — the update button counted this node three behind, Roma pressed it, and the trial merge stopped on two files. `git merge origin/main`, never the same fix twice.
 - **A dev server left running writes into a folder the node moved** (982, 2026-12-17): the lid stops only pm2 processes; an element's `next dev` made a new `WEB4-ITEMS` during the core build and the real one stayed aside — no element started. `itemsBack` now returns the real one always; before a core build look for `next dev` of elements (`lsof -d cwd`). And `npm run serve:start` from an agent's session restarts the core and kills that agent — start the elements alone.
 - **The core rebuild closes the lid.** `npm run serve:rebuild` stops every node process except the tunnels (the sites answer from their
