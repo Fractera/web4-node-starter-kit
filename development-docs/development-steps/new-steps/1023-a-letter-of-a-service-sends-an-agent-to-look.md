@@ -6,7 +6,7 @@
 
 **His older word, 4 November, on 13 letters «Run failed» that nobody had looked at:** «Разве ты не можешь получать информацию из GitHub о этих ошибках и как ты реагировать на них?» It became a line of the skill `use-development-steps` (section 5, point 2). The line did not hold: see the second fact below. So in this step code looks, a rule in words is not enough.
 
-## What is true today (measured 27 December, 12:15–12:25)
+## What is true today (measured 27 December, 12:15–12:20)
 
 - **His box:** eight letters stand on the first screen, seven of them «[Fractera/<repository>] … workflow run» from three repositories, one «Your personal access token (classic) has expired» (the key «geochron»). GitHub signs the letters about checks with the name of the account, «Fractera», and the letter about the key with «GitHub»: the name of a sender tells nothing.
 - **GitHub itself, asked with the node's key** (`node logs/1023/red-checks.mjs`, ten seconds): 53 repositories of Fractera, 30 with checks, SEVEN red.
