@@ -24,7 +24,9 @@ const msg = (text, extra = '') => `<channel source="plugin:telegram:telegram" ch
 // parse
 ok(hook.parse(msg('Привет'))?.text === 'Привет', 'a plain message of the person is read')
 ok(hook.parse(msg('(photo)', ' image_path="/x/a.jpg"')) === null, 'a photo passes untouched')
-ok(hook.parse(msg('(voice message)', ' attachment_file_id="abc"')) === null, 'a voice note passes untouched')
+const VOICE = ' attachment_kind="voice" attachment_file_id="AwAC-1" attachment_size="21000" attachment_mime="audio/ogg"'
+ok(JSON.stringify(hook.parse(msg('(voice message)', VOICE))?.voice) === '{"id":"AwAC-1","size":21000}' && hook.parse(msg('(voice message)', VOICE)).text === '', '1024: a voice note alone is read: its file, no words yet')
+ok(hook.parse(msg('Послушай это', VOICE)) === null && hook.parse(msg('(voice message)', ' attachment_file_id="abc"')) === null && hook.parse(msg('(audio: song.mp3)', ' attachment_kind="audio" attachment_file_id="abc"')) === null, 'negative: a voice note with words beside it, a file of no kind, a song pass untouched')
 ok(hook.parse('Build process: fix the menu') === null, 'a typed prompt of the node passes untouched')
 ok(hook.parse(`${msg('one')}\n${msg('two')}`) === null, 'two messages at once pass untouched')
 
@@ -239,6 +241,54 @@ try {
     ok(hook.understood({ parts: [{ desk: 'answer', reply: 'Привет!' }, fresh] }) === null && hook.understood({ parts: [fresh, { desk: 'ask', reply: 'Что?' }] }).endsWith('🗓 Продукты на праздник'), 'a greeting beside one thing is one thing; a question back is no row')
     ok(hook.whenWords('2026-12-26 11:00', '2026-12-25 02:40') === 'завтра, 11:00' && hook.whenWords('2026-12-27', '2026-12-25 02:40') === '27 декабря' && hook.whenWords('2026-12-26', '2026-12-25 02:40', 'en') === 'tomorrow' && hook.whenWords('скоро', '2026-12-25 02:40') === '' && hook.whenWords('2026-12-26', null) === '', 'a day in the person\'s words; a broken one is not invented')
     ok(hook.thinkingLine('хм', [hook.thinkingLine('хм')]) !== hook.thinkingLine('хм') && !/[а-яё]/i.test(hook.thinkingLine('hm')), 'a ready line is never the last one again; in their language')
+    // ── 1024, Roma 5164: matters are closed, moved, shown and brought back by words and by voice ──
+    {
+      let c = null
+      const order = 'Закрой барбекю и стрижку', acts = join(dir, 'lib', 'engine', 'acts.mjs'), did = { road: 'acts', did: [{ do: 'close', matters: 2 }], ask: null, sent: true, said: ['Закрыто: Барбекю, Стрижка'], plans: [] }
+      c = oneCommand(did)
+      q = await go(order, head('D'), [], { ready: c })
+      ok(!q.decision && /⟦router · face/.test(q.hookSpecificOutput.additionalContext) && c.got.length === 0 && liveRow().after === undefined, 'D in an element with no such command: its agent has the message, as before; no error of the letter')
+      writeFileSync(acts, '// a stand-in')
+      const rows = diaryRows().length
+      c = oneCommand(did)
+      q = await go(order, head('D'), [], { ready: c })
+      ok(q?.decision === 'block' && JSON.stringify(c.got) === JSON.stringify([{ acts: true, text: order }]) && sent.length === 0 && thought.length === 0, 'D: the command that stood ready takes the words, its own message is in the chat: the hook says nothing, nobody thinks')
+      ok(liveRow().letter === 'D' && liveRow().after === 'same' && liveRow().did.join() === 'close' && !/арбекю/.test(JSON.stringify(liveRow())), 'the journal: what was done, no words')
+      ok(diaryRows().slice(rows).map((r) => `${r.who}: ${r.text}`).join('|') === `person: ${order}|agent: Закрыто: Барбекю, Стрижка`, 'the order and what came of it are in the diary')
+      q = await go(order, head('D'), [], { spawn: says({ acts: { ...did, sent: false } }) })
+      ok(q?.decision === 'block' && calls.find((x) => x[1] === 'acts')?.[2] === order && sent.length === 1 && /Барбекю, Стрижка/.test(sent[0].text), 'no process stood ready: the command is started; Telegram refused its message: the hook says the words')
+      q = await go(order, head('D'), [], { spawn: says({ acts: { road: 'waits', reply: 'Слова у меня, займусь ими через минуту.', said: [] } }) })
+      ok(q?.decision === 'block' && /через минуту/.test(sent[0].text), 'the head is busy: they are told, the words are kept')
+      q = await go('Закрой барбекю и напомни про врача', head('D'), [], { spawn: says({ acts: { ...did, plans: [{ road: 'plan', matter: 'm9', title: 'Врач', said: ['Когда?'] }] } }) })
+      ok(q?.decision === 'block' && diaryRows().at(-1).text === 'Закрыто: Барбекю, Стрижка\nКогда?', 'what was new beside the order is planned: both are kept')
+      q = await go('Закрой барбекю и расскажи анекдот', head('D'), [], { spawn: says({ acts: { ...did, plans: [{ road: 'none', said: [] }] } }) })
+      ok(!q.decision && /is done, never do it again: «Закрыто/.test(q.hookSpecificOutput.additionalContext) && /only what else the message asks/.test(q.hookSpecificOutput.additionalContext), 'the rest is the agent\'s, and it does nothing twice')
+      q = await go('Как дела у барбекю в мире?', head('D'), [], { spawn: says({ acts: { road: 'none', said: [] } }) })
+      ok(!q.decision && /⟦router · face/.test(q.hookSpecificOutput.additionalContext) && liveRow().after === 'none' && !calls.some((x) => x[1] === 'plan'), 'no order in the words: the agent answers, the letter\'s error is counted')
+      q = await go('Закрыть кран на даче завтра', head('D'), [], { spawn: says({ acts: { road: 'none', new: true, said: [] }, plan: asked }) })
+      ok(q?.decision === 'block' && calls.find((x) => x[1] === 'plan')?.[2] === 'Закрыть кран на даче завтра' && liveRow().after === 'plan', 'something new that only sounds so: the planner has it')
+      q = await go(order, head('D'), [], { spawn: says({ acts: null }) })
+      ok(!q.decision && /⟦router · face/.test(q.hookSpecificOutput.additionalContext) && sent.length === 0 && liveRow().after === undefined, 'the command broke: the agent, and no error of the letter')
+      q = await go('Закрой теннис', head('P', null, 'Теннис!'), [], { spawn: says({ plan: did }) })
+      ok(q?.decision === 'block' && sent.length === 0 && liveRow().after === 'diary', 'an order that was taken for a plan: the planner did it, the journal knows')
+      // a voice note
+      const heard = [], hears = (r) => async (_r, el, v, o) => { heard.push([el, v.id, o.lang]); return r }, note = (o) => ({ ...event(''), prompt: msg('(voice message)', o ?? VOICE) })
+      const goVoice = async (r, quick, more = {}) => { calls.length = 0; sent.length = 0; thought = []; return hook.handle(note(), 'el1', io({ quick, spawn: says({ acts: did, plan: asked }), hearImpl: hears(r), typing: () => ({ say: (x) => steps.push(x), stop: async () => {} }), route: async (_i, o) => { thought.push(o); return decision([{ desk: 'face', text: 'x' }])() }, ...more })) }, steps = []
+      q = await goVoice({ ok: true, text: 'Отмени все дела на сегодня' }, head('D'))
+      ok(q?.decision === 'block' && heard[0].join() === 'el1,AwAC-1,ru' && calls.find((x) => x[1] === 'acts')?.[2] === 'Отмени все дела на сегодня' && diaryRows().at(-2).text === 'Отмени все дела на сегодня' && liveRow().voice === true, 'a voice note: heard by code, the same road as typed words, its words in the diary')
+      ok(steps[0] === 'слушаю голосовое' && steps[1] === 'услышал: «Отмени все дела на сегодня»', 'while it works the person sees what was heard')
+      q = await goVoice({ ok: true, text: 'Как ты устроен?' }, head('H'))
+      ok(!q.decision && /heard already, word for word: «Как ты устроен\?»/.test(q.hookSpecificOutput.additionalContext) && /⟦router · face/.test(q.hookSpecificOutput.additionalContext), 'the agent gets it with its words: nothing is downloaded twice')
+      q = await goVoice({ ok: false, why: 'not written down: no-key' }, head('D'))
+      ok(q === null && calls.length === 0 && liveRow().why === 'voice: not written down: no-key', 'nothing was heard: the agent has the note untouched, as before')
+      const kept = [], V = require('../lib/agent-kit/voice-note.cjs')
+      const net = (o = {}) => async (url, req = {}) => { kept.push([String(url), req.headers?.['X-Node-Key'] ?? null, req.body instanceof FormData ? [req.body.get('audio').name, req.body.get('audio').size, req.body.get('language')] : req.body ?? null]); const j = (b, okay = true, status = 200) => ({ ok: okay, status, json: async () => b, arrayBuffer: async () => new Uint8Array(o.bytes ?? 9).buffer }); return /getFile$/.test(url) ? j(o.file ?? { ok: true, result: { file_path: 'voice/file_7.oga' } }) : /api\/transcribe/.test(url) ? j(o.words ?? { ok: true, text: ' Закрой барбекю ' }) : j(null, o.down !== true, o.down ? 404 : 200) }
+      const hear = (o, v = { id: 'F1', size: 100 }, more = {}) => V.hear(root, 'el1', v, { token: 'T0K', lang: 'ru', fetchImpl: net(o), keyFor: () => 'own-key', ...more })
+      ok(JSON.stringify(await hear()) === '{"ok":true,"text":"Закрой барбекю"}' && kept.map((x) => x[0]).join(' ') === 'https://api.telegram.org/botT0K/getFile https://api.telegram.org/file/botT0K/voice/file_7.oga http://localhost:24680/api/transcribe?item=el1' && kept[2][1] === 'own-key' && kept[2][2].join() === 'voice.ogg,9,ru', 'three steps: where the file lies, the file, the node\'s door with the element\'s own key and the person\'s language')
+      const no = await Promise.all([hear({ file: { ok: false } }), hear({ file: { ok: true, result: { file_path: '../../etc/passwd' } } }), hear({ down: true }), hear({ bytes: 0 }), hear({ words: { ok: false, reason: 'no-key' } }), hear({ words: { ok: true, text: '  ' } }), hear({}, { id: 'F1', size: V.MOST + 1 }), hear({}, undefined, { token: null }), hear({}, undefined, { fetchImpl: async () => { throw new Error('https://api.telegram.org/botT0K/getFile refused') } })])
+      ok(no.every((x) => x.ok === false && x.why) && !JSON.stringify(no).includes('T0K'), `every way to hear nothing says why, and never the token: ${no.map((x) => x.why).join(' · ')}`)
+      rmSync(acts)
+    }
     // ── 4476: an ordinary question — a bare head, a key when something to do hides behind it, and nothing of it is kept ──
     const small = require('../lib/agent-kit/small-talk.cjs'), menu = require('../lib/node/tg-menu.cjs'), target = menu.elementTarget
     const talkFile = join(root, 'data', 'node', 'progress', 'talk-el1.json'), before = [diaryRows().length, small.forget(root, 'el1')], asks = []

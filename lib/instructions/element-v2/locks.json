@@ -119,7 +119,7 @@
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 173
+        "planner.cases.json": 182
       },
       "ratchet": [
         {
@@ -149,6 +149,15 @@
           "at": "2026-12-27",
           "bytes": 4886,
           "why": "the acts on the matters that stand there: close, move, show, back, the day that falls through, heard in words and by voice (step 1024); the ceiling 3584 → 5120 is the main agent's decision for that work, 86 old samples as right as before",
+          "raise": {
+            "by": "Roma, Telegram 5164, 5165, the card 8b980b93",
+            "words": "Взаимодействие с делами и в основном чате и в чате дела должно происходить при помощи голосовых в том числе … Да подобное решение выглядит потрясающе, главное чтобы работал также"
+          }
+        },
+        {
+          "at": "2026-12-27",
+          "bytes": 5105,
+          "why": "«отмени все дела на сегодня» asks what becomes of them, as the agreed drawing does; what is new beside an act is never lost among the events (3 of 10 on the text before, 0 of 20 on this one); nine phrases of the drawings more (core step 1024)",
           "raise": {
             "by": "Roma, Telegram 5164, 5165, the card 8b980b93",
             "words": "Взаимодействие с делами и в основном чате и в чате дела должно происходить при помощи голосовых в том числе … Да подобное решение выглядит потрясающе, главное чтобы работал также"
