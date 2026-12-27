@@ -271,6 +271,32 @@ try {
       ok(!q.decision && /⟦router · face/.test(q.hookSpecificOutput.additionalContext) && sent.length === 0 && liveRow().after === undefined, 'the command broke: the agent, and no error of the letter')
       q = await go('Закрой теннис', head('P', null, 'Теннис!'), [], { spawn: says({ plan: did }) })
       ok(q?.decision === 'block' && sent.length === 0 && liveRow().after === 'diary', 'an order that was taken for a plan: the planner did it, the journal knows')
+      // an answer to what the chat has just asked about a matter: the command that asked reads it at once, nobody waits for the thinking router
+      {
+        const open = [{ id: 'm1', title: 'Стрижка', place: 'Дом', next: 'the chat asks it now: «На когда перенести?»', asked: true }], moved = { ...did, did: [{ do: 'move', matters: 1 }], said: ['Стрижка: среда, 11:00'] }
+        /** A thinking router that never ends: whoever waits for it hangs. */
+        const never = () => new Promise(() => {}), hung = (p) => { let t = null; return Promise.race([p, new Promise((r) => { t = setTimeout(() => r('it waited for the thinking router'), 1500) })]).finally(() => clearTimeout(t)) }, linesOf = join(root, 'data', 'node', 'progress', 'lines-el1.json'), linesWere = readFileSync(linesOf, 'utf8')
+        c = oneCommand(moved)
+        const withAsked = { match: async () => ({ verdict: { named: open } }) }
+        q = await hung(go('На среду', head('M', 1, 'Среда, несу к стрижке.'), [], { ready: c, route: never, ...withAsked }))
+        ok(q?.decision === 'block' && JSON.stringify(c.got) === JSON.stringify([{ acts: true, text: 'На среду' }]) && sent.length === 0 && !calls.some((x) => x[1] === 'hand'), 'M1 of the matter whose question stands in the chat: its own command takes the answer; no line of the hook, no hand, nobody waits for the thinking router')
+        ok(liveRow().letter === 'M' && liveRow().desks.join() === 'diary' && liveRow().did.join() === 'move', 'the journal knows the short road')
+        c = oneCommand({ road: 'none', said: [] })
+        q = await go('Мастер просит тысячу', head('M', 1, 'Несу к стрижке.'), mine, { ready: c, ...withAsked })
+        ok(q?.decision === 'block' && c.got.length === 1 && calls.some((x) => x[1] === 'hand' && x[2] === 'm1') && sent.length === 1 && sent[0].text === 'Несу к стрижке.' && thought.length === 1, 'the words were no answer: the way of before, the thinking router was beside it all the time')
+        c = oneCommand({ road: 'none', new: true, said: [] })
+        q = await go('Купил уголки', head('M', 1, 'Несу.'), mine, { ready: c, ...withAsked })
+        ok(calls.some((x) => x[1] === 'hand') && !calls.some((x) => x[1] === 'plan'), 'negative: «something new» of the command plans nothing here, the thinking router has the word')
+        c = oneCommand(moved)
+        q = await go('Купил уголки', head('M', 1, 'Несу.'), mine, { ready: c })
+        ok(c.got.length === 0 && calls.some((x) => x[1] === 'hand') && thought.length === 1, 'negative: a matter with no question in the chat goes the way of before')
+        rmSync(acts)
+        c = oneCommand(moved)
+        q = await go('На среду', head('M', 1, 'Несу.'), mine, { ready: c, ...withAsked })
+        ok(c.got.length === 0 && calls.some((x) => x[1] === 'hand'), 'negative: an element without the command goes the way of before')
+        writeFileSync(acts, '// a stand-in')
+        writeFileSync(linesOf, linesWere)
+      }
       // a voice note
       const heard = [], hears = (r) => async (_r, el, v, o) => { heard.push([el, v.id, o.lang]); return r }, note = (o) => ({ ...event(''), prompt: msg('(voice message)', o ?? VOICE) })
       const goVoice = async (r, quick, more = {}) => { calls.length = 0; sent.length = 0; thought = []; return hook.handle(note(), 'el1', io({ quick, spawn: says({ acts: did, plan: asked }), hearImpl: hears(r), typing: () => ({ say: (x) => steps.push(x), stop: async () => {} }), route: async (_i, o) => { thought.push(o); return decision([{ desk: 'face', text: 'x' }])() }, ...more })) }, steps = []
