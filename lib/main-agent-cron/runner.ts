@@ -18,7 +18,7 @@ import noticeDigest from "@/lib/node/notice-digest.cjs"
 // Встроенное `agent-task`: главный агент просыпается с текстом записи как задачей — тем же входом, что надзор (548-11, `confirmed`).
 
 type Result = { ok: boolean; detail?: string }
-type Wake = (service: string, opts: { text?: string; from?: string; confirmed?: boolean }) => Promise<{ ok: boolean; reason?: string; already?: boolean }>
+type Wake = (service: string, opts: { text?: string; from?: string; confirmed?: boolean; settle?: boolean }) => Promise<{ ok: boolean; reason?: string; already?: boolean; held?: boolean }>
 
 const EVENTS: Record<string, (s: CronSchedule) => Promise<Result>> = {
   [AGENT_TASK]: async (s) => {
@@ -27,8 +27,10 @@ const EVENTS: Record<string, (s: CronSchedule) => Promise<Result>> = {
     // Вход пробуждения кладёт общее подключение комплектов (`lib/agent-kit/mount.cjs`) при старте сервера — тот же процесс.
     const wake = (globalThis as { __web4AgentWake?: Wake }).__web4AgentWake
     if (typeof wake !== "function") return { ok: false, detail: "agent kits are not mounted" }
-    const r = await wake("build", { text, from: "cron", confirmed: true })
-    return r.ok ? { ok: true, detail: r.already ? "pasted into the live session" : "woke up" } : { ok: false, detail: r.reason ?? "wake failed" }
+    // 2026-12-27: «ok, pasted» stood here of a line that was dropped two minutes later, and the night was lost — `settle` waits for the paste
+    const r = await wake("build", { text, from: "cron", confirmed: true, settle: true })
+    if (!r.ok) return { ok: false, detail: r.reason ?? "wake failed" }
+    return { ok: true, detail: !r.already ? "woke up" : r.held ? "held: a question stands on its screen, the words go in when it is gone" : "pasted into the live session" }
   },
   // 630 (владелец 2026-11-03: «я могу сказать напомни мне через неделю про день рождения мамы. И это должно вызвать соответствующий
   // процессорный»): напоминание — текст записи от бота главного агента каждому, кого бот допустил (`access.json`), без пробуждения агента.

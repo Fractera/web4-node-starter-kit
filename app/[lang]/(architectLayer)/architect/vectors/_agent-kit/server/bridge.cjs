@@ -802,6 +802,12 @@ function cwdTrusted(s) {
 /** 829: the stream every «is a question on the screen» reads — without the trust dialog Claude Code has recorded as answered. */
 const liveScreen = (s) => screen.liveStream(s, () => cwdTrusted(s))
 /**
+ * The screen a question is looked for on: as it is DRAWN now, '' while the person's input line stands there. ✗ 2026-12-27, the night: the raw
+ * output was read, and a session that prints nothing keeps in its last 3000 bytes the words of a question answered long ago. The clock's «go
+ * on» waited two minutes for a menu that had left the screen two hours before and was dropped; eight hours stood. Raw only where nothing is drawn.
+ */
+const asking = (s) => { const l = dialog.drawn(s); return !l ? liveScreen(s) : dialog.inputStands(l) ? '' : l.join('\n') }
+/**
  * 547 (владелец 2026-10-19: «ты активируешь папку также как и запускаешь агента то есть прямо из чата»): у пробуждённого агента
  * вопрос доверия папке отвечается так, как ответил бы человек, — стрелка вниз на «Yes, I trust this folder» и Enter, — но только
  * когда включение подтверждено кнопкой в Telegram (`trustOk`; вопрос с кнопками говорит и о папке). Иначе бот зовёт человека в
@@ -813,7 +819,7 @@ function watchTrust(s) {
   if (!(s.viaWake || s.answerTrust) || s.trustDone) return
   clearTimeout(s.trustTimer)
   s.trustTimer = setTimeout(() => {
-    if (session.current(s.service) !== s || s.trustDone || !trustOnScreen(liveScreen(s))) return
+    if (session.current(s.service) !== s || s.trustDone || !trustOnScreen(asking(s))) return
     s.trustDone = true
     // 604: без согласия — вопрос в чат главного агента («Разрешить? да»), а не ссылка на терминал; ответ — `answerTrust`.
     if (!s.trustOk) { void askTrust(s).catch(() => {}); return }
@@ -904,9 +910,10 @@ async function seeQuestion(s, busy = false) {
   if (session.current(s.service) !== s) return
   const id = modes.baseOf(s.service)
   const l = await dialog.lines(s)
-  const q = dialog.accountQuestion(l)
-  const stream = liveScreen(s)
-  const o = q || promptOnScreen(stream) || trustOnScreen(stream) || screen.loginOnScreen(stream) ? null : dialog.otherQuestion(l)
+  const free = dialog.inputStands(l)
+  const q = free ? null : dialog.accountQuestion(l)
+  const stream = asking(s)
+  const o = free || q || promptOnScreen(stream) || trustOnScreen(stream) || screen.loginOnScreen(stream) ? null : dialog.otherQuestion(l)
   const key = q ? `account:${q.from}>${q.to}` : o ? `other:${o.options.map((x) => x.text).join('|')}` : null
   // the asked question left the screen — answered here, in the Pult or at the terminal: its card goes; a card left by the session before this
   // one (a restart) goes at the first look
@@ -1008,7 +1015,7 @@ async function answerQuestion(key, want) {
 function answerTrust(key) {
   const s = session.current(key)
   if (!s) { telegram.clearTrust(key); return { ok: false, reason: 'no-session' } }
-  if (!trustOnScreen(liveScreen(s))) { telegram.clearTrust(key); return { ok: false, reason: 'not-waiting' } }
+  if (!trustOnScreen(asking(s))) { telegram.clearTrust(key); return { ok: false, reason: 'not-waiting' } }
   if (!pressTrust(s)) return { ok: false, reason: 'gone' }
   s.trustOk = true
   telegram.clearTrust(key)
@@ -1027,7 +1034,7 @@ function watchAsk(s) {
   clearTimeout(s.askTimer)
   s.askTimer = setTimeout(() => {
     if (session.current(s.service) !== s) return
-    const waiting = promptOnScreen(liveScreen(s))
+    const waiting = promptOnScreen(asking(s))
     if (waiting && !s.askNotified) { s.askNotified = true; void telegram.tellWaiting(s.service).catch(() => {}) }
     if (!waiting) s.askNotified = false
   }, PROMPT_QUIET_MS)
@@ -1040,7 +1047,7 @@ function watchPrompt(s) {
   clearTimeout(s.promptTimer)
   s.promptTimer = setTimeout(() => {
     if (session.current(s.service) !== s) return
-    const waiting = promptOnScreen(liveScreen(s))
+    const waiting = promptOnScreen(asking(s))
     if (waiting === Boolean(s.promptWaiting)) return
     s.promptWaiting = waiting
     for (const url of s.taskUrls) void tellTask(url, waiting ? 'input-required' : 'working')
@@ -1124,7 +1131,7 @@ function tellMain(kind, element, words) {
 /** A task into a live session: the trust question answered when the main agent leads; never dropped silently. */
 function deliver(live, element, text, { confirmed, from, about, within } = {}) {
   const byMain = from === MAIN_FROM
-  if (byMain && confirmed && trustOnScreen(liveScreen(live))) {
+  if (byMain && confirmed && trustOnScreen(asking(live))) {
     live.trustOk = true
     live.trustDone = true
     pressTrust(live)
@@ -1135,14 +1142,16 @@ function deliver(live, element, text, { confirmed, from, about, within } = {}) {
   // with the person (Roma 1121); a matter's clock no longer comes here at all — it runs in the matter's own session (968-C1/C2).
   const own = from === element && element !== MAIN_AGENT
   // 850-3: a task of the main agent is never pasted into a running turn — the person may be mid-dialogue in the element's bot.
-  void pasteWhenReady(live, text, { quietMs: 500, maxMs: byMain ? 10 * 60_000 : 120_000, ready: () => !questionOnScreen(liveScreen(live)), ...(byMain || own ? { busy: () => turnRunning(live) } : {}) }).then((ok) => {
+  const pasted = pasteWhenReady(live, text, { quietMs: 500, maxMs: byMain ? 10 * 60_000 : Number(process.env.AGENT_PASTE_MAX_MS) || 120_000, ready: () => !questionOnScreen(asking(live)), ...(byMain || own ? { busy: () => turnRunning(live) } : {}), ...(element === MAIN_AGENT ? { holdMs: HOLD_MS } : {}) })
+  void pasted.then((ok) => {
     if (own && !ok) return console.log(`[agents/wake] ${element}: its own alarm («${about ?? ''}», ${hhmm(at)}) NOT pasted — ${live.notPasted === 'busy' ? 'its turn ran all 30 min' : 'its session is gone'}`)
     if (!byMain) return
     if (ok) { watchTerm(live, element, at, about, within); return watchStart(live, element, at, about) }
     if (session.current(live.service) !== live) return tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена — его сессии больше нет. Разбуди его той же задачей: npm run task -- ${element} "<задача>".`)
     if (live.notPasted === 'busy') return tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена: его ход шёл все 30 мин, а в ход узел не вставляет (850-3). Дай задачу снова, когда он закончит: npm run task -- ${element} "<задача>".`)
-    tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена за 10 мин — на его экране вопрос: «${questionLine(liveScreen(live))}». Реши его (npm run permit — если это вопрос разрешения) и дай задачу снова: npm run task -- ${element} "<задача>".`)
+    tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена за 10 мин — на его экране вопрос: «${questionLine(asking(live) || liveScreen(live))}». Реши его (npm run permit — если это вопрос разрешения) и дай задачу снова: npm run task -- ${element} "<задача>".`)
   })
+  return pasted
 }
 
 /** In `startCheckMs` after a task: the element's conversation took it — silence; not — the main agent is told why. */
@@ -1153,13 +1162,13 @@ function watchStart(s, element, at, about) {
     // false alarm. The conversation moved after the task — it started, whether the session still lives or not.
     const j = journalSince(s, element, at)
     if (j.state === 'took') return console.log(`[agents/start] ${s.service}: работа началась (задача ${hhmm(at)}, запись журнала ${hhmm(j.tookAt)})`)
-    const asked = same && questionOnScreen(liveScreen(s))
+    const asked = same && questionOnScreen(asking(s))
     const login = same ? noteLoginScreen(element, liveScreen(s)) : null
     // 851-1: the journal could not be read (behind the wall) and no question stands on the screen — nothing is known to be wrong.
     if (j.state === 'unknown' && !asked) return console.log(`[agents/start] ${s.service}: начало не проверить — журнал не прочитан (${j.why}); тревоги нет`)
     // 850-2: the session holds messages in its queue — the person's words wait behind something on its input line.
     const held = j.waiting && same ? `его сессия держит ${j.waiting.count} сообщ. в очереди с ${hhmm(j.waiting.since)}, ход не идёт; низ экрана: «${screen.plainScreen(String(liveScreen(s)).slice(-600)).trim().slice(-160)}»` : null
-    const why = !same ? 'его сессии больше нет' : login ? (login === 'none' ? 'Claude Code не вошёл в аккаунт («Not logged in»): войти может только человек — страница «Подписка Claude Code» элемента' : 'Claude не принимает вход аккаунта (сессия входа истекла или отозвана): войти заново может только человек — страница «Подписка Claude Code» элемента') : asked ? `на его экране вопрос: «${questionLine(liveScreen(s))}»` : held ?? 'задачи нет в его разговоре — ход не начался'
+    const why = !same ? 'его сессии больше нет' : login ? (login === 'none' ? 'Claude Code не вошёл в аккаунт («Not logged in»): войти может только человек — страница «Подписка Claude Code» элемента' : 'Claude не принимает вход аккаунта (сессия входа истекла или отозвана): войти заново может только человек — страница «Подписка Claude Code» элемента') : asked ? `на его экране вопрос: «${questionLine(asking(s) || liveScreen(s))}»` : held ?? 'задачи нет в его разговоре — ход не начался'
     console.log(`[agents/start] ${s.service}: НЕ начал за ${Math.round(startCheckMs() / 60000)} мин — ${why}`)
     if (held) void telegram.tellHeld(element, hhmm(j.waiting.since)).catch(() => {})
     tellMain('not-started', element, `Узел: агент элемента ${element} не начал работу через ${Math.round(startCheckMs() / 60000)} мин после твоей задачи («${about ?? ''}», ${hhmm(at)}): ${why}. Реши сейчас: вопрос разрешения — npm run permit; доверие папке — npm run trust -- ${element}; ${held ? `сообщения человека стоят за строкой ввода — npm run close -- ${element}, затем npm run task -- ${element} "<его сообщения дословно, они в журнале элемента: queue-operation enqueue>"` : `хода нет или сессии нет — npm run task -- ${element} "<задача>" ещё раз`}.`)
@@ -1197,18 +1206,23 @@ async function spareEnter(s, why) {
   if (session.current(s.service) !== s) return false
   const l = await dialog.lines(s).catch(() => [])
   if (session.current(s.service) !== s) return false
-  if (questionOnScreen(liveScreen(s)) || dialog.questionStands(l)) {
+  if (!dialog.inputStands(l) && (questionOnScreen(asking(s)) || dialog.questionStands(l))) {
     console.log(`[agents/wake] ${s.service}: Enter (${why}) not typed — a question of Claude Code stands on the screen`)
     return false
   }
   try { s.proc.write('\r'); return true } catch { return false }
 }
 
-function pasteWhenReady(s, text, { quietMs = 3000, maxMs = 120_000, ready = null, busy = null, maxBusyMs = 30 * 60_000 } = {}) {
+/** 2026-12-27: a line to the main agent has nobody to be told that it was dropped — it waits this long for the question to leave the screen. */
+const HOLD_MS = 12 * 60 * 60_000
+/** How long the caller that asks for the truth (`settle`: the main agent's clock) waits for the paste itself. */
+const SETTLE_MS = Number(process.env.AGENT_SETTLE_MS) || 125_000
+function pasteWhenReady(s, text, { quietMs = 3000, maxMs = 120_000, ready = null, busy = null, maxBusyMs = 30 * 60_000, holdMs = 0 } = {}) {
   return new Promise((resolve) => {
     const t0 = Date.now()
     let last = -1
     let since = Date.now()
+    let held = false
     const timer = setInterval(() => {
       if (session.current(s.service) !== s) {
         clearInterval(timer)
@@ -1231,6 +1245,11 @@ function pasteWhenReady(s, text, { quietMs = 3000, maxMs = 120_000, ready = null
         return resolve(false)
       }
       if (late && ready && !ready()) {
+        if (Date.now() - t0 < holdMs) {
+          if (!held) console.log(`[agents/wake] ${s.service}: ${Math.round(maxMs / 1000)} с на экране стоит вопрос — строка ждёт, пока он не уйдёт`)
+          held = true
+          return
+        }
         clearInterval(timer)
         console.log(`[agents/wake] ${s.service}: поручение не вставлено — ${Math.round(maxMs / 1000)} с на экране стоит вопрос`)
         return resolve(false)
@@ -1267,7 +1286,7 @@ function whenIdle(s, { quietMs = 4000, maxMs = 10 * 60_000 } = {}) {
     const timer = setInterval(() => {
       if (session.current(s.service) !== s) { clearInterval(timer); return resolve(false) }
       if (printed(s) !== last) { last = printed(s); since = Date.now() }
-      if (Date.now() - since >= quietMs && !promptOnScreen(liveScreen(s)) && !trustOnScreen(liveScreen(s))) { clearInterval(timer); return resolve(true) }
+      if (Date.now() - since >= quietMs && !promptOnScreen(asking(s)) && !trustOnScreen(asking(s))) { clearInterval(timer); return resolve(true) }
       if (Date.now() - t0 > maxMs) { clearInterval(timer); return resolve(false) }
     }, 500)
     timer.unref?.()
@@ -1387,7 +1406,7 @@ function sessionCommand(service, { action, model, effort, ultracode = false, con
       if (pending.cont) {
         void clearedSince(live, element, home, before, typedAt).then((cleared) => {
           if (!cleared) return console.log(`[agents/session] ${service}: письмо после сброса не вставлено — /clear не выполнился или сессии уже нет`)
-          return pasteWhenReady(live, resetLine(service), { ready: () => !promptOnScreen(liveScreen(live)) && !trustOnScreen(liveScreen(live)) })
+          return pasteWhenReady(live, resetLine(service), { ready: () => !promptOnScreen(asking(live)) && !trustOnScreen(asking(live)) })
             .then((ok) => console.log(`[agents/session] ${service}: ${ok ? 'пробуждён письмом после сброса' : 'письмо после сброса не вставлено'}`))
         })
       }
@@ -1462,19 +1481,19 @@ function watchChannel(s, element, held, { t0, callerTells }) {
           watchHearing(s, element, { t0, heard: true })
           if (!held) return resolve({ up: true, seconds })
           // «получил ваше сообщение» человеку — только после вставки (✗ прибор 614: без этого оно опережало вставку на 2 с).
-          void pasteWhenReady(s, held, { quietMs: 1500, ready: () => !trustOnScreen(liveScreen(s)) && !promptOnScreen(liveScreen(s)) })
+          void pasteWhenReady(s, held, { quietMs: 1500, ready: () => !trustOnScreen(asking(s)) && !promptOnScreen(asking(s)) })
             .then((pasted) => resolve(session.current(s.service) === s ? { up: true, seconds, pasted } : { up: false, reason: 'gone' }))
         }, Math.max(0, up.at + 2000 - Date.now()))
         t.unref?.()
         return
       }
-      if (trustOnScreen(liveScreen(s))) deadline = Date.now() + channelWaitMs()
+      if (trustOnScreen(asking(s))) deadline = Date.now() + channelWaitMs()
       if (Date.now() < deadline) return
       clearInterval(timer)
       const waited = Math.round(channelWaitMs() / 1000)
       // 839-10 (the server's main agent, Telegram 1012: «вывод сессии я не вижу … нужно … глаза на вывод сессии»): the last line of the
       // session's screen goes into the log with the failure — a dialog that held Claude Code (onboarding, a consent) is named, never guessed.
-      console.log(`[agents/wake] ${s.service}: канал Telegram не встал за ${waited} с — сессия закрыта, бота снова читает узел · экран: «${questionLine(liveScreen(s)).slice(0, 200)}»`)
+      console.log(`[agents/wake] ${s.service}: канал Telegram не встал за ${waited} с — сессия закрыта, бота снова читает узел · экран: «${questionLine(asking(s) || liveScreen(s)).slice(0, 200)}»`)
       health.writeState(process.cwd(), element, { state: 'failed', service: s.service, why: 'not-started' })
       session.stop(s.service, 'channel-failed')
       if (!callerTells) void telegram.tellChannelFailed(element, waited).catch(() => {})
@@ -1516,7 +1535,7 @@ function watchHearing(s, element, { t0, heard = false }) {
       return
     }
     if (!heard) {
-      if (trustOnScreen(liveScreen(s))) deadline = Date.now() + channelWaitMs()
+      if (trustOnScreen(asking(s))) deadline = Date.now() + channelWaitMs()
       if (Date.now() < deadline) return
     } else {
       missing ??= Date.now()
@@ -1621,7 +1640,7 @@ function freshPid(file, since) {
  * РАЗБУДИТЬ АГЕНТА СЛУЖБЫ БЕЗ БРАУЗЕРА (409-1). Сессия жива — только вставить текст. Свободной памяти меньше нормы на сессию —
  * отказ с цифрами, ничего не рождается (задача ждёт). Открытая потом страница терминала видит этот же экран.
  */
-async function wake(element, { text, from, about, declineUrl, confirmed, taskUrls = [], model, effort, ultracode = false, callerTells = false, continueLast = false, fromQueue = false, within } = {}) {
+async function wake(element, { text, from, about, declineUrl, confirmed, taskUrls = [], model, effort, ultracode = false, callerTells = false, continueLast = false, fromQueue = false, within, settle = false } = {}) {
   const urls = [declineUrl, ...taskUrls].filter(Boolean)
   // 552-4 (владелец 2026-10-20: «каждый из этих процессов может отправлять первое слово»): у элемента с группами навыков запрос
   // идёт в сессию своего процесса по первому слову; слова нет — строительство, и это пишется в журнал узла. Ключ сессии
@@ -1662,9 +1681,14 @@ async function wake(element, { text, from, about, declineUrl, confirmed, taskUrl
     if (await closedForChannel(live, service, element, confirmed)) continueLast = true
     else {
       rememberTasks(live, urls)
-      if (text && task) deliver(live, element, text, { confirmed, from, about, within })
+      const pasted = text && task ? deliver(live, element, text, { confirmed, from, about, within }) : null
       // 615-6: вставка узла (надзор, запрос элемента) в живую сессию главного агента — после неё человеку положен доклад (`done` сторожит).
       if (text && task && from && modes.baseOf(service) === MAIN_AGENT) live.nodePasteAt = Date.now()
+      // 2026-12-27: the clock's journal said «pasted» of a line that was dropped two minutes later — `settle` answers with what became of it
+      if (settle && pasted) {
+        const how = await Promise.race([pasted, new Promise((d) => { setTimeout(() => d('held'), SETTLE_MS).unref?.() })])
+        return how === false ? { ok: false, already: true, reason: 'not pasted: its session is gone, or a question stood on its screen' } : { ok: true, already: true, held: how === 'held' }
+      }
       return { ok: true, already: true }
     }
   }

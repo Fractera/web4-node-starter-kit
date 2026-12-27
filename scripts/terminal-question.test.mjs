@@ -249,7 +249,7 @@ await test('981-1: a question of Claude Code on the lines stops the node\'s spar
   const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
   assert.equal(/proc\.write\('\\r'\)/.test(src.replace(/async function spareEnter[\s\S]*?\n}\n/, '').replace(/function pressTrust[\s\S]*?\n}\n/, '')), false, 'every Enter of the node after a paste goes through spareEnter')
   const gate = /async function spareEnter[\s\S]*?\n}\n/.exec(src)?.[0] ?? ''
-  assert.match(gate, /questionOnScreen\(liveScreen\(s\)\) \|\| dialog\.questionStands\(l\)/)
+  assert.match(gate, /!dialog\.inputStands\(l\) && \(questionOnScreen\(asking\(s\)\) \|\| dialog\.questionStands\(l\)\)/) // 2026-12-27: the drawn screen; proven by the act in screen-now.test.mjs
 })
 
 await test('981-2: a press that finds no session closes the dead card', async () => {
