@@ -47,3 +47,13 @@ Gmail · an old «Браузер» or an old core → the screens as today. Live
 
 ## Not known, asked of his Chrome alone
 Does the extension ask a permission of its own when a page of ours is opened in a browser not chosen yet; does the answer for a public address (`https_<name>_0.indexeddb.leveldb`) come as fast as for the loopback; what his two browsers are.
+
+## Part 2 — signed in or not are two different risks (Roma, 27 December, Telegram 5142; the document is right since e2f1de2, the code is NOT begun; after the mail)
+
+The document says it whole: the section «Вошли вы на сайт или нет», the screens 41–43, the changed lines at 10, 17, 30, 32 and in the two tables. The code of it:
+
+1. **Not signed in:** the browser reads open pages at the person's request and asks nothing about the risk. **Today it stops** (`walk.mjs`, said by its agent on 27 December): the site's rules or robots.txt against robots end the visit even without an account. That changes for a page the person asked for; a check «я не робот», a refusal of the site, a wall of sign-in still end it, and nothing gets round them.
+2. **Signed in, and the site is against programs:** the tick of screen 30 only opens the way. Before EVERY request it names the risk (the rule forbids programs → «выше среднего»), offers the way without risk (to read: his own screenshots into the same chat; to write: a ready text he sends himself) and waits: «Спасибо, пришлю скриншоты» or «Понимаю риск, открой в браузере». The second is good for one request and is written down (`consents.json`, `each`).
+3. **Nobody beside:** «Действовать самому» does not cover it; the question waits in the feed «Браузер ждёт вас».
+4. **The screenshots:** a series sent into the matter's chat is read by the agent as one post, and the answer says that the site was not opened.
+
