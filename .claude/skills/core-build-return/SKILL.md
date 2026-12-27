@@ -11,7 +11,7 @@ description: "Work process. What happens to you and to the element agents when t
 
 Every agent's `claude` is a child of the core, so a core build with the closed lid stops all of them — you too. Before it stops the
 core, the build writes who was running and its own process (`data/node/agent-return.json`); after its end it brings each of them back in
-the same conversation (`claude --continue`) with a line from the node: the element agents first, then you, with the list of who came
+the same conversation (`claude --continue`), on the model and effort it ran on (1003-5), with a line from the node: the element agents first, then you, with the list of who came
 back, who did not (memory) and which work sessions were stopped. The end is any of three (step 707, the owner 2026-11-09: «с неудачным
 исходом автоматически поднимать себя так же как и удачным»): a GOOD build — the new build runs; a FAILED build — the previous build is up
 again and the line names the cause; a build CUT OFF (its process died, the lid stayed shut) — the core's next start sees the dead builder

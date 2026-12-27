@@ -14,6 +14,7 @@ const root = mkdtempSync(join(tmpdir(), 'build-failed-'))
 mkdirSync(join(root, 'data', 'node'), { recursive: true })
 let answer = { ok: true }
 const woke = []
+let running = []
 const server = http.createServer((req, res) => {
   let b = ''
   req.on('data', (c) => (b += c))
@@ -21,6 +22,7 @@ const server = http.createServer((req, res) => {
     res.setHeader('content-type', 'application/json')
     if (req.url === '/api/health') return res.end('{"ok":true}')
     if (req.url === '/api/agents/wake') { woke.push(JSON.parse(b)); return res.end(JSON.stringify(answer)) }
+    if (req.url === '/api/agents/session') return res.end(JSON.stringify({ ok: true, sessions: running }))
     res.statusCode = 404; res.end('{}')
   })
 })
@@ -91,6 +93,29 @@ try {
     assert.equal(causeOf(['npm error network request to https://registry.npmjs.org failed']).kind, 'network')
     assert.equal(causeOf(['Type error: Property x does not exist']).kind, 'types')
     assert.equal(causeOf([], { failed: false }), null)
+  })
+  await t('1003-5: the record of the build keeps what each agent runs on, and the door gives it back; negative: an older core, a stranger, a wrong value', async () => {
+    running = [{ service: 'kub97', byPerson: true, model: 'opus', effort: 'max', ultracode: false }, { service: 'cyj9t', byPerson: false }, { service: 'feakv', byPerson: true, model: 'gpt', effort: 'default', ultracode: 'yes' }, { service: 'build', byPerson: true, model: 'opus', effort: 'max', ultracode: true }]
+    assert.equal(await ret.noteBefore(root, 'core', () => {}), true)
+    assert.deepEqual(ret.recorded(root, 'kub97'), { model: 'opus', effort: 'max' })
+    assert.deepEqual(ret.recorded(root, 'build'), { model: 'opus', effort: 'max', ultracode: true })
+    for (const id of ['cyj9t', 'feakv', 'q1ah4']) assert.deepEqual(ret.recorded(root, id), {}, `${id}: its folder's own model, as before`)
+    ret.drop(root)
+    assert.deepEqual(ret.recorded(root, 'kub97'), {}, 'no record — nothing is claimed')
+  })
+  await t('1003-5: a session lost with the core keeps what it ran on', () => {
+    const resume = require('../lib/agent-kit/resume.cjs')
+    mkdirSync(join(root, 'data', 'services', 'build'), { recursive: true })
+    writeFileSync(join(root, 'data', 'services', 'build', 'session-mode.json'), JSON.stringify({ running: true, model: 'opus', effort: 'max', ultracode: false, conversation: null }))
+    assert.deepEqual(resume.markLost(root), ['build'])
+    assert.deepEqual(ret.modeOf(resume.readMode(root, 'build').was), { model: 'opus', effort: 'max' })
+    assert.deepEqual(ret.modeOf(undefined), {}, 'a record made before this step')
+  })
+  await t('1003-5: the door takes the model from the record, never from the request', () => {
+    const door = readFileSync(join(process.cwd(), 'app', 'api', 'agents', 'wake', 'route.ts'), 'utf8')
+    assert.match(door, /continueLast: true, \.\.\.agentReturn\.recorded\(process\.cwd\(\), service\)/)
+    assert.match(door, /continueLast: true, \.\.\.agentReturn\.modeOf\(lost\.was\)/)
+    assert.doesNotMatch(door, /body\.(model|effort|ultracode)/)
   })
 } finally {
   server.close()

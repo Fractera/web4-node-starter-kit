@@ -37,13 +37,14 @@ export async function POST(req: NextRequest) {
   // до закрытой крышки, чтобы после удачной сборки вернуть работавшего главного агента (`lib/deploy/agent-return.cjs`).
   // 675-3 (владелец 2026-11-07: «b» — возвращать всех, кто работал): `sessions` — все живые сессии узла, у каждой — родил ли её человек.
   if (action === "status") {
-    const map = (globalThis as { __web4TerminalSessions?: Map<string, { startedAt?: string; byPerson?: boolean }> }).__web4TerminalSessions
+    const map = (globalThis as { __web4TerminalSessions?: Map<string, { startedAt?: string; byPerson?: boolean; mode?: { model?: string | null; effort?: string | null; ultracode?: boolean } }> }).__web4TerminalSessions
     const live = map?.get(service)
     // 821 (the red team's finding of 817/818): an element's own key sees only its own session — the list of every live session is the
     // node's composition, and the composition is never given to an element (CLAUDE.md §6). The node key sees them all (675-3).
     const sessions = [...(map?.entries() ?? [])]
       .filter(([key]) => isNode(caller) || key === service)
-      .map(([key, s]) => ({ service: key, byPerson: s.byPerson !== false }))
+      // 1003-5: what each runs on — the core build's return starts it on the same model and effort (`agent-return.cjs` `modeOf`)
+      .map(([key, s]) => ({ service: key, byPerson: s.byPerson !== false, model: s.mode?.model ?? null, effort: s.mode?.effort ?? null, ultracode: s.mode?.ultracode === true }))
     // 906 (the owner, 2026-12-03, Telegram 3413): the session's own model and effort — `tell-core --deep` keeps them, `--deep-back`
     // restores exactly them (the core's record of the session, `data/services/<id>/session-mode.json`; only the asker's own)
     const mode = resume.readMode(process.cwd(), service) as { model?: unknown; effort?: unknown } | null

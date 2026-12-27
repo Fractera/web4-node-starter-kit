@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
 
-type Wake = (service: string, opts: { text?: string; from?: string; about?: string; declineUrl?: string; confirmed?: boolean; continueLast?: boolean; within?: number }) => Promise<Record<string, unknown> & { ok: boolean }>
+type Wake = (service: string, opts: { text?: string; from?: string; about?: string; declineUrl?: string; confirmed?: boolean; continueLast?: boolean; within?: number; model?: string; effort?: string; ultracode?: boolean }) => Promise<Record<string, unknown> & { ok: boolean }>
 // 548-11: `supervised: true` — поручение главного агента элементу, который архитектор отдал ему под надзор
 // (`data/node/supervision.json`, `lib/web4-items/supervision.cjs`): включается без вопроса в Telegram — человек этот вопрос уже
 // решил, выбрав надзор. Нет записи надзора — флаг ничего не меняет.
@@ -107,17 +107,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, reason: "core-back returns only an agent the core build stopped (data/node/agent-return.json)" }, { status: 403, headers: HEADERS })
   }
   if (back) {
-    const out = await wake(service, { text, from: str(body.from, 120), confirmed: true, continueLast: true })
+    // 1003-5: on the model and effort it ran on before the lid
+    const out = await wake(service, { text, from: str(body.from, 120), confirmed: true, continueLast: true, ...agentReturn.recorded(process.cwd(), service) })
     console.log(`[agents/wake] ${service} reason=core-back → ${out.ok ? (out.already ? "already" : "started") : out.reason}`)
     return NextResponse.json(out, { status: out.ok ? 200 : out.reason === "memory" ? 503 : 409, headers: HEADERS })
   }
   // 708 (владелец 2026-11-09, «b»): `session-lost` — сессия главного агента умерла вместе с ядром, старт ядра пометил её (`lib/agent-kit/
   // resume.cjs` `markLost`); только главный агент и только с такой пометкой — тот же разговор, без вопроса и не как задача узла.
   if (body.reason === "session-lost") {
-    if (service !== "build" || resume.readMode(process.cwd(), service)?.why !== "lost") {
+    const lost = resume.readMode(process.cwd(), service)
+    if (service !== "build" || lost?.why !== "lost") {
       return NextResponse.json({ ok: false, reason: "session-lost returns only the main agent whose session the core's start marked lost" }, { status: 403, headers: HEADERS })
     }
-    const out = await wake(service, { text, confirmed: true, continueLast: true })
+    const out = await wake(service, { text, confirmed: true, continueLast: true, ...agentReturn.modeOf(lost.was) })
     console.log(`[agents/wake] ${service} reason=session-lost → ${out.ok ? (out.already ? "already" : "started") : out.reason}`)
     return NextResponse.json(out, { status: out.ok ? 200 : out.reason === "memory" ? 503 : 409, headers: HEADERS })
   }
