@@ -46,6 +46,35 @@ await t('the lid writes its own time: closed, opened, the last ten kept', async 
   for (let i = 0; i < 12; i++) lid.noteLid(root, at('09:58:00').toISOString())
   const l = JSON.parse(readFileSync(join(root, 'data/node/lids.json'), 'utf8')); assert.equal(l.length, 10); assert.ok(l[9].from && l[9].to); assert.equal(lid.lids(root).length, 10)
 })
+// 1024: «закрой на сегодня» on a repeating matter writes that day into `skip` of its entry: the element does not fire then, so nothing was missed
+const DAILY = { id: 'd', event: 'node-notice', name: 'Полить цветы', message: 'x', time: '10:00', repeat: 'daily', start: '2026-12-01', enabled: true }
+const plan = (skip) => put('WEB4-ITEMS/user/probe/data/cron.json', { schedules: [{ ...DAILY, ...(skip ? { skip } : {}) }] })
+await t('a repeating entry closed for today alone: no word that it was missed', async (_, tick) => {
+  plan(['2026-12-23']); assert.equal((await tick('10:04:00')).length, 0)
+})
+await t('NEGATIVE: another day is skipped, or none, or the field is broken — the miss is said', async (_, tick) => {
+  for (const skip of [['2026-12-24'], [], null, '2026-12-23']) { plan(skip); rmSync(join(root, 'data/node/clock-watch.json'), { force: true }); const n = (await tick('10:04:00')).length; assert.ok(n >= 1, JSON.stringify(skip)) }
+})
+// The rule «does it fire on that day» stands in three places of the core; all three answer alike, day by day, for every kind of repeat
+await t('the three copies of the day rule agree over four hundred days', async () => {
+  const { transpileModule, ModuleKind } = require('typescript')
+  const day = require('../lib/web4-items/element-calendar.cjs')
+  const taken = (file) => {
+    const src = readFileSync(join(here, file), 'utf8'), pick = (re) => { const m = src.match(re); assert.ok(m, `${file}: ${re}`); return m[0].replace(/^export /, '') }
+    const text = [pick(/^const pad = .*$/m), pick(/^(?:export )?const ymd = .*$/m), src.match(/^const parse = .*$/m)?.[0] ?? '', pick(/^(?:export )?function occursOn[\s\S]*?^\}/m)].join('\n')
+    return new Function(`${transpileModule(text, { compilerOptions: { module: ModuleKind.None } }).outputText}\nreturn occursOn`)()
+  }
+  const copies = [day.occursOn, taken('lib/main-agent-cron/due.ts'), taken('app/[lang]/(architectLayer)/_components/cron-calendar.client.tsx')]
+  let fires = 0
+  for (const repeat of ['once', 'daily', 'weekdays', 'weekly', 'monthly', 'yearly']) for (const more of [{}, { until: '2027-02-10' }, { skip: ['2026-12-30', '2027-01-29'] }]) for (let i = 0; i < 400; i++) {
+    const d = new Date(2026, 11, 20 + i), said = copies.map((f) => f({ start: '2026-12-29', repeat, ...more }, d))
+    assert.ok(said.every((x) => x === said[0]), `${repeat} ${JSON.stringify(more)} ${day.ymd(d)}: ${said}`); fires += said[0] ? 1 : 0
+  }
+  assert.ok(fires > 1000, String(fires))
+  const skipped = { ...DAILY, skip: ['2026-12-23'] }
+  assert.equal(day.ymd(day.nextDue({ schedules: [skipped] }, at('09:00:00')).at), '2026-12-24', 'a sleeping element is not woken for a day that is skipped')
+  assert.equal(day.ymd(day.nextDue({ schedules: [DAILY] }, at('09:00:00')).at), '2026-12-23')
+})
 process.chdir(here)
 rmSync(root, { recursive: true, force: true })
 console.log(`${passed} passed`)

@@ -101,7 +101,7 @@ Eight calls of the head `planner` (five Sonnet, three Opus), about ten cents, an
 
 ## The core's build: what rides in it and the proof of each (written 27 December, 15:10; nothing is built before his own «да» to the build)
 
-**When.** 1024 itself needs no build: the hook of the bot and the heads are read from the disk, so the merge of `w-1024-bot` and kub97's deploy make it live. The build is asked for apart, after his walk of the checklist, at an hour when kub97 does not write (a build stops it). Before it: `npm run check:types` RC=0 · `npm run test:claude-words` 3 of 3 (done 15:08, ask again) · the prebuild in lanes `node logs/lanes.mjs <core> <log>`, 234 of 234 (`tools-protocol` is green since the pin e8cd4fe9e).
+**When: BEFORE his walk, not after it (put right 27 December, 15:25).** The hook of the bot and the heads are read from the disk, so the merge of `w-1024-bot` and kub97's deploy alone would make 1024 live. But a repeating matter closed or moved «only for today» writes that day into `skip` of its calendar entry, and the watcher of the clocks in the running core does not know `skip`: three minutes after the hour it would say aloud «Запись «…» не сработала», a false alarm, in the very row of the checklist where a longer matter closes for today only. So one «да» for one window of silence, in this order: the merge of `w-1024-bot` into `main` → the core's build → kub97's deploy → his walk. At an hour when kub97 does not write (a build stops it). Before it: `npm run check:types` RC=0 · `npm run test:claude-words` 3 of 3 (done 15:08, ask again) · the prebuild in lanes `node logs/lanes.mjs <core> <log>`, 234 of 234 (`tools-protocol` is green since the pin e8cd4fe9e).
 
 | Rides (since c87fa5324) | The cell | The proof after the build, live |
 |---|---|---|
@@ -114,6 +114,7 @@ Eight calls of the head `planner` (five Sonnet, three Opus), about ten cents, an
 | f7f25eb89 the third wording of the folder's trust | an element just born | `npm run test:claude-words`; the next real birth: no `not-started` |
 | d327177dc the day theme only | the person's browser, Telegram at night | `npm run eyes` on the panel with the cookie `fractera-theme=dark`: light; the Pult on his phone in the evening, his own look |
 | e37333320 «Готова версия» in the person's language | the panel | the next preview of an element: one line, Russian |
+| the day rule knows `skip` (`lib/web4-items/element-calendar.cjs` and its two copies; `node scripts/clock-watch.test.mjs`, 8 of 8) | the clocks of the elements, the calendar page, the waking of a sleeping one | a repeating test entry closed for today by words: silence three minutes after its hour, `npm run clocks` names no miss, the page «Крон» shows it on the next day only |
 | 7fbfd3a99, fd68f3154, 2cf7dcc4f the chat tool 1.15.0 · 72a3e1338 forty things of an element · a4440f2c1 the guard and a command's own variable | the core's copies | `parts_find` names the tool 1.15.0; `npm run card -- cyj9t` shows all 24; the guard's own test |
 
 **Not by this build:** the two servers take all of it with the release 1.3.47, by his word; there the router does not run at all, and the cell «an element's keyed call» is looked at behind the wall after that update.
