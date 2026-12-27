@@ -1,6 +1,6 @@
-# 1028 — The landing of the mail becomes a site that brings people from search (Roma, 27 December 2026; a thought, nothing is begun)
+# 1028 — The landing of the mail becomes a site that brings people from search (Roma, 27 December 2026; BEGUN on his «Да» of 19:35)
 
-**State:** he gives it to me TO THINK about. No task, no build, no deploy comes out of this file without his own word that names the act.
+**State: BEGUN.** His «Да» to the card 6042a2a0, 27 December, 19:35 UTC. The card's words: «Начинаю сайт почты? Как я его понял: статичные страницы и новая сборка на каждую версию, поисковая часть по образцу нашего сайта, один закрытый репозиторий на все сайты стартеров. Первым делом пришлю запросы на картинки, по одному файлу Markdown на каждую.» It opens: the work itself, ONE closed repository. It does not open: a public address, a public repository, the paid exam. Where it stands: section 7.
 
 ## 1. His words, verbatim
 
@@ -117,3 +117,16 @@ The domain is throughsongs.com, not fractera.ai: whatever weight it earns goes t
 **What stands since 18:35 (his words and my answer 5282):** English only · a mega menu on every page (five sections and the cases, all their pages; on a phone it opens as a list) · the texts on Sonnet, the frame and the menu once on Opus · the 79 screens carry Russian words and are drawn by code (`logs/1015/mail/sets.txt` → `make.mjs` → `still-mail.mjs`): the words are translated and they are drawn anew, no paid model · to be written: the front page, the introductions of the sections, the cases; the rest is translated · **two texts for a machine, both put together by code out of the same pages:** an open `llms-full.txt` with what works already, and a closed one of ours with every mark, which I read at a session's start instead of the five parts · one page holds the whole key «AI email agent», every other page the key with its own question · links in the texts go to the starter's page, the logo and the footer go to the front page of fractera.ai.
 
 **Measured, 18:35:** `fractera.ai/en/starters/mail` is `index, follow`, its title «AI Email Agent Starter: Letters, Answers, Matters»; `fractera.ai/ru/starters/mail` is `noindex, follow`; `fractera.ai/starters/mail` answers 307 to the English one. Google's spam policies (read the same minute, developers.google.com/search/docs/essentials/spam-policies): «doorway abuse», pages made for similar queries; «keyword stuffing»; «scaled content abuse», many pages made to move the ranking. The demand in search is still NOT measured. 🔒 The starter's page already aims at «AI email agent»: the site's own front page must not fight it for the same key, it answers another question.
+
+## 7. Begun, 27 December, 19:36
+
+**His words that order it (5307, 19:18):** «Значит ты сейчас занимаешься новым сайтом верно по новому налогу так? Помнишь что ты делаешь сайт с поисковой оптимизацией от статическую генерацию и вполне нормально что мы будем делать сборку каждой новой версии я не хочу на этом концентрироваться главное это идеальная seo а взять идеальное сила ты сможешь с нашего сайта верно?Начинай. Жду от тебя запросы на генерацию картинок по одному на каждую картинку файл Txt или Markdown на твой выбор»
+
+- ✅ **7.1 The first seven requests for covers** went to him at 19:38 (5315–5322): `data/main-agent/screens/1028/covers/requests/01-front.md … 07-use-cases.md`, a file holds the English prompt alone and is copied whole. He sends the pictures back with the number in the caption; each is copied into `covers/` the same minute.
+- ⬜ **7.2 The other 38 requests:** one for each open page. Open are 45 of the 53: the front page, five sections with their 27 pages, the cases with their 11; «Как это устроено» and «Стройка» are closed and need no cover. They go to him after the first seven came back and the style is right.
+- ⬜ **7.3 The repository:** one, closed, `Fractera/starter-sites` (my name for it, say it to him), a working copy in `data/workshop/starter-sites`; the skill `starter-site` moves into it, one frame, a folder of data per starter.
+- ⬜ **7.4 The frame, once, on Opus:** Next with static generation, English only; the mega menu (a list on the phone), the page of every kind, the search part taken from fractera.ai: title, description, canonical, Open Graph with the cover, the breadcrumb and article marks for a search engine, `sitemap.xml`, `robots.txt`, the Markdown twin, `llms.txt`, `llms-full.txt`. Read first how `Fractera/web4-node-starter-kit-root` (closed, the code of fractera.ai) does it: taken, not invented.
+- ⬜ **7.5 Facts and the first three pages** (the front page, one section, one case) → pictures to him at 390 px and wide → his «да» to the look.
+- ⬜ 7.6 The other pages on Sonnet out of `facts.md` · 7.7 the screens in English by code · 7.8 the two texts for a machine and the exam (its price first) · 7.9 README, About · 7.10 the address (his «да»: it is public).
+- 🔒 Only what works is open to search, and today not one mark of the mail is green: the site is built closed (`noindex`, no address) and opens page by page.
+
