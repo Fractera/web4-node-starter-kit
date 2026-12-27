@@ -19,6 +19,8 @@ and wait for the owner's «yes» before the first commit.
    git), with `npm ci`; `npm run template -- status <kind>` shows it against the pin.
 2. Edit in the workshop and commit there in English (the person's words only inside quotes). Files a release generates (a tree
    snapshot, a map) — regenerate and commit too: a release stops when its own prebuild changes a file.
+2b. A tool of the core that the template holds at an older version: `npm run template -- take <kind> <tool id>` (the clone has no element key, its own `tool:take`
+   cannot ask), then the commit; `node scripts/tools-protocol.test.mjs <kind> HEAD` says whether a newborn could take every tool.
 2a. 910-1: the shared skills come from their one source (`lib/instructions/skills`) — `npm run instruction:element -- templates`, then
    `npm run check:skill-classes -- --strict`: every template skill classed and no copy behind its source, before the tag.
 3. `npm run template -- release <kind> <vX.Y.Z> --dry` — every prebuild guard one by one, to the release's last step; no other check stands in for it, and a
@@ -48,6 +50,10 @@ merge task (its own commits stay, its prebuild, a commit, no deploy, `reply-core
 server without a workshop — `npm run template -- clone <kind>` first (the public template needs no token).
 
 ## Laws (each was paid for)
+- **Windows says its word BEFORE the tag** (✗ 24–26 December 2026: `three-os` red on Windows sixteen pushes in a row, Linux green, nobody looked; a test
+  imported a bare path): the release's script pushes the commit to a trial branch `new-step-<N>`, which GitHub builds on Linux and Windows, and tags only when
+  both are green — pattern `logs/1024/release-343.sh`. In a test and in code: a module is imported by `pathToFileURL(…).href`, a script is started by
+  `fileURLToPath(…)`, never by `new URL(…).pathname`.
 - A tag is never moved; a broken release gets the next patch. Guards run after `git add` — they read the index.
 - A screen of the Mini App you change in the workshop is drawn only from ITS set — read the template's skill `telegram-mini-app` («The
   look») before the first line: `TgHead` (the large title, ☰), `TgGroup` cards, `TgRow` tiles, `TgNote`, the field as on «Домен», one
