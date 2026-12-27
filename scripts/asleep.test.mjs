@@ -68,6 +68,10 @@ await t('the passport\'s word is judged: only beside «off» and «a call wakes 
   assert.deepEqual(Object.values(PASSPORTS).map((p) => powerProblems(p).length), [0, 0, 0])
   for (const p of [{ ...PASSPORTS.born, default: 'on' }, { ...PASSPORTS.born, wakeOnCall: false }, { ...PASSPORTS.born, asleep: 'yes' }]) assert.ok(powerProblems(p).length > 0, JSON.stringify(p))
 })
+await t('a helper started before its own code was written is started again; a newer one and an unknown one are left alone', () => {
+  const { olderThanItsCode, GATEKEEPER } = lib('web4-items/elements-watch.cjs'), at = (pm_uptime, name = GATEKEEPER) => olderThanItsCode({ name, pm2_env: { pm_uptime } }, FROM)
+  assert.deepEqual([at(1), at(Date.now() + 60_000), at(undefined), at(1, 'someone-else')], [true, false, false, false])
+})
 fresh(); for (const id of Object.keys(PASSPORTS)) seed(id)
 await t('the menu: born asleep «asleep», the cache «off»', () => {
   const { stateOf } = lib('web4-items/menu-state.cjs')
