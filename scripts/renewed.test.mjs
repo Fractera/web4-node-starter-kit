@@ -146,8 +146,8 @@ await t('the status line of a real process: a /login is told to the core once pe
   writeFileSync(join(root, '.env.local'), 'SETTINGS_SECRET=node-key\n')
   const login = (email) => writeFileSync(join(home, '.claude.json'), JSON.stringify({ oauthAccount: { emailAddress: email } }))
   const env = { ...process.env, HOME: home, USERPROFILE: home }; delete env.CLAUDE_CONFIG_DIR; delete env.FRACTERA_CORE_URL
-  const line = (id, five, session) => new Promise((d) => { const c = spawn(process.execPath, [join(kit, 'limits.cjs'), id], { env }); let o = ''; c.stdout.on('data', (x) => { o += x }); c.on('close', () => d(o))
-    c.stdin.end(JSON.stringify({ session_id: session, rate_limits: { five_hour: { used_percentage: five, resets_at: Math.round((NOW + 3 * H) / 1000) }, seven_day: { used_percentage: 30, resets_at: Math.round((NOW + 60 * H) / 1000) } } })) })
+  const line = (id, five, session, api) => new Promise((d) => { const c = spawn(process.execPath, [join(kit, 'limits.cjs'), id], { env }); let o = ''; c.stdout.on('data', (x) => { o += x }); c.on('close', () => d(o))
+    c.stdin.end(JSON.stringify({ session_id: session, ...(api ? { cost: { total_api_duration_ms: api }, context_window: { used_percentage: 10, context_window_size: 1e6, total_input_tokens: 1e5 } } : {}), rate_limits: { five_hour: { used_percentage: five, resets_at: Math.round((NOW + 3 * H) / 1000) }, seven_day: { used_percentage: 30, resets_at: Math.round((NOW + 60 * H) / 1000) } } })) })
   try {
     login(OLD); await line('build', 99); await line('build', 100)
     await new Promise((d) => setTimeout(d, 700))
@@ -169,8 +169,14 @@ await t('the status line of a real process: a /login is told to the core once pe
     await line('feakv', 60, 'sleeps too'); await line('s1f03', 12, 'nobody knows it')
     await new Promise((d) => setTimeout(d, 700))
     assert.equal(used(), 100, 'negative: an old number is written by none of the three'); assert.equal(got.length, 1, 'negative: and nobody is told of a fresh limit')
+    // the same morning, 09:15: a session that has just woken draws its line before its first answer, with the numbers of its last one
+    pulse(root, 'build', { at: iso(Date.now()), event: 'turn-start', session: 'talk-1' })
+    await line('build', 61, 'talk-1', 5000); await line('build', 61, 'talk-1', 5000)
+    await new Promise((d) => setTimeout(d, 700))
+    assert.equal(used(), 100, 'negative: a turn that began has no answer yet'); assert.equal(got.length, 1, 'negative: and is no fresh limit')
     pulse(root, 'cyj9t', { at: ago(90), event: 'turn-start', session: 'works' })
-    await line('cyj9t', 20, 'works')
+    await line('cyj9t', 20, 'works', 1000); assert.equal(used(), 100, 'its first line says nothing of when it was answered')
+    await line('cyj9t', 20, 'works', 2400)
     assert.ok(await until(() => got.length === 2), 'a raised plan is heard from the one who answers now'); assert.equal(used(), 20)
     pulse(root, 'kub97', { at: iso(Date.now() + 1000), event: 'turn-end', session: 'sleeps' })
     await line('kub97', 18, 'sleeps'); assert.equal(used(), 18, 'and from one that has answered since the record')
