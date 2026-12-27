@@ -87,4 +87,4 @@ custom element is never in the network (Roma 3486) — its silence says no, `a2a
 
 A2A required fields of the card and of every skill; extension shape; every door's skill exists; output example on every
 door, input on writing doors; door paths appear in code; every Next `app/api/**/route.ts` is a door or `private`; the
-registry entry fits 1500 characters; warning while `supportedInterfaces` is empty; `network` well formed (a native without it — a warning).
+card holds at most 40 skills and its registry entry fits 3000 characters; warning while `supportedInterfaces` is empty; `network` well formed (a native without it — a warning).

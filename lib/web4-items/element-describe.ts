@@ -1,4 +1,5 @@
 import "server-only"
+import { SKILLS_LIMIT } from "@/lib/a2a/passport.mjs"
 import { spawnSync } from "node:child_process"
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -71,7 +72,7 @@ export function passportDescription(id: string): { ok: true; summary: string; pr
   if (TEMPLATE_SUMMARY.test(summary) || BIRTH_SUMMARY.test(summary)) return { ok: false, error: "summary-not-written" }
   if (!Array.isArray(props.provides) || props.provides.length === 0) return { ok: false, error: "provides-missing" }
   const provides = props.provides.map((p) => (typeof p === "string" ? p.trim() : ""))
-  if (provides.length > 20 || provides.some((p) => !CAPABILITY.test(p)) || new Set(provides).size !== provides.length) {
+  if (provides.length > SKILLS_LIMIT || provides.some((p) => !CAPABILITY.test(p)) || new Set(provides).size !== provides.length) {
     return { ok: false, error: "provides-bad-shape" }
   }
   let designSkill: string | undefined
