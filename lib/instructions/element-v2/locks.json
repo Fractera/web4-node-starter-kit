@@ -2,10 +2,10 @@
   "_": "993-4, the locks of the role packs. Per pack: a hard ceiling in bytes (UTF-8, LF line ends); a ratchet — its steps only go down, a step up only as a raise with the date, who decided and their words; the receipt of its bench (the hash of the pack and of its schema, every set passed whole); the case sets its bench must pass, each no smaller than its floor (the floor too only grows). The bench lowers the ratchet by itself when a smaller text passes. Guard: npm run check:packs (prebuild), its negative controls: scripts/check-packs.test.mjs.",
   "packs": {
     "quick.md": {
-      "ceiling": 4864,
+      "ceiling": 5376,
       "receipt": "quick.receipt.json",
       "sets": {
-        "quick.cases.json": 361
+        "quick.cases.json": 425
       },
       "ratchet": [
         {
@@ -33,6 +33,15 @@
           "raise": {
             "by": "Roma, Telegram 4748 and 4776",
             "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
+          }
+        },
+        {
+          "at": "2026-12-27",
+          "bytes": 5375,
+          "why": "the letter D: an order about what stands in their diary, one matter or a whole day, goes to the element's one command, no thinking router and no agent before it; 64 samples more, 68 of 68 right on the first run and 422 of 425 at once; the ceiling 4864 → 5376 is the main agent's decision for that work (core step 1024)",
+          "raise": {
+            "by": "Roma, Telegram 5164, 5165, the card 8b980b93",
+            "words": "Взаимодействие с делами и в основном чате и в чате дела должно происходить при помощи голосовых в том числе … Да подобное решение выглядит потрясающе, главное чтобы работал также"
           }
         }
       ]
