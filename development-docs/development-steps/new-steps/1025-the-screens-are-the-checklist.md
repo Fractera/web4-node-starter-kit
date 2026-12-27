@@ -30,7 +30,7 @@ Two of his tests that are no picture: a phrase he makes up himself, by voice, in
 
 | | Picture | He says | What must appear |
 |---|---|---|---|
-| 🟧 | `01-offer` (sent 27 December, 17:51, message 5244; drawn by the engine's own code over the live page, not live yet) | something the agent has no tool for: «Присылай мне курс евро каждое утро» | The card «Самоусовершенствование»: «Вы просили: …», what is missing, what he will have, the keys «🌙 Сделай ночью» and «Не нужно». After «Не нужно» the same thing is not offered again, by whatever words; after «Сделай ночью» a thin row «ночью» and «Хорошо, сделаю сегодня ночью, утром покажу» |
+| 🟧 | `01-offer` (sent 27 December, 17:51, message 5244, and again at 18:05 with his own thought in it, «за одну ночь … а экономить он будет всегда»; drawn by the engine's own code over the live page, not live yet) | something the agent has no tool for: «Присылай мне курс евро каждое утро» | The card «Самоусовершенствование»: «Вы просили: …», what is missing, what he will have, the keys «🌙 Сделай ночью» and «Не нужно». After «Не нужно» the same thing is not offered again, by whatever words; after «Сделай ночью» a thin row «ночью» and «Хорошо, сделаю сегодня ночью, утром покажу» |
 
 ## The walk, in the order that needs the fewest matters (written 27 December, 15:55; nothing of it is begun)
 
