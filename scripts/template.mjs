@@ -7,6 +7,10 @@
 //   clone <custom|native> [--install]   a working clone of the template in data/workshop/<repo> (outside the core's git), on main;
 //                                       --install also runs npm ci (a release runs the template's whole prebuild, which needs it)
 //   status <custom|native>              the workshop against the core's pin: branch, HEAD, the pinned tag, uncommitted files
+//   take <custom|native> <tool id> [--dry]
+//        a tool of the core, or its newer version, into the workshop clone by the elements' own way (`lib/parts/take.mjs`: a copy whose body
+//        was changed is a fork and is refused), then the clone's two maps are built again; the commit is yours. A clone holds no element key,
+//        so its own `npm run tool:take` cannot ask the core.
 //   release <custom|native> <vX.Y.Z> [--message "…"] [--dry]
 //        every prebuild guard of the template one by one, after git add (guards read the index), then an annotated tag and main + tag
 //        to GitHub with the node's token. An existing tag is never moved: a broken release gets the next patch.
@@ -39,6 +43,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmdirSyn
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { doTake, planTake } from '../lib/parts/take.mjs'
 import { premergeRows } from '../lib/web4-items/skill-rows.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -65,7 +70,7 @@ const mask = (text, t) => (t ? String(text).split(t).join('***') : String(text))
 const authUrl = (repo, t) => repo.replace(/^https:\/\/(?:[^@/]+@)?github\.com\//, `https://x-access-token:${t}@github.com/`)
 const nextPatch = (v) => { const m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(v); return m ? `v${m[1]}.${m[2]}.${Number(m[3]) + 1}` : null }
 
-if (!cmd || !KINDS[kind]) fail('USAGE', 'npm run template -- clone|status|release|pin|rollout|offer|taken <custom|native> …')
+if (!cmd || !KINDS[kind]) fail('USAGE', 'npm run template -- clone|status|take|release|pin|rollout|offer|taken <custom|native> …')
 const pinFile = join(ROOT, 'WEB4-ITEMS-REGISTRY', KINDS[kind])
 const pin = readJson(pinFile, null)
 // 915-4: retired templates whose live elements take the custom template by `offer` (the history is shared) — the name → its repository.
@@ -160,6 +165,22 @@ if (cmd === 'status') {
   const ahead = pinned ? git(shop, ['rev-list', '--count', `${pin.version}..HEAD`]) : '?'
   console.log(`${kind}: ${shop}\n  branch ${branch} · HEAD ${git(shop, ['describe', '--tags', '--always'])} · pin ${pin.version} · commits after the pin: ${ahead}`)
   console.log(`  uncommitted: ${dirty.length ? dirty.join(', ') : 'none'} · node_modules: ${existsSync(join(shop, 'node_modules')) ? 'yes' : 'no (clone --install)'}`)
+  process.exit(0)
+}
+
+if (cmd === 'take') {
+  const [tool] = positional
+  if (!tool) fail('USAGE', 'take <custom|native> <tool id> [--dry] — the ids: npm run parts -- <words>')
+  const had = (readJson(join(shop, 'lib', 'parts', 'PARTS.json'), { parts: [] }).parts ?? []).some((p) => (p.source?.tool ?? p.id) === tool)
+  const plan = planTake({ source: ROOT, from: 'core', receiver: shop, tool, update: had })
+  if (!plan.ok) fail('TAKE_REFUSED', plan.refused.join(' | '))
+  if (!plan.copies.length) { console.log(`===TEMPLATE_TAKEN=== ${kind}: nothing to take — ${plan.skipped.map((x) => x.id ?? x).join(', ') || tool} is already here at this version`); process.exit(0) }
+  const said = plan.copies.map((c) => `${c.id} ${c.version}`).join(', ')
+  if (DRY) { console.log(`===TEMPLATE_DRY=== ${kind} would take ${said}`); process.exit(0) }
+  const written = doTake({ source: ROOT, from: 'core', receiver: shop, plan })
+  git(shop, ['add', '--', ...new Set(written.map((f) => f.replace(/^- /, '')))]) // the maps read the index
+  for (const map of ['build:tools-map', 'build:parts-map']) execSync(`npm run -s ${map}`, { cwd: shop, stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true, shell: true })
+  console.log(`===TEMPLATE_TAKEN=== ${kind} took ${said}\n${written.map((f) => `  ${f}`).join('\n')}\n  the maps are built again; look at git diff in ${shop} and commit`)
   process.exit(0)
 }
 
@@ -512,4 +533,4 @@ if (cmd === 'offer' || cmd === 'taken') {
   process.exit(0)
 }
 
-fail('USAGE', 'npm run template -- clone|status|release|pin|rollout|offer|taken <custom|native> …')
+fail('USAGE', 'npm run template -- clone|status|take|release|pin|rollout|offer|taken <custom|native> …')
