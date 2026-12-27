@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inLanes } from './ahead-fails.mjs'
 import { sha, text } from './check-packs.mjs'
-import { benchMail, PACKET as MAIL } from './mail-packs.mjs'
+import { benchMail, PACKET as MAIL, SMALL } from './mail-packs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROOT, 'lib', 'instructions', 'element-v2')
 const req = createRequire(import.meta.url)
@@ -270,7 +270,8 @@ let more = {}
 async function twoPacks() {
   const kept = [], r = await benchMail({ pack, bench, cases, how, decide, lanes: Number(one('lanes', 6)), keep: (l, d, n) => kept.push({ id: l.id, at: n, ...d }) })
   ;({ bad, first, usd } = r); times.push(...r.times); more = { small: r.small }
-  console.log(`lost at once: ${r.lost} · small: ${r.small}`)
+  console.log(`lost at once: ${r.lost} · small: ${r.small}${r.saved.length ? ` · called junk by the first reading alone: ${r.saved.join(' ')}` : ''}`)
+  if (r.small > cases.length * SMALL) { console.log(`✗ too many small faults: ${r.small} of ${cases.length}`); bad += 1 }
   if (one('keep', null)) writeFileSync(one('keep', null), `${JSON.stringify(kept, null, 1)}\n`)
 }
 if (Object.hasOwn(MAIL, pack)) await twoPacks()

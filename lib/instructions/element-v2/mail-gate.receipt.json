@@ -1,0 +1,17 @@
+{
+  "_": "Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.",
+  "pack": "mail-gate.md",
+  "hash": "ecf98e7637935777ab32db12e405ee19de5cf0b4d9ce8e4053de966a5e24697d",
+  "schema": "792d9a2fd39ba9641de2a698295087b2d0a3bc4605026c9d5515bf36e38ded8e",
+  "sets": {
+    "mail-gate.cases.json": {
+      "at": "2026-12-27T00:31:48.668Z",
+      "cases": 346,
+      "passed": 346,
+      "first": 344,
+      "small": 1,
+      "casesHash": "7b4b6a3a294a589ca3ab03a476e7be3880d550780244f610591f5faf3e8ce018",
+      "model": "haiku medium"
+    }
+  }
+}

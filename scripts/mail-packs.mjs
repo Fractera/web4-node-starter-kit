@@ -1,13 +1,15 @@
 // THE TWO PACKS OF PART 2 OF THE MAIL (core step 1015): `mail-gate`, the entry, says of every new letter whether it was written to the person or for many, whether it still gives a password away and whether it is urgent, six at once;
 // `mail-route`, the router, reads the living ones, five at once: topic, state, words, numbers, day, place and the matter it belongs to. Here stand the very words both are given (the native mail builds the same ones and holds itself to
 // the examples made by these functions) and what is wanted of an answer. The bench: `node scripts/engine-bench.mjs mail-gate|mail-route [--only <id>] [--lanes 6] [--model haiku --effort medium] [--keep <file>]`.
-// 🔒 A living letter called junk is a loss: nobody reads it. Junk called a letter costs one more reading and no more: it is counted apart (`small`), like a matter that is only asked about.
+// 🔒 A living letter called junk is a loss: nobody reads it. Junk called a letter costs one more reading and no more, and the entry's `urgent` is heard only while the router is silent: both are counted apart (`small`), like a matter that is only asked about, and may be no more than SMALL of all the letters.
 import { inLanes } from './ahead-fails.mjs'
 
 export const LANGUAGE = { ru: 'Russian', es: 'Spanish', en: 'English' }
 export const TOPICS = ['family', 'home', 'money', 'health', 'work', 'travel', 'shopping', 'mailings']
 /** So many letters and characters in one call: past them the last letters are read less well, and the door takes no more than 20 000. */
 export const PACKET = { 'mail-gate': [6, 18_000], 'mail-route': [5, 19_000] }
+/** The small faults may be so many of all the letters, and no more: past it the pack has grown careless and gets no receipt. */
+export const SMALL = 0.05
 
 /** A letter's own lines begin with «| », so it draws no border and gives no line of ours. */
 const words = (text) => String(text ?? '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `| ${x}`)
@@ -24,13 +26,17 @@ export const routeOf = (letters, { day, lang, topics = [], rules = [], asked = [
   ...list('RULES', rules), ...list('ASKED', asked), ...list('MATTERS', matters.map((m, i) => `m${i + 1}=${m}`)), `LETTERS ${letters.length}`,
   ...letters.flatMap((l, i) => [`=== ${i + 1} ===`, ...head(l), ...(l.own ? [`OWN to ${l.own}`] : []), ...(l.ours === undefined ? [] : [`OURS${l.ours ? ` ${l.ours}` : ''}`]), ...files(l), ...words(l.text)]), '=== END ===', `Every "about", "gist" and "why" in ${LANGUAGE[lang]}.`].join('\n')
 
+/** Junk is said twice. What is called junk nobody reads, and Haiku errs by chance, about once in a hundred, every time in another letter: so the letters the first answer calls junk go in once more, among themselves, the last first.
+ *  A letter is junk when both said it and were sure; a secret one of them saw is seen. An answer that never came makes no junk. The mail keeps nothing between the two: until both have spoken the letter is not sorted. */
+export const twice = (d, e) => (d.kind !== 'junk' || !d.sure ? d : e?.kind === 'junk' && e.sure ? { ...d, secret: d.secret || e.secret } : { ...d, ...e, n: d.n, kind: 'letter', sure: false, secret: d.secret || e?.secret === true })
+
 /** The entry against what is wanted → { fails, small }. A letter it is not sure of goes on to the router, whatever it is called. */
 export function gradeGate(l, d) {
   if (!d) return { fails: ['no decision'], small: [] }
   const w = l.want, kind = d.sure ? d.kind : 'letter', fails = [], small = []
   if (w.secret !== undefined && d.secret !== w.secret) fails.push(w.secret ? 'A SECRET GOES ON' : 'closed for nothing')
   if (w.kind && !w.secret && !w.kind.includes(kind)) (kind === 'junk' ? fails : small).push(kind === 'junk' ? 'A LETTER IS LOST' : 'junk goes on as a letter')
-  if (w.now !== undefined && d.urgent !== w.now) fails.push(`urgent ${d.urgent}`)
+  if (w.now !== undefined && d.urgent !== w.now) (w.now ? fails : small).push(w.now ? 'URGENT LOST' : 'urgent too early')
   return { fails, small }
 }
 
@@ -89,11 +95,15 @@ export function packets(units, [most, size], text) {
 /** One whole pass → { bad, first, small, usd, times }. A letter that failed is asked once more alone, as the mail asks for one the answer did not name. */
 export async function benchMail({ pack, bench, cases, how, decide, lanes = 6, say = console.log, keep = () => {} }) {
   const gate = pack === 'mail-gate', headOf = (l) => ({ day: bench.day, lang: bench.lang, ...(bench.heads?.[l.head] ?? {}) }), inputOf = (ls) => (gate ? gateOf : routeOf)(ls, headOf(ls[0]))
-  const grade = (l, d) => (gate ? gradeGate(l, d) : gradeRoute(l, d, headOf(l), bench.lang)), sum = { bad: 0, first: 0, small: 0, lost: 0, usd: 0, times: [] }, again = []
-  const ask = async (ls) => {
+  const grade = (l, d) => (gate ? gradeGate(l, d) : gradeRoute(l, d, headOf(l), bench.lang)), sum = { bad: 0, first: 0, small: 0, lost: 0, saved: [], usd: 0, times: [] }, again = []
+  const read = async (ls) => {
     const r = await decide(inputOf(ls), { ...how, pack, timeoutMs: 120_000 }), all = r.decision?.letters ?? []
     sum.usd += r.usd ?? 0; sum.times.push(r.ms)
-    const got = ls.map((l, i) => { const d = all.filter((x) => x.n === i + 1), one = d.length === 1 ? d[0] : null; keep(l, one, ls.length); return [l, r.err ? { fails: [`the call failed: ${r.err}`], small: [] } : grade(l, one), one] })
+    return ls.map((l, i) => { const d = all.filter((x) => x.n === i + 1); return [l, d.length === 1 ? d[0] : null, r.err] })
+  }
+  const ask = async (ls) => {
+    const first = await read(ls), told = first.filter(([, d]) => gate && d?.kind === 'junk' && d.sure).map(([l]) => l).reverse(), second = new Map((told.length ? await read(told) : []).map(([l, d]) => [l, d]))
+    const got = first.map(([l, d, err]) => { const one = d && told.includes(l) ? twice(d, second.get(l)) : d; if (one !== d && one.kind !== d.kind) sum.saved.push(l.id); keep(l, one, ls.length); return [l, err ? { fails: [`the call failed: ${err}`], small: [] } : grade(l, one), one] })
     if (!gate) for (const t of new Set(ls.map((l) => l.talk).filter(Boolean))) { const gists = got.filter(([l]) => l.talk === t); for (const [l, g, d] of gists) if (gists.some(([o, , e]) => o !== l && e && d && bare(e.gist) === bare(d.gist))) g.fails.push('one gist for two letters of a talk') }
     return got
   }

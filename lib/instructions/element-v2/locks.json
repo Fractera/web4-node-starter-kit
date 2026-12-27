@@ -308,6 +308,36 @@
           "why": "the start of the lock: the mailings of the person's own box in one phrase and a line each, only what stands in them, one call for all the new ones (step 1015, part 4, 6.7; Roma 4918, 4922, 4936)"
         }
       ]
+    },
+    "mail-gate.md": {
+      "ceiling": 4096,
+      "schema": "mail-gate.schema.json",
+      "receipt": "mail-gate.receipt.json",
+      "sets": {
+        "mail-gate.cases.json": 346
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-27",
+          "bytes": 3580,
+          "why": "the start of the lock: the entry of a person's own mailbox, six letters in one call, junk or a letter, does it still give a password away, is it urgent; junk is said twice, and of 196 living letters none was lost in three whole runs (step 1015, part 2 of the mail)"
+        }
+      ]
+    },
+    "mail-route.md": {
+      "ceiling": 7680,
+      "schema": "mail-route.schema.json",
+      "receipt": "mail-route.receipt.json",
+      "sets": {
+        "mail-route.cases.json": 183
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-27",
+          "bytes": 7175,
+          "why": "the start of the lock: the router of a person's own mailbox, five living letters in one call, thirteen fields of each and the matter it belongs to; of 167 letters with no matter none is given one for sure (step 1015, part 2 of the mail)"
+        }
+      ]
     }
   },
   "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",
