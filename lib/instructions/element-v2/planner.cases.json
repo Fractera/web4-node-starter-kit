@@ -2683,6 +2683,84 @@
    }
   },
   {
+   "id": "act-back-all",
+   "list": "after",
+   "new": "Верни всё",
+   "said": "Верни всё",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all-was",
+   "list": "after",
+   "new": "Верни всё как было",
+   "said": "Верни всё как было",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all-matters",
+   "list": "after",
+   "new": "Я передумал, верни все дела обратно",
+   "said": "Я передумал, верни все дела обратно",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all-en",
+   "list": "en",
+   "new": "Bring everything back",
+   "said": "Bring everything back",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-one",
+   "list": "after",
+   "new": "Верни",
+   "said": "Верни",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "back",
+       "which": []
+      },
+      {
+       "do": "back",
+       "which": [
+        "1"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
    "id": "act-rest",
    "list": "day",
    "new": "Закрой барбекю и напомни завтра в 10 позвонить врачу",

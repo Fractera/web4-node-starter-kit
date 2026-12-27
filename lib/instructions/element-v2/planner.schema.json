@@ -274,7 +274,7 @@
      },
      "every": {
       "type": "boolean",
-      "description": "true — all the matters of one day"
+      "description": "true — all the matters of one day; with `back` — everything that was just done, not the last step alone"
      },
      "but": {
       "type": "array",
