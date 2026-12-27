@@ -73,6 +73,9 @@ function pathsIn(text, cwd) {
   // 1000 (✗ 2026-12-22: seven questions of one element in an evening): `(?<=..)` of a regular expression — «after any two characters» — was
   // read as the parent folder. A lookaround of dots alone is a path in no shell and in no program; everything else with `..` is read as before.
   const t = String(text ?? '').replace(/\(\?<?[=!]\.+\)/g, ' ')
+    // 1015 (✗ 27 December): the brace that ends `${EL:=/path}` was read as a part of the path, so an element's own folder looked foreign; and `${EL:-/path}` was not
+    // seen at all, for a path after a dash is none. The value stands where the shell puts it, what follows the brace goes on after it.
+    .replace(/\$\{\w+:?[-=+?]((?:~|[a-zA-Z]:)?[\\/][^\s"'`|&;<>(){}$]*)\}/g, ' $1')
   for (const m of t.matchAll(/(?<![\w:/])([a-zA-Z]:[\\/][^\s"'`|&;<>()]*)/g)) out.push(m[1])
   for (const m of t.matchAll(/(?<![\w:./-])(\/[a-zA-Z]\/[^\s"'`|&;<>()]*)/g)) out.push(m[1])
   // ✗ 2026-11-04: an absolute path of macOS and Linux (`/Users/…`, `/home/…`) was not a path here at all — the hook was written on
