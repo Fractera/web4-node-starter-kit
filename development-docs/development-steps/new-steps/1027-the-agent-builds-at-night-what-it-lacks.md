@@ -1,6 +1,6 @@
 # 1027 — The agent builds at night what it lacks, and never builds again what was once undone
 
-**State: the person's «да» is given, 2026-12-27, 16:09 UTC (the card f2e4bdd9). Part 1027-1 is built and green (e8513f14, branch `w-1027-growth`); next is 1027-2.**
+**State: the person's «да» is given, 2026-12-27, 16:09 UTC (the card f2e4bdd9). Part 1027-1 is built and green (e8513f14, branch `w-1027-growth`); 1027-2 is written (438fe8d9), its picture is owed.**
 
 ## 1. The person's words, whole
 
@@ -63,7 +63,7 @@ So the core needs no build for this step; only `lib/agent-kit/matter.md` (point 
 ## 6. The parts, each with something to show
 
 - ✅ **1027-1, the registry (e8513f14, 27 December, 16:43).** Proven: the digest of 5 and of 2,000 rows under 1,200 letters; a repeat found by other words 24 of 24 with three phrasings, by one 16 of 24 (the node's real vectors); by one shared file; a stranger 0.65 rows; the reverts of a real git, once. `lib/growth/` (the table `tg_growth`, `rows`, `digest`, `near`), `npm run growth -- list | show | digest | near`, the first rows from git. Done: the digest of 5 rows and of 2,000 rows keeps the ceiling; an undone row is found by other words and by a shared file; an unrelated task finds nothing (the control). Real vectors in the proof.
-- **1027-2, the offer.** The section, `growth -- offer`, the card with his two buttons, the refusal remembered. Done: the same offer after «Не нужно» gives no card.
+- 🟧 **1027-2, the offer (438fe8d9, 27 December, 17:00: written, nine samples; the other suites, the types and the picture are owed).** The section, `growth -- offer`, the card with his two buttons, the refusal remembered. Done: the same offer after «Не нужно» gives no card.
 - **1027-3, the night.** The event at 01:00, one a night, the task put together by code, effort max for this run alone, the late computer. Done: the job of the builder carries the digest; the next run of the same element is on its usual level.
 - **1027-4, the lock and the morning.** `checked`, the refusal at the merge, the three ends, no sound at night. Done: a merge that brings an undone thing back is red until it is answered, and green after.
 - **1027-5, the life after.** «Отменить» with its reason, the count of use, the line about what nobody uses; the words in the skill and in `matter.md`.
@@ -88,3 +88,5 @@ So the core needs no build for this step; only `lib/agent-kit/matter.md` (point 
 **The section:** `app/[lang]/(protectedLayer)/tg/_projects/growth/` (`meta.json` «Самоусовершенствование», `README.md`), `tools/` with `items.json` (`night`) and its own `meta.json`, as in `_projects/elements/browser/`; then `npm run tg:projects`.
 
 **Proof of the part:** an offer, «Не нужно», the same offer by other words: no card and the reason; with `--changed`: a card that names the past. The press twice, both keys at once, the power off at every write (`npm run test:engine` has the way). The question in each of the three places. His word instead of the key. The picture of the card at 390 px beside those of 1024.
+
+**What the code decided otherwise than this section said (27 December, 17:00):** the item is `night-work/tools`, the group `tools` belongs to another section · the card says «вы» («Вы просили: «…»»), as every question about acts does, and it does not name the night: it may stand for days; the answer names it («сделаю в ночь на среду, утром покажу. Ближайшая ночь уже занята») · 01:00 is the person's wall, counted into this computer's · the first argument of `offer` is what it will DO, their words are `--asked`: the past is searched by what a thing does · «потом» under the card decides nothing and says «вопрос подождёт» · words that are no key of the card are never led to it: they are a plan of their own or the answer to another question that stands beside it · a card left behind goes over into the chat of the new day, and the old message is taken away, so that one card alone is alive · its words belong to the matter that met the lack and are erased with it.
