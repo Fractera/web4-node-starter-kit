@@ -115,11 +115,11 @@
       ]
     },
     "planner.md": {
-      "ceiling": 3584,
+      "ceiling": 5120,
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 86
+        "planner.cases.json": 173
       },
       "ratchet": [
         {
@@ -143,6 +143,15 @@
           "raise": {
             "by": "Roma, Telegram 4252, 4270",
             "words": "вовсе не обязательно пользователю нажимать кнопки … Все согласовано запускаю в работу … глубинная память извлекает информация о том с кем я обычно провожу такие мероприятия если ничего не находит то вообще не предлагает"
+          }
+        },
+        {
+          "at": "2026-12-27",
+          "bytes": 4886,
+          "why": "the acts on the matters that stand there: close, move, show, back, the day that falls through, heard in words and by voice (step 1024); the ceiling 3584 → 5120 is the main agent's decision for that work, 86 old samples as right as before",
+          "raise": {
+            "by": "Roma, Telegram 5164, 5165, the card 8b980b93",
+            "words": "Взаимодействие с делами и в основном чате и в чате дела должно происходить при помощи голосовых в том числе … Да подобное решение выглядит потрясающе, главное чтобы работал также"
           }
         }
       ]

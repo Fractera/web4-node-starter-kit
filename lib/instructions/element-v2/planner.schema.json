@@ -3,7 +3,7 @@
  "properties": {
   "title": {
    "type": "string",
-   "description": "only for a new matter: what it is about, two to four words, the purpose rather than the deed («Продукты на праздник»), and never its day: «Барбекю», not «Барбекю в субботу» — the day stands at the event and may move"
+   "description": "only for a new matter: what it is about, two to four words, the purpose rather than the deed («Продукты на праздник»), and never its day: «Барбекю», not «Барбекю в субботу», «Цветы», not «Цветы к пятнице» — the day stands at the event and may move"
   },
   "project": {
    "type": "string",
@@ -223,7 +223,10 @@
    "type": "boolean",
    "description": "false when two readings are possible"
   },
-  "other": { "type": "boolean", "description": "true — an open matter, and the words begin a plan that has nothing to do with it («позвони маме завтра» while a barbecue is planned): then no events, no question. One more thing for the same matter, a guest, a purchase for it, a change of its day is not other" },
+  "other": {
+   "type": "boolean",
+   "description": "true — an open matter, and the words begin a plan that has nothing to do with it («позвони маме завтра» while a barbecue is planned): then no events, no question. One more thing for the same matter, a guest, a purchase for it, a change of its day is not other"
+  },
   "picks": {
    "type": "array",
    "maxItems": 8,
@@ -238,7 +241,81 @@
    "items": {
     "type": "string"
    },
-   "description": "only when the open question is whom to call: the names in their new words, one by one, in the nominative, «Серёжа с женой» as it was said"
+   "description": "only when the open question is whom to call: the names in their new words, one by one, in the nominative («Аню и Витю» — «Аня», «Витя»), «Серёжа с женой» as it was said"
+  },
+  "acts": {
+   "type": "array",
+   "maxItems": 4,
+   "description": "only when their matters stand by number: what the words order about them",
+   "items": {
+    "type": "object",
+    "properties": {
+     "do": {
+      "type": "string",
+      "enum": [
+       "close",
+       "move",
+       "show",
+       "back",
+       "day_off"
+      ]
+     },
+     "which": {
+      "type": "array",
+      "maxItems": 14,
+      "items": {
+       "type": "string"
+      },
+      "description": "numbers of the list: «2» — a matter, «2a» — one event of it; left out with every"
+     },
+     "name": {
+      "type": "string",
+      "description": "only when it is not in the list: how they called it"
+     },
+     "every": {
+      "type": "boolean",
+      "description": "true — all the matters of one day"
+     },
+     "but": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "with every: the numbers they keep out of it"
+     },
+     "of_day": {
+      "type": "string",
+      "description": "YYYY-MM-DD, the day whose matters: for every, day_off, show; left out — the day they look at"
+     },
+     "to_day": {
+      "type": "string",
+      "description": "YYYY-MM-DD, move: the new day, only if it was said"
+     },
+     "to_hour": {
+      "type": "string",
+      "description": "HH:MM, move: the new hour, only if it was said"
+     },
+     "came": {
+      "type": "boolean",
+      "description": "close: false — it did not take place"
+     },
+     "each": {
+      "type": "boolean",
+      "description": "day_off: true — they want to go through the matters one by one and decide about each («решим по каждому»), with a reason or without"
+     },
+     "why": {
+      "type": "string",
+      "description": "the reason, whenever they gave one, in a few words of theirs: «дождь», «никто не пришёл», «заболел»"
+     }
+    },
+    "required": [
+     "do"
+    ]
+   }
+  },
+  "rest": {
+   "type": "string",
+   "description": "only beside acts: what in their words is new besides them, in their own words"
   }
  },
  "required": [

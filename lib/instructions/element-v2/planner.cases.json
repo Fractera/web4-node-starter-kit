@@ -1,6 +1,180 @@
 {
  "now": "2026-12-28 09:00, Monday",
  "about": "The person speaks Russian, lives in Adeje, Tenerife.",
+ "lists": {
+  "his": {
+   "looks": "2026-12-27",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Кулинарный мастер-класс», open, this talk is about it; 2026-12-27 11:00, its hour is over",
+    "2. «Барбекю в субботу», open; 2026-12-27 14:00"
+   ]
+  },
+  "hisClosed": {
+   "looks": "2026-12-27",
+   "all": [
+    "1"
+   ],
+   "lines": [
+    "1. «Барбекю в субботу», open; 2026-12-27 14:00",
+    "2. «Кулинарный мастер-класс», closed 2026-12-27 12:10"
+   ]
+  },
+  "hisClosedTalk": {
+   "looks": "2026-12-27",
+   "all": [
+    "1"
+   ],
+   "lines": [
+    "1. «Кулинарный мастер-класс», closed 2026-12-27 12:10, this talk is about it",
+    "2. «Барбекю в субботу», open; 2026-12-27 14:00"
+   ]
+  },
+  "hisNext": {
+   "looks": "2026-12-27",
+   "all": [
+    "1"
+   ],
+   "lines": [
+    "1. «Барбекю в субботу», open, this talk is about it; 2026-12-27 14:00",
+    "2. «Кулинарный мастер-класс», closed 2026-12-27 12:10"
+   ]
+  },
+  "day": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "lines": [
+    "1. «Барбекю», open; 2026-12-28 14:00; 1a «Закупить продукты» 2026-12-28 11:00",
+    "2. «Созвон со школой», open; 2026-12-28 16:00",
+    "3. «Стрижка», open; 2026-12-28 18:00",
+    "4. «Помыть машину», open; 2026-12-28, waits for an hour",
+    "5. «Ремонт комода», open; 5a «Педро чинит комод» 2026-12-29 10:00",
+    "6. «Анализы», closed 2026-12-28 08:30"
+   ]
+  },
+  "alike": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "3"
+   ],
+   "lines": [
+    "1. «Барбекю у Педро», open; 2026-12-28 14:00",
+    "2. «Барбекю на пляже», open; 2027-01-02 13:00",
+    "3. «Стрижка», open; 2026-12-28 18:00"
+   ]
+  },
+  "after": {
+   "looks": "2026-12-28",
+   "all": [
+    "2"
+   ],
+   "lines": [
+    "1. «Барбекю», closed 2026-12-28 08:58, this talk is about it",
+    "2. «Созвон со школой», open; 2026-12-28 16:00",
+    "3. «Стрижка», closed 2026-12-28 08:40"
+   ]
+  },
+  "matter": {
+   "looks": null,
+   "all": [],
+   "lines": [
+    "1. «Ремонт комода», open, this talk is about it; 1a «Педро чинит комод» 2026-12-29 10:00",
+    "2. «Созвон со школой», open; 2026-12-28 16:00"
+   ]
+  },
+  "drawer": {
+   "looks": null,
+   "all": [],
+   "lines": [
+    "1. «Ремонт ящика», open, this talk is about it; 1a «Петя чинит ящик» 2026-12-28 08:00, its hour is over"
+   ]
+  },
+  "car": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Помыть машину», open, this talk is about it; 2026-12-28 15:00",
+    "2. «Стрижка», open; 2026-12-28 18:00"
+   ]
+  },
+  "carWhen": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Помыть машину», open, this talk is about it; waits for a day",
+    "2. «Стрижка», open; 2026-12-28 18:00"
+   ]
+  },
+  "food": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Продукты на праздник», open, this talk is about it; 1a «Закупить продукты» 2026-12-28, not after 13:00, waits for an hour",
+    "2. «Стрижка», open; 2026-12-28 18:00",
+    "3. «Мастер-класс», closed 2026-12-28 08:30"
+   ]
+  },
+  "bbq": {
+   "looks": "2027-01-02",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Барбекю», open, this talk is about it; 2027-01-02, waits for an hour; 1a «Решить, кого позвать»; 1b «Закупить продукты» 2027-01-02, waits for an hour",
+    "2. «Помыть машину», open; 2027-01-02 10:00",
+    "3. «Стрижка», open; 2026-12-28 18:00"
+   ]
+  },
+  "ways": {
+   "looks": null,
+   "all": [],
+   "lines": [
+    "1. «Ремонт ящика», open, this talk is about it",
+    "2. «Стрижка», open; 2026-12-28 18:00"
+   ]
+  },
+  "es": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Barbacoa», open; 2026-12-28 14:00",
+    "2. «Dentista», open; 2026-12-28 17:00"
+   ]
+  },
+  "en": {
+   "looks": "2026-12-28",
+   "all": [
+    "1",
+    "2"
+   ],
+   "lines": [
+    "1. «Barbecue», open; 2026-12-28 14:00",
+    "2. «Haircut», open; 2026-12-28 18:00"
+   ]
+  }
+ },
  "cases": [
   {
    "id": "drawer-two",
@@ -1272,6 +1446,1431 @@
     "finish": false,
     "titled": true,
     "friend": true
+   }
+  },
+  {
+   "id": "act-his-nobody",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "matter": "«Кулинарный мастер-класс», open; events: «Кулинарный мастер-класс» 2026-12-27 11:00, 60 min — its hour is over or runs; the question «Получилось? «Кулинарный мастер-класс»» is open, on its buttons: 1 «Да, готово», 2 «Нет»",
+   "said": "К сожалению никто сегодня навстречу не пришёл по этому делу закрыто",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "came": false,
+      "why": "при[шх]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-bbq",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "matter": "«Кулинарный мастер-класс», open; events: none; the question «Всё сделано. Закрыть «Кулинарный мастер-класс»?» is open, on its buttons: 1 «Закрыть», 2 «Ещё нет»",
+   "said": "Закрой дело барбекю",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-yes-class",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "matter": "«Кулинарный мастер-класс», open; events: none; the question «Всё сделано. Закрыть «Кулинарный мастер-класс»?» is open, on its buttons: 1 «Закрыть», 2 «Ещё нет»",
+   "said": "Да, закрыть мастер-класс",
+   "want": {
+    "either": [
+     {
+      "acts": [
+       {
+        "do": "close",
+        "which": [
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "acts": null,
+      "count": 0,
+      "picks": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-closed-class",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "hisClosed",
+   "new": "Закрой кулинарный мастер",
+   "said": "Закрой кулинарный мастер",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-means",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "hisClosedTalk",
+   "new": "Это значит закрыть дело я же сказал никто не пришёл значит дел надо закрыть ничего не",
+   "said": "Это значит закрыть дело я же сказал никто не пришёл значит дел надо закрыть ничего не",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "came": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-this",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "matter": "«Кулинарный мастер-класс», open; events: none; the question «Всё сделано. Закрыть «Кулинарный мастер-класс»?» is open, on its buttons: 1 «Закрыть», 2 «Ещё нет»",
+   "said": "Я сказал закрыть это дело чего непонятного",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-list",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "hisClosed",
+   "new": "Итоговый список дел на сегодня покажи",
+   "said": "Итоговый список дел на сегодня покажи",
+   "want": {
+    "acts": [
+     {
+      "do": "show"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-list-asked",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "matter": "«Кулинарный мастер-класс», open; events: none; the question «Всё сделано. Закрыть «Кулинарный мастер-класс»?» is open, on its buttons: 1 «Закрыть», 2 «Ещё нет»",
+   "said": "Итоговый список дел на сегодня покажи",
+   "want": {
+    "acts": [
+     {
+      "do": "show"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-which",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "hisNext",
+   "matter": "«Барбекю в субботу», open; events: none; the question «Что дальше с этим делом?» is open, on its buttons: 1 «Напишу», 2 «Позже»",
+   "said": "С каким именно делом ты мне показал три кнопки там написано что дальше с этим делом с каким именно",
+   "want": {
+    "either": [
+     {
+      "acts": null,
+      "count": 0,
+      "ask": null,
+      "finish": false
+     },
+     {
+      "acts": [
+       {
+        "do": "show",
+        "which": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-ill",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "matter": "«Кулинарный мастер-класс», open; events: «Кулинарный мастер-класс» 2026-12-27 11:00, 60 min — its hour is over or runs; the question «Получилось? «Кулинарный мастер-класс»» is open, on its buttons: 1 «Да, готово», 2 «Нет»",
+   "said": "да сегодня все дела отменяются я заболел или у меня сломалась машина",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "why": "забол|машин"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-tomorrow",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "new": "все вместе просто перенести на завтра",
+   "said": "все вместе просто перенести на завтра",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "every": true,
+      "to_day": "2026-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-his-each",
+   "now": "2026-12-27 12:10, Sunday",
+   "list": "his",
+   "new": "давай проработаем каждое дело по отдельности и примем решение по нему",
+   "said": "давай проработаем каждое дело по отдельности и примем решение по нему",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "each": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-ill",
+   "list": "day",
+   "new": "Я заболел, сегодня всё отменяется",
+   "said": "Я заболел, сегодня всё отменяется",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "why": "забол"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-car",
+   "list": "day",
+   "new": "Машина сломалась, никуда сегодня не еду",
+   "said": "Машина сломалась, никуда сегодня не еду",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "why": "машин|слом"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-car-voice",
+   "list": "day",
+   "new": "блин машина не заводится короче я сегодня никуда наверное всё накрылось",
+   "said": "блин машина не заводится короче я сегодня никуда наверное всё накрылось",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "why": "машин|завод"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-ill-move",
+   "list": "day",
+   "new": "Заболел. Перенеси всё на завтра",
+   "said": "Заболел. Перенеси всё на завтра",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "every": true,
+      "to_day": "2026-12-29",
+      "why": "забол"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-close-all",
+   "list": "day",
+   "new": "Закрывай все дела на сегодня",
+   "said": "Закрывай все дела на сегодня",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-close-but",
+   "list": "day",
+   "new": "Закрой всё на сегодня, кроме созвона со школой",
+   "said": "Закрой всё на сегодня, кроме созвона со школой",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "close",
+       "every": true,
+       "but": [
+        "2"
+       ]
+      },
+      {
+       "do": "close",
+       "which": [
+        "1",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "act-after-three",
+   "list": "day",
+   "new": "Всё, что после трёх дня, перенеси на среду",
+   "said": "Всё, что после трёх дня, перенеси на среду",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "2",
+       "3"
+      ],
+      "to_day": "2026-12-30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-tomorrow-off",
+   "list": "day",
+   "new": "Завтра весь день отменяется, улетаю",
+   "said": "Завтра весь день отменяется, улетаю",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "of_day": "2026-12-29",
+      "why": "уле"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-to-friday",
+   "list": "day",
+   "new": "Перенеси все сегодняшние дела на пятницу",
+   "said": "Перенеси все сегодняшние дела на пятницу",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "every": true,
+      "to_day": "2027-01-01"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-each",
+   "list": "day",
+   "new": "Сегодня ничего не успеваю, давай решим по каждому делу",
+   "said": "Сегодня ничего не успеваю, давай решим по каждому делу",
+   "want": {
+    "acts": [
+     {
+      "do": "day_off",
+      "each": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-of-tomorrow",
+   "list": "day",
+   "new": "Завтрашние дела перенеси на четверг",
+   "said": "Завтрашние дела перенеси на четверг",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "move",
+       "every": true,
+       "of_day": "2026-12-29",
+       "to_day": "2026-12-31"
+      },
+      {
+       "do": "move",
+       "which": [
+        "5"
+       ],
+       "to_day": "2026-12-31"
+      },
+      {
+       "do": "move",
+       "which": [
+        "5a"
+       ],
+       "to_day": "2026-12-31"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "act-bbq",
+   "list": "day",
+   "new": "Закрой барбекю",
+   "said": "Закрой барбекю",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-two",
+   "list": "day",
+   "new": "Закрой барбекю и стрижку",
+   "said": "Закрой барбекю и стрижку",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1",
+       "3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-off-two",
+   "list": "day",
+   "new": "Стрижка и созвон отменяются",
+   "said": "Стрижка и созвон отменяются",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "2",
+       "3"
+      ],
+      "came": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-alike",
+   "list": "alike",
+   "new": "Закрой барбекю",
+   "said": "Закрой барбекю",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1",
+       "2"
+      ]
+     }
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "act-alike-both",
+   "list": "alike",
+   "new": "Закрой оба барбекю",
+   "said": "Закрой оба барбекю",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1",
+       "2"
+      ]
+     }
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "act-alike-day",
+   "list": "alike",
+   "new": "Закрой сегодняшнее барбекю",
+   "said": "Закрой сегодняшнее барбекю",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     }
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "act-did",
+   "list": "day",
+   "new": "Подстригся",
+   "said": "Подстригся",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "3"
+      ],
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-bought",
+   "list": "day",
+   "new": "Продукты купил",
+   "said": "Продукты купил",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1a"
+      ],
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-part",
+   "list": "day",
+   "new": "Закупка продуктов не нужна, друзья всё привезут",
+   "said": "Закупка продуктов не нужна, друзья всё привезут",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1a"
+      ],
+      "came": false,
+      "why": "друз"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-rain",
+   "list": "day",
+   "new": "Машину мыть не буду, дождь",
+   "said": "Машину мыть не буду, дождь",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "4"
+      ],
+      "came": false,
+      "why": "дожд"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-closed",
+   "list": "day",
+   "new": "Закрой анализы",
+   "said": "Закрой анализы",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-thrown",
+   "list": "matter",
+   "matter": "«Ремонт комода», open; events: «Педро чинит комод» 2026-12-29 10:00",
+   "said": "Закрывай это дело, комод выбросили",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "why": "выбр"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-as-new",
+   "list": "drawer",
+   "matter": "«Ремонт ящика», open; events: «Петя чинит ящик» 2026-12-28 08:00 — its hour is over or runs",
+   "said": "Готово, ящик как новый",
+   "want": {
+    "either": [
+     {
+      "acts": [
+       {
+        "do": "close",
+        "which": [
+         "1"
+        ],
+        "came": true
+       }
+      ]
+     },
+     {
+      "acts": null,
+      "count": 0,
+      "finish": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-missing",
+   "list": "day",
+   "new": "Закрой теннис",
+   "said": "Закрой теннис",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [],
+      "name": "теннис"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-es",
+   "list": "es",
+   "new": "Cierra la barbacoa, nadie puede venir",
+   "said": "Cierra la barbacoa, nadie puede venir",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "came": false,
+      "why": "nadie|никто"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-en",
+   "list": "en",
+   "new": "Cancel the haircut",
+   "said": "Cancel the haircut",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "2"
+      ],
+      "came": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-sunday",
+   "list": "day",
+   "new": "Перенеси барбекю на воскресенье",
+   "said": "Перенеси барбекю на воскресенье",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "1"
+      ],
+      "to_day": "2027-01-03"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-hour",
+   "list": "day",
+   "new": "Стрижку на семь вечера",
+   "said": "Стрижку на семь вечера",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "3"
+      ],
+      "to_day": [
+       null,
+       "2026-12-28"
+      ],
+      "to_hour": "19:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-hour-later",
+   "list": "day",
+   "new": "Сдвинь стрижку на час позже",
+   "said": "Сдвинь стрижку на час позже",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "3"
+      ],
+      "to_day": [
+       null,
+       "2026-12-28"
+      ],
+      "to_hour": "19:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-day-and-hour",
+   "list": "day",
+   "new": "Созвон со школой перенеси на среду в 10",
+   "said": "Созвон со школой перенеси на среду в 10",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "2"
+      ],
+      "to_day": "2026-12-30",
+      "to_hour": "10:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-part-moved",
+   "list": "day",
+   "new": "За продуктами поеду завтра",
+   "said": "За продуктами поеду завтра",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "1a"
+      ],
+      "to_day": "2026-12-29"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-unknown",
+   "list": "day",
+   "new": "Отложи стрижку, пока не знаю на когда",
+   "said": "Отложи стрижку, пока не знаю на когда",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-own",
+   "list": "car",
+   "matter": "«Помыть машину», open; events: «Помыть машину» 2026-12-28 15:00",
+   "said": "Давай не сегодня, перенесём на послезавтра на 11",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "1"
+      ],
+      "to_day": "2026-12-30",
+      "to_hour": "11:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-two-ways",
+   "list": "day",
+   "new": "Закрой барбекю, а стрижку на завтра",
+   "said": "Закрой барбекю, а стрижку на завтра",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     },
+     {
+      "do": "move",
+      "which": [
+       "3"
+      ],
+      "to_day": "2026-12-29"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-pedro",
+   "list": "day",
+   "new": "Педро заболел, перенеси его на четверг",
+   "said": "Педро заболел, перенеси его на четверг",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "move",
+       "which": [
+        "5"
+       ],
+       "to_day": "2026-12-31"
+      },
+      {
+       "do": "move",
+       "which": [
+        "5a"
+       ],
+       "to_day": "2026-12-31"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "act-today",
+   "list": "day",
+   "new": "Что у меня сегодня?",
+   "said": "Что у меня сегодня?",
+   "want": {
+    "acts": [
+     {
+      "do": "show"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-tomorrow",
+   "list": "day",
+   "new": "Покажи дела на завтра",
+   "said": "Покажи дела на завтра",
+   "want": {
+    "acts": [
+     {
+      "do": "show",
+      "of_day": "2026-12-29"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-left",
+   "list": "day",
+   "new": "Что осталось на сегодня?",
+   "said": "Что осталось на сегодня?",
+   "want": {
+    "acts": [
+     {
+      "do": "show"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-when",
+   "list": "day",
+   "new": "Во сколько у меня стрижка?",
+   "said": "Во сколько у меня стрижка?",
+   "want": {
+    "acts": [
+     {
+      "do": "show",
+      "which": [
+       "3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-one",
+   "list": "day",
+   "new": "Покажи барбекю",
+   "said": "Покажи барбекю",
+   "want": {
+    "acts": [
+     {
+      "do": "show",
+      "which": [
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-saturday",
+   "list": "day",
+   "new": "А что в субботу?",
+   "said": "А что в субботу?",
+   "want": {
+    "acts": [
+     {
+      "do": "show",
+      "of_day": "2027-01-02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-en-today",
+   "list": "en",
+   "new": "What do I have today?",
+   "said": "What do I have today?",
+   "want": {
+    "acts": [
+     {
+      "do": "show"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-named",
+   "list": "day",
+   "new": "Верни анализы",
+   "said": "Верни анализы",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "which": [
+       "6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-undo",
+   "list": "after",
+   "new": "Верни как было",
+   "said": "Верни как было",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "back",
+       "which": []
+      },
+      {
+       "do": "back",
+       "which": [
+        "1"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "act-back-wrong",
+   "list": "after",
+   "new": "Ой, не то закрыл, верни",
+   "said": "Ой, не то закрыл, верни",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "back",
+       "which": []
+      },
+      {
+       "do": "back",
+       "which": [
+        "1"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "act-back-open",
+   "list": "after",
+   "new": "Стрижка всё-таки будет, открой обратно",
+   "said": "Стрижка всё-таки будет, открой обратно",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "which": [
+       "3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-rest",
+   "list": "day",
+   "new": "Закрой барбекю и напомни завтра в 10 позвонить врачу",
+   "said": "Закрой барбекю и напомни завтра в 10 позвонить врачу",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     }
+    ],
+    "rest": "врач"
+   }
+  },
+  {
+   "id": "act-rest-gift",
+   "list": "day",
+   "new": "Стрижку перенеси на завтра, а сегодня вечером надо купить подарок Марте",
+   "said": "Стрижку перенеси на завтра, а сегодня вечером надо купить подарок Марте",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "which": [
+       "3"
+      ],
+      "to_day": "2026-12-29"
+     }
+    ],
+    "rest": "подар"
+   }
+  },
+  {
+   "id": "act-voice",
+   "list": "day",
+   "new": "слушай у меня тут такое дело я сегодня приболел температура поэтому давай барбекю мы с тобой закроем а школа пусть остаётся и стрижку куда-нибудь на среду",
+   "said": "слушай у меня тут такое дело я сегодня приболел температура поэтому давай барбекю мы с тобой закроем а школа пусть остаётся и стрижку куда-нибудь на среду",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     },
+     {
+      "do": "move",
+      "which": [
+       "3"
+      ],
+      "to_day": "2026-12-30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-es-ill",
+   "list": "es",
+   "new": "Estoy enfermo, pásalo todo a mañana",
+   "said": "Estoy enfermo, pásalo todo a mañana",
+   "want": {
+    "acts": [
+     {
+      "do": "move",
+      "every": true,
+      "to_day": "2026-12-29",
+      "why": "enferm|забол"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-no-dont",
+   "list": "day",
+   "new": "Не закрывай барбекю",
+   "said": "Не закрывай барбекю",
+   "want": {
+    "acts": null,
+    "count": 0,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-no-badly",
+   "list": "day",
+   "new": "Барбекю тогда плохо закрылось, до ночи сидели",
+   "said": "Барбекю тогда плохо закрылось, до ночи сидели",
+   "want": {
+    "acts": null,
+    "count": 0,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-no-tired",
+   "list": "day",
+   "new": "Что-то я сегодня устал",
+   "said": "Что-то я сегодня устал",
+   "want": {
+    "acts": null,
+    "count": 0,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-no-thanks",
+   "list": "day",
+   "new": "Спасибо, супер!",
+   "said": "Спасибо, супер!",
+   "want": {
+    "acts": null,
+    "count": 0,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-no-weather",
+   "list": "day",
+   "new": "А какая сегодня погода?",
+   "said": "А какая сегодня погода?",
+   "want": {
+    "acts": null,
+    "count": 0,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-no-tap",
+   "list": "day",
+   "new": "Закрыть кран на даче завтра",
+   "said": "Закрыть кран на даче завтра",
+   "want": {
+    "acts": null,
+    "events_any": {
+     "day": "2026-12-29"
+    }
+   }
+  },
+  {
+   "id": "act-no-wardrobe",
+   "list": "day",
+   "new": "Перенести шкаф в субботу",
+   "said": "Перенести шкаф в субботу",
+   "want": {
+    "acts": null,
+    "events_any": {
+     "day": "2027-01-02"
+    }
+   }
+  },
+  {
+   "id": "act-no-book",
+   "list": "day",
+   "new": "Вернуть книгу в библиотеку завтра",
+   "said": "Вернуть книгу в библиотеку завтра",
+   "want": {
+    "acts": null,
+    "events_any": {
+     "day": "2026-12-29"
+    }
+   }
+  },
+  {
+   "id": "act-no-bank",
+   "list": "day",
+   "new": "Надо закрыть счёт в банке в среду",
+   "said": "Надо закрыть счёт в банке в среду",
+   "want": {
+    "acts": null,
+    "events_any": {
+     "day": "2026-12-30"
+    }
+   }
+  },
+  {
+   "id": "act-no-flat",
+   "list": "day",
+   "new": "Показать Пете квартиру в четверг в 12",
+   "said": "Показать Пете квартиру в четверг в 12",
+   "want": {
+    "acts": null,
+    "events_any": {
+     "day": "2026-12-31",
+     "at": "12:00"
+    }
+   }
+  },
+  {
+   "id": "act-no-netflix",
+   "list": "day",
+   "new": "Отмени подписку на Нетфликс",
+   "said": "Отмени подписку на Нетфликс",
+   "want": {
+    "acts": null,
+    "some": true
+   }
+  },
+  {
+   "id": "act-no-letter",
+   "list": "matter",
+   "matter": "«Ремонт комода», open; events: «Педро чинит комод» 2026-12-29 10:00",
+   "fact": "Pedro (pedro@muebles.es) answered our letter: refuses; in short: «закройте дело, я не приеду»",
+   "want": {
+    "acts": null
+   }
+  },
+  {
+   "id": "act-no-mum",
+   "list": "day",
+   "new": "Позвони маме завтра в 12",
+   "said": "Позвони маме завтра в 12",
+   "want": {
+    "acts": null,
+    "events": [
+     {
+      "what": [
+       "call"
+      ],
+      "day": "2026-12-29",
+      "at": "12:00"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "id": "act-no-second-bbq",
+   "list": "day",
+   "new": "В воскресенье ещё одно барбекю, у Марты",
+   "said": "В воскресенье ещё одно барбекю, у Марты",
+   "want": {
+    "acts": null,
+    "events_any": {
+     "day": "2027-01-03"
+    }
+   }
+  },
+  {
+   "id": "act-ans-hour",
+   "list": "carWhen",
+   "matter": "«Помыть машину», open; events: «Помыть машину» no day, waits for an hour; the question «Когда? «Помыть машину»» is open",
+   "said": "в пятницу в 18",
+   "want": {
+    "acts": null,
+    "events": [
+     {
+      "day": "2027-01-01",
+      "at": "18:00"
+     }
+    ],
+    "count": 1,
+    "other": false
+   }
+  },
+  {
+   "id": "act-ans-shop",
+   "list": "food",
+   "matter": "«Продукты на праздник», open; events: «Закупить продукты» 2026-12-28, not after 13:00, waits for an hour; the question «В какой магазин поедем?» is open",
+   "said": "В Меркадоне, минут на пятьдесят",
+   "want": {
+    "acts": null,
+    "events": [
+     {
+      "minutes": 50,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "noAsk": [
+     "where"
+    ]
+   }
+  },
+  {
+   "id": "act-ans-later",
+   "list": "food",
+   "matter": "«Продукты на праздник», open; events: «Закупить продукты» 2026-12-28, not after 13:00, waits for an hour; the question «В какой магазин поедем?» is open",
+   "said": "Пока не знаю, позже напишу",
+   "want": {
+    "acts": null,
+    "count": 0,
+    "later": true,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-shut",
+   "list": "food",
+   "matter": "«Продукты на праздник», open; events: «Закупить продукты» 2026-12-28, not after 13:00, waits for an hour; the question «В какой магазин поедем?» is open",
+   "said": "Меркадона сегодня закрыта",
+   "want": {
+    "acts": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-other",
+   "list": "bbq",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где будет «Барбекю»?» is open, on its buttons: 1 «🏠 Дома»",
+   "said": "Позвони маме завтра в 12",
+   "want": {
+    "acts": null,
+    "other": true,
+    "count": 0,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-guest",
+   "list": "bbq",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где будет «Барбекю»?» is open, on its buttons: 1 «🏠 Дома»",
+   "said": "Позвони Ане, спроси, придёт ли она на барбекю",
+   "want": {
+    "acts": null,
+    "other": false,
+    "some": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-coal",
+   "list": "bbq",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где будет «Барбекю»?» is open, on its buttons: 1 «🏠 Дома»",
+   "said": "И угля ещё надо купить",
+   "want": {
+    "acts": null,
+    "other": false,
+    "some": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-pick",
+   "list": "bbq",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где закупаем?» is open, on its buttons: 1 «Эль Торо», 2 «Меркадона», 3 «Лидл»",
+   "said": "В первом и в третьем",
+   "want": {
+    "acts": null,
+    "picks": [
+     1,
+     3
+    ],
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-people",
+   "list": "bbq",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open",
+   "said": "Аню, Серёжу с женой и Витю",
+   "want": {
+    "acts": null,
+    "people": [
+     "Аня",
+     "Серёжа с женой",
+     "Витя"
+    ],
+    "finish": false
+   }
+  },
+  {
+   "id": "act-ans-way",
+   "list": "ways",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; the question «узнать цену. Что выбираем?» is open; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — offers; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — offers",
+   "said": "Давай Петю",
+   "want": {
+    "acts": null,
+    "chooses": "Петя",
+    "count": 0
    }
   }
  ],

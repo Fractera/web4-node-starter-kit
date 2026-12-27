@@ -27,3 +27,9 @@ Rules:
 13. They are displeased with what was offered — it is no answer: the place or the hour is still unknown, ask again, choose nothing.
 14. The occasion itself is an event too: «барбекю в субботу, купить продукты» — the barbecue (`company`, its day) and the errand.
 15. The open question has numbered buttons and the words name some of them, by the name or by the order — `picks`, no events. Asked whom to call, they name people — `people`.
+
+Their matters may stand in the input by number. Only then an order about what stands there is `acts`, with no events and no question beside it:
+16. `close` — it is over, done with, called off, not needed; `came: false` when it did not take place. `move` — another day or hour. `show` — they want to see a matter or a day, what is left, when something is. `back` — bring back what was closed or moved; «верни как было» names nothing. `day_off` — the whole day falls through («заболел», «машина сломалась», «всё отменяется») and they did not say what becomes of its matters.
+17. `which` — by the name, however they shorten it; «это дело» is the one this talk is about. A letter is one event of a matter: «продукты купил» closes 1a, not the barbecue. A name that fits two — both, `sure: false`. It is not in the list — `which` empty, `name`.
+18. The same verbs about things of the world begin a new matter: «закрыть кран», «перенести шкаф», «вернуть книгу». «Не закрывай», a story of how it went, a stranger's letter, an answer to the open question are no acts.
+19. What is new beside an act («…и напомни про врача») — `rest`, in their own words.

@@ -44,9 +44,45 @@ function eventFails(e, w) {
   if (w.either_time && !(said(e.not_before) || said(e.at))) f.push('no hour at all')
   return f
 }
-export function gradePlanner(w, d) {
+/** Step 1024: an act as the hand reads it. Two acts of one deed that say the same are one; `every: false`, an empty `but` and the day they look at say nothing; every matter of that day named one by one is `every`. */
+function actsOf(d, list) {
+  const out = [], key = (v) => [...new Set((v ?? []).map((x) => String(x).trim().toLowerCase()))].sort()
+  for (const a of d.acts ?? []) {
+    const x = { do: a.do, which: key(a.which), every: a.every === true, but: key(a.but), of_day: said(a.of_day) ?? list.looks, to_day: said(a.to_day), to_hour: said(a.to_hour), came: a.came !== false, each: a.each === true, why: said(a.why), name: said(a.name) }
+    const like = out.find((o) => ['do', 'every', 'of_day', 'to_day', 'to_hour', 'came', 'each'].every((k) => o[k] === x[k]))
+    if (like) { like.which = key([...like.which, ...x.which]); like.why ??= x.why } else out.push(x)
+  }
+  for (const x of out) if (!x.every && x.do !== 'show' && list.all.length > 1 && x.of_day === list.looks && x.which.join() === [...list.all].sort().join()) Object.assign(x, { every: true, which: [] })
+  return out
+}
+function actFails(w, a) {
+  const f = [], same = (k, v) => list(v).includes(a[k]) || f.push(`${k} ${JSON.stringify(a[k])}`), day = w.every || w.do === 'day_off' || (w.do === 'show' && !w.which)
+  if (a.do !== w.do) return [`${a.do} instead of ${w.do}`]
+  if ([...a.which].join() !== [...(w.which ?? [])].sort().join() && !(day && !w.which)) f.push(`which ${a.which.join() || 'none'}`)
+  if (a.every !== Boolean(w.every) && w.do !== 'day_off' && !(w.do === 'show' && !w.which)) f.push(`every ${a.every}`)
+  if (a.but.join() !== (w.but ?? []).join()) f.push(`but ${a.but}`)
+  if (day) same('of_day', w.of_day ?? w.looks)
+  same('to_day', w.to_day ?? null); same('to_hour', w.to_hour ?? null)
+  if (w.do === 'day_off') same('each', Boolean(w.each))
+  if (w.came !== undefined && a.came !== w.came) f.push(`came ${a.came}`)
+  for (const k of ['why', 'name']) if (w[k] && !new RegExp(w[k], 'i').test(a[k] ?? '')) f.push(`${k} «${a[k]}»`)
+  return f
+}
+/** What the words ordered about the matters that stand by number, against what is wanted; `acts: null` or no word of them — nothing may be ordered. */
+function actsFails(w, d, c) {
+  const l = c.list ? bench.lists[c.list] : { looks: null, all: [] }, got = actsOf(d, l), f = []
+  if (!w.acts) return [...(got.length ? [`acts nobody ordered: ${JSON.stringify(d.acts)}`] : []), ...(said(d.rest) ? [`a rest with no act: ${d.rest}`] : [])]
+  if (got.length !== w.acts.length) f.push(`${got.length} acts`)
+  for (const x of w.acts) { const ways = list(x).map((y) => got.map((a) => actFails({ looks: l.looks, ...y }, a)).sort((p, q) => p.length - q.length)[0] ?? ['no act']); if (ways.every((v) => v.length)) f.push(ways.sort((p, q) => p.length - q.length)[0].join(', ')) }
+  if ((d.events ?? []).length || d.ask || d.other || (d.finish && !got.some((x) => x.do === 'close'))) f.push('something beside the acts') // «готово» may be both: the hand hears the act
+  if (w.rest ? !new RegExp(w.rest, 'i').test(d.rest ?? '') : said(d.rest)) f.push(`rest «${d.rest}»`)
+  return f
+}
+export function gradePlanner(w, d, c = {}) {
   const ev = d.events ?? [], acts = ev.map((e) => e.action).filter(Boolean), to = acts.flatMap((a) => a.letter?.to ?? []), f = []
-  if (w.either) { if (!w.either.some((x) => !gradePlanner(x, d).length)) f.push(`none of the ways: ${JSON.stringify(w.either)}`) }
+  if (w.either) { if (!w.either.some((x) => !gradePlanner(x, d, c).length)) f.push(`none of the ways: ${JSON.stringify(w.either)}`) }
+  if (w.acts !== undefined || !w.either) f.push(...actsFails(w, d, c))
+  if (w.sure !== undefined && d.sure !== w.sure) f.push(`sure ${d.sure}`)
   if (w.count !== undefined && ev.length !== w.count) f.push(`${ev.length} events`)
   for (const [i, e] of (w.events ?? []).entries()) f.push(...eventFails(ev[i], e))
   if (w.every) for (const e of ev) f.push(...eventFails(e, w.every))
@@ -230,7 +266,7 @@ export function gradeOffers(w, d, c) {
   return f
 }
 const inputOf = (c) => (pack === 'mail-offers' ? offersOf(c, bench) : pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
-  ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
+  ? `Time now: ${c.now ?? bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}${c.list ? `\nTheir matters by number${bench.lists[c.list].looks ? `, they look at the plan of ${bench.lists[c.list].looks}` : ''}:\n${bench.lists[c.list].lines.join('\n')}` : ''}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
 const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
