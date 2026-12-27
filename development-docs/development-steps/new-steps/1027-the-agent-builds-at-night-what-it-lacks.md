@@ -1,6 +1,6 @@
 # 1027 — The agent builds at night what it lacks, and never builds again what was once undone
 
-**State: the person's «да» is given, 2026-12-27, 16:09 UTC (the card f2e4bdd9). The plan is being written; no code yet.**
+**State: the person's «да» is given, 2026-12-27, 16:09 UTC (the card f2e4bdd9). Part 1027-1 is built and green (e8513f14, branch `w-1027-growth`); next is 1027-2.**
 
 ## 1. The person's words, whole
 
@@ -62,7 +62,7 @@ So the core needs no build for this step; only `lib/agent-kit/matter.md` (point 
 
 ## 6. The parts, each with something to show
 
-- **1027-1, the registry.** `lib/growth/` (the table `tg_growth`, `rows`, `digest`, `near`), `npm run growth -- list | show | digest | near`, the first rows from git. Done: the digest of 5 rows and of 2,000 rows keeps the ceiling; an undone row is found by other words and by a shared file; an unrelated task finds nothing (the control). Real vectors in the proof.
+- ✅ **1027-1, the registry (e8513f14, 27 December, 16:43).** Proven: the digest of 5 and of 2,000 rows under 1,200 letters; a repeat found by other words 24 of 24 with three phrasings, by one 16 of 24 (the node's real vectors); by one shared file; a stranger 0.65 rows; the reverts of a real git, once. `lib/growth/` (the table `tg_growth`, `rows`, `digest`, `near`), `npm run growth -- list | show | digest | near`, the first rows from git. Done: the digest of 5 rows and of 2,000 rows keeps the ceiling; an undone row is found by other words and by a shared file; an unrelated task finds nothing (the control). Real vectors in the proof.
 - **1027-2, the offer.** The section, `growth -- offer`, the card with his two buttons, the refusal remembered. Done: the same offer after «Не нужно» gives no card.
 - **1027-3, the night.** The event at 01:00, one a night, the task put together by code, effort max for this run alone, the late computer. Done: the job of the builder carries the digest; the next run of the same element is on its usual level.
 - **1027-4, the lock and the morning.** `checked`, the refusal at the merge, the three ends, no sound at night. Done: a merge that brings an undone thing back is red until it is answered, and green after.
