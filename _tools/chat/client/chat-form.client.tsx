@@ -11,8 +11,8 @@ import type { ChatButton, ChatForm } from "../types/chat";
 // (со своим путём строка ведёт туда), сам текст и под ним его смысл, кнопки внутри — первая главная, под ней остальные.
 // 🔒 Слова и пути — потребителя: инструмент не знает, что это письмо. `href` — только свой путь (`/…`). Кнопка с `press` отдаётся потребителю (`onKey`); карточка,
 // с которой разобрались, рисуется тонкой (`small`), а не этой.
-// 1.14.0 (Рома, 5122, экраны lang-1…3): с `heads` текст и его смысл стоят двумя блоками. Первый в рамке со знаком отправки: он уходит. Второй на сером, со знаком глаза: он
-// только для человека. Нет `meaning` — блок один.
+// 1.14.0 (Рома, 5122, экраны lang-1…3): с `heads` текст и его смысл стоят двумя частями. Первый в рамке со знаком отправки: он уходит. Второй на сером, со знаком глаза: он
+// только для человека. Нет `meaning` — часть одна.
 
 const own = (href?: string | null) => (href && /^\/(?!\/)/.test(href) ? href : null);
 const ROW = "flex min-h-11 min-w-0 items-center gap-3 px-3.5 py-2 text-[length:var(--fs-body)]";
@@ -38,8 +38,8 @@ function pieces(text: string, was?: string | null) {
   return out;
 }
 
-/** Один из двух блоков: тот, что уходит (`goes`), в рамке; тот, что только для человека, на сером. */
-function Block({ head, text, was, goes }: { head: string; text: string; was?: string | null; goes?: boolean }) {
+/** Одна из двух частей: та, что уходит (`goes`), в рамке; та, что только для человека, на сером. */
+function Part({ head, text, was, goes }: { head: string; text: string; was?: string | null; goes?: boolean }) {
   const Sign = goes ? Send : Eye;
   return (
     <section aria-label={head || undefined} className={cn("flex min-w-0 flex-col gap-1 rounded-xl px-3.5 pt-2.5 pb-3", goes ? "border-[1.5px] border-[var(--chat-name,var(--primary))]" : "bg-muted")} data-block={goes ? "chat-form-goes" : "chat-form-mine"}>
@@ -82,8 +82,8 @@ export function ChatFormView({ form, time, onKey, busy }: { form: ChatForm; time
         ) : null}
         {form.body && form.heads ? (
           <>
-            <Block head={form.heads.goes} goes text={form.body} was={form.was?.body} />
-            {form.meaning ? <Block head={form.heads.mine ?? ""} text={form.meaning} was={form.was?.meaning} /> : null}
+            <Part head={form.heads.goes} goes text={form.body} was={form.was?.body} />
+            {form.meaning ? <Part head={form.heads.mine ?? ""} text={form.meaning} was={form.was?.meaning} /> : null}
           </>
         ) : form.body ? (
           <div className="flex flex-col gap-1.5 rounded-xl bg-muted/60 px-3.5 py-3 leading-normal" data-block="chat-form-text">
