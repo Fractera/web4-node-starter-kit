@@ -26,9 +26,15 @@
 
 Two of his tests that are no picture: a phrase he makes up himself, by voice, in the bot; the same phrase in the plan's chat and in a matter's chat.
 
+## The work at night (step 1027): `data/main-agent/screens/1027/`
+
+| | Picture | He says | What must appear |
+|---|---|---|---|
+| 🟧 | `01-offer` (sent 27 December, 17:51, message 5244; drawn by the engine's own code over the live page, not live yet) | something the agent has no tool for: «Присылай мне курс евро каждое утро» | The card «Самоусовершенствование»: «Вы просили: …», what is missing, what he will have, the keys «🌙 Сделай ночью» and «Не нужно». After «Не нужно» the same thing is not offered again, by whatever words; after «Сделай ночью» a thin row «ночью» and «Хорошо, сделаю сегодня ночью, утром покажу» |
+
 ## The walk, in the order that needs the fewest matters (written 27 December, 15:55; nothing of it is begun)
 
-**Before he is called:** the core is built, kub97 is deployed, I have gone through every row myself. The made-up matters stand in his plan only with his «да», put there by kub97 through its own commands (to be asked with the answer to f: no new code for it), and are erased after the walk. Nobody in them is a real person and none has an address, so nothing can be sent.
+**Before he is called:** the core is built, kub97 is deployed, I have gone through every row myself. The made-up matters stand in his plan only with his «да», put there by kub97 through its own commands (to be asked with the answer to f: no new code for it), and are erased after the walk. ONE card names both halves, the putting in and the erasing, for the way out goes past the question of «сотри дело»; the commands of both, run on a bench there and back: `data/services/kub97/1024/WALK.md` (kub97, 17:13). Nobody in them is a real person and none has an address, so nothing can be sent.
 
 **The matters** (W is the hour he begins): «Кулинарный мастер-класс» today at W + 10 minutes, so that its hour is over when it comes back · «Барбекю у Педро» today at W + 2 h, Педро and Марта are called · «Созвон со школой» today at W + 3 h, half an hour · «Врач» tomorrow at the same hour as the call · «Стрижка» today at W + 4 h · «Ремонт комода», a longer matter with one event today and one later · «Барбекю на пляже» on Saturday, 2 January, 14:00 · «Помыть машину», no day.
 
@@ -37,9 +43,9 @@ Two of his tests that are no picture: a phrase he makes up himself, by voice, in
 | Step | Where | He says, in this order | What he sees |
 |---|---|---|---|
 | 1 | the bot, by voice | «Отмени все дела на сегодня» · «Машина сломалась, давай всё на завтра» · the key «Вернуть всё» | `06-bot`; the call goes to a free hour, for the doctor stands at its own |
-| 2 | the plan's chat, by words | «Я заболел, сегодня все дела отменяются» · «На завтра» · «Не нужно» · «Созвон перенеси на среду» · «Верни всё» | `02-ill`, `03-moved`, `10-back`: the call is left alone, the hour of the master class is over |
-| | | «Сегодня всё отменяется» · «Давай по каждому» · «Закрой» · «Перенеси на субботу» · «Оставь» | `04-each` |
-| | | «Отложи стрижку» · «На среду» · «Закрой барбекю» · «У Педро» · «Закрой теннис» | `07-when`, `08-which`, `09-none` above |
+| 2 | the plan's chat, by words | «Я заболел, сегодня все дела отменяются» · «На завтра» · «Не нужно» · in the call's own chat: «Созвон перенеси на среду» · back in the plan's chat: «Верни всё» | `02-ill`, `03-moved`, `10-back`: the call is left alone, the hour of the master class is over |
+| | | «Сегодня всё отменяется» · «Давай по каждому» · «Закрой» · «Перенеси на субботу» · «Оставь» · «Верни всё» | `04-each` |
+| | | «Отложи стрижку» · «На среду» · «Закрой барбекю» · «У Педро» · «Закрой теннис» | `07-when`, `08-which` (his own open «Барбекю в субботу» stands there as a third key), `09-none` above |
 | | | «Итоговый список дел на сегодня покажи» · «Закрывай всё на сегодня» | `01-own` below, `09-none` below: the repair closes for today only, the car is left alone |
 | 3 | the chat of «Барбекю на пляже» | «Никто не придёт, закрой» · «И ремонт комода тоже закрой» · «Хотя нет, барбекю верни, сделаем завтра» | `05-matter` |
 | 4 | the bot, by voice, then the plan's chat | a phrase he makes up himself; the same phrase in the other place | the same answer in both |
