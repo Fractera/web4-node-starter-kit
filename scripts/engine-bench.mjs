@@ -270,7 +270,7 @@ const inputOf = (c) => (pack === 'mail-offers' ? offersOf(c, bench) : pack === '
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
 const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
-const times = []
+const times = [], answers = []
 // ── mail-sort: one call holds ten letters ──
 const LANGUAGE = { ru: 'Russian', es: 'Spanish', en: 'English' }, TOPICS = ['family', 'home', 'money', 'health', 'work', 'travel', 'shopping', 'mailings'], PACKET = 10
 /** The very words the mail gives (the native mail, lib/mail/letter.mjs `inputOf`). A letter's own lines begin with «| », so it draws no border. */
@@ -319,11 +319,13 @@ else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
     usd += r.usd ?? 0
     times.push(r.ms)
     fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c)
+    if (!fails.length && r.decision) answers.push({ id: c.id, turn, decision: r.decision }) // --keep: what the head really said, for whoever proves their own code on it with no model
     if (!fails.length) { if (turn === 1) first += 1; console.log(`${turn === 1 ? '✓' : '✓ at the second try'} ${c.id} ${(r.ms / 1000).toFixed(1)}s`); return }
     console.log(`✗ ${c.id} (${turn}) ${(r.ms / 1000).toFixed(1)}s — ${fails.join('; ')}\n    ${JSON.stringify(r.decision).slice(0, 700)}`)
   }
   bad += 1
 })
+if (answers.length && one('keep', null)) writeFileSync(one('keep', null), `${JSON.stringify(answers.sort((x, y) => (x.id < y.id ? -1 : 1)), null, 1)}\n`)
 console.log(`${cases.length - bad}/${cases.length}, ${first} at once · $${usd.toFixed(3)}${times.length ? ` · half within ${(times.sort((a, b) => a - b)[times.length >> 1] / 1000).toFixed(1)}s, the slowest ${(times.at(-1) / 1000).toFixed(1)}s · ${how.model} ${how.effort}` : ''}`)
 if (only || one('model', null)) process.exit(bad ? 1 : 0)
 if (names.some((x, i) => sha(text(file(x))) !== before[i])) { console.error('the pack changed while it was benched — no receipt'); process.exit(1) }

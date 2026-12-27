@@ -52,6 +52,8 @@ Eight calls of the head `planner` (five Sonnet, three Opus), about ten cents, an
 - **The drawing is sent, 12:59** (Telegram 5179–5182, three sheets): `node logs/1024/talk.mjs [own|ill|moved|each|matter|bot]` draws the scenes in twelve seconds on the live chat of the plan, `logs/1015/six/sheet.mjs` puts them side by side, the pictures are `logs/1015/six/shots/t-*.png`. Педро, Марта and «Созвон со школой» are made up, he was told so.
 - `logs/1024/phantom.mjs` reads what the live chat of the plan holds: whose every phrase was, what question is open.
 
+**13:37, the page is with kub97, PLAN ONLY:** `data/services/kub97/1024/task.md` with `acts.json` (87 phrases, the lists, what the head really answered: `engine-bench.mjs planner --only act --keep <file>`, 87 of 87 at once, 30 cents), `acts-model.mjs`, `drawings/`. My half beside it: the letter `D` and its road; `projects acts` answers as `plan` and `erase` do, `===PROJECTS_PLANNED=== {road: "acts" | "none", …}`.
+
 ## THE CONTRACT (27 December, 13:06, read in the code of `data/workshop/w-1015-hq`; his «да» to the drawing: 13:20, card 8b980b93, «Да подобное решение выглядит потрясающе, главное чтобы работал также»)
 
 **Where a phrase goes today.** The plan's chat: `lib/engine/desk-door.mjs` `write()` → an open question in this chat? `said()` : `planned()` → the head `planner` (Sonnet low, 1.4–4 s, 0.4–1.6 cents) → `loop.mjs` `think()`. A matter's chat: `tg/api/chat/route.ts` → an open question? `said()` : the secretary (a Haiku run). The bot: the core's quick router → `M` (the thinking router, then `projects hand … --unit`) or `H` (all matters at once: the interactive agent). `eraseHeard` (`erase.mjs`) already stands on all three roads before everything else: the same three places are ours.
