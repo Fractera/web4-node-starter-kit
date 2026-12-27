@@ -52,7 +52,7 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
 ## Laws (each was paid for)
 - **Windows says its word BEFORE the tag** (✗ 24–26 December 2026: `three-os` red on Windows sixteen pushes in a row, Linux green, nobody looked; a test
   imported a bare path): the release's script pushes the commit to a trial branch `new-step-<N>`, which GitHub builds on Linux and Windows, and tags only when
-  both are green — pattern `logs/1024/release-343.sh`. In a test and in code: a module is imported by `pathToFileURL(…).href`, a script is started by
+  both are green — pattern `logs/release-1024-343.sh`. In a test and in code: a module is imported by `pathToFileURL(…).href`, a script is started by
   `fileURLToPath(…)`, never by `new URL(…).pathname`.
 - A tag is never moved; a broken release gets the next patch. Guards run after `git add` — they read the index.
 - A screen of the Mini App you change in the workshop is drawn only from ITS set — read the template's skill `telegram-mini-app` («The
