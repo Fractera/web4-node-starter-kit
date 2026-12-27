@@ -104,7 +104,7 @@ export function ChatFormView({ form, time, onKey, busy }: { form: ChatForm; time
                     ? <X aria-hidden={!r.label} aria-label={r.label || undefined} className="size-5 shrink-0 text-destructive" data-block="chat-form-failed" role={r.label ? "img" : undefined} strokeWidth={2.6} />
                     : r.done
                     ? <Check aria-hidden={!r.label} aria-label={r.label || undefined} className="size-5 shrink-0 text-[color-mix(in_oklab,var(--chat-label-green,var(--primary))_76%,var(--chat-in-fg,var(--card-foreground)))]" role={r.label ? "img" : undefined} strokeWidth={2.6} />
-                    : <span className={cn("shrink-0", META, look ? "w-11 tabular-nums" : "w-12")}>{r.label}</span>}
+                    : <span className={cn("shrink-0", META, look ? "w-11 tabular-nums" : "min-w-14 whitespace-nowrap")}>{r.label}</span>}
                   {/* a quiet word stands at the right while the name keeps its room; on a narrow phone it goes under the name */}
                   <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3" data-block="chat-form-value">
                     <span className={cn("min-w-0 font-semibold", look ? "line-clamp-2 grow basis-[6.5rem] break-words leading-snug" : "flex-1 truncate")}>{r.value}</span>

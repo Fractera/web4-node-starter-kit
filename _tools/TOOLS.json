@@ -138,7 +138,7 @@
       "id": "chat",
       "entry": "client/chat.client.tsx",
       "dir": "_tools/chat",
-      "version": "1.16.0",
+      "version": "1.16.1",
       "parts": [
         {
           "id": "tool-voice-input",
