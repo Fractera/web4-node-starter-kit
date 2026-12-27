@@ -96,6 +96,13 @@ export type ChatSmall = { title: string; line: string; aside?: string | null; pi
 export type ChatTone = "red" | "orange" | "yellow" | "green" | "blue" | "violet" | "grey";
 
 /**
+ * 1.14.0 (узел 1015; Рома, 2026-12-27, 5122: «поэтому нужно два блока … уйдёт этот ответ ниже комментарий … предназначен только для вас и является переводом он не
+ * будет отправлен»): слова над двумя блоками карточки. Даны — `body` стоит в рамке под `goes`, и уходит только он; `meaning` — на сером под `mine`. Не даны — карточка
+ * прежняя. `was` карточки — каким был текст до правки человека: новые слова стоят жирным в обоих блоках, а переписан он больше чем наполовину — без пометок.
+ */
+export type ChatFormHeads = { goes: string; mine?: string | null };
+
+/**
  * 1.12.0 (узел 1015, согласованные экраны 11 и 13): готовая вещь, которая ждёт слова человека, — карточка во всю ширину ленты: чья она (`from`), вопрос (`title`,
  * под ним `sub`), строки «имя — значение» (`href` — свой путь, куда строка ведёт), текст (`body`) и его смысл на языке человека (`meaning`), почему не
  * получилось (`note`) и кнопки внутри: `main` — главная. С чем разобрались, рисует `small`. Слова — потребителя.
@@ -107,6 +114,8 @@ export type ChatForm = {
   rows?: { label: string; value: string; href?: string | null }[];
   body?: string | null;
   meaning?: string | null;
+  heads?: ChatFormHeads | null;
+  was?: { body?: string | null; meaning?: string | null } | null;
   note?: string | null;
   keys?: (ChatButton & { main?: boolean })[];
 };
