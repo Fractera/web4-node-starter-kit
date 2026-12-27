@@ -143,16 +143,18 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
               const count = plan.schedules.filter((s) => !off(s) && occursOn(s, d) && existed(s, d)).length
               const chosen = ymd(d) === ymd(day)
               return (
-                <button
+                <Button
                   key={i}
                   type="button"
+                  variant={chosen ? "default" : "ghost"}
+                  size="bare"
                   onClick={() => { setDay(d); setOpen("") }}
-                  className={cn("flex aspect-square flex-col items-center justify-center rounded-md text-sm hover:bg-muted", chosen && "bg-primary text-primary-foreground hover:bg-primary", !chosen && ymd(d) === ymd(today) && "ring-1 ring-primary")}
+                  className={cn("aspect-square flex-col rounded-md font-normal", !chosen && ymd(d) === ymd(today) && "ring-1 ring-primary")}
                   aria-pressed={chosen}
                 >
                   {d.getDate()}
                   <span className={cn("mt-0.5 size-1 rounded-full", count ? (chosen ? "bg-primary-foreground" : "bg-primary") : "bg-transparent")} />
-                </button>
+                </Button>
               )
             })}
           </div>
