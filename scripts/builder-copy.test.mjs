@@ -51,7 +51,7 @@ function element() {
   mkdirSync(join(dir, 'node_modules', '.bin')); symlinkSync('../one/index.js', join(dir, 'node_modules', '.bin', 'one'))
   put(dir, '.env.local', `SETTINGS_SECRET=key-of-the-element\nELEMENT_DIR=${dir}\nDESIGN_CONFIG_PATH="${dir}/DESIGN-CONFIG/design-config.json"\nLEGAL_CONFIG_DIR=${dir}/APP-CONFIG/legal\nSERVICE_DATA_DIR=/node/data/services/el\nPORT=24999\nCONFIG_SERVICE_URL=http://127.0.0.1:24681\n`)
   sh(dir, 'add', '-A'); sh(dir, 'commit', '-qm', 'born')
-  put(dir, '.claude/settings.local.json', J({ claudeMdExcludes: ['/node/CLAUDE.md'], permissions: { allow: [`Edit(/${dir}/**)`, 'Edit(//node/data/services/el/**)'] } }))
+  put(dir, '.claude/settings.local.json', J({ claudeMdExcludes: ['/node/CLAUDE.md', join(dir, '.builder', 'CLAUDE.md')], permissions: { allow: [`Edit(/${dir}/**)`, 'Edit(//node/data/services/el/**)'] } }))
   return { dir, copy: join(dir, '.builder') }
 }
 const refuses = (fn, reason) => { try { fn() } catch (e) { assert.equal(e.reason, reason, `${e.reason}: ${e.detail}`); return e } assert.fail(`not refused (${reason})`) }
@@ -68,6 +68,7 @@ await t('the first build: a copy on its own branch, the main folder untouched an
   assert.doesNotMatch(env, /PORT=24999|24681/); assert.equal(statSync(join(copy, '.env.local')).mode & 0o777, 0o600)
   const s = JSON.parse(get(copy, '.claude/settings.local.json'))
   assert.deepEqual(s.permissions.allow, [`Edit(/${copy}/**)`, 'Edit(//node/data/services/el/**)']); assert.ok(s.claudeMdExcludes.includes(join(dir, 'CLAUDE.md')) && s.claudeMdExcludes.includes('/node/CLAUDE.md'))
+  assert.ok(!s.claudeMdExcludes.includes(join(copy, 'CLAUDE.md')), 'the builder reads its own instruction')
   assert.equal(get(copy, 'node_modules/one/index.js'), 'module.exports = 1\n'); assert.ok(lstatSync(join(copy, 'node_modules', '.bin', 'one')).isSymbolicLink())
   const again = m.take({ dir, build: 'k9build', port: 25111 })
   assert.equal(again.made, false); assert.equal(again.fresh, false); assert.equal(again.modules, 'kept')

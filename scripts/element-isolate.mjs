@@ -133,7 +133,10 @@ for (const dir of only ? [] : elements) {
   const file = join(dir, '.claude', 'settings.local.json')
   let s = {}
   try { s = JSON.parse(readFileSync(file, 'utf8')) } catch { /* нет файла — начинаем с пустого */ }
-  s.claudeMdExcludes = [...(s.claudeMdExcludes ?? []).filter((x) => !excludes.includes(x)), ...excludes]
+  // The builder's copy carries the same instruction one folder down: Claude Code loads it a second time on the first file read there
+  // (measured 2026-12-27 in two windows of kub97: 48 081 letters each). `copySettings` takes this line out for the builder itself.
+  const copyMd = join(dir, '.builder', 'CLAUDE.md')
+  s.claudeMdExcludes = [...new Set([...(s.claudeMdExcludes ?? []).filter((x) => !excludes.includes(x) && !/[\\/]\.builder[\\/]CLAUDE\.md$/.test(x)), ...excludes, copyMd, copyMd.replace(/\\/g, '/')])]
   s.permissions = s.permissions ?? {}
   s.permissions.ask = [...(s.permissions.ask ?? []).filter((r) => !ours(r)), ...ask]
   // 548-14: своя папка и свои данные пишутся без вопроса (правило Edit покрывает Write). ✗ замерено 2026-10-20: в режиме auto
