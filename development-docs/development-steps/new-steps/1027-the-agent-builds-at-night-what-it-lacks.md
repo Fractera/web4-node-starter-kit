@@ -113,3 +113,36 @@ A run that works at 05:00 is left to finish.
 **Commands of this part:** `growth -- checked` (`answerNear`). **Tests, `lib/growth/night.test.mjs`,** on a base of its own with a stand-in for the core's door (`fetchImpl`): the body at 01:00 (chat, session, max, person, order) and the core's own `jobOf` on it and on the next ordinary order: max, then high · the task with 2,000 rows keeps the digest's ceiling · slept through: the next night, the line, told twice it is one · `waits` until 08:00: stopped and moved, until 03:00: left · memory: taken back at 05:00 · after the start the morning event stands and `keepTimes` wants nothing · the power off at every write (the way of `npm run test:engine`).
 
 **What the code decided otherwise than this section said (27 December, 18:42):** a night whose hour was not rung begins LATE, at any minute before 05:00, and only after five it goes to the next one (this section moved it after an hour, a night lost for nothing) · so a core that does not answer is asked again every minute, and nothing special is written for it · before an order the core is looked at (`buildNow`): an order whose answer was lost is never given twice · `begun` stands in the fact `moved:<row>:<day>` and only for what the limit cut: that one goes on as `go` · a matter they closed takes its build with it and the row becomes `refused` with no reason of theirs invented · an hour moved by their own hand: the registry follows the calendar · the task names three ends, `growth -- ready | needs | failed`, with their flags: 1027-4 builds them exactly so (`--text`, `--picture`; `--text`, `--gives`, `--price`, `--href`; `--why`).
+
+## 9. The lock and the morning, 1027-4, designed after reading the code (27 December, 19:10; paths of `data/workshop/w-1027`)
+
+**Decisions under his trust.** The lock holds a NIGHT's build alone: a build he ordered by day is his own word and has no row to keep answers in · «Отменить» of the morning comes with its reason and with the code taken back in this same part, not in 1027-5: a row `undone` whose code stays in main would go live with the next deploy.
+
+**The lock.** A new file `lib/growth/lock.mjs`, called by `scripts/builder.mjs merge` before `mergeBuild`:
+- whose build it is: `buildNow({ env }).running.chat` → `growthOfJob(sql, chat)`; no row → the merge goes as before; the core or the store silent → a refusal in words, never a pass;
+- the change: in the builder's copy `git merge-base HEAD <main's HEAD>`, then `git diff --name-only -z` and `git diff` from it → `marksOfChange({ files, patch })`. To settle first: how the copy names main's HEAD (the branch `main` of the same repository; the build's own branch is `build/<chat>`);
+- `near(sql, { texts: [row.does, ...alsoOf(row.also)], marks, vectors, not: [row.id] })`; `meaning: false` → refused: «the vectors are silent, ask again in some minutes»; the row it comes back to (`row.again`) is answered by `row.changed` already;
+- a near row with no `row.answers[n]` → `===BUILD_NOT_MERGED===`, each row by `rowLine` with `byWords` and the ready command `growth -- checked <n> <near> "<why>"`. All answered → `mergeBuild`; ok → `moveGrowth(row, 'merged', { commit, marks })`. `c.already` (a stop between the merge and the registry) moves it too: asked again it heals.
+- The merge's answer: `{ ok, commit, from, files, already }`: keep `from` and `commit` in the row, the taking back needs the range.
+
+**A new column, `report TEXT`** (JSON: end, text, gives, price, href, picture, from) in `lib/growth/tables.mjs`; nothing of the table is released, so it goes straight into CREATE TABLE; emptied in `EMPTY_GROWTH`; `erase.test.mjs` gets its line. `cost` stays for what the night cost.
+
+**The three ends, `growth -- ready | needs | failed`** with the flags the task names (section 8). `ready` is refused while the row is not `merged` («merge first») · `needs`, `failed` move the row · each writes `report` and makes no sound. The hour: from 22:00 to 10:00 by his wall the morning entry planned at the start stands; by day (a build that ran past ten) the showing comes with the next minute.
+
+**10:00.** The entry of the morning is a nudge of the matter (`nudgeTogether` in `thread-bound.ts`): a row's matter must never fall into the secretary's review or ask «Как продвигается…?». Code looks at the row and asks ONE card, aside like the offer (`askGrowth`, the fact `morning:<row>:<day>`):
+| The row | The card | Keys |
+|---|---|---|
+| merged, with a report | what he can do now, the picture | «Принять» · «Отменить» |
+| needs | what exactly, what it gives, the price, the link | «Да» · «Нет» |
+| failed | why, in one line | «Ещё раз ночью» · «Больше не нужно» |
+| still `night`, its run works | no card, one line «Ещё строю, покажу, как закончу» | — |
+| still `night`, no run | `moveNight` with its line | — |
+The purchase or the key behind «Да» is his own act: «Да» opens the link or hands the matter to the talk, it buys nothing.
+
+**«Принять».** His press IS the word of a deploy: the core's door `/api/node/deploy` with the element's own key, as `scripts/deploy-self.mjs` does (`{ ids: [id] }`; refusals: `preview-pending`, no key). The card says beforehand that the element is away for some minutes. The deploy restarts this very server: the row becomes `live` by the element's minute, when the running build holds the row's commit; the fact `accept:<row>` stops a second order; a deploy that failed says so once, with one key to try again.
+
+**«Отменить».** One question, «Почему? Одной фразой», his words go into `why` word for word (it waits, no reason invented) → `undone` → an order to the builder in the same matter: revert the range `from..commit`, merge, nothing else. Until that merge the matter says «код ещё в основной ветке»; the lock lets this build through: it takes back its own row.
+
+**Tests, `lib/growth/lock.test.mjs` and `morning.test.mjs`,** on `growth-world.test.mjs` and a real small git: a merge that brings an undone thing back by one shared file is red, answered is green · silent vectors are red · a day's build is not touched · the stop between merge and registry heals · every row of the table above · 03:00 makes no sound · «Принять» pressed twice is one deploy · «Отменить» without a reason waits · the power off at every write.
+
+**Left of 1027-3 before it:** the types of the copy, the suites beside it (`growth`, `offer`, `offer-cli`, `engine`, `erase`, `dispatch`), a sample of `growth -- checked` in `offer-cli.test.mjs`, a probe with the core's own `jobOf` (max, then high).
