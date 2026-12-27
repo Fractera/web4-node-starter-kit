@@ -48,7 +48,7 @@ function eventFails(e, w) {
 function actsOf(d, list) {
   const out = [], key = (v) => [...new Set((v ?? []).map((x) => String(x).trim().toLowerCase()))].sort()
   for (const a of d.acts ?? []) {
-    const x = { do: a.do, which: key(a.which), every: a.every === true, but: key(a.but), of_day: said(a.of_day) ?? list.looks, to_day: said(a.to_day), to_hour: said(a.to_hour), came: a.came !== false, each: a.each === true, why: said(a.why), name: said(a.name) }
+    const x = { do: a.do, which: key(a.which), every: a.every === true, but: key(a.but), of_day: said(a.of_day) ?? list.looks, to_day: said(a.to_day), to_hour: said(a.to_hour), came: typeof a.came === 'boolean' ? a.came : null, each: a.each === true, why: said(a.why), name: said(a.name) }
     const like = out.find((o) => ['do', 'every', 'of_day', 'to_day', 'to_hour', 'came', 'each'].every((k) => o[k] === x[k]))
     if (like) { like.which = key([...like.which, ...x.which]); like.why ??= x.why } else out.push(x)
   }
@@ -64,7 +64,7 @@ function actFails(w, a) {
   if (day) same('of_day', w.of_day ?? w.looks)
   same('to_day', w.to_day ?? null); same('to_hour', w.to_hour ?? null)
   if (w.do === 'day_off') same('each', Boolean(w.each))
-  if (w.came !== undefined && a.came !== w.came) f.push(`came ${a.came}`)
+  if (w.came !== undefined ? a.came !== w.came : a.do === 'close' && a.came === true && !w.may_came) f.push(`came ${a.came}`) // a bare «close it» before the hour: whoever was called is asked about, so nobody may say for them that it took place
   for (const k of ['why', 'name']) if (w[k] && !new RegExp(w[k], 'i').test(a[k] ?? '')) f.push(`${k} «${a[k]}»`)
   return f
 }

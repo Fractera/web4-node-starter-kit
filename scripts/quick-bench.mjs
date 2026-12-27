@@ -21,7 +21,7 @@ function grade(c, r) {
   const want = c.want.split('/')
   if (!want.includes(r.letter)) return `${r.letter ?? 'no letter'}${r.m ?? ''} instead of ${c.want}${c.m ?? ''}`
   if (r.letter === 'M' && r.m !== c.m) return `matter ${r.m} instead of ${c.m}`
-  if (r.letter === 'H' || r.letter === 'L') return null
+  if (r.letter === 'H' || r.letter === 'L' || r.letter === 'D') return null
   // the name of what hides behind a question, for the key under its answer: there, or not there
   if (r.letter === 'Q') return c.plan === true && !r.line ? 'no name of the matter behind it' : c.plan === false && r.line ? `a matter where there is none: ${r.line}` : !r.line ? null : cyr(r.line) !== cyr(c.said) ? `a name in another language: ${r.line}` : r.line.split(/\s+/).length > 7 ? `a name of ${r.line.split(/\s+/).length} words: ${r.line}` : null
   if (!r.line) return 'no line'

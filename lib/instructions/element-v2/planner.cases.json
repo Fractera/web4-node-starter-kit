@@ -2281,6 +2281,122 @@
    }
   },
   {
+   "id": "act-was-great",
+   "list": "day",
+   "new": "Барбекю уже прошло, всё отлично",
+   "said": "Барбекю уже прошло, всё отлично",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-was-held",
+   "list": "day",
+   "new": "Созвон со школой провели, можно закрывать",
+   "said": "Созвон со школой провели, можно закрывать",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "2"
+      ],
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-was-sat",
+   "list": "day",
+   "new": "Мы уже посидели с ребятами, барбекю закрывай",
+   "said": "Мы уже посидели с ребятами, барбекю закрывай",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-was-all",
+   "list": "day",
+   "new": "На сегодня всё сделал, закрывай все дела",
+   "said": "На сегодня всё сделал, закрывай все дела",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "every": true,
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-was-en",
+   "list": "en",
+   "new": "The barbecue is over, it was great",
+   "said": "The barbecue is over, it was great",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "came": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-was-not",
+   "list": "day",
+   "new": "Закрой барбекю, надоело",
+   "said": "Закрой барбекю, надоело",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ],
+      "why": "надоел"
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-was-bare",
+   "list": "day",
+   "new": "Барбекю можешь закрывать",
+   "said": "Барбекю можешь закрывать",
+   "want": {
+    "acts": [
+     {
+      "do": "close",
+      "which": [
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "act-missing",
    "list": "day",
    "new": "Закрой теннис",
@@ -2679,6 +2795,84 @@
        "3"
       ]
      }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all",
+   "list": "after",
+   "new": "Верни всё",
+   "said": "Верни всё",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all-was",
+   "list": "after",
+   "new": "Верни всё как было",
+   "said": "Верни всё как было",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all-matters",
+   "list": "after",
+   "new": "Я передумал, верни все дела обратно",
+   "said": "Я передумал, верни все дела обратно",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-all-en",
+   "list": "en",
+   "new": "Bring everything back",
+   "said": "Bring everything back",
+   "want": {
+    "acts": [
+     {
+      "do": "back",
+      "every": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "act-back-one",
+   "list": "after",
+   "new": "Верни",
+   "said": "Верни",
+   "want": {
+    "acts": [
+     [
+      {
+       "do": "back",
+       "which": []
+      },
+      {
+       "do": "back",
+       "which": [
+        "1"
+       ]
+      }
+     ]
     ]
    }
   },

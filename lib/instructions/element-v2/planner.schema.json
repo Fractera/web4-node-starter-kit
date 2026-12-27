@@ -274,7 +274,7 @@
      },
      "every": {
       "type": "boolean",
-      "description": "true — all the matters of one day"
+      "description": "true — all the matters of one day; with `back`, when they say «всё» — «верни всё», «верни всё как было»: everything that was just done, not the last step alone"
      },
      "but": {
       "type": "array",
@@ -297,7 +297,7 @@
      },
      "came": {
       "type": "boolean",
-      "description": "close: false — it did not take place"
+      "description": "close: true — they say it took place or is done, false — it did not or will not; a bare «close it» says neither: left out"
      },
      "each": {
       "type": "boolean",
