@@ -15,13 +15,14 @@
 | 🟧 | `03-moved` | «На завтра» | The question gets thin. Green: «Перенесено на завтра», the hour that was taken is changed and said («было 18:00», «В 18:00 завтра уже стоит врач»), «Вернуть всё». Then «Предупредить Педро и Марту?» |
 | 🟧 | `04-each` | «Давай по каждому» · «Перенеси на субботу» | One matter at a time, «3 из 3», four keys: «Закрыть» · «На завтра» · «Другой день» · «Оставить» |
 | 🟧 | `05-matter` | in the matter's own chat: «Никто не придёт, закрой» · «И мастер-класс тоже закрой» · «Хотя нет, барбекю верни, сделаем завтра» | The answer stands in this very chat; another matter closes from here; «Снова открыто, завтра в 14:00», «Отменить» |
-| ⬜ | `06-bot` | by voice in Telegram: «Отмени все дела на сегодня» · «Машина сломалась, давай всё на завтра» | The question at once, then the moved list, the hour explained in a quote, the reason written down, «Вернуть всё» · «Открыть план» |
+| 🟧 | `06-bot` | by voice in Telegram: «Отмени все дела на сегодня» · «Машина сломалась, давай всё на завтра» | The question at once, then the moved list, the hour explained in a quote, the reason written down, «Вернуть всё» · «Открыть план» |
 | 🟧 | `07-when` | «Отложи стрижку» · «На среду» | One question, four days at once; then the thin card with the day and the hour |
 | 🟧 | `08-which` | «Закрой барбекю», there are two · «У Педро» | «Какое закрыть?», both by name and day, «Оба» |
 | 🟧 | `09-none` | «Закрой теннис» · «Закрывай всё на сегодня» | «Не нашёл дела «теннис»», the day's list, «Ничего не закрыл». Then: a longer matter closes for today only, one with no day is left alone and named |
 | 🟧 | `10-back` | «Верни всё» | «Вернул два из трёх»: what is back, whose hour has passed, what was left alone and why |
 
 🟧 since 27 December, 15:27: the first set of built pictures (`data/services/kub97/1024/built/`, 15:23) matches the drawings; two mends went back (`1024/ANSWERS-7.md`), the second set comes in Telegram's own colours and is the one he gets.
+🟧 The second set, 27 December, 16:15, in the colours of his phone, looked at 16:22: nine of nine, and the question stands above the words that answered it. `06-bot` has no picture of its own: the walk with the real head and a stand-in Telegram (16:21) sent the messages of the drawing, in its order. ✅ stays his.
 
 Two of his tests that are no picture: a phrase he makes up himself, by voice, in the bot; the same phrase in the plan's chat and in a matter's chat.
 

@@ -119,3 +119,10 @@ Eight calls of the head `planner` (five Sonnet, three Opus), about ten cents, an
 | 1003-4: a restart of a live session never leaves its agent standing | the agents of this node | a background command in the session of an element that rests, its turn ended, another model chosen in its Mini App → `⟦node · session-restarted⟧` in its conversation within half a minute; one with nothing in the background gets no line |
 
 **Not by this build:** the two servers take all of it with the release 1.3.47, by his word; there the router does not run at all, and the cell «an element's keyed call» is looked at behind the wall after that update.
+
+## Parts e and f looked at by the core (27 December, 16:20–16:30)
+
+- In my own copy (`data/workshop/w-1024-hq`, the template v0.3.343 and the patches 0001–0013): 19 suites green, the types clean, nine pictures equal the drawings, 34 phrases with the real head understood, the seven mends of `ANSWERS-6.md` and `ANSWERS-7.md` seen in the bot's messages.
+- **It took place already.** The head never said `came: true`, so «Барбекю уже прошло, всё отлично» before its hour asked whether to warn the guests. Taught by the word of the form alone (`planner.schema.json`: true, false, left out), seven samples more; the bench judged `came` by «not false» and could not see it, now it tells the three apart. Walked through the real command: that phrase closes with no question, a bare «Закрой барбекю» asks «Предупредить Педро и Марту?».
+- «Верни всё как было» was heard as the last step alone (once of 108): the form names both phrases now.
+- Left to kub97 with the word «merge»: the limit of `acts-cli.test.mjs` 60 s → 180 s (it went over with twenty suites side by side, 9 s alone); the note of 984 in `lib/chat/store.mjs` stands above `acts-view` instead of `quote`.
