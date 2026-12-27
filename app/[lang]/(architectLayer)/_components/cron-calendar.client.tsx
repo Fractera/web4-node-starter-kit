@@ -45,7 +45,7 @@ const parse = (s: string) => { const [y, m, d] = s.split("-").map(Number); retur
 /** Бывает ли расписание в этот день (тот же расчёт, что у исполнителя элемента, lib/cron/due.ts). */
 function occursOn(s: CronSchedule, day: Date): boolean {
   const key = ymd(day)
-  if (key < s.start || (s.until && key > s.until)) return false
+  if (key < s.start || (s.until && key > s.until) || (Array.isArray(s.skip) && s.skip.includes(key))) return false // 1024: closed or moved for that day alone
   const start = parse(s.start)
   const dow = day.getDay()
   switch (s.repeat) {

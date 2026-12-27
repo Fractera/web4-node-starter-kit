@@ -21,6 +21,8 @@ export type CronSchedule = {
   /** 630: когда напоминание поставлено (третье время оригинального календаря шага 148-1: сказано · должно · сработало). */
   saidAt?: string
   time: string; repeat: CronRepeat; start: string; until?: string; enabled: boolean
+  /** 1024: the days of a repeating entry that were closed or moved alone; the same rule as the template's `lib/cron/occurs.mjs`. */
+  skip?: string[]
   /** 967-1: a notice put off from the Pult comes back under its element's name. */
   notice?: { from: string; who: string | null }
 }
@@ -77,7 +79,7 @@ export const hm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`
 
 export function occursOn(s: CronSchedule, day: Date): boolean {
   const key = ymd(day)
-  if (key < s.start || (s.until && key > s.until)) return false
+  if (key < s.start || (s.until && key > s.until) || (Array.isArray(s.skip) && s.skip.includes(key))) return false
   const [y, m, d] = s.start.split("-").map(Number)
   const start = new Date(y, m - 1, d)
   const dow = day.getDay()
