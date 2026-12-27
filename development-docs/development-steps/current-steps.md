@@ -9,7 +9,14 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-27 23:20 UTC: the real starters «Почта» and «Браузер» are being taken out, he waits for the two repositories)
+## Letter to my next session — THE CURRENT ONE (2026-12-27 23:40 UTC: both real starters are published; the 45 pages go into the mail; then both become natives of the core and a release)
+
+**START HERE, 23:40.** 1 below is DONE: `Fractera/fractera-mail-starter` main 6decb62 and `Fractera/fractera-browser-starter` main 5033ab7, public, README, About, topics; he has both links (the summary of 23:38). NEXT, in this order:
+- **a. cyj9t builds the 45 pages** (its plan of step 11, approved by me on his order; en alone, plain addresses, `/working-document` on this node only). It ends with a fresh `data/services/cyj9t/starter/tree` and `reply-core`. Then: look at five pages at 390 and 1280 beside the static site, deploy it here (`POST /api/node/deploy`), lay the tree over the clone (the way: in the clone `git --work-tree=<tree> add -A && git checkout-index -a -f && git clean -fdq`, then README, `public/repo/snippet.jpg`, `git-star.gif` out of `data/main-agent/starters/mail/`, `throughsongs.com` → example.com, `feakv` → browser in `lib/mail/examples.json`, the guards), push, tag v0.2.0; `logs/read-doc-now.sh` gets the new address of the working document, he gets its link.
+- **b. Think 3 through BEFORE code** (his 5509 and 5512 below): natives `mail` and `browser` in the core, this node's cyj9t and feakv become them, nothing lost, no second pair; the browser on Linux. Say the way back to him in a few lines, then sections, registry, pins, a release; the build of the core only after his own «да».
+- **c. kub97's report on 8** comes by itself (it waited for its long check at 23:21): then my check of the last patch, then the task for 14.
+- Tests run beside other work get killed by a time cap: two at a time, and look at the load first. The scan guard does not read shell variables: write whole paths.
+
 
 **HIS «ДА», 23:03, the card 1f071aa0, closed as done.** The card's words: «Запускаю настоящие стартеры «Почта» и «Браузер»? Твоё «да» открывает: 45 страниц переходят в публичный слой «Почты», оба элемента выгружаются в свои открытые репозитории как есть, оба входят в установку серверов по умолчанию, выпуск новой версии Fractera. Перед сборкой ядра спрошу отдельно.» His answer: «Разумеется должен поставить нативный элементы в публичный слой для того чтобы пользователи могли видеть их и страницы их это обычной страницы которые будут стоять. И почему-то ты решил проигнорировать требования сау навыка? Ты почему не сделал страницу readme. Md? … придётся серьёзно поправить свой навык … надеюсь ты быстро это переделаешь». 23:05 (5502, 5503, inside my turn): «Создавай репы fractera-mail-starter и fractera-browser-starter», «Жду». HE IS UPSET AND WAITS: this goes before everything below, the mail's part 2 included.
 
