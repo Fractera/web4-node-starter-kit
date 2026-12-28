@@ -385,7 +385,7 @@ t('the installer asks this rule first and never carries a key of the whole node 
   const rule = src.indexOf('const own = nodeKeyValue(v.name, entry, sharedSecret)')
   const secret = src.indexOf("} else if (v.kind === 'secret') {")
   assert.ok(rule > 0 && secret > rule, 'the custom rule stands before the shared secret')
-  assert.ok(src.includes('if (custom && NODE_KEYS.has(name)) continue'), 'the carry-over')
+  assert.ok(src.includes('if (ownKey && NODE_KEYS.has(name)) continue'), 'the carry-over')
 })
 
 console.log('T5 — the pair key of the API between elements')
@@ -434,6 +434,20 @@ t('996: a neighbour named by what it gives — a part of the project only, never
 t('891: a native born on the node (kind user) holds only its own key, so it is called with the pair key, like a custom element', () => {
   const r = keyToCall({ element: 'root' }, 'exa', at).body
   assert.equal(pairCallerOf(r.key, elementKeyOf('exa', ENV.DATA_SECRET)), 'root', 'exa reads root from the pair key with its own key')
+})
+t('1030: a native that reads foreign words holds only its own key and is called by a pair key; without the word it is a native like any other', () => {
+  const fs = createRequire(import.meta.url)('node:fs'), root = mkdtempSync(join(tmpdir(), 'own-key-')), shared = (n) => ENV[n]
+  const write = (mail) => { fs.mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true }); writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY/web4-items.json'), JSON.stringify({ services: [mail] })) }
+  const mail = { id: 'mail', kind: 'core', port: 24701, keys: 'own' }, OWN = elementKeyOf('mail', ENV.DATA_SECRET), here = { root, env: ENV }
+  try {
+    assert.equal(nodeKeyValue('SETTINGS_SECRET', mail, shared), OWN); assert.equal(nodeKeyValue('DATA_SECRET', mail, shared), '')
+    write(mail)
+    assert.equal(pairCallerOf(keyToCall({ element: 'root' }, 'mail', here).body.key, OWN), 'root', 'the mail reads root from it')
+    assert.equal(pairCallerOf(keyToCall({ element: 'shop' }, 'mail', here).body.key, OWN), 'shop')
+    assert.equal(keyToCall({ node: true }, 'mail', here).body.key, OWN)
+    const plain = { ...mail, keys: undefined }; write(plain)
+    assert.equal(nodeKeyValue('DATA_SECRET', plain, shared), undefined); assert.equal(keyToCall({ element: 'root' }, 'mail', here).body.key, null)
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })
 t('the core\'s door: a native gets a custom element\'s own key, and null for a native', () => {
   assert.deepEqual(keyToCall({ node: true }, 'shop', at).body, { ok: true, to: 'shop', port: 24691, key: SHOPKEY })
