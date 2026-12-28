@@ -23,6 +23,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { placeKind } from '../lib/hosting/place.mjs'
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const argv = process.argv.slice(2)
@@ -75,7 +76,7 @@ function elements() {
 }
 
 function processes() {
-  const r = spawnSync(isWindows ? 'pm2.cmd' : 'pm2', ['jlist'], { encoding: 'utf8', shell: isWindows, windowsHide: true, timeout: 20_000 })
+  const r = spawnSync(isWindows ? 'pm2.cmd' : 'pm2', ['jlist'], { encoding: 'utf8', shell: isWindows, windowsHide: true, timeout: 20_000, env: cleanEnvMod.cleanEnv({ root }) })
   let apps = []
   try { apps = JSON.parse(r.stdout) } catch { return [] }
   const inside = (dir) => { const rel = typeof dir === 'string' && dir ? path.relative(root, dir) : '..'; return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel)) }

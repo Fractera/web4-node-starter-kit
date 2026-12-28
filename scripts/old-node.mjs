@@ -18,6 +18,7 @@ import { existsSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSy
 import { homedir } from 'node:os'
 import { dirname, join, relative, resolve, isAbsolute } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 
 const IS_WIN = process.platform === 'win32'
 export const CORE = /^fractera-(web4|agi)$/
@@ -62,7 +63,7 @@ export function pm2Bin({ home = homedir() } = {}) {
 }
 
 function pm2(bin, args) {
-  return spawnSync(bin, args, { encoding: 'utf8', shell: IS_WIN, windowsHide: true, timeout: 30_000, env: process.env })
+  return spawnSync(bin, args, { encoding: 'utf8', shell: IS_WIN, windowsHide: true, timeout: 30_000, env: cleanEnvMod.cleanEnv() })
 }
 
 /** The running daemon's processes → [{ name, pm_id, cwd, status }], or null (no daemon, or no command to ask it). */

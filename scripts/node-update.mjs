@@ -48,6 +48,7 @@ const records = require('../lib/deploy/node-records.cjs')
 const check = require('../lib/deploy/node-check.cjs')
 const ret = require('../lib/deploy/node-return.cjs')
 const envWrite = require('../lib/env-file-write.cjs')
+const paths = require('../lib/web4-items/paths.cjs')
 const notice = require('../lib/node/tg-build-notice.cjs')
 // 873-3: an update cut in the middle — found, decided and taken over (lib/deploy/update-cut.cjs); the lid and the agents of a return
 const cut = require('../lib/deploy/update-cut.cjs')
@@ -95,15 +96,49 @@ for (const k of Object.keys(env)) if (/^(__NEXT|NEXT_|AGI_|WEB4_COMMIT)/.test(k)
 Object.assign(env, machineEnv())
 
 let current = 'check'
-let say = (s) => console.log(s)
+// 1032 (✗ fractera.ai, 2026-12-28: «Detected unsettled top-level await» in the middle of a return — the process ran out of anything to wait
+// for and ended by itself, the state `running` for good): `signs` — the updater's own steps, counted by the watch below
+let signs = 0
+let say = (s) => { signs += 1; console.log(s) }
 // 873-3: what a recovery of this run must know if it is cut (power, a kill) stays in every write of the state — `backup` (its folder),
 // `modules` (`copied` once the copy of the core's node_modules is whole, before npm install; `none`), `child` (the pid of the child it
-// waits for: while that child lives, nobody takes the update over — lib/deploy/update-cut.cjs)
+// waits for: while that child lives, nobody takes the update over — lib/deploy/update-cut.cjs); 1032: `files` (how far a return went —
+// `givenBack` below), `at` (its last write)
 const progress = {}
 const write = (s) => {
   if (PREFLIGHT) return
+  signs += 1
   mkdirSync(dirname(STATE), { recursive: true })
-  writeFileSync(STATE, JSON.stringify({ pid: process.pid, startedAt, stage: current, updater: UPDATER, ...progress, ...s }, null, 2) + '\n')
+  writeFileSync(STATE, JSON.stringify({ pid: process.pid, startedAt, stage: current, updater: UPDATER, at: new Date().toISOString(), ...progress, ...s }, null, 2) + '\n')
+}
+// 1032: THE END OF THIS PROCESS IS NEVER SILENT. The watch holds the process while the run goes on (nothing it waits for has to), and ends it
+// after 15 minutes of a free loop with no step and no child — a wait nobody bounded. However the process ends with its state still
+// `running` — that watch, an error nobody caught, a call to exit — its last act starts the return again outside itself (update-cut.cjs
+// takeOver: two tries, then the end is written and said). A kill gives no last act: the launcher (node-update-run.mjs) looks after it.
+const WATCH = { everyMs: 15_000, ticks: 60 }
+let quiet = 0
+let seen = -1
+const watch = setInterval(() => {
+  quiet = signs === seen && !progress.child ? quiet + 1 : 0
+  seen = signs
+  if (quiet < WATCH.ticks) return
+  say(`\n🛑 обновление ${Math.round(WATCH.everyMs * WATCH.ticks / 60_000)} минут не делает ни одного шага — процесс заканчивается, узел доводит возврат сам`)
+  process.exit(14)
+}, WATCH.everyMs)
+if (PREFLIGHT) watch.unref()
+process.on('exit', (code) => {
+  if (PREFLIGHT) return
+  try {
+    const s = JSON.parse(readFileSync(STATE, 'utf8'))
+    if (s.state !== 'running' || s.pid !== process.pid || s.startedAt !== startedAt) return
+    say(`\n🛑 процесс обновления закончился сам на шаге «${s.stage}» (код ${code}) — узел доводит возврат другим процессом`)
+    cut.takeOver(ROOT, { ...s, child: null }, { from: 'exit', why: `процесс закончился сам, код ${code}`, scripts: HERE, say })
+  } catch (e) { say(`возврат не передан: ${e instanceof Error ? e.message : e}`) }
+})
+/** 1032: a wait with an end of its own — nothing the network does holds the end of an update; `null` when it did not come in time. */
+function within(ms, work) {
+  let timer
+  return Promise.race([Promise.resolve().then(work), new Promise((r) => { timer = setTimeout(() => r(null), ms) })]).finally(() => clearTimeout(timer))
 }
 const stage = (name, words) => { current = name; write({ state: 'running' }); say(`\n── ${words}`) }
 // 719: обновление, кончившееся до сборки ядра, будит главного агента само (`agent-return.mjs --update-stopped`, вне дерева ядра);
@@ -156,7 +191,11 @@ async function endWith(state, extra, word) {
   let cause = null
   if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER) { try { cause = causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } catch { /* no log */ } }
   let told = null
-  try { const t = await notice.updateEnd(ROOT, { ...word, cause: [word.cause, cause?.detail].filter(Boolean).join(' — ') }); told = { text: t.text, count: t.told } } catch { /* the panel still has the reason */ }
+  try {
+    const full = { ...word, cause: [word.cause, cause?.detail].filter(Boolean).join(' — ') }
+    const t = await within(60_000, () => notice.updateEnd(ROOT, full))
+    told = t ? { text: t.text, count: t.told } : { text: notice.updateWords(notice.langOf(ROOT), full), count: 0 } // Telegram did not answer: the panel has the words
+  } catch { /* the panel still has the reason */ }
   // 877-2 (Roma 2316; measured 2026-11-30: fractera.ai's update stopped on a guard and no report was made — only a failed core BUILD
   // reported): every failed update is a report for Fractera's developer — queued, signed, cleaned, and shown to the person, who sends
   // it or not (877-3). Never on the creator's node; a refusal (the node's own edit, a deploy running) is no defect of the core.
@@ -172,7 +211,7 @@ async function endWith(state, extra, word) {
           expected: release ? `the node updated to Fractera ${release} and checked` : 'the node updated and checked',
           got: String(extra.reason ?? '').slice(0, 600),
         }, nodeFacts(ROOT))
-        if (out.queued) await cc.toPerson(ROOT, out.queued)
+        if (out.queued) await within(30_000, () => cc.toPerson(ROOT, out.queued))
       }
     } catch { /* the update's end never waits for the report */ }
   }
@@ -188,7 +227,7 @@ if (RECOVER) {
     mkdirSync(join(ROOT, 'logs'), { recursive: true })
     const fd = openSync(process.env.FRACTERA_BUILD_LOG || join(ROOT, 'logs', 'node-update.log'), 'a')
     OUT = ['ignore', fd, fd]
-    say = (s) => { try { writeSync(fd, `${s}\n`) } catch { /* the state still says it */ } }
+    say = (s) => { signs += 1; try { writeSync(fd, `${s}\n`) } catch { /* the state still says it */ } }
   } catch { /* no log — the state says everything */ }
 }
 function run(cmd, args, label) {
@@ -272,6 +311,7 @@ async function recoverCut(dead, { prelude = false } = {}) {
   progress.cut = c
   // who took it over: the core's start, the agents' waiter (the launcher's claim says), the next press, or a hand
   progress.from = dead.from ?? (prelude ? 'press' : 'hand')
+  if (dead.tries) progress.tries = dead.tries
   current = 'recover'
   write({ state: 'running' })
   const disk = cut.diskOf(ROOT, c)
@@ -289,6 +329,16 @@ async function recoverCut(dead, { prelude = false } = {}) {
   const rec = disk.before
   const oldReg = readJson(join(dir, 'web4-items.json'))
   const retired = retiredSince(oldReg)
+  // 1032: a run that died after its files were back is judged by the node, not by its record — maybe hours have passed
+  const healed = await healedNode(c, rec, disk, dir)
+  if (healed?.ok) {
+    say('узел с тех пор исправлен и отвечает — возвращать нечего: код прежний, ядро и элементы отвечают, сделанное после обрыва остаётся')
+    try { ret.dropCopies(ROOT, { before: rec, keptFile: join(dir, 'kept.jsonl'), say }) } catch (e) { say(`  копии оборванного обновления удалены не все: ${e.message}`) }
+    dropEnvCopies()
+    if (prelude) return { returned: true, healed: true, failures: [], cut: c }
+    return endCut('healed', c, { returned: true, recovered: 'healed', n: answering(healed.look) })
+  }
+  for (const l of healed?.failures ?? []) say(`  ✗ ${l}`)
   if (way === 'verify') {
     const look = await check.settle(ROOT, rec.look, { commit: git(['rev-parse', '--short', 'HEAD']).out, builtAfter: c.startedAt, allowGone: retired, ...SETTLE })
     for (const l of look.failures) say(`  ✗ ${l}`)
@@ -297,29 +347,86 @@ async function recoverCut(dead, { prelude = false } = {}) {
     way = 'return'
   }
   if (way === 'forward') return forwardCut(c, rec, { from: c.stage, retired, prelude })
-  return returnCut(c, rec, dir, oldReg, { prelude })
+  return returnCut(c, rec, dir, oldReg, { prelude, broken: healed })
+}
+
+/**
+ * 1032 (fractera.ai, 2026-12-28: the return had given everything back and died at its last look; its agent mended the node by hand — ports,
+ * switches, elements born since — and the next update would have rolled the registry back to the record of the morning). When the dead run
+ * had already given the code and the registry back, they are the node's own again and are never returned a second time; what is left of its
+ * return is read from the disk and asked of the node.
+ * → null (the files are not back: a return as always) | { ok: true, look } — nothing is left and everything the record knew answers |
+ *   { ok: false, failures, look, gone, core, ids } — the core's build and dependencies, the elements that are still to be returned.
+ */
+async function healedNode(c, rec, disk, dir) {
+  if (cut.ORDER.indexOf(c.stage) < cut.ORDER.indexOf('registry') || disk.lidClosed || disk.itemsAside) return null
+  if (git(['rev-parse', 'HEAD']).out !== rec.head || git(['rev-parse', '-q', '--verify', 'MERGE_HEAD']).ok) return null
+  if (!c.files) {
+    // a run of an older version did not say it: `git reset` leaves the committed registry, the return writes the node's own after it
+    const [now, kept, head] = [readFileSafe(REGISTRY), readFileSafe(join(dir, 'web4-items.json')), git(['show', `HEAD:${REGISTRY_REL}`], { raw: true }).out]
+    if (kept !== null && kept !== head && now === head) return null
+  }
+  const died = Date.parse(c.lastAt ?? '') // whatever was written after it is somebody's work, never the dead run's
+  const newer = (f) => { try { return statSync(f).mtimeMs > died } catch { return false } }
+  const services = readJson(REGISTRY)?.services ?? []
+  const at = new Map(services.map((s) => [s.id, paths.itemDirAt(ROOT, s.id, s.kind)]))
+  const gone = rec.look.elements.map((e) => e.id).filter((id) => !at.has(id))
+  const left = c.files === 'all' ? [] : rec.elements.filter((b) => {
+    const now = at.get(b.id)
+    if (!now || b.stamp === null || resolve(ROOT, b.dir) !== resolve(now)) return false // gone, never installed, or moved to another address since
+    const stamp = join(now, '.install-stamp.json')
+    return readFileSafe(stamp) !== b.stamp && !newer(stamp)
+  }).map((b) => b.id)
+  const mods = c.files === 'all' ? false : modulesOf(c)
+  const coreLeft = (mods === true && existsSync(ret.modulesCopy(ROOT))) || (mods === 'none' && existsSync(join(ROOT, 'node_modules')))
+    || (!!rec.coreBuildId && disk.buildId !== rec.coreBuildId && !newer(join(ROOT, '.next', 'BUILD_ID')))
+  // a return of an older version started elements with the core's marks: they answer 200 and work without their own keys
+  try { ret.cleanMarked(ROOT, say) } catch (e) { say(`  ✗ окружение элементов не проверено: ${e.message}`) }
+  say(`код и реестр уже вернулись до обрыва${left.length || coreLeft ? `; остались: ${[coreLeft ? 'ядро' : '', ...left].filter(Boolean).join(', ')}` : ' — спрашиваю сам узел, отвечает ли он'}`)
+  const l = await check.settle(ROOT, rec.look, { allowGone: gone, knownOnly: true, waitMs: left.length || coreLeft ? 0 : Math.min(SETTLE.waitMs, 20_000), gapMs: Math.min(SETTLE.gapMs, 3_000) })
+  // the build that answers: the record's, or one made by a hand after the run died — never the one the dead run built
+  const [was, now] = [rec.look.core.health.builtAt, l.after.core.health.builtAt]
+  const foreign = !!was && !!now && now !== was && !(Date.parse(now) > died)
+  if (l.ok && !foreign && !left.length && !coreLeft && c.files !== 'back') return { ok: true, look: l.after }
+  const known = new Map(rec.look.elements.map((e) => [e.id, e]))
+  return {
+    ok: false, look: l.after, gone,
+    failures: [...l.failures, ...(foreign ? ['ядро работает на сборке оборванного обновления'] : [])],
+    core: coreLeft || foreign || (rec.look.core.health.ok && !l.after.core.health.ok) || (rec.look.core.page.ok && !l.after.core.page.ok),
+    ids: new Set([...left, ...l.after.elements.filter((e) => !e.off && known.has(e.id) && check.answered(known.get(e.id)) && !check.answered(e)).map((e) => e.id)]),
+  }
+}
+/** The copy of the core's node_modules this run made: true, 'none' (there were none before it), or false. A run of 873-2 did not say: its
+ * copy is taken when it was made after the run began and the run was past npm install. */
+function modulesOf(c) {
+  if (c.modules === 'copied') return true
+  if (c.modules === 'none') return 'none'
+  let madeAfter = false
+  try { madeAfter = statSync(ret.modulesCopy(ROOT)).mtimeMs >= Date.parse(c.startedAt ?? '') } catch { /* no copy */ }
+  return cut.ORDER.indexOf(c.stage) > cut.ORDER.indexOf('deps') && madeAfter
 }
 
 /** The whole node back to the cut run's record. */
-async function returnCut(c, rec, dir, oldReg, { prelude }) {
+async function returnCut(c, rec, dir, oldReg, { prelude, broken = null }) {
   // the elements' folder first: a cut core build moved it aside, and the return works inside it
   if (lid.itemsBack(ROOT, say)) say('  папка элементов вернулась в ядро (её вынесла оборванная сборка)')
   // who works now, kept beside whom the cut build had stopped — the lid stops them, the waiter brings them back (endCut)
-  if (process.env.FRACTERA_NO_WAKE !== '1') try { await agents.noteBefore(ROOT, 'update', say, { keep: true }) } catch { /* nobody to bring back */ }
+  if (process.env.FRACTERA_NO_WAKE !== '1') try { await within(60_000, () => agents.noteBefore(ROOT, 'update', say, { keep: true })) } catch { /* nobody to bring back */ }
   const disk = cut.diskOf(ROOT, c)
   const known = new Set((oldReg?.services ?? []).map((s) => s.id))
-  const newIds = (readJson(REGISTRY)?.services ?? []).map((s) => s.id).filter((id) => !known.has(id))
+  // 1032: the files are back already (`broken`) — the registry is the node's own of today, whoever is new in it stays, and only what does not
+  // answer is given back: the core's build when the core is silent, an element when that element is
+  const newIds = broken ? [] : (readJson(REGISTRY)?.services ?? []).map((s) => s.id).filter((id) => !known.has(id))
   // the core's build moved only from the core build on; its copy is taken only when it is this update's (update-cut.cjs diskOf)
   const buildTouched = cut.ORDER.indexOf(c.stage) >= cut.ORDER.indexOf('core') || c.stage === 'check'
-  // the copy of the core's node_modules only when the cut run said it was whole (a run of 873-2 did not say: its copy is taken when it
-  // was made after the run began and the run was past npm install)
-  const copyDir = ret.modulesCopy(ROOT)
-  let madeAfter = false
-  try { madeAfter = statSync(copyDir).mtimeMs >= Date.parse(c.startedAt ?? '') } catch { /* no copy */ }
-  const modules = c.modules === 'copied' ? true : c.modules === 'none' ? 'none' : (cut.ORDER.indexOf(c.stage) > cut.ORDER.indexOf('deps') && madeAfter)
+  const modules = modulesOf(c) // the copy of the core's node_modules only when the cut run said it was whole
   const r = await ret.returnAll(ROOT, {
-    before: rec, keptFile: join(dir, 'kept.jsonl'), filesBack: () => ret.filesBack(ROOT, dir, rec, { git, say }),
-    newIds, lid: true, coreBuilt: buildTouched && disk.copyIsThis, modules, ensureOnline: true, say, settle: SETTLE,
+    before: rec, keptFile: join(dir, 'kept.jsonl'),
+    filesBack: broken ? () => {} : () => { ret.filesBack(ROOT, dir, rec, { git, say }); givenBack('back') },
+    back: () => givenBack('all'),
+    newIds, lid: broken ? broken.core : true, coreBuilt: (!broken || broken.core) && buildTouched && disk.copyIsThis, modules: !broken || broken.core ? modules : false,
+    ...(broken ? { only: broken.ids, judge: { builtAt: null, allowGone: broken.gone, knownOnly: true } } : {}),
+    ensureOnline: true, say, settle: SETTLE,
   })
   for (const l of r.failures) say(`  ✗ ${l}`)
   for (const l of r.notes) say(`  · ${l}`)
@@ -333,7 +440,7 @@ async function forwardCut(c, rec, { from, retired, look = null, prelude }) {
   const at = cut.ORDER.indexOf(from)
   const warnings = []
   if (at <= cut.ORDER.indexOf('after')) {
-    await require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('update', ROOT, { waitAll: true })
+    await within(300_000, () => require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('update', ROOT, { waitAll: true }))
     if (retired.length) {
       const r = node('element-retire.mjs', ...retired)
       if (!(await run(r[0], r[1], `npm run element:retire -- ${retired.join(' ')}`))) warnings.push(`снятые элементы ${retired.join(', ')} убраны не полностью — npm run element:retire -- ${retired.join(' ')}`)
@@ -370,10 +477,12 @@ async function endCut(kind, c, x) {
   if (kind === 'finished') return endWith('done', { ...rest, changes, head, cut: c }, { kind: 'finished', stage: c.stage, changes, head, n })
   const reason = kind === 'untouched'
     ? `обновление оборвалось на шаге «${where}» (компьютер выключился или процесс остановили) ещё до первой правки — узел не тронут; повторить можно в любой момент`
+    : kind === 'healed'
+      ? `обновление оборвалось на шаге «${where}»; узел стоит на прежней версии и отвечает — возвращать было нечего; повторить можно в любой момент; журнал — logs/node-update.log`
     : kind === 'returned'
       ? `обновление оборвалось на шаге «${where}» (компьютер выключился или процесс остановили) — узел вернулся как был и проверил себя (ядро, вход, данные, элементы); повторить можно в любой момент; журнал — logs/node-update.log`
       : `обновление оборвалось на шаге «${where}», и узел вернулся не полностью: ${what}; журнал — logs/node-update.log`
-  return endWith('failed', { ...rest, reason, cut: c }, { kind, stage: c.stage, cut: true, what, n })
+  return endWith('failed', { ...rest, reason, cut: c }, { kind: kind === 'healed' ? 'returned' : kind, stage: c.stage, cut: true, what, n })
 }
 
 // 707-3: два неправильных запуска — отказ ДО любой правки и без записи итога. ✗ Узел владельца 2026-11-09: `npm run node:update -- --help`
@@ -441,10 +550,10 @@ if (deadAtStart) {
     await endWith('failed', { reason: `предыдущее обновление оборвалось, и узел вернулся не полностью: ${r.failures.join('; ')} — журнал logs/node-update.log`, returned: false, cut: r.cut },
       { kind: 'partial', stage: r.cut.stage, cut: true, what: r.failures.join('; '), n: answering(r.look) })
   }
-  say('предыдущее обновление оборвалось — узел вернулся как был; это обновление идёт дальше')
+  say(r.healed ? 'предыдущее обновление оборвалось, узел уже был в порядке; это обновление идёт дальше' : 'предыдущее обновление оборвалось — узел вернулся как был; это обновление идёт дальше')
   // the return closed the lid: whom it stopped (and whom the cut build had stopped) come back now — this update's build notes them again
   if (r.look && process.env.FRACTERA_NO_WAKE !== '1') {
-    try { await agents.wakeAfter(ROOT, 'the node update before this one was cut in the middle (a power cut or a kill); the node returned whole to the version before it and checked itself, and the new update the person pressed goes on now') } catch { /* the record stays for the core's next start */ }
+    try { await within(120_000, () => agents.wakeAfter(ROOT, 'the node update before this one was cut in the middle (a power cut or a kill); the node returned whole to the version before it and checked itself, and the new update the person pressed goes on now')) } catch { /* the record stays for the core's next start */ }
   }
 }
 if (git(['rev-parse', '-q', '--verify', 'MERGE_HEAD']).ok) finish('refused', { reason: 'в папке узла не закончено слияние git — сначала его нужно закончить или отменить' })
@@ -537,6 +646,14 @@ let newIds = []
  * function a recovery of it uses after a cut (873-3, `lib/deploy/node-return.cjs` filesBack); the early rollback's part, `returnAll` too. */
 function filesBack() {
   ret.filesBack(ROOT, BACKUP, before, { git, say })
+  givenBack('back')
+}
+/** 1032: how far this return went, in the state: `back` — the code and the registry are the node's own again (never returned a second time,
+ * hours later, over what was changed since), `all` — nothing is left to return, only the look. A recovery says it of the run it returns. */
+function givenBack(how) {
+  if (progress.cut) progress.cut = { ...progress.cut, files: how }
+  else progress.files = how
+  write({ state: 'running' })
 }
 
 /** Before the guards passed: the files, the registry and the core's dependencies back; the node never stopped — one short look. */
@@ -548,6 +665,7 @@ async function rollback(what) {
   else if (modulesCopied) ret.modulesBack(ROOT, say)
   // 873-4 (a real server, scenario A1): no element moved before the guards — the record's env copies in their data folders only go
   dropEnvCopies()
+  givenBack('all')
   const s = await check.settle(ROOT, before.look, { builtAt: before.look.core.health.builtAt ?? null, waitMs: Math.min(SETTLE.waitMs, 60_000), gapMs: Math.min(SETTLE.gapMs, 5_000) })
   for (const l of s.failures) say(`  ✗ ${l}`)
   await endWith('failed', {
@@ -560,7 +678,7 @@ async function rollback(what) {
 async function returnWhole(what, { coreStartedNew = false } = {}) {
   returning = true
   say(`\n── возврат всего узла: «${what}» не прошёл — код, зависимости и сборка ядра, элементы и реестр возвращаются к записи до обновления`)
-  const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, newIds, coreBuilt, coreStartedNew, modules: modulesCopied, say, settle: SETTLE })
+  const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, back: () => givenBack('all'), newIds, coreBuilt, coreStartedNew, modules: modulesCopied, say, settle: SETTLE })
   for (const l of r.failures) say(`  ✗ ${l}`)
   // 910-8 (fractera.ai, Telegram 3801): the vector store answered 503 after a return — embeddings' live process held another key than
   // the node; the return ends by asking embeddings with the node's key, and a refusal is mended here (lib/deploy/embed-mend.mjs)
@@ -742,6 +860,8 @@ try {
   // ── 8½. проверка — узел смотрит на себя без модели (873-2) ───────────────────────────────────────────────────────────────
   // 873-3: `verify`, not a second `check` — a recovery tells the post-build check from the first stage by its name
   stage('verify', 'проверка узла после сборки: ядро, вход, данные, каждый элемент, перезапуски')
+  // 1032: whoever started an element with the core's marks (this update, an older one, a hand), it does not work on with them
+  try { ret.cleanMarked(ROOT, say) } catch (e) { say(`  ✗ окружение элементов не проверено: ${e.message}`) }
   const look = await check.settle(ROOT, before.look, { commit: newHead, builtAfter: startedAt, allowGone: retired, ...SETTLE })
   for (const line of check.words(look.after)) say(`  ${line}`)
   for (const n of look.notes) say(`  · ${n}`)
@@ -752,7 +872,7 @@ try {
   // ── 9. после проверки — необратимое: каталог, снятые элементы, база навыков, уборка копий ──────────────────────────────────
   // 662-1: каталог «Все проекты» — от НОВОГО ядра. ✗ Замерено на узле владельца 2026-11-06: каталог шага 7 (`services-install`) отправлял
   // ещё прежний сервер ядра — элементы получали каталог по старым правилам до следующего действия человека.
-  await require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('update', ROOT, { waitAll: true })
+  await within(300_000, () => require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('update', ROOT, { waitAll: true }))
   // 716: the retired natives — 873-2: only now, after the check, so a return never meets a moved folder.
   if (retired.length) {
     const r = node('element-retire.mjs', ...retired)
@@ -764,7 +884,7 @@ try {
   const graph = (readJson(REGISTRY)?.services ?? []).find((s) => s.id === 'graph')
   if (graph?.port && !power.isOff(graph)) {
     for (let i = 0; i < 45; i++) {
-      try { if ((await fetch(`http://127.0.0.1:${graph.port}/api/health`, { signal: AbortSignal.timeout(2000) })).ok) break } catch { /* ещё поднимается */ }
+      if ((await check.probe(`http://127.0.0.1:${graph.port}/api/health`, 2000)).status === 200) break // ещё поднимается
       await new Promise((r) => setTimeout(r, 2000))
     }
   }

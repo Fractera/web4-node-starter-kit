@@ -36,6 +36,7 @@
 // постоянными аргументами. `windowsHide: true` — каждому порождённому процессу,
 // иначе на экране человека мигают чёрные окна консоли.
 
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, cpSync, renameSync, statSync, appendFileSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { spawnSync, spawn } from 'node:child_process'
@@ -80,18 +81,8 @@ const missingForeign = []
 // увидев эту метку, считает окружение уже прочитанным и НЕ читает свой `.env.local`: дверь настроек
 // писала мимо `DESIGN_CONFIG_PATH` внутрь сборки. Тот же класс, что метки сессии Claude Code (267).
 // Поэтому каждый элемент получает окружение машины, а не узла: своё он прочитает из своего файла.
-function childEnv() {
-  const own = new Set(typeof nodeEnv === 'undefined' ? [] : [...nodeEnv.keys()])
-  const out = {}
-  for (const [k, v] of Object.entries(process.env)) {
-    if (k.startsWith('__NEXT') || k.startsWith('NEXT_') || k.startsWith('WEB4_') || own.has(k)) continue
-    if (k === 'PORT' || k === 'HOSTNAME' || k === 'NODE_ENV') continue
-    // 353-3: журнал хода — дело одного развёртывания; pm2 сохранил бы его в окружении службы навсегда.
-    if (k === 'FRACTERA_LIVE_LOG') continue
-    out[k] = v
-  }
-  return out
-}
+// 1032: this rule, for every start of the node, is lib/node/clean-env.cjs — the names of the node's own file, the marks, one run's log.
+const childEnv = () => cleanEnvMod.cleanEnv({ root: ROOT })
 
 // ── Запуск чужой программы. Один вход, чтобы правила Windows не разъехались.
 function run(cmd, args, cwd, { quiet = false, env = {} } = {}) {

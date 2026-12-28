@@ -31,11 +31,9 @@ const freeArg = args.includes('--free') ? Number(args[args.indexOf('--free') + 1
 const IS_WIN = process.platform === 'win32'
 const MB = 1048576
 
-function childEnv() {
-  const env = {}
-  for (const [k, v] of Object.entries(process.env)) if (!/^(__NEXT|NEXT_|AGI_)/.test(k) && !['PORT', 'HOSTNAME', 'NODE_ENV'].includes(k)) env[k] = v
-  return env
-}
+// 1032: one clean environment for every start (lib/node/clean-env.cjs)
+const { cleanEnv } = require('../lib/node/clean-env.cjs')
+const childEnv = () => cleanEnv({ root: ROOT })
 function pm2List() {
   const r = spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', ['jlist'], { cwd: ROOT, shell: IS_WIN, windowsHide: true, env: childEnv(), encoding: 'utf8' })
   try { return JSON.parse((r.stdout || '').slice((r.stdout || '').indexOf('['))) } catch { return [] }

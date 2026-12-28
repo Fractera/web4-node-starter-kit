@@ -25,6 +25,7 @@ import { addressOf } from '../lib/web4-items/address-file.mjs'
 import elementWall from '../lib/hosting/element-wall.cjs'
 import publicAuthMod from '../lib/domain/public-auth.cjs'
 import tgMenu from '../lib/node/tg-menu.cjs'
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 
 const ROOT = join(paths.ITEMS_DIR, '..')
 const IS_WIN = process.platform === 'win32'
@@ -37,7 +38,7 @@ const say = (m) => { const line = `${new Date().toISOString()} ${m}`; console.lo
 const save = (s) => { try { mkdirSync(join(ROOT, 'data', 'services', id), { recursive: true }); writeFileSync(STATE, JSON.stringify({ ...s, at: new Date().toISOString() }, null, 2) + '\n') } catch { /* состояние не главное */ } }
 // 🛑 Чистое окружение для pm2: перенос зовёт дверь ядра (сервер Next), и без чистки элемент получил бы `__NEXT_PROCESSED_ENV` ядра
 // и не прочитал бы свой `.env.local` (✗ найдено 2026-09-30 на «Принять», тот же механизм).
-const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !(k.startsWith('__NEXT') || k.startsWith('NEXT_') || k.startsWith('WEB4_') || k === 'PORT' || k === 'HOSTNAME' || k === 'NODE_ENV')))
+const cleanEnv = cleanEnvMod.cleanEnv({ root: ROOT })
 const run = (args) => spawnSync(pm2, args, { cwd: ROOT, encoding: 'utf8', shell: IS_WIN, windowsHide: true, env: cleanEnv })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const alive = (pid) => { try { process.kill(pid, 0); return true } catch (e) { return e?.code === 'EPERM' } }

@@ -27,6 +27,14 @@
 // node · (r) a power cut past the check → resurrect → finished forward · (s) the agents' waiter meets the dead updater → launches the
 // recovery · (t) a dead update cut before its record → untouched · (u) negative control: a target without `// @recover v1` → after the
 // same power cut the node is NOT as before · (v) the decision table, the liveness of a state, the stale locks.
+// 1032, part 1 (✗ fractera.ai, 2026-12-28: the return put everything back, and at its last look the updater ended by itself — `running` for
+// good, nobody told, the vector store started with the core's environment; its next update would have rolled the mended node back): (A) a
+// network call that never ends, in the return → the return still ends, written and said · (B) the updater ends by itself → its return is
+// taken over at once · (E) the updater killed (−9), the core never down → the launcher takes it over · (C) a dead update on a node mended
+// since → nothing is returned, a port changed since stays · (D) an update started with the core's marks → no element carries them after ·
+// (G) a return killed in its own middle, some elements returned and some not → what is left is returned, nothing twice ·
+// (F) every return dies → two tries, then the end is written, the lid open, the person told — never a silent `running`.
+// `NODE_UPDATE_TREE=<commit>` — the nodes are built from that version's files: the same cases on the old code are their negative control.
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
@@ -34,7 +42,7 @@ import { createServer } from 'node:net'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const KIT = join(REPO, 'scripts', 'test-kit')
@@ -60,7 +68,7 @@ let passed = 0
 // `NODE_UPDATE_PORTS=<first port>`, else they take each other's ports and count each other's temporary copies.
 const ONLY = process.env.NODE_UPDATE_ONLY ? process.env.NODE_UPDATE_ONLY.split(',') : null
 const t = async (name, fn) => {
-  const letter = /^\((\w)\)/.exec(name)?.[1]
+  const letter = /^\((\w)\)/.exec(name)?.[1] ?? /^(\d{3}-\w+)/.exec(name)?.[1]
   if (ONLY && letter && !ONLY.includes(letter)) return console.log(`  - ${name} (skipped: NODE_UPDATE_ONLY)`)
   await fn(); passed += 1; console.log(`  ✓ ${name}`)
 }
@@ -100,9 +108,9 @@ const killAll = (file) => { for (const a of Object.values(stub(file))) if (alive
 const stubs = []
 
 try {
-  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE] = await freePorts(6, Number(process.env.NODE_UPDATE_PORTS) || 25400)
+  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE, MOVED] = await freePorts(7, Number(process.env.NODE_UPDATE_PORTS) || 25400)
   const work = join(base, 'forkwork'); mkdirSync(work)
-  const tar = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', 'HEAD'], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
+  const tar = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', process.env.NODE_UPDATE_TREE || 'HEAD'], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
   assert.equal(tar.status, 0, String(tar.stderr))
   assert.equal(spawnSync('tar', ['-xf', '-'], { cwd: work, input: tar.stdout }).status, 0)
 
@@ -475,10 +483,10 @@ try {
   const readJsonFile = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')) } catch { return null } }
   /** The update started as the door starts it (node-update-run.mjs: its output and FRACTERA_BUILD_LOG are logs/node-update.log — so the core
    * build runs in the update's own child, never re-spawned, and a cut kills the real build), by this test — its process ours to kill. */
-  function startUpdate(n, extra) {
+  function startUpdate(n, extra, by = 'node-update-stage0.mjs') {
     const log = join(n.dir, 'logs', 'node-update.log')
     const fd = openSync(log, 'w')
-    const child = spawn(process.execPath, [join(n.dir, 'scripts', 'node-update-stage0.mjs')], { cwd: n.dir, env: { ...n.env, FRACTERA_BUILD_LOG: log, ...extra }, stdio: ['ignore', fd, fd], windowsHide: true })
+    const child = spawn(process.execPath, [join(n.dir, 'scripts', by)], { cwd: n.dir, env: { ...n.env, FRACTERA_BUILD_LOG: log, ...extra }, stdio: ['ignore', fd, fd], windowsHide: true })
     return { child, out: () => { try { return readFileSync(log, 'utf8') } catch { return '' } } }
   }
   /** The update's processes die where the hang point holds them: the hanging stand-in, the child the updater waits for, the updater, stage 0. */
@@ -491,10 +499,10 @@ try {
   const boot = (n) => spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'resurrect'], { cwd: n.dir, env: n.env, windowsHide: true })
   const ended = (n) => state(n.dir).state !== 'running'
   const coreAnswers = async () => (await fetch(`http://127.0.0.1:${CORE}/api/health`, { signal: AbortSignal.timeout(1000) })).ok
-  const cutCase = async (name, extra, at) => {
+  const cutCase = async (name, extra, at, by) => {
     const n = await prepare(name); const was = snapshot(n)
     const mark = join(base, `hang-${name}`)
-    const u = startUpdate(n, { ...extra, FAKE_HANG_MARK: mark })
+    const u = startUpdate(n, { ...extra, FAKE_HANG_MARK: mark }, by)
     await until(() => existsSync(mark) && readFileSync(mark, 'utf8').length > 0, 180_000, `the hang point of (${name})${u.out().slice(-1500)}`)
     assert.equal(state(n.dir).stage, at, u.out().slice(-1500))
     return { n, was, u, mark }
@@ -623,6 +631,108 @@ try {
     mkdirSync(join(repo, '.git', 'refs', 'heads'), { recursive: true }); writeFileSync(join(repo, '.git', 'refs', 'heads', 'main.lock'), '')
     assert.deepEqual(c.staleLocks(repo).map((p) => p.replace(/\\/g, '/')), ['.git/index.lock'], 'an old lock goes, a fresh one stays')
     assert.equal(existsSync(join(repo, '.git', 'refs', 'heads', 'main.lock')), true)
+  })
+  // ── 1032, part 1: the return always ends, and an element never starts with the core's environment ─────────────────────────────────
+  const deadNet = (how) => ({ DEAD_NET: how, NODE_OPTIONS: `--import=${pathToFileURL(join(KIT, 'dead-net.mjs')).href}` })
+  const marked = (n) => Object.entries(stub(n.env.PM2_STUB_STATE)).filter(([k, a]) => /^fractera-svc-/.test(k) && a.marked).map(([k]) => k)
+  target('alpha v0.0.2 — a good tag; the core build fails and the network dies in the return', pin('v0.0.2'))
+  await t('(A) a network call that never ends, in the return → the return ends: everything back, written, said — never `running`', async () => {
+    const n = await prepare('A'); const was = snapshot(n)
+    const r = update(n, { FAKE_CORE_BUILD: 'fail', ...deadNet('never@core') })
+    const s = state(n.dir)
+    assert.equal(s.state, 'failed', `the state: ${s.state}, the updater's code ${r.status}${tail(r)}`)
+    assert.equal(s.stage, 'core'); assert.equal(s.returned, false, 'it could not look, and says so')
+    assert.match(s.told?.text ?? '', /^🔴 /, 'the person is told')
+    assert.deepEqual(snapshot(n), was, tail(r))
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(B) the updater ends by itself at the last look of a return → taken over at once → as before, checked, said', async () => {
+    const n = await prepare('B'); const was = snapshot(n)
+    const r = update(n, { FAKE_CORE_BUILD: 'fail', ...deadNet('die@core') })
+    await until(() => ended(n), 60_000, `the end of a return cut from inside (code ${r.status})${tail(r)}`)
+    const s = state(n.dir)
+    assert.equal(s.from, 'exit', 'taken over by the end of the updater itself'); assert.equal(s.tries, 1)
+    asBefore(n, was, r, 'core')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.5 — its build never ends, the updater is killed', pin('v0.0.5'))
+  await t('(E) the updater killed (−9) in the elements\' stage, the core up → the launcher takes it over → as before, nobody pressed anything', async () => {
+    const { n, was, u, mark } = await cutCase('E', { FRACTERA_RUNNER_GRACE_MS: '300' }, 'elements', 'node-update-run.mjs')
+    const s0 = state(n.dir)
+    for (const pid of [Number(readFileSync(mark, 'utf8')), s0.child, s0.pid]) kill(pid)
+    await until(() => ended(n), 90_000, `the launcher's recovery${u.out().slice(-2500)}`)
+    const s = state(n.dir)
+    assert.equal(s.from, 'runner'); assert.equal(s.recovered, 'return', u.out().slice(-2500))
+    asBefore(n, was, { stdout: u.out() }, 'elements')
+    await until(() => !alive(u.child.pid), 20_000, 'the launcher leaves once the update has ended')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.3 — its build fails on a node with the core\'s marks', pin('v0.0.3'))
+  await t('(D) an update started with the core\'s marks, an element already carrying them → after the return no element does', async () => {
+    const n = await prepare('D'); const was = snapshot(n)
+    assert.equal(spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'start', 'ecosystem.config.cjs', '--only', 'fractera-svc-solo'], { cwd: n.dir, env: { ...n.env, __NEXT_PROCESSED_ENV: 'true' }, windowsHide: true }).status, 0)
+    assert.deepEqual(marked(n), ['fractera-svc-solo'], 'before: solo carries the mark, as an element started from an agent\'s terminal does')
+    const r = update(n, { __NEXT_PROCESSED_ENV: 'true' })
+    assert.deepEqual(marked(n), [], `elements carry the core's mark after the return${tail(r)}`)
+    asBefore(n, was, r, 'elements')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.3 — its build fails, and the return is killed in its middle', pin('v0.0.3'))
+  if (process.platform !== 'win32') await t('(G) a return killed (−9) between two elements → the launcher\'s return gives back what is left → as before', async () => {
+    const n = await prepare('G'); const was = snapshot(n)
+    const trap = join(base, 'trap-G'); writeFileSync(trap, 'delete fractera-svc-beta')
+    const u = startUpdate(n, { FRACTERA_RUNNER_GRACE_MS: '300', PM2_STUB_KILL_CALLER: trap }, 'node-update-run.mjs')
+    await until(() => ended(n), 180_000, `the end of a return cut in its middle${u.out().slice(-2500)}`)
+    assert.equal(existsSync(trap), false, 'the return was killed where it was meant to be')
+    const s = state(n.dir)
+    assert.equal(s.from, 'runner'); assert.match(u.out(), /код и реестр уже вернулись до обрыва/)
+    asBefore(n, was, { stdout: u.out() }, 'elements')
+    await until(() => !alive(u.child.pid), 20_000, 'the launcher leaves once the update has ended')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.2 — a good tag, and every return dies', pin('v0.0.2'))
+  await t('(F) the updater and both returns end by themselves → the end is written after two tries, the core up, the person told', async () => {
+    const n = await prepare('F')
+    const r = update(n, { FAKE_CORE_BUILD: 'fail', ...deadNet('die@core,recover') })
+    await until(() => ended(n) && state(n.dir).told, 90_000, `an end after two dead returns (code ${r.status})${tail(r)}`)
+    const s = state(n.dir)
+    assert.equal(s.state, 'failed'); assert.equal(s.returned, false); assert.equal(s.stage, 'core'); assert.equal(s.tries, 2)
+    assert.match(s.reason, /возврат узла не дошёл до конца за 2 попытки/)
+    assert.match(s.told.text, /^🔴 /, 'the person is told')
+    assert.equal((await fetch(`http://127.0.0.1:${CORE}/api/health`, { signal: AbortSignal.timeout(3000) })).status, 200, 'the core answers')
+    await until(() => ours() === 0, 30_000, 'the last return\'s own copy to go')
+    // the next press still finds a node to update, not a dead end
+    const again = update(n)
+    assert.equal(state(n.dir).state, 'done', `${state(n.dir).reason}${tail(again)}`)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.2 — the next release for a node mended by hand', pin('v0.0.2'))
+  await t('(C) a dead update on a node mended since → the next press returns nothing: a port changed since stays, the update goes on', async () => {
+    const n = await prepare('C')
+    const first = update(n, { FAKE_CORE_BUILD: 'fail' })
+    const s = state(n.dir)
+    assert.equal(s.returned, true, tail(first))
+    // the server's state of 28 Dec: everything returned, the last look never written — `running` with a dead process
+    const gone = Number(spawnSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], { encoding: 'utf8' }).stdout)
+    writeFileSync(join(n.dir, 'data', 'node', 'node-update.json'), JSON.stringify({ pid: gone, startedAt: s.startedAt, stage: 'elements', state: 'running', updater: s.updater, backup: s.backup, modules: s.modules }, null, 2))
+    // hours later its agent moved an element to another port, and the born one has a commit of its own
+    const reg = JSON.parse(readFileSync(join(n.dir, REG), 'utf8'))
+    reg.services.find((x) => x.id === 'alpha').port = MOVED
+    writeFileSync(join(n.dir, REG), JSON.stringify(reg, null, 2) + '\n')
+    const inst = spawnSync(process.execPath, [join(n.dir, 'scripts', 'services-install.mjs'), '--only', 'alpha'], { cwd: n.dir, env: n.env, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
+    assert.equal(inst.status, 0, tail(inst))
+    // and solo was started by a hand in an agent's terminal: a good update leaves no element with the core's marks either
+    spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'start', 'ecosystem.config.cjs', '--only', 'fractera-svc-solo'], { cwd: n.dir, env: { ...n.env, __NEXT_PROCESSED_ENV: 'true' }, windowsHide: true })
+    await until(async () => check.verdict(null, await check.look(n.dir)).ok, 30_000, 'the mended node answers')
+    const r = update(n)
+    assert.deepEqual(marked(n), [], `an element carries the core's mark after a good update${tail(r)}`)
+    const e = state(n.dir)
+    const port = JSON.parse(readFileSync(join(n.dir, REG), 'utf8')).services.find((x) => x.id === 'alpha').port
+    assert.equal(port, MOVED, `the port set since was rolled back to ${port}${tail(r)}`)
+    assert.equal(e.state, 'done', `${e.reason}${tail(r)}`)
+    assert.match(r.stdout, /узел с тех пор исправлен и отвечает — возвращать нечего/, tail(r))
+    assert.match(r.stdout, /без окружения ядра: fractera-svc-solo/, 'and said')
+    killAll(n.env.PM2_STUB_STATE)
   })
   await t('(m) the one word: done, returned and not fully returned in the person\'s language; a held build message is taken by it', async () => {
     const notice = createRequire(import.meta.url)('../lib/node/tg-build-notice.cjs')

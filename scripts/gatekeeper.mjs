@@ -27,11 +27,9 @@ const COLD_START_MS = 120_000
 const log = (m) => console.log(`[gatekeeper ${new Date().toISOString()}] ${m}`)
 const guarded = new Map() // id → { port, server, waking, held: Socket[] }
 
-function childEnv() {
-  const env = {}
-  for (const [k, v] of Object.entries(process.env)) if (!/^(__NEXT|NEXT_|AGI_)/.test(k) && !['PORT', 'HOSTNAME', 'NODE_ENV'].includes(k)) env[k] = v
-  return env
-}
+// 1032: one clean environment for every start (lib/node/clean-env.cjs)
+const { cleanEnv } = require('../lib/node/clean-env.cjs')
+const childEnv = () => cleanEnv({ root: ROOT })
 function healthPath(entry) {
   try { return JSON.parse(readFileSync(path.join(paths.entryDir(entry), '.install-stamp.json'), 'utf8')).health || '/' } catch { return '/' }
 }

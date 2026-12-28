@@ -8,6 +8,7 @@
 // Запуск: `npm run check:process-env`. Проверка самого сторожа: `--from <файл с выводом pm2 jlist>`.
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 
 const IS_WIN = process.platform === 'win32'
 const fromAt = process.argv.indexOf('--from')
@@ -15,7 +16,7 @@ let list
 if (fromAt > 0) {
   list = JSON.parse(readFileSync(process.argv[fromAt + 1], 'utf8'))
 } else {
-  const r = spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', ['jlist'], { encoding: 'utf8', shell: IS_WIN, windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
+  const r = spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', ['jlist'], { encoding: 'utf8', shell: IS_WIN, windowsHide: true, maxBuffer: 64 * 1024 * 1024, env: cleanEnvMod.cleanEnv() })
   if (r.status !== 0) {
     console.error('pm2 jlist не ответил — проверить нечем')
     process.exit(2)
@@ -26,9 +27,7 @@ if (fromAt > 0) {
 const bad = []
 for (const p of list) {
   if (!/^fractera-svc-/.test(p.name) || /-watch$/.test(p.name)) continue
-  const e = p.pm2_env ?? {}
-  const env = { ...e, ...(e.env ?? {}) }
-  if (env.__NEXT_PROCESSED_ENV !== undefined) bad.push(p.name)
+  if (cleanEnvMod.carriesCore(p.pm2_env)) bad.push(p.name)
 }
 
 if (bad.length) {

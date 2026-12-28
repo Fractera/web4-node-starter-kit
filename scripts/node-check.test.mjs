@@ -4,10 +4,13 @@
 // left out); the verdict without a record and against one (an element already down before is no failure; a gone one is, unless allowed;
 // the core's commit); settle — it waits out a cold start, gives up after its limit, and tells a crash loop from an app that was already
 // restarting. Runs in CI on three systems with the other update tests.
+// 1032 — the question itself (`probe`): a healthy server that closes its idle connections is healthy after a long synchronous call of this process (`fetch`
+// calls it dead — the control), a silent server and a request that holds nothing both end in time, a redirect is followed, a circle ends.
 import assert from 'node:assert/strict'
 import { chmodSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
+import { spawn, spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 
@@ -119,6 +122,56 @@ try {
     jlist(3); setTimeout(() => jlist(5), 150)
     const known = await check.settle(root, { ...whole, growing: ['fractera-svc-data'] }, { waitMs: 1000, everyMs: 50, gapMs: 400 })
     assert.equal(known.ok, true, known.failures.join('\n')); assert.deepEqual(known.notes, ['fractera-svc-data перезапускался и до перемены (3 → 5)'])
+  })
+  await t('1032: only what the record knew is judged when asked so: an element born since and silent is not the update\'s', async () => {
+    registry([{ id: 'born-since', kind: 'user', port: deadPort }])
+    put(join(root, 'WEB4-ITEMS', 'user', 'born-since', '.install-stamp.json'), { health: '/api/health' })
+    const now = await check.look(root)
+    registry()
+    assert.deepEqual(check.verdict(whole, now).failures, ['born-since: дверь /api/health не отвечает (нет ответа)'], 'an update answers for what it added')
+    assert.equal(check.verdict(whole, now, { knownOnly: true }).ok, true, 'a return does not')
+  })
+  await t('1032: a healthy server closes its idle connections while this process is busy → «200» every time; fetch calls it dead (the control)', async () => {
+    const port = await serve((req, res) => { res.writeHead(200, { connection: 'keep-alive' }); res.end('ok'); setTimeout(() => req.socket.destroy(), 30) })
+    // the asking is a process of its own (the server lives in this one), in the order of `settle`: a pause, a long blocking call (`pm2 jlist` on
+    // a busy server), the question
+    const run = (code) => new Promise((done) => {
+      const c = spawn(process.execPath, ['-e', `
+        const { probe } = require(${JSON.stringify(join(import.meta.dirname, '..', 'lib', 'deploy', 'node-check.cjs'))})
+        const busy = () => { const end = Date.now() + 250; while (Date.now() < end); }
+        const url = 'http://127.0.0.1:${port}/'
+        ;(async () => { let bad = 0; for (let i = 0; i < 8; i++) { ${code}; await new Promise((r) => setTimeout(r, 1)); busy() } console.log('bad ' + bad) })()`], { stdio: ['ignore', 'pipe', 'inherit'] })
+      let out = ''; c.stdout.on('data', (d) => { out += d }); c.on('close', () => done(Number(/bad (\d+)/.exec(out)?.[1] ?? -1)))
+    })
+    assert.equal(await run("if ((await probe(url, 3000)).status !== 200) bad++"), 0, 'a new connection for every question')
+    assert.ok(await run("try { const r = await fetch(url, { signal: AbortSignal.timeout(3000) }); await r.arrayBuffer() } catch { bad++ }") > 0, 'the control: fetch takes the closed connection and says «no answer»')
+  })
+  await t('1032: a silent server, a page that never ends, a circle of redirects — every question ends in its own time', async () => {
+    const silent = await serve(() => {})
+    const t0 = Date.now()
+    assert.deepEqual(await check.probe(`http://127.0.0.1:${silent}/`, 300), { status: 0, text: '', error: 'не ответил вовремя' })
+    assert.ok(Date.now() - t0 < 2000)
+    const endless = await serve((req, res) => { res.writeHead(200); res.write('<html>') })
+    assert.equal((await check.probe(`http://127.0.0.1:${endless}/`, 300)).status, 200, 'it answers: its headers came')
+    assert.equal((await check.probe(`http://127.0.0.1:${endless}/`, 300, { body: true })).status, 0, 'its page did not')
+    const circle = await serve((req, res) => { if (req.url === '/end') { res.writeHead(200); return res.end('here') } res.writeHead(307, { location: req.url === '/a' ? '/end' : '/circle' }); res.end() })
+    assert.deepEqual(await check.probe(`http://127.0.0.1:${circle}/a`, 3000, { follow: true, body: true }), { status: 200, text: 'here' })
+    assert.equal((await check.probe(`http://127.0.0.1:${circle}/circle`, 3000, { follow: true })).status, 307)
+    assert.equal((await check.probe(`http://127.0.0.1:${circle}/a`, 3000)).status, 307, 'not followed unless asked')
+  })
+  await t('1032: a request that holds nothing → the question still ends and the process with it; the old question leaves the process dead (13)', () => {
+    const run = (ask) => spawnSync(process.execPath, ['--input-type=module', '-e', `
+      import http from 'node:http'
+      import { EventEmitter } from 'node:events'
+      import { createRequire } from 'node:module'
+      http.request = () => Object.assign(new EventEmitter(), { end () {}, destroy () {} })
+      globalThis.fetch = () => new Promise(() => {})
+      const { probe } = createRequire(${JSON.stringify(import.meta.url)})('../lib/deploy/node-check.cjs')
+      console.log('ended ' + JSON.stringify(await ${ask}))`], { encoding: 'utf8', timeout: 20_000 })
+    const now = run("probe('http://127.0.0.1:1/', 200)")
+    assert.equal(now.status, 0, now.stderr); assert.match(now.stdout, /ended .*не ответил вовремя/)
+    const old = run("fetch('http://127.0.0.1:1/', { signal: AbortSignal.timeout(200) })")
+    assert.equal(old.status, 13, 'the control: exactly the end of the updater on fractera.ai'); assert.match(old.stderr, /unsettled top-level await/)
   })
   await t('the words name the core and every element, the one off as off', () => {
     const w = check.words(whole)

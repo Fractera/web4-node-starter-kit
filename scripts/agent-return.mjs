@@ -12,6 +12,9 @@ const { afterUpdate, afterCutOff, afterLost, afterUpdateStopped } = createRequir
 const LOG = join(ROOT, 'logs', 'agent-return.log')
 mkdirSync(dirname(LOG), { recursive: true })
 const say = (s) => appendFileSync(LOG, `${new Date().toISOString()} ${s}\n`)
+// 1032: every way out of this file is process.exit; until then it is held — a request whose connection went away holds nothing by itself, and
+// the waiter would end in silence with the agents asleep (the end of the updater on fractera.ai, 2026-12-28)
+setInterval(() => {}, 1000)
 
 // 708: `--lost` — старт ядра пометил сессию главного агента потерянной (она умерла с ядром) — вернуть его в тот же разговор.
 if (process.argv.includes('--lost')) {

@@ -19,6 +19,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import paths from '../lib/web4-items/paths.cjs'
 import battery from '../lib/node/battery.cjs'
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, '..')
@@ -114,7 +115,7 @@ function restart() {
   // полэкрана. ✗ оплачено 2026-09-18: окна туннеля мигали поверх работы
   // владельца при каждом обрыве связи — «компьютер выглядит как кирпич у
   // которого сломанный экран». Здесь это случалось бы при каждом перезапуске.
-  const result = spawnSync(pm2, ['restart', APP_NAME], { encoding: 'utf8', shell: isWindows, windowsHide: true })
+  const result = spawnSync(pm2, ['restart', APP_NAME], { encoding: 'utf8', shell: isWindows, windowsHide: true, env: cleanEnvMod.cleanEnv({ root }) })
   if (result.error || result.status !== 0) {
     log(`перезапуск НЕ УДАЛСЯ: ${result.error?.message || result.stderr?.trim() || 'код ' + result.status}`)
     return
@@ -159,7 +160,7 @@ const ALL = WATCH_SERVICE === '*'
 const each = new Map() // id → { failures, restarts, nextCheckAfter }
 
 function onlineServices() {
-  const r = spawnSync(pm2, ['jlist'], { encoding: 'utf8', shell: isWindows, windowsHide: true })
+  const r = spawnSync(pm2, ['jlist'], { encoding: 'utf8', shell: isWindows, windowsHide: true, env: cleanEnvMod.cleanEnv({ root }) })
   try {
     const list = JSON.parse(r.stdout.slice(r.stdout.indexOf('[')))
     return new Map(list.filter((a) => /^fractera-svc-/.test(a.name) && !/-watch$/.test(a.name) && a.pm2_env?.status === 'online').map((a) => [a.name.slice('fractera-svc-'.length), a.pm2_env.pm_uptime || 0]))
@@ -203,7 +204,7 @@ async function tickAll() {
     st.failures = 0
     st.restarts += 1
     log(`${entry.id}: процесс жив, но не отвечает — перезапускаю (№${st.restarts} за жизнь сторожа)`)
-    const r = spawnSync(pm2, ['restart', `fractera-svc-${entry.id}`], { encoding: 'utf8', shell: isWindows, windowsHide: true })
+    const r = spawnSync(pm2, ['restart', `fractera-svc-${entry.id}`], { encoding: 'utf8', shell: isWindows, windowsHide: true, env: cleanEnvMod.cleanEnv({ root }) })
     if (r.error || r.status !== 0) log(`${entry.id}: перезапуск НЕ УДАЛСЯ: ${r.error?.message || r.stderr?.trim() || 'код ' + r.status}`)
     else st.nextCheckAfter = Date.now() + COOLDOWN_MS
   }))

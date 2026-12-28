@@ -315,7 +315,7 @@ const IS_WIN = process.platform === 'win32'
 // чистки элемент получал `__NEXT_PROCESSED_ENV` ядра, не читал свой `.env.local` и не знал домена узла — ✗ 2026-10-11: gyr1i
 // (рождён 2026-10-05) вёл «Войти» на несуществующие `auth.lagrix.dev` и `auth.gyr1i.throughsongs.com`. pm2 хранит окружение
 // первого запуска, поэтому ошибка рождения живёт до первого чистого `delete` + `start`.
-const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !(k.startsWith('__NEXT') || k.startsWith('NEXT_') || k.startsWith('WEB4_') || k === 'PORT' || k === 'HOSTNAME' || k === 'NODE_ENV')))
+const cleanEnv = createRequire(import.meta.url)('../lib/node/clean-env.cjs').cleanEnv({ root: ROOT })
 const pm2 = (args) => spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', args, { cwd: ROOT, encoding: 'utf8', shell: IS_WIN, windowsHide: true, env: cleanEnv })
 // 567: элемент, чей паспорт приходит выключенным (`power.default: "off"`), рождается записанным в реестре, но не запускается.
 {

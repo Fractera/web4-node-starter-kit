@@ -33,6 +33,15 @@ warned earlier. The section stays short: a lesson that a guard or the code now h
   pm2 or npm call from a script that a door can run gets a cleaned environment.
 - **pm2 keeps a process's environment.** A variable removed from the config stays in the live process; `--update-env` does not remove it —
   `pm2 delete` and `pm2 start`.
+  1032: it keeps the CALLER's, of any call (the first one starts its daemon): every call of pm2 names `env: cleanEnv({ root })` of
+  `lib/node/clean-env.cjs` — ✗ 2026-12-28, the five files that return a node had no filter and the vector store answered 503 for hours with
+  its own file right; guard `check:pm2-env`. An element's settings are also baked into its build (`standalone/.env.local`).
+- **A script with a top-level `await` ends by itself when nothing holds it** (code 13, «Detected unsettled top-level await»): a `fetch` whose
+  connection went away and `AbortSignal.timeout` hold nothing. ✗ 1032: the updater died so at the last look of a return, its state
+  `running` for good, nobody told. A long script holds itself (one ref'd interval), bounds every wait (`within`), and its end is looked
+  after from outside (`update-cut.cjs` takeOver, `node-update-run.mjs`).
+- **`fetch` calls a healthy server dead after a long synchronous call** (`spawnSync`, `pm2 jlist` on a busy machine): it writes into a
+  connection the server closed meanwhile — half of the questions (1032, measured). A look at the node asks by `probe` of `node-check.cjs`.
 - **Alive is not answering.** pm2 says `online` while every page is 500. A watcher asks the capability over HTTP and is patient (a cold start
   takes up to 40 s); a dependency on someone else's service is asked about the service, not about its process.
 - **A heavy synchronous call inside a door stops the whole site,** and the watcher restarts the core in the middle of it. In a door — only

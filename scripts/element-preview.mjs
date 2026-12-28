@@ -43,14 +43,8 @@ const save = (s) => writeFileSync(FILE, JSON.stringify(s, null, 2) + '\n')
 const alive = (pid) => { try { process.kill(pid, 0); return true } catch (e) { return e?.code === 'EPERM' } }
 
 // Окружение машины, а не ядра: метки Next ядра заставили бы сборку элемента не читать свой `.env.local` (урок установщика).
-function childEnv(extra = {}) {
-  const out = {}
-  for (const [k, v] of Object.entries(process.env)) {
-    if (k.startsWith('__NEXT') || k.startsWith('NEXT_') || k.startsWith('WEB4_') || k === 'PORT' || k === 'HOSTNAME' || k === 'NODE_ENV') continue
-    out[k] = v
-  }
-  return { ...out, ...extra }
-}
+// 1032: one clean environment for every start (lib/node/clean-env.cjs)
+const childEnv = (extra = {}) => ({ ...createRequire(import.meta.url)('../lib/node/clean-env.cjs').cleanEnv({ root: ROOT }), ...extra })
 
 // 811-4: on a dedicated server the element's code (its build, its preview server) runs as its own Linux user (`lib/hosting/element-wall.cjs`)
 const wall = createRequire(import.meta.url)('../lib/hosting/element-wall.cjs')
@@ -237,7 +231,7 @@ writeFileSync(stampFile, JSON.stringify({
   dist: current.target,
   at: new Date().toISOString(),
 }, null, 2), 'utf8')
-const listed = spawnSync(pm2, ['jlist'], { cwd: ROOT, encoding: 'utf8', shell: IS_WIN, windowsHide: true })
+const listed = spawnSync(pm2, ['jlist'], { cwd: ROOT, encoding: 'utf8', shell: IS_WIN, windowsHide: true, env: childEnv() })
 let names = []
 try { names = JSON.parse(listed.stdout.slice(listed.stdout.indexOf('['))).map((a) => a.name) } catch { /* pm2 молчит */ }
 // 663-6: one shared watcher (`fractera-elements-watch`, lib/web4-items/elements-watch.cjs) instead of `fractera-svc-<id>-watch`.

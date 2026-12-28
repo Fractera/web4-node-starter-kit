@@ -17,6 +17,7 @@
 // попадает, поэтому разбора кавычек оболочкой здесь бояться нечего.
 
 import { spawnSync } from 'node:child_process'
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 
 const isWindows = process.platform === 'win32'
 const npm = isWindows ? 'npm.cmd' : 'npm'
@@ -25,7 +26,7 @@ const pm2 = isWindows ? 'pm2.cmd' : 'pm2'
 function run(command, args) {
   // windowsHide: см. закон в scripts/health-watch.mjs — окно консоли поверх
   // экрана человека недопустимо даже на секунду.
-  return spawnSync(command, args, { encoding: 'utf8', shell: isWindows, windowsHide: true })
+  return spawnSync(command, args, { encoding: 'utf8', shell: isWindows, windowsHide: true, env: cleanEnvMod.cleanEnv() }) // 1032: `pm2 -v` starts its daemon
 }
 
 // 🔒 Причину отказа печатаем ВСЕГДА и из всех трёх мест. ✗ оплачено получасом в

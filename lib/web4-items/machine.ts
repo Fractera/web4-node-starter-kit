@@ -6,6 +6,7 @@ import os from "node:os"
 import { listServices } from "@/lib/microservices/registry"
 import { addressOf } from "@/lib/web4-items/address-file.mjs"
 import power from "@/lib/web4-items/element-power.cjs"
+import { cleanEnv } from "@/lib/node/clean-env.cjs"
 import { availableBytes } from "@/lib/free-memory.cjs"
 import { tier2Rows, type TestRow } from "@/lib/web4-items/super-node"
 
@@ -77,7 +78,7 @@ type Pm2App = { name?: string; monit?: { memory?: number }; pm2_env?: { status?:
 // Асинхронно: ✗ синхронный вызов держит сервер ядра (567-7). На Windows `pm2.cmd` идёт только через оболочку, аргументы — константы.
 function pm2List(): Promise<Pm2App[] | null> {
   return new Promise((done) => {
-    execFile(IS_WIN ? "pm2.cmd" : "pm2", ["jlist"], { shell: IS_WIN, windowsHide: true, timeout: 20_000, maxBuffer: 32 * 1024 * 1024 }, (err, out) => {
+    execFile(IS_WIN ? "pm2.cmd" : "pm2", ["jlist"], { shell: IS_WIN, windowsHide: true, timeout: 20_000, maxBuffer: 32 * 1024 * 1024, env: cleanEnv() }, (err, out) => {
       if (err) return done(null)
       try { done(JSON.parse(String(out)) as Pm2App[]) } catch { done(null) }
     })

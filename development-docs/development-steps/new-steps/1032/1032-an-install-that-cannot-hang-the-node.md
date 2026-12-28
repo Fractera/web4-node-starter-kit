@@ -77,7 +77,12 @@ I. **An element never starts with the core's environment**: one module `lib/node
 
 ## The design by file (28 Dec 14:30, written after reading all of it: trust it, open only the lines named)
 **Four parts, each: tests first, a commit, a reset.** Part 1 = E and I · part 2 = A, B, C · part 3 = D · part 4 = F, G, H.
-**Part 1.**
+**Part 1 — ✅ DONE 28 Dec (its commit is named in `current-steps.md`).** E and I are built as written below. What differs from the design: how far a return went
+is in the state (`files`: `back`, then `all`), so a return killed between two elements gives back only what is left (`healedNode` reads the stamps on the disk);
+the claim is written before the copy is made; the agents' waiter holds itself too. The stand has seven new cases, A to G: 34 of 34 green, A to F red on
+`1adace242` (G has no old control: its trap needs the new mark). `NODE_UPDATE_TREE=<tree or commit>` builds the stand's nodes from another version: every
+later part proves its negative with it. Lanes: `node logs/1032/stand.mjs <tree> A,B/C`, the core's checks: `node logs/1032/prebuild-lanes.mjs` (3 minutes).
+**Part 1, the design.**
 - `lib/node/clean-env.cjs`: `cleanEnv({ root, env })` (I). In `node-return.cjs` `pm2run`, `quiet-build.cjs` `pm2run`, `node-check.cjs` `apps`, `embed-mend.mjs` `install`,
   `serve.mjs:106`; then the other copies of the filter one by one. `bridge.cjs:117` is generated into every element's folder from `kits/` (its generator, never the copies).
 - `node-check.cjs` `probe` on `node:http`, `agent: false`, its own ref'd `setTimeout`, redirects followed by hand (5 at most) for `/`. `embed-mend.mjs` asks through it (needs a header).

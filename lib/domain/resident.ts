@@ -1,6 +1,8 @@
 import { spawnSync } from "node:child_process"
 import { join } from "node:path"
 
+import { cleanEnv } from "@/lib/node/clean-env.cjs"
+
 // ЖИТЕЛЬ ДОМЕНА ПОДНИМАЕТСЯ КНОПКОЙ И ПОПАДАЕТ В СНИМОК (259-7).
 //
 // ✗ ОПЛАЧЕНО 2026-09-21 УТРОМ: владелец подключил `throughsongs.com` ночью,
@@ -30,6 +32,7 @@ function pm2(args: string[]) {
     shell: isWindows,
     windowsHide: true,
     timeout: 60_000,
+    env: cleanEnv(), // 1032: pm2 keeps it for good — the core's own marks and keys are not the tunnel's
   })
   return { ok: r.status === 0, detail: `${r.stdout ?? ""}${r.stderr ?? ""}`.slice(-400) }
 }

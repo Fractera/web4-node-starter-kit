@@ -5,8 +5,10 @@
 // Commands: jlist · start <ecosystem file> --only <name> · start|stop|restart|delete <name> · resurrect · anything else answers 0.
 // 873-3: `resurrect` — the boot after a power cut: every app of the table starts again, as pm2 brings back its saved list (an app whose
 // folder is gone — a cut core build had moved the elements aside — is listed errored, as pm2 would show it).
+// 1032: a process keeps the environment of whoever STARTED it from the ecosystem file (a restart by its name does not renew it), and pm2 shows
+// it: `marked` — it was started with the core's own mark `__NEXT_PROCESSED_ENV`, with which an element's Next never reads its own file.
 import { spawn } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,10 +41,18 @@ function launch(rec) {
 }
 
 const name = rest.find((a) => !a.startsWith('-'))
+// 1032: `PM2_STUB_KILL_CALLER=<a file>` — «<command> <app>» in that file: at this call, once a return has given the node's files back, whoever
+// asked is killed (−9): a return cut in its own middle, at a named place. Once: the file goes first.
+const trap = process.env.PM2_STUB_KILL_CALLER
+if (trap && existsSync(trap) && readFileSync(trap, 'utf8').trim() === `${cmd} ${name}`) {
+  let files = null
+  try { files = JSON.parse(readFileSync(join(process.cwd(), 'data', 'node', 'node-update.json'), 'utf8')).files } catch { /* no update */ }
+  if (files === 'back') { unlinkSync(trap); process.kill(process.ppid, 'SIGKILL') }
+}
 if (cmd === 'jlist') {
   const list = Object.entries(s.apps).map(([n, a], i) => ({
     name: n, pid: a.pid ?? 0, pm_id: i,
-    pm2_env: { status: a.stopped ? 'stopped' : a.run ? (alive(a.pid) ? 'online' : 'errored') : 'online', restart_time: 0, pm_cwd: a.cwd, pm_uptime: a.at ?? 0 },
+    pm2_env: { status: a.stopped ? 'stopped' : a.run ? (alive(a.pid) ? 'online' : 'errored') : 'online', restart_time: 0, pm_cwd: a.cwd, pm_uptime: a.at ?? 0, ...(a.marked ? { __NEXT_PROCESSED_ENV: 'true' } : {}) },
   }))
   process.stdout.write(JSON.stringify(list))
   process.exit(0)
@@ -54,7 +64,7 @@ if (cmd === 'start' && /\.(c?js|json)$/.test(name ?? '')) {
   const app = (cfg.apps ?? []).find((a) => a.name === only)
   if (!app) { console.error(`pm2 stub: no app ${only} in ${name}`); process.exit(1) }
   kill(s.apps[only]?.pid)
-  s.apps[only] = launch({ run: runOf(app, root), cwd: app.cwd ?? root, at: Date.now() })
+  s.apps[only] = launch({ run: runOf(app, root), cwd: app.cwd ?? root, at: Date.now(), marked: process.env.__NEXT_PROCESSED_ENV !== undefined })
   save(s)
   process.exit(0)
 }

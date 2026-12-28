@@ -40,7 +40,7 @@ if (living.length) {
 
 function pm2(args) {
   try {
-    execFileSync(IS_WIN ? 'pm2.cmd' : 'pm2', args, { cwd: ROOT, shell: IS_WIN, windowsHide: true, stdio: 'ignore', timeout: 30_000 })
+    execFileSync(IS_WIN ? 'pm2.cmd' : 'pm2', args, { cwd: ROOT, shell: IS_WIN, windowsHide: true, stdio: 'ignore', timeout: 30_000, env: require('../lib/node/clean-env.cjs').cleanEnv({ root: ROOT }) })
     return true
   } catch { return false }
 }

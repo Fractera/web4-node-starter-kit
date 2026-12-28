@@ -48,5 +48,31 @@ test('910-8 C: an element process the update started is started again from the r
   assert.deepEqual(ret.freshAfterRecord('/nowhere', {}, () => {}, [], { appsFn: () => apps, run }), [])
 })
 
+test('1032: an element whose live process carries the core\'s mark starts again clean, the others are left; pm2 keeps the new list', () => {
+  const apps = { 'fractera-svc-vectors': { status: 'online', marked: true }, 'fractera-svc-auth': { status: 'online' }, 'fractera-svc-cache': { status: 'stopped', marked: true }, 'fractera-web4': { status: 'online', marked: true } }
+  const calls = []; const lines = []
+  const run = (root, args) => { calls.push(args.join(' ')); return { status: 0 } }
+  assert.deepEqual(ret.cleanMarked('/nowhere', (l) => lines.push(l), { appsFn: () => apps, run }), ['fractera-svc-vectors'])
+  assert.deepEqual(calls, ['delete fractera-svc-vectors', 'start ecosystem.config.cjs --only fractera-svc-vectors', 'save'])
+  assert.match(lines[0], /без окружения ядра: fractera-svc-vectors/)
+  calls.length = 0
+  assert.deepEqual(ret.cleanMarked('/nowhere', () => {}, { appsFn: () => ({ 'fractera-svc-auth': { status: 'online' } }), run }), [], 'nobody is marked — nothing is touched')
+  assert.deepEqual(calls, [])
+})
+
+test('1032: the environment of a start: no mark of the core, no name of its own file, no log of one run, no other session; what a program needs stays', () => {
+  const root = mkdtempSync(join(tmpdir(), 'clean-env-'))
+  writeFileSync(join(root, '.env.local'), '# a comment\nDATA_SECRET=x\nexport EMBEDDINGS_URL="http://127.0.0.1:1"\n  SPACED = y\nPATH=/nowhere\n')
+  const env = { PATH: '/usr/bin', HOME: '/h', LANG: 'ru_RU.UTF-8', PM2_HOME: '/p', PM2_STUB_STATE: 's', CLAUDE_CONFIG_DIR: '/c', FRACTERA_NO_WAKE: '1', MINE: 'm', PORT: '3', HOSTNAME: 'h', NODE_ENV: 'production', TURBOPACK: '1',
+    __NEXT_PROCESSED_ENV: 'true', NEXT_PUBLIC_X: '1', AGI_X: '1', WEB4_COMMIT: 'c', CLAUDECODE: '1', CLAUDE_CODE_ENTRYPOINT: 'cli', FRACTERA_LIVE_LOG: 'l', FRACTERA_BUILD_LOG: 'l', DATA_SECRET: 'x', EMBEDDINGS_URL: 'u', SPACED: 'y', GONE: undefined }
+  const { cleanEnv, carriesCore } = req('../lib/node/clean-env.cjs')
+  assert.deepEqual(Object.keys(cleanEnv({ root, env })).sort(), ['CLAUDE_CONFIG_DIR', 'FRACTERA_NO_WAKE', 'HOME', 'LANG', 'MINE', 'PATH', 'PM2_HOME', 'PM2_STUB_STATE'])
+  assert.equal(cleanEnv({ root, env, keep: ['PORT'] }).PORT, '3', 'a port asked for by hand')
+  assert.equal(cleanEnv({ root: join(root, 'none'), env }).DATA_SECRET, 'x', 'the control: without the file its names are not known')
+  assert.equal(carriesCore({ __NEXT_PROCESSED_ENV: 'true' }), true); assert.equal(carriesCore({ env: { __NEXT_PROCESSED_ENV: 'true' } }), true)
+  assert.equal(carriesCore({ env: { PORT: '1' } }), false); assert.equal(carriesCore(undefined), false)
+  rmSync(root, { recursive: true, force: true })
+})
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1) }
 console.log('\n===NODE_RETURN_ENV_OK===')

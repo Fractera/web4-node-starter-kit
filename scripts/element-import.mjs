@@ -15,6 +15,7 @@
 //   5. Установщик `--only <id>` собирает и пишет окружение; служба поднимается; id, порт, адрес и домен — прежние.
 // Ход — `data/services/<id>/import.json`.
 
+import cleanEnvMod from '../lib/node/clean-env.cjs'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -51,7 +52,7 @@ function readToken(file) {
 }
 // 🛑 Чистое окружение (351): импорт зовёт дверь ядра (сервер Next) — без чистки элемент получил бы `__NEXT_PROCESSED_ENV` ядра и не
 // прочитал бы свой `.env.local`. То же для установщика.
-const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !(k.startsWith('__NEXT') || k.startsWith('NEXT_') || k.startsWith('WEB4_') || k === 'PORT' || k === 'HOSTNAME' || k === 'NODE_ENV')))
+const cleanEnv = cleanEnvMod.cleanEnv({ root: ROOT })
 const pm2 = (args) => spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', args, { cwd: ROOT, encoding: 'utf8', shell: IS_WIN, windowsHide: true, env: cleanEnv })
 
 if (!id || !/^[a-z][a-z0-9-]{0,39}$/.test(id) || !target || !/^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/.test(target)) {

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { rename, rm } from "node:fs/promises"
 import { join } from "node:path"
 import paths from "@/lib/web4-items/paths.cjs"
+import { cleanEnv } from "@/lib/node/clean-env.cjs"
 import { deleteDraft } from "@/lib/web4-items/drafts"
 import { startStaticCopy } from "@/lib/web4-items/static-copy-start.cjs"
 import { addressOf } from "@/lib/web4-items/address-file.mjs"
@@ -91,7 +92,7 @@ export async function deleteElement(id: string): Promise<{ ok: boolean; steps: S
   // этап 7 отчитывался «ok», а настоящая `user/roman-2` оставалась на диске целиком.
   const dir = paths.itemDir(id, "user")
   const pm2 = (args: string[]) => new Promise<boolean>((resolve) => {
-    execFile(IS_WIN ? "pm2.cmd" : "pm2", args, { cwd: ROOT, shell: IS_WIN, windowsHide: true, timeout: 30_000 }, (err) => resolve(!err))
+    execFile(IS_WIN ? "pm2.cmd" : "pm2", args, { cwd: ROOT, shell: IS_WIN, windowsHide: true, timeout: 30_000, env: cleanEnv({ root: ROOT }) }, (err) => resolve(!err))
   })
 
   // 00. 778 (владелец 2026-11-17): роль админа элемента снимается со ВСЕХ аккаунтов раньше всего остального — номер освобождается вместе

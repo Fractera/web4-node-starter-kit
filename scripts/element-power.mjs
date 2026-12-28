@@ -19,14 +19,9 @@ const pageWords = (off) => { if (serverPages.onServer(ROOT)) try { serverPages.m
 const IS_WIN = process.platform === 'win32'
 const say = (m) => console.log(m)
 
-function childEnv() {
-  const env = {}
-  for (const [k, v] of Object.entries(process.env)) {
-    if (/^(__NEXT|NEXT_|AGI_)/.test(k) || ['PORT', 'HOSTNAME', 'NODE_ENV'].includes(k)) continue
-    env[k] = v
-  }
-  return env
-}
+// 1032: one clean environment for every start (lib/node/clean-env.cjs)
+const { cleanEnv } = require('../lib/node/clean-env.cjs')
+const childEnv = () => cleanEnv({ root: ROOT })
 const pm2 = (args) => spawnSync(IS_WIN ? 'pm2.cmd' : 'pm2', args, { cwd: ROOT, shell: IS_WIN, windowsHide: true, env: childEnv(), encoding: 'utf8' })
 
 // 663-3: `--by-rule` (и `--mb <число>`) — зовёт правило нагрузки: признак `byRule`, не выбор человека.

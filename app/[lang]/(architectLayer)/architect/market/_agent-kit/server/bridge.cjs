@@ -114,9 +114,13 @@ const SECRET = /(SECRET|TOKEN|PASSWORD|PASSWD|PRIVATE|API_KEY|_KEY$|^DATABASE_UR
 // с ними `claude` считает себя вложенной сессией и не поднимает серверы плагинов.
 const INHERITED_SESSION = /^(CLAUDECODE|CLAUDE_CODE_.*|CLAUDE_PID|CLAUDE_EFFORT)$/i
 
+// 1032: and without the marks of the core's own server (`__NEXT_PROCESSED_ENV`, `NEXT_PUBLIC_*`): an agent's terminal handed them on to whatever
+// it started — an element's Next that carries them never reads its own file (lib/node/clean-env.cjs, one rule for the whole node).
+const coreCleanEnv = () => require(path.join(process.cwd(), 'lib', 'node', 'clean-env.cjs')).cleanEnv({ root: process.cwd() })
+
 function shellEnv(shell) {
   const env = {}
-  for (const [k, v] of Object.entries(process.env)) {
+  for (const [k, v] of Object.entries(coreCleanEnv())) {
     if (typeof v === 'string' && !SECRET.test(k) && !INHERITED_SESSION.test(k)) env[k] = v
   }
   // Сервер сайта работает в продакшне; агенту и его сборкам это знание чужое.

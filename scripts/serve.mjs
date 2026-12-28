@@ -22,6 +22,7 @@ import { placeKind, tunnelAllowed } from '../lib/hosting/place.mjs'
 import { runMigrations } from '../lib/deploy/migrations.mjs'
 import { inside, liveList, removeOldNode } from './old-node.mjs'
 // 553: сборка ядра при «закрытой крышке» — все процессы узла, кроме туннеля, на время сборки остановлены.
+const { cleanEnv } = createRequire(import.meta.url)('../lib/node/clean-env.cjs')
 const { closeLid, openLid, backupNext, restoreNext, dropBackup, itemsAside, itemsBack, redrawCore } = createRequire(import.meta.url)('../lib/deploy/quiet-build.cjs')
 // 642-2: чтец сборки — журнал сборки ядра этому компьютеру, пока крышка закрыта (`lib/deploy/build-reader.cjs`).
 const { startReader, stopReader } = createRequire(import.meta.url)('../lib/deploy/build-reader.cjs')
@@ -107,7 +108,9 @@ function pm2run(args, options = {}) {
   // shell только на Windows и только потому, что node отказывается запускать
   // `.cmd` без него (EINVAL, запрет после CVE-2024-27980). Подробности — в
   // `scripts/ensure-pm2.mjs`.
-  return spawnSync(pm2, args, { encoding: 'utf8', shell: isWindows, windowsHide: true, stdio: options.quiet ? 'pipe' : 'inherit' })
+  // 1032: pm2 keeps the environment of whoever calls it for good — an update's, a build's, an agent's terminal's marks never reach the
+  // core and its elements (lib/node/clean-env.cjs); a port asked for by hand (`PORT=… npm run serve:start`) does.
+  return spawnSync(pm2, args, { encoding: 'utf8', shell: isWindows, windowsHide: true, stdio: options.quiet ? 'pipe' : 'inherit', env: cleanEnv({ root, keep: ['PORT', 'HOST'] }) })
 }
 
 function readTunnel() {
