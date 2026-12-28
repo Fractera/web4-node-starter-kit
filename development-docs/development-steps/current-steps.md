@@ -9,7 +9,17 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-28 10:40 UTC: 1030 is done on this node; next the menu's fix and the release)
+## Letter to my next session — THE CURRENT ONE (2026-12-28 10:50 UTC: Fractera 1.3.48 is checked and waits for Roma's press)
+
+**START HERE, 28 Dec 10:50 UTC. 🔴 THE RELEASE: 1.3.48 = the commit 4300edb02** (everything since 1.3.46, 791 commits: 1030 and all before it; Fractera's README of 26 Dec merged in). Its script `logs/release-1348.sh` pushes that ONE commit to Fractera's main, then to the fork's main; `--check` was green. No build of this computer in it. Commits made after 4300edb02 do not touch it.
+- **Proven on it:** 236 guards and tests green in a clean copy with the shipped registry (`data/workshop/core-1348`, delete it after the release: `git worktree remove`), the types, Claude Code's words 3 of 3. The build beside a closed folder (`prove:build-wall`): `logs/1030/build-wall-1348.log`, read it if the card is not out yet.
+- **THE ORDER:** the card «Выполнить» → `===RELEASE_DONE===` → both mains read from GitHub → ONLY THEN the servers' window, fractera.ai first (I «Проверить снова», he «Обновить сборку ядра»), aifa.dev is the marketplace's test buyer. 🔒 Before it: a walled element's bot answers «привет» there, and again after it (memory walled-bot-regression-gate; server-wall §5 and §6 were re-read today).
+- **What only the server can prove:** `mail` and `browser` install there (ports 24701 and 24686 may be taken → they come without a number), their names and certificates, `keys: own` behind the wall, Chrome from its package (a server launched EARLIER does not get it by an update).
+- **His task for the server** is with him since 10:50 (5572: «Отдавай сейчас, весь файл целиком»): `data/main-agent/handout/2026-12-28-fractera-search-task.md`. OWED after the update of fractera.ai: `mail.fractera.ai` looked at from outside, then to him: «напиши его агенту: делай часть 2».
+- His 5565 is the frame: the server only opens the PUBLIC pages of the mail to search; nobody connects a mailbox or uses the browser now. **Then he and I go on with the mail and the browser** (kub97, point 14; the week's limit falls 31.12 at 20:00).
+- The menu's fix (8b64d32cb) is seen on this node only after its next build, his own «да».
+
+## The letter before it (2026-12-28 10:40 UTC: 1030 is done on this node)
 
 **START HERE, 28 Dec 10:40 UTC. 🟢 1030 IS DONE ON THIS NODE: `mail` (24701) and `browser` (24686) are natives, v0.2.0, the core is built (d678a7c64).** Roma has the report (Telegram, after 5560). Everything below this block about the card 72173c61 is history.
 - **Seen by effect:** both sites and 47 linked pages of the mail 200 from the internet; the HQ's own pair key opens `mailbox`, `mail-day`, `mode` (200), without a key 401; the sections `architect/mail`, `architect/browser` open without console errors; the CONFIG subscription moved (the old ids unsubscribed); the Cloudflare copies stand under the new names.
