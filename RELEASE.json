@@ -1,20 +1,18 @@
 {
-  "version": "1.3.48",
+  "version": "1.3.49",
   "date": "2026-12-28",
   "notes": {
     "en": [
-      "Two new elements come with every node: Mail reads your Gmail once you connect it, and Browser opens sites for your agent. Both sleep until you need them, each with a key of its own.",
-      "Deleting an element clears its place in every store, a GitHub key typed in the panel is really saved, and a failed update names its reason.",
-      "A new matter is thought through at once: one or two questions with buttons, then one card with where and when. Its result is an article with a picture, downloadable as a PDF.",
-      "Put a new version of an element live, or bring the earlier one back, right in Telegram.",
-      "An element switched off on your own server keeps showing its public pages. After a core build agents come back by themselves, on the same model."
+      "A new element that does not install no longer takes the whole node back: the node is updated, and you read the element's name and the reason.",
+      "Updates are faster: released code is installed without its developer tests. A long stage says where it stands in one message, edited in place.",
+      "If an update is cut in the middle, the node takes it up by itself and returns to the version that worked.",
+      "A long task reaches an element whole, up to 20,000 characters; a longer one is refused aloud, never cut."
     ],
     "ru": [
-      "С каждым узлом приходят два новых элемента: «Почта» читает ваш Gmail, когда вы его подключите, а «Браузер» открывает сайты для агента. Оба спят, пока не нужны, и у каждого свой ключ.",
-      "Удаление элемента очищает его место во всех хранилищах, ключ GitHub из окна пульта действительно сохраняется, а неудачное обновление называет причину.",
-      "Новое дело обдумывается сразу: один-два вопроса с кнопками, потом одна карточка — где и когда. Результат — статья с картинкой, её можно скачать в PDF.",
-      "Развернуть новую версию элемента или вернуть прежнюю можно прямо в Telegram.",
-      "Выключенный элемент на своём сервере продолжает показывать публичные страницы. После сборки ядра агенты возвращаются сами, на той же модели."
+      "Новый элемент, который не поставился, больше не откатывает весь узел: узел обновится, а вы прочтёте имя элемента и причину.",
+      "Обновления быстрее: выпущенный код ставится без проверок разработчика. Долгий этап говорит, где он сейчас, одним сообщением.",
+      "Если обновление оборвалось на середине, узел сам подхватывает его и возвращается к версии, которая работала.",
+      "Длинная задача доходит до элемента целиком, до 20 000 знаков; более длинную узел отклоняет вслух, а не обрезает."
     ]
   }
 }
