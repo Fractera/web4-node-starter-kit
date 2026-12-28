@@ -184,7 +184,13 @@ await t('new code in the main folder during the check — checked once more and 
 
 await t('a deploy in progress is waited for — before the check and before the landing; «stop» ends a check at once and leaves no process of it', async () => {
   const { dir } = built(); let who = 'a deploy of shop'; const k = checker(dir, { deploying: () => who })
-  k.c.merge('el', 'k9build'); await new Promise((r) => setTimeout(r, 1500)); assert.equal(k.c.status('el').stage, 'waiting: a deploy of shop'); assert.deepEqual(k.calls(), []); who = null
+  // ✗ 2026-12-28 (core step 1032): a second and a half was too little for git on a busy machine: the check went red, the deploy stayed «in progress»,
+  // and the wait inside held the process, and with it the core's whole prebuild, for a quarter of an hour. The state is waited for, not the clock
+  k.c.merge('el', 'k9build'); const waits = 'waiting: a deploy of shop'
+  try {
+    for (let i = 0; i < 400 && k.c.status('el').stage !== waits; i++) await new Promise((r) => setTimeout(r, 50))
+    assert.equal(k.c.status('el').stage, waits); assert.deepEqual(k.calls(), [])
+  } finally { who = null }
   assert.equal((await k.done()).ok, true)
   if (process.platform === 'win32') return
   const b = built(); const was = snapshot(b.dir); const q = checker(b.dir); writeFileSync(join(q.fake, 'prebuild'), 'sleep 61\n')
@@ -199,3 +205,4 @@ await t('the lines of a red check: the compiler\'s own lines first, a long line 
 })
 
 console.log(`===BUILDER_MERGE_TEST=== ${passed} passed${process.exitCode ? ' — with failures' : ''}`)
+process.exit(process.exitCode ?? 0) // a red case must not live on in a wait of its own

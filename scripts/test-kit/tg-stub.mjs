@@ -20,6 +20,7 @@ if (FILE) {
   }
   const act = (method, b) => {
     const alive = chat()
+    // 639: остаётся — Telegram's stand-in for the model node, nothing is sent
     const id = method === 'sendMessage' ? Date.now() * 1000 + (process.pid % 1000) : b.message_id // two processes never get the same one
     const ok = method === 'editMessageText' ? alive.has(id) && alive.get(id) !== b.text : method === 'deleteMessage' ? alive.has(id) : true
     if (ok && method === 'deleteMessage') alive.delete(id)

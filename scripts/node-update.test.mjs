@@ -923,6 +923,7 @@ try {
      * result. The window of 877-2 («Нужно ваше действие»: send the report or not) is a question to the person, not a word of the update: it stays, after the result. */
     const oneChat = (calls, told, r, windows) => {
       const all = `\n${calls.map((c) => `${c.method} ${c.alive} ${c.quiet ? '(quiet) ' : ''}${c.text ?? ''}`).join('\n')}${tail(r)}`
+      // 639: остаётся — a reading of the stand-in's chat, nothing is sent
       const asks = new Set(calls.filter((c) => c.method === 'sendMessage' && c.text.includes('Нужно ваше действие')).map((c) => c.id))
       assert.equal(asks.size, windows, `the report's window${all}`)
       const own = calls.filter((c) => !asks.has(c.id)), alive = new Map()
@@ -934,6 +935,7 @@ try {
         if (alive.size > 1) assert.ok(alive.size === 2 && turns.includes(c) && next?.method === 'deleteMessage' && next.id !== c.id && alive.has(next.id), `two messages stay alive${all}`)
       }
       assert.deepEqual([...alive.values()], [told.text], `the chat ends with the result alone${all}`); assert.equal(told.count, 1)
+      // 639: исчезает — a reading of the stand-in's chat, nothing is sent
       const sent = turns.filter((c) => c.method === 'sendMessage')
       assert.equal(sent.length, 2, `two messages in the whole update, everything else is an edit${all}`)
       assert.equal(sent[0].quiet, true, 'where it stands does not ring'); assert.equal(sent[1].quiet, undefined, 'the next one rings')
