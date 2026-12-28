@@ -41,6 +41,8 @@
 // finished forward, the first not installed twice · (O) its door does not answer → out · (P) a known element that is silent without it → it comes
 // first, then the node is judged; when it cannot come → the whole node back · (Q) cut twice with the node → left out, no endless circle · (R)
 // one that dies after it answered → the last look finds it, it leaves.
+// 1032, part 4 (✗ the same day: 82 minutes without a word in the person's chat): (S) a long stage says where it stands, in one message edited in
+// place — a failed update, one whose updater ends by itself in the return, a good one with a new element: never two messages alive, the last is the result.
 // `NODE_UPDATE_TREE=<commit>` — the nodes are built from that version's files: the same cases on the old code are their negative control.
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
@@ -892,6 +894,58 @@ try {
     const r = update(n); const s = state(n.dir)
     assert.equal(s.state, 'done', `${s.reason}${tail(r)}`); isOut(n, 'gamma', tail(r)); assert.ok(isUp(n, 'delta'), 'the other new one stays')
     assert.deepEqual(s.arrived?.map((a) => a.id), ['delta']); assert.match(s.late?.[0]?.detail ?? '', /не отвечает/); assert.deepEqual(s.warnings, [])
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  // ── 1032, part 4: a long stage says where it stands ─────────────────────────────────────────────────────────────────────────────────
+  await t('(S) a long stage says where it stands, in one message: never two alive, the last one is the result — failed, cut from inside, and good', async () => {
+    target('alpha v0.0.3 — its build fails, and the person has a bot', pin('v0.0.3'))
+    const n = await prepare('S'); const was = snapshot(n)
+    const tg = join(n.dir, 'data', 'services', 'build', 'channel', 'telegram'); mkdirSync(tg, { recursive: true })
+    writeFileSync(join(tg, '.env'), 'TELEGRAM_BOT_TOKEN=1032:stub\n'); writeFileSync(join(tg, 'access.json'), '{"allowFrom":["7"]}'); writeFileSync(join(tg, 'person.json'), '{"lang":"ru"}')
+    /** An update with the person's chat beside it: Telegram's stand-in writes down every call, whichever process makes it. */
+    const talk = (name, more = {}) => {
+      const file = join(base, `chat-${name}.jsonl`)
+      const opts = [more.NODE_OPTIONS, `--import=${pathToFileURL(join(KIT, 'tg-stub.mjs')).href}`].filter(Boolean).join(' ')
+      const r = update(n, { FRACTERA_LONG_STAGE_MS: '1000', FRACTERA_WATCH_MS: '200', ...more, TG_STUB_CHAT: file, NODE_OPTIONS: opts })
+      return { r, calls: () => readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((c) => c.ok) }
+    }
+    /** The law of the chat: one message alive; a second one only for the moment between the new one and the removal of the old; the last word is the
+     * result. The window of 877-2 («Нужно ваше действие»: send the report or not) is a question to the person, not a word of the update: it stays, after the result. */
+    const oneChat = (calls, told, r, windows) => {
+      const all = `\n${calls.map((c) => `${c.method} ${c.alive} ${c.quiet ? '(quiet) ' : ''}${c.text ?? ''}`).join('\n')}${tail(r)}`
+      const asks = new Set(calls.filter((c) => c.method === 'sendMessage' && c.text.includes('Нужно ваше действие')).map((c) => c.id))
+      assert.equal(asks.size, windows, `the report's window${all}`)
+      const own = calls.filter((c) => !asks.has(c.id)), alive = new Map()
+      if (windows) assert.ok(calls.findIndex((c) => asks.has(c.id)) > calls.findIndex((c) => c.text === told.text), `the result first, then the window${all}`)
+      const turns = own.filter((c) => /^(send|delete)Message$/.test(c.method))
+      for (const c of own) {
+        if (c.method === 'deleteMessage') alive.delete(c.id); else if (c.id) alive.set(c.id, c.text)
+        const next = turns[turns.indexOf(c) + 1]
+        if (alive.size > 1) assert.ok(alive.size === 2 && turns.includes(c) && next?.method === 'deleteMessage' && next.id !== c.id && alive.has(next.id), `two messages stay alive${all}`)
+      }
+      assert.deepEqual([...alive.values()], [told.text], `the chat ends with the result alone${all}`); assert.equal(told.count, 1)
+      const sent = turns.filter((c) => c.method === 'sendMessage')
+      assert.equal(sent.length, 2, `two messages in the whole update, everything else is an edit${all}`)
+      assert.equal(sent[0].quiet, true, 'where it stands does not ring'); assert.equal(sent[1].quiet, undefined, 'the next one rings')
+      assert.equal(existsSync(join(n.dir, 'data', 'node', 'tg-build.json')), false); assert.equal(existsSync(join(n.dir, 'data', 'node', 'install-now.json')), false)
+      return { said: own.filter((c) => c.text).map((c) => c.text), sent }
+    }
+    const bad = talk('failed'); asBefore(n, was, bad.r, 'elements')
+    const a = oneChat(bad.calls(), state(n.dir).told, bad.r, 1)
+    assert.ok(a.said.some((x) => /^⏳ Обновление идёт: элементы, уже 0 мин\. Сейчас «(alpha|beta|solo)», \d из 3: (забираю код|ставлю библиотеки|проверка|сборка|первый запуск)/.test(x)), `the element and what is done with it\n${a.said.join('\n')}`)
+    assert.match(a.sent[1].text, /^🟠 Обновление не прошло на шаге «элементы»/)
+
+    const cutRun = talk('cut', { ...deadNet('die@elements') })
+    await until(() => ended(n), 90_000, `the end of a return cut from inside${tail(cutRun.r)}`)
+    assert.equal(state(n.dir).from, 'exit', tail(cutRun.r)); asBefore(n, was, cutRun.r, 'elements')
+    await until(() => state(n.dir).told, 10_000, 'its word')
+    oneChat(cutRun.calls(), state(n.dir).told, cutRun.r, 0) // the same defect again: its window is there already
+
+    release('alpha v0.0.2 and a new element, the person has a bot', 'v0.0.2', { gamma: 'v1.0.0' })
+    const good = talk('good'); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(good.r)}`)
+    const g = oneChat(good.calls(), s.told, good.r, 0)
+    assert.match(g.sent[1].text, /^🔧 Ядро собирается с /, 'the build speaks for itself, and rings'); assert.match(s.told.text, /^🟢 Узел обновлён[^]*«gamma»/)
     killAll(n.env.PM2_STUB_STATE)
   })
   await t('(m) the one word: done, returned and not fully returned in the person\'s language; a held build message is taken by it', async () => {

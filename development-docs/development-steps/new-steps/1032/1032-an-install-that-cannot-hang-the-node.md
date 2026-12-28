@@ -119,8 +119,8 @@ later part proves its negative with it. Lanes: `node logs/1032/stand.mjs <tree> 
 - NOT done, said here: on a computer with its own domain (a tunnel) a newcomer gets no address by an update, as before: the domain is switched on again (`/api/domain/activate`) → BACKLOG.
 - Proof: `lib/deploy/arrivals.test.mjs`; the stand's cases K to R green (28 Dec 16:28; the 37 older ones green over the commit, 16:45, six lanes, 617 s), their negative on `73bff67c5`; the core's guards with a registry that lacks `mail` and `browser`: the same 71 of 73 green as with
   them (`logs/1032/guards-news.mjs`; the two red ones belong to the copy it ran in).
-**Part 4 — half done (28 Dec 16:50).**
-- **F ✅ written, its own test green (6 of 6, three spoils red), NOT yet proven on the stand.** The installer writes `data/node/install-now.json` { pid, id, what: code · deps · check · build · start, step,
+**Part 4 — F, G, H are written and proven (28 Dec 17:07); left: the zones over the core and both templates, the whole stand over the last commit.**
+- **F ✅ written, its own test green (6 of 6, three spoils red), proven on the stand: the case S (below, «LEFT of F»: both points are done).** The installer writes `data/node/install-now.json` { pid, id, what: code · deps · check · build · start, step,
   since, at, of } (`nowAt`), gone with its process. `lib/node/tg-build-notice.cjs`: `stillWords`, `still` (one message, silent, edited; `still: true` in `data/node/tg-build.json` = this module may remove it), `start`
   removes it once the build's own message is out, `updateEnd` sends the result as a NEW message (heard) and removes it; a build's held message takes the result as before. The updater: `tellLong` in the
   watch of part 1, from the tenth minute of a stage, every two minutes; `wordOut()` before the core build and before the last word, so two messages never stay. Knobs for tests: `FRACTERA_LONG_STAGE_MS`,
