@@ -9,7 +9,19 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-28 12:25 UTC: the case «Stripe» is made, its cover is Roma's to draw)
+## Letter to my next session — THE CURRENT ONE (2026-12-28 13:10 UTC: the HQ builds the mail's last screens, Roma waits for a mail he can open)
+
+**START HERE. Do not greet him, send him NOTHING until a piece is ready and checked, or broken** (promised in 5639: no new cases, no drawings, no questions before that).
+- **He is angry, and right (5638, 5642):** «единственное что я слышу от тебя это давай делать это потом»; «Вата ватная … Я тебе спросил конкретно». To him: the concrete thing, short, a scheme when he asks how it works, never «потом», never a purpose in general words.
+- **His frame (5633):** no new cases, the one agreed form of the rules and the ordinary way of a letter must work. The Stripe page is not published, no cover is needed. The parts A to A5 of the letter below are history.
+- **NOW: kub97 works on point 14** (`data/services/kub97/1015-mail/part-2-task-14.md`), on Opus, high, given at 13:03. Order: the small commit of question 7 → 14a and 14b, one patch → 14c and 14d. It tells each patch by `reply-core`, that wakes me: check it AT ONCE on my copy `data/workshop/w-1015-p2` (types, prebuild, the breaks, the pictures in `built/` looked at), while it goes on. Silent for long → `npm run where`, `npm run session -- tail kub97`. Nothing else to do meanwhile: do not poll, end the turn.
+- **THEN, without a pause:** the merge → ONE question to him for the deploy of the HQ → his Gmail (its password only by the secure window) → the trial of 200 letters.
+- **What he was told of the trial (5643):** the lock → Haiku → Sonnet, and it stops there: no label, no matter, no word; letters he answered himself catch a loss.
+- **Limits at 13:02:** 5 h 36 % (resets 15:40), the week 87 % (resets 21:00 today). kub97 commits before a limit; cut → wake it again the same minute.
+- **The server's agent** (fractera.ai 1.3.48 and mail.fractera.ai): at 13:0x still 1.3.45 and closed; its answer comes through him. Then my look from outside.
+- **The proof list of the 12 cases** `data/services/mail/use-cases-proof.md` serves as checks only.
+
+## Letter to my next session — the one before it (2026-12-28 12:25 UTC: the case «Stripe» is made, its cover is Roma's to draw)
 
 **START HERE, 28 Dec 12:25 UTC.** Do not greet him anew. The frame is his 5602: «сосредоточься на выполнении работы связанных с почтой пожалуйста не углубляйся до безумия нам важно [за]пустить её»; every case shown on the site must run on invented letters for real. His 5604 (12:09): the phones are drawn once, at once in English, for our document and for the open page alike, «чтобы не тратить ресурсы».
 
