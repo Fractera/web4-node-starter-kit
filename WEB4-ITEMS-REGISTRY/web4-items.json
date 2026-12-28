@@ -198,6 +198,37 @@
       "address": "market"
     },
     {
+      "id": "mail",
+      "repo": "https://github.com/Fractera/fractera-mail-starter.git",
+      "version": "v0.2.0",
+      "port": 24701,
+      "provides": [
+        "mailbox",
+        "mail",
+        "mail-reply"
+      ],
+      "required": true,
+      "note": "Почта (1030): читает почтовый ящик человека, который он подключил, и даёт элементам узла темы, письма дня, ответы на вопросы, правила и группы; письмо отправляет только после «да» человека. Держит один свой ключ (keys: own): ключей узла у неё нет, потому что она читает чужие письма. Спит до вызова; с подключённым ящиком работает постоянно.",
+      "kind": "core",
+      "keys": "own",
+      "address": "mail"
+    },
+    {
+      "id": "browser",
+      "repo": "https://github.com/Fractera/fractera-browser-starter.git",
+      "version": "v0.2.0",
+      "port": 24686,
+      "provides": [
+        "browser",
+        "browser-gate"
+      ],
+      "required": true,
+      "note": "Браузер (1030): открывает чужие сайты для элементов узла — читает страницы, собирает списки, заполняет форму и останавливается перед отправкой, пока человек не скажет «да». Держит один свой ключ (keys: own): ключей узла у него нет, потому что он открывает чужие страницы. Спит до вызова.",
+      "kind": "core",
+      "keys": "own",
+      "address": "browser"
+    },
+    {
       "id": "root",
       "repo": "https://github.com/Fractera/fractera-custom-item-starter.git",
       "version": "v0.3.343",
