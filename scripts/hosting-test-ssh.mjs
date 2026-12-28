@@ -25,6 +25,12 @@ function keyPart(line, legacy) {
   return null
 }
 
+/**
+ * 1032: the «server» keeps a clock of its own, so many hours ahead of UTC (a POSIX zone: no table of zones is needed). ✗ It wore the clock of the machine
+ * that ran the test, and the test of the visit was green only there: what it says, «by the server's own clock», was never looked at.
+ */
+export const SERVER_HOURS = 13
+
 export function startTestSshServer({ home, password, hostKey = readableKeyPair().private, port = 0, state = { passwordAllowed: true } }) {
   return new Promise((resolve) => {
     const server = new ssh2.Server({ hostKeys: [hostKey] }, (client) => {
@@ -60,7 +66,7 @@ export function startTestSshServer({ home, password, hostKey = readableKeyPair()
             state.commands?.push(info.command)
             // STATE_NODE_DIR (744-5): a test points `state.sh` at a «server's» own node folder (its mark), as DRY_RUN reaches the scripts
             const pass = Object.fromEntries(['DRY_RUN', 'STATE_NODE_DIR'].filter((k) => process.env[k]).map((k) => [k, process.env[k]]))
-            const child = spawn('bash', ['-c', info.command], { env: { HOME: home, PATH: process.env.PATH, ...pass } })
+            const child = spawn('bash', ['-c', info.command], { env: { HOME: home, PATH: process.env.PATH, TZ: `SRV-${SERVER_HOURS}`, ...pass } })
             child.stdout.pipe(stream, { end: false })
             child.stderr.pipe(stream.stderr, { end: false })
             stream.on('data', (d) => child.stdin.write(d))

@@ -13,6 +13,7 @@
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { cpus } from 'node:os'
 import { basename, delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,7 +25,7 @@ const { RECORDS } = require('../lib/deploy/node-records.cjs')
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const LIMIT = Number(process.env.PROOFS_ZONES_LIMIT_MS) || 600_000 // a test without an end must not hold a release: both are set only by tests
 const ZONES = ['Europe/Berlin', 'Asia/Tokyo', 'America/Los_Angeles']
-const LANES = 4
+const LANES = Math.max(4, cpus().length - 2) // the machine goes on with its own work; whoever fell because of its neighbours runs once more alone
 const WIN = process.platform === 'win32'
 
 const git = (dir, ...a) => { const r = spawnSync('git', a, { cwd: dir, encoding: 'utf8', windowsHide: true }); return r.status === 0 ? r.stdout.trim() : null }

@@ -185,6 +185,9 @@ What it costs: a native element (new repository, its release), a core build, a t
   empty and the place unknown (the Mac's owner rule hides it). Mend in the TEMPLATES: the neighbours from `/api/node/elements` (it takes an element's key and
   carries roles), the place from the node window; the guard of 847 also reads `OWN-SERVICE-PROPS/`. Rides with release B.
 
+- **A test run only by hand is red, `scripts/launch-footprint.test.mjs` (found 2026-12-28, step 1032; the same with and without 1032):** `logs/launch-trace.jsonl`, the trace
+  784 gave the launch (2026-11-18), is a new file its list of changed files does not know, and the state of a server comes there without `probe`. It stands outside `prebuild`, so nobody
+  saw it. To do with the next change of the launch: allow the trace as the map of pins is allowed, find why `probe` is empty, put the test into `prebuild` (4 s).
 - **A new element brought by an update gets no address on a computer with its own domain (found 2026-12-28, step 1032):** a server names it itself (`npm run serve:edge`); a
   computer behind a tunnel gives it a name only when the domain is switched on again (`/api/domain/activate`). As before 1032: the element works, its page is not
   reachable from outside. To do: the update asks the tunnel for the newcomer's name as `domain/activate` does, for that one element.

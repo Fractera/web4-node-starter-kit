@@ -260,7 +260,7 @@ if (process.platform === 'win32') {
   const home = mkdtempSync(join(tmpdir(), 'hosting-ssh-home-'))
   const nodeRoot = mkdtempSync(join(tmpdir(), 'hosting-ssh-node-'))
   roots.push(home, nodeRoot)
-  const { startTestSshServer } = await import('./hosting-test-ssh.mjs')
+  const { startTestSshServer, SERVER_HOURS } = await import('./hosting-test-ssh.mjs')
   const sshState = { passwordAllowed: true }
   const sshServer = async (hostKey, port = 0) => (await startTestSshServer({ home, password: SECRET, hostKey, port, state: sshState })).server
   const hostKeyA = readableKeyPair().private
@@ -272,7 +272,6 @@ if (process.platform === 'win32') {
   })
   // 744-3: ACCESS FOR ONE DAY — the password once makes a VISIT key in memory; its line carries the server's own deadline.
   const keysOf = () => readFileSync(join(home, '.ssh', 'authorized_keys'), 'utf8').split('\n').filter(Boolean)
-  const pad = (n) => String(n).padStart(2, '0')
   const at = { root: nodeRoot, host: '127.0.0.1', port: sshPort }
   let v1 = null
   await ta('744-3 a visit: the line carries expiry-time by the server\'s own clock (≈ now + 24 h), a key-only login proves it, the server is pinned', async () => {
@@ -282,9 +281,9 @@ if (process.platform === 'win32') {
     assert.match(line, /^expiry-time="\d{12}" ssh-ed25519 [A-Za-z0-9+/]+=* fractera-visit \d{4}-/)
     const left = Date.parse(v1.deadline) - Date.now()
     assert.ok(left > 23.9 * 3600e3 && left <= 24 * 3600e3, `${left} ms left`)
-    // The «server» is this machine: its zone is ours, so the stamp in the line is the deadline in local time — minutes, no «Z».
-    const d = new Date(v1.deadline)
-    assert.equal(line.match(/expiry-time="(\d{12})"/)[1], `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}`)
+    // The «server» has a clock of its own (1032): the stamp in the line is the deadline by that clock, minutes, no «Z», wherever the node itself stands.
+    const there = new Date(Date.parse(v1.deadline) + SERVER_HOURS * 3600e3).toISOString()
+    assert.equal(line.match(/expiry-time="(\d{12})"/)[1], there.slice(0, 16).replace(/[-T:]/g, ''))
     assert.equal(v1.stamp, line.match(/expiry-time="(\d{12})"/)[1])
     const pins = JSON.parse(readFileSync(join(nodeRoot, 'data', 'node', 'server', 'known-hosts.json'), 'utf8'))
     assert.equal(pins[`127.0.0.1:${sshPort}`].fingerprint, v1.fingerprint)
