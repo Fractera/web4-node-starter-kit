@@ -9,26 +9,22 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-28 18:36 UTC: THE CORE BUILD RUNS on his word; after it the release 1.3.49; then the clocks, his «Да»)
+## Letter to my next session — THE CURRENT ONE (2026-12-28 19:00 UTC: 1.3.49 IS RELEASED, the server waits for his hand; I write step 1034, the clocks; two elements build the new steps)
 
 **START HERE, effort MAX (his 5704).** He is angry, and right (18:03 to 18:12, 5723 to 5739): «ты 04:00 … ремонтируешь … это расхождение во времени и даже новые шаги … не начал» · «каждый раз когда ты остаешься без
 контроля и сам начинаешь придумать себе работу ты делаешь долго дорого» · «либо что-то не договариваешь» · «Да если это системная проблема на сложной и важная ты её делаешь четыре часа – оно того стоит. Лишь бы ты не ушел
 ради этого в бесконечность … ты ни разу не вступил со мной в дискуссию» · «Заканчивай давай уже сколько времени мне ждать». So: results, short words, nothing beside the agreed work, a systemic repair is TALKED OVER first.
-1. **THE BUILD of the core, on his «Или на сборку» (5754, 18:32, dictated «иди на сборку», the answer to «Собираем ядро и выпускаем 1.3.49?»).** It covers the release too. Started detached, its log `logs/1032/rebuild.log`, the end says ===REBUILD_RC=0===.
-   When I am back, in this order, the first two at once and in parallel:
-   a. the zones on the release commit itself, in the background, 10 minutes (his build went first, so they were stopped): `cd data/workshop/core-1349 && node scripts/proofs-by-zone.mjs > /Users/romanbolshiyanov/web4-node-starter-kit/logs/1032/zones-release.txt 2>&1; echo "RC=$?"`
-      (the run of 18:18 was green, 169 tests × 3 zones, but its record stands on a later commit and `--proven bfe1e4184` takes an ancestor only). The clean copy's prebuild: its own `logs/1032/prebuild.txt`.
-   b. the node lives: `npm run serve:status`, `npm run check:process-env` (the mail carried the core's environment: if still so, `pm2 delete fractera-svc-mail && pm2 start ecosystem.config.cjs --only fractera-svc-mail && pm2 save`; NOT `services-install`, its
-      agent has commits above the tag), the version 1.3.49, the panel by `npm run eyes`; `npm run state` of mail and kub97: both go on by themselves.
-   c. `bash logs/release-1349.sh --check` → ===CHECK_OK===, then without `--check` → ===RELEASE_DONE===. Then the checklist for fractera.ai anew (the old one `lff2ff88b` is of 1.3.48: drop it): «Проверить снова» is mine, «Обновить» is his.
-   d. The summary: `logs/1032/summary-ready.md` → `completed-steps/1032-1.md`, its end and the line of the checks filled in; its mistakes grow by two: the guards were not run after part 4 (five Telegram lines without the mark of 639, the build would have
-      stopped on them); `builder-merge.test` red under load never ended. After the release: `git worktree remove data/workshop/core-1349`.
-   Said to him, keep to it: a NEW element that fails leaves alone; a KNOWN one that fails still takes the whole node back. Only the core is changed, no element is run through anything.
+1. **1.3.49 IS OUT (18:56): Fractera's main = the fork's main = `bfe1e4184`; the core here runs it since 18:47 (`26d6ad170`).** The server fractera.ai stood on 1.3.45 at 19:00. The card (its id: `npm run ask-person -- list`, «Обнови сервер fractera.ai») gives him a text for
+   the server's own bot: the update and the check of the walled bots before and after it. He presses «Готово» → `curl -s https://architect.fractera.ai/api/health` must say 1.3.49, then `done <id>`; not so → `again <id> "<why>"` and the server's own words. This is the first live proof of 1032.
+   Summary: `completed-steps/1032-1.md`; when the server is proven, its line goes there, the plan `new-steps/1032/` is deleted in the same commit, `git worktree remove data/workshop/core-1349`.
+   Said to him, keep to it: a NEW element that fails leaves alone; a KNOWN one that fails still takes the whole node back. His last words: «Тогда какого хрена мы теряем время · Идем дальше · Дай чек лист: время? фикс большой баг? установка почты? 200 писем?» (18:55) → the list, 5772.
 2. **STEP 1033, THE NEW STEPS, RUNS since 18:08.** All of it in `logs/1033/` (the same in `1033/` of both elements' data folders): `screens.md`, `drawings/`, `contract.md` (its foot «Settled» stands above the rest).
    - **kub97** («Личный Штаб» here): plan accepted (approved until 31 Dec), effort max, the code since 18:13: A the connection, B the lock → its report; C groups; D + E → its reports. I merge and deploy (his 0022 to 0025 ride in the
      same deploy), A and B as soon as the mail's doors of the two stand. Its own count: 7 hours, 165 calls, 25 million tokens. Supervision is on: its «done» wakes me.
-   - **mail**: finishes part 2 of its step 1 (THE CLOCK: the fault of the server, still NOT mended, told to him so), then part 7 (section 11, the audit); parts 3 to 5 are put off. Its report → at once
-     `npm run task -- mail --plan-only "$(cat logs/1033/task-mail.md)"`, judge, `npm run plan -- approve mail --mine "…" --hours 72`, the code in the order A, B first. Its clock ready → v0.2.1, a small release of its own.
+   - **mail**: step 1 is closed at 18:52 (its commits e196acc to 1701b9a above v0.2.0): the clock of the person in all four places and a server with no zone of its own, three days of a closed letter, section 11 and the skill. Its proofs: the
+     whole set 36 of 36 in UTC, `zones.test` in four zones; NOT run: its prebuild, the whole set in other zones, a live mailbox. The caller now sends `zone` in POST /api/mailbox: tell kub97 with its next task, else the box is read by the server's clock.
+     At 18:52 it got `logs/1033/task-mail.md` as a plan-only task and clears its window; supervision on (up to 6). Its plan → judge → `npm run plan -- approve mail --mine "…" --hours 72` → the code, A and B first. Its clock on the servers = v0.2.1, a small
+     release of its own after 1.3.49 (told to him at 18:51): its prebuild, `npm run proofs:zones -- <clone>`, the tag, the pin.
    - Told to him at 18:17: all 17 screens 7 hours by kub97's count, the connection and the lock first, about 3.
 3. **THE CLOCKS: HIS YES (5749, 18:25): «Да и может в стартовых шаблонах кастомном и нативном это особенно внимательно починить». Step 1034, its plan is the next thing I write after the release; no code yet. Before it (his 5728, 5739; 5743: «инструкцию в навык который в любой момент может проскочить?», 5746: «все 20 элементов переделывать по очереди … глубинная переработка каждого»).** My answer 5748, better than 5741: the
    core starts every element from one place (`ecosystem.config.cjs`, on a server also `serveApp` of `lib/hosting/element-wall.cjs`) and gives it `TZ` = the person's zone (`person-zone.cjs` `get(root, id)`: the element's own person, else the architect);
