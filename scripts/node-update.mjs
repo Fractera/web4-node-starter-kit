@@ -154,7 +154,7 @@ function finish(state, extra = {}) {
     process.exit(0)
   }
   // 642-4: отказ — с причиной простыми словами по своему журналу (`FRACTERA_BUILD_LOG` — его ставит запуск по кнопке).
-  if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER) {
+  if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER && !extra.cause) {
     try { extra = { ...extra, cause: causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } } catch { /* журнала нет */ }
   }
   write({ state, ...extra, finishedAt: new Date().toISOString() })
@@ -189,7 +189,8 @@ const SETTLE = { waitMs: Number(process.env.FRACTERA_CHECK_WAIT_MS) || 240_000, 
 /** The end with the person's one word (lib/node/tg-build-notice.cjs updateEnd): said first — the waiter of the agents reads it from the state. */
 async function endWith(state, extra, word) {
   let cause = null
-  if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER) { try { cause = causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } catch { /* no log */ } }
+  // 1032: `exact` — the word names the failed step itself; the log's tail after a whole return speaks of the return
+  if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER && !word.exact) { try { cause = causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } catch { /* no log */ } }
   let told = null
   try {
     const full = { ...word, cause: [word.cause, cause?.detail].filter(Boolean).join(' — ') }
@@ -675,7 +676,7 @@ async function rollback(what) {
 }
 
 /** After the guards: the whole node back to the record (`lib/deploy/node-return.cjs` returnAll), then the same look decides. */
-async function returnWhole(what, { coreStartedNew = false } = {}) {
+async function returnWhole(what, { coreStartedNew = false, cause = null } = {}) {
   returning = true
   say(`\n── возврат всего узла: «${what}» не прошёл — код, зависимости и сборка ядра, элементы и реестр возвращаются к записи до обновления`)
   const r = await ret.returnAll(ROOT, { before, keptFile: KEPT, filesBack, back: () => givenBack('all'), newIds, coreBuilt, coreStartedNew, modules: modulesCopied, say, settle: SETTLE })
@@ -687,8 +688,8 @@ async function returnWhole(what, { coreStartedNew = false } = {}) {
   say(r.returned ? `узел вернулся как был и проверил себя: ядро и ${answering(r.look)} элементов отвечают как до обновления` : '🔴 узел вернулся НЕ полностью — строки выше')
   await endWith('failed', {
     reason: `${what} — ${r.returned ? 'узел вернулся как был и проверил себя (ядро, вход, данные, элементы); повторить можно в любой момент' : `узел вернулся не полностью: ${r.failures.join('; ')}`}; журнал — logs/node-update.log`,
-    returned: r.returned, check: { failures: r.failures, notes: r.notes }, moved: r.moved,
-  }, { kind: r.returned ? 'returned' : 'partial', stage: current, cause: what, what: r.failures.join('; '), n: answering(r.look) })
+    returned: r.returned, check: { failures: r.failures, notes: r.notes }, moved: r.moved, ...(cause ? { cause } : {}),
+  }, { exact: !!cause, kind: r.returned ? 'returned' : 'partial', stage: current, cause: what, what: r.failures.join('; '), n: answering(r.look) })
 }
 
 // ── 3. разбор несохранённого — до любой правки ───────────────────────────────────────────────────────────────────────────────
@@ -829,7 +830,9 @@ try {
     if (!(await run(npm, ['install', '--no-audit', '--no-fund'], 'npm install'))) await rollback('npm install')
   }
   stage('guards', 'сторожа сборки ядра — отдельно, пока узел работает')
-  if (!(await run(npm, ['run', 'prebuild'], 'npm run prebuild'))) await rollback('сторожа сборки (npm run prebuild)')
+  // 1032: released code — its generators and checks, step by step; its tests passed where it was released (scripts/guards-short.mjs)
+  env.FRACTERA_SHORT_GUARDS = '1'
+  if (!(await run(npm, ['run', 'guards:short'], 'npm run guards:short'))) await rollback('сторожа сборки (npm run guards:short)')
   pastGuards = true
 
   // ── 7. элементы ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -837,9 +840,20 @@ try {
   // 692-4: обновление узла не разворачивает чужую работу — элемент со своими неразвёрнутыми коммитами остаётся на своей сборке.
   // 873-2: what the installer would delete of an element's previous life is kept and named in KEPT; an element that does not move is
   // no warning any more — the node cannot be «new» without it, so it returns whole.
-  const install = node('services-install.mjs', '--keep-undeployed', '--keep-previous', KEPT)
-  if (!(await run(install[0], install[1], 'npm run services:install')) && !(await run(install[0], install[1], 'npm run services:install (второй проход — сбой сети бывает)'))) {
-    await returnWhole('элементы не встали на новые версии (журнал установки выше)')
+  // 1032 (✗ fractera.ai, 2026-12-28: a test that could only fail was built four times, and nobody read its name): the installer says in its
+  // report which element stopped at which step. A second pass is for a broken network alone, or for a pass that died without a word.
+  const PASS = join(ROOT, 'data', 'node', 'install-report.json')
+  const install = node('services-install.mjs', '--keep-undeployed', '--keep-previous', KEPT, '--report', PASS)
+  const pass = async (label) => {
+    try { rmSync(PASS, { force: true }) } catch { /* none */ }
+    return (await run(install[0], install[1], label)) ? null : readJson(PASS)?.failures ?? []
+  }
+  let bad = await pass('npm run services:install')
+  if (bad?.every((f) => f.kind === 'network')) bad = await pass(`npm run services:install (второй проход: ${bad.length ? 'оборвалась сеть' : 'первый оборвался без объяснения'})`)
+  if (bad) {
+    const names = require('../lib/web4-items/name-file.cjs')
+    const said = bad.map((f) => `«${(() => { try { return names.displayName(f.id, { root: ROOT }) } catch { return f.id } })()}»: ${f.detail}${f.log ? ` (${f.log})` : ''}`).join('; ')
+    await returnWhole(said || 'элементы не встали на новые версии (журнал установки выше)', bad.length ? { cause: { kind: bad[0].kind, passing: bad[0].passing, detail: bad[0].detail } } : {})
   }
   const power = require('../lib/web4-items/element-power.cjs')
   for (const s of readJson(REGISTRY)?.services ?? []) {

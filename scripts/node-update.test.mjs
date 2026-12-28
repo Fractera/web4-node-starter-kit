@@ -115,11 +115,18 @@ try {
   assert.equal(spawnSync('tar', ['-xf', '-'], { cwd: work, input: tar.stdout }).status, 0)
 
   // an element's own repository: a passport, an env example, a lock, and a build.mjs that makes a standalone server — or breaks
+  const PRE = { zonetest: 'node check.mjs && node zone.test.mjs', badcheck: 'node check.mjs' }
   const elementFiles = (dir, id, port, version, how, { one = false } = {}) => {
     // `one` — an element with ONE build folder (no distDirEnv): the installer copies its standalone aside before the build (standalone-prev)
     writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port } }, null, 2) + '\n')
+    writeFileSync(join(dir, '.gitignore'), '.env\nnode_modules\n.next*\n.install-stamp.json\n') // as the real ones: the packages moved aside are NOT in it
     writeFileSync(join(dir, '.env.example'), '# kind: derived\nPORT=\n# kind: own\nGREETING=hello\n')
-    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: id, version: version.slice(1), private: true, scripts: { build: 'node build.mjs' } }, null, 2) + '\n')
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: id, version: version.slice(1), private: true, scripts: { ...(PRE[how] ? { prebuild: PRE[how] } : {}), build: 'node build.mjs' } }, null, 2) + '\n')
+    // 1032: checks of its own — a test that can only fail on this machine (the server of 28 Dec), or a check that fails
+    if (PRE[how]) {
+      writeFileSync(join(dir, 'check.mjs'), how === 'badcheck' ? "console.log('  ✗ this element has no owner\\n===OWNER_FAILED==='); process.exit(1)\n" : "console.log('===OWNER_OK===')\n")
+      writeFileSync(join(dir, 'zone.test.mjs'), "throw new Error('the day of a letter: 27 is not 28')\n")
+    }
     writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({ name: id, lockfileVersion: 3, packages: { '': { name: id }, ...(version === 'v0.0.1' ? {} : { 'node_modules/left-pad': { version: version.slice(1) } }) } }, null, 2) + '\n')
     const door = how === 'door404' ? 404 : 200
     const server = `const h = require('http'); h.createServer((q, r) => { if (q.url === '/api/health') { r.writeHead(${door}); return r.end('{"version":"${version}"}') } r.writeHead(200); r.end('${id} ${version}') }).listen(Number(process.env.PORT), process.env.HOSTNAME || '127.0.0.1')\n`
@@ -131,7 +138,7 @@ try {
   }
   const alphaWork = join(base, 'alpha-work'); mkdirSync(alphaWork)
   git(alphaWork, 'init', '-q', '-b', 'main')
-  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang']]) {
+  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck']]) {
     elementFiles(alphaWork, 'alpha', ALPHA, v, how)
     git(alphaWork, 'add', '-A'); git(alphaWork, ...T('commit', '-q', '-m', v)); git(alphaWork, 'tag', v)
   }
@@ -317,6 +324,38 @@ try {
   await t('(g) a good build whose element stops answering its door → the check fails → the whole node back, checked', async () => {
     const n = await prepare('g'); const was = snapshot(n)
     asBefore(n, was, update(n), 'verify')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  // ── 1032, part 2: what is checked at an install, and how a failure names itself ─────────────────────────────────────────────
+  target('alpha v0.0.6 — its own test can only fail on this machine', pin('v0.0.6'))
+  await t('(H) the server of 28 Dec: a released tag whose test knows another machine → the update ends new, the test is not run', async () => {
+    const n = await prepare('hh')
+    const r = update(n); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    assert.equal(snapshot(n).alpha.head, tagCommit('v0.0.6'))
+    assert.match(r.stdout, /── alpha — v0\.0\.6[^]*?проверок пройдено: 1 за \d+ с; тесты \(1\) прошли там, где эта версия выпущена/, tail(r))
+    assert.doesNotMatch(r.stdout, /the day of a letter/)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.7 — its check fails', pin('v0.0.7'))
+  await t('(I) a check that fails → the whole node back, no second pass, and the one word names the element and the check', async () => {
+    const n = await prepare('ii'); const was = snapshot(n)
+    const r = update(n, { FRACTERA_BUILD_LOG: join(n.dir, 'logs', 'node-update.log') })
+    asBefore(n, was, r, 'elements')
+    const s = state(n.dir)
+    assert.equal(r.stdout.split('── alpha — v0.0.7').length - 1, 1, `the installer went over it once${tail(r)}`)
+    assert.match(s.told.text, /«alpha»: check\.mjs — this element has no owner/); assert.match(s.reason, /«alpha»: check\.mjs — this element has no owner \(logs\/install\/alpha\.log\)/)
+    assert.deepEqual(s.cause, { kind: 'guard', passing: false, detail: 'check.mjs — this element has no owner' })
+    assert.match(readFileSync(join(n.dir, 'logs', 'install', 'alpha.log'), 'utf8'), /── node check\.mjs · /)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  target('alpha v0.0.2 — over a broken network', pin('v0.0.2'))
+  await t('(J) the network breaks twice in the first pass → a second pass, and the update ends new', async () => {
+    const n = await prepare('jj')
+    const breaks = join(base, 'ci-breaks'); writeFileSync(breaks, '2')
+    const r = update(n, { FAKE_NPM_CI_BREAKS: breaks, FRACTERA_RETRY_PAUSE_MS: '50' }); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    assert.match(r.stdout, /второй проход: оборвалась сеть/, tail(r)); assert.equal(snapshot(n).alpha.head, tagCommit('v0.0.2')); assert.equal(readFileSync(breaks, 'utf8'), '0')
     killAll(n.env.PM2_STUB_STATE)
   })
   target('alpha v0.0.2 — a good update', pin('v0.0.2'))

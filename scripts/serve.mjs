@@ -794,7 +794,8 @@ async function rebuild() {
   // 553: сторожа `prebuild` — с элементами на месте (часть из них сверяет элементы), затем `next build` — с элементами ВНЕ папки
   // ядра (`itemsAside`): сборка ядра не должна зависеть от числа элементов. Возврат — всегда, и после отказа.
   const npm = process.platform === "win32" ? "npm.cmd" : "npm"
-  let build = spawnSync(npm, ["run", "prebuild"], { cwd: root, stdio: "inherit", shell: isWindows })
+  // 1032: inside a node update the code is released code — its generators and checks run here, its tests stay with the release
+  let build = spawnSync(npm, ["run", process.env.FRACTERA_SHORT_GUARDS === "1" ? "guards:short" : "prebuild"], { cwd: root, stdio: "inherit", shell: isWindows })
   const nextBuild = () => {
     let aside = false
     // 839-3: BEFORE the elements go aside — the helper's `run` works in the element's folder, which itemsAside moves out of the core

@@ -48,6 +48,7 @@ import elementProps from '../lib/web4-items/element-props.cjs'
 import { addressOf } from '../lib/web4-items/address-file.mjs'
 import { elementLanguages } from '../lib/web4-items/element-languages.mjs'
 import { dropStaleTypes } from '../lib/deploy/stale-types.mjs'
+import { bornFromFirstCommit } from '../lib/web4-items/birth-clone.mjs'
 import { isNodeSetting, putSettings, takeSettings } from '../lib/deploy/element-settings-carry.mjs'
 import { progressElement } from './progress.mjs'
 // 654-6: the element's own key — the core's copy of the stores' function (its test vector: scripts/check-element-key.mjs).
@@ -71,6 +72,19 @@ const say = (m) => console.log(m)
 const liveLog = createRequire(import.meta.url)('../lib/deploy/live-log.cjs')
 const wall = createRequire(import.meta.url)('../lib/hosting/element-wall.cjs')
 const LIVE_LOG = process.env.FRACTERA_LIVE_LOG || null
+// 1032: what is checked at an install and how a failure names itself; a question to a server goes over its own connection and always ends.
+const installCheck = createRequire(import.meta.url)('../lib/deploy/install-check.cjs')
+const elementCode = createRequire(import.meta.url)('../lib/deploy/element-code.cjs')
+const { probe } = createRequire(import.meta.url)('../lib/deploy/node-check.cjs')
+/** Held to the last line: a wait that holds nothing would end this process in its middle, silently (as the updater of 28 Dec 2026). */
+const hold = setInterval(() => {}, 1000)
+const pause = (ms = Number(process.env.FRACTERA_RETRY_PAUSE_MS) || 5000) => new Promise((ok) => setTimeout(ok, ms))
+/** An answer, or null after `ms`, whatever the question does. */
+const within = (ms, ask) => new Promise((done) => {
+  const timer = setTimeout(() => done(null), ms)
+  const end = (v) => { clearTimeout(timer); done(v ?? null) }
+  Promise.resolve().then(ask).then(end, () => end(null))
+})
 const warn = []
 const missingForeign = []
 
@@ -91,7 +105,7 @@ function run(cmd, args, cwd, { quiet = false, env = {} } = {}) {
   // 811-4: inside a walled element's folder (a dedicated server) the element's code runs as its own user, with only `env`
   const w = wall.asElement(ROOT, cwd, cmd, args, env)
   if (w.wrapped) { cmd = w.cmd; args = w.args }
-  if (LIVE_LOG && !quiet && (cmd === 'npm' || w.wrapped)) {
+  if (LIVE_LOG && !quiet && (['npm', 'npx', 'node'].includes(cmd) || w.wrapped)) {
     return liveLog.runLive(cmd, args, { cwd, shell: IS_WIN, windowsHide: true, env: { ...childEnv(), ...env } }, LIVE_LOG)
   }
   const r = spawnSync(cmd, args, {
@@ -605,6 +619,86 @@ function kept(entry) {
   if (!KEEP_FILE) return
   try { mkdirSync(dirname(KEEP_FILE), { recursive: true }); appendFileSync(KEEP_FILE, JSON.stringify({ at: new Date().toISOString(), ...entry }) + '\n') } catch (e) { say(`  ⚠ запись сохранённого для возврата не удалась: ${e.message}`) }
 }
+// ── 1032: как отказ называет себя, что повторяется и чьи проверки идут здесь ─────────────────────────────────────────────────
+/** `--report <file>`: how this pass ended, for whoever called it — { at, ok, installed, failures: [{ id, step, kind, passing, detail, log }] }. */
+const REPORT_FILE = (() => { const i = process.argv.indexOf('--report'); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : null })()
+const failures = []
+const keptOut = new Set()
+const outFile = (id) => `logs/install/${id}.log`
+/** Everything an element's programs said in this pass: logs/install/<id>.log. The lines on the screen are never all of it. */
+function keepOut(id, what, out) {
+  const file = join(ROOT, outFile(id))
+  const text = `── ${what} · ${new Date().toISOString().slice(0, 19)}Z\n${installCheck.redact(out).trimEnd()}\n`
+  try {
+    if (keptOut.has(id)) appendFileSync(file, text)
+    else { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); keptOut.add(id) }
+  } catch (e) { say(`  ⚠ журнал ${outFile(id)} не записан: ${e.message}`) }
+}
+/** An element that did not come in. `words` go after «ОШИБКА»; `step` and `out` — the program that failed and all it said. */
+function fail(id, words, { step = null, out = '', proof = false, tail = 8 } = {}) {
+  const f = step
+    ? installCheck.failureOf({ step, out, proof })
+    : { step, kind: installCheck.passingIn(words) === 'network' ? 'network' : 'unknown', passing: installCheck.passingIn(words) === 'network', detail: installCheck.redact(words).replace(/^[\s:]+/, '').slice(0, 300) }
+  say(`  ОШИБКА${installCheck.redact(words)}${step ? `: ${f.detail}` : ''}`)
+  if (step) say(installCheck.redact(out).trimEnd().split('\n').slice(-tail).map((l) => '    ' + l).join('\n'))
+  if (keptOut.has(id)) say(`    весь вывод: ${outFile(id)}`)
+  failures.push({ id, ...f, ...(keptOut.has(id) ? { log: outFile(id) } : {}) })
+  failed += 1
+}
+/** git over the network: a broken connection is tried once more; any other refusal is the caller's to read. `fresh` — a folder a cut clone leaves. */
+async function gitNet(args, cwd, opts, fresh = null) {
+  let r = run('git', args, cwd, opts)
+  if (r.rc !== 0 && installCheck.passingIn(r.out) === 'network') {
+    say('  связь с репозиторием оборвалась — повторяю один раз')
+    await pause()
+    if (fresh) rmSync(fresh, { recursive: true, force: true })
+    r = run('git', args, cwd, opts)
+  }
+  return r
+}
+/** One program of an element. What passes by itself is repeated once, this program alone; a failed check never. → null, or what failed. */
+async function act(id, dir, step, cmd, args, { env = {}, proof = false } = {}) {
+  let r = run(cmd, args, dir, { env })
+  keepOut(id, step, r.out)
+  const why = r.rc === 0 ? null : installCheck.passingIn(r.out, { proof })
+  if (why) {
+    say(`  «${step}»: ${installCheck.WHY[why]} — повторяю один раз`)
+    await pause()
+    r = run(cmd, args, dir, { env })
+    keepOut(id, `${step} — повтор`, r.out)
+  }
+  return r.rc === 0 ? null : { step, out: r.out, proof }
+}
+/** The element's own checks, each by its name. → null, or the one that failed. */
+async function checksOf(id, dir, plan, env) {
+  const t0 = Date.now()
+  for (const s of plan.steps) {
+    const bad = await act(id, dir, s.text, s.cmd, s.args, { env, proof: s.proof })
+    if (bad) return bad
+  }
+  if (plan.steps.length) say(`  проверок пройдено: ${plan.steps.length} за ${Math.round((Date.now() - t0) / 1000)} с${plan.left ? `; тесты (${plan.left}) прошли там, где эта версия выпущена` : ''}`)
+  return null
+}
+/** The build alone, after the checks above; a line only npm could read brings its own checks with it. */
+async function buildOf(id, dir, plan, scripts, env) {
+  const alone = plan.apart ? ['--ignore-scripts'] : []
+  const bad = await act(id, dir, 'npm run build', 'npm', ['run', 'build', ...alone], { env })
+  return bad || !plan.apart || !scripts.postbuild ? bad : act(id, dir, 'npm run postbuild', 'npm', ['run', 'postbuild', ...alone], { env })
+}
+/**
+ * Was this code proven already, where it was released? Then its checks run here and its tests do not (lib/deploy/install-check.cjs). Yes: the
+ * very version this node built before (only its environment or the node's settings changed) · a native element on its pinned tag · an
+ * element born from a tag and not touched since. Somebody's commit or unsaved file — no: it is proven here, whole.
+ */
+function provenCode(entry, dir, { version, stamp, bornNow }) {
+  const now = elementCode.codeNow(dir)
+  if (!now || now.edits.length) return false
+  if (stamp.version === version) return true
+  if (!entry.born) return !version.includes('+')
+  if (bornNow) return true
+  const words = elementCode.git(dir, ['log', '-2', '--format=%s'])?.trim().split('\n') ?? []
+  return typeof stamp.version !== 'string' && words.length === 1 && bornFromFirstCommit(words[0]) !== null
+}
 // 576-1: начало установки — копии, снятые с прогрева после него, проход «все адреса» в конце второй раз не снимает.
 const INSTALL_STARTED_AT = new Date().toISOString()
 // 818-8: окно узла для элементов за стеной — до того, как их окружение назовёт его (смена домена приходит сюда же переустановкой).
@@ -646,9 +740,9 @@ async function warmUp(start, healthPath) {
       for (;;) {
         if (Date.now() - t0 > 180000) { stop(); return { note: 'прогрев не дождался ответа за 3 минуты' } }
         try {
-          const res = await fetch(base + path, { signal: AbortSignal.timeout(15000) })
-          if (res.status < 500) break
-        } catch { /* ещё не слушает */ }
+          const { status } = await probe(base + path, 15000, { follow: true }) // 0 — ещё не слушает
+          if (status && status < 500) break
+        } catch { /* спросим ещё раз */ }
         await new Promise((ok) => setTimeout(ok, 1000))
       }
     }
@@ -726,6 +820,7 @@ let elementNo = 0
 for (const entry of registry.services) {
   if (ONLY && entry.id !== ONLY) continue
   let builtDist = null
+  let bornNow = false
   const dir = entryDir(entry)
   // 806-5: the header carries the time (UTC) — the server's live reader (scripts/dedicated-server/log.sh) draws one checklist line per
   // element from it, with how long each took
@@ -743,16 +838,14 @@ for (const entry of registry.services) {
   if (entry.github && !existsSync(join(dir, '.git'))) {
     const token = githubToken(entry.id)
     if (!token) {
-      say(`  ОШИБКА: элемент живёт в репозитории ${entry.github}, а токена GitHub нет — добавьте токен на странице GitHub узла и повторите`)
-      failed += 1
+      fail(entry.id, `: элемент живёт в репозитории ${entry.github}, а токена GitHub нет — добавьте токен на странице GitHub узла и повторите`)
       continue
     }
     if (existsSync(dir)) rmSync(dir, { recursive: true, force: true })
     mkdirSync(dirname(dir), { recursive: true })
-    const c = run('git', ['-c', 'credential.helper=', 'clone', '--quiet', `https://x-access-token:${token}@github.com/${entry.github}.git`, dir], ROOT, { env: { GIT_TERMINAL_PROMPT: '0' } })
+    const c = await gitNet(['-c', 'credential.helper=', 'clone', '--quiet', `https://x-access-token:${token}@github.com/${entry.github}.git`, dir], ROOT, { env: { GIT_TERMINAL_PROMPT: '0' } }, dir)
     if (c.rc !== 0) {
-      say(`  ОШИБКА восстановления из ${entry.github}: репозиторий не склонирован (ключ не видит его или сети нет)`)
-      failed += 1
+      fail(entry.id, ` восстановления из ${entry.github} — репозиторий не склонирован (ключ не видит его или сети нет)`, { step: 'git clone', out: c.out, tail: 2 })
       continue
     }
     run('git', ['remote', 'set-url', 'origin', `https://github.com/${entry.github}.git`], dir)
@@ -771,21 +864,22 @@ for (const entry of registry.services) {
   if (entry.birth === 'item-template' && !entry.born) {
     const { bearOrMigrate } = await import('../lib/web4-items/birth-clone.mjs')
     // git inside the folder through `run`: on a dedicated server the folder is the element's own user's (811)
-    const b = bearOrMigrate({ entry, dir, cwd: ROOT, templateFile: join(ROOT, 'WEB4-ITEMS-REGISTRY', 'item-template.json'), readGit: (args) => run('git', args, dir).out })
+    const bear = () => bearOrMigrate({ entry, dir, cwd: ROOT, templateFile: join(ROOT, 'WEB4-ITEMS-REGISTRY', 'item-template.json'), readGit: (args) => run('git', args, dir).out })
+    let b = bear()
+    if (!b.ok && installCheck.passingIn(b.reason) === 'network') { say('  связь с репозиторием шаблона оборвалась — повторяю один раз'); await pause(); b = bear() }
     if (!b.ok) {
-      say(`  ОШИБКА: ${b.reason}`)
-      failed += 1
+      fail(entry.id, `: ${b.reason}`)
       continue
     }
     entry.born = b.born
+    bornNow = b.action === 'born'
     say(b.action === 'born'
       ? `  рождён при установке из ${b.born.from} ${b.born.version} — своя история ${b.commit}`
       : `  живой элемент на ${b.born.from} ${b.born.version} — теперь рождённый: его папку и работу не трогаю; шаблон — npm run template -- offer custom ${entry.id}`)
   }
   if (entry.born) {
     if (!existsSync(join(dir, '.git'))) {
-      say('  ОШИБКА: папки рождённого элемента нет — его код существовал только здесь, восстановить его неоткуда')
-      failed += 1
+      fail(entry.id, ': папки рождённого элемента нет — его код существовал только здесь, восстановить его неоткуда')
       continue
     }
     const commit = run('git', ['rev-parse', '--short', 'HEAD'], dir).out.trim()
@@ -827,15 +921,14 @@ for (const entry of registry.services) {
     // 1. Привести репозиторий к ЗАКРЕПЛЁННОЙ версии.
     if (ownWork) { /* работа человека — не трогаем */ } else if (!existsSync(join(dir, '.git'))) {
       if (existsSync(dir)) rmSync(dir, { recursive: true, force: true })
-      const c = run('git', ['clone', '--quiet', '--branch', entry.version, '--depth', '1', entry.repo, dir], ROOT)
+      const c = await gitNet(['clone', '--quiet', '--branch', entry.version, '--depth', '1', entry.repo, dir], ROOT, {}, dir)
       if (c.rc !== 0) {
-        say(`  ОШИБКА клона: ${c.out.trim().split('\n').slice(-2).join(' ')}`)
-        failed += 1
+        fail(entry.id, ` клона ${entry.version}`, { step: 'git clone', out: c.out, tail: 2 })
         continue
       }
       say('  клонирован')
     } else {
-      run('git', ['fetch', '--quiet', '--tags', fractera], dir)
+      const got = await gitNet(['fetch', '--quiet', '--tags', fractera], dir)
       // 🛑 СБОРКА NEXT САМА ПРАВИТ `tsconfig.json` (дописывает .next-a/.next-b) и `next-env.d.ts` (295-1, измерено):
       // выпуск, меняющий эти же файлы, git отказывался ставить («Aborting»). Они — след сборки, а не чья-то работа:
       // возвращаем ТОЛЬКО их; любая другая локальная правка по-прежнему останавливает переход.
@@ -848,8 +941,8 @@ for (const entry of registry.services) {
       const co = run('git', ['checkout', '--quiet', `tags/${entry.version}`], dir)
       if (co.rc !== 0) {
         putSettings(dir, settings)
-        say(`  ОШИБКА перехода на ${entry.version}: ${co.out.trim().split('\n').slice(-1)[0]}`)
-        failed += 1
+        // a tag that did not come because the connection broke is the network's failure, not the tag's
+        fail(entry.id, ` перехода на ${entry.version}`, got.rc !== 0 ? { step: 'git fetch', out: got.out, tail: 2 } : { step: 'git checkout', out: co.out, tail: 2 })
         continue
       }
       const carried = putSettings(dir, settings)
@@ -860,8 +953,7 @@ for (const entry of registry.services) {
     // совпасть с реестром. Иначе «поставили v1.0.1» — это обещание, а не факт.
     const head = ownWork ? entry.version : run('git', ['describe', '--tags', '--exact-match'], dir).out.trim()
     if (head !== entry.version) {
-      say(`  ОШИБКА: в папке версия «${head || 'без тега'}», а реестр требует «${entry.version}»`)
-      failed += 1
+      fail(entry.id, `: в папке версия «${head || 'без тега'}», а реестр требует «${entry.version}»`)
       continue
     }
   }
@@ -870,8 +962,7 @@ for (const entry of registry.services) {
   // 417: старый корневой файл или новая раскладка (паспорт + NODE-CONTRACT.json) — одним модулем.
   const props = elementProps.readElementProps(dir)
   if (!props) {
-    say('  ОШИБКА: у элемента нет паспорта (OWN-SERVICE-PROPS.json или OWN-SERVICE-PROPS/) — установщику не у кого спросить, как его ставить')
-    failed += 1
+    fail(entry.id, ': у элемента нет паспорта (OWN-SERVICE-PROPS.json или OWN-SERVICE-PROPS/) — установщику не у кого спросить, как его ставить')
     continue
   }
 
@@ -898,8 +989,7 @@ for (const entry of registry.services) {
       : a.inherited ? ' (унаследован из реестра, свободен — берём)'
       : a.moved ? ` (желаемый ${props.port?.desired} занят — уступили)` : ''))
   } catch (e) {
-    say(`  ОШИБКА порта: ${e.message}`)
-    failed += 1
+    fail(entry.id, ` порта: ${e.message}`)
     continue
   }
   entry.port = port
@@ -968,17 +1058,18 @@ for (const entry of registry.services) {
     }
     let ci = run('npm', ['ci', '--no-audit', '--no-fund'], dir)
     if (movedAside && !KEEP_FILE) try { rmSync(movedAside, { recursive: true, force: true }) } catch { say('  прежняя папка библиотек занята другой программой — удалится при следующей установке') }
+    keepOut(entry.id, 'npm ci', ci.out)
     // 287: на Windows файл native-модуля бывает занят процессом прошлой сборки (EPERM/EBUSY unlink) — через секунды
-    // он свободен. ✗ Измерено: возврат auth после отката упал здесь, повтор минутой позже прошёл. Один повтор.
-    if (ci.rc !== 0 && /EPERM|EBUSY/.test(ci.out)) {
-      say('  зависимости: файл занят (EPERM/EBUSY) — повторяю через 5 с')
-      await new Promise((r) => setTimeout(r, 5000))
+    // он свободен. ✗ Измерено: возврат auth после отката упал здесь, повтор минутой позже прошёл. Один повтор; 1032 — и при обрыве сети.
+    const why = ci.rc === 0 ? null : installCheck.passingIn(ci.out)
+    if (why) {
+      say(`  зависимости: ${installCheck.WHY[why]} — повторяю один раз`)
+      await pause()
       ci = run('npm', ['ci', '--no-audit', '--no-fund'], dir)
+      keepOut(entry.id, 'npm ci — повтор', ci.out)
     }
     if (ci.rc !== 0) {
-      say('  ОШИБКА установки зависимостей:')
-      say(ci.out.split('\n').filter((l) => l.includes('npm error')).slice(0, 6).map((l) => '    ' + l).join('\n'))
-      failed += 1
+      fail(entry.id, ' установки зависимостей', { step: 'npm ci', out: ci.out, tail: 6 })
       continue
     }
     say('  зависимости поставлены')
@@ -1005,15 +1096,13 @@ for (const entry of registry.services) {
   // 5. Файл окружения — С ИМЕНЕМ, КОТОРОЕ НАЗВАЛ САМ БЛОК.
   const envName = props.env?.file
   if (!envName) {
-    say('  ОШИБКА: паспорт не называет env.file — установщик не станет угадывать имя файла окружения')
-    failed += 1
+    fail(entry.id, ': паспорт не называет env.file — установщик не станет угадывать имя файла окружения')
     continue
   }
   const exampleName = props.env?.example ?? '.env.example'
   const examplePath = join(dir, exampleName)
   if (!existsSync(examplePath)) {
-    say(`  ОШИБКА: нет ${exampleName} — список вопросов отсутствует`)
-    failed += 1
+    fail(entry.id, `: нет ${exampleName} — список вопросов отсутствует`)
     continue
   }
 
@@ -1025,9 +1114,8 @@ for (const entry of registry.services) {
   // пишет пустой файл окружения и рапортует об успехе — служба поднимается с
   // умолчаниями, включая отсутствующий ключ, и выглядит рабочей.
   if (vars.length === 0) {
-    say(`  ОШИБКА: в ${exampleName} не разобрано ни одной переменной. ` +
+    fail(entry.id, `: в ${exampleName} не разобрано ни одной переменной. ` +
         'Либо файл пуст, либо сломан разбор — в обоих случаях писать окружение нельзя.')
-    failed += 1
     continue
   }
 
@@ -1147,6 +1235,9 @@ for (const entry of registry.services) {
       say('  сборка на месте (версия и окружение те же) — пропущена')
     } else {
       didBuild = true
+      // 1032: the checks go first and by name, the build after them; a released version leaves its tests where it was released
+      const scripts = (() => { try { return JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts ?? {} } catch { return {} } })()
+      const plan = installCheck.planOf(scripts, { proven: provenCode(entry, dir, { version, stamp, bornNow }), hasBin: (b) => existsSync(join(dir, 'node_modules', '.bin', b)) })
       // 🔒 СБОРКА БЕЗ ПРОСТОЯ (280-9, слово владельца 2026-09-24: «blue/green build without downtime»).
       // Элемент, объявивший в паспорте `runtime.distDirEnv`, собирается В СОСЕДНЮЮ ПАПКУ (.next-a /
       // .next-b попеременно), пока работает прежняя сборка: процесс не останавливается, EBUSY не
@@ -1163,22 +1254,20 @@ for (const entry of registry.services) {
         try { rmSync(join(dir, target), { recursive: true, force: true }) } catch { /* next build очистит */ }
         // 402: типы работающей сборки не должны проверяться новой (lib/deploy/stale-types.mjs).
         dropStaleTypes(dir, target)
-        let bg = run('npm', ['run', 'build'], dir, { env: { [distEnv]: target } })
-        if (bg.rc !== 0) {
-          say('  сборка упала — повторяю один раз')
-          bg = run('npm', ['run', 'build'], dir, { env: { [distEnv]: target } })
-        }
-        if (bg.rc !== 0) {
-          say('  ОШИБКА сборки элемента (работающая версия не тронута):')
-          say(bg.out.split('\n').slice(-8).map((l) => '    ' + l).join('\n'))
+        const env = { [distEnv]: target }
+        const bad = await checksOf(entry.id, dir, plan, env) ?? await buildOf(entry.id, dir, plan, scripts, env)
+        if (bad) {
           rmSync(join(dir, target), { recursive: true, force: true })
-          failed += 1
+          fail(entry.id, ' сборки элемента (работающая версия не тронута)', bad)
           continue
         }
         builtDist = target
         if (current && current !== target && current.startsWith('.next')) retiredDists.push({ id: entry.id, dir: join(dir, current), name: current })
         say(`  собран в ${target} без остановки службы`)
       } else {
+      // 1032: its checks run while it still works — it is stopped for the build alone
+      const early = await checksOf(entry.id, dir, plan, {})
+      if (early) { fail(entry.id, ' сборки элемента (работающая версия не тронута)', early); continue }
       // 🔒 ЖИВУЮ СЛУЖБУ ОСТАНАВЛИВАЕМ И ДО ПЕРЕСБОРКИ (265-6), тем же приёмом, что до замены
       // зависимостей. ✗ Измерено 2026-09-23 дважды: сборка на Windows падала `EBUSY rmdir` на
       // `.next/standalone` — работающий сервер держит свои файлы, — и уже СТЕРЕВ сервер, не
@@ -1204,20 +1293,14 @@ for (const entry of registry.services) {
         cpSync(standaloneRoot, backup, { recursive: true })
         kept({ id: entry.id, standalonePrev: backup })
       }
-      let b = run('npm', ['run', 'build'], dir)
-      if (b.rc !== 0) {
-        say('  сборка упала — повторяю один раз')
-        b = run('npm', ['run', 'build'], dir)
-      }
-      if (b.rc !== 0) {
-        say('  ОШИБКА сборки элемента:')
-        say(b.out.split('\n').slice(-8).map((l) => '    ' + l).join('\n'))
+      const bad = await buildOf(entry.id, dir, plan, scripts, {})
+      if (bad) {
         if (backup && existsSync(backup)) {
           rmSync(standaloneRoot, { recursive: true, force: true })
           cpSync(backup, standaloneRoot, { recursive: true })
           say('  прежняя сборка возвращена на место — элемент поднимется ею')
         }
-        failed += 1
+        fail(entry.id, ' сборки элемента', bad)
         continue
       }
       say('  собран')
@@ -1242,8 +1325,7 @@ for (const entry of registry.services) {
   let warm = builtDist && start ? await warmUp(start, props.health?.path) : null
   if (warm) say(`  ${warm.note}`)
   if (!start) {
-    say('  ОШИБКА: нечем запускать — не нашёл ни standalone-сервера, ни простой команды старта')
-    failed += 1
+    fail(entry.id, ': нечем запускать — не нашёл ни standalone-сервера, ни простой команды старта')
     continue
   }
   say(`  запуск: ${start.cmd} ${start.args.join(' ')}`)
@@ -1402,8 +1484,17 @@ if (missingForeign.length) {
   say('  Без них элемент работает, но способность, которой они нужны, отвечает отказом.')
 }
 
+if (REPORT_FILE) {
+  try {
+    mkdirSync(dirname(REPORT_FILE), { recursive: true })
+    writeFileSync(REPORT_FILE, JSON.stringify({ at: new Date().toISOString(), ok: failed === 0, installed: summary.map((s) => s.id), failures }, null, 2) + '\n')
+  } catch (e) { say(`  ⚠ отчёт установки не записан: ${e.message}`) }
+}
 if (failed > 0) {
-  say(`\n===SERVICES_INSTALL_FAILED=== элементов с ошибкой: ${failed}`)
+  // 1032: the pass ends with the names: which element, which step, its first words, where the whole output is
+  say('')
+  for (const f of failures) say(`===STEP_FAILED=== ${f.kind} · ${f.detail}`)
+  say(`===SERVICES_INSTALL_FAILED=== элементов с ошибкой: ${failed} — ${installCheck.lastLine(failures)}`)
   process.exit(1)
 }
 
@@ -1420,9 +1511,9 @@ spawnSync(process.execPath, [join(ROOT, 'scripts', 'element-isolate.mjs')], { cw
 // шапка теряла «Нативные / Кастомные элементы», пока один сигнал `/api/settings/changed` её не освежил. Каталог ядра шлёт этот сигнал.
 {
   let coreUp = false
-  try { coreUp = (await fetch(`http://localhost:${JSON.parse(readFileSync(join(ROOT, 'logs', 'runtime.json'), 'utf8')).port ?? 24680}/api/health`, { signal: AbortSignal.timeout(5000) })).ok } catch { /* ядро не запущено */ }
+  try { coreUp = (await probe(`http://localhost:${JSON.parse(readFileSync(join(ROOT, 'logs', 'runtime.json'), 'utf8')).port ?? 24680}/api/health`, 5000)).status === 200 } catch { /* ядро не запущено */ }
   const onlyPort = ONLY ? (() => { try { const reg = JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), 'utf8')); return (reg.services ?? []).find((e) => e.id === ONLY)?.port ?? null } catch { return null } })() : null
-  if (coreUp && (!ONLY || onlyPort)) await require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('install', ROOT, ONLY ? { waitPort: onlyPort } : { waitAll: true })
+  if (coreUp && (!ONLY || onlyPort)) await within(300_000, () => require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('install', ROOT, ONLY ? { waitPort: onlyPort } : { waitAll: true }))
 }
 // 598-2: база навыков узла (lib/agent-kit/skills/base) — в общий граф один раз: только то, чего в учёте графа ещё нет. Мягкий шаг:
 // на свежей машине граф ещё не запущен и ключа OpenAI нет — строка, и базу загрузит главный агент (npm run skills-base), когда
@@ -1445,3 +1536,4 @@ if (!ONLY) {
 say('\n🛑 После установки узлу нужна ПЕРЕСБОРКА: npm run serve:rebuild — значения')
 say('   NEXT_PUBLIC_* запекаются в сборку, и без неё правка не применится.')
 say('===SERVICES_INSTALL_OK===')
+clearInterval(hold)

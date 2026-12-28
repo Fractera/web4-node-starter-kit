@@ -7,7 +7,7 @@
 |---|---|---|
 | `pm2-stub.mjs` | `pm2` | keeps a process table in `$PM2_STUB_STATE`; really starts an element from the node's `ecosystem.config.cjs` (its stamp's build, its port) and the core as `fake-core.mjs`; watchers and tunnels are only listed |
 | `fake-core.mjs` | the core's server | `/api/health` with the commit the process started on and its build time, a page naming the build's `/_next/static` files, the files |
-| `fake-npm.mjs` | `npm` | `ci`/`install` lay a marker of the lock; `run build` runs the folder's own `build.mjs`; `run prebuild` passes only with `FAKE_NPM_PREBUILD=pass` |
+| `fake-npm.mjs` | `npm` | `ci`/`install` lay a marker of the lock; `run build` runs the folder's own `build.mjs`; after the folder's `prebuild` as npm does (none with `--ignore-scripts`); `run prebuild` and `run guards:short` pass only with `FAKE_NPM_PREBUILD=pass`; `FAKE_NPM_CI_BREAKS=<file with a number>` — so many times `ci` finds no network (1032) |
 | `fake-npx.mjs` | `npx next build` | wipes `.next` as a real build does, then writes a small build; `FAKE_CORE_BUILD=fail` fails after the wipe |
 | `dead-net.mjs` | the network of the updater alone, loaded by `NODE_OPTIONS=--import` | `DEAD_NET=never@core` — at that stage a request never answers and holds nothing; `die@core,recover` — the updater ends by itself at it (1032) |
 
