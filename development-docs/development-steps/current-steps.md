@@ -21,7 +21,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
   - 🔒 `WEB4-ITEMS/core/mail` is closed to me, and its repository on GitHub is the same closed door: at 12:13 I listed its file names there, saw it was that, and stopped.
 
 **B. THE SCREENS OF POINT 14 (kub97): his «приступаем» IS THE YES** to «начинаем пятый сегодня после 21:00?» (5599). After 21:00 UTC (the week's limit falls then; 85 % at 12:02): `npm run task -- kub97` with his words, the file `data/services/kub97/1015-mail/part-2-task-14.md`, its last section (the small commit of question 7) first. His frame for all of it: launch, do not polish for ever.
-**C. THE CASES OF THE SITE** (`use-cases/`): each must run on the real process with invented letters, and only then its box is ticked. A list of them with what is proven: after A.
+**C. THE CASES OF THE SITE** (`use-cases/`): each must run on the real process with invented letters, and only then its box is ticked. 🟢 12:32: THE LIST IS MADE, `data/services/mail/use-cases-proof.md`: 12 cases, the whole way proven for none, the model's part proven for most. After 21:00, by the mail's agent on its bench: morning-mail, who-wrote-about, answer-the-school first (nothing new to build). His cover «46» had not come by then; fractera.ai was still 1.3.45.
 **D. The server's agent** works by `handout/2026-12-28-fractera-update-and-mail.md`; its answer comes through him, then my look from outside (the points in the letter below).
 
 ## The letter before it (2026-12-28 11:06 UTC: 1.3.48 is out, fractera.ai is being updated)
