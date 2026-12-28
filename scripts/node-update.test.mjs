@@ -76,10 +76,13 @@ let passed = 0
 // `NODE_UPDATE_ONLY=i,j` — only those cases (a debugging aid; CI runs them all). Parts side by side: each with its own TMPDIR and its own
 // `NODE_UPDATE_PORTS=<first port>`, else they take each other's ports and count each other's temporary copies.
 const ONLY = process.env.NODE_UPDATE_ONLY ? process.env.NODE_UPDATE_ONLY.split(',') : null
+let inCase = false, owedTarget = null // 1032: a release of Fractera named between the cases is made when a case that runs needs it
 const t = async (name, fn) => {
   const letter = /^\((\w)\)/.exec(name)?.[1] ?? /^(\d{3}-\w+)/.exec(name)?.[1]
   if (ONLY && letter && !ONLY.includes(letter)) return console.log(`  - ${name} (skipped: NODE_UPDATE_ONLY)`)
-  await fn(); passed += 1; console.log(`  ✓ ${name}`)
+  const at = Date.now()
+  inCase = true; owedTarget?.(); owedTarget = null
+  await fn(); inCase = false; passed += 1; console.log(`  ✓ ${name} · ${Math.round((Date.now() - at) / 1000)} s`)
 }
 
 // a person with nobody's identity: an empty home, no global or system config; npm, npx and pm2 are the test kit's
@@ -103,8 +106,9 @@ process.env.PATH = env.PATH
 Object.assign(process.env, { FRACTERA_NO_WAKE: '1', FRACTERA_CHECK_WAIT_MS: env.FRACTERA_CHECK_WAIT_MS, FRACTERA_CHECK_GAP_MS: env.FRACTERA_CHECK_GAP_MS })
 
 // 873-2: the update decides by the node's look at itself whether to stay new or return whole — its own test runs first, from here,
-// because CI runs this file (a workflow file is not changed for it: the node's GitHub key may not push workflows).
-{
+// because CI runs this file (a workflow file is not changed for it: the node's GitHub key may not push workflows). 1032: a part of the
+// stand leaves it out unless it names `look`: beside five others it took every part a minute.
+if (!ONLY || ONLY.includes('look')) {
   const look = spawnSync(process.execPath, [join(REPO, 'scripts', 'node-check.test.mjs')], { stdio: 'inherit', windowsHide: true })
   assert.equal(look.status, 0, 'scripts/node-check.test.mjs failed')
 }
@@ -179,14 +183,19 @@ try {
   const alphaEntry = { id: 'alpha', repo: ALPHA_GIT, version: 'v0.0.1', port: ALPHA, kind: 'core' }
   const betaEntry = { id: 'beta', repo: BETA_GIT, version: 'v1.0.0', port: BETA, kind: 'core' }
   writeFileSync(join(work, REG), JSON.stringify({ _: 'the update test fixture', services: [alphaEntry, betaEntry] }, null, 2) + '\n')
-  git(work, 'init', '-q', '-b', 'main'); git(work, 'add', '-A'); git(work, ...T('commit', '-q', '-m', 'base'))
+  git(work, 'init', '-q', '-b', 'main'); git(work, '-c', 'core.looseCompression=0', 'add', '-A'); git(work, ...T('commit', '-q', '-m', 'base'))
+  git(work, '-c', 'pack.compression=0', 'repack', '-q', '-a', '-d', '--window=0') // one file instead of thousands: every clone below is made of it at once
   const BASE = git(work, 'rev-parse', 'HEAD')
   const bare = join(base, 'fork.git')
   git(base, 'clone', '-q', '--bare', work, bare)
   const target = (msg, change) => {
-    git(work, 'reset', '-q', '--hard', BASE); change(work)
-    git(work, ...T('commit', '-q', '-am', msg)); git(work, 'push', '-q', '-f', bare, 'HEAD:main')
-    return git(work, 'rev-parse', '--short=8', 'HEAD')
+    const make = () => {
+      git(work, 'reset', '-q', '--hard', BASE); change(work)
+      git(work, ...T('commit', '-q', '-am', msg)); git(work, 'push', '-q', '-f', bare, 'HEAD:main')
+      return git(work, 'rev-parse', '--short=8', 'HEAD')
+    }
+    if (inCase) return make()
+    owedTarget = make // each starts from BASE: only the last one before a case counts, and a part of the stand makes none for the cases it leaves out
   }
   const edit = (dir, file, from, to) => { const p = join(dir, file); const s = readFileSync(p, 'utf8'); assert.ok(s.includes(from), `${file} has «${from}»`); writeFileSync(p, s.replace(from, to)) }
   // a target moves alpha to `v` and beta (one build folder) to v1.0.1 — so every break meets both kinds of element build
@@ -206,8 +215,9 @@ try {
   const before = copies()
   const ours = () => [...copies()].filter((f) => !before.has(f)).length
 
-  const canary = target('canary', (w) => edit(w, 'scripts/node-update.mjs', "stage('check', 'проверка')", "stage('check', 'проверка'); say('CANARY-TARGET-UPDATER')"))
+  target('canary', (w) => edit(w, 'scripts/node-update.mjs', "stage('check', 'проверка')", "stage('check', 'проверка'); say('CANARY-TARGET-UPDATER')"))
   await t('(a) stage 0: the target\'s own updater runs, its merge is the machine\'s, the migrations ran and their ledger returned, no worktree left', () => {
+    const canary = git(work, 'rev-parse', '--short=8', 'HEAD')
     const dir = node('a')
     const r = run(dir, 'node-update-stage0.mjs')
     assert.match(r.stdout, new RegExp(`stage 0: the update is run by the target ${canary}`))
