@@ -87,9 +87,12 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
     // 325-3: пункт и пути — по адресу элемента в ядре (нет своего — id).
     const slug = addressOf(d.id)
     const dir = `${ARCHITECT_HOME}/${slug}`
+    // 1030: папка страниц встроенного элемента названа его id, страницы дерева открываются по адресу — «Почта» здесь `mail` с адресом
+    // `mailbox`. ✗ Одно имя на оба пути: пункт не находил своё дерево и оставался с четырьмя страницами службы, без точки состояния.
+    const home = builtIn ? `${ARCHITECT_HOME}/${d.id}` : dir
     const hrefPath = (path: string) => {
       const own = builtIn ? BUILT_IN_STATIC[path.slice(dir.length + 1)] : undefined
-      return own ? `${dir}/${own}` : path
+      return own ? `${home}/${own}` : path
     }
     // 320: раздел со страницами раскрывается третьим уровнем (слово владельца 2026-09-27). Раздел «активен» только на
     // своей странице, «открыт» — пока человек на любой его странице: отметка «вы здесь» не стоит в двух местах.
@@ -128,9 +131,9 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
       icon: 'box',
       // 722-2: состояние элемента — точка у подписи, `data-state` у строки (одно чтение реестра на всё меню).
       ...(states.has(d.id) ? { state: { kind: states.get(d.id)!, label: stateWord(states.get(d.id)!, ui) } } : {}),
-      href: at(dir),
-      active: currentPath === dir,
-      open: currentPath === dir || currentPath.startsWith(`${dir}/`),
+      href: at(home),
+      active: currentPath === home || currentPath === dir,
+      open: [home, dir].some((x) => currentPath === x || currentPath.startsWith(`${x}/`)),
       children,
     }
   }
@@ -178,7 +181,7 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
   const nativeZone = withCustom.slice(c + 1, end)
   const customTail = withCustom.slice(end)
   // 560-2: элементы памяти — подзона «Память» на месте первого из них; их пункты остаются первым уровнем (глубина деревьев не теряется).
-  const memHref = new Map(MEMORY_GROUP.map((id, k) => [at(`${ARCHITECT_HOME}/${addressOf(id)}`), k] as const))
+  const memHref = new Map(MEMORY_GROUP.map((id, k) => [at(`${ARCHITECT_HOME}/${id}`), k] as const))
   const memory = nativeZone.filter((m) => m.href && memHref.has(m.href)).sort((a, b) => memHref.get(a.href!)! - memHref.get(b.href!)!)
   const first = nativeZone.findIndex((m) => m.href && memHref.has(m.href))
   const rest = nativeZone.filter((m) => !(m.href && memHref.has(m.href)))
