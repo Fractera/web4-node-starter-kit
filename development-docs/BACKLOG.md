@@ -191,10 +191,3 @@ What it costs: a native element (new repository, its release), a core build, a t
 - **A new element brought by an update gets no address on a computer with its own domain (found 2026-12-28, step 1032):** a server names it itself (`npm run serve:edge`); a
   computer behind a tunnel gives it a name only when the domain is switched on again (`/api/domain/activate`). As before 1032: the element works, its page is not
   reachable from outside. To do: the update asks the tunnel for the newcomer's name as `domain/activate` does, for that one element.
-
-## A builder's report wakes nobody (found 2026-12-24, the take of v0.3.333)
-kub97's face handed the offer to its builder and said «done» at 19:09 UTC: supervision's one cycle ended there (`supervision-done`, 1 of 1). The builder committed and ran `reply-core` at 19:24:39
-(`data/services/kub97/core-report.json`), and the main agent slept until Roma's own message at 21:18. The cause: `lib/agent-kit/report-wake.cjs` starts only from the pulse of an element's TURN END
-(`lib/agent-kit/pulse.cjs:93`); a builder is a run of its own with no such pulse, and `core-report-woke.json` still held the report of 13:36. To do, with the next core build: the end of a builder's run starts
-`report-wake` as a turn's end does; a report newer than the last one delivered is told although the supervision has ended, when the work was given by `template offer`. Sample: a builder's report with no turn
-of the face wakes once; negative: a report the main agent did not ask for wakes nobody. Until then: after every `offer`, a background watch on `npm run state -- <id>`.
