@@ -23,7 +23,7 @@ const { RECORDS } = require('../lib/deploy/node-records.cjs')
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const LIMIT = Number(process.env.PROOFS_ZONES_LIMIT_MS) || 600_000 // a test without an end must not hold a release: both are set only by tests
-const ZONES = ['Europe/Berlin', 'Asia/Tokyo', 'America/Los_Angeles']
+const ZONES = process.env.PROOFS_ZONES?.split(',') ?? ['Europe/Berlin', 'Asia/Tokyo', 'America/Los_Angeles']
 const LANES = 4 // measured on 8 cores: six are no faster (a test starts processes of its own) and make neighbours red
 const WIN = process.platform === 'win32'
 
