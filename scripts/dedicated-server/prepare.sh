@@ -58,6 +58,10 @@ stage helper "install -d -m 0755 /etc/fractera; printf 'NODE_USER=%s\nNODE_DIR=%
   printf '%s ALL=(root) NOPASSWD: /usr/local/sbin/fractera-root, /usr/local/sbin/fractera-element\n' '$NODE_USER' > /etc/sudoers.d/fractera; chmod 0440 /etc/sudoers.d/fractera;
   visudo -cf /etc/sudoers.d/fractera"
 stage nginx 'install -d -m 0755 /var/www/fractera-acme; rm -f /etc/nginx/sites-enabled/default; systemctl enable --now nginx'
+# Chrome for the native element «browser» (core step 1030): it reads pages and gathers lists. The package and not playwright's build: Ubuntu
+# 23.10+ gives user namespaces — Chrome's sandbox — only to /opt/google/chrome/chrome (its own AppArmor profile); any other build would run
+# without the sandbox, and it opens foreign pages (chromium docs/security/apparmor-userns-restrictions.md). Soft: a node lives without it.
+soft_stage chrome '[ -x /opt/google/chrome/chrome ] && exit 0; [ "$(dpkg --print-architecture)" = amd64 ] || { echo "no Chrome package for this processor"; exit 1; }; wait_for_apt; f=$(mktemp --suffix=.deb); curl -fsSL -o "$f" https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && chmod 644 "$f" && apt-get install -y -qq "$f"; r=$?; rm -f "$f"; [ $r = 0 ] && /opt/google/chrome/chrome --version'
 # The firewall from the first minute: only SSH, 80 and 443. The node's own ports (24680–25679) answer on loopback for nginx and are
 # never reached from outside. SSH first, so enabling can never lock the node out (the easy starter's order).
 stage firewall "ufw allow $SSH_PORT/tcp; ufw allow 80/tcp; ufw allow 443/tcp; ufw default deny incoming; ufw default allow outgoing; ufw --force enable; ufw status"

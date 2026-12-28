@@ -213,6 +213,8 @@ t('prepare.sh (DRY_RUN): acl, the group, both helpers in one sudoers line, root\
   assert.match(r.stdout, /install -m 0755 -o root -g root '\S+fractera-element\.sh' \/usr\/local\/sbin\/fractera-element/)
   assert.match(r.stdout, /NOPASSWD: \/usr\/local\/sbin\/fractera-root, \/usr\/local\/sbin\/fractera-element/)
   assert.match(r.stdout, /install -d -m 0755 \/etc\/fractera\/elements/)
+  // 1030: Chrome only from its package — the one path Ubuntu lets keep its sandbox — and never a word that turns the sandbox off
+  assert.match(r.stdout, /DRY chrome: .*google-chrome-stable_current_amd64\.deb/); assert.doesNotMatch(r.stdout, /no-sandbox|userns=0/)
   const order = ['DRY user:', 'DRY element-group:', 'DRY helper:'].map((s) => r.stdout.indexOf(s))
   assert.ok(order.every((n, i) => n >= 0 && (i === 0 || n > order[i - 1])), `order ${order}`)
 })

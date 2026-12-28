@@ -7,5 +7,5 @@ export const generateMetadata = collectionMetadata(data, '/architect/market')
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  return <CollectionPage lang={lang} dir="/architect/stripe" page={data} content={content(lang)} />
+  return <CollectionPage lang={lang} dir="/architect/market" page={data} content={content(lang)} />
 }

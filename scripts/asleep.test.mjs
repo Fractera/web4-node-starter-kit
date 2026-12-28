@@ -63,6 +63,15 @@ await t('a default seeded earlier follows the passport; a person\'s word stands 
   power.setOff('born', 'not now', root); seed('born'); assert.equal(power.switchedOff(entry('born')), true)
   power.setOn('born', root); assert.equal(seed('born'), false); assert.equal(power.isOff(entry('born')), false)
 })
+await t('work that goes on by itself: an install leaves the element awake, its end puts it back; a person\'s «off» and a default without «asleep» stand', () => {
+  const file = 'data/services/born/stay-on.json'
+  fresh(); assert.equal(seed('born'), true); put(file, { why: 'a connected box' })
+  assert.equal(seed('born'), false); assert.equal(power.isOff(entry('born')), false)
+  put(file, '{'); assert.equal(seed('born'), true); assert.equal(power.asleep(entry('born')), true)
+  put(file, { why: 'a connected box' }); power.setOff('born', 'not now', root); seed('born'); assert.equal(power.switchedOff(entry('born')), true)
+  put('data/services/cache/stay-on.json', { why: 'x' }); assert.equal(seed('cache'), true); assert.equal(power.switchedOff(entry('cache')), true)
+  rmSync(join(root, file)); rmSync(join(root, 'data/services/cache/stay-on.json')); fresh(); assert.equal(seed('born'), true)
+})
 await t('the passport\'s word is judged: only beside «off» and «a call wakes it»', async () => {
   const { powerProblems } = await import(pathToFileURL(join(FROM, 'lib/a2a/passport.mjs')))
   assert.deepEqual(Object.values(PASSPORTS).map((p) => powerProblems(p).length), [0, 0, 0])
