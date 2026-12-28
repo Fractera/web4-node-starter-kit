@@ -60,6 +60,7 @@ const agents = require('../lib/deploy/agent-return.cjs')
 const arr = require('../lib/deploy/arrivals.cjs')
 const names = require('../lib/web4-items/name-file.cjs')
 const power = require('../lib/web4-items/element-power.cjs')
+const { nameOf: stepName } = require('../lib/deploy/install-check.cjs')
 const { mergeRegistry } = require('../lib/deploy/update-registry.cjs')
 // 743-2: `--root <node>` — the node this run updates (stage 0 runs the target's copy of this file from outside the node); without it,
 // the node this file stands in. The modules loaded above come from this file's own tree — the target's — which is the point.
@@ -124,10 +125,12 @@ const write = (s) => {
 // after 15 minutes of a free loop with no step and no child — a wait nobody bounded. However the process ends with its state still
 // `running` — that watch, an error nobody caught, a call to exit — its last act starts the return again outside itself (update-cut.cjs
 // takeOver: two tries, then the end is written and said). A kill gives no last act: the launcher (node-update-run.mjs) looks after it.
-const WATCH = { everyMs: 15_000, ticks: 60 }
+const TICK = Number(process.env.FRACTERA_WATCH_MS) || 15_000 // shortened only by tests
+const WATCH = { everyMs: TICK, ticks: Math.round(900_000 / TICK) }
 let quiet = 0
 let seen = -1
 const watch = setInterval(() => {
+  tellLong()
   quiet = signs === seen && !progress.child ? quiet + 1 : 0
   seen = signs
   if (quiet < WATCH.ticks) return
@@ -150,6 +153,29 @@ function within(ms, work) {
   return Promise.race([Promise.resolve().then(work), new Promise((r) => { timer = setTimeout(() => r(null), ms) })]).finally(() => clearTimeout(timer))
 }
 const stage = (name, words) => { current = name; write({ state: 'running' }); say(`\n── ${words}`) }
+// 1032: A LONG STAGE SAYS WHERE IT STANDS (✗ fractera.ai, 2026-12-28: 82 minutes, not a word). From its tenth minute the person has one message,
+// edited every two minutes (lib/node/tg-build-notice.cjs `still`): the stage, the element the installer works on, its step, the minutes.
+const LONG = { fromMs: Number(process.env.FRACTERA_LONG_STAGE_MS) || 600_000, everyMs: process.env.FRACTERA_LONG_STAGE_MS ? TICK : 120_000 }
+const inStage = { name: null, at: 0, said: 0, saying: null, over: false }
+let returning = false
+function tellLong() {
+  const name = returning ? `return:${current}` : current
+  if (inStage.name !== name) { Object.assign(inStage, { name, at: Date.now() }); return }
+  const ms = Date.now() - inStage.at
+  if (PREFLIGHT || inStage.over || inStage.saying || ms < LONG.fromMs || Date.now() - inStage.said < LONG.everyMs) return
+  inStage.said = Date.now()
+  inStage.saying = within(30_000, () => notice.still(ROOT, { stage: current, returning, min: Math.round(ms / 60_000), now: installNow() })).catch(() => null).finally(() => { inStage.saying = null })
+}
+/** What the installer does this minute (its own `nowAt`); null when it does not run. */
+function installNow() {
+  const n = readJson(join(ROOT, 'data', 'node', 'install-now.json'))
+  if (!n?.id || !cut.alive(n.pid)) return null
+  let called = n.id
+  try { called = names.displayName(n.id, { root: ROOT }) || n.id } catch { /* the id is its name */ }
+  return { name: called, what: n.what, step: stepName(n.step), min: Math.floor((Date.now() - Date.parse(n.since)) / 60_000), at: n.at, of: n.of }
+}
+/** Whoever speaks next (the core's build, the update's last word) waits for the word that is on its way: two messages would stay otherwise. */
+const wordOut = () => (inStage.saying ? within(30_000, () => inStage.saying) : null)
 // 719: обновление, кончившееся до сборки ядра, будит главного агента само (`agent-return.mjs --update-stopped`, вне дерева ядра);
 // после начала сборки его будит ждун `serve.mjs rebuild` — второй раз не будим.
 let building = false
@@ -197,6 +223,8 @@ const must = (r, what) => {
 const SETTLE = { waitMs: Number(process.env.FRACTERA_CHECK_WAIT_MS) || 240_000, gapMs: Number(process.env.FRACTERA_CHECK_GAP_MS) || 30_000 }
 /** The end with the person's one word (lib/node/tg-build-notice.cjs updateEnd): said first — the waiter of the agents reads it from the state. */
 async function endWith(state, extra, word) {
+  inStage.over = true
+  await wordOut()
   let cause = null
   // 1032: `exact` — the word names the failed step itself; the log's tail after a whole return speaks of the return
   if (state !== 'done' && process.env.FRACTERA_BUILD_LOG && !RECOVER && !word.exact) { try { cause = causeOf(readFileSync(process.env.FRACTERA_BUILD_LOG, 'utf8').split(/\r?\n/)) } catch { /* no log */ } }
@@ -787,7 +815,6 @@ const KEPT = join(BACKUP, 'kept.jsonl')
 let modulesCopied = false
 let pastGuards = false
 let coreBuilt = false
-let returning = false
 
 /** The code, the working tree, the registry and the migrations' ledger as they were — read from this run's backup folder by the same
  * function a recovery of it uses after a cut (873-3, `lib/deploy/node-return.cjs` filesBack); the early rollback's part, `returnAll` too. */
@@ -1003,6 +1030,7 @@ try {
   building = true
   // 873-2: the copy of the previous build stays until the check below (scripts/serve.mjs drops it otherwise)
   env.FRACTERA_KEEP_NEXT_BACKUP = '1'
+  await wordOut()
   if (!(await run(rebuild[0], rebuild[1], 'npm run serve:rebuild'))) await returnWhole('сборка ядра не удалась', { coreStartedNew: true })
   coreBuilt = true
 

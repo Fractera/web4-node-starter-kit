@@ -656,8 +656,22 @@ async function gitNet(args, cwd, opts, fresh = null) {
   }
   return r
 }
+/**
+ * 1032: where this pass stands, for whoever waits for it: the element, what is done with it, since when. A node update says it to the person from
+ * the tenth minute of a long stage (scripts/node-update.mjs `tellLong`). One small file, gone with this process.
+ */
+const NOW_FILE = join(ROOT, 'data', 'node', 'install-now.json')
+let elementNo = 0
+function nowAt(id, what, step = null) {
+  try {
+    mkdirSync(dirname(NOW_FILE), { recursive: true })
+    writeFileSync(NOW_FILE, JSON.stringify({ pid: process.pid, id, what, ...(step ? { step } : {}), since: new Date().toISOString(), ...(ONLY ? {} : { at: elementNo, of: registry.services.length }) }) + '\n')
+  } catch { /* the pass goes on without it */ }
+}
+process.on('exit', () => { try { rmSync(NOW_FILE, { force: true }) } catch { /* its pid is dead: nobody reads it */ } })
 /** One program of an element. What passes by itself is repeated once, this program alone; a failed check never. → null, or what failed. */
-async function act(id, dir, step, cmd, args, { env = {}, proof = false } = {}) {
+async function act(id, dir, step, cmd, args, { env = {}, proof = false, what = 'build' } = {}) {
+  nowAt(id, what, step)
   let r = run(cmd, args, dir, { env })
   keepOut(id, step, r.out)
   const why = r.rc === 0 ? null : installCheck.passingIn(r.out, { proof })
@@ -673,7 +687,7 @@ async function act(id, dir, step, cmd, args, { env = {}, proof = false } = {}) {
 async function checksOf(id, dir, plan, env) {
   const t0 = Date.now()
   for (const s of plan.steps) {
-    const bad = await act(id, dir, s.text, s.cmd, s.args, { env, proof: s.proof })
+    const bad = await act(id, dir, s.text, s.cmd, s.args, { env, proof: s.proof, what: 'check' })
     if (bad) return bad
   }
   if (plan.steps.length) say(`  проверок пройдено: ${plan.steps.length} за ${Math.round((Date.now() - t0) / 1000)} с${plan.left ? `; тесты (${plan.left}) прошли там, где эта версия выпущена` : ''}`)
@@ -712,6 +726,7 @@ const INSTALL_STARTED_AT = new Date().toISOString()
 // отвечает на здоровье и главную — и только потом pm2 переключается на неё: файлы уже прочитаны.
 // 576-1: прогретый сервер живёт, пока установщик не снимет с него копию публичных страниц в Cloudflare, и останавливается
 // вызовом `stop()` после неё. Ответ — строка для журнала (`note`), порт и `stop`; не прогрелся — только `note`, сервер остановлен.
+const WARM_ERROR_MS = Number(process.env.FRACTERA_WARM_ERROR_MS) || 30_000 // shortened only by tests
 async function warmUp(start, healthPath) {
   let port = null
   for (const c of blockPorts().reverse()) {
@@ -737,11 +752,16 @@ async function warmUp(start, healthPath) {
   const t0 = Date.now()
   try {
     for (const path of [healthPath || '/', '/']) {
+      let refuses = 0 // since when it answers, and answers with an error of its own
       for (;;) {
         if (Date.now() - t0 > 180000) { stop(); return { note: 'прогрев не дождался ответа за 3 минуты' } }
         try {
           const { status } = await probe(base + path, 15000, { follow: true }) // 0 — ещё не слушает
           if (status && status < 500) break
+          // 1032 (seen on the stand, three minutes for nothing): it runs and says it cannot work yet — a neighbour or a key it needs is not here.
+          // Its files are read, which is all a warm-up is for; whether it works is the node's own look to say.
+          refuses = status ? refuses || Date.now() : 0
+          if (refuses && Date.now() - refuses > WARM_ERROR_MS) { stop(); return { note: `запущен на порту ${port}, но отвечает ${status} на ${path} — дольше не жду` } }
         } catch { /* спросим ещё раз */ }
         await new Promise((ok) => setTimeout(ok, 1000))
       }
@@ -816,7 +836,6 @@ function currentDist(stamp) {
   return first.startsWith('.next') ? first : '.next'
 }
 
-let elementNo = 0
 for (const entry of registry.services) {
   if (ONLY && entry.id !== ONLY) continue
   let builtDist = null
@@ -827,6 +846,7 @@ for (const entry of registry.services) {
   say(`\n── ${entry.id} — ${entry.born ? 'рождённый' : entry.version} · ${new Date().toISOString().slice(11, 19)}`)
   // 645-4: под `npm run launch` — строка `===PROGRESS===` на каждый элемент («элемент 7 из 13: граф знаний»).
   progressElement(++elementNo, entry.id)
+  nowAt(entry.id, 'code')
 
   // 🔒 РОЖДЁННЫЙ ЭЛЕМЕНТ (319-1) — САМОСТОЯТЕЛЬНЫЙ ПРОЕКТ, А НЕ КОПИЯ НА ТЕГЕ FRACTERA. Его код пишет агент элемента, и
   // установщик его НЕ клонирует, НЕ тянет и НЕ переводит на тег: иначе следующая установка (или `serve.mjs ensureElements`)
@@ -1056,6 +1076,7 @@ for (const entry of registry.services) {
       // came is skipped by the return
       try { kept({ id: entry.id, nodeModules: relative(dir, aside) }); renameSync(join(dir, 'node_modules'), aside); movedAside = aside } catch { /* не вышло — npm ci попробует сам */ }
     }
+    nowAt(entry.id, 'deps')
     let ci = run('npm', ['ci', '--no-audit', '--no-fund'], dir)
     if (movedAside && !KEEP_FILE) try { rmSync(movedAside, { recursive: true, force: true }) } catch { say('  прежняя папка библиотек занята другой программой — удалится при следующей установке') }
     keepOut(entry.id, 'npm ci', ci.out)
@@ -1322,6 +1343,7 @@ for (const entry of registry.services) {
   // 969-1: the folder of the build this pass retires — its static stays served one generation (resolveStart).
   const start = resolveStart(dir, props, builtDist ?? currentDist(stamp), builtDist ? retiredDists.find((r) => r.id === entry.id)?.name ?? null : null)
   // 576-1: прогретая новая сборка живёт до снимка копии ниже и останавливается после него.
+  if (builtDist && start) nowAt(entry.id, 'start')
   let warm = builtDist && start ? await warmUp(start, props.health?.path) : null
   if (warm) say(`  ${warm.note}`)
   if (!start) {

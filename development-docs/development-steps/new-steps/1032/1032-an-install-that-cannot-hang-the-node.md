@@ -117,9 +117,32 @@ later part proves its negative with it. Lanes: `node logs/1032/stand.mjs <tree> 
   (4) No room for one more element → it is late, never the node. (5) The installer waited a minute for a new element nobody had started yet (`catalog-notify` `waitPort`): only for one that runs now;
   inside an update the known ones' pass sends no catalog at all: one silent element cost it two minutes (seen on case P: 120 of 187 s), and the update sends it itself after the core.
 - NOT done, said here: on a computer with its own domain (a tunnel) a newcomer gets no address by an update, as before: the domain is switched on again (`/api/domain/activate`) → BACKLOG.
-- Proof: `lib/deploy/arrivals.test.mjs`; the stand's cases K to R green (28 Dec 16:28), their negative on `73bff67c5`; the core's guards with a registry that lacks `mail` and `browser`: the same 71 of 73 green as with
+- Proof: `lib/deploy/arrivals.test.mjs`; the stand's cases K to R green (28 Dec 16:28; the 37 older ones green over the commit, 16:45, six lanes, 617 s), their negative on `73bff67c5`; the core's guards with a registry that lacks `mail` and `browser`: the same 71 of 73 green as with
   them (`logs/1032/guards-news.mjs`; the two red ones belong to the copy it ran in).
-**Part 4.** F: the interval of part 1 also says, from the tenth minute of one stage, one message edited in place; the installer writes `data/node/install-now.json` { id, step, since }. G: in `scripts/template.mjs release` (no push of workflows: the token has no such right). H: the lessons.
+**Part 4 — half done (28 Dec 16:50).**
+- **F ✅ written, its own test green (6 of 6, three spoils red), NOT yet proven on the stand.** The installer writes `data/node/install-now.json` { pid, id, what: code · deps · check · build · start, step,
+  since, at, of } (`nowAt`), gone with its process. `lib/node/tg-build-notice.cjs`: `stillWords`, `still` (one message, silent, edited; `still: true` in `data/node/tg-build.json` = this module may remove it), `start`
+  removes it once the build's own message is out, `updateEnd` sends the result as a NEW message (heard) and removes it; a build's held message takes the result as before. The updater: `tellLong` in the
+  watch of part 1, from the tenth minute of a stage, every two minutes; `wordOut()` before the core build and before the last word, so two messages never stay. Knobs for tests: `FRACTERA_LONG_STAGE_MS`,
+  `FRACTERA_WATCH_MS`. Test: `lib/node/long-stage.test.mjs` (in `prebuild`).
+- **Found on the way and mended:** the warm-up of a new build waited three minutes for an element that runs and answers 503 because a neighbour or a key is missing (seen on case P): now 30 s of its own
+  errors (`WARM_ERROR_MS`, knob `FRACTERA_WARM_ERROR_MS`), then the node's look decides. And a cause or a name with `$&` in it no longer spoils the person's message (`updateWords`).
+- **LEFT of F, the proof:** (1) `scripts/install-steps.test.mjs`: the program text `step(...)` also appends `../node/data/node/install-now.json` (from `T1032`) to `<id>.now`; assert for one element the `what`s in
+  order (check, check, build, build), `at`/`of`, and that the file is gone after the pass; one more native whose server answers 503, `FRACTERA_WARM_ERROR_MS=1500`: the log says «отвечает 503», the pass goes on, under a
+  minute. (2) `scripts/node-update.test.mjs`, a new case S (only when no stand runs): a bot in the model node (`data/services/build/channel/telegram/.env` + `access.json`), a new kit file `scripts/test-kit/tg-stub.mjs` loaded by
+  `NODE_OPTIONS=--import` that answers `api.telegram.org` and writes every call into a JSONL file (it must leave every other fetch alone), `FRACTERA_LONG_STAGE_MS=1000 FRACTERA_WATCH_MS=200`: a good update and one whose element fails →
+  replay the calls: never two messages alive, the last alive is the result. In the stand `FRACTERA_NO_WAKE=1` skips the build's `end`; `start` (serve.mjs:792) runs.
+- **G, the design (nothing written yet).** After part 2 a person's machine runs tests in two cases only: its own commits of an element (the TEMPLATES' tests ride there) and a core build by hand (the CORE's tests). So the zones
+  belong to the release of the two templates and of the core; `scripts/test-zones.mjs` is NOT brought into the native template (one cure, in the core's command).
+  `scripts/proofs-by-zone.mjs [<folder>]` (`npm run proofs:zones`): the steps of the folder's `prebuild` by `install-check.cjs` `stepsOf`, only the tests (`proof`, without `--self` and `--spoil`), each under `TZ` Europe/Berlin, Asia/Tokyo and
+  America/Los_Angeles (first the probe of `test-zones.mjs`: does this machine take a zone from TZ), four lanes over the pairs, never the same test twice at once, `cleanEnv()` + `node_modules/.bin`; a red one once more alone; red
+  twice → also in UTC, so the last line can say «green in UTC, red in Europe/Berlin: it reads the machine's clock» or «red everywhere here: not the zone». Everything green on a clean tree → a line in
+  `data/workshop/.proofs-by-zone.json` { "<commit>": { at, proofs, zones, s } }. `scripts/template.mjs release` calls it after its guards (dry run too). `.githooks/pre-push`, the push to FRACTERA's main: refused without a record of
+  that commit, or of an ancestor from which only `RELEASE.json`, `*.md` and `development-docs/` differ (its test `scripts/pre-push.test.mjs`). A native with a hand-made tag (the mail): `npm run proofs:zones <its clone>` before the tag: a law of the
+  skill. Test: a scratch folder with one good test, one that knows the zone (`new Date(2026, 11, 28).toISOString().slice(0, 10)`), one red everywhere.
+- **H.** `before-a-build` §1: a row «the machine's clock and speed» (zone, slower cores) and a table row «an update»: what only a new node, an old node over several releases and a node with a dead `running` show; `release-template`: the law of the zones; `ANTI-PATTERNS.md` «All systems»: tests at an install,
+  `fetch` keep-alive as a probe (56 of 120 false refusals), `AbortSignal.timeout` does not hold a process, `pm2 start` with the core's environment (`__NEXT_PROCESSED_ENV`), a step after a failed one built twice, one failed newcomer rolling the node back. BACKLOG: on a computer with
+  its own domain a newcomer gets no address by an update.
 
 ## Proof (the server's own list, plus mine)
 - the mail: the whole set green in the zones; the time of the short check measured in the workshop for mail, native, custom;
