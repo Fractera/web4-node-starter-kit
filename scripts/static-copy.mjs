@@ -258,7 +258,8 @@ main{max-width:34rem;padding:2rem}h1{font-size:1.4rem;margin:0 0 .6rem}p{line-he
 <body><main><h1>${w.title}</h1><p>${w.text}</p><p><a href="/${lang}">${w.home}</a></p></main></body></html>`))
 }
 if (files.size > 20000) fail('too-many-files', String(files.size))
-say(`копия собрана: ${files.size} файлов (страниц: ${[...files.keys()].filter((k) => k.endsWith('.html')).length - 1})`)
+const pageCount = [...files.keys()].filter((k) => k.endsWith('.html')).length - 1 // the offline page is not one of them
+say(`копия собрана: ${files.size} файлов (страниц: ${pageCount})`)
 // `--dry` — собрать и показать, ничего не выкладывать (проверка без ключа с правами Workers).
 if (process.argv.includes('--dry')) {
   say(`  адреса: ${hosts.join(', ')}`)
@@ -392,5 +393,5 @@ for (const h of hosts) {
   } else say(`маршрут ${pattern} уже ведёт на ${script}`)
 }
 
-save({ ok: true, host, hosts, script, files: files.size, pages: pagePaths.length, redirects: Object.keys(redirects).length, version: stamp.version, from: fromPort !== null ? 'warm-up' : 'element', fromPort: fromPort ?? Number(stamp.port) })
+save({ ok: true, host, hosts, script, files: files.size, pages: pageCount, redirects: Object.keys(redirects).length, version: stamp.version, from: fromPort !== null ? 'warm-up' : 'element', fromPort: fromPort ?? Number(stamp.port) })
 console.log('===COPY_OK===')
