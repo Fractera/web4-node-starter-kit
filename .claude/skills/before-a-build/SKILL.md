@@ -41,12 +41,30 @@ Write it into the step's plan as a table before the build; every touched cell ge
 | after its agent's first session | `claude` made `projects/`, `sessions/` 0700 as fe-<id> — the node cannot list them (✗ 2026-11-22: the core build died on them; fixed by 839-3 — the build opens them first) |
 | deleted | its wall user and record are gone — a check of its wall proves nothing (✗ 2026-11-22 17:20) |
 
+| The machine's clock and speed | What differs there |
+|---|---|
+| another time zone | «today», the edge of a day and a test's «now» fall on another day (✗ 2026-12-28, the mail: green here, red in Berlin and Tokyo) → `npm run proofs:zones`, below §2 |
+| slower cores | a limit measured here ends a good test or a good wait there (✗ the same day: 240 s given, 303 s needed) → the limit comes from that machine, or the step says where it stands instead |
+
+| A node that takes an update | What only it shows |
+|---|---|
+| one release behind | the ordinary path |
+| several releases behind | a known element may be silent without a newcomer of a release between (`vectors` without `embeddings`): the newcomer first, then the node is judged |
+| the release brings a new native element | it comes after the core, alone; it fails → only it stays out, the person hears its name, the next press brings it |
+| its last update died (`running`, a dead process) | the next press meets a node mended since: nothing set since then may be rolled back |
+| an element started by a hand from the core's process or an agent's terminal | it carries the core's environment and never reads its own (`npm run check:process-env`) |
+
+The update's own stand holds every row of the last table as a case: `scripts/node-update.test.mjs` (its head names them by letter); a new kind of node gets its case there first.
+
 ## 2. Prove before the build what can be proven before it
 
 - Tests with a negative control for each touched cell (`use-testing`); a routing rule — on a scratch app, never in the core root
   (`server-wall` §6.3, every command behind the `pwd -P` check).
 - The live address: `curl -s -o /dev/null -D -` the exact path on the live server and follow every redirect — the rule must match what
   the gate really sees.
+- The tests in other time zones: `npm run proofs:zones` (the core) or `npm run proofs:zones -- <the clone>` (a native element before its tag); a template's `release` runs it
+  itself. Released code is not tested again where it is installed (1032), so what the release missed nobody catches later; `.githooks/pre-push` takes no commit
+  of the core into Fractera's `main` without its record.
 - What only the live server can prove is named in the plan as «after the update», with the exact check and who presses what.
 
 - The types of the whole core, before every core build and in every script that starts one: `npm run check:types` → RC=0, in the

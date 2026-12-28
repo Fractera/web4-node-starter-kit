@@ -38,7 +38,7 @@
 // Rights: a push needs the node's GitHub token (data/node/github/.env, GITHUB_TOKEN) with write access to the template's and the
 // elements' repositories — the owner's node has it; elsewhere the push stops at the dry push with ===TEMPLATE_NO_RIGHT=== (the right of
 // a key is proven only by a push). The token is never printed.
-import { execFileSync, execSync } from 'node:child_process'
+import { execFileSync, execSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -225,6 +225,10 @@ if (cmd === 'release') {
   console.log(`release ${kind} ${version}: ${tests.length} test(s) again with the clock 3 days ahead`)
   const late = runGuards(shop, tests, { SHIFT_DAYS: '3', NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import "${shiftFile}"`.trim() })
   if (late) fail('FAIL', `with the clock 3 days ahead — a test depends on the day it runs: ${late}`)
+  // 1032 (fractera.ai, 2026-12-28): and in other time zones — a test that knows this machine's clock stops the release here, never a server.
+  // What the dry run proved of this very commit holds for the release.
+  const zones = (...a) => spawnSync(process.execPath, [join(ROOT, 'scripts', 'proofs-by-zone.mjs'), ...a], { cwd: shop, stdio: a.length > 1 ? 'ignore' : 'inherit', windowsHide: true }).status
+  if (zones('--proven', 'HEAD') !== 0 && zones(shop) !== 0) fail('FAIL', 'a test is red in another time zone — its line stands above')
   if (DRY) {
     // the mark a release card asks for (`lib/node/person-run.cjs` undry): this version went dry to its end on this very commit
     writeFileSync(join(ROOT, 'data', 'workshop', `.dry-${kind}.json`), JSON.stringify({ version, head: git(shop, ['rev-parse', 'HEAD']), shop, at: new Date().toISOString() }) + '\n')

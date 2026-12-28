@@ -23,7 +23,7 @@ const work = join(base, 'work')
 const original = join(base, 'fractera.git')
 const env = {}
 for (const [k, v] of Object.entries(process.env)) if (!/^GIT_/.test(k)) env[k] = v
-Object.assign(env, { GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(base, 'empty-config') })
+Object.assign(env, { GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(base, 'empty-config'), PROOFS_ZONES_RECORD: join(base, 'zones.json') })
 writeFileSync(env.GIT_CONFIG_GLOBAL, '')
 
 const git = (cwd, ...args) => {
@@ -45,6 +45,8 @@ const hook = (url, ...lines) => {
   const r = spawnSync('bash', [HOOK, 'origin', url], { cwd: work, env, input, encoding: 'utf8' })
   return { code: r.status, said: r.stderr }
 }
+/** 1032: these commits had their tests run in other time zones. */
+const provenIn = (...shas) => writeFileSync(env.PROOFS_ZONES_RECORD, JSON.stringify(Object.fromEntries(shas.map((s) => [s, { at: '2026-12-28', tests: 1, zones: ['Asia/Tokyo'] }]))))
 /** Where the address of Fractera leads in this test. */
 const fracteraIs = (where) => {
   spawnSync('git', ['config', '--remove-section', `url.${join(base, 'gone.git')}`], { cwd: work, env })
@@ -99,9 +101,21 @@ try {
   })
   t('873-1: the order of a release — Fractera first, then the same commit passes to the fork', () => {
     assert.equal(hook(FORK, [unfinished, 'refs/heads/main']).code, 1)
+    provenIn(unfinished)
     assert.deepEqual(hook(FRACTERA, [unfinished, 'refs/heads/main']), { code: 0, said: '' })
     git(work, 'push', '-q', original, `${unfinished}:refs/heads/main`)
     assert.deepEqual(hook(FORK, [unfinished, 'refs/heads/main']), { code: 0, said: '' })
+  })
+  t('1032: main of Fractera takes only a commit whose tests ran in other time zones, or one that changed only words since', () => {
+    provenIn(released)
+    const code = commit([], 'code of its own') // note.txt is no word of the project: it stands for code
+    const r = hook(FRACTERA, [code, 'refs/heads/main'])
+    assert.equal(r.code, 1); assert.match(r.said, new RegExp(`===FRACTERA_PUSH_REFUSED===.*${code.slice(0, 8)}.*npm run proofs:zones`))
+    assert.deepEqual(hook(FRACTERA, [code, 'refs/heads/new-step-1032'], [code, 'refs/tags/x']), { code: 0, said: '' }, 'a check branch and a tag are not asked')
+    provenIn(code)
+    assert.deepEqual(hook(FRACTERA, [code, 'refs/heads/main']), { code: 0, said: '' })
+    writeFileSync(join(work, 'RELEASE.json'), '{"version":"9.9.9"}'); git(work, 'add', '-A'); git(work, 'commit', '-q', '-m', 'the mark of a release')
+    assert.deepEqual(hook(FRACTERA, [git(work, 'rev-parse', 'HEAD'), 'refs/heads/main']), { code: 0, said: '' })
   })
   t('784 stays: a registry with a born element never goes to Fractera; its own repository of a template is not asked', () => {
     const r = hook(FRACTERA, [born, 'refs/heads/main'])

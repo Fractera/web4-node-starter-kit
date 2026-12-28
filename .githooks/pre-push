@@ -37,5 +37,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     echo "===FRACTERA_PUSH_REFUSED=== the registry of ${local_sha:0:8} holds elements born on this node: $born — they never go to Fractera's original (784). Remove them from the committed registry first." >&2
     exit 1
   fi
+  # 1032 (fractera.ai, 2026-12-28): a test that knows this machine's clock stops a release here, never a server. `main` of Fractera takes a commit
+  # whose tests ran in other time zones: that very one, or one that differs from it only in words (scripts/proofs-by-zone.mjs).
+  if [ "$remote_ref" = refs/heads/main ]; then
+    said="$(node "$(dirname "$0")/../scripts/proofs-by-zone.mjs" --proven "$local_sha" </dev/null 2>&1)" \
+      || { echo "===FRACTERA_PUSH_REFUSED=== $said" >&2; exit 1; }
+  fi
 done
 exit 0

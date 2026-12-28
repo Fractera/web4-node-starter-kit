@@ -1,0 +1,76 @@
+// THE TESTS IN OTHER TIME ZONES (node step 1032, part 4): a folder with one good test, one that knows the zone of its machine, one red everywhere, one
+// that is red only beside another, one without an end. Run: node scripts/proofs-by-zone.test.mjs
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const IT = join(dirname(fileURLToPath(import.meta.url)), 'proofs-by-zone.mjs')
+if (process.platform === 'win32') { console.log('===PROOFS_BY_ZONE_TEST_SKIPPED=== Windows takes no time zone from TZ'); process.exit(0) }
+
+const base = realpathSync(mkdtempSync(join(tmpdir(), 'proofs-by-zone-')))
+const env = { PROOFS_ZONES_RECORD: join(base, 'record.json') }
+for (const [k, v] of Object.entries(process.env)) if (!/^(GIT_|PROOFS_)/.test(k)) env[k] ??= v
+const dir = join(base, 'element')
+const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t.invalid', ...a], { cwd: dir, env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim() }
+const put = (f, text) => writeFileSync(join(dir, f), text)
+const commit = (what) => { git('add', '-A'); git('commit', '-q', '-m', what); return git('rev-parse', 'HEAD') }
+const set = (...tests) => put('package.json', JSON.stringify({ name: 'x', scripts: { prebuild: ['node gen.mjs', 'node check.mjs', ...tests.map((t) => `node ${t}`), 'node good.test.mjs --spoil'].join(' && ') } }))
+const run = (args = [dir], more = {}) => { const r = spawnSync(process.execPath, [IT, ...args], { cwd: dir, env: { ...env, ...more }, encoding: 'utf8' }); return { rc: r.status, out: `${r.stdout}${r.stderr}`, last: r.stdout.trim().split('\n').pop() } }
+const record = () => (existsSync(env.PROOFS_ZONES_RECORD) ? JSON.parse(readFileSync(env.PROOFS_ZONES_RECORD, 'utf8')) : {})
+let n = 0
+const t = (name, fn) => { fn(); n += 1; console.log(`  ✓ ${name}`) }
+
+try {
+  spawnSync('git', ['init', '-q', '-b', 'main', dir], { env })
+  put('.gitignore', 'seen\nonce\n')
+  // the good one writes down its zone, and refuses to stand beside itself
+  put('good.test.mjs', "import { appendFileSync, mkdirSync, rmdirSync } from 'node:fs'\nif (process.argv.includes('--spoil')) throw new Error('a guard\\'s test of itself is not asked')\nmkdirSync('alone')\nawait new Promise((ok) => setTimeout(ok, 150))\nappendFileSync('seen', process.env.TZ + ' ' + new Date(2026, 11, 28).getTimezoneOffset() + '\\n')\nrmdirSync('alone')\n")
+  put('day.test.mjs', "import assert from 'node:assert/strict'\nassert.equal(new Date(2026, 11, 28).toISOString().slice(0, 10), '2026-12-28', 'the day of a letter')\n")
+  put('red.test.mjs', "throw new Error('red everywhere')\n")
+  put('once.test.mjs', "import { existsSync, writeFileSync } from 'node:fs'\nif (!existsSync('once')) { writeFileSync('once', '1'); throw new Error('its port is taken') }\n")
+  put('stuck.test.mjs', "setInterval(() => {}, 1 << 30)\n")
+  for (const f of ['gen.mjs', 'check.mjs']) put(f, "throw new Error('no test: it is not run here')\n")
+
+  t('every test in each zone, never beside itself; the checks and the self-tests are not asked; the commit is on record', () => {
+    set('good.test.mjs', 'once.test.mjs'); const sha = commit('good')
+    const r = run()
+    assert.equal(r.rc, 0, r.out)
+    assert.deepEqual(readFileSync(join(dir, 'seen'), 'utf8').trim().split('\n').sort(), ['America/Los_Angeles 480', 'Asia/Tokyo -540', 'Europe/Berlin -60'])
+    assert.match(r.out, /once\.test\.mjs: red beside the others, green alone/); assert.doesNotMatch(r.out, /good\.test\.mjs: red/)
+    assert.match(r.last, new RegExp(`^===PROOFS_BY_ZONE_OK=== 2 tests × 3 zones in \\d+ s; ${sha.slice(0, 8)} is on record$`))
+    assert.deepEqual([record()[sha].tests, record()[sha].folder], [2, 'element'])
+  })
+  t('proven: that commit, and one that changed only words since; a changed test is not', () => {
+    assert.equal(run(['--proven', 'HEAD']).rc, 0)
+    put('README.md', 'words\n'); put('RELEASE.json', '{}\n'); commit('words')
+    const w = run(['--proven', 'HEAD']); assert.equal(w.rc, 0, w.out); assert.match(w.last, /only words changed since/)
+    put('gen.mjs', '// changed\n'); commit('code')
+    const c = run(['--proven', 'HEAD']); assert.equal(c.rc, 1); assert.match(c.last, /===PROOFS_BY_ZONE_MISSING=== [0-9a-f]{8}: its tests never ran in other time zones/)
+    assert.equal(run(['--proven', 'nothing']).rc, 1)
+  })
+  t('green with changes that are in no commit, or only a part of the tests: nothing goes on record', () => {
+    put('loose.mjs', '1\n')
+    const r = run(); assert.equal(r.rc, 0, r.out); assert.match(r.last, /not on record: changes without a commit: loose\.mjs$/); assert.equal(run(['--proven', 'HEAD']).rc, 1)
+    rmSync(join(dir, 'loose.mjs'))
+    const o = run([dir, '--only', 'once']); assert.equal(o.rc, 0, o.out); assert.match(o.last, /=== 1 tests × 3 zones .* not on record: only a part ran$/); assert.equal(run(['--proven', 'HEAD']).rc, 1)
+  })
+  t('red: whose fault is said — the machine\'s clock, or not the zone at all; a test without an end is cut', () => {
+    set('good.test.mjs', 'day.test.mjs', 'red.test.mjs', 'stuck.test.mjs'); const sha = commit('three red ones')
+    const r = run([dir], { PROOFS_ZONES_LIMIT_MS: '1500' })
+    assert.equal(r.rc, 1, r.out)
+    assert.match(r.last, /^===PROOFS_BY_ZONE_FAILED=== 3 of 4 — /)
+    assert.ok(r.last.includes('day.test.mjs: green in UTC, red in Europe/Berlin, Asia/Tokyo: it reads the machine\'s clock'), r.last)
+    assert.ok(r.last.includes('red.test.mjs: red in UTC too: not the zone'), r.last); assert.ok(r.last.includes('stuck.test.mjs: red in UTC too'), r.last)
+    assert.match(r.out, /✗ day\.test\.mjs — .*the day of a letter/); assert.match(r.out, /no end in 2 s/)
+    assert.equal(record()[sha], undefined)
+  })
+  t('a line of prebuild nobody can cut, or no folder: said, never passed over in silence', () => {
+    put('package.json', JSON.stringify({ scripts: { prebuild: 'node good.test.mjs || true' } }))
+    const r = run(); assert.equal(r.rc, 2); assert.match(r.last, /cannot be cut into steps/)
+    assert.equal(run([join(base, 'nowhere')]).rc, 2)
+  })
+  console.log(`===PROOFS_BY_ZONE_TEST_OK=== ${n}`)
+} finally { rmSync(base, { recursive: true, force: true }) }

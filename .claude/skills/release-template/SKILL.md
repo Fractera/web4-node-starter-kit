@@ -66,6 +66,10 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
 - A test that fixes a date against the real clock is green on the release day and red later on every server (✗ 2026-12-07, custom
   v0.3.269: «Не стыдно?»): `release` runs the prebuild's tests again with every process's clock 3 days ahead (`scripts/clock-shift.mjs`);
   a red there is fixed in the template, never skipped.
+- A test that knows this machine's clock is green here and red on a server in another zone (✗ 2026-12-06, custom v0.3.268; ✗ 2026-12-28, the mail: fractera.ai
+  could not install it and the whole node went back): `release` runs every test again in Berlin, Tokyo and Los Angeles (`scripts/proofs-by-zone.mjs`; its last
+  line says whether the zone is to blame; what the dry run proved of a commit holds for its release). A native element is tagged by hand: `npm run proofs:zones --
+  <its clone>` before the tag. Nobody tests released code again where it is installed (1032).
 - An element's guards read its working tree: a file there the commit does not carry made 1.3.18's natives green here and red on both
   servers (secret-form, proactivity). The rollout now stops on such a file by name — carry it with `--also`, never delete it to pass.
 - A pin commits only its own file: someone's staged work and the node's state never ride along.

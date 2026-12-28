@@ -30,7 +30,8 @@ warned earlier. The section stays short: a lesson that a guard or the code now h
 - **A module a door imports takes only relative `require('./…')`.** `require(path.join(process.cwd(), …))` breaks Turbopack with dozens of
   errors. Guard: `check:agent-kits`.
 - **A child of the core's Next server inherits `__NEXT_PROCESSED_ENV`, `NEXT_*`, `PORT`** and then never reads its own `.env.local`. Every
-  pm2 or npm call from a script that a door can run gets a cleaned environment.
+  pm2 or npm call gets a cleaned environment, whoever may start it, a door or an agent's terminal (✗ again 2026-12-28: five files called pm2 raw, after a
+  return `vectors` answered 503 «EMBEDDINGS_URL is empty»): only through `lib/node/clean-env.cjs`. Guard: `check:pm2-env`; the live node: `npm run check:process-env`.
 - **pm2 keeps a process's environment.** A variable removed from the config stays in the live process; `--update-env` does not remove it —
   `pm2 delete` and `pm2 start`.
   1032: it keeps the CALLER's, of any call (the first one starts its daemon): every call of pm2 names `env: cleanEnv({ root })` of
@@ -92,6 +93,17 @@ warned earlier. The section stays short: a lesson that a guard or the code now h
 - **A collision found minutes into an update.** Until 743 a node's own commit that met Fractera's surfaced at the merge, after the backup,
   and ended in a rollback. The update's dry merge in a throwaway worktree outside the project answers in seconds, before anything is
   touched — and the page shows it before the button.
+- **Tests at an install.** 2026-12-28, fractera.ai, step 1032: the installer ran a new element's whole `prebuild` on the person's server. One test knew the
+  time zone of the machine it was written on, another needed 303 s where its runner gave 240; the code was good, the node went back. Released code is
+  proven where it is released, in other zones too (`npm run proofs:zones`); an install runs its generators and checks (`lib/deploy/install-check.cjs`).
+- **One failed newcomer takes the whole node back.** The same day. A new element comes after the core, one at a time, and leaves alone
+  (`lib/deploy/arrivals.cjs`); only a known element's failure returns the node.
+- **A failed step tried again «because the network happens».** The same build ran four times to the same end. A repeat only for what passes by itself
+  (`passingIn`: the network, a held file, a killed worker), that step alone; and the last line names the step that failed.
+- **`fetch` as a probe of a server.** It takes a socket the server has closed already (keep-alive 5 s): with 6 s between two looks 56 of 120 probes of healthy
+  servers said ECONNRESET, and a good node would have gone back. A probe is `node:http` with `agent: false` (`lib/deploy/node-check.cjs`).
+- **`AbortSignal.timeout` holds no process.** Its timer lets the process end: with nothing else alive the updater left with code 13 («unsettled top-level
+  await») in the middle of a return, its state `running` for good, nobody told. A wait keeps a timer of its own, and whoever starts a long process looks at how it ended.
 
 ## Windows
 

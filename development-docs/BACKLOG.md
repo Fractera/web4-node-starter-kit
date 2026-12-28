@@ -185,6 +185,10 @@ What it costs: a native element (new repository, its release), a core build, a t
   empty and the place unknown (the Mac's owner rule hides it). Mend in the TEMPLATES: the neighbours from `/api/node/elements` (it takes an element's key and
   carries roles), the place from the node window; the guard of 847 also reads `OWN-SERVICE-PROPS/`. Rides with release B.
 
+- **A new element brought by an update gets no address on a computer with its own domain (found 2026-12-28, step 1032):** a server names it itself (`npm run serve:edge`); a
+  computer behind a tunnel gives it a name only when the domain is switched on again (`/api/domain/activate`). As before 1032: the element works, its page is not
+  reachable from outside. To do: the update asks the tunnel for the newcomer's name as `domain/activate` does, for that one element.
+
 ## A builder's report wakes nobody (found 2026-12-24, the take of v0.3.333)
 kub97's face handed the offer to its builder and said «done» at 19:09 UTC: supervision's one cycle ended there (`supervision-done`, 1 of 1). The builder committed and ran `reply-core` at 19:24:39
 (`data/services/kub97/core-report.json`), and the main agent slept until Roma's own message at 21:18. The cause: `lib/agent-kit/report-wake.cjs` starts only from the pulse of an element's TURN END
