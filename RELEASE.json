@@ -1,20 +1,20 @@
 {
-  "version": "1.3.47",
-  "date": "2026-12-22",
+  "version": "1.3.48",
+  "date": "2026-12-28",
   "notes": {
     "en": [
-      "An element you switch off on your own server keeps showing its public pages; sign-in and forms honestly say it is switched off. The pages stay open during a core build too.",
-      "A new matter said in Telegram is thought through at once: one or two questions with buttons, then one card that says where and when. Every matter gets a model of its own size.",
-      "Put a new version of an element live, or bring the earlier one back, right in Telegram: the window shows what goes live, how it is going and whether it worked.",
-      "The result of a matter is an article with its own picture, and it downloads as a PDF.",
-      "Deleting an element clears its place in every store, a GitHub key typed in the panel is really saved, and elements come back to work after a core build or a renewed limit."
+      "Two new elements come with every node: Mail reads your Gmail once you connect it, and Browser opens sites for your agent. Both sleep until you need them, each with a key of its own.",
+      "Deleting an element clears its place in every store, a GitHub key typed in the panel is really saved, and a failed update names its reason.",
+      "A new matter is thought through at once: one or two questions with buttons, then one card with where and when. Its result is an article with a picture, downloadable as a PDF.",
+      "Put a new version of an element live, or bring the earlier one back, right in Telegram.",
+      "An element switched off on your own server keeps showing its public pages. After a core build agents come back by themselves, on the same model."
     ],
     "ru": [
-      "Выключенный элемент на своём сервере продолжает показывать публичные страницы, а вход и формы честно говорят, что он выключен. Страницы открыты и во время сборки ядра.",
-      "Новое дело, сказанное в Telegram, обдумывается сразу: один-два вопроса с кнопками, потом одна карточка — где и когда. Модель подбирается под каждое дело.",
-      "Развернуть новую версию элемента или вернуть прежнюю можно прямо в Telegram: окно показывает, что уйдёт на сайт, как идёт сборка и чем она закончилась.",
-      "Результат дела — статья со своей картинкой, её можно скачать в PDF.",
-      "Удаление элемента очищает его место во всех хранилищах, ключ GitHub из окна пульта действительно сохраняется, а элементы сами возвращаются к работе после сборки ядра и обновления лимита."
+      "С каждым узлом приходят два новых элемента: «Почта» читает ваш Gmail, когда вы его подключите, а «Браузер» открывает сайты для агента. Оба спят, пока не нужны, и у каждого свой ключ.",
+      "Удаление элемента очищает его место во всех хранилищах, ключ GitHub из окна пульта действительно сохраняется, а неудачное обновление называет причину.",
+      "Новое дело обдумывается сразу: один-два вопроса с кнопками, потом одна карточка — где и когда. Результат — статья с картинкой, её можно скачать в PDF.",
+      "Развернуть новую версию элемента или вернуть прежнюю можно прямо в Telegram.",
+      "Выключенный элемент на своём сервере продолжает показывать публичные страницы. После сборки ядра агенты возвращаются сами, на той же модели."
     ]
   }
 }
