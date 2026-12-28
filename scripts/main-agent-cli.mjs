@@ -48,6 +48,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
 const supervision = require('../lib/web4-items/supervision.cjs')
+const taskLimit = require('../lib/agent-kit/task-limit.cjs') // 980: a longer text is refused whole, never cut
 const planGate = require('../lib/main-agent/plan-gate.cjs') // 999: no build task without an agreed plan
 // 670-2: поручение рабочему процессу элемента — запись, которую его «закончил» забирает и будит тебя с отчётом.
 const jobs = require('../lib/web4-items/jobs.cjs')
@@ -941,6 +942,9 @@ if (cmd === 'task') {
     const unknown = ids.filter((x) => !registry().some((s) => s.id === x))
     if (unknown.length) fail(`no element ${unknown.join(', ')} in the registry`)
     const about = firstSentence(said, 300)
+    const job = modes.withWord((skill !== null ? `skill ${skill} — ${said}` : said) + langLine + REPORT_LAST, 'work')
+    const longJob = taskLimit.tooLong(job)
+    if (longJob) fail(`===TASK_TOO_LONG=== ${ids.join(', ')}: ${longJob.reason}`)
     if (dry) { console.log(`===TASK_DRY=== batch of ${ids.length}: ${ids.join(', ')} — one wake when all are done`); process.exit(0) }
     const batch = jobs.openBatch(ids, { about, skill }, ROOT)
     const lines = []
@@ -952,7 +956,7 @@ if (cmd === 'task') {
       const session = modes.hasGroups(itemDir(one)) ? modes.sessionKey(one, 'work') : one
       jobs.set(session, { about, skill, batch }, ROOT)
       await tellLang(one)
-      const r = await core('/api/agents/wake', { method: 'POST', body: JSON.stringify({ service: one, text: modes.withWord((skill !== null ? `skill ${skill} — ${said}` : said) + langLine + REPORT_LAST, 'work'), from: 'main agent', about, reason: 'main-agent-job', supervised: supervision.byMain(one, ROOT) }) }).catch((e) => ({ body: { ok: false, reason: e.message } }))
+      const r = await core('/api/agents/wake', { method: 'POST', body: JSON.stringify({ service: one, text: job, from: 'main agent', about, reason: 'main-agent-job', supervised: supervision.byMain(one, ROOT) }) }).catch((e) => ({ body: { ok: false, reason: e.message } }))
       const b = r.body ?? {}
       if (!b.ok) { jobs.take(session, ROOT); jobs.dropFromBatch(batch, one, ROOT); lines.push(`${one}: NOT started — ${b.reason ?? r.status}`); continue }
       lines.push(`${one}: ${b.pending ? 'its person was asked in Telegram to turn its worker on' : b.already ? 'pasted into its live worker' : 'its worker woke with the job'}`)
@@ -990,8 +994,12 @@ if (cmd === 'task') {
   // ведёт элемент; шаг 2 навыка ask-element (`supervise … --max 1`) держался на памяти модели и был пропущен — root и s8y6x отчитались
   // (reply-core), а «закончил» ушёл архитектору. Теперь задача сама ставит один цикл надзора, если его нет; после цикла узел его снимает.
   // Не опрос: событие «закончил» (§6 — ни таймеров, ни опросов без слова архитектора).
+  // 980: judged before anything is written down: a refused task leaves no supervision, no job and no plan behind it.
+  const whole = modes.withWord(work ? text + langLine + REPORT_LAST : text + langLine, work ? 'work' : 'build')
+  const longTask = taskLimit.tooLong(whole)
+  if (longTask) fail(`===TASK_TOO_LONG=== ${id}: ${longTask.reason}`)
   if (!work && !dry && !supervision.byMain(id, ROOT)) supervision.set(id, 'main', { max: 1, root: ROOT })
-  const body = { service: id, text: modes.withWord(work ? text + langLine + REPORT_LAST : text + langLine, work ? 'work' : 'build'), from: 'main agent', about: firstSentence(said, 300), reason: work ? 'main-agent-job' : 'main-agent-task', supervised: supervision.byMain(id, ROOT), ...(within ? { within } : {}) }
+  const body = { service: id, text: whole, from: 'main agent', about: firstSentence(said, 300), reason: work ? 'main-agent-job' : 'main-agent-task', supervised: supervision.byMain(id, ROOT), ...(within ? { within } : {}) }
   if (dry) {
     console.log(`===TASK_DRY=== ${id} → session ${session}${work && !grouped ? ' (this element has no skill groups: one session, the job goes into it with its word)' : ''}\n${body.text}`)
     process.exit(0)

@@ -15,6 +15,7 @@ import { noticeLang, sendNotice } from "@/lib/main-agent-cron/notice"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import elementWords from "@/lib/node/element-words.cjs"
 import noticeDigest from "@/lib/node/notice-digest.cjs"
+import taskLimit from "@/lib/agent-kit/task-limit.cjs"
 
 // ПРОБУЖДЕНИЕ АГЕНТА ЭЛЕМЕНТА (шаг 409-1; владелец 2026-10-05: «агент должен уметь запускать собственный терминал»; «примерно
 // 300 МБ свободной памяти на один терминал»). POST `{ service, reason?, text? }` с ключом узла (`X-Node-Key`): сессия `claude`
@@ -45,6 +46,9 @@ export async function POST(req: NextRequest) {
   if (!/^[a-z][a-z0-9-]{0,39}$/.test(service)) {
     return NextResponse.json({ ok: false, reason: "service must be an element id" }, { status: 400, headers: HEADERS })
   }
+  // BACKLOG 980: a text longer than an agent's input is refused aloud, before anything is done with it, never cut in silence.
+  const long = taskLimit.tooLong(body.text)
+  if (long) return NextResponse.json({ ok: false, ...long }, { status: 413, headers: HEADERS })
   // 818-7a (817 H6): an element's own key wakes only its own agent, or the main agent in its own name — never a neighbour's agent, never
   // with a reason of the node; its words for the main agent carry the name its KEY gave, and no mark of the node it could forge.
   const me = isNode(caller) ? null : (caller as { element: string }).element
@@ -67,7 +71,7 @@ export async function POST(req: NextRequest) {
   if (typeof wake !== "function") {
     return NextResponse.json({ ok: false, reason: "agent kits are not mounted in this process" }, { status: 503, headers: HEADERS })
   }
-  let text = typeof body.text === "string" && body.text.trim() ? body.text.slice(0, 8000) : undefined
+  let text = typeof body.text === "string" && body.text.trim() ? body.text : undefined
   const str = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined)
   // 636 (владелец 2026-11-03: «Нашей архитектуре никто не может взаимодействовать с какими-либо агентами кроме самих агентов»; о вопросе
   // «Запустить агента?» для сработавшего напоминания — «Не спрашивать (Рекомендую)»): `reason: "alarm"` — часы элемента будят СВОЕГО

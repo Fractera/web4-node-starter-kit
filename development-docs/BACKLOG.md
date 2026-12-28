@@ -123,12 +123,10 @@ the field says «работаю · лимит до 21:30, отвечу сам ·
   (kub97, Telegram tell-core 12:13; it took `tool:own` as the stopgap). Fix: the same rule in both templates' parts map (a template
   release), then the core build so the take door's bodyHash is the new one; kub97 may re-take phone-film afterwards.
 
-- **980 (2026-12-16 15:53): a long task reaches an element cut, and nobody is told.** `app/api/agents/wake/route.ts:68` does
-  `body.text.slice(0, 8000)`; `npm run task` answered TASK_OK for 17,164 letters, and only the element's agent noticed that its task ended in the
-  middle of a sentence (kub97, ask-core 15:53). Fix: the CLI (`scripts/main-agent-cli.mjs`, `task` and `wake`) sends a text longer than 7,500 letters
-  in numbered parts by itself — works without a build; the door refuses a longer text aloud instead of cutting it (with the next core build);
-  a sample with a negative: 8,001 letters never arrive as 8,000. The second half of the same defect (15:55): the queue of a busy element holds
-  ONE task — a second `npm run task` sent before the first was pasted replaces it, and both answered TASK_OK. The queue must keep the order.
+- **980 (2026-12-16 15:55): the queue of a busy element holds ONE task.** A second `npm run task` sent before the first was pasted replaces it,
+  and both answer TASK_OK. The queue must keep the order; a sample with a negative: two tasks sent to a busy element both arrive, in their order.
+  (Its first half, a long task cut at 8,000 letters in silence, is mended in step 1032: 20,000 letters go whole, a longer text is refused aloud,
+  `scripts/task-limit.test.mjs`.)
 
 ## 🔶 A headless run will start bare one day — no hooks, no CLAUDE.md, no skills (found 2026-12-17, step 983's check)
 
