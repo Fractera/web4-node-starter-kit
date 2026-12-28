@@ -29,12 +29,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
      same deploy), A and B as soon as the mail's doors of the two stand. Its own count: 7 hours, 165 calls, 25 million tokens. Supervision is on: its «done» wakes me.
    - **mail**: finishes part 2 of its step 1 (THE CLOCK: the fault of the server, still NOT mended, told to him so), then part 7 (section 11, the audit); parts 3 to 5 are put off. Its report → at once
      `npm run task -- mail --plan-only "$(cat logs/1033/task-mail.md)"`, judge, `npm run plan -- approve mail --mine "…" --hours 72`, the code in the order A, B first. Its clock ready → v0.2.1, a small release of its own.
-   - Told to him: the term of the new screens is named when the plan is judged. IT IS DUE: kub97 says 7 hours for all, the connection and the lock 3 of them.
+   - Told to him at 18:17: all 17 screens 7 hours by kub97's count, the connection and the lock first, about 3.
 3. **THE CLOCKS, a talk, NOTHING STARTED (his 5728, 5739: «на этой планете … не три часовых пояса»).** My answer 5741: the root is that every element asks its own machine; the cure: the core's one clock given to the elements and a build
    that stops when code takes the time from the machine. After the server and only with his «да». Facts: 3 Dec, step 902 (1.3.13) taught the core his zone, no element; 37 different offsets today in 418 zones, 11 not whole hours; the core's
    clock is right in all of them (70 224 checks, only the hours that do not exist differ); lines that read the machine's clock, a coarse count, harmless ones inside: the core 184, the custom template 93, the native 16, the mail 24.
-4. **LIMITS: another account of his since 17:59.** The week 82 % at 18:15, 2 % more in a quarter of an hour with three agents on max: about two hours, then all stop until 1 January 11:00. HE DOES NOT KNOW THIS YET: say it with the next word.
-   Never suggest an account. What I save: my window (reset at 250 thousand), one agent less when it waits.
+4. **LIMITS: another account of his since 17:59.** The week 82 % at 18:15, 2 % more in a quarter of an hour with three agents on max: about two hours, then all stop until 1 January 11:00. TOLD to him at 18:17, with the way out in his words «снизь усилие» =
+   `npm run session -- model opus kub97 --effort high` and the same for mail. Never suggest an account. What I save: my window (reset at 250 thousand), one agent less when it waits.
 5. The mail's chapter «Инструкция почты» is LIVE in the working document since 17:37 (looked at, 390 and 1280), not yet told: https://mailbox.throughsongs.com/working-document. When the mail has installed section 11: the ⬜ of its table become 🟧.
 6. Later, as he agreed (5703): the site of the mail with English screens. BACKLOG: a core rebuild has no end of its own when a test hangs (`scripts/serve.mjs`, the prebuild without a limit); the common instruction's two lines that are not true of
    a native that thinks (next template release).
