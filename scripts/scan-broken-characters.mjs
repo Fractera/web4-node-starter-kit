@@ -43,7 +43,7 @@ const SCAN_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|md|json)$/
 // Их приносит установщик из их собственных репозиториев; чинить их здесь — та же
 // ошибка, что чинить гостевой слот на тест-сервере: правка живёт до первой
 // переустановки и в источник не попадает. Сторож узла в них не заходит.
-const SKIP_DIR = new Set(["node_modules", ".git", ".turbo", "dist", "build", ".vercel", ...FOREIGN_DIRS])
+const SKIP_DIR = new Set(["node_modules", ".git", "_next", ".turbo", "dist", "build", ".vercel", ...FOREIGN_DIRS])
 const SKIP_PREFIX = [".next"]
 const SKIP_FILE = /\.generated\.|package-lock\.json$|\.tsbuildinfo$/
 // 🔒 556-11 (2026-10-23): чужой машинный вывод не судится — первый живой разбор (tinylaunch) принёс U+FFFD в сжатом чужом JavaScript и
