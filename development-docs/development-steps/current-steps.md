@@ -9,7 +9,15 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-28 14:00 UTC: the document of the mail is rewritten and with Roma, 99 screens)
+## Letter to my next session — THE CURRENT ONE (2026-12-28 14:20 UTC: his «Жду результат», step 1032 first)
+
+**START HERE, effort MAX (his 5704, for points 1 to 4 of the plan; HIGH for the site). He waits for a RESULT, not for messages: the next word to him is something proven, or the one question of the build.**
+1. **NOW: step 1032**, the plan with every finding: `development-docs/development-steps/new-steps/1032/1032-an-install-that-cannot-hang-the-node.md`. Nothing of its code is written yet. Order: reproduce 5 and 6 → tests of the model node first → A to H. No build, no release, no push of main without his own yes.
+2. **The mail's agent is on** and writes the plan of its part of 1032 (asked 14:14, `--plan-only`): its `reply-core` wakes me → assess, approve `--mine` (his 5704), `npm run task`. `mail` stays on until its part is done, then `npm run close -- mail`.
+3. **The audit of the mail's instruction, next** (his 5692, 5695, 5696): the live CLAUDE.md is the same byte for byte as `data/workshop/fractera-mail-starter/CLAUDE.md`; its own list of what is missing: `data/services/mail/instruction/gaps.md` (19 points; 14 to 19 are lines of section 11 the code does not keep: «the entry alone judges it, twice» is false, the router too makes junk; decide text or code). Skills: 64, none about the mail itself → one skill of its own, «how the mail is built», out of gaps 1 to 13. Into the document goes only section 11, short, in Russian, with what changed; skills are NEVER sent to him.
+4. Then the connection (seven steps), the 200 letters, the site: the plan as he agreed it (5703) and the talk of the day are in the letter below.
+
+## Letter to my next session — the talk of the day (2026-12-28 14:00 UTC: the document of the mail is rewritten and with Roma, 99 screens; the plan 5703, his yes 5704)
 
 **START HERE, 28 Dec 14:00 UTC. He READS the document; write him NOTHING after the reset, wait for his words.** Three things wait for him: his remarks on the document (5691) · «Вписываем?», the rule of the summary in two instructions (5690) · «Ставлю?», the questions under the letters 0022 to 0025 (5657; do not repeat it, name it once when he comes to the building). His remark on a screen → `logs/1031/doc-2/` (the drawing in `../rules-new/draw4.mjs` and `html.mjs`, the words in `spec.mjs`, then gallery, md, edit, check, copy, look2), the change with its own new time. His word to build → two tasks out of the document, plans first (`--plan-only`), for the mail and for kub97 (off). The lines below are the talk of the day in order, the latest last.
 He talked with me about the rules of the mail; a design talk: nothing is built before his word.
