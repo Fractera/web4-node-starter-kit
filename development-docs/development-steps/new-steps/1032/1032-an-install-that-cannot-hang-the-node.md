@@ -14,16 +14,29 @@ Roma, 28 Dec 2026 (Telegram 5700): «Исправление ошибки сер�
    the last 8 lines, no name of the failed test.
 4. `scripts/node-update.mjs` step 7: the second pass («сбой сети бывает») after ANY failure; a NEW element is installed together with the
    known ones and BEFORE the core, its failure → `returnWhole` for the whole node.
-5. The return died: «Detected unsettled top-level await … node-update.mjs:724», the state stayed `running`, nobody was told. Only a pending
-   promise with an EMPTY event loop gives that. The steps of `returnAll` before its look are synchronous; the first real waits are
-   `check.settle` (look every 3 s up to 240 s while something answers wrong), then `mendEmbeddings`, `notice.updateEnd`, the report
-   (`import('./creator.mjs')`, only on a node that is not the owner's). CAUSE NOT PROVEN. Suspects: `fetch` + `AbortSignal.timeout`
-   (its timer does not hold the process) on a keep-alive socket after a blocking `spawnSync` (the same class gave ECONNRESET in 1030's
-   `move.mjs`). Reproduce first: a server that closes idle sockets after 5 s, a loop of `look()` with a block of 6 s.
-6. `vectors` answered 503 `EMBEDDINGS_URL is empty` while its copy in `update-before/` is right, `power on` did not help, the installer
-   did: so the file on the disk was empty after the return. CAUSE NOT PROVEN. `derivedValue` (services-install ~470) gives '' when the
-   neighbour is not in the registry or has no port; pm2 holds no such name here (looked). Look at: what the return wrote, `envOf`'s name of the file
-   (props.env.file against `.env.local`), a second writer after it.
+5. The return died: «Detected unsettled top-level await … node-update.mjs:724», the state stayed `running`, nobody was told. Everything
+   `returnAll` does before its look is synchronous, so the death lies in `check.settle` (look every 3 s up to 240 s while something answers
+   wrong; `vectors` did, see 6). Tried 28 Dec 14:17 on Node 22.19 (the server has 22.23.2): nine loops of the look against Node servers, a
+   block of 1, 2 and 6 s before each look, waits of 1, 3 and 4 s: exit 13 NOT reproduced, its exact cause stays unknown. `creator.mjs` is no
+   import cycle (read). The cure does not depend on the cause: the CLASS is reproduced by a stub (`--import`) whose `fetch` never settles
+   and holds nothing: the old code ends 13 with `running`, the new one must end `failed` and told.
+   🔴 FOUND ON THE WAY: with a block of 6 s (a slow `pm2 jlist` on a busy server) 56 of 120 probes of HEALTHY servers answered ECONNRESET:
+   `fetch` reuses sockets the server had closed (keep-alive 5 s). A false «does not answer» returns a good node. So the probe is
+   `node:http` with `agent: false` (a new connection each time) and a timer of its own that holds the process; never `fetch` + `AbortSignal.timeout`.
+6. 🟢 CAUSE PROVEN BY EXPERIMENT (28 Dec 14:25, `logs/1032/run-build2.sh`: our `vectors` v1.2.36 built in the scratchpad, one build started twice): a
+   clean environment → it read its file («fetch failed» at the address I gave it); with `__NEXT_PROCESSED_ENV=true` → 503 «EMBEDDINGS_URL is empty — the node
+   has no embeddings element», word for word the server's. The environment file is BAKED into the build (`.next-a/standalone/.env.local`): the
+   root file written back by a return does not reach a running build, the old build folder has its own copy. The whole `npm run build` of a native here: 132 s.
+   `vectors` 503 `EMBEDDINGS_URL is empty` = a process that never read its `.env.local`. pm2 gives a started app the
+   environment of whoever calls it; `__NEXT_PROCESSED_ENV` in it makes the element's Next skip its own file. `node-return.cjs:34` `pm2run`,
+   `quiet-build.cjs:27`, `node-check.cjs:32`, `embed-mend.mjs:24`, `serve.mjs:106` call pm2 with the raw `process.env` of the updater. An update started from
+   an agent's terminal carries that mark: the bridge (`kits/_agent-kit/core/server/bridge.cjs:117` `shellEnv`) takes off secrets, not the
+   core's marks (my own session has it and all `NEXT_PUBLIC_*`). The button's door cleans (`update-state.ts` `childEnv`): WHO started the update at
+   12:12, the button or the agent, is not known. It fits everything: `vectors` is the only native whose `/health` builds the store before it answers,
+   the others say 200 while they work without their keys; `power on` cleans only its own call, pm2 keeps the old environment; the
+   installer deletes and starts anew with a clean one. The same class was 910-8 (embeddings 401 after a return, «cause not proven») and 904-7.
+   LIVE HERE: `npm run check:process-env` → RC 1, `fractera-svc-mail` carries the core's environment since 10:31 UTC (started by hand in
+   1030), `fractera-web4-domain` too. The filter is copied into ~25 files, each a little different, and is missing in these five.
 7. 🔴 THE NEXT UPDATE OF THAT SERVER IS IN DANGER: its state is still `running` with a dead pid → `deadAtStart` → `recoverCut` → `returnCut`:
    the registry and the tree go back to the record of 12:12, hours after its agent mended the node by hand (ports, switches, newborns
    made since are lost), the lid is closed, a «partial» return ends the update. Needed: a dead run whose node stands on the record's
@@ -55,6 +68,28 @@ F. **A long step says where it stands**: from the tenth minute one message, edit
 G. **At a release, the proofs in three zones** (`scripts/template.mjs release` and the core's own prebuild): UTC, Europe/Berlin, Asia/Tokyo (and
    Los Angeles): for the core, both templates and every starter. A test that knows the machine's zone stops the RELEASE, never a server.
 H. The lesson into `before-a-build`, `release-template`, `ANTI-PATTERNS.md`; `scripts/test-zones.mjs` into the native template.
+
+I. **An element never starts with the core's environment**: one module `lib/node/clean-env.cjs` (drops `__NEXT*`, `NEXT_*`, `AGI_*`, `WEB4_*`, `TURBOPACK`,
+   PORT, HOSTNAME, NODE_ENV, a Claude session's marks and every NAME of the core's `.env.local`, as the installer's `childEnv`), used by the five files of
+   6 and by the others that start an element (power, watch, gatekeeper, load, birth, move, import, preview); the bridge's `shellEnv` drops the
+   marks too, so no agent's terminal hands them on; the look after a return or an update reads pm2: an element with the mark is started again clean, and
+   it is said; a static guard refuses a pm2 start without the clean environment (`--spoil`).
+
+## The design by file (28 Dec 14:30, written after reading all of it: trust it, open only the lines named)
+**Four parts, each: tests first, a commit, a reset.** Part 1 = E and I · part 2 = A, B, C · part 3 = D · part 4 = F, G, H.
+**Part 1.**
+- `lib/node/clean-env.cjs`: `cleanEnv({ root, env })` (I). In `node-return.cjs` `pm2run`, `quiet-build.cjs` `pm2run`, `node-check.cjs` `apps`, `embed-mend.mjs` `install`,
+  `serve.mjs:106`; then the other copies of the filter one by one. `bridge.cjs:117` is generated into every element's folder from `kits/` (its generator, never the copies).
+- `node-check.cjs` `probe` on `node:http`, `agent: false`, its own ref'd `setTimeout`, redirects followed by hand (5 at most) for `/`. `embed-mend.mjs` asks through it (needs a header).
+- `node-update.mjs`: one ref'd interval for the whole run; `within(promise, ms)` around `notice.updateEnd` (60 s), the report (30 s), `mendEmbeddings`. So every wait is bounded and the loop is never empty.
+- `process.on('exit')`: the state still `running` with my pid → `cut.launch` (it is synchronous) with a counter in `cut.tries`, two at most; then `failed` is written and the word goes by a synchronous child. A signal gives no `exit`: `node-update-run.mjs` looks at the state after its child and launches the same.
+- **A healed node (7):** in `recoverCut`, before `decide`: stage ≥ `registry`, HEAD = the record's head, no MERGE_HEAD → one look against the record (`builtAt`, `allowGone` = whoever left the registry since, wait 20 s, gap 3 s): green → «healed»: said, copies and env copies dropped, nothing returned. Not green → the return, but WITHOUT `filesBack` when the files are already back: the same three signs and not (registry on the disk = HEAD's while the backup's differs). So ports, switches and newborns made since are never lost.
+- After a return or an update: pm2 list → an element with `__NEXT_PROCESSED_ENV` is deleted and started clean, one line says it.
+- Tests: `node-update.test.mjs` and `node-update-real.test.mjs` are the stands (pm2 stub `KIT/pm2-stub.mjs`); the stub of `fetch` by `NODE_OPTIONS=--import`; each with its negative on the old code.
+**Part 2.** `lib/deploy/install-check.cjs`, pure: `stepsOf(prebuild)` → null when there is anything but `&&` between plain commands · `isProof(step)` · `networkIn(out)`, `workerIn(out)` (look at `build-failure.cjs` `causeOf` first). A bare program (`tsc`, `next`) goes by `npx --no-install`: the wall's helper refuses PATH. `npm run build --ignore-scripts` skips `postbuild` too: run its steps after. In the installer: `proven` = a native without its own work · a born one born in this pass · the version equal to the stamp's. All ~17 places `failed += 1; continue` → one `fail(id, where, { step, network, log })`; `--report`; the last line names the element, the step and the log. `node lib/…` generators are needed: `next build` alone fails (measured on `vectors`: static images).
+  THE CORE TOO: the stage `guards` and `serve.mjs:794` run the core's whole prebuild twice at an update, ~190 commands with its tests, for released code; the same class stopped servers on 21 Dec (the certificates' clock). At an update both take the short check (`FRACTERA_SHORT_GUARDS=1`); a build by hand and a release keep the whole one.
+**Part 3.** In stage `registry`: `arrivals` = the new natives, taken out of the merged registry and kept in `progress.arrivals`; the stage `arrivals` after `verify` (in `update-cut.cjs` `ORDER` before `after`; `decide` → forward; `forwardCut` goes on with those not finished). Each: its entry in (re-read from the disk) → `services-install --only <id> --report` → `power on` unless off by its passport → its door answers within 2 minutes. Fails → its process, entry and a folder this run created leave, the word names it. Works → the known elements whose `.env.example` names `<ID>_URL` by `--only`, then `redrawCore`. LOOK FIRST at what the core build does for a new native's address: `serve.mjs:55-100` (nginx, `name-up.mjs`) and the tunnel's routes; the same must follow an arrival.
+**Part 4.** F: the interval of part 1 also says, from the tenth minute of one stage, one message edited in place; the installer writes `data/node/install-now.json` { id, step, since }. G: in `scripts/template.mjs release` (no push of workflows: the token has no such right). H: the lessons.
 
 ## Proof (the server's own list, plus mine)
 - the mail: the whole set green in the zones; the time of the short check measured in the workshop for mail, native, custom;
