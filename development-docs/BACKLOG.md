@@ -189,3 +189,6 @@ What it costs: a native element (new repository, its release), a core build, a t
 - **A new element brought by an update gets no address on a computer with its own domain (found 2026-12-28, step 1032):** a server names it itself (`npm run serve:edge`); a
   computer behind a tunnel gives it a name only when the domain is switched on again (`/api/domain/activate`). As before 1032: the element works, its page is not
   reachable from outside. To do: the update asks the tunnel for the newcomer's name as `domain/activate` does, for that one element.
+- **The proof of the zones is lost when a commit is made while it runs (found 2026-12-28, step 1032):** `scripts/proofs-by-zone.mjs` writes its record on the commit it finds
+  at its END, and `--proven` takes a record of an ancestor only; a commit of words made in between put the record on a descendant and the release of 1.3.49 did not see ten
+  minutes of green tests. To do: keep the commit of the START, and take a difference of words alone in both directions; until then no commit in the folder while it runs.
