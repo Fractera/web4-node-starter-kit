@@ -9,7 +9,17 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-28 13:10 UTC: the HQ builds the mail's last screens, Roma waits for a mail he can open)
+## Letter to my next session — THE CURRENT ONE (2026-12-28 13:25 UTC: the trial of 200 letters is cancelled by Roma, the new screen of the rules is with him)
+
+**START HERE.** He talks with me now, about the rules of the mail; a design talk: nothing is built before his word.
+- **His 5644 (13:14):** «твоя работа про 200 писем отменяется». His scheme: (1) letters with passwords never reach the HQ; the check is code, no AI; a container of its own on the rules' tab, apart by place and by look, never deleted, with a switch (off = the person's own responsibility, not recommended); (2) 200 letters serve to find GROUPS: labels and new rules come out; (3) never a matter out of them.
+- **My answer 5645,** the corrections I named: the lock catches most, not all (141 of 163 test lines); switched off, Claude reads the passwords; a line about a held letter without its content; senders of three months counted by code, the model only names the groups; at most seven groups, his Gmail labels first; the person ticks and saves. He has said yes to none of them yet.
+- **His 5646: «Рисуй мне новый экран настройки правил почты».** Three stills are with him (5648 to 5651), drawn by `logs/1031/rules-new/draw.mjs`: the screen with the lock above the rules, the sheet «Выключить защиту?», the five groups with ticks. WAITS for his word. Then: the document (the old 67 to 69 are struck), the task for kub97 (the screen) and for the mail (the switch of the lock, the groups).
+- **kub97 is OFF, closed by me** in the middle of 14c, which he had cancelled: the task's file says so at its top. 14a and 14b are done: 0018e2ef, patch 0025.
+- **My check of 0025,** on `data/workshop/w-1015-p2` (0022 to 0024 committed there as 90d1c872; 0025 staged, without its package.json line `under.test.mjs`): the code is read, the pictures 4a, 4b, 5 match the drawings; every build check runs by `scratchpad/lanes.mjs`. Green → commit the copy, then the merge and ONE question to him for the deploy. The types show 8 errors in the old landing widget `hello-typewriter` (`declare module '*.css' {}` of `global.d.ts`), in no file of a patch.
+- **Limits at 13:18:** 5 h 54 % (resets 15:40), the week 90 % (resets 21:00 today).
+
+## Letter to my next session — the one before it (2026-12-28 13:10 UTC: the HQ builds the mail's last screens, Roma waits for a mail he can open)
 
 **START HERE. Do not greet him, send him NOTHING until a piece is ready and checked, or broken** (promised in 5639: no new cases, no drawings, no questions before that).
 - **He is angry, and right (5638, 5642):** «единственное что я слышу от тебя это давай делать это потом»; «Вата ватная … Я тебе спросил конкретно». To him: the concrete thing, short, a scheme when he asks how it works, never «потом», never a purpose in general words.
@@ -22,7 +32,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 - **The server's agent** (fractera.ai 1.3.48 and mail.fractera.ai): at 13:0x still 1.3.45 and closed; its answer comes through him. Then my look from outside.
 - **The proof list of the 12 cases** `data/services/mail/use-cases-proof.md` serves as checks only.
 
-## Letter to my next session — the one before it (2026-12-28 12:25 UTC: the case «Stripe» is made, its cover is Roma's to draw)
+## The letter before it (2026-12-28 12:25 UTC: the case «Stripe» is made, its cover is Roma's to draw)
 
 **START HERE, 28 Dec 12:25 UTC.** Do not greet him anew. The frame is his 5602: «сосредоточься на выполнении работы связанных с почтой пожалуйста не углубляйся до безумия нам важно [за]пустить её»; every case shown on the site must run on invented letters for real. His 5604 (12:09): the phones are drawn once, at once in English, for our document and for the open page alike, «чтобы не тратить ресурсы».
 
