@@ -638,7 +638,10 @@ console.log('737-8 the domain on the server: DNS, certificates, HTTPS, the five 
     const serve = readFileSync(join(import.meta.dirname, 'serve.mjs'), 'utf8').replace(/\r\n/g, '\n') // a Windows checkout is CRLF
     assert.match(serve, /reapplyServerEdge\(\)\n  await healServerNames\(\)/, 'the start: the heal right after nginx')
     assert.match(serve, /async function agentsBackAfter\([^)]*\) \{\n(?:  \/\/[^\n]*\n)*  await healServerNames\(\)/, 'the end of every build')
-    assert.equal((serve.match(/await healServerNames\(\)/g) ?? []).length, 2)
+    // 1032: a new element comes after the core build of an update — the updater asks for both again by this verb
+    assert.match(serve, /command === 'edge'\) \{ reapplyServerEdge\(\); await healServerNames\(\) \}/, 'after the new elements of an update')
+    assert.match(readFileSync(join(import.meta.dirname, 'node-update.mjs'), 'utf8'), /node\('serve\.mjs', 'edge'\)/, 'and the updater calls it')
+    assert.equal((serve.match(/await healServerNames\(\)/g) ?? []).length, 3)
     assert.ok(!/await healServerNames\(\)\n\s*reapplyServerEdge\(\)/.test(serve), 'healed before nginx learned the names')
   })
 }

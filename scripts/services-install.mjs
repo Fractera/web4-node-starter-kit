@@ -1513,7 +1513,11 @@ spawnSync(process.execPath, [join(ROOT, 'scripts', 'element-isolate.mjs')], { cw
   let coreUp = false
   try { coreUp = (await probe(`http://localhost:${JSON.parse(readFileSync(join(ROOT, 'logs', 'runtime.json'), 'utf8')).port ?? 24680}/api/health`, 5000)).status === 200 } catch { /* ядро не запущено */ }
   const onlyPort = ONLY ? (() => { try { const reg = JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), 'utf8')); return (reg.services ?? []).find((e) => e.id === ONLY)?.port ?? null } catch { return null } })() : null
-  if (coreUp && (!ONLY || onlyPort)) await within(300_000, () => require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('install', ROOT, ONLY ? { waitPort: onlyPort } : { waitAll: true }))
+  // 1032: an element that does not run (a new one is started after this pass, a sleeping one is not) is not waited for: a minute of silence
+  const waitPort = refreshed.includes(`fractera-svc-${ONLY}`) ? onlyPort : null
+  // 1032: nor is anybody inside a node update (`--keep-previous`): it sends the catalog itself once the new core works, and one silent element cost
+  // this pass two minutes of waiting for a letter that the old core would have written
+  if (coreUp && !KEEP_FILE && (!ONLY || onlyPort)) await within(300_000, () => require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('install', ROOT, ONLY ? { waitPort } : { waitAll: true }))
 }
 // 598-2: база навыков узла (lib/agent-kit/skills/base) — в общий граф один раз: только то, чего в учёте графа ещё нет. Мягкий шаг:
 // на свежей машине граф ещё не запущен и ключа OpenAI нет — строка, и базу загрузит главный агент (npm run skills-base), когда

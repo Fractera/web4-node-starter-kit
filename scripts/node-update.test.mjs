@@ -34,6 +34,13 @@
 // since → nothing is returned, a port changed since stays · (D) an update started with the core's marks → no element carries them after ·
 // (G) a return killed in its own middle, some elements returned and some not → what is left is returned, nothing twice ·
 // (F) every return dies → two tries, then the end is written, the lid open, the person told — never a silent `running`.
+// 1032, part 3 (✗ the same day: the new native of a release could not be installed on that server, and the whole node went back with it): new
+// elements come after the core, one at a time — (K) one that fails its check and one that works, in one release → the node new, the first left
+// out and named, reported once, and the next release brings it · (L) no network for it → left out; the next press brings it, though the fork has
+// nothing new · (M) one that works: after the check, not before; who asks for its address gets it · (N) a power cut between two of them →
+// finished forward, the first not installed twice · (O) its door does not answer → out · (P) a known element that is silent without it → it comes
+// first, then the node is judged; when it cannot come → the whole node back · (Q) cut twice with the node → left out, no endless circle · (R)
+// one that dies after it answered → the last look finds it, it leaves.
 // `NODE_UPDATE_TREE=<commit>` — the nodes are built from that version's files: the same cases on the old code are their negative control.
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
@@ -108,7 +115,7 @@ const killAll = (file) => { for (const a of Object.values(stub(file))) if (alive
 const stubs = []
 
 try {
-  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE, MOVED] = await freePorts(7, Number(process.env.NODE_UPDATE_PORTS) || 25400)
+  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE, MOVED, DELTA] = await freePorts(8, Number(process.env.NODE_UPDATE_PORTS) || 25400)
   const work = join(base, 'forkwork'); mkdirSync(work)
   const tar = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', process.env.NODE_UPDATE_TREE || 'HEAD'], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
   assert.equal(tar.status, 0, String(tar.stderr))
@@ -120,7 +127,7 @@ try {
     // `one` — an element with ONE build folder (no distDirEnv): the installer copies its standalone aside before the build (standalone-prev)
     writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port } }, null, 2) + '\n')
     writeFileSync(join(dir, '.gitignore'), '.env\nnode_modules\n.next*\n.install-stamp.json\n') // as the real ones: the packages moved aside are NOT in it
-    writeFileSync(join(dir, '.env.example'), '# kind: derived\nPORT=\n# kind: own\nGREETING=hello\n')
+    writeFileSync(join(dir, '.env.example'), `# kind: derived\nPORT=\n${/^(asks|needs)$/.test(how) ? 'GAMMA_URL=\n' : ''}# kind: own\nGREETING=hello\n`)
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: id, version: version.slice(1), private: true, scripts: { ...(PRE[how] ? { prebuild: PRE[how] } : {}), build: 'node build.mjs' } }, null, 2) + '\n')
     // 1032: checks of its own — a test that can only fail on this machine (the server of 28 Dec), or a check that fails
     if (PRE[how]) {
@@ -128,17 +135,19 @@ try {
       writeFileSync(join(dir, 'zone.test.mjs'), "throw new Error('the day of a letter: 27 is not 28')\n")
     }
     writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({ name: id, lockfileVersion: 3, packages: { '': { name: id }, ...(version === 'v0.0.1' ? {} : { 'node_modules/left-pad': { version: version.slice(1) } }) } }, null, 2) + '\n')
-    const door = how === 'door404' ? 404 : 200
-    const server = `const h = require('http'); h.createServer((q, r) => { if (q.url === '/api/health') { r.writeHead(${door}); return r.end('{"version":"${version}"}') } r.writeHead(200); r.end('${id} ${version}') }).listen(Number(process.env.PORT), process.env.HOSTNAME || '127.0.0.1')\n`
+    // 1032: `needs` — silent without the address of gamma, which its build bakes in, as Next does; `dies` — ends by itself after its third answer
+    const door = how === 'door404' ? 404 : how === 'needs' ? '__GAMMA__' : 200
+    const server = `const h = require('http'); let asked = 0; h.createServer((q, r) => { if (q.url === '/api/health') { ${how === 'dies' ? 'if (++asked >= 3) setTimeout(() => process.exit(1), 50); ' : ''}r.writeHead(${door}); return r.end('{"version":"${version}"}') } r.writeHead(200); r.end('${id} ${version}') }).listen(Number(process.env.PORT), process.env.HOSTNAME || '127.0.0.1')\n`
     writeFileSync(join(dir, 'build.mjs'), how === 'nobuild'
       ? "console.error('test: the element build fails'); process.exit(1)\n"
       // 873-3: a build that never ends — it names its pid where the test waits for it, and the test cuts the update right there
       : how === 'hang' ? "import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.FAKE_HANG_MARK, String(process.pid))\nsetInterval(() => {}, 1 << 30)\n"
-      : `import { mkdirSync, writeFileSync } from 'node:fs'\nconst d = process.env.NEXT_DIST_DIR || '.next'\nmkdirSync(d + '/standalone', { recursive: true })\nwriteFileSync(d + '/standalone/server.js', ${JSON.stringify(server)})\nwriteFileSync(d + '/BUILD_ID', '${id}-${version}-' + Date.now())\n`)
+      // 1032: `hangonce` — it never ends only where the test waits for it; the return of the node builds it
+      : `import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'\n${how === 'hangonce' ? "if (process.env.FAKE_HANG_MARK) { writeFileSync(process.env.FAKE_HANG_MARK, String(process.pid)); setInterval(() => {}, 1 << 30); await new Promise(() => {}) }\n" : ''}const d = process.env.NEXT_DIST_DIR || '.next'\nmkdirSync(d + '/standalone', { recursive: true })\nwriteFileSync(d + '/standalone/server.js', ${JSON.stringify(server)}.replace('__GAMMA__', /^GAMMA_URL=.+$/m.test(readFileSync('.env', 'utf8')) ? 200 : 503))\nwriteFileSync(d + '/BUILD_ID', '${id}-${version}-' + Date.now())\n`)
   }
   const alphaWork = join(base, 'alpha-work'); mkdirSync(alphaWork)
   git(alphaWork, 'init', '-q', '-b', 'main')
-  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck']]) {
+  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck'], ['v0.0.8', 'asks'], ['v0.0.9', 'needs']]) {
     elementFiles(alphaWork, 'alpha', ALPHA, v, how)
     git(alphaWork, 'add', '-A'); git(alphaWork, ...T('commit', '-q', '-m', v)); git(alphaWork, 'tag', v)
   }
@@ -155,10 +164,10 @@ try {
   git(base, 'clone', '-q', '--bare', betaWork, BETA_GIT)
 
   // 1.3.46: a native the fork adds later, and a site the fork names itself (`kind: user`, as the root site) — for case (z) alone
-  const [GAMMA_GIT, SITE_GIT] = [['gamma', GAMMA], ['site', SITE]].map(([id, port]) => {
+  const [GAMMA_GIT, SITE_GIT, DELTA_GIT] = [['gamma', GAMMA, ['good', 'badcheck', 'door404', 'dies']], ['site', SITE, ['good']], ['delta', DELTA, ['good', 'hangonce']]].map(([id, port, hows]) => {
     const w = join(base, `${id}-work`); mkdirSync(w)
-    git(w, 'init', '-q', '-b', 'main'); elementFiles(w, id, port, 'v1.0.0', 'good')
-    git(w, 'add', '-A'); git(w, ...T('commit', '-q', '-m', 'v1.0.0')); git(w, 'tag', 'v1.0.0')
+    git(w, 'init', '-q', '-b', 'main')
+    for (const [i, how] of hows.entries()) { elementFiles(w, id, port, `v1.0.${i}`, how); git(w, 'add', '-A'); git(w, ...T('commit', '-q', '-m', `v1.0.${i}`)); git(w, 'tag', `v1.0.${i}`) }
     git(base, 'clone', '-q', '--bare', w, join(base, `${id}.git`))
     return join(base, `${id}.git`)
   })
@@ -662,7 +671,8 @@ try {
     assert.equal(d('core'), 'return', 'the core runs the build of before')
     assert.equal(d('core', { newBuild: true }), 'verify', 'a build that finished on its own is looked at')
     assert.equal(d('verify'), 'verify'); assert.equal(d('check'), 'verify', 'a run of 873-2 named its post-build check «check»')
-    for (const st of ['after', 'skills', 'cleanup']) assert.equal(d(st), 'forward', st)
+    for (const st of ['arrivals', 'after', 'skills', 'cleanup']) assert.equal(d(st), 'forward', st)
+    assert.equal(c.decide('arrivals', { record: false }), 'forward', '1032: a press that brought only new elements has no record')
     assert.deepEqual(c.cutOf({ cut: { startedAt: 'x', stage: 'core', backup: 'b' }, stage: 'recover' }), { startedAt: 'x', stage: 'core', backup: 'b' }, 'a recovery that was cut keeps the original run')
     assert.equal(c.cutOf({ startedAt: '2026-11-29T18:00:00.000Z', stage: 'merge' }).backup.replace(/\\/g, '/'), 'logs/node-update/2026-11-29T18-00-00-000Z')
     const repo = join(base, 'locks'); mkdirSync(repo); git(repo, 'init', '-q')
@@ -773,6 +783,117 @@ try {
     assert.match(r.stdout, /без окружения ядра: fractera-svc-solo/, 'and said')
     killAll(n.env.PM2_STUB_STATE)
   })
+  // ── 1032, part 3: new elements come after the core, one at a time, and one that fails leaves alone ─────────────────────────────────
+  const GOOD = { gamma: 'v1.0.0', delta: 'v1.0.0' }
+  const newcomers = (list) => (w) => inRegistry(w, (l) => [...l, ...Object.entries(list).map(([id, version]) => ({ id, repo: id === 'gamma' ? GAMMA_GIT : DELTA_GIT, version, port: id === 'gamma' ? GAMMA : DELTA, kind: 'core' }))])
+  const release = (msg, alpha, list) => target(msg, (w) => { if (alpha) pin(alpha)(w); newcomers(list)(w) })
+  const isUp = (n, id) => alive(stub(n.env.PM2_STUB_STATE)[`fractera-svc-${id}`]?.pid)
+  const isOut = (n, id, why) => {
+    assert.equal(listed(n.dir).includes(id), false, `${id} is not in the registry${why}`)
+    assert.equal(stub(n.env.PM2_STUB_STATE)[`fractera-svc-${id}`], undefined, `no process of ${id}${why}`)
+    assert.equal(existsSync(join(n.dir, 'WEB4-ITEMS', 'core', id)), false, `no folder of ${id}${why}`)
+  }
+  const reports = (n) => { try { return readdirSync(join(n.dir, 'data', 'node', 'creator-reports')).filter((x) => /^\d{4}-.+\.json$/.test(x)).map((x) => readFileSync(join(n.dir, 'data', 'node', 'creator-reports', x), 'utf8')) } catch { return [] } }
+  await t('(K) two new elements in one release, one fails its check → the node new with the other one, the failed one left out, named, reported; the next release brings it', async () => {
+    release('two new ones, one broken', 'v0.0.2', { gamma: 'v1.0.1', delta: 'v1.0.0' })
+    const n = await prepare('K'); const was = snapshot(n)
+    const r = update(n); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    const now = snapshot(n)
+    assert.notEqual(now.head, was.head, 'the core is new'); assert.notEqual(now.core, was.core); assert.equal(now.alpha.head, tagCommit('v0.0.2'))
+    isOut(n, 'gamma', tail(r)); assert.ok(isUp(n, 'delta'), `delta works${tail(r)}`); assert.deepEqual(listed(n.dir).sort(), ['alpha', 'beta', 'delta', 'solo'])
+    assert.deepEqual(s.arrived, [{ id: 'delta', name: 'delta' }]); assert.equal(s.late?.length, 1); assert.equal(s.late[0].detail, 'check.mjs — this element has no owner')
+    assert.match(s.told.text, /^🟢 [^]*The new element «delta» is installed and answers\.\n🟠 The new element «gamma» did not come in yet: check\.mjs — this element has no owner\./)
+    assert.equal(r.stdout.split('── gamma — v1.0.1').length - 1, 1, 'a failed check is not repeated')
+    assert.equal(reports(n).length, 1, 'one report for the developer waits'); assert.match(reports(n)[0], /element-not-installed/)
+    assert.equal(existsSync(`${n.dir}-next-backup`), false, 'the copies are dropped as after every good update')
+    release('the next release, both good', 'v0.0.2', GOOD)
+    const r2 = update(n)
+    assert.equal(state(n.dir).state, 'done', `${state(n.dir).reason}${tail(r2)}`)
+    assert.ok(isUp(n, 'gamma'), `the next update brings it${tail(r2)}`); assert.equal(state(n.dir).late, undefined); assert.equal(state(n.dir).owed, undefined)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(L) a new element without a network → left out; the next press brings it, though the fork has nothing new', async () => {
+    release('one new, no network for it', null, { gamma: 'v1.0.0' })
+    const n = await prepare('L')
+    const breaks = join(base, 'ci-breaks-L'); writeFileSync(breaks, '4')
+    const r = update(n, { FAKE_NPM_CI_BREAKS: breaks, FRACTERA_RETRY_PAUSE_MS: '50' }); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`); isOut(n, 'gamma', tail(r))
+    assert.match(s.late?.[0]?.detail ?? '', /ECONNRESET|network/, 'the cause is the network'); assert.match(r.stdout, /--only gamma \(второй проход: оборвалась сеть\)/)
+    const head = git(n.dir, 'rev-parse', 'HEAD')
+    const r2 = update(n); const s2 = state(n.dir)
+    assert.equal(s2.state, 'done', `${s2.reason}${tail(r2)}`); assert.equal(s2.changes, 0); assert.equal(git(n.dir, 'rev-parse', 'HEAD'), head)
+    assert.ok(isUp(n, 'gamma'), tail(r2)); assert.match(s2.told.text, /^🟢 The node is on the latest version of Fractera[^]*«gamma» is installed and answers/)
+    assert.match(update(n).stdout, /узел уже на версии форка — обновлять нечего/, 'and then there is nothing left to bring')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(M) a new element that works comes after the node\'s check, and the known one that asks for its address gets it', async () => {
+    release('one new, asked for by alpha', 'v0.0.8', { gamma: 'v1.0.0' })
+    const n = await prepare('M')
+    const r = update(n); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`)
+    const [checked, came] = [r.stdout.indexOf('проверка прошла: ядро'), r.stdout.indexOf('── gamma — v1.0.0')]
+    assert.ok(checked > 0 && came > checked, `the check first (${checked}), then the new one (${came})`)
+    assert.match(readFileSync(join(n.dir, 'WEB4-ITEMS', 'core', 'alpha', '.env'), 'utf8'), new RegExp(`^GAMMA_URL=http://127\\.0\\.0\\.1:${GAMMA}$`, 'm'))
+    for (const id of ['alpha', 'beta', 'solo', 'gamma']) assert.ok(isUp(n, id), id)
+    assert.match(s.told.text, / 4 elements answer\.\nThe new element «gamma» is installed and answers\.$/); assert.equal(reports(n).length, 0)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(N) a power cut between two new elements → the boot → finished forward: the first not installed twice, the second comes', async () => {
+    release('two new ones, cut at the second', 'v0.0.2', { gamma: 'v1.0.0', delta: 'v1.0.1' })
+    const { n, u, mark } = await cutCase('N', {}, 'arrivals')
+    assert.ok(isUp(n, 'gamma'), 'the first one is in'); cut(n, u, mark); killAll(n.env.PM2_STUB_STATE)
+    boot(n)
+    await until(() => ended(n), 240_000, `the recovery's end${u.out().slice(-2500)}`)
+    const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${u.out().slice(-2500)}`); assert.equal(s.recovered, 'forward'); assert.equal(s.cut?.stage, 'arrivals')
+    assert.ok(isUp(n, 'gamma') && isUp(n, 'delta'), u.out().slice(-2500)); assert.deepEqual(s.arrived.map((a) => a.id), ['gamma', 'delta'])
+    assert.equal(u.out().split('── gamma — v1.0.0').length - 1, 1, 'the first one was not installed twice')
+    assert.equal(existsSync(`${n.dir}-next-backup`), false)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(O) a new element whose door answers 404 → it leaves, the node stays new', async () => {
+    release('one new, its door is dead', 'v0.0.2', { gamma: 'v1.0.2' })
+    const n = await prepare('O')
+    const r = update(n); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`); isOut(n, 'gamma', tail(r))
+    assert.match(s.late?.[0]?.detail ?? '', /^дверь \/api\/health не отвечает \(404\)/); assert.equal(snapshot(n).alpha.head, tagCommit('v0.0.2'))
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(P) a known element that is silent without the new one → the new one first, then the check; it cannot come → the whole node back', async () => {
+    release('alpha needs gamma', 'v0.0.9', { gamma: 'v1.0.0' })
+    const n = await prepare('P')
+    const r = update(n); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`); assert.match(r.stdout, /им нужны новые соседи \(gamma\)/); assert.ok(isUp(n, 'gamma') && isUp(n, 'alpha'))
+    killAll(n.env.PM2_STUB_STATE)
+    release('alpha needs a broken gamma', 'v0.0.9', { gamma: 'v1.0.1' })
+    const m = await prepare('P2'); const was = snapshot(m)
+    const r2 = update(m)
+    asBefore(m, was, r2, 'verify'); isOut(m, 'gamma', tail(r2)); assert.match(state(m.dir).reason, /нужный им новый элемент «gamma» не встал: check\.mjs — this element has no owner/)
+    killAll(m.env.PM2_STUB_STATE)
+  })
+  await t('(Q) an install that was cut twice together with the node → left out: no endless circle', async () => {
+    release('one new', null, { gamma: 'v1.0.0' })
+    const n = await prepare('Q')
+    const gone = Number(spawnSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], { encoding: 'utf8' }).stdout)
+    const entry = { id: 'gamma', repo: GAMMA_GIT, version: 'v1.0.0', port: GAMMA, kind: 'core' }
+    inRegistry(n.dir, (l) => [...l, entry])
+    git(n.dir, 'fetch', '-q', 'origin')
+    writeFileSync(join(n.dir, 'data', 'node', 'node-update.json'), JSON.stringify({ pid: gone, startedAt: new Date(Date.now() - 60_000).toISOString(), stage: 'arrivals', state: 'running', arrivals: [{ entry, at: 'coming', tries: 2, folder: false }] }))
+    spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'restart', 'fractera-web4'], { cwd: n.dir, env: n.env, windowsHide: true })
+    await until(() => ended(n), 120_000, 'the recovery\'s end')
+    const s = state(n.dir)
+    assert.equal(s.state, 'done', s.reason); assert.match(s.late?.[0]?.detail ?? '', /дважды обрывалась/); isOut(n, 'gamma', '')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(R) a new element that dies after it answered → the last look finds it, it leaves, the node stays', async () => {
+    release('one new that dies', 'v0.0.2', { gamma: 'v1.0.3', delta: 'v1.0.0' })
+    const n = await prepare('R')
+    const r = update(n); const s = state(n.dir)
+    assert.equal(s.state, 'done', `${s.reason}${tail(r)}`); isOut(n, 'gamma', tail(r)); assert.ok(isUp(n, 'delta'), 'the other new one stays')
+    assert.deepEqual(s.arrived?.map((a) => a.id), ['delta']); assert.match(s.late?.[0]?.detail ?? '', /не отвечает/); assert.deepEqual(s.warnings, [])
+    killAll(n.env.PM2_STUB_STATE)
+  })
   await t('(m) the one word: done, returned and not fully returned in the person\'s language; a held build message is taken by it', async () => {
     const notice = createRequire(import.meta.url)('../lib/node/tg-build-notice.cjs')
     assert.match(notice.updateWords('ru', { kind: 'returned', stage: 'core', cause: 'next build упал', n: 13 }), /^🟠 Обновление не прошло на шаге «сборка ядра»: next build упал\. Узел сам вернулся .* 13 элементов .* Повторить можно в любой момент\.$/)
@@ -799,7 +920,8 @@ try {
     assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`)
     assert.match(r.stdout, /===INSTALL_E2E_OK===|install-e2e: skipped/)
   })
-  await t('no temporary copy of this test run is left behind', () => assert.equal(ours(), 0))
+  // the last recovery writes its end before it removes the copy it ran from (1032: seen when a recovery is the last case of a part)
+  await t('no temporary copy of this test run is left behind', () => until(() => ours() === 0, 30_000, `the temporary copies to go: ${ours()}`))
 } finally {
   for (const s of stubs) killAll(s)
   rmSync(base, { recursive: true, force: true })

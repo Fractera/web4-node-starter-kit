@@ -1091,6 +1091,9 @@ else if (command === 'elements') {
   const missing = missingElements()
   console.log(missing.length ? `нет элементов: ${missing.join(', ')}` : 'элементы узла на месте')
 }
+// 1032: the names of a live server again — nginx and the missing certificates: a new element comes after the core build (node-update.mjs), and
+// both were asked for only at a start and at the end of a build. On a computer nothing happens.
+else if (command === 'edge') { reapplyServerEdge(); await healServerNames() }
 // 587-6: только напечатать итоговые адреса, как в конце установки, — ничего не запуская и не открывая браузер.
 else if (command === 'addresses') {
   let core = null
@@ -1098,7 +1101,7 @@ else if (command === 'addresses') {
   await printAddresses(core ?? 'http://localhost', false)
 }
 else {
-  console.log('Команды: start · stop · status · rebuild · publish · unpublish · autostart · elements · addresses · remove')
+  console.log('Команды: start · stop · status · rebuild · publish · unpublish · autostart · elements · edge · addresses · remove')
   console.log('Новый адрес в интернете вместо прежнего: publish -- --new')
   process.exit(1)
 }

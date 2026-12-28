@@ -105,7 +105,20 @@ later part proves its negative with it. Lanes: `node logs/1032/stand.mjs <tree> 
   its tag looked like somebody's unsaved work and got the whole set again. `node-writes.cjs` `TRACES` leaves these folders out for everybody who asks «is this somebody's work».
 - All of it: the stand 37 of 37, the core's 241 checks green, both negatives red (the old installer; the new one without `TRACES`).
 - Times here: the custom template 186 s → 26 s, the mail 32 s (its whole set: 694 s on the server), a native 20 → 17 s, the core's guards 70 s.
-**Part 3.** In stage `registry`: `arrivals` = the new natives, taken out of the merged registry and kept in `progress.arrivals`; the stage `arrivals` after `verify` (in `update-cut.cjs` `ORDER` before `after`; `decide` → forward; `forwardCut` goes on with those not finished). Each: its entry in (re-read from the disk) → `services-install --only <id> --report` → `power on` unless off by its passport → its door answers within 2 minutes. Fails → its process, entry and a folder this run created leave, the word names it. Works → the known elements whose `.env.example` names `<ID>_URL` by `--only`, then `redrawCore`. LOOK FIRST at what the core build does for a new native's address: `serve.mjs:55-100` (nginx, `name-up.mjs`) and the tunnel's routes; the same must follow an arrival.
+**Part 3 — ✅ DONE 28 Dec (its commit is named in `current-steps.md`).** D is built: `lib/deploy/arrivals.cjs` (split · enter · leave · askers · neededBy), in
+`node-update.mjs` `installPass`, `arrive`, `bring`, `sendAway`, `comings`; the stage `arrivals` after `verify` (in `ORDER`, `decide` → forward, `forwardCut` goes on with those not finished).
+- The order: the registry without the newcomers → the known elements → the core → the node's look → each newcomer apart (entry, install, power, its door within two minutes) → who asks for its
+  address (`<ID>_URL`, derived) takes it → a server's names (`npm run serve:edge`: nginx, the certificates; a core build asks for both only at a start and at its end) → the core's pages → the whole
+  node looked at once more: whoever spoils it leaves too. One that fails: its process, entry and folder go, its data folder and logs stay; the state says `arrived`, `late`, the person's word has a
+  line for each, one report for Fractera's developer waits for the person's «Отправить».
+- Unlike the design: (1) A KNOWN ELEMENT MAY BE SILENT WITHOUT THE NEWCOMER (an old node over several releases: `vectors` without `embeddings`), and every native is `required: true` in the registry,
+  so nothing there tells them apart: when the look fails and a silent known element names a newcomer, that one comes first, and only then the node is judged. (2) The next press brings a late one
+  though the fork has nothing new; one that is no native is remembered in the state (`owed`). (3) An install cut twice together with the node is not tried a third time in that update.
+  (4) No room for one more element → it is late, never the node. (5) The installer waited a minute for a new element nobody had started yet (`catalog-notify` `waitPort`): only for one that runs now;
+  inside an update the known ones' pass sends no catalog at all: one silent element cost it two minutes (seen on case P: 120 of 187 s), and the update sends it itself after the core.
+- NOT done, said here: on a computer with its own domain (a tunnel) a newcomer gets no address by an update, as before: the domain is switched on again (`/api/domain/activate`) → BACKLOG.
+- Proof: `lib/deploy/arrivals.test.mjs`; the stand's cases K to R green (28 Dec 16:28), their negative on `73bff67c5`; the core's guards with a registry that lacks `mail` and `browser`: the same 71 of 73 green as with
+  them (`logs/1032/guards-news.mjs`; the two red ones belong to the copy it ran in).
 **Part 4.** F: the interval of part 1 also says, from the tenth minute of one stage, one message edited in place; the installer writes `data/node/install-now.json` { id, step, since }. G: in `scripts/template.mjs release` (no push of workflows: the token has no such right). H: the lessons.
 
 ## Proof (the server's own list, plus mine)
