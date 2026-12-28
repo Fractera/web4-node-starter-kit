@@ -9,9 +9,16 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-28 10:50 UTC: Fractera 1.3.48 is checked and waits for Roma's press)
+## Letter to my next session — THE CURRENT ONE (2026-12-28 11:06 UTC: 1.3.48 is out, fractera.ai is being updated)
 
-**START HERE, 28 Dec 10:50 UTC. 🔴 THE RELEASE: 1.3.48 = the commit 4300edb02** (everything since 1.3.46, 791 commits: 1030 and all before it; Fractera's README of 26 Dec merged in). Its script `logs/release-1348.sh` pushes that ONE commit to Fractera's main, then to the fork's main; `--check` was green. No build of this computer in it. Commits made after 4300edb02 do not touch it.
+**START HERE, 28 Dec 11:06 UTC. 🟢 1.3.48 IS OUT** (4300edb02 on both mains, read from GitHub). NOW: fractera.ai, the checklist lff2ff88b, one card at a time:
+  1. card 4904c673: he writes «привет» to a walled element's bot there and names it (its answer in the wake line). Silent → mend first, no update.
+  2. then the card «Обновить»: his one press at the top of https://architect.fractera.ai (the button is called «Обновить», 10 to 15 min, pages silent, agents come back by themselves). I pressed «Проверить снова» at 11:03; the strip says «Пробное слияние прошло». The server was 1.3.45 (2adb12329, built 22 Dec). Before the card look again that no element is being deployed there (`/api/node/deploy` → `deployment.running`, in his Chrome).
+  3. after it: `https://architect.fractera.ai/api/health` → release 1.3.48 and a new builtAt; the same bot answers; `mail` and `browser` stand there; https://mail.fractera.ai from outside; then «напиши его агенту: делай часть 2». Then aifa.dev.
+- The browser's document: TOLD to him (5576), offered to put it back after 31.12 20:00; his word is awaited, asked nothing.
+- To mend some day: the trial merge refused «идёт развёртывание» is shown until the page is opened anew, even after «Проверить снова».
+
+**HISTORY, 28 Dec 10:50 UTC. 🔴 THE RELEASE: 1.3.48 = the commit 4300edb02** (everything since 1.3.46, 791 commits: 1030 and all before it; Fractera's README of 26 Dec merged in). Its script `logs/release-1348.sh` pushes that ONE commit to Fractera's main, then to the fork's main; `--check` was green. No build of this computer in it. Commits made after 4300edb02 do not touch it.
 - **Proven on it:** 236 guards and tests green in a clean copy with the shipped registry (`data/workshop/core-1348`, delete it after the release: `git worktree remove`), the types, Claude Code's words 3 of 3. The build beside a closed folder: green too (d8bb83cf, which differs by this letter alone). **THE CARD IS OUT since 10:50** (`npm run ask-person -- list`): nothing runs without his press; the press or its end wakes you.
 - **THE ORDER:** the card «Выполнить» → `===RELEASE_DONE===` → both mains read from GitHub → ONLY THEN the servers' window, fractera.ai first (I «Проверить снова», he «Обновить сборку ядра»), aifa.dev is the marketplace's test buyer. 🔒 Before it: a walled element's bot answers «привет» there, and again after it (memory walled-bot-regression-gate; server-wall §5 and §6 were re-read today).
 - **What only the server can prove:** `mail` and `browser` install there (ports 24701 and 24686 may be taken → they come without a number), their names and certificates, `keys: own` behind the wall, Chrome from its package (a server launched EARLIER does not get it by an update).
