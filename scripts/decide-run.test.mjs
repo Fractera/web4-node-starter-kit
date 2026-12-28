@@ -1,10 +1,10 @@
 // Core step 1011-3 — one thought for an element's engine (`lib/agent-kit/decide-run.cjs`, the door /api/agents/decide): a pack by its name, the account's limit first, no words in the journal.
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-const req = createRequire(import.meta.url), { createDecider, PACKS, AT_ONCE, logFile } = req('../lib/agent-kit/decide-run.cjs'), { argsOf, bareOk } = req('../lib/agent-kit/router-run.cjs')
+const req = createRequire(import.meta.url), { createDecider, PACKS, headEnv, AT_ONCE, logFile } = req('../lib/agent-kit/decide-run.cjs'), { argsOf, bareOk } = req('../lib/agent-kit/router-run.cjs')
 let passed = 0
 const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
 const root = mkdtempSync(join(tmpdir(), 'decide-')), NOW = Date.parse('2026-12-24T12:00:00Z'), LATER = '2026-12-24T20:00:00.000Z'
@@ -51,6 +51,22 @@ await t('at most three at once for one element, another element is not held; a c
 await t('no account, a wall — the launch\'s own word comes back, nothing is called', async () => {
   const w = make({ decision: {} }, { launch: () => ({ ok: false, reason: 'walled' }) })
   assert.deepEqual([(await w.think('k9', { pack: 'planner', input: 'x' })).reason, w.calls.length], ['walled', 0])
+})
+// core step 1030, point 6 — the reader of foreign letters holds no key of the node, whatever a key is called
+const NEEDED = { PATH: process.env.PATH ?? process.env.Path ?? '', HOME: '/home/x', CLAUDE_CONFIG_DIR: '/own', LC_ALL: 'C.UTF-8', HTTPS_PROXY: 'http://p:1', USERPROFILE: 'C:\\x', APPDATA: 'C:\\a' }
+const NODE_KEYS = { DATA_SECRET: 'leak', AUTH_SECRET: 'leak', SETTINGS_SECRET: 'leak', ELEMENT_KEY: 'leak', CLOUDFLARE_API_TOKEN: 'leak', OPENAI_API_KEY: 'leak', DATABASE_URL: 'leak', NODE_OPTIONS: 'leak', SMTP_PASS: 'leak', NEW_NAME_OF_A_KEY: 'leak', PATH_KEY: 'leak', MY_HOME: 'leak' }
+await t('🔒 the reading model gets the allow-list alone: what the program needs passes, every other name stays outside', async () => {
+  assert.deepEqual(headEnv({ ...NODE_KEYS, ...NEEDED }), NEEDED)
+  assert.ok('Path' in headEnv({ Path: 'x' }), 'Windows writes it so')
+})
+if (process.platform !== 'win32') await t('🔒 the real process of the call has no key in its environment', async () => {
+  const bin = join(root, 'claude'), seen = join(root, 'seen')
+  writeFileSync(bin, `#!/bin/sh\nenv > '${seen}'\necho '{}'\n`); chmodSync(bin, 0o755)
+  const real = createDecider({ root, now: () => NOW, launch: () => ({ ok: true, env: { ...NODE_KEYS, ...NEEDED, HOME: root }, bin }) })
+  await real('k9', { pack: 'mail-in', input: 'x' })
+  const env = readFileSync(seen, 'utf8')
+  assert.ok(env.includes('CLAUDE_CONFIG_DIR=/own'), 'the program ran with its login')
+  assert.ok(!env.includes('leak'), env.split('\n').filter((l) => l.includes('leak')).join(', '))
 })
 rmSync(root, { recursive: true, force: true })
 console.log(`${passed} passed`)
