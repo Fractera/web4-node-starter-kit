@@ -12,7 +12,7 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
 ## What «off» and «asleep» mean
 
 An element that is off stays in the node — in the menu, the Passport and Projects — but its process does not run, it takes no memory, its
-site does not answer on this computer. Its code, data and settings stay. Turned off by a person, it stays off until a person turns it on.
+site does not answer. Its code, data and settings stay. Turned off by a person, it stays off until a person turns it on.
 **What a visitor sees at its address** (step 982): its public pages as they were at the last build or at the moment of turning off — on a
 dedicated server from nginx's disk (`data/pages/<id>`, the main page with 200), at home behind the node's domain from Cloudflare's copy. Sign-in, forms
 and API do not work: on a server they say «Сайт временно выключен» (503). A closed site shows nothing. `power … off` prints what was kept.
@@ -53,7 +53,7 @@ It runs at the core's start, after a build, before an agent session and after a 
 ## Waking (step 663-4)
 
 - **A call** — the gatekeeper (`fractera-gatekeeper`) listens on the port of an asleep `wakeOnCall` element, put to bed by the rule or born asleep; the first call starts it and
-  is answered after its cold start (seconds); a call that arrives during those seconds gets a refusal. Measured on the owner's Mac
+  is answered after its cold start (seconds); a call that arrives during those seconds gets a refusal. Measured on a Mac
   (670-1): sections woke in 2.9 s, a second call 1 s into it was refused at once — the neighbour's client waits and retries (the owner's
   choice of way, 670-8): `npm run a2a` of every element waits up to 30 s for a neighbour asleep by the rule, and a neighbour off by
   its person is refused at once with its reason — the registry door names `sleep: by-rule | off` (step 671). An outside order (a2a, plan 672) gets an A2A Task at once and never sees it.

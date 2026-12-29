@@ -14,20 +14,20 @@ const en: ServerReasons = {
     summary: "Your service needs to work around the clock",
     text: [
       "You tuned the node and its elements, tested how they work together and now expect many users and customers, at any hour.",
-      "Launch a server on the page «Сервер»: it gets a fresh Fractera from your fork, its own domain and certificates, and works while your computer sleeps. This computer changes nothing and stays the launch pad for the next servers. The server starts from a clean node; its own agent carries the project on there.",
+      "Launch a server on the page «Сервер»: it gets a fresh Fractera from your fork, its own domain and certificates, and works while the home computer sleeps. This node changes nothing and stays the launch pad for the next servers. The server starts from a clean node; its own agent carries the project on there.",
     ],
   },
   shared: {
     summary: "Share an environment with others for a fee",
     text: [
       "You can build an environment for other people, a content platform for example, and offer it for a subscription. Fractera's MIT licence lets you distribute it and asks no royalties. You keep payments and access in your own hands and can switch off anyone who stopped paying.",
-      "Launch a separate server for them: it runs its own Fractera, and its first registration becomes its architect. Your computer keeps working as before.",
+      "Launch a separate server for them: it runs its own Fractera, and its first registration becomes its architect. This node keeps working as before.",
     ],
   },
   friends: {
     summary: "A clean Fractera for a friend",
     text: [
-      "You stay on your own computer, and a friend who cannot use a home computer gets a clean copy of Fractera on a remote server, to build their own project the way you built yours.",
+      "You stay with your node at home, and a friend who cannot use a home computer gets a clean copy of Fractera on a remote server, to build their own project the way you built yours.",
       "Launch a server for them: it takes the starter from your fork and nothing of this node.",
     ],
   },
@@ -46,14 +46,14 @@ const ru: ServerReasons = {
     summary: "Сервис должен работать круглосуточно",
     text: [
       "Вы настроили узел и элементы, проверили, как они работают вместе, и теперь ждёте притока пользователей и заказчиков в любое время суток.",
-      "Запустите сервер на странице «Сервер»: он получит свежую Fractera из вашего форка, свой домен и сертификаты и будет работать, пока ваш компьютер спит. Этот компьютер ничего не меняет и остаётся стартовой площадкой для следующих серверов. Сервер начинает с чистого узла, и проект там продолжает его собственный агент.",
+      "Запустите сервер на странице «Сервер»: он получит свежую Fractera из вашего форка, свой домен и сертификаты и будет работать, пока домашний компьютер спит. Этот узел ничего не меняет и остаётся стартовой площадкой для следующих серверов. Сервер начинает с чистого узла, и проект там продолжает его собственный агент.",
     ],
   },
   shared: {
     summary: "Поделиться средой с другими за плату",
     text: [
       "Вы можете настроить среду для других людей, например контент-платформу, и давать к ней доступ по подписке. Лицензия Fractera (MIT) разрешает распространять её и не требует отчислений. Оплаты и доступ остаются в ваших руках: любого, кто перестал платить, можно отключить в любой момент.",
-      "Запустите для них отдельный сервер: на нём своя Fractera, и его первая регистрация станет его архитектором. Ваш компьютер работает как прежде.",
+      "Запустите для них отдельный сервер: на нём своя Fractera, и его первая регистрация станет его архитектором. Этот узел работает как прежде.",
     ],
   },
   friends: {

@@ -45,7 +45,7 @@ function status(service) {
   return { running: true, pid: s.pid, cwd: s.cwd, channel: Boolean(s.channel), clients: s.clients.size, startedAt: s.startedAt }
 }
 
-/** Все живые сессии узла (узел 345: полоса «Терминалы, которые нагружают ваш компьютер») — те же факты, что `status`. */
+/** Все живые сессии узла (узел 345: полоса «Терминалы, которые нагружают компьютер узла») — те же факты, что `status`. */
 function list() {
   return [...box().keys()].map((service) => ({ service, ...status(service) }))
 }

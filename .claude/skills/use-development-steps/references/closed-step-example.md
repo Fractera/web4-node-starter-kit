@@ -8,7 +8,7 @@ Copy the form, not the words: every line below is filled from YOUR work, your co
 ## `completed-steps/1-2.md` — a closed substep
 
 ```markdown
-# 1-2 — The architect's account, made on this computer before the domain (closed 2026-11-05)
+# 1-2 — The architect's account, made at the node's machine before the domain (closed 2026-11-05)
 
 ## The person, verbatim
 «давай создадим аккаунт» (2026-11-05 10:12 UTC, in the terminal).

@@ -40,7 +40,7 @@ export const en: WorkspacePageWords = {
         '1. Register a domain, or take one you already own.',
         '2. Add it to Cloudflare: dashboard → Onboard a domain → enter the apex domain (example.com) → select a plan. Cloudflare then gives you two nameservers, and you enter them at your registrar. Until the nameservers are changed, nothing else works — this is the step that takes the longest.',
         '3. In the Cloudflare dashboard open Networking → Tunnels → Create a tunnel, give it a name, choose this operating system and copy the installation command it shows.',
-        '4. Run that command on this computer. The tunnel connects and appears as connected in the dashboard.',
+        '4. Run that command on the node’s machine. The tunnel connects and appears as connected in the dashboard.',
         '5. On the tunnel Routes tab: Add route → Published application → choose your subdomain and domain, and set Service URL to the node address shown on this page. Save.',
       ],
     },

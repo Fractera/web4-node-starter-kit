@@ -18,10 +18,10 @@ const flag = (name) => { const i = args.indexOf(name); if (i < 0) return null; c
 /** One line per refusal, with what to do next. */
 function refused(r, query = '') {
   const lines = {
-    'not-mac': `===BROWSER_NOT_HERE=== this computer runs ${r.detail}: the browser from Telegram is built for macOS so far (Windows and Linux are not measured)`,
+    'not-mac': `===BROWSER_NOT_HERE=== the node’s machine runs ${r.detail}: the browser from Telegram is built for macOS so far (Windows and Linux are not measured)`,
     'automation-pending': '===BROWSER_WAITING=== macOS is asking on the screen whether the node may control Google Chrome — the person presses OK once (npm run ask-person -- "Разрешите узлу управлять Chrome" --hint "macOS спросит: «… wants access to control Google Chrome» — нажмите OK"), then run this again',
     'automation-denied': '===BROWSER_NO_PERMISSION=== macOS refused the node control of Chrome: the person turns it on once — System Settings → Privacy & Security → Automation → the app that runs the node → Google Chrome (put it as their window: npm run ask-person)',
-    'not-running': '===BROWSER_NOT_RUNNING=== Google Chrome is not open on this computer — open a page with: npm run browser -- open <address>',
+    'not-running': '===BROWSER_NOT_RUNNING=== Google Chrome is not open on the node’s machine — open a page with: npm run browser -- open <address>',
     'not-found': `===BROWSER_NOT_FOUND=== no open tab answers «${query}»: nothing was opened — say so, or open it: npm run browser -- open <address>`,
     moved: '===BROWSER_REFUSED=== the tabs moved while I looked (the person is working in Chrome) — run again',
     'bad-address': '===BROWSER_REFUSED=== an address must start with https:// or http://',

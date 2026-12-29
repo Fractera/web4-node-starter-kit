@@ -2,7 +2,7 @@
 name: use-database
 description: >
   Tables, and the two doors that lead to them. Load it before adding a table, before writing a query
-  anywhere, when rows exist on your laptop but not on the server (or the other way round), and before
+  anywhere, when rows exist on the development machine but not on the server (or the other way round), and before
   reaching for raw SQL. The two facts nobody guesses: a table is declared in ONE constant in this
   repository and appears on both machines by itself, and the same data has a second door that runs
   arbitrary SQL — which is deliberately harder to open than the first, because it bypasses the

@@ -81,6 +81,6 @@ Mechanism: `../../../lib/collection/README.md`. Layer skeleton and recovery:
 ## What this page says (the owner, 2026-11-15)
 
 A server that hit its hosting's ceiling moves to a new machine. The page lives on a server node only (`meta.place: 'server'`), at the
-place where the person's computer shows «Активация выделенного сервера». Text only: the order of a safe move (check the new server on a
+place where a home computer shows «Активация выделенного сервера». Text only: the order of a safe move (check the new server on a
 spare name, then move the main domain, stop this one last) and what moves and what stays. It never promises the clone — carrying
 elements and data from one server to another is a step of its own (748); when it is built, this page gets its button.

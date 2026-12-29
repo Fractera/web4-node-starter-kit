@@ -7,7 +7,7 @@ import { placeKind } from "@/lib/hosting/place.mjs"
 
 // THE LOCK OF «CORE → SETTINGS → DANGER ZONE» (node step 746-2): the doors `/api/architect/node-remove` and `/archive`.
 // 🔒 THREE CONDITIONS, ALL AT ONCE: the architect · at this computer's keyboard (`isOwnerAtMachine`: no Cloudflare headers, no server
-// edge mark, a loopback host) · a person's computer (`placeKind === "home"`). The owner, 2026-11-15: «только с локальной машины». An
+// edge mark, a loopback host) · a home computer (`placeKind === "home"`). The owner, 2026-11-15: «только с локальной машины». An
 // architect signed in on the own domain does not empty the computer from the internet, and a server never empties itself by its panel.
 // The cross-site wall (744-2, `proxy/common.ts`) already stands before every POST.
 export async function nodeRemoveDenied(req: NextRequest): Promise<NextResponse | null> {

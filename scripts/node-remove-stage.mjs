@@ -23,9 +23,9 @@ const root = one('--stage')
 const report = one('--report')
 const journals = many('--journals')
 const wait = Number(process.env.FRACTERA_REMOVE_WAIT_MS ?? 3000)
-const lines = [`Fractera: removing the project from this computer — ${new Date().toISOString()}`, `Folder: ${root}`]
+const lines = [`Fractera: removing the project from the node’s machine — ${new Date().toISOString()}`, `Folder: ${root}`]
 const done = (ok) => {
-  lines.push(ok ? 'Done: the project is removed from this computer.' : 'Stopped: nothing more was deleted.')
+  lines.push(ok ? 'Done: the project is removed from the node’s machine.' : 'Stopped: nothing more was deleted.')
   lines.push('Kept: your fork on GitHub, launched servers, the tunnel and DNS in your Cloudflare account, your Claude subscription,')
   lines.push('the programs cloudflared and pm2. A new node: clone your fork and run npm run launch.')
   try { if (report) writeFileSync(report, `${lines.join('\n')}\n`) } catch { /* the report is the only trace — nothing else to write to */ }

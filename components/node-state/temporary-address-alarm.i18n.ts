@@ -17,7 +17,7 @@ const DICT: Record<"en" | "ru", TemporaryAddressAlarmWords> = {
     connect: "Connect your own domain",
     openHere: "Open on the node's machine",
     hide: "Don't show again",
-    hideTitle: "Hide on this computer for one day",
+    hideTitle: "Hide on this device for one day",
     readOnly: "Here the panel is read-only: settings, keys, the agent terminal and the Claude subscription work on the computer where the node runs.",
   },
   ru: {
@@ -26,7 +26,7 @@ const DICT: Record<"en" | "ru", TemporaryAddressAlarmWords> = {
     connect: "Подключить свой домен",
     openHere: "Открыть на компьютере, где стоит узел",
     hide: "Больше не показывать",
-    hideTitle: "Скрыть на этом компьютере на сутки",
+    hideTitle: "Скрыть на этом устройстве на сутки",
     readOnly: "Здесь пульт работает только на чтение: настройки, ключи, терминал агента и подписка Claude — на компьютере, где работает узел.",
   },
 }

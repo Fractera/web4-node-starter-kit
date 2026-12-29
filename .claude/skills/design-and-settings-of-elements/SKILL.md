@@ -58,7 +58,7 @@ The same actions as the tab, through the same door: `npm run design -- <element>
   — `ref <mark> <https://…>`. Ask which skill only if more than one is saved.
 - «сгенерируй» → say the price first (`state` prints it), then `generate <mark>`; it takes about ten minutes; the command puts the element
   under your supervision for one cycle, so its «done» wakes you — then `shots <id>` and send both pictures to the chat with one line each
-  and the link of the whole page (on this computer `http://127.0.0.1:<its port>/<lang>/prototypes/<id>`, on its own domain its address).
+  and the link of the whole page (on the node's machine `http://127.0.0.1:<its port>/<lang>/prototypes/<id>`, on its own domain its address).
 - «утверди этот» → only on their explicit yes for a named test page: `approve <id>`; then tell them to ask the element's agent for the
   other pages one by one (its terminal or its Telegram bot).
 - `state` answers «как там дизайн?» in two lines: what is saved, what is generated, what is approved.

@@ -21,7 +21,7 @@ never seen — is answered from the forces below, on the node's facts.
 2. **The captain holds the map, the hands do the work.** The main agent keeps the registry and the links; an element does a job with
    everything of its own — owner, data space, control, face (a domain), channel (a bot), clock, memory, sleep. The main agent never
    does an element's work, so its cost does not grow with the node.
-3. **A hand has a price.** Every element is a server on this computer — about 150 MB while awake; it may sleep and wake on a call
+3. **A hand has a price.** Every element is a server on the node's machine — about 150 MB while awake; it may sleep and wake on a call
    (`npm run load`). A separate hand is worth it only when its separateness gives something.
 4. **What exists is reused.** A capability lives once and others call it (i2i). A new job of a field a hand already holds is a route in
    that hand, built by its own agent, and the map learns it (`npm run role -- <id> --grows "<the new job>"`).

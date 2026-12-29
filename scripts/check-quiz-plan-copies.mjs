@@ -32,4 +32,4 @@ if (wrong.length) {
   console.error(`===QUIZ_PLAN_COPIES_FAIL=== ${wrong.length}\n${wrong.map((w) => `  ${w}`).join('\n')}\n  Fix: edit the core's file, then copy it into both workshops and commit there.`)
   process.exit(1)
 }
-console.log(`===QUIZ_PLAN_COPIES_OK=== ${compared ? `${compared} copies equal the source` : 'no template workshops on this computer'}`)
+console.log(`===QUIZ_PLAN_COPIES_OK=== ${compared ? `${compared} copies equal the source` : 'no template workshops here'}`)

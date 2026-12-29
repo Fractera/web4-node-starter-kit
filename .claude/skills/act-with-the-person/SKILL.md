@@ -67,7 +67,7 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   first. The Pult's window shows the script and runs exactly it on their signed tap, the output live; a changed file is refused, `sudo`
   is refused (that stays at the computer). The node itself tells you when the script has ended, with its exit code (a `person-done` line,
   the window open or closed): RC=0 — check by effect, `done`; any other — repair the cause, `again`. Pair it with `--check` so the card closes by the effect. The panel has no «Выполнить» (on
-  this computer it opens without sign-in) — there the copy and the terminal's «!» stay.
+  the node's machine it opens without sign-in) — there the copy and the terminal's «!» stay.
 - **The hint is where foresight goes.** Everything that can pop up on their way is named in `--hint` with the button to press:
   Chrome's «Открыть приложение "Telegram"?» → «Отмена»; a cookie banner → «Только необходимые»; a two-factor prompt → «код с
   телефона, вводите сами». The owner, with a screenshot of such a dialog: «чтобы ты в

@@ -187,8 +187,8 @@ const dashboard = (en: string, ru: string, needs?: Messenger): TreePage => ({ sl
 
 // 435-1: что такое элемент и узел — одними словами там, где человеку это нужно знать.
 const ELEMENT_AND_NODE = {
-  en: "An element is one self-contained thing in your node: a site, an app, an agent or a service. It has its own folder, its own address on the internet, its own repository and its own agent that builds it. To other elements it is also a microservice: it answers its neighbours and asks them for help. Your node is all your elements on this computer together with the core that links them; the node belongs to you and works without Fractera.",
-  ru: "Элемент — это одна самостоятельная вещь вашего узла: сайт, приложение, агент или служба. У него своя папка, свой адрес в интернете, свой репозиторий и свой агент, который его строит. Для других элементов он ещё и микросервис: отвечает соседям и просит их о помощи. Узел — это все ваши элементы на этом компьютере вместе с ядром, которое их связывает; узел принадлежит вам и работает без Fractera.",
+  en: "An element is one self-contained thing in your node: a site, an app, an agent or a service. It has its own folder, its own address on the internet, its own repository and its own agent that builds it. To other elements it is also a microservice: it answers its neighbours and asks them for help. Your node is all your elements on one machine together with the core that links them; the node belongs to you and works without Fractera.",
+  ru: "Элемент — это одна самостоятельная вещь вашего узла: сайт, приложение, агент или служба. У него своя папка, свой адрес в интернете, свой репозиторий и свой агент, который его строит. Для других элементов он ещё и микросервис: отвечает соседям и просит их о помощи. Узел — это все ваши элементы на одном компьютере вместе с ядром, которое их связывает; узел принадлежит вам и работает без Fractera.",
 }
 
 // 528-1: «A2A ваши заказы» и «A2A ваша работа» — одинаковые страницы в разных ролях: сначала сделки, затем мессенджер, Telegram, дашборд.

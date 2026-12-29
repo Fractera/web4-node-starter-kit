@@ -65,7 +65,7 @@ export type WorkspacePageMeta = {
    */
   alert?: 'no-domain' | 'no-github'
   /**
-   * 742-3: the page lives only on a person's computer (`home`) or only on a server node (`server`); the other place hides its menu
+   * 742-3: the page lives only on a home computer (`home`) or only on a server node (`server`); the other place hides its menu
    * item. The place is asked in the browser (`NodeAlerts` → `html[data-node-place]`), never baked into the build (law 264).
    */
   place?: 'home' | 'server'

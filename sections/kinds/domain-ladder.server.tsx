@@ -15,7 +15,7 @@ import { DomainRegistrars } from '@/components/domain/domain-registrars.client'
 // известен странице, и словарь остаётся на сервере целиком.
 // 324-1: ДОМЕНЫ УЗЛА СПИСКОМ — лестница стала первой карточкой аккордеона (основной домен), за ней дополнительные домены и
 // «Добавить домен». Вид секции тот же: второй вид ради одной обёртки завёл бы вторую точку входа того же знания.
-// 742-2: the computer's ladder (Cloudflare, a tunnel, a copy for an offline computer) and its notes live only on a person's computer —
+// 742-2: the computer's ladder (Cloudflare, a tunnel, a copy for an offline computer) and its notes live only on a home computer —
 // `data-place="home"` hides them on a server node, whose own ladder the page's island shows instead (`styles/globals.css`, `NodeAlerts`).
 // ✗ Measured 2026-11-14 on aifa.dev: a server with its domain on showed «Ключ Cloudflare узла требует внимания» and «Адрес узла:
 // http://localhost:24680».

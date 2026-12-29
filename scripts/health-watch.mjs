@@ -245,7 +245,7 @@ if (!WATCH_SERVICE) {
     } catch (e) { log(`батарея: уведомление не отправлено: ${e.message}`); return false }
   }
   const batteryTimer = setInterval(() => {
-    battery.tick(root, send).then((b) => { if (b) none = 0; else if (++none >= 2) { clearInterval(batteryTimer); log('батарея: у этого компьютера её нет — больше не спрашиваю') } })
+    battery.tick(root, send).then((b) => { if (b) none = 0; else if (++none >= 2) { clearInterval(batteryTimer); log('батарея: у компьютера узла её нет — больше не спрашиваю') } })
       .catch((error) => log(`батарея: ошибка: ${error.message}`))
   }, 60_000)
 }

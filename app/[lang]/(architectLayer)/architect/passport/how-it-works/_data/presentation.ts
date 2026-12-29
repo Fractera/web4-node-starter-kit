@@ -22,7 +22,7 @@ import { MARKETPLACE_SECTIONS } from './marketplace-section'
 const UI: Record<'en' | 'ru', PresentationWords> = {
   en: {
     intro:
-      'Fractera is a starter that is 100% Web4-ready. From it, a node grows on your computer: a set of elements, each one a separate site or app with its own AI agent. Any real service built for the ordinary web joins the Lagrix network natively — without rewriting — and starts receiving orders from people and agents all over the world.',
+      'Fractera is a starter that is 100% Web4-ready. From it, a node grows on a home computer or a server: a set of elements, each one a separate site or app with its own AI agent. Any real service built for the ordinary web joins the Lagrix network natively — without rewriting — and starts receiving orders from people and agents all over the world.',
     card: {
       title: 'The main thing: you do not have to open this panel',
       text:
@@ -41,7 +41,7 @@ const UI: Record<'en' | 'ru', PresentationWords> = {
     aiCard: {
       title: 'AI is the heart of the node: connect Claude Code',
       text:
-        'The node is built and its workflows are run by the Claude Code AI agent; without it the node cannot fully work — it neither builds elements nor runs their processes. A **Claude Pro** subscription at **$20 a month** is enough. Make it the main agent of your life: if you pay for Perplexity, ChatGPT, Grok or Gemini, you can cancel them — one subscription covers it all, and your knowledge, notes and conversations stay as history on your own computer.',
+        'The node is built and its workflows are run by the Claude Code AI agent; without it the node cannot fully work — it neither builds elements nor runs their processes. A **Claude Pro** subscription at **$20 a month** is enough. Make it the main agent of your life: if you pay for Perplexity, ChatGPT, Grok or Gemini, you can cancel them — one subscription covers it all, and your knowledge, notes and conversations stay as history in your own node.',
       action: 'Connect Claude Code',
     },
     sections: [
@@ -84,7 +84,7 @@ const UI: Record<'en' | 'ru', PresentationWords> = {
             items: [
               'A landing page, a blog, a shop, a personal account, a company\'s internal system, an app with a database and sign-in — the Claude Code AI agent builds it from your words.',
               'The site is open by a link at once: a temporary Cloudflare address on the first start, later your own domain.',
-              'Pages are static and visible to search engines; a copy of the site answers even when your computer is off.',
+              'Pages are static and visible to search engines; a copy of the site answers even when the node’s machine is off.',
             ],
           },
           {
@@ -144,7 +144,7 @@ const UI: Record<'en' | 'ru', PresentationWords> = {
           {
             title: '4.1 A home server',
             items: [
-              'The node is made to live at home: it is installed on your computer with one sentence to an agent and runs without an administrator.',
+              'The node is made to live at home: it is installed on a home computer with one sentence to an agent and runs without an administrator.',
               'You pay nothing for hosting, and the data stays with you.',
               'When the computer is off, visitors see the saved copy of the site.',
             ],
@@ -163,7 +163,7 @@ const UI: Record<'en' | 'ru', PresentationWords> = {
   },
   ru: {
     intro:
-      'Fractera — стартер, на 100 % готовый к Web4. Из него на вашем компьютере вырастает узел: набор элементов, и каждый — отдельный сайт или приложение со своим ИИ-агентом. Любой реально существующий сервис, созданный для обычной сети, нативно — без переписывания — входит в сеть Lagrix и начинает получать заказы от людей и агентов со всего мира.',
+      'Fractera — стартер, на 100 % готовый к Web4. Из него на домашнем компьютере или сервере вырастает узел: набор элементов, и каждый — отдельный сайт или приложение со своим ИИ-агентом. Любой реально существующий сервис, созданный для обычной сети, нативно — без переписывания — входит в сеть Lagrix и начинает получать заказы от людей и агентов со всего мира.',
     card: {
       title: 'Главное: открывать эту панель не обязательно',
       text:
@@ -179,7 +179,7 @@ const UI: Record<'en' | 'ru', PresentationWords> = {
     aiCard: {
       title: 'ИИ — сердце узла: подключите Claude Code',
       text:
-        'Узел строит и ведёт его рабочие процессы ИИ-агент Claude Code; без него узел полноценно не работает — не строит элементы и не управляет их процессами. Достаточно подписки **Claude Pro за $20 в месяц**. Сделайте его главным агентом вашей жизни: если вы платите за Perplexity, ChatGPT, Grok или Gemini, эти подписки можно отменить — одной хватит на всё, а ваши знания, заметки и разговоры остаются историей на вашем компьютере.',
+        'Узел строит и ведёт его рабочие процессы ИИ-агент Claude Code; без него узел полноценно не работает — не строит элементы и не управляет их процессами. Достаточно подписки **Claude Pro за $20 в месяц**. Сделайте его главным агентом вашей жизни: если вы платите за Perplexity, ChatGPT, Grok или Gemini, эти подписки можно отменить — одной хватит на всё, а ваши знания, заметки и разговоры остаются историей в вашем узле.',
       action: 'Подключить Claude Code',
     },
     sections: [
@@ -280,7 +280,7 @@ const UI: Record<'en' | 'ru', PresentationWords> = {
           {
             title: '4.1 Домашний сервер',
             items: [
-              'Узел задуман домашним: он ставится на ваш компьютер одной фразой агенту и работает без администратора.',
+              'Узел задуман домашним: он ставится на домашний компьютер одной фразой агенту и работает без администратора.',
               'За хостинг вы не платите, а данные остаются у вас.',
               'Когда компьютер выключен, посетители видят сохранённую копию сайта.',
             ],

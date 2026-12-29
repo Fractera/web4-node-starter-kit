@@ -32,7 +32,7 @@ if (cmd === 'list' || !cmd) {
   if (placeKind(ROOT) === 'server') {
     const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'spawn-free.mjs'), join(ROOT, 'scripts', 'dedicated-server', 'name-up.mjs')], { cwd: ROOT, stdio: 'ignore', timeout: 10_000 })
     console.log(r.status === 0 ? 'nginx learns it now (name-up started); its certificate comes when the name points here' : 'name-up did not start — run: node scripts/dedicated-server/name-up.mjs')
-  } else console.log('this computer: the tunnel routes it at the next rename of an element (the core\'s proxy answers it then)')
+  } else console.log('a home computer: the tunnel routes it at the next rename of an element (the core\'s proxy answers it then)')
 } else if (cmd === 'release') {
   // 957 live proof: dropping only the record left the name's tunnel route and DNS record behind — the core's door takes all three
   const host = String(a ?? '').trim().toLowerCase()

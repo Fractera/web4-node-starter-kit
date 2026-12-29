@@ -75,7 +75,7 @@ The setup screens are inside this repository now, and so are their doors. **Do n
 
 🔒 **All four check `ARCHITECT_LAYER_ROLES` themselves**, and all four are thin on purpose: the rules
 live in the service, and a second copy of them here would diverge on the service's first change.
-🔒 **`available: false` is a NORMAL state, not a fault** — on the owner's laptop the channel service is
+🔒 **`available: false` is a NORMAL state, not a fault** — on a home node the channel service is
 not running at all. Say so in words; never render it as an error.
 
 ## 3a. 🔒 What is genuinely NOT there — check before you promise

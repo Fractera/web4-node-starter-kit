@@ -8,7 +8,7 @@
 // 🔒 ONLY THIS COMPUTER. The folder of the node and the Claude Code session journals of this folder and its elements
 // (`~/.claude/projects/<the folder as Claude Code names it>[-WEB4-ITEMS-…]`). Never the fork on GitHub, a launched server, the tunnel and
 // DNS in the Cloudflare account, the subscription, or the shared programs `cloudflared` and pm2 (other programs of the person may use them).
-// 🔒 ONLY A PERSON'S COMPUTER (`placeKind === "home"`): a server has its own way out (`scripts/dedicated-server/clear.sh`) and is never
+// 🔒 ONLY A HOME COMPUTER (`placeKind === "home"`): a server has its own way out (`scripts/dedicated-server/clear.sh`) and is never
 // emptied by a button of its own panel.
 // 🔒 THE NAME, LETTER FOR LETTER. The folder's own name, so a removal is never started by a habit of clicking «yes».
 // 🛑 A JOURNAL IS MATCHED EXACTLY, never by a prefix alone: `…-web4-node-starter-kit-2` (a second folder beside this one) starts with this

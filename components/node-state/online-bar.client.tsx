@@ -36,7 +36,7 @@ export function OnlineBar({ words: w, lang }: { words: OnlineBarWords; lang: str
   const [open, setOpen] = useState(false)
   // 634 (владелец 2026-11-03: «никак не могу понять где мой текущий адрес»): без своего домена полоса показывает сам временный адрес.
   const [quick, setQuick] = useState<string | null>(null)
-  // 741-6: the bar is the person's computer's own. On a server (reached through the SSH window the address is «localhost» too) it never
+  // 741-6: the bar is a home computer's own. On a server (reached through the SSH window the address is «localhost» too) it never
   // shows; and once this computer launched a live server, it hides — the owner, 2026-11-14: «дополнительные верхнее меню которое
   // показывает сайт в интернете по временному адресу автоматически скрывается если у нас существует удалённая версия» (D36).
   const place = useNodePlace()

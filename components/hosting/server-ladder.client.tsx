@@ -19,7 +19,7 @@ import { normalWay } from "@/lib/hosting/launch-domain.mjs"
 // подтвердить, изменить · Запрос к домену проверка … кто его возвращает регистратор или Cloud Flyer · выбор у меня есть доступ к
 // регистратору или … нету … · путь … для получения какого-то токена … · И только если ты строишь подключение к регистратору то тогда
 // делаешь то что мы согласовали выше» (two accordions: the quick way and the alternative, with short comments and examples).
-// 🔒 ONE SHAPE FOR EVERY DOOR: here the server's own `/api/node/server/domain`; the launch page of the person's computer builds the same
+// 🔒 ONE SHAPE FOR EVERY DOOR: here the server's own `/api/node/server/domain`; the launch page of a home computer builds the same
 // view from the server's state read over SSH (`server-launch-domain.client.tsx`, 738). The steps never know which door spoke.
 // 🔒 THE LADDER LAW: a step opens when the one before it is done; the state is the node's, measured there, never this island's. 744-7: one
 // ladder of seven rungs, one open — which one is the part's rule (`Ladder`, `lib/hosting/ladder-rule.mjs`).

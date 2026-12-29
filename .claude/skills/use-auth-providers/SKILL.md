@@ -70,7 +70,7 @@ repository, and a package installed here does not add a sign-in method.
   closed. A screen "verified" on either is verified for the case that never fails — check on the own
   domain before saying a gate works (`use-roles`).
 - **Registration on the own domain is open to everyone, and the first account is the architect for
-  good.** Its password has no recovery (§2), so the person creates it on this computer before the
+  good.** Its password has no recovery (§2), so the person creates it on the node's machine before the
   domain is connected.
 - **The session cookie belongs to the whole domain.** It is sent to every subdomain of the site,
   which is why the platform's own services check a role rather than trusting the cookie's presence

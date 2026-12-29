@@ -30,7 +30,7 @@ with its write guard. Nothing of that is in your session.
 3. **Pass it on:** `npm run task -- <id> "Build process, study: Study <url> for my product quiz. <the person's words>"`. These first
    words stay English in every language: the node starts the element's study pass by them.
 4. **Answer** in the person's language, with the price named: the study runs on their Claude subscription, many requests of the
-   strongest model, and REA with the study browser holds up to about 1 GB of this computer's memory while it runs. Where to follow it:
+   strongest model, and REA with the study browser holds up to about 1 GB of the memory of the node's machine while it runs. Where to follow it:
    the element's page «Product design → Reverse engineering» (root — «Reverse engineering» in its own section): its terminal on the right
    and its studies below; or the element's Telegram bot, if it has one.
 

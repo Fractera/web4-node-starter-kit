@@ -193,7 +193,7 @@ async function start() {
       const kept = path.join(root, 'data', 'node', 'server', 'done')
       mkdirSync(kept, { recursive: true })
       renameSync(mark, path.join(kept, `moved-${Date.now()}.json`))
-      console.log('737: the move mark is set aside (data/node/server/done/) — this computer starts as always')
+      console.log('737: the move mark is set aside (data/node/server/done/) — the node starts as always')
     }
   }
   // 743-3: the transitions of a new version (the place record of 741-2 among them) — one ledger, whichever entry point comes first.
@@ -340,9 +340,9 @@ async function printAddresses(coreUrl, freshInstall = false) {
   console.log(`===PANEL_URL=== ${panel}`)
   console.log(`Пульт узла: ${panel}`)
   console.log('')
-  console.log('===ADDRESSES=== (справка: на этом компьютере)')
-  console.log(`Пульт узла на этом компьютере: ${coreUrl}`)
-  console.log(`Сайт на этом компьютере: ${rootPort ? `http://localhost:${rootPort}` : 'элемент root не установлен'}`)
+  console.log('===ADDRESSES=== (справка: на компьютере узла)')
+  console.log(`Пульт на компьютере узла: ${coreUrl}`)
+  console.log(`Сайт на компьютере узла: ${rootPort ? `http://localhost:${rootPort}` : 'элемент root не установлен'}`)
   if (!own && internet) printAddressPrice()
   if (freshInstall) openOnce(journey)
 }
@@ -395,7 +395,7 @@ function remove() {
   console.log(`Процессы узла (${mine.length}): ${mine.map((a) => a.name).join(', ') || 'нет'}`)
   if (startupFile && existsSync(startupFile)) console.log(`Автозапуск: ${startupFile}`)
   if (!process.argv.includes('--yes')) {
-    console.log('\nНичего не изменено. Снять узел с этого компьютера (сайты перестанут отвечать): npm run serve:remove -- --yes')
+    console.log('\nНичего не изменено. Снять узел с его компьютера (сайты перестанут отвечать): npm run serve:remove -- --yes')
     return
   }
   if (deployLock.isRunning()) {
@@ -777,7 +777,7 @@ async function rebuild() {
   // 743-3: the same ledger as `start` — `node:update` runs `rebuild`, not `start` (✗ 2026-11-14: the place migration hung on `start` only
   // and was missed after this Mac's update; one door now, not a copy per entry point).
   try { await runMigrations(root, 'rebuild') } catch (e) { console.log(`migrations were not run — ${e.message}`) }
-  console.log("Собираю сайт заново. На время сборки узел остановлен: пульт и сайты этого компьютера не отвечают, в интернете — копии страниц.")
+  console.log("Собираю сайт заново. На время сборки узел остановлен: пульт и сайты узла не отвечают, в интернете — копии страниц.")
   const backedUp = backupNext(root)
   const buildWhat = process.env.FRACTERA_BUILD_WHAT || "core"
   const buildSince = Date.now()

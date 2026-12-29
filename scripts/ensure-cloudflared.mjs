@@ -36,7 +36,7 @@ function version(file) {
 
 function fail(reason) {
   console.error(`===CLOUDFLARED_FAILED=== ${reason}`)
-  console.error('Узел работает на этом компьютере, но без адреса в интернете. Программа Cloudflare: ' +
+  console.error('Узел работает, но без адреса в интернете. Программа Cloudflare: ' +
     'https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/')
   process.exit(0)
 }

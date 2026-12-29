@@ -12,8 +12,8 @@ import { presentationWords, type PresentationWords } from './presentation'
 type Lang = 'en' | 'ru'
 
 const INTRO: Record<Lang, string> = {
-  en: 'Fractera is a starter for building sites and apps with AI. From it, a node grows on your computer: a set of elements, each one a separate site or app with its own AI agent. You say what you need, and the agents build it, keep it running and grow it with you.',
-  ru: 'Fractera — стартер для создания сайтов и приложений с ИИ. Из него на вашем компьютере вырастает узел: набор элементов, и каждый — отдельный сайт или приложение со своим ИИ-агентом. Вы говорите, что нужно, а агенты строят это, поддерживают в работе и развивают вместе с вами.',
+  en: 'Fractera is a starter for building sites and apps with AI. From it, a node grows on a home computer or a server: a set of elements, each one a separate site or app with its own AI agent. You say what you need, and the agents build it, keep it running and grow it with you.',
+  ru: 'Fractera — стартер для создания сайтов и приложений с ИИ. Из него на домашнем компьютере или сервере вырастает узел: набор элементов, и каждый — отдельный сайт или приложение со своим ИИ-агентом. Вы говорите, что нужно, а агенты строят это, поддерживают в работе и развивают вместе с вами.',
 }
 
 /** Строка основной версии → строка временной. */

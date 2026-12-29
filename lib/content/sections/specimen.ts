@@ -1261,8 +1261,8 @@ export const SPECIMEN: SpecimenSection[] = [
   },
   {
     kind: 'machineBoard',
-    when: 'This computer: the machine the node runs on (system, processor and cores, memory, disk of the node folder, uptime, Node.js), how much memory each element holds by pm2, and the comparison with the Lagrix Tier-2 super-node profile. Asked in the browser when opened and on Refresh; the page stays prerendered.',
-    whenRu: 'Этот компьютер: машина узла (система, процессор и ядра, память, диск папки узла, время работы, Node.js), сколько памяти держит каждый элемент по pm2, и сравнение с профилем супер-узла Lagrix Tier-2. Спрашивается в браузере при открытии и по «Обновить»; страница остаётся предрендеренной.',
+    when: 'The node’s machine (system, processor and cores, memory, disk of the node folder, uptime, Node.js), how much memory each element holds by pm2, and the comparison with the Lagrix Tier-2 super-node profile. Asked in the browser when opened and on Refresh; the page stays prerendered.',
+    whenRu: 'Компьютер узла (система, процессор и ядра, память, диск папки узла, время работы, Node.js), сколько памяти держит каждый элемент по pm2, и сравнение с профилем супер-узла Lagrix Tier-2. Спрашивается в браузере при открытии и по «Обновить»; страница остаётся предрендеренной.',
     body: [{ kind: 'machineBoard', lang: 'en' }],
   },
   {

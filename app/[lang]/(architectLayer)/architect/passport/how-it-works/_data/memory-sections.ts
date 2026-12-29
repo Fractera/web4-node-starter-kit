@@ -38,7 +38,7 @@ export const MEMORY_SECTIONS: Record<'en' | 'ru', PresentationSection[]> = {
         {
           title: '5.3 Why an OpenAI key next to a Claude subscription',
           items: [
-            'The agents run on your Claude subscription, and search by meaning needs no key at all: the node counts its own vectors on your computer (the native element embeddings). An OpenAI key adds speech recognition, because the Claude API takes no audio, and lets the memory split phrases into facts on an inexpensive OpenAI model instead of your subscription. One message costs a fraction of a cent.',
+            'The agents run on your Claude subscription, and search by meaning needs no key at all: the node counts its vectors itself (the native element embeddings). An OpenAI key adds speech recognition, because the Claude API takes no audio, and lets the memory split phrases into facts on an inexpensive OpenAI model instead of your subscription. One message costs a fraction of a cent.',
           ],
         },
         {
@@ -55,13 +55,13 @@ export const MEMORY_SECTIONS: Record<'en' | 'ru', PresentationSection[]> = {
           items: [
             'Every [[element|element]] has its own space in every store of the node — its tables, files, vectors, graph and memory — and opens it with its own key: what was said or kept through it, only that element finds again, whether it asks to remind, opens the journal or a file.',
             'The main agent reads every space with the node’s data key. What you kept before the spaces came stays with it.',
-            'On a family node mom’s phrases and files never reach her son’s element. The stores keep the doors apart, not the disk: all elements run as one user of your computer, and the computer is yours.',
+            'On a family node mom’s phrases and files never reach her son’s element. The stores keep the doors apart, not the disk: on a home computer all elements run as one user, and the computer is yours; on a server every custom element has a user of its own.',
           ],
         },
       ],
       card: {
         title: 'An OpenAI key, if you want it',
-        text: 'The key stays on your computer, in the core’s settings. Search by meaning and the skills base work without it. With it, voice notes turn into text, and the memory sorts your phrases into facts on an inexpensive OpenAI model instead of your subscription.',
+        text: 'The key stays in the node, in the core’s settings. Search by meaning and the skills base work without it. With it, voice notes turn into text, and the memory sorts your phrases into facts on an inexpensive OpenAI model instead of your subscription.',
         action: 'Add',
         path: '/build/environment#OPENAI_API_KEY',
       },
@@ -118,7 +118,7 @@ export const MEMORY_SECTIONS: Record<'en' | 'ru', PresentationSection[]> = {
         {
           title: '5.3 Зачем ключ OpenAI, если есть подписка Claude',
           items: [
-            'Агенты работают по вашей подписке Claude, а поиску по смыслу ключ не нужен вовсе: векторы узел считает сам, на вашем компьютере (нативный элемент embeddings). Ключ OpenAI добавляет распознавание речи, потому что API Claude не принимает звук, и позволяет разбирать фразы на факты на недорогой модели OpenAI вместо вашей подписки. Обычное сообщение стоит доли цента.',
+            'Агенты работают по вашей подписке Claude, а поиску по смыслу ключ не нужен вовсе: векторы узел считает сам (нативный элемент embeddings). Ключ OpenAI добавляет распознавание речи, потому что API Claude не принимает звук, и позволяет разбирать фразы на факты на недорогой модели OpenAI вместо вашей подписки. Обычное сообщение стоит доли цента.',
           ],
         },
         {
@@ -135,13 +135,13 @@ export const MEMORY_SECTIONS: Record<'en' | 'ru', PresentationSection[]> = {
           items: [
             'У каждого [[элемента|element]] своё пространство в каждом хранилище узла — его таблицы, файлы, векторы, граф и память, — и открывает он его своим ключом: сказанное или сохранённое через него найти снова может только он сам, о чём бы ни спросил: напомнить, открыть журнал или файл.',
             'Главный агент читает все пространства ключом данных узла. Всё, что вы сохранили до появления пространств, осталось у него.',
-            'На семейном узле фразы и файлы мамы никогда не попадут в элемент сына. Хранилища разделяют двери, а не диск: все элементы работают от одного пользователя вашего компьютера, и компьютер ваш.',
+            'На семейном узле фразы и файлы мамы никогда не попадут в элемент сына. Хранилища разделяют двери, а не диск: на домашнем компьютере все элементы работают от одного пользователя, и компьютер ваш; на сервере у каждого кастомного элемента свой пользователь.',
           ],
         },
       ],
       card: {
         title: 'Ключ OpenAI — по желанию',
-        text: 'Ключ хранится на вашем компьютере, в настройках ядра. Поиск по смыслу и база навыков работают и без него. С ключом голосовые превращаются в текст, а память разбирает ваши фразы на факты на недорогой модели OpenAI, а не по вашей подписке.',
+        text: 'Ключ хранится в узле, в настройках ядра. Поиск по смыслу и база навыков работают и без него. С ключом голосовые превращаются в текст, а память разбирает ваши фразы на факты на недорогой модели OpenAI, а не по вашей подписке.',
         action: 'Добавить',
         path: '/build/environment#OPENAI_API_KEY',
       },

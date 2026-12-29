@@ -11,6 +11,7 @@ import { isLoopbackHostname } from "@/lib/auth/owner-at-machine"
 
 // 373 (владелец 2026-10-02, «y to do it» на «Этот компьютер ·»): «Dev mode» читалось как «элементы в режиме разработки», а они
 // работают собранными — метка говорит, ГДЕ открыт пульт. Язык — первый сегмент адреса (`/<язык>/…`).
+// @node — shown at localhost alone: whoever reads it sits at the machine itself; the words are the owner’s (373)
 const PREFIXES: Record<string, string> = { en: "This computer · ", ru: "Этот компьютер · " }
 const GREEN = "#16a34a"
 

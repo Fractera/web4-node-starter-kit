@@ -2,7 +2,7 @@
 
 Step 631 (owner, 2026-11-03: «Я до сих пор не вижу нашего нового нормативного элемента который мы создали для embending»): the
 element born in 626-2 — **embeddings** (`WEB4-ITEMS/core/embeddings`, repository `fractera-embeddings-starter`), the node's own
-vectors: `paraphrase-multilingual-MiniLM-L12-v2`, 384 numbers, on this computer, no key. The vector store, the knowledge graph and the
+vectors: `paraphrase-multilingual-MiniLM-L12-v2`, 384 numbers, on the node's machine, no key. The vector store, the knowledge graph and the
 deep memory count every vector through its doors (626-3 … 626-6). In the left menu it stands in the group «Memory», after Vectors.
 
 ## What is here

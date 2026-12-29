@@ -48,13 +48,13 @@ export const automationTaskWords = (lang: string): ScheduleTaskWords => AUTOMATI
 type CronWords = Pick<CronUi, "lead" | "examplesTitle" | "examples" | "empty">
 const BACKUP_CRON: Record<string, CronWords> = {
   en: {
-    lead: "When copies of this element's data are made. The schedule is written by the element's agent — from «Settings» or when you ask it in the terminal or Telegram. The element's own server checks the clock once a minute by the local time of this computer; while the computer is off, copies are skipped and not made up later.",
+    lead: "When copies of this element's data are made. The schedule is written by the element's agent — from «Settings» or when you ask it in the terminal or Telegram. The element's own server checks the clock of the node's machine once a minute; while it is off, copies are skipped and not made up later.",
     examplesTitle: "For example, tell the agent:",
     examples: ["Copy the whole database every night at 03:00", "Copy only the orders table on weekdays at 13:00", "Pause the nightly copy", "When was the last copy made?"],
     empty: "No copies are scheduled yet. Describe them in «Settings» and add them to development.",
   },
   ru: {
-    lead: "Когда делаются копии данных этого элемента. Расписание пишет агент элемента — по «Настройкам» или когда вы просите его в терминале или Telegram. Сервер элемента сверяется с часами раз в минуту по местному времени этого компьютера; пока компьютер выключен, копии пропускаются и потом не делаются.",
+    lead: "Когда делаются копии данных этого элемента. Расписание пишет агент элемента — по «Настройкам» или когда вы просите его в терминале или Telegram. Сервер элемента раз в минуту сверяется с часами компьютера узла; пока он выключен, копии пропускаются и потом не делаются.",
     examplesTitle: "Например, скажите агенту:",
     examples: ["Каждую ночь в 03:00 копируй всю базу", "По будням в 13:00 копируй только таблицу заказов", "Приостанови ночную копию", "Когда была последняя копия?"],
     empty: "Копирование пока не запланировано. Опишите его в «Настройках» и добавьте в разработку.",
@@ -62,13 +62,13 @@ const BACKUP_CRON: Record<string, CronWords> = {
 }
 const AUTOMATION_CRON: Record<string, CronWords> = {
   en: {
-    lead: "When the main agent is woken by the clock and what it is asked to do. The core server checks the schedule once a minute by the local time of this computer; every run is a session of the main agent on your Claude subscription. While the computer is off, runs are skipped and not made up later.",
+    lead: "When the main agent is woken by the clock and what it is asked to do. The core server checks the schedule once a minute by the clock of the node's machine; every run is a session of the main agent on your Claude subscription. While that machine is off, runs are skipped and not made up later.",
     examplesTitle: "For example, tell the main agent:",
     examples: ["Every morning at 08:00 check the news on my topic and give the blog agent a post to write if one fits", "On Mondays at 10:00 ask every element for a short report", "Pause the morning news check"],
     empty: "Nothing is automated yet. Describe it in «Add an event» and add it to development.",
   },
   ru: {
-    lead: "Когда часы будят главного агента и что ему поручено. Сервер ядра сверяется с расписанием раз в минуту по местному времени этого компьютера; каждый запуск — сессия главного агента по вашей подписке Claude. Пока компьютер выключен, запуски пропускаются и потом не делаются.",
+    lead: "Когда часы будят главного агента и что ему поручено. Сервер ядра сверяется с расписанием раз в минуту по часам компьютера узла; каждый запуск — сессия главного агента по вашей подписке Claude. Пока компьютер выключен, запуски пропускаются и потом не делаются.",
     examplesTitle: "Например, скажите главному агенту:",
     examples: ["Каждое утро в 08:00 проверяй новости по моей теме и, если найдётся подходящая, дай агенту блога написать пост", "По понедельникам в 10:00 попроси у каждого элемента короткий отчёт", "Приостанови утреннюю проверку новостей"],
     empty: "Пока ничего не автоматизировано. Опишите это в «Добавить событие» и добавьте в разработку.",

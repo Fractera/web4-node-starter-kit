@@ -13,7 +13,7 @@ export type DeadAddressAlarmWords = {
 const DICT: Record<"en" | "ru", DeadAddressAlarmWords> = {
   en: {
     lead: "The node's temporary internet address stopped working {since}: Cloudflare no longer knows it.",
-    body: "The site keeps working on this computer, but from the internet the old link opens nothing.",
+    body: "The site keeps working on the node's machine, but from the internet the old link opens nothing.",
     raise: "Raise a new address",
     raising: "Raising a new address… up to a minute",
     raised: "New address:",
@@ -23,7 +23,7 @@ const DICT: Record<"en" | "ru", DeadAddressAlarmWords> = {
   },
   ru: {
     lead: "Временный адрес узла в интернете перестал работать {since}: Cloudflare его больше не знает.",
-    body: "Сайт на этом компьютере работает, но из интернета по старой ссылке ничего не открывается.",
+    body: "Сайт на компьютере узла работает, но из интернета по старой ссылке ничего не открывается.",
     raise: "Поднять новый адрес",
     raising: "Поднимаю новый адрес… до минуты",
     raised: "Новый адрес:",

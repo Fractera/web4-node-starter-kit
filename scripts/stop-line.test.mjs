@@ -148,7 +148,7 @@ await t('898-5: the main bot\'s line opens the Pult\'s sign-in window; the words
   assert.equal(await line.run(root, 'build', 'stop', stop('authentication_failed'), tg), 'sent')
   const b = button(tg.out[0])
   assert.equal(b.text, 'Открыть Пульт'); assert.equal(b.web_app.url, 'https://abc.trycloudflare.com/api/node/tg-app?lang=ru&open=claude:build')
-  assert.match(tg.out[0].text, /в Пульте/); assert.doesNotMatch(tg.out[0].text, /только на этом компьютере/)
+  assert.match(tg.out[0].text, /в Пульте/); assert.doesNotMatch(tg.out[0].text, /только на компьютере узла/)
 })
 await t('898-5: an element on its own account — its own bot opens the core\'s sign-in page under its own signature', async () => {
   const root = node(); https(root); bot(root, 'fc4vk'); registry(root, [{ id: 'fc4vk', kind: 'user' }]); const tg = telegram()

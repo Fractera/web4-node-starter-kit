@@ -2,7 +2,7 @@
 
 The owner, 2026-11-14: «Это часть у нас уже реализовано и подсвечивается на вкладке Dashboard продублируй информацию сюда а в дашборд
 она не нужна». One section: `machineBoard` (`sections/kinds/machine-board.server.tsx` → island
-`components/dashboard/machine-board.client.tsx`), moved here from Dashboard → «Этот компьютер» (step 572, the folder deleted; its
+`components/dashboard/machine-board.client.tsx`), moved here from Dashboard (step 572, the folder deleted; its
 address `/{lang}/dashboard/this-computer` answers 307 to this page — `next.config.ts`). The island asks `GET /api/node/machine`
 (architect/admin) when opened and on «Обновить»; the door is `lib/web4-items/machine.ts`. Three cards: the machine (with the orange
 «Приложение работает на удалённом сервере» on a server) · what uses the memory (pm2, per element) · the Tier-2 comparison. No timer;

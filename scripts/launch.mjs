@@ -116,7 +116,7 @@ else {
   console.log('Если команда оборвалась по таймауту — запустите `npm run launch` снова: она продолжит с места обрыва.')
 }
 
-step(1, 'это компьютер человека и на нём нет другого узла', 'local computer, no other node')
+step(1, 'это домашний компьютер и на нём нет другого узла', 'local computer, no other node')
 progress('local')
 if (!node('check-local.mjs')) fail('check-local')
 // 663-7 (владелец 2026-11-06: «4 ГБ … лучше даже не начинать установку … шесть или 8 ГБ нужно предупредить … закрыть браузер … Если это
@@ -168,7 +168,7 @@ if (head && readStamp().build === head && existsSync(path.join(root, '.next', 'B
 }
 
 step(6, 'запуск узла и выход в интернет (первый раз 5–15 минут: ставятся элементы)', 'start (first time 5–15 min: elements install)')
-// 741-2: the installation on a person's computer records where the node lives — once; a server's record is never turned into «home».
+// 741-2: the installation on a home computer records where the node lives — once; a server's record is never turned into «home».
 node('place-record.mjs', '--home')
 // 743-3: the transitions of this version, recorded in the ledger from the first day (`lib/migrations/`).
 node('migrate.mjs', '--by', 'install')
@@ -202,7 +202,7 @@ function welcome() {
   try {
     const t = JSON.parse(readFileSync(path.join(root, 'logs', 'tunnel.json'), 'utf8'))
     temporary = t?.url && !t.dead ? t.url : null
-  } catch { /* туннеля нет — адрес только на этом компьютере */ }
+  } catch { /* туннеля нет — адрес только на самом компьютере */ }
   let port = 24680
   try { port = JSON.parse(readFileSync(path.join(root, 'logs', 'runtime.json'), 'utf8')).port || port } catch { /* порт по умолчанию */ }
   const core = `http://localhost:${port}`

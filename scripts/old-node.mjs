@@ -191,7 +191,7 @@ if (isMain) {
     const r = removeOldNode(folder)
     if (args.includes('--json')) console.log(JSON.stringify(r))
     if (r.reason === 'no-pm2') {
-      console.error('===OLD_NODE_FAILED=== pm2 работает, но его команды на этом компьютере не нашлось: node scripts/ensure-pm2.mjs, затем повторите')
+      console.error('===OLD_NODE_FAILED=== pm2 работает, но его команды на компьютере узла не нашлось: node scripts/ensure-pm2.mjs, затем повторите')
       process.exit(1)
     }
     if (!r.ok) {

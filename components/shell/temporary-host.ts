@@ -7,7 +7,7 @@ export const TEMPORARY_SUFFIXES = [".trycloudflare.com"]
 // Before its domain the node on a server answers at `http://<IP>/` — public, plain HTTP, no certificate. The same law as the quick
 // tunnel holds there: the panel is read-only, sign-in and registration are closed (a password never crosses plain HTTP). The machine's
 // own loopback (127.0.0.0/8, ::1) is NOT such an address — it is the owner at the keyboard (`lib/auth/owner-at-machine.ts`). The node
-// never listens on a network IP of the person's computer, so a bare IP reaches it only through a server's nginx.
+// never listens on a network IP of a home computer, so a bare IP reaches it only through a server's nginx.
 export function isBareIpHostname(hostname: string): boolean {
   const host = (hostname ?? "").trim().toLowerCase()
   const v4 = host.replace(/:\d+$/, "")

@@ -11,7 +11,7 @@ import { Small } from "@/components/ui/typography"
 import { httpsDue, httpsWaits } from "@/lib/hosting/final-check.mjs"
 
 // 737-8, 737-19: on the server itself, its own three steps — certificates, HTTPS from the internet, switching the domain on. The launch page
-// of the person's computer runs the same three through the server's door over SSH (`server-launch-end.client.tsx`, 738).
+// of a home computer runs the same three through the server's door over SSH (`server-launch-end.client.tsx`, 738).
 // 744-7: they are rungs of the server's one ladder (`server-ladder.client.tsx`) — which one is open is the part's rule, not this file's.
 
 type Row = CertRow & { zone: string; label: string; kind: string; https: boolean | null; status: number | null; off?: boolean }

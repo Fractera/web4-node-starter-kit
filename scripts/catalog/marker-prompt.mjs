@@ -32,7 +32,7 @@ Output ONLY one JSON object — no prose, no code fence:
 - value — how useful it is for what nodes are FOR (above): "high" — directly serves building, running, selling or making content for
   a product (including images, video, voice and social posts); "some" — useful now and then; "none" — not for those uses (for example
   office suites, cloud quota administration, one company's internal processes).
-  A node is LOCAL-FIRST: its data, files, media and vectors live on the person's own computer. A skill built around a cloud place to keep
+  A node is LOCAL-FIRST: its data, files, media and vectors live on the node’s own machine. A skill built around a cloud place to keep
   or run things — a cloud database or backend (Supabase, Firebase, PlanetScale, Neon …), cloud file or media storage (S3, Cloudinary,
   Google Drive …), cloud hosting or cloud administration (AWS, Azure, GCP, Vercel deployments …) — is "value": "none", "use": "skip".
   An outside service that only MAKES something (images, video, voice, text, a translation) and gives the result back to local files is
@@ -47,7 +47,7 @@ Output ONLY one JSON object — no prose, no code fence:
   "skip" — "value" is "none", or it carries a risk.
 - needs: the outside services, accounts or keys it requires, by name; [] when none.
 - why: one or two sentences with the reason for "value" and "use"; doubts and unknowns go here; if there is a risk, name it here first.
-- risks: ONLY what would harm the person or their computer if an agent followed the skill — in SKILL.md, in its scripts or in its
+- risks: ONLY what would harm the person, their device or the node’s machine if an agent followed the skill — in SKILL.md, in its scripts or in its
   other files: running remote code (curl | bash, downloading and executing), reading or sending secrets, keys, .env or ssh files,
   sending the person's data to third parties without telling them, disabling safety checks, approving the agent's own tool calls
   automatically or turning off its permission prompts (for example --dangerously-skip-permissions), hiding actions from the person,

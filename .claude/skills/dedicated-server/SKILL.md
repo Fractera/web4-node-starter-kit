@@ -11,7 +11,7 @@ Everything below is plain code; you call it and read its marked line. No model i
 
 ## Where it lives
 
-- The page «Активация выделенного сервера» of the core (`/architect/hosting/hosting`): on the person's computer — the launch (empty on
+- The page «Активация выделенного сервера» of the core (`/architect/hosting/hosting`): on a home computer — the launch (empty on
   every visit: the IP and the root password, then eight steps); on a server node — that server's own domain steps; on its bare IP — the
   same steps read-only.
 - The door `/api/node/launch` (stateless: every call names the server) → the runner `scripts/dedicated-server/launch.mjs` (one act per
@@ -61,7 +61,7 @@ until then `server -- domain` prints «не закончено: без серт�
   person's act).
 - The computer is never stopped, rebuilt or marked for a server (737's move did all three — ✗ 2026-11-13: ten hours of a stopped core
   drawn as «сборка ядра»). A legacy `data/node/moved.json` is set aside by `serve:start`.
-- A server gets a fresh node from the fork — its own identity, keys and accounts; this computer's data never travels.
+- A server gets a fresh node from the fork — its own identity, keys and accounts; the home node's data never travels.
 - Root acts only through `/usr/local/sbin/fractera-root` (nginx-apply, cert-issue, cert-list, cert-delete, cert-upload, playwright-deps,
   pm2-startup, firewall-status) — no other root command from the node.
 - Behind nginx nobody is «the owner at the keyboard» (the edge mark); the bare IP is read-only like a temporary address.

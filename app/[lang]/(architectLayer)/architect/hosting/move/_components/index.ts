@@ -3,7 +3,7 @@ import { serverLink } from '../../_components'
 import { moveNotes } from './move-notes.i18n'
 
 // СОДЕРЖИМОЕ СТРАНИЦЫ «Переезд на другой сервер» (the owner, 2026-11-15): text only — a server launches nothing itself, the launch lives on
-// the person's computer. The words come from `move-notes.i18n.ts`; the partner link is the hosting group's one (`lib/helpful-links.json`).
+// a home computer. The words come from `move-notes.i18n.ts`; the partner link is the hosting group's one (`lib/helpful-links.json`).
 export function content(lang: string): PageItem[] {
   const n = moveNotes(lang)
   return [

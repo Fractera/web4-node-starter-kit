@@ -21,7 +21,7 @@ The core wakes you on a clock: entries in `data/cron.json`, event `agent-task`; 
 «Напомни мне через неделю про день рождения мамы», «напомни завтра в 10», «напоминай каждый год …» — a reminder, not a question to
 the memory («напомни о …» without a time is `npm run remind`). A reminder is the deep memory's own essence (the owner, 2026-11-03:
 «сейчас мы говорим о памяти у которой напоминания являются её собственной сутью»), so it goes there:
-1. Count the date and time yourself from today on this computer (`date`); no time named — 09:00.
+1. Count the date and time yourself from today on the person's wall (`npm run zone`; the command turns it into the node's hour itself); no time named — 09:00.
 2. `npm run remember -- "<the person's words>" --remind-at "<YYYY-MM-DD HH:MM>" [--repeat yearly|…] --remind-text "<what to remind,
    in the person's language — «Сегодня день рождения мамы»>"`. The memory keeps the phrase (the fact: mum's birthday) and puts the
    reminder into its own calendar; the memory element stays on while a reminder waits in it.

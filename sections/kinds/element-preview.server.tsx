@@ -10,7 +10,7 @@ const WORDS: Record<string, ElementPreviewWords> = {
   en: {
     loading: 'Asking the node where this element answers…',
     unavailable: 'The node did not answer, so the preview is not shown.',
-    blockedHttps: 'Preview works only in the panel opened on this computer: it shows the element as it runs here right now, at this computer’s own address, and a browser does not let a page opened over the internet load such an address. Open the panel on this computer.',
+    blockedHttps: 'Preview works only in the panel opened on the node’s machine: it shows the element as it runs here right now, at that machine’s own address, and a browser does not let a page opened over the internet load such an address. Open the panel on the node’s machine.',
     openNew: 'Open in a new tab',
     openDev: 'Development preview',
     openDevHint: 'Deployments → Preview: build what the agent made and accept or reject it',
@@ -45,7 +45,7 @@ const WORDS: Record<string, ElementPreviewWords> = {
   ru: {
     loading: 'Спрашиваю узел, где отвечает этот элемент…',
     unavailable: 'Узел не ответил, поэтому просмотр не показан.',
-    blockedHttps: 'Preview работает только в пульте, открытом на этом компьютере: он показывает элемент таким, каким тот работает здесь прямо сейчас, по адресу этого компьютера, а браузер не даёт странице, открытой через интернет, загрузить такой адрес. Откройте пульт на этом компьютере.',
+    blockedHttps: 'Preview работает только в пульте, открытом на компьютере узла: он показывает элемент таким, каким тот работает здесь прямо сейчас, по адресу самого компьютера, а браузер не даёт странице, открытой через интернет, загрузить такой адрес. Откройте пульт на компьютере узла.',
     openNew: 'Открыть в новой вкладке',
     openDev: 'Превью режима разработки',
     openDevHint: 'Развёртывания → Предпросмотр: собрать то, что сделал агент, и принять или отклонить',

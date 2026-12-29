@@ -50,7 +50,7 @@ async function launch() {
       tried.push(`${opts.channel ?? 'playwright-chromium'}: ${String(e?.message ?? e).split('\n')[0].slice(0, 120)}`)
     }
   }
-  console.log('===EYES_NO_BROWSER=== браузера без окна нет на этом компьютере. Поставьте Google Chrome (https://www.google.com/chrome/)')
+  console.log('===EYES_NO_BROWSER=== на компьютере узла нет браузера без окна. Поставьте Google Chrome (https://www.google.com/chrome/)')
   console.log('или, где система новее, `npx playwright install chromium --only-shell`; на Linux-сервере ещё `npx playwright install-deps chromium` (root).')
   for (const t of tried) console.log(`  ${t}`)
   process.exit(1)

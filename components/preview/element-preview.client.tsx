@@ -150,7 +150,7 @@ export function ElementPreview({ serviceId, terminalService, lang, words, task, 
   const findTimer = useRef<number | null>(null)
   // 742-9 (the owner, 2026-11-14, on aifa.dev: «Preview работает только в пульте, открытом на этом компьютере» on a server): a server node
   // has no «this computer» for the person — its element answers at its public address, so the frame shows that address. 373-2 (preview
-  // only on the computer's loopback) stays the rule of a person's computer.
+  // only on the computer's loopback) stays the rule of a home computer.
   const [onServer, setOnServer] = useState(false)
 
   useEffect(() => {
@@ -376,7 +376,7 @@ export function ElementPreview({ serviceId, terminalService, lang, words, task, 
           {/* 393 (владелец 2026-10-04: «при нажатии на эту кнопку … два режима: превью режим разработки и привью продакшен»):
               ПОПРАВКА владельца того же дня: «режим разработки это … вкладка развёртывания … запускает специальный сервер … отправлять
               должен на ту самую вкладку». Разработка — «Развёртывания» (Предпросмотр того, что сделал агент); продакшн — работающая
-              версия: адрес элемента в интернете, без своего домена — та же сборка на этом компьютере. */}
+              версия: адрес элемента в интернете, без своего домена — та же сборка на компьютере узла. */}
           <Popover>
             {hint(
               <PopoverTrigger asChild>

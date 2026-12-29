@@ -1,4 +1,5 @@
 // THE WORDS OF THE PAGE «ДОМЕН И ХОСТИНГ»: a preface and two cards closed by default — the own domain and the dedicated server. The
+// @person — the owner’s own words about a home computer, kept as he said them:
 // owner, 2026-11-13: «описание … универсальную среду в которой ваш домашний компьютер может работать как настоящий сервер … предисловие
 // а затем два аккордеона закрытых по умолчанию один … про собственные домен а другой … про виртуальный хостинг»; his referral link to the
 // hosting lives in `lib/helpful-links.json` (one place for every node, skill helpful-links) and comes here with its disclosure.
@@ -32,8 +33,8 @@ const en: HostingNotes = {
   server: {
     summary: "A dedicated server: when the internet must reach you around the clock",
     text: [
-      "If visitors, sign-in and orders must work while your computer sleeps, take a domain and a rented server (VPS) too. For a small load, 8 GB of memory and 4 cores is the base minimum; as the business grows, you move to a bigger plan of the same server.",
-      "The launch is the page «Сервер»: the node installs a fresh Fractera from your fork there step by step, and this computer stays as it was, ready to launch the next server.",
+      "If visitors, sign-in and orders must work while a home computer sleeps, take a domain and a rented server (VPS) too. For a small load, 8 GB of memory and 4 cores is the base minimum; as the business grows, you move to a bigger plan of the same server.",
+      "The launch is the page «Сервер»: the node installs a fresh Fractera from your fork there step by step, and this node stays as it was, ready to launch the next server.",
     ],
     link: "Choose a server",
   },
@@ -56,8 +57,8 @@ const ru: HostingNotes = {
   server: {
     summary: "Выделенный сервер: когда интернет должен достучаться до вас круглосуточно",
     text: [
-      "Если посетители, вход и заказы должны работать, пока ваш компьютер спит, возьмите не только домен, но и арендованный сервер (VPS). Для небольшой нагрузки базовый минимум 8 ГБ памяти и 4 ядра; когда бизнес растёт, вы переходите на тариф побольше у того же сервера.",
-      "Запуск на странице «Сервер»: узел шаг за шагом ставит туда свежую Fractera из вашего форка, а этот компьютер остаётся как был и готов запускать следующие серверы.",
+      "Если посетители, вход и заказы должны работать, пока домашний компьютер спит, возьмите не только домен, но и арендованный сервер (VPS). Для небольшой нагрузки базовый минимум 8 ГБ памяти и 4 ядра; когда бизнес растёт, вы переходите на тариф побольше у того же сервера.",
+      "Запуск на странице «Сервер»: узел шаг за шагом ставит туда свежую Fractera из вашего форка, а этот узел остаётся как был и готов запускать следующие серверы.",
     ],
     link: "Подобрать сервер",
   },

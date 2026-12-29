@@ -7,7 +7,7 @@ import { serverProxy } from "./proxy/server";
 // THE PROXY'S ENTRY (node step 744-1). The owner, 2026-11-14: «Конечно тот факт что прокси для сервера и прокси для локальной машины
 // это разные файлы». Next.js 16 takes ONE proxy file (`proxy.ts` + `config`, never `middleware.ts`); this one only chooses, once per
 // process, the file of the node's place — the record its installation wrote (`lib/hosting/place.mjs`, 741-2): `proxy/computer.ts` on
-// a person's computer, `proxy/server.ts` on a dedicated server; what both do is `proxy/common.ts`. A record copied from another
+// a home computer, `proxy/server.ts` on a dedicated server; what both do is `proxy/common.ts`. A record copied from another
 // machine is not obeyed, a record the machine contradicts is obeyed — each said once in the log. Tests: `scripts/proxy-split.test.mjs`.
 type Proxy = (request: NextRequest) => Promise<NextResponse>;
 let chosen: Proxy | null = null;

@@ -75,7 +75,7 @@ function dns() {
 const HELPER = '/usr/local/sbin/fractera-root'
 const readJson = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')) } catch { return null } }
 
-/** The certificates the root helper sees; none on a machine without the helper (the person's computer). */
+/** The certificates the root helper sees; none on a machine without the helper (a home computer). */
 function certList() {
   if (!existsSync(HELPER)) return []
   const r = spawnSync('sudo', ['-n', HELPER, 'cert-list'], { encoding: 'utf8' })
@@ -153,14 +153,14 @@ function domainStep(action) {
 // window needs a visit: in the person's own terminal it asks the root password once (not shown, never kept) and opens a visit for its
 // own life, closed when the window closes; `--key-stdin` takes a visit key from its caller instead. Nobody else can open it.
 const WINDOW_WHY = {
-  'no-pin': 'this computer has not launched that server (no pinned key) — launch it from the page «Активация выделенного сервера»',
+  'no-pin': 'this node has not launched that server (no pinned key) — launch it from the page «Активация выделенного сервера»',
   'need-password': 'the node keeps no key to a server (744-3) — run this command in your own terminal: it asks the root password once',
   auth: 'the server refused the password or the visit key (expired or closed) — try again with the root password',
   'no-password-login': 'the server takes no password login — switch password login for root on at the provider, or reinstall it with one',
   'key-refused': "the server's sshd does not know expiry-time (OpenSSH older than 8.2) — the node grants no access without a deadline",
   'host-key-changed': "the server's key changed (a reinstalled server?) — the launch page shows both keys before trusting the new one",
   'no-core-port': "the server's core has not written its port yet (logs/runtime.json) — is the node started there?",
-  'no-free-port': 'ports 25680–25689 on this computer are all busy',
+  'no-free-port': 'ports 25680–25689 on the node’s machine are all busy',
   'bad-port': 'the local port must be outside 24680–25679, not 3000, below 49152',
 }
 

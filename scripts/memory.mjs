@@ -130,7 +130,7 @@ if (cmd === 'adopt') {
         const r = await embed.save(todo.slice(i, i + 32), { ms: 30000 })
         saved += r.saved
       }
-      console.log(`===MEMORY_VECTORS=== ${saved} line(s) got a vector, counted on this computer; ${Object.keys(embed.ledger().ids).length} line(s) have one now.`)
+      console.log(`===MEMORY_VECTORS=== ${saved} line(s) got a vector, counted on the node’s machine; ${Object.keys(embed.ledger().ids).length} line(s) have one now.`)
     } catch (err) {
       console.log(`===MEMORY_VECTORS_FAIL=== ${saved} line(s) got a vector before: ${err instanceof Error ? err.message : String(err)}`)
       process.exit(1)
@@ -164,7 +164,7 @@ if (cmd === 'adopt') {
     // 595-8б: a forgotten line's vector goes too — the vector element keeps the line's text beside it.
     const ids = all ? Object.keys(embed.ledger().ids) : removed.map((r) => embed.rowId(r)).filter((id) => embed.ledger().ids[id])
     const v = await embed.forget(ids)
-    const what = all ? 'everything' : `${day} (this computer's clock)`
+    const what = all ? 'everything' : `${day} (the clock of the node’s machine)`
     console.log(`===MEMORY_FORGET_OK=== ${what}: ${gone} diary line(s) in ${files} month file(s), ${v.gone} vector(s) and ${notes.length - notesKept.length} note(s) deleted; ${kept} line(s) of other days kept. ` +
       (v.left ? `⚠ ${v.left} vector(s) could not be deleted now (the vector element did not answer) — run the same command again. ` : '') +
       'The marks of read sessions stay, so nothing comes back. Claude Code keeps its own session logs until it deletes them itself (cleanupPeriodDays); the picture is separate — the main agent deletes a fact\'s file and its index line.')
@@ -188,7 +188,7 @@ if (cmd === 'adopt') {
       ...picture.map((e) => `- ${e.title} ${e.rest}`.trim()),
       ...(records.length > picture.length ? [`+ ${records.length - picture.length} more record(s) about the work (project or reference), not about the person.`] : []),
       rows.length
-        ? `The diary — what was said, copied without a model: ${rows.length} line(s), ${days[0]} … ${days[days.length - 1]} (this computer's clock): the person said ${who.person} thing(s), the agents answered ${who.agent} time(s), the node wrote ${who.node} text(s).`
+        ? `The diary — what was said, copied without a model: ${rows.length} line(s), ${days[0]} … ${days[days.length - 1]} (the clock of the node’s machine): the person said ${who.person} thing(s), the agents answered ${who.agent} time(s), the node wrote ${who.node} text(s).`
         : 'The diary is empty.',
       ...(rows.length ? [`By agent: ${Object.entries(byAgent).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a === 'build' ? 'main agent' : a} ${n}`).join(' · ')}`,
         `By day (newest first): ${days.slice().reverse().slice(0, 14).map((d) => `${d} — ${byDay[d]}`).join(' · ')}${days.length > 14 ? ` · and ${days.length - 14} earlier day(s)` : ''}`] : []),
@@ -196,7 +196,7 @@ if (cmd === 'adopt') {
       (() => {
         const l = embed.ledger()
         const words = rows.filter((r) => r.who === 'person' || r.who === 'agent').length
-        return `Meaning search: ${Object.keys(l.ids).length} of ${words} line(s) of the person and the agents have a vector${l.model ? ` (${l.model}, counted on this computer; kept by the node's vector element)` : ''}; the missing ones — npm run memory -- vectors.`
+        return `Meaning search: ${Object.keys(l.ids).length} of ${words} line(s) of the person and the agents have a vector${l.model ? ` (${l.model}, counted on the node’s machine; kept by the node's vector element)` : ''}; the missing ones — npm run memory -- vectors.`
       })(),
       'Claude Code keeps its own session logs too and deletes them by itself (cleanupPeriodDays); the diary is the node\'s copy.',
       'To forget: a day — npm run memory -- forget --day <YYYY-MM-DD> · everything — forget --all · a fact of the picture — its file and index line · stop remembering — off',

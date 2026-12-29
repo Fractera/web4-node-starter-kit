@@ -37,7 +37,7 @@ if (command === 'list') {
   const child = spawn(process.execPath, [join(root, 'scripts', 'spawn-free.mjs'), join(root, 'scripts', 'study-login.mjs'), t.site, '--lang', lang === 'ru' ? 'ru' : 'en'],
     { cwd: root, detached: true, windowsHide: true, stdio: 'ignore' })
   child.unref()
-  say(`===STUDY_WINDOW_OPENING=== ${t.site}: the login window opens on this computer — the person ticks three statements, types the site name and signs in; then npm run study -- list`)
+  say(`===STUDY_WINDOW_OPENING=== ${t.site}: the login window opens on the node’s machine — the person ticks three statements, types the site name and signs in; then npm run study -- list`)
 } else {
   say('usage: npm run study -- list | login <site> [--lang ru] | end <site>')
   process.exit(1)

@@ -90,7 +90,7 @@
 | `deployBoard01` | `deployBoard` | Workspace | the deployment board of the node | lang: string | [карточка](kinds/deployBoard.md) |
 | `toolsTab01` | `toolsTab` | Workspace | the tools of the core: cards, a look, edit and add | lang: string | [карточка](kinds/toolsTab.md) |
 | `projectsBoard01` | `projectsBoard` | Page material | the projects table of the node | lang: string | [карточка](kinds/projectsBoard.md) |
-| `machineBoard01` | `machineBoard` | Page material | this computer: the machine, the memory per element, the Tier-2 comparison | lang: string | [карточка](kinds/machineBoard.md) |
+| `machineBoard01` | `machineBoard` | Page material | the node's machine, the memory per element, the Tier-2 comparison | lang: string | [карточка](kinds/machineBoard.md) |
 | `subscriptionsBoard01` | `subscriptionsBoard` | Page material | all subscriptions of the node: services × the elements that use them × their state | lang: string | [карточка](kinds/subscriptionsBoard.md) |
 | `nodePassport01` | `nodePassport` | Page material | the node passport: the Lagrix rating of the node and of its elements | lang: string | [карточка](kinds/nodePassport.md) |
 | `a2aFeed01` | `a2aFeed` | Page material | a2aFeed — the agents' conversation feed of the node | lang: string | [карточка](kinds/a2aFeed.md) |

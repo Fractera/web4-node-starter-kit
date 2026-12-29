@@ -73,7 +73,7 @@ const DICT: Record<"en" | "ru", ElementPassportUi> = {
     catalogNone: "This element offers no catalog.",
     catalogDoors: "Catalog doors",
     nodeElements: "Elements of this node",
-    nodeElementsLead: "Every element on this computer, in short — the list the core keeps so elements can find each other.",
+    nodeElementsLead: "Every element of the node, in short — the list the core keeps so elements can find each other.",
     noDescription: "No description yet.",
     thisElement: "this element",
     ownCatalog: "What this element can give away",
@@ -110,7 +110,7 @@ const DICT: Record<"en" | "ru", ElementPassportUi> = {
       envName: "Environment variable",
     },
     cron: {
-      lead: "Schedules are set by talking to your Claude Code agent — in this element's terminal or in Telegram. Say what you need in your own words: the agent writes the schedule, and it appears here. The element's own server checks the clock once a minute and runs what is due, by the local time of this computer. While the computer is off or the element is stopped, runs are skipped and not made up later.",
+      lead: "Schedules are set by talking to your Claude Code agent — in this element's terminal or in Telegram. Say what you need in your own words: the agent writes the schedule, and it appears here. The element's own server checks the clock once a minute and runs what is due, by the clock of the node's machine. While it is off or the element is stopped, runs are skipped and not made up later.",
       examplesTitle: "For example, tell the agent:",
       examples: [
         "Remind me every day at 10:00 that I have this project",
@@ -161,7 +161,7 @@ const DICT: Record<"en" | "ru", ElementPassportUi> = {
     catalogNone: "Каталога у элемента нет.",
     catalogDoors: "Двери каталога",
     nodeElements: "Элементы этого узла",
-    nodeElementsLead: "Все элементы на этом компьютере коротко — список, который держит ядро, чтобы элементы находили друг друга.",
+    nodeElementsLead: "Все элементы узла коротко — список, который держит ядро, чтобы элементы находили друг друга.",
     noDescription: "Описания пока нет.",
     thisElement: "этот элемент",
     ownCatalog: "Что умеет отдать этот элемент",
@@ -198,7 +198,7 @@ const DICT: Record<"en" | "ru", ElementPassportUi> = {
       envName: "Переменная окружения",
     },
     cron: {
-      lead: "Расписание ставится разговором с вашим агентом Claude Code — в терминале этого элемента или в Telegram. Скажите своими словами, что нужно: агент запишет расписание, и оно появится здесь. Сервер элемента сверяется с часами раз в минуту и запускает то, чему пришло время, — по местному времени этого компьютера. Пока компьютер выключен или элемент остановлен, запуски пропускаются и потом не догоняются.",
+      lead: "Расписание ставится разговором с вашим агентом Claude Code — в терминале этого элемента или в Telegram. Скажите своими словами, что нужно: агент запишет расписание, и оно появится здесь. Сервер элемента сверяется с часами раз в минуту и запускает то, чему пришло время, — по часам компьютера узла. Пока он выключен или элемент остановлен, запуски пропускаются и потом не догоняются.",
       examplesTitle: "Например, скажите агенту:",
       examples: [
         "Напоминай мне каждый день в 10:00, что у меня есть этот проект",

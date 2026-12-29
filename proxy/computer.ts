@@ -1,4 +1,4 @@
-// THE PROXY OF A PERSON'S COMPUTER (node step 744-1; the owner, 2026-11-14: «прокси для сервера и прокси для локальной машины это
+// THE PROXY OF A HOME COMPUTER (node step 744-1; the owner, 2026-11-14: «прокси для сервера и прокси для локальной машины это
 // разные файлы»). Chosen by `proxy.ts` when the place record says «home». What only a computer has: the quick tunnel's TEMPORARY
 // ADDRESS — the panel read-only to anyone with the link (243, 372-1), its sign-in links answered by a warning page (257-8). The owner
 // at the keyboard (loopback, no Cloudflare headers) and everything else are the common jobs (`proxy/common.ts`).

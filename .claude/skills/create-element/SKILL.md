@@ -52,7 +52,7 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
      whom its own agent gets to know. Chosen once: the app's people live apart — nothing switches it later. Your pick and why. `--app
      project|own` (required; `--look-like <id>` starts an app of its own from a sibling's look).
    - **the wall warning** (the owner, 2026-11-27, Telegram 1462/1465) — when the element is for another person (an app of its own,
-     another owner, a member of a family or a team) and the node runs on a person's own computer, not on a dedicated server: say it
+     another owner, a member of a family or a team) and the node runs on a home computer, not on a dedicated server: say it
      before the birth, in the person's words. Here every element runs as one user of the system; an element's agent is kept in its
      folder only by its hook — a rule for an honest agent, not protection — so one element's code can technically read another's
      files and keys, and through them its people's data. Confidentiality here rests on trust: fine for a family, one's own team or a
@@ -114,7 +114,7 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    menu and the header show it within seconds, no reload; a later name — `npm run rename -- <id> "<name>"`, never a task to the
    element's agent.
 5. **Report** to the person from those lines: the element's id and address; the site link only when the `site:` line says it
-   «answers … from the internet» — otherwise say what the line says (only on this computer, not connected, not answering yet) and
+   «answers … from the internet» — otherwise say what the line says (only on the node's machine, not connected, not answering yet) and
    never send a link that does not open (owner of the node, 2026-10-20); that its agent started with the task (or why not —
    memory, a question in Telegram), who leads it, and how they go on: its terminal, its development documents, its Telegram bot.
    **An app of its own is born FREE** (core step 904; Roma, 2026-12-03, Telegram 3304: «агент при создании не должен долго

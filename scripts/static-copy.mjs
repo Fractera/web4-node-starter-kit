@@ -247,7 +247,7 @@ if (files.size === 0) fail('no-pages', `сервер http://127.0.0.1:${fromPort
 // мультиязычности»): страница «не в сети» — своя на каждый язык (`/__offline-<язык>.html`), Worker выбирает язык посетителя.
 // Слова — основа `en` и перевод `ru` (стандарт узла WEB4: два языка); язык сайта без перевода получает английскую.
 const OFFLINE_WORDS = {
-  en: { title: 'The site owner is offline right now', text: `Public pages of ${host} stay open; this part needs the owner's computer and will work again when it is back online.`, home: 'Home page' },
+  en: { title: 'The site owner is offline right now', text: `Public pages of ${host} stay open; this part needs the site’s own machine and will work again when it is back online.`, home: 'Home page' },
   ru: { title: 'Хозяин сайта сейчас не в сети', text: `Публичные страницы ${host} открыты; этой части нужен компьютер хозяина, и она заработает, когда он снова будет в сети.`, home: 'Главная' },
 }
 for (const lang of langs) {

@@ -51,8 +51,8 @@ const TERMINAL: Record<'en' | 'ru', Omit<CoreTerminalWords, 'stages' | 'failure'
   en: {
     building: 'The core is building. The node is stopped for the build; the lines below are the build itself.',
     updating: 'The node is updating — stage «{stage}».',
-    fromReader: 'The core is stopped for the build: these lines come from the build reader on this computer.',
-    silent: 'The core is starting… (the build log is shown only on this computer)',
+    fromReader: 'The core is stopped for the build: these lines come from the build reader on the node’s machine.',
+    silent: 'The core is starting… (the build log is shown only on the node’s machine)',
     done: 'The core is built and running.',
     failed: 'The core build failed — the previous build is back and working. The cause is in the last lines.',
     updateDone: 'The node is updated.',
@@ -62,8 +62,8 @@ const TERMINAL: Record<'en' | 'ru', Omit<CoreTerminalWords, 'stages' | 'failure'
   ru: {
     building: 'Ядро собирается. На время сборки узел остановлен; ниже — сама сборка.',
     updating: 'Узел обновляется — этап «{stage}».',
-    fromReader: 'Ядро остановлено на время сборки: эти строки даёт чтец сборки на этом компьютере.',
-    silent: 'Ядро поднимается… (журнал сборки виден только на этом компьютере)',
+    fromReader: 'Ядро остановлено на время сборки: эти строки даёт чтец сборки на компьютере узла.',
+    silent: 'Ядро поднимается… (журнал сборки виден только на компьютере узла)',
     done: 'Ядро собрано и работает.',
     failed: 'Сборка ядра не удалась — прежняя сборка возвращена и работает. Причина — в последних строках.',
     updateDone: 'Узел обновлён.',

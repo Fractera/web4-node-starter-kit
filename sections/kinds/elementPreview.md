@@ -7,5 +7,5 @@ same standard goes to sign-in and data. Drawn by `WebPreview` from AI Elements (
 
 The address is asked of `/api/node/preview-url` in the browser: on an own domain the public one (site —
 the zone root, sign-in — `auth.<zone>`), otherwise the loopback of this machine, and then the page says
-that the preview opens only on this computer. The element itself must allow being framed by the core
+that the preview opens only on the node's machine. The element itself must allow being framed by the core
 (`frame-ancestors`).

@@ -490,7 +490,7 @@
         "en": "Element preview",
         "ru": "Предпросмотр элемента"
       },
-      "version": "1.0.4",
+      "version": "1.0.5",
       "parts": [
         {
           "id": "tool-block-task",
@@ -540,7 +540,7 @@
         "components/ui/tooltip",
         "lib/auth/owner-at-machine"
       ],
-      "bodyHash": "77697a3036c5738e"
+      "bodyHash": "492f994c084855da"
     },
     {
       "id": "environment-panel",
@@ -594,7 +594,7 @@
         "en": "Node wallet",
         "ru": "Кошелёк узла"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "parts": [],
       "scope": "panel",
       "path": "components/wallet/node-wallet.client.tsx",
@@ -636,7 +636,7 @@
         "components/ui/spinner",
         "lib/lagrix-docs"
       ],
-      "bodyHash": "c279ad07ef2ecbc7"
+      "bodyHash": "6cd8bd34ae2b7bb0"
     },
     {
       "id": "passport-door",
@@ -1192,7 +1192,7 @@
         "en": "Tool look",
         "ru": "Показ инструмента"
       },
-      "version": "1.0.8",
+      "version": "1.0.9",
       "parts": [
         {
           "id": "app-dialog",
@@ -1200,7 +1200,7 @@
         },
         {
           "id": "tool-looks",
-          "version": "1.1.4"
+          "version": "1.1.5"
         }
       ],
       "scope": "panel",
@@ -1235,7 +1235,7 @@
         "components/ui/typography",
         "lib/parts/tools-catalog"
       ],
-      "bodyHash": "84c81ec792a81a8d"
+      "bodyHash": "f1f5ff8f3a048f35"
     },
     {
       "id": "tool-fact-draft",
@@ -1401,7 +1401,7 @@
         "en": "Live tool looks",
         "ru": "Живые виды инструментов"
       },
-      "version": "1.1.4",
+      "version": "1.1.5",
       "parts": [
         {
           "id": "app-dialog",
@@ -1485,7 +1485,7 @@
         "components/ui/typography",
         "lib/parts/tools-catalog"
       ],
-      "bodyHash": "7c67d32415a42338"
+      "bodyHash": "f26f72c2b4cea2db"
     },
     {
       "id": "tool-phone-film",
@@ -2103,11 +2103,11 @@
         "en": "Tools tab",
         "ru": "Вкладка «Инструменты»"
       },
-      "version": "1.0.7",
+      "version": "1.0.8",
       "parts": [
         {
           "id": "tool-demo",
-          "version": "1.0.8"
+          "version": "1.0.9"
         },
         {
           "id": "tool-terminal-drawer",
@@ -2154,7 +2154,7 @@
         "components/ui/typography",
         "lib/parts/tools-catalog"
       ],
-      "bodyHash": "38ab1cb6b4c11e8f"
+      "bodyHash": "3c39dd25ce9029f6"
     },
     {
       "id": "voice-control",
@@ -6381,7 +6381,7 @@
       "export": "machineBoard",
       "what": {
         "en": "Page material section «machineBoard» (text): What a page is written FROM: paragraphs, lists, quotes, tables, code, callouts.",
-        "ru": "this computer: the machine, the memory per element, the Tier-2 comparison — **Type:** Page material. The working part of «Домен и хостинг → Мониторинг сервера» (742-10; until then «Dashboard → This computer», step 572)."
+        "ru": "the node's machine, the memory per element, the Tier-2 comparison — **Type:** Page material. The working part of «Домен и хостинг → Мониторинг сервера» (742-10; until then on the Dashboard, step 572)."
       },
       "how": "A page names the kind «machineBoard» in its language cell with the fields lang: string.",
       "words": {
@@ -6390,7 +6390,7 @@
           "Page material"
         ],
         "ru": [
-          "this computer: the machine, the memory per element, the Tier-2 comparison",
+          "the node's machine, the memory per element, the Tier-2 comparison",
           "Материал страницы"
         ]
       },

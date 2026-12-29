@@ -93,7 +93,7 @@ a single question they cannot answer.
 ## Substeps
 - **1-1 — the node is up.** Done by \`npm run launch\` on ${today}: packages, fork check, build, start, the browser opened on the first screen.
   Proof: \`npm run serve:status\` answers, \`===PUBLIC_URL===\` opens.
-- **1-2 — the first account, on this computer, before 1-3.** On localhost the panel opens without sign-in (the owner at the
+- **1-2 — the first account, at the node’s machine, before 1-3.** On localhost the panel opens without sign-in (the owner at the
   machine), on the temporary address sign-in and registration are closed, on an own domain registration is open to everyone and
   the first to register becomes the architect — so the person registers here, now, through «Sign in» on the home page. The first
   account is the architect for good and cannot be recovered — say it in the chat; the register form shows it too (auth v2.4.9). Later: Google or the
@@ -105,8 +105,8 @@ a single question they cannot answer.
 - **1-4 — the Telegram bot.** @BotFather (https://t.me/BotFather), the token on the node's Telegram page. Proof: the bot answers the
   person's first message.
   Right after it — the node's bot factory (step 894-6): the node puts its card «Фабрика ботов узла» itself once its bot answers; one bot
-  made by hand in BotFather, its token into the card, and every element's bot comes in one press (`npm run bot-factory -- state`). Proof:
-  `===BOT_FACTORY=== ready`.
+  made by hand in BotFather, its token into the card, and every element's bot comes in one press (\`npm run bot-factory -- state\`). Proof:
+  \`===BOT_FACTORY=== ready\`.
 - **1-5 — the first task.** The person writes what they want to build to the bot or in the terminal (the home of root is the custom template's first screen since 915; any element may still offer \`/api/node/first-task\`). Proof:
   the main agent answers and the task is routed (\`npm run find\` → an element, or \`npm run create\`). Any question about the
   architecture — skill \`explain-this-project\`.

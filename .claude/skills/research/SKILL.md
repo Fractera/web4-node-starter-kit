@@ -12,7 +12,7 @@ Core step 701; the owner, 2026-11-08: «любое исследование до
 work takes, the method of `shape-the-need` decides on the node's facts.
 
 ## Why it matters
-A research told from documentation is a retelling. A research proven on this computer — the SDK installed, a server and a client
+A research told from documentation is a retelling. A research proven on the node's machine — the SDK installed, a server and a client
 started, the API called with a test key — is evidence, and evidence that is kept is what the next research and the next comparison
 stand on.
 
@@ -29,13 +29,13 @@ stand on.
 - **Primary sources only.** A claim about a foreign service comes from its own pages, its repository or its terms, with the date it was
   read (CLAUDE.md §6). A site that forbids study gives only the person's screenshots, its inner pages only a test account the person
   confirmed (`npm run site-rules`).
-- **A live probe needs this computer:** the SDK installed, a server and a client started, a call with a test key that lives in the
+- **A live probe needs the node's machine:** the SDK installed, a server and a client started, a call with a test key that lives in the
   environment of the hand that probes, never in the node's `.env.local`. Its scripts stay in that hand's git and run again later.
 - **What a chat already does** — Anthropic's own pages, read 2026-11-08: Claude.ai's Research runs agentic searches that build on each
   other, with citations (anthropic.com/news/research, 2025-04-15); Integrations connect tools through remote MCP servers, and a research
   runs up to 45 minutes (anthropic.com/news/integrations, 2025-05-01). A one-off question with nothing to keep is answered well there,
   or here in a few lines.
-- **What the node adds** — only this is said to the person: the tests run on this computer and their scripts stay in git; the research
+- **What the node adds** — only this is said to the person: the tests run on the node's machine and their scripts stay in git; the research
   outlives any window — a letter and a clean window, never a compaction (core step 700); a page per research on the person's own
   domain, by their yes, and a dashboard behind sign-in; a clock for re-checks after a yes; every research in one data space and one graph
   (the data, vectors and graph elements), so researches are compared with one yardstick; other hands take a finished dossier over i2i;

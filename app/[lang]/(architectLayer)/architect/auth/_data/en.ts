@@ -56,7 +56,7 @@ export const en: WorkspacePageWords = {
         'When the node runs in development mode, sign-in is switched off whole: roles and session states are ignored before anything else is checked. This is worth knowing for one reason above all. If you break registration while changing it, you are not locked out of your own project: start in development mode, go back to the last working state, and start again.',
       points: [
         'Your node runs in production, not development — that is why its pages are prebuilt and open instantly.',
-        'Development mode is a way in for the owner of the machine, not a hole in the internet: it lives on this computer, not on the address you publish.',
+        'Development mode is a way in for the owner of the machine, not a hole in the internet: it lives on the node’s machine, not on the address you publish.',
       ],
     },
     {

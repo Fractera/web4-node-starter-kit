@@ -112,7 +112,7 @@ const DICT: Record<string, GithubWords> = {
     stateForeignHost: "The repository lives outside GitHub. The node works with it; the checks below are about GitHub only.",
 
     keyTitle: "The token",
-    keyLead: "A token is what lets the node read and write this repository. It is kept on this computer only, and it is never shown again — only its last four characters.",
+    keyLead: "A token is what lets the node read and write this repository. It is kept on the node's machine only, and it is never shown again — only its last four characters.",
     keySteps: [
       "Sign in to GitHub and open the link below — it creates a classic token. If a list of tokens opens, press «Generate new token» and choose «Generate new token (classic)» — not the fine-grained one.",
       "Note — any name, e.g. «fractera node»; Expiration — the term you want.",
@@ -151,7 +151,7 @@ const DICT: Record<string, GithubWords> = {
       "empty-token": "Paste the token first.",
       "bad-format": "That does not look like a GitHub token: it starts with github_pat_ or ghp_.",
       "token-rejected": "GitHub does not recognise this token. It may be revoked or expired.",
-      "github-unreachable": "GitHub did not answer. Check the internet on this computer.",
+      "github-unreachable": "GitHub did not answer. Check the internet on the node's machine.",
       "github-refused": "GitHub refused the request.",
       "repo-invisible": "GitHub answers «not found»: either the repository does not exist, or this token is not allowed to see it.",
       "no-token": "Save a token first.",
@@ -189,7 +189,7 @@ const DICT: Record<string, GithubWords> = {
     stateForeignHost: "Репозиторий живёт не на GitHub. Узел с ним работает; проверки ниже — только про GitHub.",
 
     keyTitle: "Токен",
-    keyLead: "Токен — это то, чем узел читает и пишет этот репозиторий. Он хранится только на этом компьютере и больше не показывается — видны лишь четыре последних знака.",
+    keyLead: "Токен — это то, чем узел читает и пишет этот репозиторий. Он хранится только на компьютере узла и больше не показывается — видны лишь четыре последних знака.",
     keySteps: [
       "Войдите в GitHub и откройте ссылку ниже — она создаёт классический токен. Если открылся список токенов, нажмите «Generate new token» и выберите «Generate new token (classic)» — не тонкий токен.",
       "Note — любое имя, например «fractera node»; Expiration — нужный срок.",
@@ -229,7 +229,7 @@ const DICT: Record<string, GithubWords> = {
       "empty-token": "Сначала вставьте токен.",
       "bad-format": "Это не похоже на токен GitHub: он начинается с github_pat_ или ghp_.",
       "token-rejected": "GitHub не узнаёт этот токен. Возможно, он отозван или истёк.",
-      "github-unreachable": "GitHub не ответил. Проверьте интернет на этом компьютере.",
+      "github-unreachable": "GitHub не ответил. Проверьте интернет на компьютере узла.",
       "github-refused": "GitHub отклонил запрос.",
       "repo-invisible": "GitHub отвечает «не найдено»: либо репозитория нет, либо этому токену его не видно.",
       "no-token": "Сначала сохраните токен.",

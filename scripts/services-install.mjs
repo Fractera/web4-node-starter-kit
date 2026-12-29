@@ -156,7 +156,7 @@ if (!existsSync(join(ROOT, 'data', 'services')) && existsSync(SNAPSHOT_FILE)) {
     const e = registry.services.find((x) => x.id === s.id)
     if (!restoreToken && !e) {
       pending.push(s)
-      say(`  карта узла: «${s.id}»${s.github ? ` из ${s.github}` : ''} — восстановится, когда добавите токен GitHub (страница GitHub узла на этом компьютере), затем npm run serve:start`)
+      say(`  карта узла: «${s.id}»${s.github ? ` из ${s.github}` : ''} — восстановится, когда добавите токен GitHub (страница GitHub в пульте узла), затем npm run serve:start`)
       continue
     }
     if (!e) registry.services.push(s.kind === 'user' && s.born && !s.app ? { ...s, app: appOfEntry(s, { legacyType }) } : { ...s })

@@ -97,7 +97,7 @@ export function OwnerBand({
   goWeb: string
   /** 776: no main domain yet — «Настройте домен», to the domain page */
   setupDomain: string
-  /** 775: the blue band of the web — the node lives on the person's computer, this page came through its domain */
+  /** 775: the blue band of the web — the node lives on a home computer, this page came through its domain */
   titleWeb: string
   reasonWeb: string
   goLocal: string

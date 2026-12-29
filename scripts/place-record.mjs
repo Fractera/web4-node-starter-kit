@@ -1,6 +1,6 @@
 // THE RECORD OF WHERE THE NODE LIVES — WRITTEN BY THE INSTALLATION (node step 741-2). `node scripts/place-record.mjs <--home | --server |
 // --migrate | --show> [--root <node folder>]`.
-//   --home     the person's computer: `scripts/launch.mjs`, once, when no record exists (a server's record is never turned into «home»);
+//   --home     a home computer: `scripts/launch.mjs`, once, when no record exists (a server's record is never turned into «home»);
 //   --server   a dedicated server: `scripts/dedicated-server/install.sh`, its first stage — the act that makes a server says so;
 //   --migrate  every pending migration of the ledger (743-3, the place record of 741-2 among them) — the same as `npm run migrate`;
 //   --show     what the node answers now (`lib/hosting/place.mjs` `nodePlace`).

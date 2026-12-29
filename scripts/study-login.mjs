@@ -71,7 +71,7 @@ const child = spawn(chrome, [...(headless ? ['--headless=new'] : []), '--new-win
   '--disable-extensions', '--disable-sync', '--disable-default-apps', ...keychain, consentUrl],
 { detached: true, stdio: 'ignore', windowsHide: headless, env })
 setPending(site, { pid: child.pid, port })
-say(`===STUDY_WINDOW=== ${site}: ${headless ? 'a browser without a window' : 'the login window is open on this computer'} (pid ${child.pid})`)
+say(`===STUDY_WINDOW=== ${site}: ${headless ? 'a browser without a window' : 'the login window is open on the node’s machine'} (pid ${child.pid})`)
 
 // ── CDP ──────────────────────────────────────────────────────────────────────
 let ws = null

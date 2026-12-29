@@ -31,7 +31,7 @@ Before a word to the person, look — model-free where you can:
      the only text the window and every notification show. **Кратко** — one unique line a developer can search by. **Как проблема
      себя обнаружила** — what was seen, where, when. **Что предшествовало — шаги воспроизведения** — numbered, exact commands and
      presses, the shortest path that repeats it. **Что должно было получиться / Что получилось на самом деле** — each a fact.
-     **Что на это повлияло — среда** — core commit, template versions, the element, this computer or a server, what was changed
+     **Что на это повлияло — среда** — core commit, template versions, the element, a home computer or a server, what was changed
      before. **Что сопровождало** — the proving log lines and errors, whole, not whole logs. **На что обратить внимание** — what the
      developer may miss. **Почему это важно и системно, а не дело самого узла** — the proof from §1. **Догадки** — kept apart from
      the facts. **Как бы я исправил**, **Что исправление даст всем узлам**.
@@ -44,7 +44,7 @@ Before a word to the person, look — model-free where you can:
   one line that the window waits. You never send it, never press for them, never call the door. The architect or the node's
   administrator may press it.
 - After «Отправить» the window itself answers (step 878): «Сервер создателя получил ваше обращение» — Fractera's mailbox kept it, and
-  the creator's own element takes it into his queue when his computer is on; it is not yet a promise of a fix. «Не ответил» — the
+  the creator's own element takes it into his queue when his node is on; it is not yet a promise of a fix. «Не ответил» — the
   report waits on this node and «Повторить» sends it again. A fix comes in a Fractera release; after «Обновить» the node shows it closed.
 - An element's agent tells you of a defect of the core (`tell-core`) — the same: check §1, offer, write with `--element <its id>`.
 

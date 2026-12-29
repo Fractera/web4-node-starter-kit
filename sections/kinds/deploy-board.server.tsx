@@ -29,7 +29,7 @@ const WORDS: Record<string, Omit<DeployBoardWords, 'coreDeploy' | 'failure'> & {
     ok: 'done',
     failed: 'failed — the previous build keeps serving',
     core: 'core',
-    coreNote: 'The core — these architect pages and the node itself. When your synced fork brings changes, the button takes them (the elements too) and rebuilds the core; otherwise it rebuilds what is on this computer. Either way with downtime.',
+    coreNote: 'The core — these architect pages and the node itself. When your synced fork brings changes, the button takes them (the elements too) and rebuilds the core; otherwise it rebuilds what is on the node’s machine. Either way with downtime.',
     busy: 'A deployment is already running — wait for it to finish.',
     rollback: 'Roll back to {version}',
     rollbackGit: 'The previous version from the registry history — whether it worked is not recorded.',

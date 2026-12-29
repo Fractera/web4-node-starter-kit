@@ -20,7 +20,7 @@ memory that belong to the person and that they command from Telegram. The differ
 |---|---|---|
 | Opens | the Claude app: one assistant, chats and projects | Telegram they already use: a bot for every project and the main bot that routes orders; a voice note is an order too (the OpenAI key) |
 | Orders | the person brings the context: files, a project, explanations | the agent whose job it is already knows its project — its steps, memory and own window; a neighbour's project does not crowd it |
-| Puts the phone away | the work runs in Anthropic's cloud: Research up to 45 minutes with sources; connectors act in the services connected | the work runs on the person's computer: code, tests, build, deploy; a long task outlives a full window by a letter; an element's clock wakes its agent tomorrow at its hour |
+| Puts the phone away | the work runs in Anthropic's cloud: Research up to 45 minutes with sources; connectors act in the services connected | the work runs on the node's own machine, at home or on a server: code, tests, build, deploy; a long task outlives a full window by a letter; an element's clock wakes its agent tomorrow at its hour |
 | Receives | an answer, a report, a file or an artifact in the Claude.ai account — to download or share by link | a link to a live page on the person's own domain (the node never sends a link that does not open), a clip, a reminder that comes by itself, an answer from memory with its date and source |
 | What stays | the chat and what the person saved | everything in their data, git and memory — the next order stands on the last one |
 | Who else gets it | the person, a team on a team plan | their clients and family: a site with sign-in and roles, a bot that answers them; each relative on their own subscription (step 689) |
@@ -47,7 +47,7 @@ and nothing has to be kept. Say it: honesty here makes the rest believed.
 | auth | sign-in, sessions and roles; forms in 82 languages; single sign-on for elements on their own domains; Google and a magic link once their keys are set |
 | data | the tables of every element behind one door; journals of deploys and of agents' conversations |
 | storage | files up to 200 MB with a permanent address, thumbnails, video trimming, a site's icon set from one picture |
-| embeddings | text into vectors on this computer, with no key and no internet, about 50 languages |
+| embeddings | text into vectors on the node's machine, with no key and no internet, about 50 languages |
 | vectors | search by meaning over the collections of any element |
 | graph | a knowledge graph of who and what is linked; no language model inside, one operation in about two seconds |
 | memory | «remember» and «remind» by a phrase, a photo, a PDF or a voice note; the answer with its date, source and certainty; reminders at a time |
@@ -55,7 +55,7 @@ and nothing has to be kept. Say it: honesty here makes the rest believed.
 | stripe | a Stripe payment link; no card number reaches the node; on after its keys |
 | cache | fast counters and queues — a body only today, Redis not connected |
 Custom elements are the person's own servers, all equal — `root` is one of them; the core alone is special.
-Each lives on this computer; `npm run contacts -- --all` and `npm run card -- <id>` say it in the node's own words before any claim.
+Each lives on the node's machine; `npm run contacts -- --all` and `npm run card -- <id>` say it in the node's own words before any claim.
 
 ## Roles and what they open
 Fourteen roles and the guest (`lib/roles.ts`), in four groups: customers and subscribers (a buyer, a VIP, three levels of
@@ -116,7 +116,7 @@ model. Where a product, its data and its people live inside someone else's accou
 | Stripe | taking payments | orders and users |
 | Telegram | the bots | the node's terminal and pages |
 | Fractera | new releases only | everything |
-- **Local models, honestly:** one already runs — embeddings counts every vector of the node on this computer. The apps' AI goes through
+- **Local models, honestly:** one already runs — embeddings counts every vector of the node on the node's machine. The apps' AI goes through
   one door with one key; that door can be pointed at another provider or a local model, with limits of quality and of the computer's
   power — a potential, not built and not measured.
 - **Where the pain is larger today than it must be:** the agents have no engine switch yet — 690 is queued; until it is built,

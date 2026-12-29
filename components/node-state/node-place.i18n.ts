@@ -33,7 +33,7 @@ const DICT: Record<string, NodePlaceWords> = {
     how: {
       moved: "The node knows it from the move that brought it here.",
       "new-server": "The node knows it from the installation that raised it on this server.",
-      launch: "The node knows it from its installation on this computer.",
+      launch: "The node knows it from its own installation.",
       migration: "The node recorded it at its first start after the update, from what it knew then.",
       macos: "Measured: this machine runs macOS.",
       windows: "Measured: this machine runs Windows.",
@@ -54,7 +54,7 @@ const DICT: Record<string, NodePlaceWords> = {
     how: {
       moved: "Узел знает это по переезду, который привёз его сюда.",
       "new-server": "Узел знает это по установке, которая подняла его на этом сервере.",
-      launch: "Узел знает это по своей установке на этом компьютере.",
+      launch: "Узел знает это по своей установке.",
       migration: "Узел записал это при первом запуске после обновления — по тому, что знал тогда.",
       macos: "Измерено: эта машина работает на macOS.",
       windows: "Измерено: эта машина работает на Windows.",

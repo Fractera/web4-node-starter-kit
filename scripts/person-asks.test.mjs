@@ -73,16 +73,16 @@ t('761-16b negative: no bot connected — nothing goes to Telegram, the window a
   assert.equal(tg.botFor(tmp, 'some-element'), null)
 })
 
-t('761-16e the link: the given page, else the asking element\'s page, else the panel — on this computer\'s address', () => {
+t('761-16e the link: the given page, else the asking element\'s page, else the panel — at the machine\'s own address', () => {
   const l1 = tg.linkFor(tmp, { by: 'root', href: null }, 'ru')
   assert.equal(l1.url, 'http://localhost:24680/ru/root'); assert.equal(l1.local, true)
   assert.equal(tg.linkFor(tmp, { by: 'auth', href: '/ru/auth/build/telegram' }, 'ru').url, 'http://localhost:24680/ru/auth/build/telegram')
   assert.equal(tg.linkFor(tmp, { by: 'build', href: null }, 'ru').url, 'http://localhost:24680/ru')
   assert.equal(tg.linkFor(tmp, { by: 'root', href: 'https://web.telegram.org/k/' }, 'ru').url, 'https://web.telegram.org/k/')
   const m = tg.message({ id: 'ab12cd34', text: 'Войдите', href: null }, 'ru', 'Главный сайт', l1)
-  assert.ok(m.text.includes('<a href="http://localhost:24680/ru/root">') && m.text.includes('только на этом компьютере'), m.text)
+  assert.ok(m.text.includes('<a href="http://localhost:24680/ru/root">') && m.text.includes('только на компьютере узла'), m.text)
 })
-t('761-16e own domain connected: the link opens anywhere, no «this computer» mark', () => {
+t('761-16e own domain connected: the link opens anywhere, no mark of the machine', () => {
   mkdirSync(join(tmp, 'logs'), { recursive: true })
   writeFileSync(join(tmp, 'logs', 'domain.json'), JSON.stringify({ zone: 'example.org', activatedAt: '2026-11-16T00:00:00Z' }))
   const l = tg.linkFor(tmp, { by: 'root', href: null }, 'en')

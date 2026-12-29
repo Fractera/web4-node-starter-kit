@@ -133,7 +133,7 @@ if (action === 'start') {
     if (!ready) { stopTree(child.pid); stopTree(guardPid); say('===BROWSER_FAILED=== the guard did not attach — the browser is stopped'); process.exit(1) }
   }
   writeFileSync(STATE, JSON.stringify({ pid: child.pid, port, url, profile, site, guardPid, element, mode: site ? (visible ? 'person drives' : 'agent reads') : 'public pages', startedAt: new Date().toISOString() }, null, 2) + '\n')
-  say(`===BROWSER_STARTED=== pid ${child.pid} · debugging http://127.0.0.1:${port} · ${version.Browser} · ${visible ? 'a window on this computer' : 'no window'}` +
+  say(`===BROWSER_STARTED=== pid ${child.pid} · debugging http://127.0.0.1:${port} · ${version.Browser} · ${visible ? 'a window on the node’s machine' : 'no window'}` +
     (site ? ` · test account ${site}, guard ${visible ? 'writing only' : 'letting only reads through'}` : ''))
 } else if (action === 'stop') {
   const now = state()

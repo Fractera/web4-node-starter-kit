@@ -40,7 +40,7 @@ async function launch() {
   for (const opts of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) {
     try { return await chromium.launch({ headless: true, ...opts }) } catch (e) { tried.push(`${opts.channel ?? 'playwright-chromium'}: ${String(e?.message ?? e).split('\n')[0].slice(0, 100)}`) }
   }
-  fail(`no browser without a window on this computer (${tried.join(' · ')})`)
+  fail(`no browser without a window on the node’s machine (${tried.join(' · ')})`)
 }
 
 /** In the page: white paper, dark ink, pictures kept (the law above). Runs once the page has loaded and walked. */

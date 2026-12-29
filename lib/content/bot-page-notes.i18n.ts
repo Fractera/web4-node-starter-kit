@@ -14,7 +14,7 @@ const en: BrowserNotes = {
     items: [
       "You write to this bot in plain words: «show my mail», «find the news about the Starship flight and show it», «open the link about electric bikes I asked you to remember».",
       "The main agent first decides whose request it is. If it belongs to the field of one of your elements (your social networks, say), that element's agent gets it. A remembered link is found in the deep memory. A general request the main agent does itself, with what you told it about yourself.",
-      "The tab opens in Chrome on this computer and comes onto your screen — in any Chrome profile, even outside the agent's group of tabs.",
+      "When the node stands on a home computer, the tab opens in its Chrome and comes onto your screen — in any Chrome profile, even outside the agent's group of tabs.",
       "A step only you can take — a sign-in, a password, a code, the last «Publish» or «Pay» — comes as an action window in the panel and in this chat: a link to the place and a «Done» button.",
     ],
   },
@@ -44,7 +44,7 @@ const ru: BrowserNotes = {
     items: [
       "Вы пишете этому боту обычными словами: «покажи мою почту», «найди новости о полёте Starship и покажи», «открой ссылку про электровелосипеды, которую я просил запомнить».",
       "Главный агент сначала решает, чья это просьба. Если она из поля одного из ваших элементов, например соцсетей, её получает агент этого элемента. Запомненную ссылку он находит в глубокой памяти. Общую просьбу выполняет сам и учитывает то, что вы о себе рассказали.",
-      "Нужная вкладка открывается в Chrome на этом компьютере и выходит вам на экран — в любом профиле Chrome, даже вне группы вкладок агента.",
+      "Если узел стоит на домашнем компьютере, нужная вкладка открывается в его Chrome и выходит вам на экран — в любом профиле Chrome, даже вне группы вкладок агента.",
       "Шаг, который можете сделать только вы, — вход, пароль, код, последнее «Опубликовать» или «Оплатить» — приходит окном действия в пульт и в этот чат: ссылка на место и кнопка «Готово».",
     ],
   },

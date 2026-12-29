@@ -1,6 +1,6 @@
 ---
 name: help-in-browser
-description: "Work skill. The person is stuck in someone else's interface — DNS records at a domain registrar, Resend, Google Cloud credentials, a form on a site, a button they cannot find in Google Docs — or asks you to do something there for them («помоги настроить DNS», «получи ключи Google», «не могу найти кнопку»). You do it in their Chrome with the Claude in Chrome tools — on this computer, or on a dedicated server their Chrome on any computer through their Claude account: they sign in, you fill in and set up, irreversible steps stay theirs. Without Chrome and the extension you say what to install, or lead them by words step by step."
+description: "Work skill. The person is stuck in someone else's interface — DNS records at a domain registrar, Resend, Google Cloud credentials, a form on a site, a button they cannot find in Google Docs — or asks you to do something there for them («помоги настроить DNS», «получи ключи Google», «не могу найти кнопку»). You do it in their Chrome with the Claude in Chrome tools, on whatever computer it runs, through their Claude account: they sign in, you fill in and set up, irreversible steps stay theirs. Without Chrome and the extension you say what to install, or lead them by words step by step."
 ---
 
 # Help in someone else's interface through the person's Chrome
@@ -35,7 +35,7 @@ internet café, Chrome with the Claude extension signed in, Google Analytics ope
   extension signs in to the person's Claude account, and a Claude Code session started with Chrome on (`claude --chrome`, or `/chrome` →
   «Enabled by default: Yes» and a restart) lists the browsers connected to THAT account through Anthropic's service — on any machine.
   Measured on aifa.dev 2026-11-15: with Chrome on, the server's agent showed «Status: Enabled · Extension: Not detected» and
-  «Select browser… → One browser is connected: Browser 1 · macOS» (the owner's Chrome on his Mac). Commands then go server → Anthropic →
+  «Select browser… → One browser is connected: Browser 1 · macOS» (the owner's Chrome, on macOS). Commands then go server → Anthropic →
   the extension → the tab, and the result comes back the same way; the first connection asks the person «Connect» in the extension.
 - **What is proven and what is not.** Seen: the server's agent lists the person's browser. NOT yet proven: the server's agent acting in it
   (the owner stopped the one-minute test). Until it is proven, say «should work, not yet tested here» — never a promise.

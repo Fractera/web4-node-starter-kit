@@ -1,5 +1,5 @@
 "use client"
-// @local — the island of «Активация выделенного сервера» (one route): the launch form on the person's computer, the server's own domain ladder on a server node
+// @local — the island of «Активация выделенного сервера» (one route): the launch form on a home computer, the server's own domain ladder on a server node
 
 import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import type { ServerDomainWords } from "@/components/hosting/server-domain.i18n"
@@ -9,7 +9,7 @@ import { ServerLaunch } from "@/components/hosting/server-launch.client"
 import type { ServerLaunchWords } from "@/components/hosting/server-launch.i18n"
 import { useNodePlace } from "@/components/node-state/use-node-place.client"
 
-// WHERE THIS PAGE IS OPENED (node steps 738-4, 741-6). On the person's computer it launches servers; on a server node it is that
+// WHERE THIS PAGE IS OPENED (node steps 738-4, 741-6). On a home computer it launches servers; on a server node it is that
 // server's own domain ladder (737-8).
 // 🔒 741-6 (the owner approved 2026-11-14): THE NODE SAYS WHERE IT LIVES (`useNodePlace`, its installation's record), never the address
 // bar. ✗ Measured the same day: the computer opened through its quick tunnel rendered the SERVER ladder here, because a tunnel name was

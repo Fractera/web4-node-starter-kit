@@ -13,7 +13,7 @@ export type ServerCertificatesWords = {
 }
 
 const en: ServerCertificatesWords = {
-  onlyServer: "This page belongs to a server node: certificates live where the node answers by its own domain. On this computer the domain runs through Cloudflare, with no certificates of its own to watch.",
+  onlyServer: "This page belongs to a server node: certificates live where the node answers by its own domain. On a home computer the domain runs through Cloudflare, with no certificates of its own to watch.",
   loading: "Reading the server's certificates…",
   none: "The server has no domain yet: certificates come after «Активация домена».",
   head: { name: "Name", cert: "Certificate", days: "Left", source: "Issued by", https: "HTTPS" },
@@ -24,7 +24,7 @@ const en: ServerCertificatesWords = {
 }
 
 const ru: ServerCertificatesWords = {
-  onlyServer: "Эта страница — для узла на сервере: сертификаты живут там, где узел отвечает по своему домену. На этом компьютере домен идёт через Cloudflare, своих сертификатов здесь нет.",
+  onlyServer: "Эта страница — для узла на сервере: сертификаты живут там, где узел отвечает по своему домену. На домашнем компьютере домен идёт через Cloudflare, своих сертификатов здесь нет.",
   loading: "Читаю сертификаты сервера…",
   none: "У сервера ещё нет домена: сертификаты появятся после «Активации домена».",
   head: { name: "Имя", cert: "Сертификат", days: "Осталось", source: "Кто выдал", https: "HTTPS" },

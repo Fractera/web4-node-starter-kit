@@ -108,10 +108,10 @@ lie; the door describing itself cannot.
   again — an edit there does not survive and is not stored anywhere. Need a platform change? Name the
   service, the file and the reason, hand it to the owner (panel → "How to build this project" →
   "Changes to the platform itself", or `admin@fractera.ai` with the site address).
-- **The data is shared with the live server, even from your laptop.** With `REMOTE_DATA_URL` from the
+- **The data is shared with the live server, even from a development machine.** With `REMOTE_DATA_URL` from the
   downloaded `.env.local`, a local `npm run dev` reads and writes the REAL data. Deleting rows during
   an experiment deletes them for the customer too.
-- **No key at all** — `dataFetch` throws with instructions rather than pretending. On this computer
+- **No key at all** — `dataFetch` throws with instructions rather than pretending. On the node's machine
   the owner at the keyboard passes the architect checks without signing in; do not mistake that for
   "the door is open" — on the own domain it is not.
 
