@@ -133,6 +133,48 @@ async function unknown({ w, pen, heard, row }) {
   heard('nobody-2h', '«через два часа» while nobody confirmed the clock', [at + 2 * HOUR], 'Europe/Madrid')
 }
 
+/** An hour of a place (1036-3): London's, set in Vladivostok, on the list of Vladivostok and then of New York; London's summer comes in between. */
+async function place({ w, pen, heard, row, person }) {
+  const lon = 'Europe/London', ny = 'America/New_York', of = ['--of', 'Лондон', '--tz', lon]
+  const once = pen('london-10', '«5 января в 10:00, встреча в Лондоне»', '--time', '10:00', '--repeat', 'once', '--start', '2027-01-05', ...of)
+  const every = pen('monday-20', '«каждый понедельник в 20:00 созвон с Лондоном»', '--time', '20:00', '--repeat', 'weekly', '--start', '2027-01-04', ...of)
+  /** The list of the element's own calendar says the hour by today's wall of the person. */
+  const listed = (id, words, t, zone) => { const line = w.run('calendar.mjs', 'list').out.split('\n').find((l) => l.startsWith(`${id} `)) ?? ''; row(line.includes(wall(t, zone)), words, `${line.slice(0, 120) || 'not in the list'}; by the wall it is ${wall(t, zone)}`) }
+  const m10 = moment('2027-01-05', '10:00', lon), m20 = moment('2027-01-04', '20:00', lon), summer = moment('2027-03-29', '20:00', lon)
+  if (once) listed('london-10', 'the list in Vladivostok', m10, person)
+  if (every) listed('monday-20', 'the list in Vladivostok: London’s Monday evening is Tuesday there', m20, person)
+  w.zone(ny)
+  if (once) listed('london-10', 'the list in New York', m10, ny)
+  if (every) listed('monday-20', 'the list in New York', m20, ny)
+  await w.walk(m10 + 10 * MINUTE, [m20, m10, moment('2027-01-04', '20:00', ny), moment('2027-01-05', '10:00', ny)], { leap: true })
+  if (once) heard('london-10', '«5 января в 10:00, встреча в Лондоне»', [m10], lon)
+  if (every) heard('monday-20', '«каждый понедельник в 20:00 созвон с Лондоном», heard in New York', [m20], lon)
+  const n = w.heard.length
+  await w.walk(summer + 10 * MINUTE, [summer, summer + HOUR], { leap: true })
+  if (every) heard('monday-20', 'the same call after London went over to summer', [summer], lon, n)
+}
+
+/** A calendar of before the zones: a matter's hour stands there turned into the machine's, a plain one as it was said; then the person confirms their clock. */
+async function before({ w, heard, row, machine, person }) {
+  const day = dayIn(w.now(), person, 1), at = moment(day, '14:00', person), said = moment(day, '16:00', person), eight = moment(day, '08:00', person)
+  const matters = w.has('projects.mjs') ? [['old-14', at], ['old-08', eight]].filter(([id, t]) => { const [d, h] = wall(t, person).split(' '); return w.run('projects.mjs', 'add', 'customers/new', id, '--text', id, '--at', `${d} ${h}`, '--event', id).rc === 0 }) : []
+  w.zone(null)
+  const old = w.plan().schedules.map((s) => { // as the version before wrote them: no zone, a matter's hour by the machine's wall
+    const { tz, said: _, ...e } = s, m = matters.find(([id]) => (s.name ?? '').includes(id) && !Number.isInteger(s.check))
+    if (!m) return e
+    const [start, time] = wall(m[1], machine).split(' ')
+    return { ...e, start, time, ...(m[0] === 'old-08' ? { repeat: 'daily' } : {}) }
+  })
+  w.calendar({ repeatsPaused: false, schedules: [...old, { id: 'plain-16', event: 'node-notice', name: 'plain-16', message: 'plain-16', saidAt: new Date(w.now()).toISOString(), time: '16:00', repeat: 'once', start: day, enabled: true }] })
+  await w.walk(w.now() + 3 * MINUTE)
+  w.zone(person)
+  await w.walk(said + 10 * MINUTE, [eight, at, said, moment(day, '16:00', machine), moment(day, '08:00', machine)], { leap: true })
+  if (matters.length) { heard('old-14', 'a matter’s hour of before keeps its moment', [at], person); heard('old-08', 'a matter’s daily hour of before: 08:00 of the person', [eight], person) }
+  heard('plain-16', 'a plain hour of before is read as it was said', [said], person)
+  const z = w.plan().zoned
+  row(z?.ahead === matters.length + 1, 'they are told how many hours ahead to look at', `${JSON.stringify(z ?? null)}, entries ahead: ${matters.length + 1}`)
+}
+
 if (!existsSync(join(folder, 'lib', 'cron'))) end(0, `===STAND_TWO_PLACES_OK=== ${basename(folder)} keeps no calendar: nothing here lives by an hour`)
 const server = built(), t0 = Date.now()
 const noon = '2026-12-29T12:00:00Z' // 22:00 in Vladivostok, 13:00 in Madrid: his «tomorrow»
@@ -141,6 +183,8 @@ const lives = [
   () => life('They fly from Vladivostok to New York', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: '2026-12-29T21:45:00Z' }, flight),
   () => life('The nights the clocks change in Madrid, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-03-27T01:00:00Z' }, season),
   () => life('Nobody has confirmed the clock yet', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, unknown),
+  () => life('An hour of London, set in Vladivostok, heard in New York', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: '2027-01-01T12:00:00Z' }, place),
+  () => life('The calendar of before the zones, then the clock is confirmed', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, before),
 ].filter((_, i) => pick === null || pick.includes(i))
 // three worlds side by side: each is a server of its own, and the node beside them must have its memory
 await Promise.all([0, 1, 2].map(async () => { while (lives.length) await lives.shift()() }))

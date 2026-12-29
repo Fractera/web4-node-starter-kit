@@ -118,5 +118,6 @@ export async function world({ folder, server, machine, person, at, loud = false 
     has: (script) => existsSync(join(folder, 'scripts', script)),
     now: () => now,
     plan: () => JSON.parse(readFileSync(join(el, 'data', 'cron.json'), 'utf8')),
+    calendar: (plan) => write(join(el, 'data', 'cron.json'), JSON.stringify(plan)),
   }
 }
