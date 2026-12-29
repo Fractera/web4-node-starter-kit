@@ -43,17 +43,20 @@ try {
   mkdirSync(shops, { recursive: true }); git(root, 'init', '-q'); git(root, 'config', 'core.hooksPath', '.githooks')
   put(root, {
     '.githooks/pre-push': `#!/usr/bin/env bash\nexec bash '${join(CORE, '.githooks', 'pre-push')}' "$@"\n`,
-    'lib/instructions/element/build.mjs': "import { appendFileSync, readFileSync } from 'node:fs'\nimport { join } from 'node:path'\nconst f = join(process.argv[3], 'CLAUDE.md'), text = readFileSync(f, 'utf8')\nif (text.includes('BROKEN')) { console.log('its section 1 is not found'); process.exit(1) }\nif (!text.includes('the common part')) appendFileSync(f, 'the common part\\n')\n",
+    'lib/instructions/element/build.mjs': "import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'\nimport { basename, join } from 'node:path'\nconst f = join(process.argv[3], 'CLAUDE.md'), text = readFileSync(f, 'utf8')\nif (text.includes('BROKEN')) { console.log('its section 1 is not found'); process.exit(1) }\nif (!text.includes('the common part')) appendFileSync(f, 'the common part\\n')\nwriteFileSync(join(process.argv[3], 'scripts/instruction.seal'), 'sealed for ' + basename(process.argv[3]) + '\\n')\n",
   })
   spawnSync('chmod', ['+x', join(root, '.githooks', 'pre-push')])
 
   // the template: v0.0.9 → v0.1.0 (the elements were made of it) → v0.1.1
-  const old = { 'OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json': '{ "elementType": "native" }\n', '.gitignore': 'node_modules\n', 'CLAUDE.md': '# an element\n', 'README.md': 'the template\n', 'app/[lang]/(publicLayer)/_data/face.ts': 'its words\n',
+  const TREE = '.claude/skills/build-skills/skills/use-element-tree/tree-manifest.json'
+  const snapshot = `import { execSync } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nwriteFileSync('${TREE}', execSync('git ls-files lib', { encoding: 'utf8' }))\n`
+  const old = { 'scripts/instruction.seal': 'the seal of the template\n', 'scripts/tree-manifest.mjs': snapshot, [TREE]: 'the tree of the template\n', 'OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json': '{ "elementType": "native" }\n', '.gitignore': 'node_modules\n', 'CLAUDE.md': '# an element\n', 'README.md': 'the template\n', 'app/[lang]/(publicLayer)/_data/face.ts': 'its words\n',
     'lib/taken.mjs': 'one\n', 'lib/older.mjs': 'the first\n', 'lib/both.mjs': lines(9), 'lib/clash.mjs': lines(3), 'lib/gone.mjs': 'x\n', 'scripts/a.mjs': fine, 'scripts/long-ago.mjs': fine, 'scripts/z.mjs': fine, 'package.json': pack('a.mjs', 'long-ago.mjs', 'z.mjs') }
   const template = home('toy-template', old, 'v0.0.9')
   commit(template, 'second', { 'lib/older.mjs': 'the second\n' }); git(template, 'tag', '-a', 'v0.1.0', '-m', 'v0.1.0')
   rmSync(join(template, 'lib/gone.mjs'))
   commit(template, 'third', { 'README.md': 'the template, new\n', 'app/[lang]/(publicLayer)/_data/face.ts': 'its new words\n', 'lib/taken.mjs': 'two\n', 'lib/older.mjs': 'the third\n', 'lib/both.mjs': lines(9, { 8: 'of the template' }), 'lib/clash.mjs': lines(3, { 2: 'of the template' }),
+    'scripts/instruction.seal': 'the new seal of the template\n', [TREE]: 'the new tree of the template\n', 'scripts/long-ago.mjs': `${fine}// changed\n`,
     'lib/fresh/new.mjs': 'new\n', 'scripts/new.test.mjs': `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.TOY_SEEN, process.cwd() + '\\n')\n`,
     'scripts/check-two-places.mjs': "import { existsSync, writeFileSync } from 'node:fs'\nif (process.argv.includes('--adopt')) writeFileSync('scripts/two-places.debt', 'taken in\\n')\nif (!existsSync('scripts/two-places.debt')) { console.error('old lines without a debt'); process.exit(1) }\n",
     'package.json': pack('a.mjs', 'long-ago.mjs', 'new.test.mjs', 'z.mjs', 'check-two-places.mjs') })
@@ -61,7 +64,7 @@ try {
   cloned('toy-template')
 
   const { 'scripts/long-ago.mjs': _, ...without } = old
-  const element = { ...without, 'README.md': 'my own face\n', 'package.json': pack('a.mjs', 'my.mjs', 'z.mjs'), 'scripts/my.mjs': fine }
+  const element = { ...without, 'README.md': 'my own face\n', 'scripts/instruction.seal': 'my own seal\n', [TREE]: 'my own tree\n', 'package.json': pack('a.mjs', 'my.mjs', 'z.mjs'), 'scripts/my.mjs': fine }
   const lock = JSON.stringify({ name: 'toy', lockfileVersion: 3, requires: true, packages: { '': { name: 'toy' } } }, null, 2) + '\n'
   const made = {
     alpha: home('alpha', { ...element, 'package-lock.json': lock }, 'v1.0.0'), beta: home('beta', element, 'v1.0.0'), gamma: home('gamma', { ...element, 'lib/clash.mjs': lines(3, { 2: 'my own' }) }, 'v1.0.0'),
@@ -105,9 +108,15 @@ try {
     assert.equal(existsSync(join(d, 'lib/gone.mjs')), false); assert.match(read(d, 'CLAUDE.md'), /the common part/)
     assert.equal(git(d, 'status', '--porcelain'), ''); assert.equal(git(d, 'log', '-1', '--format=%s'), 'files of the native template v0.1.1 (template native v0.1.1)')
   })
+  await t('what generators write is made by them, never merged: the instruction, its seal, the snapshot of its own tree', () => {
+    const d = shop('alpha')
+    assert.equal(read(d, 'scripts/instruction.seal'), 'sealed for alpha\n')
+    assert.equal(read(d, TREE), 'lib/both.mjs\nlib/clash.mjs\nlib/fresh/new.mjs\nlib/older.mjs\nlib/taken.mjs\n')
+  })
   await t('prebuild: a new step stands after the one it follows there, one it always lacked does not come, its own stays', () => {
     assert.equal(JSON.parse(read(shop('alpha'), 'package.json')).scripts.prebuild, ['a.mjs', 'new.test.mjs', 'my.mjs', 'z.mjs', 'check-two-places.mjs'].map((s) => `node scripts/${s}`).join(' && '))
     assert.equal(read(shop('alpha'), 'scripts/two-places.debt'), 'taken in\n'); assert.equal(existsSync(join(shop('alpha'), 'scripts/long-ago.mjs')), false)
+    assert.match(dry.out, /· alpha v1\.0\.0: \d+ new file\(s\), 1 were only behind, lives without 1 older one\(s\) of the template, prebuild \+ scripts\/new\.test\.mjs, scripts\/check-two-places\.mjs/)
   })
   await t('a clone comes to what GitHub has, a missing one comes by itself, and every one of them is behind the lock', () => {
     assert.equal(git(shop('alpha'), 'rev-parse', 'HEAD~1'), git(repo('alpha'), 'rev-parse', 'main'))

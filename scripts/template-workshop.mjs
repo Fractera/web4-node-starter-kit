@@ -6,9 +6,9 @@
 // The live folder is not touched: it takes the tag as on any node, `npm run services:install -- --only <id>`.
 //   --dry   everything but the tag, the push and the pin: the commit waits in the clone and the next run without --dry lets it out
 import { execFileSync, spawn } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, delimiter, join } from 'node:path'
-import { changedSince, dropEmptyParents, FACE, layer } from '../lib/web4-items/template-files.mjs'
+import { changedSince, FACE, layer } from '../lib/web4-items/template-files.mjs'
 
 const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|PREFIX|COMMON_DIR)$/.test(k)))
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, maxBuffer: 64 * 1024 * 1024 }).trim()
@@ -16,6 +16,10 @@ const ask = (dir, ...a) => { try { return git(dir, ...a) } catch { return null }
 const list = (t) => String(t ?? '').split('\n').filter(Boolean)
 /** Words of the project itself: a commit of them alone rides with any release. */
 const words = (p) => FACE.some((r) => r.test(p)) || p.startsWith('development-docs/')
+
+const TREE = '.claude/skills/build-skills/skills/use-element-tree/tree-manifest.json', GUARD = 'scripts/check-two-places.mjs'
+/** Written by a generator from the element's own text and tree: a merge of a seal, one line of a hash, is a conflict in every element. */
+const MADE = ['CLAUDE.md', 'scripts/instruction.seal', TREE]
 
 /** The clone of an element: its folder is named by its repository. */
 export const cloneOf = (root, repo) => join(root, 'data', 'workshop', basename(String(repo)).replace(/\.git$/, ''))
@@ -43,6 +47,38 @@ export function bring(dir, repo, pin, mark) {
   if (!inside(pin, 'HEAD')) return { own: [], refused: `its pin ${pin} is not behind its main` }
   const own = list(git(dir, 'log', '--format=%h %s', `${pin}..HEAD`)).filter((l) => !l.endsWith(mark) && !list(git(dir, 'show', '--format=', '--name-only', l.split(' ')[0])).every(words)).map((l) => l.split(' ')[0])
   return { own }
+}
+
+/** A script beside the element's files → what it said when it failed, or null. */
+const node = (dir, ...args) => { try { execFileSync(process.execPath, args, { cwd: dir, env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, maxBuffer: 64 * 1024 * 1024 }); return null } catch (e) { return String(e.stderr || e.stdout || e.message).trim().split('\n').pop() } }
+
+/**
+ * A clone that `bring` made ready takes the template and is committed: the texts of the core's generator, the files, the texts once more (a new
+ * skill gets its row), what the template dropped, the element's own snapshot of its tree, the first debt of the guard. A refusal leaves it as it was.
+ * @param {string} root the core @param {string} dir the clone @param {{ lay: ReturnType<typeof layer>, drop: string[], message: string }} o
+ * @returns {{ refused?: string, files: string[], got?: ReturnType<ReturnType<typeof layer>> }}
+ */
+export function dress(root, dir, { lay, drop, message }) {
+  const build = join(root, 'lib', 'instructions', 'element', 'build.mjs'), refused = (why) => { git(dir, 'add', '-A'); git(dir, 'reset', '-q', '--hard'); return { refused: why, files: [] } }
+  const texts = () => (existsSync(build) && existsSync(join(dir, 'CLAUDE.md')) ? node(root, build, 'element', dir) : null)
+  const early = texts()
+  if (early) return refused(`the instruction: ${early}`)
+  const got = lay(dir)
+  if (got.refused) return refused(got.refused)
+  const late = texts()
+  if (late) return refused(`the instruction: ${late}`)
+  for (const p of drop) if (list(ask(dir, 'ls-files', '--', p)).length) git(dir, 'rm', '-r', '-q', '-f', '--', p)
+  git(dir, 'add', '-A')
+  // the snapshot is read from git: the element's own tree with everything that came
+  const tree = existsSync(join(dir, 'scripts', 'tree-manifest.mjs')) ? node(dir, 'scripts/tree-manifest.mjs') : null
+  if (tree) return refused(`the snapshot of its tree: ${tree}`)
+  // the guard of two places comes with the lines the element had before it: HEAD still stands without the guard, so git tells them apart
+  const debt = ask(dir, 'cat-file', '-e', `HEAD:${GUARD}`) === null && existsSync(join(dir, GUARD)) ? node(dir, GUARD, '--adopt') : null
+  if (debt) return refused(`check:two-places --adopt: ${debt}`)
+  git(dir, 'add', '-A')
+  const files = list(git(dir, 'diff', '--cached', '--name-only', 'HEAD'))
+  if (files.length) git(dir, 'commit', '-q', '-m', message)
+  return { files, got }
 }
 
 /** One program of the element → { rc, out }; its log grows meanwhile. */
@@ -90,8 +126,8 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
   if (!since && !paths.length) { console.log('===TEMPLATE_USAGE=== rollout <kind> <vX.Y.Z> --in-workshop --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--with-own-commits a,b] [--dry]'); return 1 }
   if (since && ask(shop, 'rev-parse', `${since}^{commit}`) === null) { console.log(`===TEMPLATE_FAIL=== the workshop has no tag ${since}`); return 1 }
   const change = since ? changedSince(shop, since, version) : { take: [], drop: [] }
-  const take = paths.length ? paths : change.take, drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
-  const lay = layer({ shop, version, paths: take, mergeBase: flag('--merge-base') ?? since, leaveConflicts: has('--leave-conflicts'), prebuild: true })
+  const take = (paths.length ? paths : change.take).filter((p) => !MADE.includes(p)), drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
+  const lay = layer({ shop, version, paths: take, mergeBase: flag('--merge-base') ?? since, leaveConflicts: has('--leave-conflicts'), prebuild: true, leaveAbsent: !paths.length })
   const message = flag('--message') ?? `files of the ${kind} template ${version}`, norm = (u) => String(u ?? '').replace(/\.git$/, '').replace(/\/+$/, '').toLowerCase()
   const logs = join(root, 'logs', 'rollout'); mkdirSync(logs, { recursive: true })
   const greens = join(root, 'data', 'workshop', '.prebuild-green.json'), green = () => { try { return JSON.parse(readFileSync(greens, 'utf8')) } catch { return {} } }
@@ -109,25 +145,13 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
     }
     if (stood.refused) { red.push([s.id, stood.refused]); continue }
     if (stood.own.length && !withOwn.has(s.id)) { red.push([s.id, `commits of its own after ${s.version}: ${stood.own.join(', ')} — they go out with it by name: --with-own-commits ${s.id}`]); continue }
-    const got = lay(dir), back = () => { git(dir, 'reset', '-q', '--hard'); for (const p of got.created) { rmSync(join(dir, p), { force: true }); dropEmptyParents(dir, p) } }
-    if (got.refused) { back(); red.push([s.id, got.refused]); continue }
-    for (const p of drop) if (list(ask(dir, 'ls-files', '--', p)).length) git(dir, 'rm', '-r', '-q', '-f', '--', p)
-    // the instruction and everything its generator carries: the common part from the core, the element's own sections stay
-    const text = ask(root, 'rev-parse', '--git-dir') && existsSync(join(root, 'lib', 'instructions', 'element', 'build.mjs')) && existsSync(join(dir, 'CLAUDE.md'))
-      ? (() => { try { return execFileSync(process.execPath, [join(root, 'lib', 'instructions', 'element', 'build.mjs'), 'element', dir], { env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { return { bad: String(e.stdout || e.stderr || e.message).trim().split('\n').pop() } } })() : ''
-    if (typeof text === 'object') { git(dir, 'add', '-A'); git(dir, 'reset', '-q', '--hard'); red.push([s.id, `the instruction: ${text.bad}`]); continue }
-    git(dir, 'add', '-A')
-    // the guard of two places comes with the lines the element had before it: HEAD still stands without the guard, so git tells them apart
-    if (ask(dir, 'cat-file', '-e', 'HEAD:scripts/check-two-places.mjs') === null && existsSync(join(dir, 'scripts', 'check-two-places.mjs'))) {
-      try { execFileSync(process.execPath, ['scripts/check-two-places.mjs', '--adopt'], { cwd: dir, env: clean, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { git(dir, 'add', '-A'); git(dir, 'reset', '-q', '--hard'); red.push([s.id, `check:two-places --adopt: ${String(e.stderr || e.stdout || e.message).trim().split('\n').pop()}`]); continue }
-      git(dir, 'add', '-A')
-    }
-    const files = list(git(dir, 'diff', '--cached', '--name-only', 'HEAD')), waits = list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))
-    if (files.length) git(dir, 'commit', '-q', '-m', `${message} ${mark}`)
+    const { refused, files, got } = dress(root, dir, { lay, drop, message: `${message} ${mark}` })
+    if (refused) { red.push([s.id, refused]); continue }
+    const waits = list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))
     if (!files.length && !waits && !stood.own.length) { console.log(`· ${s.id} ${s.version}: already current`); continue }
     if (got.left.length) left.push([s.id, got.left])
     ready.push({ s, dir, own: stood.own })
-    console.log(`· ${s.id} ${s.version}: ${files.length || 'no'} new file(s)${got.behind.length ? `, ${got.behind.length} were only behind` : ''}${got.steps.length ? `, prebuild + ${got.steps.map((x) => x.replace(/^node /, '')).join(', ')}` : ''}${stood.own.length ? `, with its own ${stood.own.join(', ')}` : ''}`)
+    console.log(`· ${s.id} ${s.version}: ${files.length || 'no'} new file(s)${got.behind.length ? `, ${got.behind.length} were only behind` : ''}${got.absent.length ? `, lives without ${got.absent.length} older one(s) of the template` : ''}${got.steps.length ? `, prebuild + ${got.steps.map((x) => x.replace(/^node /, '')).join(', ')}` : ''}${stood.own.length ? `, with its own ${stood.own.join(', ')}` : ''}`)
   }
 
   // a clone that came just now is let out by nobody unproven, like every other one (1036-2)
