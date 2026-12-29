@@ -124,11 +124,11 @@ async function season({ w, pen, heard, person }) {
   heard('night-0230', '«каждую ночь в 02:30», the hour that comes twice (31 October)', [first], person, n)
 }
 
-/** Nobody has said where the person is: an hour is not taken, a distance is. */
+/** Nobody has said where the person is: an hour is not taken, and the refusal says what to do; a distance is taken. */
 async function unknown({ w, pen, heard, row }) {
   w.zone(null)
   const r = w.run('calendar.mjs', 'add', '--event', 'node-notice', '--name', 'nobody-14', '--message', 'nobody-14', '--time', '14:00', '--repeat', 'once', '--start', '2026-12-30')
-  row(r.rc !== 0 && /npm run clock/.test(r.out), 'an hour while nobody confirmed the clock', r.rc === 0 ? 'taken in silence, by the hour of the server' : r.out.split('\n').at(-1).slice(0, 170))
+  row(r.rc !== 0 && /npm run clock|--tz /.test(r.out), 'an hour while nobody confirmed the clock', r.rc === 0 ? 'taken in silence, by the hour of the server' : r.out.split('\n').at(-1).slice(0, 170))
   const at = w.now()
   if (!pen('nobody-2h', '«через два часа» while nobody confirmed the clock', '--in', '2h')) return
   await w.walk(at + 2 * HOUR + 5 * MINUTE, [at + 2 * HOUR], { leap: true })
@@ -225,9 +225,11 @@ async function moved({ w, pen, heard, row, person }) {
   row(stays.ok && stays.kept?.tz === lon && !other.moved && (await settle(3)) === 2, '«Остаюсь по Лондону»: the clock goes on, and a new device in Madrid does not ask the same', `${stays.kept?.tz}, ${other.road}`)
 }
 
-/** A calendar of before the zones: a matter's hour stands there turned into the machine's, a plain one as it was said; then the person confirms their clock. */
+/** A calendar of before the zones: a matter's hour stands there turned into the machine's, a plain one as it was said; then the person confirms their clock. A native element kept hours of the machine alone (the deep memory's
+ *  were turned into them, 902-3): they stay by it. */
 async function before({ w, heard, row, machine, person }) {
-  const day = dayIn(w.now(), person, 1), at = moment(day, '14:00', person), said = moment(day, '16:00', person), eight = moment(day, '08:00', person)
+  const day = dayIn(w.now(), person, 1), at = moment(day, '14:00', person), said = moment(day, '16:00', person), eight = moment(day, '08:00', person), machines = moment(day, '16:00', machine)
+  const native = !existsSync(join(folder, 'lib', 'cron', 'zoned.mjs')), rings = native ? machines : said
   const matters = w.has('projects.mjs') ? [['old-14', at], ['old-08', eight]].filter(([id, t]) => { const [d, h] = wall(t, person).split(' '); return w.run('projects.mjs', 'add', 'customers/new', id, '--text', id, '--at', `${d} ${h}`, '--event', id).rc === 0 }) : []
   w.zone(null)
   const old = w.plan().schedules.map((s) => { // as the version before wrote them: no zone, a matter's hour by the machine's wall
@@ -239,7 +241,8 @@ async function before({ w, heard, row, machine, person }) {
   w.calendar({ repeatsPaused: false, schedules: [...old, { id: 'plain-16', event: 'node-notice', name: 'plain-16', message: 'plain-16', saidAt: new Date(w.now()).toISOString(), time: '16:00', repeat: 'once', start: day, enabled: true }] })
   await w.walk(w.now() + 3 * MINUTE)
   w.zone(person)
-  await w.walk(said + 10 * MINUTE, [eight, at, said, moment(day, '16:00', machine), moment(day, '08:00', machine)], { leap: true })
+  await w.walk(rings + 10 * MINUTE, [eight, at, said, machines, moment(day, '08:00', machine)], { leap: true })
+  if (native) return heard('plain-16', 'an hour of before stays by the clock of the machine that wrote it', [rings], machine)
   if (matters.length) { heard('old-14', 'a matter’s hour of before keeps its moment', [at], person); heard('old-08', 'a matter’s daily hour of before: 08:00 of the person', [eight], person) }
   heard('plain-16', 'a plain hour of before is read as it was said', [said], person)
   const z = w.plan().zoned

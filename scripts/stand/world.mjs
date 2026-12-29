@@ -40,7 +40,7 @@ const write = (file, text) => { mkdirSync(dirname(file), { recursive: true }); w
  */
 export async function world({ folder, server, machine, person, at, loud = false }) {
   const base = mkdtempSync(join(tmpdir(), 'two-places-'))
-  const el = join(base, 'element'), svc = join(base, 'svc'), clock = join(base, 'clock.json'), tg = join(svc, 'channel', 'telegram'), bin = join(base, 'bin')
+  const el = join(base, 'element'), svc = join(base, 'svc'), clock = join(base, 'clock.json'), lived = join(base, 'beat'), tg = join(svc, 'channel', 'telegram'), bin = join(base, 'bin')
   // the element's folder as on a node: its commands and its settings are a copy (a command finds its folder by where it lies, and nothing it writes
   // may reach the workshop), the rest is looked at through links; the data begin empty
   mkdirSync(el)
@@ -85,9 +85,10 @@ export async function world({ folder, server, machine, person, at, loud = false 
     PORT: String(own), HOSTNAME: '127.0.0.1',
   }
   const log = []
-  const child = spawn(process.execPath, [server], { cwd: el, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  const child = spawn(process.execPath, [server], { cwd: el, env: { ...env, STAND_BEAT: lived }, stdio: ['ignore', 'pipe', 'pipe'] })
   for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { log.push(String(d)); if (loud) process.stdout.write(d) })
-  const beat = () => { try { return statSync(join(el, 'data', 'cron-beat')).mtimeMs } catch { return 0 } }
+  /** How far its server has lived: by the mark its own clock leaves, else by the timers of its process. */
+  const beat = () => { try { return statSync(join(el, 'data', 'cron-beat')).mtimeMs } catch { try { return Number(readFileSync(lived, 'utf8')) } catch { return 0 } } }
   /** The element's own minute clock has begun that minute. */
   const reached = async (t) => { for (let i = 0; beat() < t; i++) { if (i > 1500 || child.exitCode !== null) throw new Error(`the element's clock did not come to ${new Date(t).toISOString()}\n${log.join('').slice(-1500)}`); await wait(10) } }
   /**

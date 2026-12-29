@@ -35,13 +35,12 @@ else {
 plan.schedules.push(e); writeFileSync(file, JSON.stringify(plan)); console.log('===CALENDAR_OK=== ' + e.id)
 `
 /** Every minute: the first moment at which the entry's wall shows its hour or a later one of its day; an hour that was gone when it was set is not made up for. */
-const SERVER = `const { mkdirSync, readFileSync, utimesSync, writeFileSync } = require('node:fs')
+const SERVER = `const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
 const el = process.env.ELEMENT_DIR, rung = new Set()
 import(join(el, 'lib', 'cron', 'hours.mjs')).then(({ deaf, wall, zone }) => {
   const minute = async () => {
-    const now = Date.now(), t = now - (now % 60000), beat = join(el, 'data', 'cron-beat')
-    try { utimesSync(beat, now / 1000, now / 1000) } catch { writeFileSync(beat, ''); utimesSync(beat, now / 1000, now / 1000) }
+    const now = Date.now(), t = now - (now % 60000)
     for (const e of JSON.parse(readFileSync(join(el, 'data', 'cron.json'), 'utf8')).schedules) {
       const tz = e.tz ?? zone(), day = e.at ? 'at' : wall(t, tz).slice(0, 10)
       const due = e.at ? e.at - (e.at % 60000) <= t : (e.repeat === 'once' ? day === e.start : day >= e.start) && wall(t, tz).slice(11) >= e.time && wall(e.made, tz) < day + ' ' + e.time
