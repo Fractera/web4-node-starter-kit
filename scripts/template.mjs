@@ -27,7 +27,7 @@
 //        element whose HEAD is its pin plus commits of its own agent (made on the core's task, meant for release) is rolled too — the
 //        new tag carries both; never a default. --leave-conflicts: a path whose merge (--merge-base) conflicts in an element stays as the
 //        element has it, named by ===TEMPLATE_LEFT=== for its own agent; the rest goes on.
-//   offer <custom|native> <element id> [--dry]
+//   offer <custom|native> <element id> [--note "<what else the core asks of this element>"] [--dry]
 //        859: a BORN element of that template takes the pinned tag ITSELF — the core never writes into a born element (its code is its
 //        agent's). The core names the tag it last took (registry `templateTaken`, else `born.version`), the pinned tag and how many paths
 //        changed between them, and wakes its agent with the task: fetch the tag, merge those paths with git merge-file (base = the last
@@ -525,6 +525,11 @@ if (cmd === 'offer' || cmd === 'taken') {
     // but its tree stayed as text in current-step.md and quiz.json had no `tree` — the Pult and the bots saw no quiz. A changed skill asks
     // the element to bring its own data to the skill's form in the same merge.
     `A changed skill applies to your data now: read each skill this release changes; if it changes the form of your data (the product quiz's \`tree\` in development-docs/product/quiz.json is one), bring your existing data to that form in the same work — e.g. a quiz tree kept elsewhere moves into quiz.json \`tree\` with its numbers and marks as they are, then \`npm run quiz:tree\` must pass — and commit it separately «Bring <what> to the form of <skill>».`,
+    // 1036-1: an element with code of its own takes the guard of two places together with the lines it already had. Git tells the old ones from the
+    // new ones, so the merge is committed first; without this line its agent mends by hand what is lawfully its old debt.
+    gitOk(shop, ['cat-file', '-e', `${baseRef}:scripts/check-two-places.mjs`]) === null && gitOk(shop, ['cat-file', '-e', `${target}:scripts/check-two-places.mjs`]) !== null
+      ? 'The guard check:two-places comes to you with this release. Commit the merge first; then ONCE `npm run check:two-places -- --adopt` takes in the lines your own code had before the guard (scripts/two-places-own.json), commit that file, and only then run the whole prebuild. A line written since then is mended, never taken in.' : '',
+    flag('--note') ? `The core asks of you in the same work: ${flag('--note')}` : '',
     `Then run your prebuild (RC=0), commit in English «Take the ${kind} template ${target}», do NOT deploy.${retired ? ` After your report the core records it (npm run template -- taken ${kind} ${id} ${target}) and your born origin stays ${entry.born.from} ${base}.` : ''} Report with npm run reply-core in at most 6 lines: the commit hash, the prebuild result, the conflicts and how you resolved them.`,
   ].filter(Boolean).join('\n')
   if (DRY) { console.log(text); console.log(`===TEMPLATE_DRY_OK=== offer ${id}: ${base} → ${target}, ${changed.length} path(s); nobody woken`); process.exit(0) }
