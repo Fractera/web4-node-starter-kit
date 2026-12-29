@@ -64,7 +64,7 @@ async function life(title, server, { machine, person, at }, what) {
       const at = w.heard.slice(from).filter((h) => h.text.includes(id)), got = at.map((h) => h.at - (h.at % MINUTE))
       const say = (t) => `${wall(t, zone).slice(5)} in ${CITY[zone]}${zone === machine ? '' : ` (${wall(t, machine).slice(11)} on the server)`}`
       if (got.length === due.length && got.every((t, i) => t === due[i])) return row(!at.some((h) => /Опоздало|Late after/.test(h.text)), words, `rang ${due.map(say).join(' and ')}`)
-      row(false, words, got.length ? `rang ${got.map(say).join(' and ')}; it was to ring ${due.map(say).join(' and ')}: ${away(got[0] - due[0])}` : `never rang; it was to ring ${due.map(say).join(' and ')}`)
+      row(false, words, got.length ? `rang ${got.map(say).join(' and ')}; it was to ring ${due.map(say).join(' and ')}${got[0] === due[0] ? '' : `: ${away(got[0] - due[0])}`}` : `never rang; it was to ring ${due.map(say).join(' and ')}`)
     }
     await what({ w, pen, heard, row, machine, person })
   } catch (e) { row(false, title, String(e.message).slice(0, 900)) } finally { w?.end() }
@@ -74,11 +74,11 @@ async function life(title, server, { machine, person, at }, what) {
 /** The day of his sentence. */
 async function firstDay({ w, pen, heard, row, machine, person }) {
   const at = w.now(), day = dayIn(at, person, 1), theirs = (time, zone = person) => moment(day, time, zone), due = []
-  const say = (id, words, t, wrong, ...more) => { if (pen(id, words, ...more)) due.push([id, words, [t], [t, ...wrong]]) }
+  const say = (id, words, t, looked, ...more) => { if (pen(id, words, ...more)) due.push([id, words, [t], [t, ...looked]]) } // `looked` — the other minutes to go through one by one
   say('dated-14', '«завтра в 14:00», the calendar', theirs('14:00'), [theirs('14:00', machine)], '--time', '14:00', '--repeat', 'once', '--start', day)
   say('two-hours', '«через два часа»', at + 2 * HOUR, [], '--in', '2h')
   const eight = [0, 1].map((n) => moment(dayIn(at, person, n), '08:00', person)).find((t) => t > at)
-  say('daily-08', '«каждый день в 08:00»', eight, [moment(day, '08:00', machine), moment(dayIn(at, person), '08:00', machine)], '--time', '08:00', '--repeat', 'daily', '--start', dayIn(at, person))
+  say('daily-08', '«каждый день в 08:00»', eight, [eight + 24 * HOUR, moment(day, '08:00', machine), moment(dayIn(at, person), '08:00', machine)], '--time', '08:00', '--repeat', 'daily', '--start', dayIn(at, person))
   if (w.has('projects.mjs')) {
     const words = '«завтра в 15:00», a matter', r = w.run('projects.mjs', 'add', 'customers/new', 'matter-15', '--text', 'matter-15', '--at', `${day} 15:00`, '--event', 'matter-15')
     if (r.rc === 0) due.push(['matter-15', words, [theirs('15:00')], [theirs('15:00'), theirs('15:00', machine)]])
