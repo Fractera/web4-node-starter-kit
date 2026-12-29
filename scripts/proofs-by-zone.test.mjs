@@ -89,5 +89,11 @@ try {
     at({}); const m = run(['--proven', 'HEAD']); assert.equal(m.rc, 1); assert.match(m.last, /never lived through with the server and the person in two places/)
     at({ stand: true }); assert.equal(run(['--proven', 'HEAD']).rc, 0)
   })
+  t('1036-3: the module that counts the moment is the core\'s, byte for byte: a copy with one more line neither runs nor leaves; the core\'s own does', () => {
+    const own = readFileSync(join(dirname(IT), '..', 'lib', 'node', 'moment.cjs'), 'utf8'), proven = (sha) => writeFileSync(env.PROOFS_ZONES_RECORD, JSON.stringify({ [sha]: { at: '2026-12-29', tests: 1, zones: ['Asia/Vladivostok'], stand: true } }))
+    put('lib/cron/moment.cjs', `${own}// a rule of my own\n`); proven(commit('a copy that went its own way'))
+    for (const r of [run(), run(['--proven', 'HEAD'])]) { assert.equal(r.rc, 1, r.out); assert.match(r.last, /its lib\/cron\/moment\.cjs is not lib\/node\/moment\.cjs of the core/) }
+    put('lib/cron/moment.cjs', own); proven(commit('the core\'s')); assert.equal(run(['--proven', 'HEAD']).rc, 0)
+  })
   console.log(`===PROOFS_BY_ZONE_TEST_OK=== ${n}`)
 } finally { rmSync(base, { recursive: true, force: true }) }

@@ -13,6 +13,8 @@
 // 1036-2: a folder that keeps a calendar (`lib/cron`) also lives through its days with the server in one place and the person in another
 // (scripts/stand-two-places.mjs): without that day it is not on record. A site without a prebuild is proven by its `test`; a folder of
 // built pages alone runs nothing and is said to be so.
+// 1036-3: one module counts the moment of a calendar entry for the whole node. A folder whose copy of it is not the core's, byte for byte, is refused
+// here and at the push: an element and the core would read one entry as two different minutes.
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -40,11 +42,16 @@ const record = () => { try { return JSON.parse(readFileSync(RECORD, 'utf8')) } c
 /** A file no test reads: the words of the project and the mark of the release itself. */
 const words = (p) => p === 'RELEASE.json' || p.endsWith('.md') || p.startsWith('development-docs/')
 const end = (code, line) => { console.log(line); process.exit(code) }
+const MOMENT = 'lib/cron/moment.cjs'
+/** Another module than the core's, by the hash git gives a file. @param {string | null} blob */
+const another = (blob) => Boolean(blob) && blob !== git(ROOT, 'hash-object', 'lib/node/moment.cjs')
+const ANOTHER = `its ${MOMENT} is not lib/node/moment.cjs of the core: change it there, then npm run instruction:element -- templates (a native element: element <its folder>)`
 
 const args = process.argv.slice(2)
 if (args[0] === '--proven') {
   const here = process.cwd(), sha = git(here, 'rev-parse', '--verify', '-q', `${args[1]}^{commit}`)
   if (!sha) end(1, `===PROOFS_BY_ZONE_MISSING=== no commit «${args[1]}» here`)
+  if (another(git(here, 'rev-parse', '--verify', '-q', `${sha}:${MOMENT}`))) end(1, `===PROOFS_BY_ZONE_MISSING=== ${sha.slice(0, 8)}: ${ANOTHER}`)
   const calendar = Boolean(git(here, 'ls-tree', sha, 'lib/cron')) // it lives by hours: the tests alone prove too little
   for (const [c, r] of Object.entries(record()).reverse()) {
     if (calendar && !r.stand) continue
@@ -60,6 +67,7 @@ const dir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '
 const line = (() => { try { const { scripts } = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')); return scripts?.prebuild ?? scripts?.test ?? '' } catch { return null } })()
 const code = line === null ? paths(git(dir, 'ls-files')).filter((p) => /\.([mc]?tsx?|[mc]js|jsx|sh|py)$/.test(p)) : []
 if (line === null && (code.length || !git(dir, 'rev-parse', 'HEAD'))) end(2, `===PROOFS_BY_ZONE_FAILED=== no package.json in ${dir}${code.length ? `, and code without a test: ${code.slice(0, 3).join(', ')}` : ''}`)
+if (existsSync(join(dir, MOMENT)) && another(git(dir, 'hash-object', MOMENT))) end(1, `===PROOFS_BY_ZONE_FAILED=== ${ANOTHER}`)
 const steps = stepsOf(line ?? '', { hasBin: (name) => existsSync(join(dir, 'node_modules', '.bin', name)) })
 if (!steps) end(2, `===PROOFS_BY_ZONE_FAILED=== the line of prebuild in ${dir} cannot be cut into steps (lib/deploy/install-check.cjs stepsOf)`)
 // a guard's test of itself knows no clock; the template's own runner of zones sets them itself
