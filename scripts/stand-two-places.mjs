@@ -4,7 +4,8 @@
 // person in another: its own built server, its own commands, no Chrome, no Claude account, an empty HOME. What was said is set by every pen the
 // element has; what is compared is the MOMENT the person hears it, counted apart from the element's code (scripts/stand/world.mjs `moment`).
 //
-//   node scripts/stand-two-places.mjs <folder> [--life <n>] [--loud]    the folder of a template or of a native element; it is built when it changed
+//   node scripts/stand-two-places.mjs <folder> [--life <n>[,<n>]] [--loud]    the folder of a template or of a native element; it is built when it changed
+// The stand itself is held by scripts/stand-two-places.test.mjs: a small element that counts right, one that lives by its machine, one that is deaf.
 //
 // Who asks: scripts/proofs-by-zone.mjs, for a folder that keeps a calendar: without this day its commit does not leave the workshop.
 import { spawnSync } from 'node:child_process'
@@ -14,7 +15,7 @@ import { basename, join, resolve } from 'node:path'
 import { dayIn, MINUTE, moment, wall, world } from './stand/world.mjs'
 
 const HOUR = 60 * MINUTE
-const args = process.argv.slice(2), pick = args.includes('--life') ? Number(args[args.indexOf('--life') + 1]) : null
+const args = process.argv.slice(2), pick = args.includes('--life') ? args[args.indexOf('--life') + 1].split(',').map(Number) : null
 const folder = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--life') ?? '.')
 const end = (code, line) => { console.log(line); process.exit(code) }
 const PAIRS = [
@@ -140,7 +141,7 @@ const lives = [
   () => life('They fly from Vladivostok to New York', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: '2026-12-29T21:45:00Z' }, flight),
   () => life('The nights the clocks change in Madrid, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-03-27T01:00:00Z' }, season),
   () => life('Nobody has confirmed the clock yet', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, unknown),
-].filter((_, i) => pick === null || pick === i)
+].filter((_, i) => pick === null || pick.includes(i))
 // three worlds side by side: each is a server of its own, and the node beside them must have its memory
 await Promise.all([0, 1, 2].map(async () => { while (lives.length) await lives.shift()() }))
 const red = rows.filter((r) => !r.ok)
