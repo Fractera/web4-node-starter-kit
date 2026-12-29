@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-29, 15:40: 1036-3 is closed; of 1036-4 the names, the rule and the pen are written, the door is next)
+## Letter to my next session — THE CURRENT ONE (2026-12-29, 15:31: 1036-3 is closed; of 1036-4 the names, the rule and the pen are written, the door is next)
 
 **START HERE.** Effort max, by his word. His words, verbatim: **5939** (13:25) «Согласовано, из еняния в работу. Также ты же помнишь про стартовую часть проблемы? Внесение изменений в ядро и бла-бла-бла чтобы архитектура знала о том что элементы живут в разных временных пространственных и физических слоях» · **5942** (13:27) «Работаем» · **5990** (15:11) «Продолжай». He was told: **the first live screen with the clock this evening, about six** (5940) — that is 1036-4, now; 5994 (15:21) told him that the calendar is written and the clock on the home comes next.
 
