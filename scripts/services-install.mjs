@@ -74,6 +74,7 @@ const wall = createRequire(import.meta.url)('../lib/hosting/element-wall.cjs')
 const LIVE_LOG = process.env.FRACTERA_LIVE_LOG || null
 // 1032: what is checked at an install and how a failure names itself; a question to a server goes over its own connection and always ends.
 const installCheck = createRequire(import.meta.url)('../lib/deploy/install-check.cjs')
+const { proofEnv } = createRequire(import.meta.url)('../lib/deploy/proof-factor.cjs')
 const elementCode = createRequire(import.meta.url)('../lib/deploy/element-code.cjs')
 const { probe } = createRequire(import.meta.url)('../lib/deploy/node-check.cjs')
 /** Held to the last line: a wait that holds nothing would end this process in its middle, silently (as the updater of 28 Dec 2026). */
@@ -683,11 +684,22 @@ async function act(id, dir, step, cmd, args, { env = {}, proof = false, what = '
   }
   return r.rc === 0 ? null : { step, out: r.out, proof }
 }
+/**
+ * 1036-2: a person's server is no judge of a test. Somebody's commit is proven here by one fixed clock, never by the zone of this machine, and a
+ * limit inside a test is taken as many times as this machine is slower than the one it was written on (lib/deploy/proof-factor.cjs).
+ */
+let slowSaid = false
+function forProof(env) {
+  const world = proofEnv()
+  if (!slowSaid && world.PROOF_FACTOR !== '1') say(`  эта машина медленнее той, где пишут тесты, в ${world.PROOF_FACTOR} раза: времени тестам дано во столько же раз больше`)
+  slowSaid = true
+  return { ...env, ...world }
+}
 /** The element's own checks, each by its name. → null, or the one that failed. */
 async function checksOf(id, dir, plan, env) {
   const t0 = Date.now()
   for (const s of plan.steps) {
-    const bad = await act(id, dir, s.text, s.cmd, s.args, { env, proof: s.proof, what: 'check' })
+    const bad = await act(id, dir, s.text, s.cmd, s.args, { env: s.proof ? forProof(env) : env, proof: s.proof, what: 'check' })
     if (bad) return bad
   }
   if (plan.steps.length) say(`  проверок пройдено: ${plan.steps.length} за ${Math.round((Date.now() - t0) / 1000)} с${plan.left ? `; тесты (${plan.left}) прошли там, где эта версия выпущена` : ''}`)

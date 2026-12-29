@@ -44,7 +44,7 @@
       "why": "the install agent speaks from the very computer the node is being put on"
     }
   ],
-  "total": 421,
+  "total": 433,
   "owed": {
     "desktop": {
       ".claude/skills/review-page/shots.mjs": 1,
@@ -330,6 +330,18 @@
     "silence": {
       "lib/agent-kit/route-hook.cjs": 1,
       "lib/agent-kit/stop-line.cjs": 1
+    },
+    "limit": {
+      "scripts/guard-wait.test.mjs": 1,
+      "scripts/home-rules.test.mjs": 1,
+      "scripts/hosting-launch.test.mjs": 2,
+      "scripts/install-e2e.test.mjs": 2,
+      "scripts/launch-footprint.test.mjs": 1,
+      "scripts/node-update.test.mjs": 1,
+      "scripts/old-node.test.mjs": 1,
+      "scripts/terminal-auth.test.mjs": 1,
+      "scripts/tools-lifecycle.test.mjs": 1,
+      "scripts/version-back.test.mjs": 1
     }
   }
 }

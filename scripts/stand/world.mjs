@@ -29,6 +29,7 @@ export function moment(day, time, zone) {
   throw new Error(`no such hour: ${want} ${zone}`)
 }
 /** The day on that wall, so many days on. */
+// @utc — days are counted on from noon of a day that was read off the wall: the name of a day, no clock
 export const dayIn = (t, zone, on = 0) => new Date(Date.parse(`${wall(t, zone).slice(0, 10)}T12:00:00Z`) + on * 864e5).toISOString().slice(0, 10)
 
 const write = (file, text) => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(`${file}.new`, text); renameSync(`${file}.new`, file) }

@@ -48,8 +48,8 @@ Write it into the step's plan as a table before the build; every touched cell ge
 
 | The machine's clock and speed | What differs there |
 |---|---|
-| another time zone | «today», the edge of a day and a test's «now» fall on another day (✗ 2026-12-28, the mail: green here, red in Berlin and Tokyo) → `npm run proofs:zones`, below §2 |
-| slower cores | a limit measured here ends a good test or a good wait there (✗ the same day: 240 s given, 303 s needed) → the limit comes from that machine, or the step says where it stands instead |
+| another time zone | «today», the edge of a day and a test's «now» fall on another day (✗ 2026-12-28, the mail: green here, red in Berlin and Tokyo); an hour a person named rings by the server's wall (✗ every release up to v0.3.344) → `npm run proofs:zones` with the stand «Madrid–Vladivostok», below §2 |
+| slower cores | a limit measured here ends a good test or a good wait there (✗ the same day: 240 s given, 303 s needed) → in a test `limit(ms)` of `scripts/proof-limit.mjs`, the node times its machine and gives the factor; elsewhere the limit comes from that machine, or the step says where it stands instead |
 
 | A node that takes an update | What only it shows |
 |---|---|
@@ -67,9 +67,9 @@ The update's own stand holds every row of the last table as a case: `scripts/nod
   (`server-wall` §6.3, every command behind the `pwd -P` check).
 - The live address: `curl -s -o /dev/null -D -` the exact path on the live server and follow every redirect — the rule must match what
   the gate really sees.
-- The tests in other time zones: `npm run proofs:zones` (the core) or `npm run proofs:zones -- <the clone>` (a native element before its tag); a template's `release` runs it
-  itself. Released code is not tested again where it is installed (1032), so what the release missed nobody catches later; `.githooks/pre-push` takes no commit
-  of the core into Fractera's `main` without its record.
+- The tests in other places: `npm run proofs:zones` (the core) or `npm run proofs:zones -- <the clone>`: every test in Madrid, Vladivostok, Kolkata and Los
+  Angeles, and for a folder with a calendar a day of its life with the server and the person apart. Released code is not tested again where it is installed
+  (1032), so what the release missed nobody catches later: git takes no unproven commit of the core or of a workshop's clone into a repository of Fractera.
 - What only the live server can prove is named in the plan as «after the update», with the exact check and who presses what.
 
 - The types of the whole core, before every core build and in every script that starts one: `npm run check:types` → RC=0, in the
