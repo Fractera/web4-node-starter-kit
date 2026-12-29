@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import type { A2ADoor, ElementPassport as Passport } from "@/lib/a2a/element-passport"
+import { placesOf, type A2ADoor, type ElementPassport as Passport } from "@/lib/a2a/element-passport"
 import type { ElementPassportUi } from "../_i18n/element-passport.i18n"
 import { SubscriptionsView } from "./subscriptions-view.client"
 import { CronCalendar } from "./cron-calendar.client"
@@ -74,7 +74,7 @@ export function ElementPassport({ view, passport, ui, lang = "en", nodeElements,
         {/* 551-3: «Использовать автоматизацию» — поле `automation.cron` паспорта; у черновика (без паспорта) переключателя нет. */}
         {item && passport ? <CronSwitch item={item} ui={cronSwitchUi(lang)} /> : null}
         {passport?.cron
-          ? <CronCalendar plan={passport.cron} lang={lang} ui={ui.cron} />
+          ? <CronCalendar plan={passport.cron} places={placesOf(passport.cron, lang)} lang={lang} ui={ui.cron} />
           : <p className="text-sm text-muted-foreground" data-cron-empty>{ui.cron.empty}</p>}
       </div>
     )

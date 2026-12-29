@@ -1,5 +1,5 @@
 import { join } from "node:path"
-import { folderAutomation, type CronPlan } from "@/lib/a2a/element-passport"
+import { folderAutomation, placesOf, type CronPlan } from "@/lib/a2a/element-passport"
 import allClocks from "@/lib/web4-items/all-clocks.cjs"
 import { CronCalendar } from "./cron-calendar.client"
 import { ScheduleTask } from "./schedule-task.client"
@@ -23,11 +23,12 @@ export function AutomationView({ lang, view }: { lang: string; view: "cron" | "s
   // 697-1 (владелец 2026-11-08: «проверить что все возможные задачи из элементов переносится на главный холст Cron событий»): на холсте
   // главного агента — и настоящие записи каждого элемента (не заготовки шаблона), с именем элемента и его журналом; исполняет их сам
   // элемент, ядро только показывает (`lib/web4-items/all-clocks.cjs`).
+  // 1036-8: the canvas is drawn on the architect's own wall; the entries of an element whose person lives by another clock carry both hours.
   const part = allClocks.canvasPart(process.cwd()) as Pick<CronPlan, "events" | "schedules" | "runs">
   const merged: CronPlan | null = cron || part.schedules.length
-    ? { repeatsPaused: cron?.repeatsPaused ?? false, events: [...(cron?.events ?? []), ...part.events], schedules: [...(cron?.schedules ?? []), ...part.schedules], runs: [...(cron?.runs ?? []), ...part.runs] }
+    ? { repeatsPaused: cron?.repeatsPaused ?? false, wall: cron?.wall ?? allClocks.architectsWall(process.cwd()), readAt: cron?.readAt ?? Date.now(), events: [...(cron?.events ?? []), ...part.events], schedules: [...(cron?.schedules ?? []), ...part.schedules], runs: [...(cron?.runs ?? []), ...part.runs] }
     : null
   return merged
-    ? <div className="my-4" data-automation-cron data-element-entries={part.schedules.length}><CronCalendar plan={merged} lang={lang} ui={cronUi} /></div>
+    ? <div className="my-4" data-block="automation-cron" data-automation-cron data-element-entries={part.schedules.length}><CronCalendar plan={merged} places={placesOf(merged, lang)} lang={lang} ui={cronUi} /></div>
     : <p className="my-4 max-w-3xl text-sm text-muted-foreground" data-automation-cron="empty">{cronUi.empty}</p>
 }

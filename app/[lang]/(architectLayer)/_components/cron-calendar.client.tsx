@@ -6,14 +6,18 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import moment from "@/lib/node/moment.cjs"
+import entry from "@/lib/web4-items/entry-moments.cjs"
 import type { CronPlan, CronSchedule } from "@/lib/a2a/element-passport"
 
 // КАЛЕНДАРЬ «ПРОЦЕСС → КРОН АВТОМАТИЗАЦИИ» (шаг 465). Владелец 2026-10-12: «стандартный календарь у которого слева табло которое
 // переключает месяц и год с возможностью листать месяца и … года а справа … список дел которые как карточки аккордеона могут
 // раскрываться закрывая другие дела. … полоски размечены по 30 минут … если несколько на одно время то они делят горизонтальный
 // секция». Данные — `OWN-SERVICE-PROPS/CRON.json` элемента и его журнал `data/cron-runs.jsonl` (lib/a2a/element-passport.ts).
-// 🔒 Только показ: расписание меняется разговором с агентом элемента (терминал или Telegram). Времена — местные часы компьютера
-// узла. Таймеров здесь нет: календарь ничего не запускает, запускает сервер элемента.
+// 🔒 Только показ: расписание меняется разговором с агентом элемента (терминал или Telegram). Таймеров здесь нет: календарь ничего не запускает, запускает сервер элемента.
+// 🔒 1036-8 (Roma, 2026-12-29, Telegram 5883: «ядро находится в Мадриде браузер пользователю находится во Владивостоке … в любой точке мира»): the days and the hours are of the wall the plan names (`plan.wall`), never of the
+// device that looks or of the node's machine. Every entry comes with its own clock named, so it is a moment, and the moments are counted by the one reader the core's minute clock has (`entry-moments.cjs`): what is drawn here
+// is what rings. An entry of another clock carries both hours: «04:00 · Владивосток 14:00».
 
 export type CronUi = {
   lead: string
@@ -29,6 +33,7 @@ export type CronUi = {
   until: string
   lastRun: string
   said: string
+  clock: string
   noTasks: string
   prevYear: string
   prevMonth: string
@@ -37,62 +42,38 @@ export type CronUi = {
 }
 
 type Status = keyof CronUi["status"]
+/** One ringing of an entry: its moment, and the hour of it on the plan's wall. */
+type Ring = { s: CronSchedule; at: number; time: string }
 
 const pad = (n: number) => String(n).padStart(2, "0")
-const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-const parse = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d) }
-
-/** Бывает ли расписание в этот день (тот же расчёт, что у исполнителя элемента, lib/cron/due.ts). */
-function occursOn(s: CronSchedule, day: Date): boolean {
-  const key = ymd(day)
-  if (key < s.start || (s.until && key > s.until) || (Array.isArray(s.skip) && s.skip.includes(key))) return false // 1024: closed or moved for that day alone
-  const start = parse(s.start)
-  const dow = day.getDay()
-  switch (s.repeat) {
-    case "once": return key === s.start
-    case "daily": return true
-    case "weekdays": return dow >= 1 && dow <= 5
-    case "weekly": return dow === start.getDay()
-    case "monthly": return day.getDate() === start.getDate()
-    // 630 (владелец 2026-11-03: «напомни мне через неделю про день рождения мамы»): день рождения повторяется раз в год.
-    case "yearly": return day.getDate() === start.getDate() && day.getMonth() === start.getMonth()
-  }
-}
-
-// 697-6 (показ владельцу 2026-11-08: запись «Сделать зарядку» создана в 18:36, а её сегодняшние 07:30 календарь назвал «пропущено»):
-// раз записи ещё не было, её в тот момент нет и в календаре — время записи (`saidAt`) отсекает моменты раньше него.
-function existed(s: CronSchedule, day: Date): boolean {
-  if (!s.saidAt) return true
-  const [h, m] = s.time.split(":").map(Number)
-  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m).getTime() >= Date.parse(s.saidAt)
-}
-
+/** So many months on: «2026-12», 1 → «2027-01». */
+const monthOn = (month: string, n: number) => { const [y, m] = month.split("-").map(Number), i = y * 12 + m - 1 + n; return `${Math.floor(i / 12)}-${pad((i % 12) + 1)}` }
+// @utc — a named day has no clock: it is taken by its noon, only to be said in the reader's language
+const noon = (day: string) => new Date(`${day}T12:00:00Z`)
+const dayName = (lang: string, day: string, parts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang, { ...parts, timeZone: "UTC" }).format(noon(day))
+/** A stamp of a log or of an entry, by the plan's wall. */
+const stamp = (lang: string, iso: string, wall: string) => (Number.isNaN(Date.parse(iso)) ? iso : new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short", timeZone: wall }).format(Date.parse(iso)))
+const MONDAY = "2026-10-12"
 const slotOf = (time: string) => { const [h, m] = time.split(":").map(Number); return h * 2 + (m >= 30 ? 1 : 0) }
 
-export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string; ui: CronUi }) {
-  const today = useMemo(() => new Date(), [])
-  const [month, setMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1))
+/** `places` — the clocks the plan names, in the reader's words (`placesOf`). */
+export function CronCalendar({ plan, places, lang, ui }: { plan: CronPlan; places: Record<string, string>; lang: string; ui: CronUi }) {
+  const today = moment.wallAt(plan.readAt, plan.wall).start
+  const [month, setMonth] = useState(() => today.slice(0, 7))
   const [day, setDay] = useState(today)
   const [open, setOpen] = useState("")
   const list = useRef<HTMLDivElement>(null)
 
   const eventName = (id: string) => plan.events.find((e) => e.id === id)?.name ?? id
   const eventText = (id: string) => plan.events.find((e) => e.id === id)?.description ?? ""
-  const runOf = (s: CronSchedule, key: string) => plan.runs.filter((r) => r.schedule === s.id && r.slot === `${key}T${s.time}`).at(-1)
-  const off = (s: CronSchedule) => !s.enabled || (plan.repeatsPaused && s.repeat !== "once")
+  const place = (tz: string) => places[tz] ?? tz
 
-  function status(s: CronSchedule, d: Date): Status {
-    const key = ymd(d)
-    const run = runOf(s, key)
-    if (run) return run.ok ? "done" : "failed"
-    if (off(s)) return "paused"
-    const [h, m] = s.time.split(":").map(Number)
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m) < new Date() ? "missed" : "planned"
-  }
-
-  const tasks = plan.schedules.filter((s) => occursOn(s, day) && existed(s, day)).sort((a, b) => a.time.localeCompare(b.time))
-  const bySlot = new Map<number, CronSchedule[]>()
-  for (const s of tasks) bySlot.set(slotOf(s.time), [...(bySlot.get(slotOf(s.time)) ?? []), s])
+  const dayMonth = day.slice(0, 7)
+  const grid = useMemo(() => entry.monthOf(plan, month) as Map<string, Ring[]>, [plan, month])
+  const rings = useMemo(() => entry.monthOf(plan, dayMonth) as Map<string, Ring[]>, [plan, dayMonth])
+  const tasks = rings.get(day) ?? []
+  const bySlot = new Map<number, Ring[]>()
+  for (const r of tasks) bySlot.set(slotOf(r.time), [...(bySlot.get(slotOf(r.time)) ?? []), r])
 
   // Выбран день — список встаёт на первую задачу (без плавной прокрутки: в браузере владельца она инертна, шаг 318).
   useEffect(() => {
@@ -102,13 +83,12 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
   }, [day])
 
   // Сетка месяца: недели с понедельника.
-  const first = new Date(month.getFullYear(), month.getMonth(), 1)
-  const lead = (first.getDay() + 6) % 7
-  const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
-  const cells: (Date | null)[] = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1))]
+  const first = `${month}-01`
+  const cells: (string | null)[] = Array((noon(first).getUTCDay() + 6) % 7).fill(null)
+  for (let d = first; d.startsWith(month); d = moment.dayOn(d, 1)) cells.push(d)
   while (cells.length % 7) cells.push(null)
-  const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(lang, { weekday: "short" }).format(new Date(2026, 9, 12 + i)))
-  const shift = (months: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + months, 1))
+  const weekdays = Array.from({ length: 7 }, (_, i) => dayName(lang, moment.dayOn(MONDAY, i), { weekday: "short" }))
+  const shift = (months: number) => setMonth(monthOn(month, months))
 
   const tone: Record<Status, string> = {
     done: "border-emerald-500/60 bg-emerald-500/10",
@@ -119,29 +99,29 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
   }
 
   return (
-    <div className="flex flex-col gap-4" data-cron-calendar={plan.schedules.length}>
-      <section className="flex flex-col gap-2 rounded-lg border border-border px-4 py-3">
+    <div className="flex flex-col gap-4" data-block="cron-calendar" data-cron-calendar={plan.schedules.length} data-cron-wall={plan.wall}>
+      <section className="flex flex-col gap-2 rounded-lg border border-border px-4 py-3" data-block="cron-calendar-lead">
         <p className="text-sm">{ui.lead}</p>
         <p className="text-xs font-medium text-muted-foreground">{ui.examplesTitle}</p>
         <ul className="ml-5 list-disc text-sm text-muted-foreground">{ui.examples.map((e) => <li key={e}>«{e}»</li>)}</ul>
       </section>
       {plan.repeatsPaused && <p className="rounded-md border border-amber-500/60 bg-amber-500/10 px-3 py-2 text-sm" data-cron-paused>{ui.paused}</p>}
 
-      <div className="grid gap-4 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
-        <section className="flex flex-col gap-2 rounded-lg border border-border p-3" data-cron-month={`${month.getFullYear()}-${pad(month.getMonth() + 1)}`}>
-          <div className="flex items-center justify-between gap-1">
+      <div className="grid gap-4 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]" data-block="cron-calendar-body">
+        <section className="flex flex-col gap-2 rounded-lg border border-border p-3" data-block="cron-calendar-month" data-cron-month={month}>
+          <div className="flex items-center justify-between gap-1" data-block="cron-calendar-month-keys">
             <Button size="icon" variant="ghost" aria-label={ui.prevYear} onClick={() => shift(-12)}><ChevronsLeft /></Button>
             <Button size="icon" variant="ghost" aria-label={ui.prevMonth} onClick={() => shift(-1)}><ChevronLeft /></Button>
-            <span className="flex-1 text-center text-sm font-medium capitalize">{new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" }).format(month)}</span>
+            <span className="flex-1 text-center text-sm font-medium first-letter:uppercase">{dayName(lang, first, { month: "long", year: "numeric" })}</span>
             <Button size="icon" variant="ghost" aria-label={ui.nextMonth} onClick={() => shift(1)}><ChevronRight /></Button>
             <Button size="icon" variant="ghost" aria-label={ui.nextYear} onClick={() => shift(12)}><ChevronsRight /></Button>
           </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">{weekdays.map((w) => <span key={w}>{w}</span>)}</div>
-          <div className="grid grid-cols-7 gap-1">
+          <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground" data-block="cron-calendar-weekdays">{weekdays.map((w) => <span key={w}>{w}</span>)}</div>
+          <div className="grid grid-cols-7 gap-1" data-block="cron-calendar-days">
             {cells.map((d, i) => {
               if (!d) return <span key={i} />
-              const count = plan.schedules.filter((s) => !off(s) && occursOn(s, d) && existed(s, d)).length
-              const chosen = ymd(d) === ymd(day)
+              const count = (grid.get(d) ?? []).filter((r) => r.s.enabled).length
+              const chosen = d === day
               return (
                 <Button
                   key={i}
@@ -149,10 +129,10 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
                   variant={chosen ? "default" : "ghost"}
                   size="bare"
                   onClick={() => { setDay(d); setOpen("") }}
-                  className={cn("aspect-square flex-col rounded-md font-normal", !chosen && ymd(d) === ymd(today) && "ring-1 ring-primary")}
+                  className={cn("aspect-square flex-col rounded-md font-normal", !chosen && d === today && "ring-1 ring-primary")}
                   aria-pressed={chosen}
                 >
-                  {d.getDate()}
+                  {Number(d.slice(8))}
                   <span className={cn("mt-0.5 size-1 rounded-full", count ? (chosen ? "bg-primary-foreground" : "bg-primary") : "bg-transparent")} />
                 </Button>
               )
@@ -160,26 +140,35 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
           </div>
         </section>
 
-        <section className="flex min-w-0 flex-col gap-2 rounded-lg border border-border p-3" data-cron-day={ymd(day)}>
-          <p className="text-sm font-medium capitalize">{new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(day)}</p>
+        <section className="flex min-w-0 flex-col gap-2 rounded-lg border border-border p-3" data-block="cron-calendar-day" data-cron-day={day}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4" data-block="cron-calendar-day-title">
+            <p className="text-sm font-medium first-letter:uppercase">{dayName(lang, day, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+            <p className="text-xs" data-cron-clock>{ui.clock}: {place(plan.wall)}</p>
+          </div>
           {!tasks.length && <p className="text-xs text-muted-foreground">{ui.noTasks}</p>}
-          <div ref={list} className="relative max-h-[34rem] overflow-y-auto">
+          <div ref={list} className="relative max-h-[34rem] overflow-y-auto" data-block="cron-calendar-hours">
             <Accordion type="single" collapsible value={open} onValueChange={setOpen}>
               {Array.from({ length: 48 }, (_, slot) => {
                 const here = bySlot.get(slot) ?? []
                 return (
-                  <div key={slot} data-cron-slot={slot} className="flex min-h-8 gap-2 border-t border-border/60 py-1">
+                  <div key={slot} data-block="cron-calendar-half-hour" data-cron-slot={slot} className="flex min-h-8 gap-2 border-t border-border/60 py-1">
                     <span className="w-12 shrink-0 font-mono text-xs text-muted-foreground">{pad(Math.floor(slot / 2))}:{slot % 2 ? "30" : "00"}</span>
-                    <div className="flex min-w-0 flex-1 gap-2">
-                      {here.map((s) => {
-                        const st = status(s, day)
-                        const run = runOf(s, ymd(day))
+                    <div className="flex min-w-0 flex-1 gap-2" data-block="cron-calendar-half-hour-entries">
+                      {here.map((r) => {
+                        const { s } = r, key = `${s.id}@${r.at}` // a day of 25 hours may hold one entry twice
+                        const st = entry.stateOf(plan, r) as Status
+                        const run = entry.runOf(plan, r) as CronPlan["runs"][number] | undefined
+                        const own = entry.ownHour(s, r.at, plan.wall)
+                        const ownDay = own && own.start !== day ? `, ${dayName(lang, own.start, { day: "numeric", month: "short" })}` : ""
                         return (
-                          <AccordionItem key={s.id} value={s.id} data-cron-task={s.id} data-cron-status={st} className={cn("min-w-0 flex-1 rounded-md border px-2 last:border-b", tone[st])}>
-                            <AccordionTrigger className="py-1.5 text-sm hover:no-underline">
+                          <AccordionItem key={key} value={key} data-cron-task={s.id} data-cron-status={st} className={cn("min-w-0 flex-1 rounded-md border px-2 last:border-b", tone[st])}>
+                            <AccordionTrigger className="min-w-0 py-1.5 text-sm hover:no-underline">
                               <span className="flex min-w-0 flex-col items-start gap-0.5">
-                                <span className="font-mono text-xs">{s.time}</span>
-                                <span className="truncate">{s.name ?? eventName(s.event)}</span>
+                                <span className="text-xs tabular-nums" data-cron-hours>
+                                  {r.time}
+                                  {own && <span className="font-normal" data-cron-own={own.tz}>{` · ${place(own.tz)} ${own.time}${ownDay}`}</span>}
+                                </span>
+                                <span className="max-w-full truncate">{s.name ?? eventName(s.event)}</span>
                               </span>
                             </AccordionTrigger>
                             <AccordionContent className="flex flex-col gap-1 text-xs">
@@ -188,8 +177,9 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
                               <p><span className="text-muted-foreground">{ui.event}:</span> {eventName(s.event)}</p>
                               {!s.message && eventText(s.event) && <p className="text-muted-foreground">{eventText(s.event)}</p>}
                               <p><span className="text-muted-foreground">{ui.repeatLabel}:</span> {ui.repeat[s.repeat]} · {ui.since} {s.start}{s.until ? ` · ${ui.until} ${s.until}` : ""}</p>
-                              {s.saidAt && <p><span className="text-muted-foreground">{ui.said}:</span> {new Date(s.saidAt).toLocaleString(lang)}</p>}
-                              {run && <p><span className="text-muted-foreground">{ui.lastRun}:</span> {new Date(run.at).toLocaleString(lang)}{run.detail ? ` — ${run.detail}` : ""}</p>}
+                              {own && <p><span className="text-muted-foreground">{ui.clock}:</span> {place(own.tz)}</p>}
+                              {s.saidAt && <p><span className="text-muted-foreground">{ui.said}:</span> {stamp(lang, s.saidAt, plan.wall)}</p>}
+                              {run && <p><span className="text-muted-foreground">{ui.lastRun}:</span> {stamp(lang, run.at, plan.wall)}{run.detail ? ` — ${run.detail}` : ""}</p>}
                             </AccordionContent>
                           </AccordionItem>
                         )
@@ -200,7 +190,7 @@ export function CronCalendar({ plan, lang, ui }: { plan: CronPlan; lang: string;
               })}
             </Accordion>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 text-xs" data-block="cron-calendar-legend">
             {(Object.keys(tone) as Status[]).map((k) => <span key={k} className={cn("rounded border px-1.5", tone[k])}>{ui.status[k]}</span>)}
           </div>
         </section>

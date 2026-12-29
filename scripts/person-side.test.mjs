@@ -77,6 +77,24 @@ await t('it rang by its person\'s clock: no word that it was missed, nor after t
   bot('vlad', ['7002'], { tz: NYC, at: '2026-12-30T04:05:00Z', source: 'widget', who: '7002' }); assert.deepEqual(await tick('2026-12-30T04:10:00Z'), [], 'they changed the clock five minutes after it rang')
   put(RUNS, `${JSON.stringify({ slot: '2026-12-29T14:00', at: '2026-12-29T04:00:01.000Z', schedule: 'a', ok: true })}\n`); assert.equal((await tick('2026-12-30T04:10:00Z')).length, 1, 'yesterday\'s ringing is not today\'s')
 })
+await t('the calendar\'s page on the architect\'s wall: the fishing of Vladivostok stands on his own day and hour and both are said; what repeats there falls on his evening before', () => {
+  const s = { id: 'a', event: 'node-notice', name: 'Рыбалка', time: '14:30', repeat: 'once', start: '2026-12-30', tz: VLA, enabled: true }, daily = { id: 'd', event: 'node-notice', time: '08:00', repeat: 'daily', start: '2026-12-01', tz: VLA, enabled: true, saidAt: '2026-12-27T12:00:00Z' }
+  const page = (wall, iso) => ({ wall, readAt: ms(iso), ...clocks.canvasPart(root) }), said = (plan, day) => (entry.monthOf(plan, day.slice(0, 7)).get(day) ?? []).map((r) => { const o = entry.ownHour(r.s, r.at, plan.wall); return `${r.time} ${o ? `${side.placeWord(o.tz)} ${o.start} ${o.time}` : ''} ${entry.stateOf(plan, r)}` })
+  bot('build', ['7001'], { tz: CAN, at: '2026-12-03T12:00:00Z', source: 'person' }); bot('vlad', ['7002'], { tz: VLA, at: '2026-12-29T01:00:00Z', source: 'widget', who: '7002' }); element('vlad', { schedules: [s, daily] }); rmSync(join(root, dirOf('vlad'), 'data/cron-runs.jsonl'), { force: true })
+  assert.deepEqual(said(page(CAN, '2026-12-29T12:00:00Z'), '2026-12-30'), ['04:30 Владивосток 2026-12-30 14:30 planned', '22:00 Владивосток 2026-12-31 08:00 planned'])
+  assert.deepEqual(said(page(VLA, '2026-12-29T12:00:00Z'), '2026-12-30'), ['08:00  planned', '14:30  planned'], 'on the wall of its person one hour is enough')
+  assert.deepEqual([...entry.monthOf(page(CAN, '2026-12-29T12:00:00Z'), '2026-12').keys()].sort().slice(0, 2), ['2026-12-27', '2026-12-28'], 'before it was made it is not in the calendar')
+  assert.equal(before(s, new Date('2026-12-29T12:00:00Z')).toISOString(), '2026-12-30T13:30:00.000Z', 'the reader of before drew it nine hours later')
+})
+await t('the page says «it did not ring» of what did not, three minutes after its time; what rang stays «done» when its person has changed the clock since', () => {
+  const s = { id: 'a', event: 'node-notice', time: '14:30', repeat: 'once', start: '2026-12-30', tz: VLA, enabled: true }, RUNS = `${dirOf('vlad')}/data/cron-runs.jsonl`
+  const state = (iso) => { const plan = { wall: CAN, readAt: ms(iso), ...clocks.canvasPart(root) }, [r] = entry.monthOf(plan, '2026-12').get('2026-12-30'); return entry.stateOf(plan, r) }
+  element('vlad', { schedules: [s] }); assert.deepEqual(['2026-12-30T04:29:00Z', '2026-12-30T04:30:02Z', '2026-12-30T04:33:01Z'].map(state), ['planned', 'planned', 'missed'])
+  put(RUNS, `${JSON.stringify({ slot: '2026-12-30T14:30', at: '2026-12-30T04:30:01.000Z', schedule: 'a', ok: true })}\n`); assert.equal(state('2026-12-30T05:00:00Z'), 'done')
+  bot('vlad', ['7002'], { tz: NYC, at: '2026-12-30T04:40:00Z', source: 'widget', who: '7002' }); assert.equal(state('2026-12-30T05:00:00Z'), 'done', 'they flew to New York ten minutes later')
+  put('WEB4-ITEMS-REGISTRY/web4-items.json', { services: REGISTRY.map((x) => (x.id === 'vlad' ? { ...x, off: { reason: { ru: 'выключен', en: 'off' } } } : x)) }); rmSync(join(root, RUNS)); assert.equal(state('2026-12-30T05:00:00Z'), 'paused', 'switched off by the person'); put('WEB4-ITEMS-REGISTRY/web4-items.json', { services: REGISTRY })
+  const twice = { id: 't', time: '23:30', repeat: 'daily', start: '2026-01-01', tz: 'UTC', of: 'wall', enabled: true }, long = entry.monthOf({ wall: 'Europe/London', schedules: [twice] }, '2026-10').get('2026-10-25'); assert.deepEqual(long.map((r) => r.time), ['00:30', '23:30'], 'a day of 25 hours holds it twice')
+})
 await t('the main agent\'s own calendar: what was written before the zones goes on by the machine\'s wall, the new by the architect\'s', () => {
   const clock = side.calendarOf(root, 'build', join(root, 'data/main-agent')), due = (s, iso) => moment.dueNow(entry.pin(s, clock), ms(iso), clock.wall), daily = { id: 'x', time: '09:00', repeat: 'daily', start: '2026-12-01' }
   assert.deepEqual(clock, { wall: CAN, zone: CAN, bare: 'Europe/Madrid' })

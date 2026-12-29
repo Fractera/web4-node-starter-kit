@@ -44,7 +44,7 @@
       "why": "the install agent speaks from the very computer the node is being put on"
     }
   ],
-  "total": 411,
+  "total": 388,
   "owed": {
     "desktop": {
       ".claude/skills/review-page/shots.mjs": 1,
@@ -61,7 +61,6 @@
       "scripts/study-login.mjs": 4
     },
     "screen": {
-      "app/[lang]/(architectLayer)/_components/cron-calendar.client.tsx": 21,
       "app/[lang]/(architectLayer)/_components/element-describe.client.tsx": 1,
       "app/[lang]/(architectLayer)/_components/element-github.client.tsx": 1,
       "app/[lang]/(architectLayer)/_components/element-market-offer.client.tsx": 1,
@@ -99,16 +98,6 @@
       "components/preview/element-preview.client.tsx": 1,
       "components/super-node/super-node-notices.client.tsx": 1,
       "components/super-node/super-node-status.client.tsx": 1
-    },
-    "now": {
-      "app/[lang]/(architectLayer)/_components/cron-calendar.client.tsx": 2,
-      "components/ai-elements/prompt-input.tsx": 1,
-      "components/architect/person-ask.client.tsx": 1,
-      "components/domain/static-copy.client.tsx": 1,
-      "components/hosting/server-launch-rungs.ts": 2,
-      "components/shell/project-footer.tsx": 1,
-      "components/super-node/test-table.tsx": 1,
-      "lib/hosting/server-repo.mjs": 1
     },
     "hour": {
       "app/[lang]/(architectLayer)/architect/[item]/[[...page]]/page.tsx": 3,
@@ -329,6 +318,15 @@
       "scripts/claude-words.mjs": 1,
       "scripts/install-agent.mjs": 1,
       "scripts/install-window.mjs": 1
+    },
+    "now": {
+      "components/ai-elements/prompt-input.tsx": 1,
+      "components/architect/person-ask.client.tsx": 1,
+      "components/domain/static-copy.client.tsx": 1,
+      "components/hosting/server-launch-rungs.ts": 2,
+      "components/shell/project-footer.tsx": 1,
+      "components/super-node/test-table.tsx": 1,
+      "lib/hosting/server-repo.mjs": 1
     },
     "silence": {
       "lib/agent-kit/route-hook.cjs": 1,

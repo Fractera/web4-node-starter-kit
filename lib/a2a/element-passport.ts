@@ -4,6 +4,8 @@ import { join } from "node:path"
 import { elementDir } from "@/lib/web4-items/element-github"
 import { extensionOf, passportProblems, publishedCard, registryEntryOf } from "@/lib/a2a/passport.mjs"
 import elementProps from "@/lib/web4-items/element-props.cjs"
+import entry from "@/lib/web4-items/entry-moments.cjs"
+import side from "@/lib/node/person-side.cjs"
 
 // ПАСПОРТ ЭЛЕМЕНТА ДЛЯ СТРАНИЦ ЯДРА (шаги 406-3, 406-4): визитка A2A Google v1.0 (`a2a.card`) + расширение Fractera.
 // Страницы левого меню элемента показывают его разделы, своей копии не держат.
@@ -63,28 +65,38 @@ export type ExternalServices = { example: boolean; services: ExternalService[] }
 // элемента; сервер элемента копирует его в data/cron.json один раз). Ядро только читает: нет data/cron.json — показывает `seed`.
 export type CronRepeat = "once" | "daily" | "weekdays" | "weekly" | "monthly" | "yearly"
 export type CronEvent = { id: string; name: string; description: string }
-export type CronSchedule = { id: string; event: string; name?: string; message?: string; saidAt?: string; time: string; repeat: CronRepeat; start: string; until?: string; enabled: boolean; skip?: string[] }
-export type CronRun = { slot: string; at: string; schedule: string; event: string; ok: boolean; detail?: string } // slot — «YYYY-MM-DDTHH:MM» по местным часам
-export type CronPlan = { repeatsPaused: boolean; events: CronEvent[]; schedules: CronSchedule[]; runs: CronRun[] }
+export type CronSchedule = {
+  id: string; event: string; name?: string; message?: string; saidAt?: string; time: string; repeat: CronRepeat; start: string; until?: string; enabled: boolean; skip?: string[]
+  /** 1036-8: the clock its hour stands on (every entry read here has it named), the moment itself where it was said as a distance, whose wall what repeats goes by; `wall` — the wall its element lives by, where it is not the plan's. */
+  tz?: string; at?: string; of?: string; wall?: string
+}
+export type CronRun = { slot: string; at: string; schedule: string; event: string; ok: boolean; detail?: string } // slot — «YYYY-MM-DDTHH:MM» of the wall its element lived by at that minute
+/** `wall` — the wall the page is drawn on; `readAt` — the moment the files were read (ms): «it did not ring» is said of that moment, never of a page that has stood open since. */
+export type CronPlan = { repeatsPaused: boolean; wall: string; readAt: number; events: CronEvent[]; schedules: CronSchedule[]; runs: CronRun[] }
 
-const REPEATS = new Set(["once", "daily", "weekdays", "weekly", "monthly", "yearly"])
 const RUNS_SHOWN = 2000 // последние строки журнала: календарю хватает
 
-function readCron(dir: string): CronPlan | null {
+/** 1036-8 (Roma, 2026-12-29, Telegram 5883: «ядро находится в Мадриде браузер пользователю находится во Владивостоке»): the hours are of the person of that element, each entry with its clock named, so the page counts moments and not hours. */
+function readCron(dir: string, id: string): CronPlan | null {
   const json = (file: string): Record<string, unknown> | null => { try { return JSON.parse(readFileSync(file, "utf8")) } catch { return null } }
   const catalog = json(join(dir, "OWN-SERVICE-PROPS", "CRON.json"))
   const own = json(join(dir, "data", "cron.json")) ?? ((catalog?.seed as Record<string, unknown> | undefined) ?? null)
   if (!catalog && !own) return null
   const events = (Array.isArray(catalog?.events) ? catalog.events : []) as CronEvent[]
+  const clock = side.calendarOf(process.cwd(), id, dir), repeatsPaused = own?.repeatsPaused === true
   const schedules = ((Array.isArray(own?.schedules) ? own.schedules : []) as CronSchedule[])
-    .filter((s) => s && typeof s.id === "string" && /^\d{2}:\d{2}$/.test(s.time) && REPEATS.has(s.repeat) && /^\d{4}-\d{2}-\d{2}$/.test(s.start))
+    .filter(entry.readable).map((s) => ({ ...entry.pin(s, clock), enabled: !entry.isOff({ repeatsPaused }, s) }))
   let runs: CronRun[] = []
   try {
     runs = readFileSync(join(dir, "data", "cron-runs.jsonl"), "utf8").split(/\r?\n/).filter(Boolean).slice(-RUNS_SHOWN)
       .flatMap((l) => { try { return [JSON.parse(l) as CronRun] } catch { return [] } })
   } catch { /* журнала ещё нет */ }
-  return { repeatsPaused: own?.repeatsPaused === true, events, schedules, runs }
+  return { repeatsPaused, wall: clock.wall, readAt: Date.now(), events, schedules, runs }
 }
+
+/** The clocks a calendar names, in the words of whoever reads it: «Владивосток». The words are made here, once: a browser of another age names a place in another way. */
+export const placesOf = (plan: CronPlan, lang: string): Record<string, string> =>
+  Object.fromEntries([...new Set([plan.wall, ...plan.schedules.map((s) => s.tz ?? plan.wall)])].map((tz) => [tz, side.placeWord(tz, lang)]))
 
 function readSubscriptions(dir: string): ExternalServices | null {
   try {
@@ -97,7 +109,7 @@ function readSubscriptions(dir: string): ExternalServices | null {
 
 /** 558-3: подписки и расписание папки по раскладке элемента — у главного агента это `data/main-agent` (его «Автоматизированное управление»). */
 export function folderAutomation(dir: string): { subscriptions: ExternalServices | null; cron: CronPlan | null } {
-  return { subscriptions: readSubscriptions(dir), cron: readCron(dir) }
+  return { subscriptions: readSubscriptions(dir), cron: readCron(dir, "build") }
 }
 
 export function elementPassport(id: string): ElementPassport | null {
@@ -117,7 +129,7 @@ export function elementPassport(id: string): ElementPassport | null {
     published: ok ? publishedCard(props) : null,
     registry: ok ? registryEntryOf(props, { address: id }) : null,
     subscriptions: readSubscriptions(dir),
-    cron: readCron(dir),
+    cron: readCron(dir, id),
   }
 }
 
