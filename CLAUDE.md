@@ -85,6 +85,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   their Telegram. Not known → ask, never put the machine's or the architect's in its place. A computer at home, where both places are
   one, is a special case and never the design. Every plan opens with the table «what is needed · whose it is · by which road it comes»
   (`check:steps`, `npm run plan -- assess`), and `check:two-places` refuses a line that takes the machine's for the person's.
+- **The core and the natives stand in one layer, a custom element in the world of its person** (the owner, 2026-12-29, Telegram 6028, 6128):
+  one machine and one master, the architect, for the first two; a custom element stands on the same machine and lives by its person's
+  hour, place and things. A request goes core → custom → native and crosses that border twice. For another's person a native has no
+  «today» and no «here» of its own: whoever asks sends the moment and whose it is.
 - The node runs on a temporary Cloudflare address or on its own domain. The temporary address changes, so move to an own domain as soon as
   possible, otherwise a link to the project cannot be shared (`/api/domain/activate`). A node of its own is launched on the person's Ubuntu
   server: it answers by IP, read-only like a temporary address, then by its domain through nginx (steps 737, 738).
@@ -205,8 +209,13 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   **an app of its own** — its own people and accounts (its organization in the sign-in), its own look and settings, its own owner. The
   preinstalled native elements and root are part of the project. An account belongs to an app; every element has its own
   administration panel, other elements are not visible in it.
-- Every element has its own event timer and calendar (its «Cron» pages): it does its task without telling you; a reminder said to
-  an element lives in that element's calendar.
+- **Cron lives with whoever does the job, and the core is its mirror** (the owner, 2026-12-29, Telegram 6126, 6128): a job lives in the
+  time of its person, so every element, custom or native, has its own calendar (its «Cron» pages) and its own server rings it, without
+  the core. A person's fishing stands in the cron of their «Личный Штаб», a reminder said to you in the deep memory's, your own work in
+  yours: a new entry goes to the one whose job it is and is looked for there. An entry keeps the hour as it was said and whose it is
+  («30 December, 14:30, Vladivostok»); everybody reads it by that clock, never by the machine's. The core only reads them: it shows all
+  on one canvas («Крон события»), raises a sleeping element two minutes before its entry (one its person turned off stays off) and says
+  when one did not ring. It copies, changes and rings none of theirs.
 - **Every conversation is a chat of the AI SDK's model, and its element's `lib/chat/store.mjs` is its only door** (the owner,
   2026-12-14, Telegram 1096: «изначально … зафиксируем требования работать именно в таком формате»): whatever keeps, reads or shows
   talk — Telegram words, a Mini App chat, a feed, a matter's history — goes chat → messages → parts (`UIMessage`) in the element's own
