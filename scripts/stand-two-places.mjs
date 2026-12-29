@@ -1,0 +1,145 @@
+// THE STAND «MADRID–VLADIVOSTOK» (core step 1036-2; Roma, 2026-12-29, Telegram 5894: «если пользователь ставит во Владивостоке напоминания завтра в
+// 14:00 речь идёт именно о Владивостоке а что запишет сервер?»). Every fault of this class is green where the server, the person and the
+// developer share one clock, and so it was found by the people. Here an element lives through its days with its server in one place and its
+// person in another: its own built server, its own commands, no Chrome, no Claude account, an empty HOME. What was said is set by every pen the
+// element has; what is compared is the MOMENT the person hears it, counted apart from the element's code (scripts/stand/world.mjs `moment`).
+//
+//   node scripts/stand-two-places.mjs <folder> [--life <n>] [--loud]    the folder of a template or of a native element; it is built when it changed
+//
+// Who asks: scripts/proofs-by-zone.mjs, for a folder that keeps a calendar: without this day its commit does not leave the workshop.
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
+import { dayIn, MINUTE, moment, wall, world } from './stand/world.mjs'
+
+const HOUR = 60 * MINUTE
+const args = process.argv.slice(2), pick = args.includes('--life') ? Number(args[args.indexOf('--life') + 1]) : null
+const folder = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--life') ?? '.')
+const end = (code, line) => { console.log(line); process.exit(code) }
+const PAIRS = [
+  ['Europe/Madrid', 'Asia/Vladivostok'], // his case: the server nine hours behind the person
+  ['Asia/Vladivostok', 'Europe/Madrid'], // turned round
+  ['Europe/Madrid', 'Asia/Kolkata'], // a half hour
+  ['Europe/Madrid', 'Pacific/Kiritimati'], // another day for most of the day
+]
+const CITY = { 'Europe/Madrid': 'Madrid', 'Asia/Vladivostok': 'Vladivostok', 'Asia/Kolkata': 'Kolkata', 'Pacific/Kiritimati': 'Kiritimati', 'America/New_York': 'New York', 'Europe/London': 'London' }
+
+/** The element's server, built from the files as they are now. */
+function built() {
+  const git = (...a) => spawnSync('git', a, { cwd: folder, encoding: 'utf8', maxBuffer: 1 << 28 }).stdout ?? ''
+  const files = git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean)
+  const now = createHash('sha256').update(git('rev-parse', 'HEAD') + git('diff', 'HEAD') + files.map((f) => f + readFileSync(join(folder, f))).join('\n')).digest('hex').slice(0, 16)
+  const mark = join(folder, '.next', 'stand.json'), server = join(folder, '.next', 'standalone', 'server.js')
+  const had = (() => { try { return JSON.parse(readFileSync(mark, 'utf8')).files } catch { return null } })()
+  if (had === now && existsSync(server)) return server
+  console.log(`${basename(folder)}: its server is built (once for these files)`)
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(__NEXT|NEXT_|AGI_|WEB4_|FRACTERA_|PORT$|HOSTNAME$|ELEMENT_|SERVICE_DATA_DIR|REMOTE_)/.test(k)))
+  const r = spawnSync(process.execPath, [join(folder, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build'], { cwd: folder, env: { ...env, NODE_ENV: 'production' }, encoding: 'utf8', maxBuffer: 1 << 28 })
+  if (r.status !== 0 || !existsSync(server)) end(2, `${(r.stdout + r.stderr).trim().split('\n').slice(-15).join('\n')}\n===STAND_FAILED=== ${basename(folder)} does not build: its prebuild first, then the stand`)
+  writeFileSync(mark, JSON.stringify({ files: now }))
+  return server
+}
+
+const rows = []
+const away = (ms) => { const h = Math.abs(ms) / HOUR; return `${h >= 1 ? `${Math.round(h * 10) / 10} h` : `${Math.round(Math.abs(ms) / MINUTE)} min`} ${ms > 0 ? 'late' : 'early'}` }
+
+/** One life in a world of its own: where the server stands, where the person is, when it begins. What it says is printed whole at its end. */
+async function life(title, server, { machine, person, at }, what) {
+  const said = [], row = (ok, words, why) => { rows.push({ ok, words }); said.push(`  ${ok ? '✓' : '✗'} ${words}: ${why}`) }
+  let w = null
+  try {
+    w = await world({ folder, server, machine, person, at: Date.parse(at), loud: args.includes('--loud') })
+    /** One entry by the element's calendar command: null, or why the pen did not take it. */
+    const pen = (id, words, ...more) => {
+      const r = w.run('calendar.mjs', 'add', '--event', 'node-notice', '--name', id, '--message', id, '--id', id, ...more)
+      const ok = r.rc === 0 && r.out.includes('===CALENDAR_OK===')
+      if (!ok) row(false, words, `the pen did not take it: ${(r.out.split('\n').filter(Boolean).at(-1) ?? `code ${r.rc}`).replace(/===\w+=== /, '').slice(0, 170)}`)
+      return ok
+    }
+    /** What was to be heard and what was heard, by moments; `zone` — the wall the answer is said by; `from` — only what was heard since. */
+    const heard = (id, words, due, zone, from = 0) => {
+      const at = w.heard.slice(from).filter((h) => h.text.includes(id)), got = at.map((h) => h.at - (h.at % MINUTE))
+      const say = (t) => `${wall(t, zone).slice(5)} in ${CITY[zone]}${zone === machine ? '' : ` (${wall(t, machine).slice(11)} on the server)`}`
+      if (got.length === due.length && got.every((t, i) => t === due[i])) return row(!at.some((h) => /Опоздало|Late after/.test(h.text)), words, `rang ${due.map(say).join(' and ')}`)
+      row(false, words, got.length ? `rang ${got.map(say).join(' and ')}; it was to ring ${due.map(say).join(' and ')}: ${away(got[0] - due[0])}` : `never rang; it was to ring ${due.map(say).join(' and ')}`)
+    }
+    await what({ w, pen, heard, row, machine, person })
+  } catch (e) { row(false, title, String(e.message).slice(0, 900)) } finally { w?.end() }
+  console.log(`\n${title}\n${said.join('\n')}`)
+}
+
+/** The day of his sentence. */
+async function firstDay({ w, pen, heard, row, machine, person }) {
+  const at = w.now(), day = dayIn(at, person, 1), theirs = (time, zone = person) => moment(day, time, zone), due = []
+  const say = (id, words, t, wrong, ...more) => { if (pen(id, words, ...more)) due.push([id, words, [t], [t, ...wrong]]) }
+  say('dated-14', '«завтра в 14:00», the calendar', theirs('14:00'), [theirs('14:00', machine)], '--time', '14:00', '--repeat', 'once', '--start', day)
+  say('two-hours', '«через два часа»', at + 2 * HOUR, [], '--in', '2h')
+  const eight = [0, 1].map((n) => moment(dayIn(at, person, n), '08:00', person)).find((t) => t > at)
+  say('daily-08', '«каждый день в 08:00»', eight, [moment(day, '08:00', machine), moment(dayIn(at, person), '08:00', machine)], '--time', '08:00', '--repeat', 'daily', '--start', dayIn(at, person))
+  if (w.has('projects.mjs')) {
+    const words = '«завтра в 15:00», a matter', r = w.run('projects.mjs', 'add', 'customers/new', 'matter-15', '--text', 'matter-15', '--at', `${day} 15:00`, '--event', 'matter-15')
+    if (r.rc === 0) due.push(['matter-15', words, [theirs('15:00')], [theirs('15:00'), theirs('15:00', machine)]])
+    else row(false, words, `the pen did not take it: ${r.out.split('\n').at(-1).slice(0, 170)}`)
+  }
+  const near = due.flatMap((d) => d[3])
+  await w.walk(Math.max(at + 24 * HOUR, ...near) + 10 * MINUTE, near)
+  for (const [id, words, t] of due) {
+    // what repeats may come once more before the last of the others: the next day's is right too
+    const all = id === 'daily-08' ? [t[0], t[0] + 24 * HOUR].filter((x) => x <= w.now()) : t
+    heard(id, words, all, person)
+  }
+}
+
+/** They fly from Vladivostok to New York: what was left, what repeats, what is said there. */
+async function flight({ w, pen, heard, machine, person }) {
+  const ny = 'America/New_York', left = '2026-12-31', there = moment('2026-12-30', '09:00', ny)
+  const a = pen('left-14', 'left behind: «14:00» of the former place', '--time', '14:00', '--repeat', 'once', '--start', left)
+  const b = pen('daily-08', 'what repeats: «каждый день в 08:00»', '--time', '08:00', '--repeat', 'daily', '--start', '2026-12-30')
+  const rang = moment('2026-12-30', '08:00', person)
+  await w.walk(rang + 10 * MINUTE, [rang])
+  w.zone(ny)
+  const c = pen('there-09', 'set after the flight: «завтра в 09:00»', '--time', '09:00', '--repeat', 'once', '--start', '2026-12-30')
+  const kept = moment(left, '14:00', person), next = moment('2026-12-31', '08:00', ny)
+  // the 30th had its 08:00 before the flight: it does not come a second time for the same day
+  await w.walk(next + 10 * MINUTE, [there, kept, next, next - 24 * HOUR, moment(left, '14:00', machine), moment(left, '14:00', ny), moment('2026-12-30', '09:00', machine), moment('2026-12-30', '08:00', machine), moment(left, '08:00', machine)], { leap: true })
+  if (a) heard('left-14', 'left behind: «14:00» of the former place', [kept], person)
+  if (b) heard('daily-08', 'what repeats: 08:00 here, then 08:00 of New York, no day twice', [rang, next], ny)
+  if (c) heard('there-09', 'set after the flight: «завтра в 09:00»', [there], ny)
+}
+
+/** The nights the clocks change in Madrid: 28 March 02:30 is not there, 31 October it comes twice. */
+async function season({ w, pen, heard, person }) {
+  if (!pen('night-0230', '«каждую ночь в 02:30»', '--time', '02:30', '--repeat', 'daily', '--start', '2027-03-27')) return
+  const plain = moment('2027-03-27', '02:30', person), jumped = moment('2027-03-28', '02:30', person)
+  await w.walk(jumped + 90 * MINUTE, [plain, plain + 24 * HOUR, jumped], { leap: true })
+  heard('night-0230', '«каждую ночь в 02:30», the hour that is not there (28 March)', [plain, jumped], person)
+  const n = w.heard.length, first = moment('2027-10-31', '02:30', person)
+  await w.walk(first + 90 * MINUTE, [first, first + HOUR], { leap: true })
+  heard('night-0230', '«каждую ночь в 02:30», the hour that comes twice (31 October)', [first], person, n)
+}
+
+/** Nobody has said where the person is: an hour is not taken, a distance is. */
+async function unknown({ w, pen, heard, row }) {
+  w.zone(null)
+  const r = w.run('calendar.mjs', 'add', '--event', 'node-notice', '--name', 'nobody-14', '--message', 'nobody-14', '--time', '14:00', '--repeat', 'once', '--start', '2026-12-30')
+  row(r.rc !== 0 && /npm run clock/.test(r.out), 'an hour while nobody confirmed the clock', r.rc === 0 ? 'taken in silence, by the hour of the server' : r.out.split('\n').at(-1).slice(0, 170))
+  const at = w.now()
+  if (!pen('nobody-2h', '«через два часа» while nobody confirmed the clock', '--in', '2h')) return
+  await w.walk(at + 2 * HOUR + 5 * MINUTE, [at + 2 * HOUR], { leap: true })
+  heard('nobody-2h', '«через два часа» while nobody confirmed the clock', [at + 2 * HOUR], 'Europe/Madrid')
+}
+
+if (!existsSync(join(folder, 'lib', 'cron'))) end(0, `===STAND_TWO_PLACES_OK=== ${basename(folder)} keeps no calendar: nothing here lives by an hour`)
+const server = built(), t0 = Date.now()
+const noon = '2026-12-29T12:00:00Z' // 22:00 in Vladivostok, 13:00 in Madrid: his «tomorrow»
+const lives = [
+  ...PAIRS.map(([machine, person]) => () => life(`The server in ${CITY[machine]}, the person in ${CITY[person]}: a day`, server, { machine, person, at: noon }, firstDay)),
+  () => life('They fly from Vladivostok to New York', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: '2026-12-29T21:45:00Z' }, flight),
+  () => life('The nights the clocks change in Madrid, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-03-27T01:00:00Z' }, season),
+  () => life('Nobody has confirmed the clock yet', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, unknown),
+].filter((_, i) => pick === null || pick === i)
+// three worlds side by side: each is a server of its own, and the node beside them must have its memory
+await Promise.all([0, 1, 2].map(async () => { while (lives.length) await lives.shift()() }))
+const red = rows.filter((r) => !r.ok)
+end(red.length ? 1 : 0, `\n===STAND_TWO_PLACES_${red.length ? 'FAILED' : 'OK'}=== ${basename(folder)}: ${rows.length - red.length} of ${rows.length} right, ${Math.round((Date.now() - t0) / 1000)} s`)

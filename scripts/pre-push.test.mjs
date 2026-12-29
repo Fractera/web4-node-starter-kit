@@ -117,11 +117,34 @@ try {
     writeFileSync(join(work, 'RELEASE.json'), '{"version":"9.9.9"}'); git(work, 'add', '-A'); git(work, 'commit', '-q', '-m', 'the mark of a release')
     assert.deepEqual(hook(FRACTERA, [git(work, 'rev-parse', 'HEAD'), 'refs/heads/main']), { code: 0, said: '' })
   })
-  t('784 stays: a registry with a born element never goes to Fractera; its own repository of a template is not asked', () => {
+  t('784 stays: a registry with a born element never goes to Fractera', () => {
     const r = hook(FRACTERA, [born, 'refs/heads/main'])
     assert.equal(r.code, 1)
     assert.match(r.said, /===FRACTERA_PUSH_REFUSED===.*zzzzz/)
-    assert.deepEqual(hook('https://github.com/Fractera/fractera-custom-item-starter.git', [born, 'refs/heads/main']), { code: 0, said: '' })
+  })
+  t('1036-2: a clone of the workshop: no branch and no tag of an unproven commit reaches a repository of Fractera, by any address', () => {
+    provenIn(released)
+    const code = commit([], 'an element, today')
+    for (const url of ['https://github.com/Fractera/fractera-mail-starter.git', 'https://x-access-token:key@github.com/Fractera/fractera-mail-starter.git', 'git@github.com:Fractera/fractera-mail-starter.git', 'https://github.com/fractera/fractera-mail-starter/', 'https://github.com/Fractera/web4-node-starter-kit-root.git']) for (const ref of ['refs/heads/main', 'refs/heads/try', 'refs/tags/v0.1.1']) {
+      const r = hook(url, [code, ref])
+      assert.equal(r.code, 1, `${url} ${ref}`); assert.match(r.said, new RegExp(`===WORKSHOP_PUSH_REFUSED===.*${code.slice(0, 8)}.*npm run proofs:zones`)); assert.ok(!r.said.includes('key@'))
+    }
+    assert.equal(hook('https://github.com/Fractera/fractera-mail-starter.git', [released, 'refs/heads/main'], [code, 'refs/tags/v0.1.1']).code, 1, 'one unproven among good ones is enough')
+    provenIn(code)
+    assert.deepEqual(hook('https://github.com/Fractera/fractera-mail-starter.git', [code, 'refs/heads/main'], [code, 'refs/tags/v0.1.1'], [ZERO, 'refs/heads/old']), { code: 0, said: '' })
+    assert.deepEqual(hook('https://github.com/somebody/their-element.git', [born, 'refs/heads/main']), { code: 0, said: '' }, 'somebody else\'s repository is theirs')
+  })
+  t('1036-2: the lock is set in every clone whose home is Fractera\'s, and one made by hand is named', () => {
+    const node = join(base, 'node'), shop = join(node, 'data', 'workshop'), lock = (...a) => { const r = spawnSync(process.execPath, [join(dirname(HOOK), '..', 'scripts', 'workshop-lock.mjs'), ...a], { env: { ...env, WORKSHOP_LOCK_ROOT: node }, encoding: 'utf8' }); return { code: r.status, said: r.stdout.trim() } }
+    mkdirSync(join(node, '.githooks'), { recursive: true }); git(node, 'init', '-q'); mkdirSync(shop, { recursive: true })
+    const clone = (name, url) => { git(shop, 'init', '-q', name); git(join(shop, name), 'remote', 'add', 'origin', url) }
+    clone('fractera-mail-starter', 'https://github.com/Fractera/fractera-mail-starter.git'); clone('theirs', 'https://github.com/somebody/theirs.git')
+    assert.match(lock('--check').said, /nothing is released from this node/)
+    git(node, 'config', 'core.hooksPath', '.githooks')
+    assert.deepEqual([lock('--check').code, /===WORKSHOP_LOCK_OPEN=== fractera-mail-starter:/.test(lock('--check').said)], [1, true])
+    assert.match(lock().said, /1 clones/); assert.equal(lock('--check').code, 0)
+    assert.equal(git(join(shop, 'fractera-mail-starter'), 'config', 'core.hooksPath'), join(node, '.githooks'))
+    assert.equal(spawnSync('git', ['config', 'core.hooksPath'], { cwd: join(shop, 'theirs'), env, encoding: 'utf8' }).stdout, '', 'somebody else\'s is not touched')
   })
 } finally {
   rmSync(base, { recursive: true, force: true })

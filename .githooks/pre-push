@@ -8,12 +8,20 @@
 # take their updates, and at a session start their instruction and skills, from `main` of this fork — and unfinished work was pushed
 # there. So `main` of the fork takes only a commit that Fractera's `main` already has, asked live; no answer is a refusal. Unfinished
 # work goes to the branch `workbench` (`remote.origin.push` sends a plain `git push` there). Test: `scripts/pre-push.test.mjs`.
+#
+# 1036-2 (Roma, 2026-12-29, Telegram 5905): the same lock stands in every clone of the workshop (`npm run workshop:lock` writes this folder into its
+# `core.hooksPath`). A template, a native element, a site: nothing of theirs reaches a repository of Fractera, a branch or a tag, before its
+# tests ran in other places of the planet and its calendar lived through a day there. ✗ The mail's 13bc264 left the workshop on 28 December and
+# was refused in Berlin the next noon.
 remote_url="$2"
 FRACTERA=https://github.com/Fractera/web4-node-starter-kit.git
 ZERO=0000000000000000000000000000000000000000
-case "$remote_url" in
-  *[Ff]ractera/web4-node-starter-kit*) target=fractera ;;
-  *web4-node-starter-kit*) target=fork ;;
+# whose repository it is: «owner/name» without the protocol, the key in the address and «.git»
+plain="${remote_url%/}"; plain="${plain%.git}"; owner="${plain%/*}"
+case "$(printf '%s/%s' "${owner##*[/:]}" "${plain##*/}" | tr 'A-Z' 'a-z')" in
+  fractera/web4-node-starter-kit) target=fractera ;;
+  */web4-node-starter-kit) target=fork ;;
+  fractera/*) target=workshop ;;
   *) exit 0 ;;
 esac
 refuse_fork() {
@@ -21,6 +29,12 @@ refuse_fork() {
   exit 1
 }
 while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$target" = workshop ]; then
+    [ "$local_sha" = "$ZERO" ] && continue
+    said="$(node "$(dirname "$0")/../scripts/proofs-by-zone.mjs" --proven "$local_sha" </dev/null 2>&1)" \
+      || { echo "===WORKSHOP_PUSH_REFUSED=== $said · its folder: $PWD" >&2; exit 1; }
+    continue
+  fi
   if [ "$target" = fork ]; then
     [ "$remote_ref" = refs/heads/main ] || continue
     [ "$local_sha" = "$ZERO" ] && refuse_fork "main of the fork is never deleted."

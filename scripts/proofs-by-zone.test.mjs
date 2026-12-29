@@ -2,7 +2,7 @@
 // that is red only beside another, one without an end. Run: node scripts/proofs-by-zone.test.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,9 +38,9 @@ try {
     set('good.test.mjs', 'once.test.mjs'); const sha = commit('good')
     const r = run()
     assert.equal(r.rc, 0, r.out)
-    assert.deepEqual(readFileSync(join(dir, 'seen'), 'utf8').trim().split('\n').sort(), ['America/Los_Angeles 480', 'Asia/Tokyo -540', 'Europe/Berlin -60'])
+    assert.deepEqual(readFileSync(join(dir, 'seen'), 'utf8').trim().split('\n').sort(), ['America/Los_Angeles 480', 'Asia/Kolkata -330', 'Asia/Vladivostok -600', 'Europe/Madrid -60'])
     assert.match(r.out, /once\.test\.mjs: red beside the others, green alone/); assert.doesNotMatch(r.out, /good\.test\.mjs: red/)
-    assert.match(r.last, new RegExp(`^===PROOFS_BY_ZONE_OK=== 2 tests × 3 zones in \\d+ s; ${sha.slice(0, 8)} is on record$`))
+    assert.match(r.last, new RegExp(`^===PROOFS_BY_ZONE_OK=== 2 tests × 4 zones in \\d+ s; ${sha.slice(0, 8)} is on record$`))
     assert.deepEqual([record()[sha].tests, record()[sha].folder], [2, 'element'])
   })
   t('proven: that commit, and one that changed only words since; a changed test is not', () => {
@@ -55,14 +55,14 @@ try {
     put('loose.mjs', '1\n')
     const r = run(); assert.equal(r.rc, 0, r.out); assert.match(r.last, /not on record: changes without a commit: loose\.mjs$/); assert.equal(run(['--proven', 'HEAD']).rc, 1)
     rmSync(join(dir, 'loose.mjs'))
-    const o = run([dir, '--only', 'once']); assert.equal(o.rc, 0, o.out); assert.match(o.last, /=== 1 tests × 3 zones .* not on record: only a part ran$/); assert.equal(run(['--proven', 'HEAD']).rc, 1)
+    const o = run([dir, '--only', 'once']); assert.equal(o.rc, 0, o.out); assert.match(o.last, /=== 1 tests × 4 zones .* not on record: only a part ran$/); assert.equal(run(['--proven', 'HEAD']).rc, 1)
   })
   t('red: whose fault is said — the machine\'s clock, or not the zone at all; a test without an end is cut', () => {
     set('good.test.mjs', 'day.test.mjs', 'red.test.mjs', 'stuck.test.mjs'); const sha = commit('three red ones')
     const r = run([dir], { PROOFS_ZONES_LIMIT_MS: '1500' })
     assert.equal(r.rc, 1, r.out)
     assert.match(r.last, /^===PROOFS_BY_ZONE_FAILED=== 3 of 4 — /)
-    assert.ok(r.last.includes('day.test.mjs: green in UTC, red in Europe/Berlin, Asia/Tokyo: it reads the machine\'s clock'), r.last)
+    assert.ok(r.last.includes('day.test.mjs: green in UTC, red in Europe/Madrid, Asia/Vladivostok, Asia/Kolkata: it reads the machine\'s clock'), r.last)
     assert.ok(r.last.includes('red.test.mjs: red in UTC too: not the zone'), r.last); assert.ok(r.last.includes('stuck.test.mjs: red in UTC too'), r.last)
     assert.match(r.out, /✗ day\.test\.mjs — .*the day of a letter/); assert.match(r.out, /no end in 2 s/)
     assert.equal(record()[sha], undefined)
@@ -71,6 +71,23 @@ try {
     put('package.json', JSON.stringify({ scripts: { prebuild: 'node good.test.mjs || true' } }))
     const r = run(); assert.equal(r.rc, 2); assert.match(r.last, /cannot be cut into steps/)
     assert.equal(run([join(base, 'nowhere')]).rc, 2)
+  })
+  // 1036-2: whatever leaves the workshop
+  t('a site without a prebuild is proven by its test; built pages alone run nothing and are on record; code without a test is refused', () => {
+    put('package.json', JSON.stringify({ scripts: { test: 'node good.test.mjs' } })); const site = commit('a site')
+    const r = run(); assert.equal(r.rc, 0, r.out); assert.match(r.last, /=== 1 tests × 4 zones/); assert.equal(record()[site].tests, 1)
+    git('rm', '-q', '--cached', '-r', '.'); for (const f of ['package.json', 'gen.mjs', 'check.mjs', 'good.test.mjs', 'day.test.mjs', 'red.test.mjs', 'once.test.mjs', 'stuck.test.mjs']) rmSync(join(dir, f), { force: true })
+    put('index.html', '<p>built</p>'); const pages = commit('built pages')
+    const p = run(); assert.equal(p.rc, 0, p.out); assert.equal(record()[pages].tests, 0); assert.equal(run(['--proven', 'HEAD']).rc, 0)
+    put('loose.mjs', '1\n'); commit('code nobody tests'); const c = run(); assert.equal(c.rc, 2); assert.match(c.last, /code without a test: loose\.mjs/)
+  })
+  t('a folder that keeps a calendar: the tests alone are no proof, its days are asked for', () => {
+    rmSync(join(dir, 'loose.mjs')); mkdirSync(join(dir, 'lib', 'cron'), { recursive: true }); put('lib/cron/pen.mjs', '// hours\n')
+    put('good.test.mjs', '1\n'); put('package.json', JSON.stringify({ scripts: { prebuild: 'node good.test.mjs' } })); const sha = commit('a calendar')
+    const r = run(); assert.equal(r.rc, 1, r.out); assert.match(r.last, /the stand «Madrid–Vladivostok» is red/); assert.equal(record()[sha], undefined)
+    const at = (more) => writeFileSync(env.PROOFS_ZONES_RECORD, JSON.stringify({ [sha]: { at: '2026-12-29', tests: 1, zones: ['Asia/Vladivostok'], ...more } }))
+    at({}); const m = run(['--proven', 'HEAD']); assert.equal(m.rc, 1); assert.match(m.last, /never lived through with the server and the person in two places/)
+    at({ stand: true }); assert.equal(run(['--proven', 'HEAD']).rc, 0)
   })
   console.log(`===PROOFS_BY_ZONE_TEST_OK=== ${n}`)
 } finally { rmSync(base, { recursive: true, force: true }) }

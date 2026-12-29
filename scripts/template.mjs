@@ -80,12 +80,13 @@ const planGate = createRequire(import.meta.url)('../lib/main-agent/plan-gate.cjs
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
 
-// The right of a key is proven only by a push: a dry push of main with the node's token.
+// The right of a key is proven only by a push: a dry push of main with the node's token. Nothing is written, so the lock on the way out (1036-2:
+// proofs first) does not stand before it; the push itself goes through the lock.
 function canPush(dir, repo) {
   const t = token()
   if (!t) fail('NO_RIGHT', 'no GITHUB_TOKEN in data/node/github/.env')
   const url = authUrl(repo, t)
-  try { git(dir, ['-c', 'credential.helper=', 'push', '--dry-run', '-q', url, 'HEAD:refs/heads/main']) } catch (e) { fail('NO_RIGHT', mask(e.stderr || e.message, t).trim().split('\n').pop()) }
+  try { git(dir, ['-c', 'credential.helper=', 'push', '--dry-run', '--no-verify', '-q', url, 'HEAD:refs/heads/main']) } catch (e) { fail('NO_RIGHT', mask(e.stderr || e.message, t).trim().split('\n').pop()) }
   return [url, t]
 }
 
@@ -151,6 +152,7 @@ if (cmd === 'clone') {
     mkdirSync(join(ROOT, 'data', 'workshop'), { recursive: true })
     execFileSync('git', ['clone', '--quiet', pin.repo, shop], { stdio: 'inherit', windowsHide: true })
   } else git(shop, ['fetch', '--quiet', '--tags', 'origin'])
+  execFileSync(process.execPath, [join(ROOT, 'scripts', 'workshop-lock.mjs')], { stdio: 'inherit', windowsHide: true }) // 1036-2: nothing leaves it unproven
   if (has('--install')) execSync('npm ci --no-audit --no-fund', { cwd: shop, stdio: 'inherit', windowsHide: true, shell: true })
   console.log(`===TEMPLATE_CLONED=== ${kind} ${shop} at ${git(shop, ['describe', '--tags', '--always'])} (pin ${pin.version})`)
   process.exit(0)

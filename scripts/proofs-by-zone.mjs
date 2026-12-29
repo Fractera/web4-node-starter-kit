@@ -8,8 +8,11 @@
 //                                                                line says whether the zone is why. All green on a clean tree: the commit is on record
 //   node scripts/proofs-by-zone.mjs --proven <commit>            RC 0: this commit, or one that differs from it only in words, is on record
 //
-// Who asks: scripts/template.mjs `release` (both templates), .githooks/pre-push (the core, before a push to Fractera's main), a person's hand
-// before the tag of a native element.
+// Who asks: scripts/template.mjs `release` (both templates) and .githooks/pre-push: before a push to Fractera's main and, since 1036-2, before any push
+// from a clone of the workshop to a repository of Fractera — a template, a native element, a site.
+// 1036-2: a folder that keeps a calendar (`lib/cron`) also lives through its days with the server in one place and the person in another
+// (scripts/stand-two-places.mjs): without that day it is not on record. A site without a prebuild is proven by its `test`; a folder of
+// built pages alone runs nothing and is said to be so.
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -23,11 +26,13 @@ const { RECORDS } = require('../lib/deploy/node-records.cjs')
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const LIMIT = Number(process.env.PROOFS_ZONES_LIMIT_MS) || 600_000 // a test without an end must not hold a release: both are set only by tests
-const ZONES = process.env.PROOFS_ZONES?.split(',') ?? ['Europe/Berlin', 'Asia/Tokyo', 'America/Los_Angeles']
+const ZONES = process.env.PROOFS_ZONES?.split(',') ?? ['Europe/Madrid', 'Asia/Vladivostok', 'Asia/Kolkata', 'America/Los_Angeles']
 const LANES = 4 // measured on 8 cores: six are no faster (a test starts processes of its own) and make neighbours red
 const WIN = process.platform === 'win32'
 
-const git = (dir, ...a) => { const r = spawnSync('git', a, { cwd: dir, encoding: 'utf8', windowsHide: true }); return r.status === 0 ? r.stdout.trim() : null }
+// inside a hook git hands over the folder of the repository that is pushed: every question here names its own
+const free = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|PREFIX|COMMON_DIR)$/.test(k)))
+const git = (dir, ...a) => { const r = spawnSync('git', a, { cwd: dir, env: free, encoding: 'utf8', windowsHide: true }); return r.status === 0 ? r.stdout.trim() : null }
 // one record for the node and every worktree of the core: a release may be made from any of them
 const RECORD = process.env.PROOFS_ZONES_RECORD || join(resolve(ROOT, git(ROOT, 'rev-parse', '--git-common-dir') ?? '.git', '..'), 'data', 'workshop', '.proofs-by-zone.json')
 const paths = (text) => String(text ?? '').split('\n').filter(Boolean)
@@ -40,18 +45,22 @@ const args = process.argv.slice(2)
 if (args[0] === '--proven') {
   const here = process.cwd(), sha = git(here, 'rev-parse', '--verify', '-q', `${args[1]}^{commit}`)
   if (!sha) end(1, `===PROOFS_BY_ZONE_MISSING=== no commit «${args[1]}» here`)
+  const calendar = Boolean(git(here, 'ls-tree', sha, 'lib/cron')) // it lives by hours: the tests alone prove too little
   for (const [c, r] of Object.entries(record()).reverse()) {
+    if (calendar && !r.stand) continue
     const same = c === sha || (git(here, 'merge-base', '--is-ancestor', c, sha) !== null && paths(git(here, 'diff', '--name-only', c, sha)).every(words))
     if (same) end(0, `===PROOFS_BY_ZONE_PROVEN=== ${sha.slice(0, 8)}: ${r.tests} tests in ${r.zones.join(', ')}, ${r.at}${c === sha ? '' : `, on ${c.slice(0, 8)}: only words changed since`}`)
   }
-  end(1, `===PROOFS_BY_ZONE_MISSING=== ${sha.slice(0, 8)}: its tests never ran in other time zones — npm run proofs:zones, on this very commit`)
+  end(1, `===PROOFS_BY_ZONE_MISSING=== ${sha.slice(0, 8)}: ${calendar ? 'its days were never lived through with the server and the person in two places' : 'its tests never ran in other time zones'} — npm run proofs:zones -- <its folder>, on this very commit`)
 }
 
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null
 const dir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--only') ?? ROOT)
-const line = (() => { try { return JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts?.prebuild ?? '' } catch { return null } })()
-if (line === null) end(2, `===PROOFS_BY_ZONE_FAILED=== no package.json in ${dir}`)
-const steps = stepsOf(line, { hasBin: (name) => existsSync(join(dir, 'node_modules', '.bin', name)) })
+// a site has no prebuild: its own `test` is the line; built pages have no package.json at all, and no code of anybody's beside them
+const line = (() => { try { const { scripts } = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')); return scripts?.prebuild ?? scripts?.test ?? '' } catch { return null } })()
+const code = line === null ? paths(git(dir, 'ls-files')).filter((p) => /\.([mc]?tsx?|[mc]js|jsx|sh|py)$/.test(p)) : []
+if (line === null && (code.length || !git(dir, 'rev-parse', 'HEAD'))) end(2, `===PROOFS_BY_ZONE_FAILED=== no package.json in ${dir}${code.length ? `, and code without a test: ${code.slice(0, 3).join(', ')}` : ''}`)
+const steps = stepsOf(line ?? '', { hasBin: (name) => existsSync(join(dir, 'node_modules', '.bin', name)) })
 if (!steps) end(2, `===PROOFS_BY_ZONE_FAILED=== the line of prebuild in ${dir} cannot be cut into steps (lib/deploy/install-check.cjs stepsOf)`)
 // a guard's test of itself knows no clock; the template's own runner of zones sets them itself
 const tests = steps.filter((s) => s.proof && !/ --(?:self|spoil)\b|[\\/]test-zones\.mjs\b/.test(s.text) && (!only || s.text.includes(only)))
@@ -111,13 +120,17 @@ for (const { step, zones, out } of bad.values()) {
 }
 if (said.length) end(1, `===PROOFS_BY_ZONE_FAILED=== ${said.length} of ${tests.length} — ${said.join('; ')}`)
 
+// a calendar is lived through: the server in Madrid, the person in Vladivostok, a flight, the nights the clocks change
+const calendar = !only && existsSync(join(dir, 'lib', 'cron'))
+if (calendar && spawnSync(process.execPath, [join(ROOT, 'scripts', 'stand-two-places.mjs'), dir], { stdio: 'inherit', env: free, windowsHide: true }).status !== 0) end(1, '===PROOFS_BY_ZONE_FAILED=== the stand «Madrid–Vladivostok» is red: its lines stand above')
+
 // the tree is the commit's: of the core, the node's own records may differ (they never go to Fractera)
 const own = dir === ROOT ? [...RECORDS, 'WEB4-ITEMS-REGISTRY/web4-items.json'] : []
 const head = git(dir, 'rev-parse', 'HEAD')
 const changed = [...paths(git(dir, 'diff', '--name-only', 'HEAD')), ...paths(git(dir, 'ls-files', '--others', '--exclude-standard'))].filter((p) => !words(p) && !own.includes(p))
 const not = only ? 'only a part ran' : !head ? 'no commit here' : changed.length ? `changes without a commit: ${changed.slice(0, 5).join(', ')}` : null
 if (!not) {
-  const last = Object.entries({ ...record(), [head]: { folder: basename(dir), at: new Date().toISOString(), tests: tests.length, zones: ZONES, s: Math.round((Date.now() - t0) / 1000) } }).slice(-40)
+  const last = Object.entries({ ...record(), [head]: { folder: basename(dir), at: new Date().toISOString(), tests: tests.length, zones: ZONES, ...(calendar ? { stand: true } : {}), s: Math.round((Date.now() - t0) / 1000) } }).slice(-40)
   mkdirSync(dirname(RECORD), { recursive: true }); writeFileSync(RECORD, `${JSON.stringify(Object.fromEntries(last), null, 2)}\n`)
 }
 end(0, `===PROOFS_BY_ZONE_OK=== ${tests.length} tests × ${ZONES.length} zones in ${took()}; ${not ? `not on record: ${not}` : `${head.slice(0, 8)} is on record`}`)
