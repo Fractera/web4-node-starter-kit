@@ -2,6 +2,19 @@
 
 Written by the core's main agent in the night of 26–27 December 2026. It waits for Roma's own yes; by his word (answered in 5094, 5099, 5101) it goes after the mail.
 
+## The document first — what browser.throughsongs.com owes (Roma, 29 December, Telegram 5862, 5863; looked at the same hour)
+
+His words, 5862: «целая масса новых экранов для подключения браузера вообще не попала в browser.throughsongs.com … эти экраны полностью потерны работа над которой было потрачено целый день ушла в никуда? То есть мы не просто не сделали эту работу которую запланировали мы даже нигде не зафиксировали?» 5863 (inside a tool's note, so knowledge): «Порядок нужно начинать с того что восстановить нашу работу наши скрины на наши экраны они не должны быть где-то разбросаны по проекту кусками я хочу консолидацию всей работы видеть на сайте который ты перечитываешь перед началом работы. … ты эту работу вообще найти можешь? И вообще понимаешь что надо исправлять на сайте».
+
+**What is there.** `https://browser.throughsongs.com/ru`: 43 numbered screens, 43 pictures. The drawings of 25–26 December (`logs/1011/browser/shots/one`, twelve sheets by three) stand there by `logs/1011/browser/spec.mjs`. The six of the night of 27 December are kept in `data/main-agent/screens/1021/`. **He approved ALL six** (5117, 27 December, 09:17: «Все экраны которые ты представил в полной мере удовлетворяет мои ожидания … если нет проверь и обнови»); I answered «Экраны встанут на свои места» and put three: 4 the home, 39 the choice, 40 the end. **My mistake: nobody counted six of six.**
+
+**What it owes:**
+1. a new screen 44, the helper knows that the connection is there (`3-helper.png`); screen 10, «Работа в браузере», its OLD picture without the Gmail → `5-work.png`; a new screen 45, the page on the computer (`6-computer.png`), beside 39;
+2. in words: these windows are empty today in Telegram on a Mac with an old macOS (part 0); a screen «the window did not start» needs a drawing and his yes first;
+3. the rule of part 3, after his yes;
+4. the old copy: a native element sends `s-maxage=300, stale-while-revalidate=31535700`, and a browser may show the page of before; a custom one sends `private, no-cache` (step 969): the native template the same. On 28 December this address showed the plain page of the template for half a day.
+**How:** as on 27 December (`data/services/feakv/plan/page-2026-12-27/`: `apply.mjs`, the texts, the pictures with marks, `task.md`), for the element `browser` now: one task to its agent, one commit, my deploy, then I READ the page and count. It is closed by a list sent to him, «drawing → its number on the site», all of them. The lesson for `use-development-steps`: an approved set of drawings is closed by that list, never by «they will stand in their places».
+
 ## Part 0 — the windows are dead in Telegram for Mac (Roma, 29 December, Telegram 5851–5854; measured the same hour). IT GOES FIRST
 
 His words: «одна и та же кнопка дает разные состояния … он предлагает абсолютно пустой стартовый окно и текст ответь кнопкой или напиши слова словами? Кнопки нет а что словами писать я понятия не имею».
