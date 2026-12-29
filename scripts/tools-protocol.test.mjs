@@ -7,7 +7,9 @@
 // 🔒 WHAT A BIRTH GETS IS WHAT IS ASKED: for each template whose working clone is on this machine (`data/workshop/<repo>`, else
 // `../<repo>` — the author's workshop) the tag is unpacked into a temp folder (`git archive`) and the core's take planner
 // (`lib/parts/take.mjs`, nothing written) is asked for every «any» tool of the core's map. Green only when every tool is takeable — copied,
-// or the element's own files stand in.
+// or the element's own files stand in. The core's tool may have gone on since the pinned release: the newborn holds the core's own older copy
+// and takes the new one by the command its refusal names (`--update`) — takeable, and said aloud (step 1036-5). At a PIN the same is a red:
+// the release about to be pinned was made without the new tool.
 // 🔒 A PERSON'S NODE HAS NO WORKSHOP: no clone holding the tag → that kind is SKIPPED, exit 0. `npm run template -- pin` runs it for the
 // version it is about to pin: a template whose newborn cannot take a tool is not pinned.
 import { execFileSync } from "node:child_process"
@@ -53,7 +55,10 @@ for (const kind of onlyKind ? [onlyKind] : Object.keys(KINDS)) {
     let ok = 0
     for (const t of tools) {
       const plan = planTake({ source: ROOT, from: "core", receiver: tmp, tool: t.id })
-      if (plan.ok) ok++
+      const newer = plan.ok || onlyVersion ? null : planTake({ source: ROOT, from: "core", receiver: tmp, tool: t.id, update: true })
+      const older = newer?.ok ? newer.copies.find((c) => c.id === t.id && c.replaces) : null
+      if (older) console.log(`· ${kind} ${version} is born with ${t.id} ${older.replaces}, the core has ${older.version}: taken by --update, and the next release brings it`)
+      if (plan.ok || older) ok++
       else red.push(`${kind} ${version} · ${t.id}: ${plan.refused.join(" | ")}`)
     }
     checked++
