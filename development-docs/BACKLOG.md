@@ -18,6 +18,23 @@ is a note.
 
 ---
 
+## 🔶 A repeat «every 24 hours», measured from the first one: a pill, not a clock on the wall (Roma, Telegram 5909, 2026-12-29)
+
+His words: «регулярные события поставленные … по таймеру имеют два варианта решений … выполнение заданное время в любом часовом поясе (текущее
+решение в архитектуре) … выполнять в заданной амплитуде с измерением от первой даты и времени например принимать таблетку ровно в 08:00
+обозначает принимать таблетку каждые 24:00 иногда в 07:00 иногда в 09:00 … (Для реализации в будущем) … это очень тяжелый кейс».
+**What works:** the first kind, a repeat by the wall: «каждый день в 8» rings at 8:00 wherever the person is (steps 1034, 1036).
+**What is missing:** the second kind: a repeat with a fixed distance from its first date and hour; when the zone changes its hour on the wall
+moves (07:00, 09:00) and the distance does not. How the person's words tell one from the other, the mark in the list, the receipt.
+**Cost:** not counted. Not now, by his word; it is in the deep memory too.
+
+## 🔶 Two small debts found on 28 December (moved from the letter, 2026-12-29)
+
+**A core rebuild has no end of its own when a test hangs.** An install has one since step 1032; a rebuild on this computer waits for ever.
+**What is missing:** the same end for `npm run serve:rebuild`, and the word to the person which test held it.
+**Two lines of the elements' common instruction are not true of a native that thinks** (the mail, the browser). **What is missing:** the two
+lines named and told apart by the kind of element, at the next change of the sealed instruction (step 1036 opens it).
+
 ## 🔶 The rest of the refactoring of a service's instruction (Roma, Telegram 3748, 2026-12-22)
 
 His words: «Дай ему короткую инструкцию о том что инструкции ему не нужны а если пользователь или агент отстаивает то пусть инструкциями
