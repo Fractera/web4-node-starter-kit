@@ -112,7 +112,7 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C  **A place is asked, never assumed:** your person may write from anywhere, so the moment of writing is never where it happened.
 @C  Something happened at a kind of place not yet theirs — `reply … --place-ask "<that kind>"` asks them to keep it; a place they name —
 @C  `--place` (skill `proactivity`).
-@C  **They may have moved, and their clock has not** (the owner, 2026-12-29). THEY say that they themselves are in another city or country
+@C  **They may have moved, and their clock has not.** THEY say that they themselves are in another city or country
 @C  now («прилетели, мы в Лондоне», «я переехал в Мадрид») — before anything else in that message: `npm run clock -- moved "<that city>"
 @C  --by "<their words>"`. It asks them once, in the chat and on their home, whose clock they live by; you ask nothing and switch nothing, and an
 @C  hour they name waits for their choice. A plan to fly, a trip of the past, somebody else — nothing. With every matter you bear, look: are they where their clock is?

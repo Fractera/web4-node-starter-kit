@@ -2,7 +2,7 @@
   "_": "993-4, the locks of the role packs. Per pack: a hard ceiling in bytes (UTF-8, LF line ends); a ratchet — its steps only go down, a step up only as a raise with the date, who decided and their words; the receipt of its bench (the hash of the pack and of its schema, every set passed whole); the case sets its bench must pass, each no smaller than its floor (the floor too only grows). The bench lowers the ratchet by itself when a smaller text passes. Guard: npm run check:packs (prebuild), its negative controls: scripts/check-packs.test.mjs.",
   "packs": {
     "quick.md": {
-      "ceiling": 5376,
+      "ceiling": 6144,
       "receipt": "quick.receipt.json",
       "sets": {
         "quick.cases.json": 425
@@ -42,6 +42,15 @@
           "raise": {
             "by": "Roma, Telegram 5164, 5165, the card 8b980b93",
             "words": "Взаимодействие с делами и в основном чате и в чате дела должно происходить при помощи голосовых в том числе … Да подобное решение выглядит потрясающе, главное чтобы работал также"
+          }
+        },
+        {
+          "at": "2026-12-29",
+          "bytes": 6083,
+          "why": "a time zone may stand before the letter: they say that they are in another place now, and the element asks whose clock they live by before anything else of that message; ten moves of ten marked, ten look-alikes silent, 445 of 445 on the whole set; the ceiling 5376 → 6144 is the main agent's decision for that work (core step 1036-6)",
+          "raise": {
+            "by": "Roma, Telegram 5901, accepted 5939",
+            "words": "когда пользователь просто голосом скажет я сейчас переехал в Мадрид или просто даже не скажет а в процессе очередного взаимодействия с архитектурой будет определено его но географическое положение сразу же виджет должен снова появиться верхней части экрана а чат должен поймать это событие и вывести тревожное уведомление о синхронизации часов"
           }
         }
       ]
@@ -556,6 +565,16 @@
           "bytes": 52361,
           "history": 35,
           "why": "the law of two places came in (core step 1036-1) and paid for itself: the numbers of messages and steps and the quotes beside the rules went out; they live in the core's instruction and its journals"
+        },
+        {
+          "at": "2026-12-29",
+          "bytes": 52970,
+          "history": 35,
+          "why": "the person has moved: what the element's agent does when it hears it in their words (core step 1036-6)",
+          "raise": {
+            "by": "Roma, Telegram 5901, accepted 5939",
+            "words": "когда пользователь просто голосом скажет я сейчас переехал в Мадрид или просто даже не скажет а в процессе очередного взаимодействия с архитектурой будет определено его но географическое положение сразу же виджет должен снова появиться верхней части экрана а чат должен поймать это событие и вывести тревожное уведомление о синхронизации часов"
+          }
         }
       ]
     }

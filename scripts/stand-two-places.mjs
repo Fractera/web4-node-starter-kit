@@ -161,9 +161,9 @@ async function moved({ w, pen, heard, row, person }) {
   const lon = 'Europe/London', { mintTicket } = await import(pathToFileURL(join(folder, 'lib', 'auth', 'telegram-ticket.mjs')).href)
   /** The door of the clock, from the phone of the element's person: Telegram gives their Mini App a fresh ticket at every opening. */
   const door = async (body) => (await fetch(`${w.url}/en/tg/api/clock`, { ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}), headers: { 'content-type': 'application/json', cookie: `fractera-telegram=${mintTicket(w.person, 'stand', w.now())}`, origin: w.url, 'sec-fetch-site': 'same-origin' } })).json()
-  const opens = (tz, off, before) => door({ do: 'here', phone: { tz, off }, before }), alarms = () => w.heard.filter((h) => h.by === 'sendMessage' && h.keys?.keyboard).length
+  const opens = (tz, off, before) => door({ do: 'here', phone: { tz, off }, before }), alarms = () => w.heard.filter((h) => h.by === 'sendMessage' && h.keys?.keyboard).length // 639: исчезает — what the false Telegram of the stand heard, nothing is sent
   const until = async (done) => { for (let i = 0; i < 60 && !done(); i++) await new Promise((r) => setTimeout(r, 50)) }, settle = async (n) => { await until(() => alarms() >= n); return alarms() }
-  const receipts = () => w.heard.filter((h) => h.by === 'sendMessage' && h.keys?.remove_keyboard)
+  const receipts = () => w.heard.filter((h) => h.by === 'sendMessage' && h.keys?.remove_keyboard) // 639: исчезает — what the false Telegram of the stand heard, nothing is sent
   const a = pen('madrid-18', 'left behind: «послезавтра в 18:00» of Madrid', '--time', '18:00', '--repeat', 'once', '--start', '2027-01-07')
   const b = pen('daily-08', 'what repeats: «каждый день в 08:00»', '--time', '08:00', '--repeat', 'daily', '--start', '2027-01-06')
 
