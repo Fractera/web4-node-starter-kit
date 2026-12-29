@@ -36,8 +36,11 @@ os.platform = () => asked()
 syncBuiltinESMExports()
 
 const out = globalThis.fetch
+/** What goes to the stand's listener carries the moment it was sent at: a message that is slow to arrive on a loaded machine is not one that was sent a minute late. */
+const stamped = (init) => { const at = String(now()); return { ...init, headers: { ...Object.fromEntries(new Headers(init?.headers)), 'x-stand-at': at } } } // the moment first: the first Headers of a process wakes its whole net
 globalThis.fetch = (to, init) => {
   const url = String(to?.url ?? to)
-  if (url.startsWith('https://api.telegram.org/')) return out(url.replace('https://api.telegram.org', `${NET}/telegram`), init)
+  if (url.startsWith('https://api.telegram.org/')) return out(url.replace('https://api.telegram.org', `${NET}/telegram`), stamped(init))
+  if (NET && url.startsWith(NET)) return out(to, stamped(init))
   return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) || !/^https?:/.test(url) ? out(to, init) : Promise.reject(new TypeError(`fetch failed: the stand has no such address (${new URL(url).host})`))
 }

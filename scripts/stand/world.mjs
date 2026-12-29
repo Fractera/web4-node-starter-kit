@@ -69,7 +69,7 @@ export async function world({ folder, server, machine, person, at, loud = false 
     q.on('data', (d) => { body += d }).on('end', () => {
       const j = (() => { try { return JSON.parse(body) } catch { return {} } })()
       const said = j.text ?? j.request ?? j.message ?? ''
-      if (/\/api\/node\/notice|\/api\/agents\/wake|\/telegram\/.*\/send/.test(q.url)) heard.push({ at: now, by: q.url.split('/').pop(), text: String(said), ...(j.reply_markup ? { keys: j.reply_markup } : {}) })
+      if (/\/api\/node\/notice|\/api\/agents\/wake|\/telegram\/.*\/send/.test(q.url)) heard.push({ at: Number(q.headers['x-stand-at']) || now, by: q.url.split('/').pop(), text: String(said), ...(j.reply_markup ? { keys: j.reply_markup } : {}) })
       const known = /\/api\/node\/notice|\/api\/agents\/wake|\/telegram\//.test(q.url)
       s.writeHead(known ? 200 : 404, { 'content-type': 'application/json' }).end(JSON.stringify(known ? { ok: true, detail: 'sent', own: 1, result: { message_id: heard.length + 1 } } : { ok: false, reason: 'the stand has no such door' }))
     })
