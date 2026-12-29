@@ -885,7 +885,7 @@ if (cmd === 'transcribe') {
 
 if (cmd === 'plan') {
   // 999: the plans of the elements — asked by `task --plan-only`, assessed by you, agreed with the person, closed when the work is done.
-  const [act, id, ...said] = rest.filter((w, i) => !w.startsWith('--') && !['--can', '--tokens', '--said', '--mine', '--hours'].includes(rest[i - 1]))
+  const [act, id, ...said] = rest.filter((w, i) => !w.startsWith('--') && !['--can', '--tokens', '--said', '--mine', '--hours', '--plan'].includes(rest[i - 1]))
   const say = (p) => `${p.state}${p.can ? ` · can: ${p.can}` : ''}${p.tokens ? ` · ${p.tokens}` : ''}${p.until ? ` · until ${p.until.slice(0, 16).replace('T', ' ')} UTC` : ''}${p.by ? ` · by ${p.by}${p.said ? ` «${p.said}»` : ''}` : ''}\n    goal: ${p.goal ?? '—'}${p.assessment ? `\n    assessment: ${p.assessment}` : ''}`
   if (!act || act === 'list') {
     const all = planGate.read(ROOT)
@@ -895,9 +895,9 @@ if (cmd === 'plan') {
     process.exit(0)
   }
   if (act === 'on' || act === 'off') { planGate.turn(ROOT, act === 'on'); console.log(`===PLAN_LOCK=== ${act}`); process.exit(0) }
-  if (!id || !registry().some((s) => s.id === id)) fail('plan list | on | off | assess <id> --can yes|partly|no --tokens "<price>" "<the assessment>" | approve <id> --said "<the person\'s words>" | --mine "<why>" [--hours 24] | close <id> "<result>" | stop <id> "<why>"')
+  if (!id || !registry().some((s) => s.id === id)) fail('plan list | on | off | assess <id> --can yes|partly|no --tokens "<price>" "<the assessment>" [--plan <its file in steps-new/>] | approve <id> --said "<the person\'s words>" | --mine "<why>" [--hours 24] | close <id> "<result>" | stop <id> "<why>"')
   const words = said.join(' ').trim()
-  const r = act === 'assess' ? planGate.assess(ROOT, id, { can: flag('--can'), tokens: flag('--tokens'), words })
+  const r = act === 'assess' ? planGate.assess(ROOT, id, { can: flag('--can'), tokens: flag('--tokens'), words, file: flag('--plan') ?? null })
     : act === 'approve' ? planGate.approve(ROOT, id, { said: flag('--said') ?? '', mine: flag('--mine') ?? '', hours: flag('--hours') ?? undefined })
     : act === 'close' || act === 'stop' ? (words ? { ok: true, plan: planGate.close(ROOT, id, words, act === 'stop' ? 'stopped' : 'closed') } : { ok: false, error: `${act} <id> "<in words>"` })
     : { ok: false, error: `no act «${act}»` }

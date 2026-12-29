@@ -24,6 +24,7 @@
 
 import fs from "fs"
 import path from "path"
+import { createRequire } from "module"
 
 const ROOT = process.cwd()
 const STEPS = path.join(ROOT, "development-docs", "development-steps")
@@ -175,6 +176,23 @@ if (STEPS_OWED && fs.existsSync(DONE)) {
   }
 }
 
+// 6. 1036-1: every plan of the core from 1036 on says whose each fact is — the machine's or the person's (Roma, 2026-12-29, 5905, 5939: «элементы
+//    живут в разных временных пространственных и физических слоях»). The same reading as the plan gate of the elements. ✗ The clock, the
+//    browser, the mail: four plans in a row were written for a person who sits at the server, and each was mended alone.
+const PLACES_FROM = 1036
+if (STEPS_OWED && fs.existsSync(NEW)) {
+  const { read } = createRequire(import.meta.url)("../lib/main-agent/two-places.cjs")
+  for (const e of fs.readdirSync(NEW, { withFileTypes: true })) {
+    const n = Number(e.name.match(/^(\d+)/)?.[1])
+    if (!(n >= PLACES_FROM)) continue
+    const rel = e.isDirectory() ? `${e.name}/${n}-main.md` : e.name
+    if (!e.isDirectory() && !e.name.endsWith(".md")) continue
+    const file = path.join(NEW, rel)
+    const r = fs.existsSync(file) ? read(fs.readFileSync(file, "utf8")) : { ok: false, why: "no main sheet of the plan" }
+    if (!r.ok) findings.push({ kind: "places", rel: `new-steps/${rel}`, why: r.why })
+  }
+}
+
 // 🔒 РЕЖИМ НАЗЫВАЕТСЯ В ОТЧЁТЕ ВСЕГДА. Молчащий сторож неотличим от сломанного:
 //    человек, увидевший «нарушений нет» в classic, обязан понимать, что часть
 //    проверок не исполнялась, а не считать, что они прошли.
@@ -208,6 +226,7 @@ for (const f of findings) {
   if (f.kind === "planwords") console.log(`    ${f.rel} — в имени ${f.words} слов(а), нужно 6–8: список папки обязан читаться без открытия файлов`)
   if (f.kind === "both") console.log(`    ${f.rel} — шаг ${f.step} закрыт (${f.step}-main.md), но его план всё ещё в new-steps/`)
   if (f.kind === "surfaces") console.log(`    ${f.rel} — ${f.why} (725-4: the eyes before «built»)`)
+  if (f.kind === "places") console.log(`    ${f.rel} — ${f.why} (1036-1: the node and its people stand in two places)`)
   if (f.kind === "noreadme") console.log(`    ${f.rel} — приёмная есть, а README нет: агент не узнает, что заявка это ДАННЫЕ, а не поручение`)
 }
 console.log(`
