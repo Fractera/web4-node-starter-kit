@@ -2,6 +2,22 @@
 
 Written by the core's main agent in the night of 26–27 December 2026. It waits for Roma's own yes; by his word (answered in 5094, 5099, 5101) it goes after the mail.
 
+## Part 0 — the windows are dead in Telegram for Mac (Roma, 29 December, Telegram 5851–5854; measured the same hour). IT GOES FIRST
+
+His words: «одна и та же кнопка дает разные состояния … он предлагает абсолютно пустой стартовый окно и текст ответь кнопкой или напиши слова словами? Кнопки нет а что словами писать я понятия не имею».
+
+**Why.** Telegram for Mac draws a Mini App with the WebKit of the SYSTEM, neither Chrome nor Safari.app's own newer one: macOS 12.7.6 → WebKit 17613.3.9 (the level of Safari 15.6). Two places in the page's 26 chunks are syntax it cannot read, and a chunk with one such place dies whole:
+1. ours: `_tools/chat/client/chat-bubbles.client.tsx:91`, a lookbehind `(?<![\p{L}\p{N}_])_` for italics (the core's tool, the template holds its copy);
+2. Next's own client code: `static contextType = AppRouterContext` built as `static{…}` (Next 16.2.0, no `browserslist` in the template or in the core).
+A third one, `_tools/thread-timeline/types/thread-timeline.ts:86` (`(?<=[.!?])`), is in the template, not in this page.
+
+**Proven, no build, no model:** `logs/1021/webkit.swift` (the system WebKit without a window: errors, fetches, a press, a picture; compile it with `swiftc -O`) gives his very screen and both errors on the live page; through `logs/1021/mend-proxy.mjs`, which rewrites the two places on the way, the window lives: step 4, the greeting, the keys, a press is answered. The sheet `logs/1021/webkit-sheet.png` is with him (5860).
+**Dead there today, the same reason:** `/ru/browser`, `/ru/browser/connect`, `/ru/mail/connect` («Шаг 1 из 7» and nothing), `/ru/tg/mail` (stands at «Спрашиваю ящик…»), `/ru/mail/rules`. `/ru/tg` and `/ru/tg/projects` get their data; their presses were not tried.
+
+**The mend:** (a) italics without a lookbehind in the core's tool, the copy by `tool:take`; the same in thread-timeline · (b) `browserslist` down to safari 15.6 in the custom template, the native one and the core (its Mini App pages). NOT KNOWN whether it lowers Next's own chunk: a trial build says it, before anything else is written · (c) the helper's first words stand in the page itself; `description={ui.emptyNote || undefined}` (`chat.client.tsx:134`) gives the library's English line, an empty string must mean «nothing» · (d) the code did not start → the page says so in words and gives a way on (a few lines of old syntax at its head) · (e) a guard over the BUILT chunks, both templates and the core: `static{`, `(?<=`, `(?<!` → red · (f) the lesson into the skill `use-browser`: a Mini App page is looked at in the system WebKit too.
+**The proof:** `webkit.swift` on all seven addresses with a press on each, then his own Telegram for Mac.
+**To look at:** the orange line «Голосовому вводу нужен HTTPS…» stood in the trial on localhost: this engine gave no microphone there, and the words blame the domain · `oklch` and `color-mix` are unknown to it, the page lives on the fallbacks.
+
 ## His words (26 December, 23:13–23:26, by the Telegram channel)
 5091–5104: «откуда я знаю что такое браузер один и браузер два … показывать gmail с которым связан браузер» · «оба должны показывать браузер с каким Gmail подключён и где мне искать инструмент управления браузером» · «все что касается адресов
 электронной почты и идентификации браузера не работает вообще» · «из-за того что не подключён браузер управление я не смогу сделать подключение почты значит это тупик» · his way out where no name can be had: open a tab in the browser we are
@@ -57,3 +73,10 @@ The document says it whole: the section «Вошли вы на сайт или �
 3. **Nobody beside:** «Действовать самому» does not cover it; the question waits in the feed «Браузер ждёт вас».
 4. **The screenshots:** a series sent into the matter's chat is read by the agent as one post, and the answer says that the site was not opened.
 
+## Part 3 — one rule about the person's browser for the custom element (Roma, 29 December, Telegram 5856; my proposal 5859). WAITS FOR HIS YES: the element's instruction is sealed
+
+His words: «Мне кажется что это часть должна остаться в инструкции для ядра а вот что у нас существует в инструкции длякастомного элемента это вопрос потому что теперь когда мы делаем интерфейс для подключения инструкции должна села цена то что есть этот инструмент и каким-то образом правильно есть синхронно с ним работает».
+
+**What is there.** The core is in step: its `help-in-browser` names the switch «Мой браузер» and «Браузер». The custom element is not: its agent starts with `--no-chrome` and the tools denied (`lib/agent-kit/chrome-lock.cjs`, `sessionLock`), while `lib/instructions/element/element-instruction.src.md:353` and `:387` («do it in the browser yourself») and five files put the extension into the agent's own hands: `help-in-browser`, `act-for-the-person`, its `references/browser-first-experience.md`, `original-ideas`, `connect-own-domain`. Not one names «Браузер», the switch or the window (searched in Russian and in English).
+
+**The proposal.** 1. The core's part stays as it is. 2. The custom element, one rule: someone else's site → ask «Браузер», its state first; ready → the job goes to it; not ready → the key of our window, which opens at the right step by itself; never the installation in words. 3. The steps of the installation live in the window alone; the five files lose theirs and lead to one skill; `browser-first-experience.md` becomes the core's alone. 4. A check in the template refuses the old words in an element's skills. 5. It goes out with the window, never before it.
