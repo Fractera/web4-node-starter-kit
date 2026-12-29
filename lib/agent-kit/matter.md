@@ -14,7 +14,7 @@ conversation.
    {letters}
 3. **Keep the matter true:** what you found or decided — `npm run projects -- {record} {chat} found|decided "<words>"`; an event done —
    `npm run projects -- {mark} <event id> done --result "<what came of it>"`; the nearest event — `npm run projects -- next {chat} "<the
-   event>" --at "YYYY-MM-DD HH:MM"`. A matter that is not closed always holds its next time.
+   event>" --at "YYYY-MM-DD HH:MM"`.{hour} A matter that is not closed always holds its next time.
    A RESULT they will come back to — a plan, a list, a comparison, a text to send, a drawing — is offered as an artifact in one line of
    that same answer, unasked (the owner of the node, 2026-12-15); «yes» → make it as this run's task or your element's skill
    `telegram-mini-app` says. A public artifact is rewritten only on their word, and only they open one to everybody.

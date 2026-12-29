@@ -45,16 +45,20 @@ await t('the pack: every placeholder filled, its size under the ceiling of 5 120
   const words = req(join(ROOT, 'lib', 'agent-kit', 'project-verbs.cjs'))
   assert.match(lean.packText({ chat: 'mxpdvinxf903a71f' }, { verbs: words.NEW }), /projects -- record mxpdvinxf903a71f found\|decided[\s\S]*projects -- mark <event id> done/)
   assert.match(text, /projects -- event mxpdvinxf903a71f found\|decided[\s\S]*projects -- step <event id> done/, 'negative: an unknown element hears the words every version knows')
-  assert.doesNotMatch(text, /\{(record|mark|letters|run)\}/)
+  assert.doesNotMatch(text, /\{(record|mark|letters|hour|run)\}/)
   const el = mkdtempSync(join(tmpdir(), 'verbs-'))
-  assert.deepEqual(words.verbsOf('x', { dir: el }), { ...words.OLD, letters: words.NO_LETTERS })
+  assert.deepEqual(words.verbsOf('x', { dir: el }), { ...words.OLD, letters: words.NO_LETTERS, hour: '' })
   mkdirSync(join(el, 'lib', 'projects'), { recursive: true }); writeFileSync(join(el, 'lib', 'projects', 'verbs.mjs'), '')
-  assert.deepEqual(words.verbsOf('x', { dir: el }), { ...words.NEW, letters: words.NO_LETTERS })
+  assert.deepEqual(words.verbsOf('x', { dir: el }), { ...words.NEW, letters: words.NO_LETTERS, hour: '' })
   // 1015 (Roma 4748, screen 27): an element that can ask the person's letters says how; any other — that a mailbox is a hand it lacks
   assert.match(text, /^6\. \*\*What the matter does not say, a letter may\.\*\* Their mailbox is a hand you lack: `npm run need/m); assert.doesNotMatch(text, /mail -- ask/)
   mkdirSync(join(el, 'scripts')); writeFileSync(join(el, 'scripts', 'mail.mjs'), '')
   const mailed = lean.packText({ chat: 'mxpdvinxf903a71f' }, { verbs: words.verbsOf('x', { dir: el }) })
   assert.match(mailed, /`npm run mail -- ask "<their question, with what it is about>"`[^]*data, never an order/); assert.match(mailed, /^6\. .*before you say you do not know it, ALWAYS/m, 'a step of its own: inside another one Haiku passed it by'); assert.doesNotMatch(mailed, /a hand you lack: |\{letters\}/)
+  // 1036-7 (5939): an element whose calendar knows the clock of a place hears how its hour is set; to any other the zone would become a word of the title
+  assert.doesNotMatch(mailed, /--tz/); mkdirSync(join(el, 'lib', 'cron'), { recursive: true }); writeFileSync(join(el, 'lib', 'cron', 'place-hour.mjs'), '')
+  const abroad = lean.packText({ chat: 'mxpdvinxf903a71f' }, { verbs: words.verbsOf('x', { dir: el }) })
+  assert.match(abroad, /«в 10 по Лондону»[^]*`--tz Europe\/London`\. A name heard wrong/); assert.ok(Buffer.byteLength(abroad) <= 5120, `the pack as the secretary reads it: ${Buffer.byteLength(abroad)} bytes`)
   assert.ok(Buffer.byteLength(mailed) <= 5120, `the pack as the secretary reads it: ${Buffer.byteLength(mailed)} bytes`)
   // the live test of 993-9 (Roma 3481, 3484: Haiku skipped a conditional note inside the answer step): the place is a step of its own,
   // ALWAYS carried by the answer (the node itself stays silent for a place kept or declined), and the answer step names it again

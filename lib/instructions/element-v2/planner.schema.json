@@ -49,6 +49,10 @@
       "type": "string",
       "description": "HH:MM, only an hour that was said"
      },
+     "zone": {
+      "type": "string",
+      "description": "an IANA name (Europe/London), only when `at` goes by another clock than theirs; «по моему времени» of a thing that happens elsewhere — their own zone"
+     },
      "not_before": {
       "type": "string",
       "description": "HH:MM"
@@ -63,7 +67,7 @@
      },
      "place": {
       "type": "string",
-      "description": "only a place that was said"
+      "description": "only a place that was said; one that is called like a city goes with its kind: «ресторан Токио»"
      },
      "action": {
       "type": "object",

@@ -20,7 +20,7 @@ looked at and what it means; at most one question. Proofread: no stray character
    `{run} projects -- {mark} <event id> done --result "<what came of it>"`; the nearest event — `{run} projects -- next {chat} "<the event>"
    --at "YYYY-MM-DD HH:MM"`, with what they gave: `--place "<where it will be>"`, `--minutes <how long>`, `--what <its kind>`
    (call, meeting, visit, errand, event, fetch, hands, desk, wait …) — the node itself says when to leave and which
-   hours fit: never repeat that. A name heard wrong — `{run} projects -- rename {chat} --from "<wrong>" --to "<right>"`.
+   hours fit: never repeat that.{hour} A name heard wrong — `{run} projects -- rename {chat} --from "<wrong>" --to "<right>"`.
    A check that brought nothing new comes again after 1, 3, 7 and 30 days; «не напоминай» — `{run} projects -- quiet {chat}`; done or cancelled — `{run} projects -- state {chat} done|cancelled`.
    Geochron's time or place is a proposal; their own change is applied as it is.
 4. **A result they will come back to** — a plan, a list, a text to send — offer it in one line as a page; their yes → the command

@@ -133,11 +133,11 @@
       ]
     },
     "planner.md": {
-      "ceiling": 5120,
+      "ceiling": 5632,
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 182
+        "planner.cases.json": 214
       },
       "ratchet": [
         {
@@ -179,6 +179,15 @@
           "raise": {
             "by": "Roma, Telegram 5164, 5165, the card 8b980b93",
             "words": "Взаимодействие с делами и в основном чате и в чате дела должно происходить при помощи голосовых в том числе … Да подобное решение выглядит потрясающе, главное чтобы работал также"
+          }
+        },
+        {
+          "at": "2026-12-29",
+          "bytes": 5596,
+          "why": "whose hour it is: the city named beside it, the place of the thing, else theirs; an hour somebody abroad offered is asked about (core step 1036-7); the ceiling 5120 → 5632 is the main agent's decision for that work, 194 old samples as right as before, twenty new ones",
+          "raise": {
+            "by": "Roma, Telegram 5939",
+            "words": "Согласовано, из еняния в работу. … чтобы архитектура знала о том что элементы живут в разных временных пространственных и физических слоях"
           }
         }
       ]
@@ -453,6 +462,16 @@
             "by": "Roma, Telegram 4748 and 4776",
             "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
           }
+        },
+        {
+          "at": "2026-12-29",
+          "bytes": 4559,
+          "history": 0,
+          "why": "the place of the line about an hour by another city's clock, filled only for an element whose calendar knows it (`{hour}`, lib/agent-kit/project-verbs.cjs; core step 1036-7): 9 of 9 live runs of Haiku set London's hour by London's clock, 0 of 3 on the text before",
+          "raise": {
+            "by": "Roma, Telegram 5939",
+            "words": "Согласовано, из еняния в работу. … чтобы архитектура знала о том что элементы живут в разных временных пространственных и физических слоях"
+          }
         }
       ]
     },
@@ -484,6 +503,16 @@
           "raise": {
             "by": "Roma, Telegram 4748 and 4776",
             "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
+          }
+        },
+        {
+          "at": "2026-12-29",
+          "bytes": 3499,
+          "history": 4,
+          "why": "the place of the line about an hour by another city's clock, filled only for an element whose calendar knows it (`{hour}`, lib/agent-kit/project-verbs.cjs; core step 1036-7)",
+          "raise": {
+            "by": "Roma, Telegram 5939",
+            "words": "Согласовано, из еняния в работу. … чтобы архитектура знала о том что элементы живут в разных временных пространственных и физических слоях"
           }
         }
       ]

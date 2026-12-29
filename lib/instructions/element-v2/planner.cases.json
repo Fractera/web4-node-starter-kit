@@ -1,5 +1,6 @@
 {
  "now": "2026-12-28 09:00, Monday",
+ "clock": "Atlantic/Canary",
  "about": "The person speaks Russian, lives in Adeje, Tenerife.",
  "lists": {
   "his": {
@@ -3254,6 +3255,449 @@
     "acts": null,
     "chooses": "Петя",
     "count": 0
+   }
+  },
+  {
+   "id": "tz-london",
+   "clock": "Europe/Madrid",
+   "new": "Встреча",
+   "matter": "",
+   "said": "5 января в 10:00, встреча в Лондоне, на час",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "meeting"
+      ],
+      "day": "2027-01-05",
+      "at": "10:00",
+      "zone": "Europe/London",
+      "minutes": 60,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-lisbon",
+   "clock": "Europe/Madrid",
+   "new": "Врач",
+   "matter": "",
+   "said": "6 января в 15:30 приём у врача в Лиссабоне, минут сорок",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "visit"
+      ],
+      "day": "2027-01-06",
+      "at": "15:30",
+      "zone": "Europe/Lisbon",
+      "minutes": 40,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-ny",
+   "clock": "Europe/Madrid",
+   "new": "Созвон",
+   "matter": "",
+   "said": "Созвон с Майклом 30 декабря в 20:00 по Нью-Йорку, полчаса",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call",
+       "meeting"
+      ],
+      "day": "2026-12-30",
+      "at": "20:00",
+      "zone": "America/New_York",
+      "minutes": 30
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-flight",
+   "clock": "Europe/Madrid",
+   "new": "Самолёт",
+   "matter": "",
+   "said": "7 января улетаю из Лондона домой, самолёт в 10:35, лететь два с половиной часа",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "event"
+      ],
+      "day": "2027-01-07",
+      "at": "10:35",
+      "zone": "Europe/London",
+      "minutes": 150
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-weekly",
+   "clock": "Europe/Madrid",
+   "new": "Планёрка",
+   "matter": "",
+   "said": "Каждый понедельник в 10:00 по Лондону планёрка с командой, на час",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call",
+       "meeting"
+      ],
+      "at": "10:00",
+      "zone": "Europe/London",
+      "repeat": "weekly",
+      "minutes": 60
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-call",
+   "clock": "Europe/Madrid",
+   "new": "Звонок",
+   "matter": "",
+   "said": "Завтра в 10:00 звоню коллеге в Лондон, на полчаса",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call"
+      ],
+      "day": "2026-12-29",
+      "at": "10:00",
+      "minutes": 30
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-own",
+   "clock": "Europe/Madrid",
+   "new": "Встреча",
+   "matter": "",
+   "said": "Встреча в Лондоне 5 января, в 10 по моему времени, на час",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "meeting"
+      ],
+      "day": "2027-01-05",
+      "at": "10:00",
+      "zone": "Europe/Madrid",
+      "minutes": 60,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-unclear",
+   "clock": "Europe/Madrid",
+   "new": "Созвон",
+   "matter": "",
+   "said": "Джон из лондонского офиса написал: давай созвонимся 5 января в 10:00. Поставь, это на час",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call",
+       "meeting"
+      ],
+      "day": "2027-01-05",
+      "at": "10:00",
+      "minutes": 60
+     }
+    ],
+    "count": 1,
+    "ask": [
+     "which"
+    ],
+    "options": 2,
+    "friend": true
+   }
+  },
+  {
+   "id": "tz-answer-there",
+   "clock": "Europe/Madrid",
+   "matter": "«Созвон с Джоном», open; events: «Созвон с Джоном» 2027-01-05 10:00, 60 min; the question «10:00 по Лондону или по твоему времени?» is open",
+   "said": "по Лондону",
+   "want": {
+    "events": [
+     {
+      "day": "2027-01-05",
+      "at": "10:00",
+      "zone": "Europe/London"
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-answer-own",
+   "clock": "Europe/Madrid",
+   "matter": "«Созвон с Джоном», open; events: «Созвон с Джоном» 2027-01-05 10:00, 60 min; the question «10:00 по Лондону или по твоему времени?» is open",
+   "said": "по моему времени",
+   "want": {
+    "events": [
+     {
+      "day": "2027-01-05",
+      "at": "10:00",
+      "zone": [
+       null,
+       "Europe/Madrid"
+      ]
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-moved",
+   "clock": "Europe/Madrid",
+   "matter": "«Встреча в Лондоне», open; events: «Встреча с Джоном» 2027-01-05 10:00 by the clock of Europe/London (2027-01-05 11:00 for them), 60 min, Лондон",
+   "said": "Перенеси на 12",
+   "want": {
+    "events": [
+     {
+      "day": [
+       null,
+       "2027-01-05"
+      ],
+      "at": "12:00",
+      "zone": [
+       null,
+       "Europe/London"
+      ]
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-moved-own",
+   "clock": "Europe/Madrid",
+   "matter": "«Встреча в Лондоне», open; events: «Встреча с Джоном» 2027-01-05 10:00 by the clock of Europe/London (2027-01-05 11:00 for them), 60 min, Лондон",
+   "said": "Нет, это было в 10 по моему времени",
+   "want": {
+    "events": [
+     {
+      "day": [
+       null,
+       "2027-01-05"
+      ],
+      "at": "10:00",
+      "zone": "Europe/Madrid"
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-trip",
+   "clock": "Europe/Madrid",
+   "new": "Лондон",
+   "matter": "",
+   "said": "5 января лечу в Лондон, самолёт из Мадрида в 8:40, а в 15:00 там встреча с Джоном на час",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "event"
+      ],
+      "day": "2027-01-05",
+      "at": "08:40"
+     },
+     {
+      "what": [
+       "meeting"
+      ],
+      "day": "2027-01-05",
+      "at": "15:00",
+      "zone": "Europe/London",
+      "minutes": 60
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "id": "tz-remind",
+   "clock": "Europe/Madrid",
+   "new": "Банк",
+   "matter": "",
+   "said": "Напомни завтра в 9 по Москве позвонить в банк",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-29",
+      "at": "09:00",
+      "zone": "Europe/Moscow",
+      "short": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-east",
+   "clock": "Asia/Vladivostok",
+   "new": "Рыбалка",
+   "matter": "",
+   "said": "Завтра в 14:30 рыбалка на четыре часа, а 31 декабря в 10 по Москве созвон с банком на полчаса",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-29",
+      "at": "14:30",
+      "minutes": 240
+     },
+     {
+      "day": "2026-12-31",
+      "at": "10:00",
+      "zone": "Europe/Moscow",
+      "minutes": 30
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "id": "tz-es",
+   "clock": "Europe/Madrid",
+   "new": "Reunión",
+   "matter": "",
+   "said": "El 5 de enero a las 10:00 tengo una reunión en Londres, una hora",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "meeting"
+      ],
+      "day": "2027-01-05",
+      "at": "10:00",
+      "zone": "Europe/London",
+      "minutes": 60,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-no-tea",
+   "clock": "Europe/Madrid",
+   "new": "Чай",
+   "matter": "",
+   "said": "Завтра в 10 купить лондонский чай в «Merkala»",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "errand"
+      ],
+      "day": "2026-12-29",
+      "at": "10:00",
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-no-tokyo",
+   "clock": "Europe/Madrid",
+   "new": "Ужин",
+   "matter": "",
+   "said": "Сегодня в 20:00 ужин с Машей в ресторане «Токио», часа на два",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "meal"
+      ],
+      "day": "2026-12-28",
+      "at": "20:00",
+      "minutes": 120
+     }
+    ],
+    "place_said": "есторан",
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-no-about",
+   "clock": "Europe/Madrid",
+   "new": "Разговор",
+   "matter": "",
+   "said": "Завтра в 10 поговорить с Машей о Лондоне, минут двадцать",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call",
+       "meeting",
+       "meal",
+       "company"
+      ],
+      "day": "2026-12-29",
+      "at": "10:00",
+      "minutes": 20,
+      "place": null
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tz-no-stream",
+   "clock": "Europe/Madrid",
+   "new": "Концерт",
+   "matter": "",
+   "said": "Завтра в 21:00 смотрю дома трансляцию концерта из Лондона, два часа",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-29",
+      "at": "21:00",
+      "minutes": 120
+     }
+    ],
+    "count": 1,
+    "ask": null
    }
   }
  ],

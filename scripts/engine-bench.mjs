@@ -35,6 +35,8 @@ function eventFails(e, w) {
   if (w.what && !w.what.includes(e.what)) f.push(`what ${e.what}`)
   if (w.day !== undefined && !list(w.day).includes(said(e.day))) f.push(`day ${e.day}`)
   if (w.at !== undefined && said(e.at) !== w.at) f.push(`at ${e.at}`)
+  // core step 1036-7: whose hour it is. A zone nobody meant pins the hour to a city: named only where the case wants one
+  if (!list(w.zone ?? null).includes(said(e.zone))) f.push(`zone ${e.zone}`)
   if (w.minutes !== undefined && (e.minutes ?? 0) !== w.minutes) f.push(`minutes ${e.minutes}`)
   if (w.short && (e.minutes ?? 0) > 15) f.push(`minutes ${e.minutes}`)
   for (const k of ['repeat', 'wait']) if (w[k] !== undefined && (e[k] ?? null) !== w[k]) f.push(`${k} ${e[k]}`)
@@ -98,6 +100,8 @@ export function gradePlanner(w, d, c = {}) {
   if (w.ask === null && d.ask) f.push(`asks ${d.ask.about}: ${d.ask.text}`)
   if (Array.isArray(w.ask) && !w.ask.includes(d.ask?.about)) f.push(`asks ${d.ask?.about ?? 'nothing'}`)
   if (w.noAsk?.includes(d.ask?.about)) f.push(`asks ${d.ask.about} again`)
+  if (w.options && (d.ask?.options ?? []).length !== w.options) f.push(`${(d.ask?.options ?? []).length} buttons`)
+  if (!JSON.stringify(c.want ?? {}).includes('"zone"') && ev.some((e) => said(e.zone))) f.push(`a clock nobody named: ${ev.map((e) => e.zone)}`)
   if (w.chooses !== undefined && said(d.chooses) !== w.chooses) f.push(`chooses ${d.chooses}`)
   if (w.project && !w.project.includes(d.project)) f.push(`project ${d.project}`)
   if ((w.project || w.titled) && !said(d.title)) f.push('no title')
@@ -266,7 +270,7 @@ export function gradeOffers(w, d, c) {
   return f
 }
 const inputOf = (c) => (pack === 'mail-offers' ? offersOf(c, bench) : pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
-  ? `Time now: ${c.now ?? bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}${c.list ? `\nTheir matters by number${bench.lists[c.list].looks ? `, they look at the plan of ${bench.lists[c.list].looks}` : ''}:\n${bench.lists[c.list].lines.join('\n')}` : ''}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
+  ? `Time now: ${c.now ?? bench.now}, by the clock of ${c.clock ?? bench.clock}.${c.clock ? '' : ` ${bench.about}`}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}${c.list ? `\nTheir matters by number${bench.lists[c.list].looks ? `, they look at the plan of ${bench.lists[c.list].looks}` : ''}:\n${bench.lists[c.list].lines.join('\n')}` : ''}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
 const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0

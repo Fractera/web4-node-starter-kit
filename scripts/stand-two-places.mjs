@@ -11,6 +11,7 @@
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { basename, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { dayIn, MINUTE, moment, wall, world } from './stand/world.mjs'
@@ -155,6 +156,35 @@ async function place({ w, pen, heard, row, person }) {
   if (every) heard('monday-20', 'the same call after London went over to summer', [summer], lon, n)
 }
 
+/** Things of another city, set in Madrid (1036-7): by the city's bare name, by the point of a place they keep, moved by words to another hour, and an hour of their own for a thing in London. Then their clock goes to Vladivostok: each keeps its moment and rings once. */
+async function abroad({ w, heard, row, machine, person }) {
+  if (!w.has('projects.mjs') || !existsSync(join(folder, 'lib', 'cron', 'place-hour.mjs'))) return row(true, 'things of another city', 'this element keeps no matters and no places')
+  const lon = 'Europe/London', vvo = 'Asia/Vladivostok', day = '2027-01-05', own = (...p) => import(pathToFileURL(join(folder, 'lib', ...p)).href), last = (r) => r.out.split('\n').at(-1).slice(0, 170), due = []
+  /** A matter with its hour by the element's own command; `zone` — by whose clock it is to ring, `walls` — the two hours the agent is given to say. */
+  const add = (id, words, hour, zone, walls, ...more) => {
+    const r = w.run('projects.mjs', 'add', 'customers/new', id, '--text', id, '--at', `${day} ${hour}`, '--event', id, ...more), said = r.out.split('\n').find((l) => l.startsWith('===HOUR===')) ?? ''
+    if (r.rc !== 0) { row(false, words, `the pen did not take it: ${last(r)}`); return null }
+    row(walls.every((h) => said.includes(h)), `${words}, what the agent is given to say`, said.slice(11, 170).trim() || 'nothing')
+    due.push([id, words, moment(day, hour, zone), zone])
+    return /\bm[a-z0-9]{15,}\b/.exec(r.out)?.[0] ?? null
+  }
+  add('city-10', '«встреча в Лондоне в 10:00»', '10:00', lon, ['10:00', '11:00'], '--place', 'Лондон')
+  const Database = createRequire(join(folder, 'package.json'))('better-sqlite3'), db = new Database(join(w.svc, 'app.db')), [{ addMyPlace }, { sqlOnFile }] = [await own('projects', 'my-places.mjs'), await own('projects', 'store.mjs')]
+  await addMyPlace(sqlOnFile(db), { name: 'офис Джона', lat: 51.5074, lon: -0.1278, kind: 'other', source: 'map' })
+  db.close()
+  const kept = add('kept-14', '«в 14:00 в офисе Джона», a place of theirs in London', '14:00', lon, ['14:00', '15:00'], '--place', 'офис Джона')
+  add('own-18', '«в Лондоне в 18:00 по моему времени»', '18:00', person, ['18:00'], '--place', 'Лондон', '--tz', person)
+  if (kept) {
+    const r = w.run('projects.mjs', 'next', kept, 'kept-14', '--at', `${day} 16:00`), words = '«перенеси на 16»: London’s sixteen'
+    if (r.rc === 0) due.splice(1, 1, ['kept-14', words, moment(day, '16:00', lon), lon])
+    else row(false, words, `the pen did not take it: ${last(r)}`)
+  }
+  w.zone(vvo)
+  const theirs = ['10:00', '14:00', '16:00', '18:00'].flatMap((h) => [lon, person, machine, vvo].map((z) => moment(day, h, z))).filter((t) => t > w.now())
+  await w.walk(moment(day, '20:00', lon), theirs, { leap: true })
+  for (const [id, words, t, zone] of due) heard(id, `${words}, heard in Vladivostok`, [t], zone)
+}
+
 /** The person has moved (1036-6): Madrid yesterday, London today. Their phone tells the element's own door where it stands, as the page does; they are asked once, an hour named in the meantime waits, and one answer settles all. */
 async function moved({ w, pen, heard, row, person }) {
   if (!w.has('clock.mjs') || !existsSync(join(folder, 'lib', 'clock-moved.mjs'))) return row(true, 'they have moved', 'this element never asks: nothing here opens on their phone')
@@ -225,6 +255,7 @@ const lives = [
   () => life('The nights the clocks change in Madrid, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-03-27T01:00:00Z' }, season),
   () => life('Nobody has confirmed the clock yet', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, unknown),
   () => life('An hour of London, set in Vladivostok, heard in New York', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: '2027-01-01T12:00:00Z' }, place),
+  () => life('Things in London, set in Madrid, heard in Vladivostok, the server in Kolkata', server, { machine: 'Asia/Kolkata', person: 'Europe/Madrid', at: '2027-01-04T09:00:00Z' }, abroad),
   () => life('The calendar of before the zones, then the clock is confirmed', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, before),
   () => life('They have moved: Madrid yesterday, London today, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-01-05T09:12:00Z' }, moved),
 ].filter((_, i) => pick === null || pick.includes(i))

@@ -14,7 +14,7 @@ Tools:
 Rules:
 1. An address, a price, a name, an hour nobody said is never thought up. A letter goes only to addresses that stand in the person's words or in the matter.
 2. What an event needs and nobody said is one question, the first that matters: where before when. For an errand the place and the hour are needed; `any` when the person leaves it to the node. The event is returned beside its question, with what was said. One that only moves is asked about nothing.
-3. «before lunch», «in the evening», «by Friday» are bounds: `not_before`, `not_after`; the hour itself stays empty.
+3. «before lunch», «in the evening», «by Friday» are bounds: `not_before`, `not_after`; the hour itself stays empty. An hour that was said is copied, never converted. It goes by the clock of the city they named beside it; else of the place where the thing happens: a meeting in London, a flight from there; else by their own, and so does a call or a stream with somebody far away. A city or a place of another country or another clock — always its `zone`. Somebody abroad offered the hour and nobody said whose it is — the event with that hour, and `ask` about `which` with both clocks on its `options`.
 4. A result that gives several ways is `branches`; choosing is the person's. One request to several people is one: one event, one letter to all.
 5. Several places are several events, one for each, with its own place: the node itself puts them into one trip. Never one long event «go round the shops».
 6. Nothing is left to do — `finish: true`, no events. Thanks, a joke, a word about how they feel, a question of fact is nothing to do: no events, no question, `finish: false`.

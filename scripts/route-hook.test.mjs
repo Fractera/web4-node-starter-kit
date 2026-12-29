@@ -523,6 +523,8 @@ try {
   const line = hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', when: '2026-12-23 12:00', spot: 'Лос-Гигантес', what: 'event' }] })
   ok(line.includes('new «Катер» when 2026-12-23 12:00 --place "Лос-Гигантес" --what event'), 'the face gets them as the flags of its own command')
   ok(/a file at once, never a proposal — `npm run projects -- add/.test(line) && !/a file at once/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Подарок', text: 'Выбрать подарок' }] })), 'a new matter with its hour is set at once; one without an hour stays a proposal')
+  // 1036-7: an hour by another city's clock — only an element whose calendar knows it hears how; the command of an older one would take the zone for a word of the title
+  ok(/`--tz <its zone, as Europe\/London>`/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Встреча', text: 'Встреча в Лондоне', when: '2027-01-05 10:00', spot: 'Лондон' }] }, null, { abroad: true })) && !/--tz/.test(line), 'the clock of a place is named to an element that knows it, and to no other')
   ok(!hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', spot: 'Лос-Гигантес', what: 'event' }] }).includes('--place'), 'negative: no time — no flags')
 
   const h = modes.routeHooks('el1')
