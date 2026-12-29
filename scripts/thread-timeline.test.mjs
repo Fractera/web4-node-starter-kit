@@ -16,7 +16,7 @@ const load = (rel) => {
   return import(pathToFileURL(file).href) // a bare path is refused by the ESM loader on Windows («protocol 'c:'»)
 }
 const { branchesOf, depthBelow, pluralOf, shortLine, subtreeOf } = await load("_tools/thread-timeline/types/thread-timeline.ts")
-const { soonOf, stampOf, whenOf } = await load("_tools/thread-timeline/types/when.ts")
+const { bigDayOf, soonOf, stampOf, whenOf } = await load("_tools/thread-timeline/types/when.ts")
 const { NODE_H, layoutTree } = await load("_tools/flow-view/types/flow-view.ts")
 rmSync(dir, { recursive: true, force: true })
 
@@ -55,8 +55,10 @@ check("Russian forms by number: 1 ветка · 3 ветки · 5 веток · 
 check("an unknown language falls back without breaking", pluralOf({ one: "{n} step", few: "x", many: "x", other: "{n} steps" }, 2, "zz-invalid-??") === "2 steps")
 
 // the times — the person's own clock (a fixed «now» here)
-const now = new Date(2026, 11, 4, 19, 30)
-const at = (y, m, d, h, mi) => Math.floor(new Date(y, m, d, h, mi).getTime() / 1000)
+// a wall so many minutes to the east of Greenwich, as an element's useClock() answers it: the zone of this process and of the device is nobody's business (2.0.0)
+const wall = (now, off) => ({ now: () => now, dayAt: (ms) => new Date(ms + off * 60_000).toISOString().slice(0, 10), say: (ms, lang, how) => new Intl.DateTimeFormat(lang, { ...how, timeZone: "UTC" }).format(ms + off * 60_000) })
+const NOW = Date.UTC(2026, 11, 4, 19, 30), now = wall(NOW, 0)
+const at = (y, m, d, h, mi) => Date.UTC(y, m, d, h, mi) / 1000
 check("today → the minute", stampOf(at(2026, 11, 4, 14, 20), "ru", "вчера", now) === "14:20", stampOf(at(2026, 11, 4, 14, 20), "ru", "вчера", now))
 check("yesterday → the word and the minute", stampOf(at(2026, 11, 3, 18, 5), "ru", "вчера", now) === "вчера 18:05", stampOf(at(2026, 11, 3, 18, 5), "ru", "вчера", now))
 const dec = stampOf(at(2026, 11, 2, 11, 40), "ru", "вчера", now)
@@ -64,7 +66,13 @@ check("this year → the day, the month and the minute", /^2 дек\.? 11:40$/.t
 const old = stampOf(at(2025, 11, 2, 11, 40), "ru", "вчера", now)
 check("an earlier year → the date with its year, no minute", /2025/.test(old) && !/11:40/.test(old), old)
 check("a row's date has no minute", whenOf(at(2026, 11, 2, 11, 40), "ru", "вчера", now).includes("дек") && !whenOf(at(2026, 11, 2, 11, 40), "ru", "вчера", now).includes(":"))
-check("a moment ahead names the weekday and the minute", /10:00/.test(soonOf(at(2026, 11, 5, 10, 0), "ru")) && /сб/.test(soonOf(at(2026, 11, 5, 10, 0), "ru")), soonOf(at(2026, 11, 5, 10, 0), "ru"))
+check("a moment ahead names the weekday and the minute", /10:00/.test(soonOf(at(2026, 11, 5, 10, 0), "ru", now)) && /сб/.test(soonOf(at(2026, 11, 5, 10, 0), "ru", now)), soonOf(at(2026, 11, 5, 10, 0), "ru", now))
+// one moment, two people: 13:00 of the 5th in Vladivostok is 22:00 of the 4th in New York
+const vla = wall(NOW, 600), nyc = wall(NOW, -300), three = at(2026, 11, 5, 3, 0), near = { yesterday: "вчера", today: "сегодня", tomorrow: "завтра" }
+const two = [vla, nyc].map((c) => { const b = bigDayOf(three, "ru", near, c); return `${b.day} ${b.time}` }).join(" · ")
+check("the next contact is said by the wall of its person", two === "сегодня, 5 декабря 13:00 · сегодня, 4 декабря 22:00", two)
+const past = [vla, nyc].map((c) => stampOf(at(2026, 11, 3, 10, 0), "ru", "вчера", c)).join(" · ")
+check("«yesterday» is that wall's", past === "3 дек. 20:00 · вчера 05:00", past)
 
 // layoutTree — a tidy tree laid left to right: every item once, a parent centred beside its children, no two boxes of one level overlap
 const items = [{ id: "r", parent: null, title: "r" }, { id: "c1", parent: "r", title: "c1" }, { id: "c2", parent: "r", title: "c2" },
