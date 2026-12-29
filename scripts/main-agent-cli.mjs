@@ -1291,13 +1291,15 @@ if (cmd === 'clocks') {
   const now = new Date()
   const list = clocks.elementClocks(ROOT)
   if (!list.length) { console.log('Часы элементов: ни у одного элемента нет своих записей (заготовки шаблонов не в счёт).'); process.exit(0) }
-  const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59)
+  // 1036-8: «сегодня» — день архитектора; час записи — по часам человека её элемента, и его, если они другие
+  const moment = require(join(ROOT, 'lib', 'node', 'moment.cjs')), wall = clocks.architectsWall(ROOT)
+  const endOfDay = new Date(moment.momentAt(moment.dayOn(moment.wallAt(now.getTime(), wall).start, 1), '00:00', wall) - moment.MINUTE)
   const miss = clocks.missed(ROOT, now)
   for (const c of list) {
     const state = c.automationOff ? ' · автоматизация выключена' : c.sleep === 'off' ? ' · выключен' : c.sleep === 'by-rule' ? ' · спит (разбудится к записи)' : ''
-    const today = clocks.dueBetween(c.plan, now, endOfDay).map((d) => `${d.schedule.time} «${d.schedule.name || d.schedule.message || d.schedule.event}»`)
+    const today = clocks.dueBetween(c.plan, now, endOfDay).map((d) => `${clocks.hourSaid(ROOT, d.at, c.plan.wall)} «${d.schedule.name || d.schedule.message || d.schedule.event}»`)
     console.log(`- ${c.name} (${c.id})${state}: записей ${c.plan.schedules.length}${today.length ? `; сегодня ещё: ${today.join(', ')}` : ''}`)
-    for (const m of miss.filter((x) => x.clock.id === c.id)) console.log(`  ⚠️ ${m.schedule.time} «${m.schedule.name || m.schedule.message || m.schedule.event}» не сработала: ${clocks.reasonOf(c, 'ru')}`)
+    for (const m of miss.filter((x) => x.clock.id === c.id)) console.log(`  ⚠️ ${clocks.hourSaid(ROOT, m.at, c.plan.wall)} «${m.schedule.name || m.schedule.message || m.schedule.event}» не сработала: ${clocks.reasonOf(c, 'ru')}`)
   }
   console.log(`Холст: http://localhost:${readJson(join(ROOT, 'logs', 'runtime.json'), {})?.port ?? 24680}/ru/build/automation/cron`)
   process.exit(0)

@@ -55,25 +55,24 @@ await t('a repeating entry closed for today alone: no word that it was missed', 
 await t('NEGATIVE: another day is skipped, or none, or the field is broken — the miss is said', async (_, tick) => {
   for (const skip of [['2026-12-24'], [], null, '2026-12-23']) { plan(skip); rmSync(join(root, 'data/node/clock-watch.json'), { force: true }); const n = (await tick('10:04:00')).length; assert.ok(n >= 1, JSON.stringify(skip)) }
 })
-// The rule «does it fire on that day» stands in three places of the core; all three answer alike, day by day, for every kind of repeat
-await t('the three copies of the day rule agree over four hundred days', async () => {
-  const { transpileModule, ModuleKind } = require('typescript')
-  const day = require('../lib/web4-items/element-calendar.cjs')
-  const taken = (file) => {
-    const src = readFileSync(join(here, file), 'utf8'), pick = (re) => { const m = src.match(re); assert.ok(m, `${file}: ${re}`); return m[0].replace(/^export /, '') }
-    const text = [pick(/^const pad = .*$/m), pick(/^(?:export )?const ymd = .*$/m), src.match(/^const parse = .*$/m)?.[0] ?? '', pick(/^(?:export )?function occursOn[\s\S]*?^\}/m)].join('\n')
-    return new Function(`${transpileModule(text, { compilerOptions: { module: ModuleKind.None } }).outputText}\nreturn occursOn`)()
+// 1036-8: the rule of the day is one for the core and the elements (`lib/node/moment.cjs`); it answers as the three copies of before did, day by day, for every kind of repeat
+await t('the one rule answers as the copies of before, over four hundred days', async () => {
+  const { nextDue } = require('../lib/web4-items/element-calendar.cjs'), { momentsOf } = require('../lib/web4-items/entry-moments.cjs'), { wallAt } = require('../lib/node/moment.cjs')
+  const wall = Intl.DateTimeFormat().resolvedOptions().timeZone, pad = (n) => String(n).padStart(2, '0'), ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  const before = (s, day) => {
+    const key = ymd(day), start = new Date(2026, 11, 29)
+    if (key < s.start || (s.until && key > s.until) || s.skip?.includes(key)) return false
+    return { once: key === s.start, daily: true, weekdays: day.getDay() >= 1 && day.getDay() <= 5, weekly: day.getDay() === start.getDay(), monthly: day.getDate() === start.getDate(), yearly: day.getDate() === start.getDate() && day.getMonth() === start.getMonth() }[s.repeat]
   }
-  const copies = [day.occursOn, taken('lib/main-agent-cron/due.ts'), taken('app/[lang]/(architectLayer)/_components/cron-calendar.client.tsx')]
   let fires = 0
-  for (const repeat of ['once', 'daily', 'weekdays', 'weekly', 'monthly', 'yearly']) for (const more of [{}, { until: '2027-02-10' }, { skip: ['2026-12-30', '2027-01-29'] }]) for (let i = 0; i < 400; i++) {
-    const d = new Date(2026, 11, 20 + i), said = copies.map((f) => f({ start: '2026-12-29', repeat, ...more }, d))
-    assert.ok(said.every((x) => x === said[0]), `${repeat} ${JSON.stringify(more)} ${day.ymd(d)}: ${said}`); fires += said[0] ? 1 : 0
+  for (const repeat of ['once', 'daily', 'weekdays', 'weekly', 'monthly', 'yearly']) for (const more of [{}, { until: '2027-02-10' }, { skip: ['2026-12-30', '2027-01-29'] }]) {
+    const s = { id: 'x', time: '10:00', start: '2026-12-29', repeat, ...more }, days = new Set(), from = new Date(2026, 11, 20), to = new Date(2026, 11, 20 + 400)
+    for (const at of momentsOf(s, wall, +from)) { if (at >= +to) break; days.add(wallAt(at, wall).start) }
+    for (let i = 0; i < 400; i++) { const d = new Date(2026, 11, 20 + i), said = before(s, d); assert.equal(days.has(ymd(d)), said, `${repeat} ${JSON.stringify(more)} ${ymd(d)}`); fires += said ? 1 : 0 }
   }
   assert.ok(fires > 1000, String(fires))
-  const skipped = { ...DAILY, skip: ['2026-12-23'] }
-  assert.equal(day.ymd(day.nextDue({ schedules: [skipped] }, at('09:00:00')).at), '2026-12-24', 'a sleeping element is not woken for a day that is skipped')
-  assert.equal(day.ymd(day.nextDue({ schedules: [DAILY] }, at('09:00:00')).at), '2026-12-23')
+  const next = (s) => ymd(nextDue({ wall, schedules: [s] }, at('09:00:00')).at)
+  assert.equal(next({ ...DAILY, skip: ['2026-12-23'] }), '2026-12-24', 'a sleeping element is not woken for a day that is skipped'); assert.equal(next(DAILY), '2026-12-23')
 })
 process.chdir(here)
 rmSync(root, { recursive: true, force: true })

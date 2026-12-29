@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const FROM = resolve(process.env.ASLEEP_FROM || join(dirname(fileURLToPath(import.meta.url)), '..'))
 const root = mkdtempSync(join(tmpdir(), 'asleep-'))
 const put = (p, v) => { mkdirSync(join(root, p, '..'), { recursive: true }); writeFileSync(join(root, p), typeof v === 'string' ? v : JSON.stringify(v)) }
-for (const f of ['scripts/gatekeeper.mjs', 'lib/web4-items/element-power.cjs', 'lib/web4-items/paths.cjs', 'lib/web4-items/element-props.cjs']) {
+for (const f of ['scripts/gatekeeper.mjs', 'lib/web4-items/element-power.cjs', 'lib/web4-items/paths.cjs', 'lib/web4-items/element-props.cjs', 'lib/node/clean-env.cjs']) {
   mkdirSync(join(root, f, '..'), { recursive: true }); cpSync(join(FROM, f), join(root, f))
 }
 // The stand-in for `element-power on --by-rule`: the flag goes, a server rises on the element's port.

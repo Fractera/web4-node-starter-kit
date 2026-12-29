@@ -15,15 +15,12 @@ const flag = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : n
 const fail = (why) => { console.log(`===REMINDER_FAIL=== ${why}`); process.exit(1) }
 
 if (cmd === 'add') {
-  // 902-3: the time the person named is on their wall; the calendar reads this machine's wall
+  // 902-3, 1036-8: the hour the person named is theirs, and the calendar keeps it so, with its zone
   const zone = createRequire(import.meta.url)(join(ROOT, 'lib', 'node', 'person-zone.cjs'))
-  const z = zone.get(ROOT, 'build')
-  const at = z ? zone.convert(args[0], z.tz) ?? args[0] : args[0]
-  if (z && at !== args[0]) console.log(`(the person's ${args[0]} ${z.tz} = ${at} on this machine, ${zone.machine()})`)
-  if (!z) console.log(`(the person's time zone is unknown — the time is this machine's, ${zone.machine()}; ask them: npm run zone)`)
-  const r = addReminder(ROOT, { at, text: args[1], repeat: flag('--repeat') ?? 'once' })
+  if (!zone.get(ROOT, 'build')) console.log(`(the person's time zone is unknown — the hour is taken by the machine's, ${zone.machine()}; ask them: npm run zone)`)
+  const r = addReminder(ROOT, { at: args[0], text: args[1], repeat: flag('--repeat') ?? 'once' })
   if (!r.ok) fail(r.why)
-  console.log(`===REMINDER_SET=== ${r.id} · ${r.start} ${r.time} (${r.words}) · ${r.repeat} · «${r.text}»`)
+  console.log(`===REMINDER_SET=== ${r.id} · ${r.start} ${r.time} ${r.tz} (${r.words}) · ${r.repeat} · «${r.text}»`)
   console.log(`in the calendar: ${r.link} (Главный агент → Автоматизированное управление → Крон события)`)
 } else if (cmd === 'list') {
   const list = listReminders(ROOT)

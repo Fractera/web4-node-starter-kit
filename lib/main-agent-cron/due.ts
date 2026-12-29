@@ -1,9 +1,13 @@
 // 558-3: СРОКИ РАСПИСАНИЯ ГЛАВНОГО АГЕНТА — копия `lib/cron/due.ts` элемента (шаг 465), меняется только папка и встроенное событие.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import moment from "@/lib/node/moment.cjs"
+import side from "@/lib/node/person-side.cjs"
+import entry from "@/lib/web4-items/entry-moments.cjs"
 
-// РАСПИСАНИЕ ЭЛЕМЕНТА — ЧТЕНИЕ И «ПОРА ЛИ» (шаг 465). Правило «бывает ли в этот день» то же, что у календаря ядра
-// (cron-calendar.client.tsx). Времена — местные часы компьютера узла.
+// РАСПИСАНИЕ ЭЛЕМЕНТА — ЧТЕНИЕ И «ПОРА ЛИ» (шаг 465).
+// 🔒 1036-8: the hours are the architect's, never the machine's: an entry keeps the hour as it was said and its zone (`tz`), a distance keeps the moment (`at`); an hour with no zone was written before the zones, by the
+// machine's wall, and goes on by it. One rule for the whole node (`lib/node/moment.cjs`), each entry with its wall named once (`entry-moments.cjs`).
 //
 // 🔒 465-4 (владелец 2026-10-12: «автоматизация рабочего процесса не должна приводить к сборке проекта … Только строительный
 // процесс должен приводить к сборке»). Два файла разной природы:
@@ -25,6 +29,8 @@ export type CronSchedule = {
   skip?: string[]
   /** 967-1: a notice put off from the Pult comes back under its element's name. */
   notice?: { from: string; who: string | null }
+  /** 1036-8: the zone the hour was said in; `at` — the moment itself, when it was said as a distance; `of` — whose wall what repeats goes by. */
+  tz?: string; at?: string; of?: string
 }
 export type CronPlan = { repeatsPaused: boolean; events: CronEvent[]; schedules: CronSchedule[] }
 
@@ -32,8 +38,6 @@ export type CronPlan = { repeatsPaused: boolean; events: CronEvent[]; schedules:
 export const AGENT_TASK = "agent-task"
 /** 630: встроенное событие — текст `message` записи уходит архитектору от бота главного агента; агент не будится, токенов ноль. */
 export const TELEGRAM_MESSAGE = "telegram-message"
-
-const REPEATS = new Set(["once", "daily", "weekdays", "weekly", "monthly", "yearly"])
 
 /** 558-3: папка главного агента узла — `data/main-agent` под корнем ядра (сервер ядра работает из корня, как `readNodeType(process.cwd())`). */
 export const elementDir = () => join(process.cwd(), "data", "main-agent")
@@ -46,7 +50,7 @@ const readJson = (file: string): Record<string, unknown> | null => {
 /**
  * Нет расписания человека — создать его один раз из `seed` (первый старт элемента = «регистрация»). Зовётся при старте сервера.
  * 465-5 (владелец 2026-10-12: «Новому пользователю … одной автоматической задачей через 24 часа после регистрации»): запись засева
- * с `afterHours` становится разовой на «сейчас + N часов» — дата и время считаются здесь, по местным часам компьютера.
+ * с `afterHours` становится разовой на «сейчас + N часов» — это сам момент (1036-8).
  */
 export function seedSchedule(now = new Date()): boolean {
   if (existsSync(scheduleFile())) return false
@@ -55,8 +59,7 @@ export function seedSchedule(now = new Date()): boolean {
   if (!seed) return false
   const schedules = (seed.schedules ?? []).map(({ afterHours, ...s }) => {
     if (typeof afterHours !== "number") return s
-    const at = new Date(now.getTime() + afterHours * 3_600_000)
-    return { ...s, repeat: "once", start: ymd(at), time: hm(at) }
+    return { ...s, repeat: "once", ...atMoment(now.getTime() + afterHours * 3_600_000) }
   })
   mkdirSync(join(elementDir(), "data"), { recursive: true })
   writeFileSync(scheduleFile(), JSON.stringify({ repeatsPaused: seed.repeatsPaused === true, schedules }, null, 2) + "\n")
@@ -67,38 +70,21 @@ export function readPlan(): CronPlan | null {
   const catalog = readJson(join(elementDir(), "OWN-SERVICE-PROPS", "CRON.json"))
   const own = readJson(scheduleFile())
   if (!catalog && !own) return null
-  const schedules = ((Array.isArray(own?.schedules) ? own.schedules : []) as CronSchedule[])
-    .filter((s) => s && typeof s.id === "string" && /^\d{2}:\d{2}$/.test(s.time) && REPEATS.has(s.repeat) && /^\d{4}-\d{2}-\d{2}$/.test(s.start))
+  const clock = side.calendarOf(process.cwd(), "build", elementDir())
+  const schedules = ((Array.isArray(own?.schedules) ? own.schedules : []) as CronSchedule[]).filter(entry.readable).map((s) => entry.pin(s, clock))
   const events = (Array.isArray(catalog?.events) ? catalog.events : []) as CronEvent[]
   return { repeatsPaused: own?.repeatsPaused === true, events, schedules }
 }
 
-const pad = (n: number) => String(n).padStart(2, "0")
-export const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-export const hm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`
-
-export function occursOn(s: CronSchedule, day: Date): boolean {
-  const key = ymd(day)
-  if (key < s.start || (s.until && key > s.until) || (Array.isArray(s.skip) && s.skip.includes(key))) return false
-  const [y, m, d] = s.start.split("-").map(Number)
-  const start = new Date(y, m - 1, d)
-  const dow = day.getDay()
-  switch (s.repeat) {
-    case "once": return key === s.start
-    case "daily": return true
-    case "weekdays": return dow >= 1 && dow <= 5
-    case "weekly": return dow === start.getDay()
-    case "monthly": return day.getDate() === start.getDate()
-    // 630 (владелец 2026-11-03: «напомни мне через неделю про день рождения мамы»): день рождения повторяется раз в год.
-    case "yearly": return day.getDate() === start.getDate() && day.getMonth() === start.getMonth()
-  }
-}
-
-/** Выключено ли: своё `enabled:false` или «все повторяющиеся выключены» (разовые всё равно срабатывают). */
-export const isOff = (plan: CronPlan, s: CronSchedule) => !s.enabled || (plan.repeatsPaused && s.repeat !== "once")
+/** The wall the main agent's calendar goes by: the architect's, the machine's while they have not said theirs. */
+export const wall = () => side.calendarOf(process.cwd(), "build", elementDir()).wall
+/** A moment as an entry keeps it. @param ms */
+export const atMoment = (ms: number) => { const at = ms - (ms % moment.MINUTE), tz = wall(); return { at: new Date(at).toISOString(), ...moment.wallAt(at, tz), tz } }
+/** How the log names a minute: the day and the hour of that wall. */
+export const slotOf = (minute: Date) => entry.slotAt(minute.getTime(), wall())
 
 /** Расписания, которым пора в эту минуту. */
 export function dueAt(plan: CronPlan, minute: Date): CronSchedule[] {
-  const t = hm(minute)
-  return plan.schedules.filter((s) => s.time === t && !isOff(plan, s) && occursOn(s, minute))
+  const today = wall(), day = moment.wallAt(minute.getTime(), today).start
+  return plan.schedules.filter((s) => !entry.isOff(plan, s) && !entry.skipped(s, day) && moment.dueNow(s, minute, today))
 }

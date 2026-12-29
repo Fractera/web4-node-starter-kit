@@ -1,12 +1,13 @@
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { AGENT_TASK, TELEGRAM_MESSAGE, dueAt, elementDir, hm, readPlan, ymd, type CronSchedule } from "./due"
+import { AGENT_TASK, TELEGRAM_MESSAGE, dueAt, elementDir, readPlan, slotOf, type CronSchedule } from "./due"
 import { noticeLang, sendNotice } from "./notice"
 import { noticeWords } from "./notice.i18n"
 import calendarWake from "@/lib/web4-items/calendar-wake.cjs"
 import allClocks from "@/lib/web4-items/all-clocks.cjs"
 import talkLang from "@/lib/main-agent/talk-lang.cjs"
 import noticeDigest from "@/lib/node/notice-digest.cjs"
+import clockShare from "@/lib/node/clock-share.cjs"
 
 // ЧАСЫ «АВТОМАТИЗИРОВАННОГО УПРАВЛЕНИЯ» ГЛАВНОГО АГЕНТА (узел, шаг 558-3). Слово владельца 2026-10-21: «в Аргенти это будет
 // автоматизированное управление агентами или приложениями позволяет запускать агентов по определённому расписанию»; план 558 —
@@ -75,7 +76,7 @@ async function checkMinute(minute: Date) {
   if (!plan) return
   const ran = ranSlots()
   for (const s of dueAt(plan, minute)) {
-    const slot = `${ymd(minute)}T${hm(minute)}`
+    const slot = slotOf(minute)
     if (ran.has(`${s.id}@${slot}`)) continue
     const handler = EVENTS[s.event]
     let r: Result
@@ -102,6 +103,12 @@ export function startMainAgentCron() {
     const from = Math.max(last + MINUTE, now - (CATCH_UP - 1) * MINUTE)
     last = now
     for (let t = from; t <= now; t += MINUTE) await checkMinute(new Date(t))
+    // 1036-8: one person, one clock — whoever has said in one element whose hour it is has said it in all of theirs (`lib/node/clock-share.cjs`)
+    try {
+      for (const given of clockShare.clockTick(process.cwd())) console.log(`[clock-share] ${given}`)
+    } catch (e) {
+      console.warn(`[clock-share] ${(e as Error).message}`)
+    }
     // 663-4 (владелец 2026-11-06: «пробудить нужный элемент чтобы в нём отработало Krohn события … за 2 минуты»): тот же тик будит
     // усыплённый правилом нагрузки элемент перед его записью календаря (`lib/web4-items/calendar-wake.cjs`).
     try {

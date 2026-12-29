@@ -14,21 +14,21 @@ const ROOT = process.cwd()
 
 export function snoozeAction(id: string, minutes: unknown, lang: string): Out {
   const m = Number(minutes)
-  const at = (noticesStore as { snoozeAt: (m: number) => string | null }).snoozeAt(m)
-  if (!at) return { ok: false, reason: "bad-minutes", status: 400 }
+  const ms = (noticesStore as { snoozeAt: (m: number) => number | null }).snoozeAt(m)
+  if (!ms) return { ok: false, reason: "bad-minutes", status: 400 }
   const n = (noticesStore as { find: (r: string, id: string) => Notice | null }).find(ROOT, id)
   if (!n) return { ok: false, reason: "gone", status: 410 }
   if (n.kind !== "reminder") return { ok: false, reason: "not-a-reminder", status: 409 }
   // the reminder first: a failed write keeps the card where it is
   // the .mjs carries no types of its own: its JSDoc reads `notice = null` as «always null»
   const add = addReminder as unknown as (r: string, o: Record<string, unknown>) => { ok: boolean; why?: string; id?: string }
-  const r = add(ROOT, { at, text: n.text, repeat: "once", lang, notice: { from: n.from, who: n.who } })
+  const r = add(ROOT, { ms, text: n.text, repeat: "once", lang, notice: { from: n.from, who: n.who } })
   if (!r.ok) {
     console.log(`[node/tg-app] notice ${id}: not put off — ${r.why}`)
     return { ok: false, reason: "calendar", status: 500 }
   }
   ;(noticesStore as { seen: (r: string, id: string) => unknown }).seen(ROOT, id)
-  console.log(`[node/tg-app] notice ${id} put off ${m} min → ${at} (${r.id})`)
+  console.log(`[node/tg-app] notice ${id} put off ${m} min → ${new Date(ms).toISOString()} (${r.id})`)
   return { ok: true, minutes: m }
 }
 

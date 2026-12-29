@@ -52,7 +52,7 @@ const rows = services.map((s) => {
   const server = apps.get(`fractera-svc-${s.id}`)
   const legacyWatch = apps.get(`fractera-svc-${s.id}-watch`)
   const off = power.offOf(s)
-  const next = calendar.nextDue(calendar.readPlan(paths.entryDir(s)))
+  const next = calendar.nextDue(calendar.readPlan(paths.entryDir(s), { root: ROOT, id: s.id }))
   const own = readJson(path.join(ROOT, 'data', 'services', s.id, 'domain.json'))?.domain || null
   const address = paths.addressOf(s.id) || s.id
   return {
