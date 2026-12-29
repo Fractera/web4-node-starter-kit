@@ -150,6 +150,12 @@ try {
     const again = await run(['--since', 'v0.1.0', '--elements', 'alpha,epsilon'])
     assert.equal(again.rc, 0, again.out); assert.match(again.out, /· alpha v1\.0\.1: already current/); assert.match(again.out, /ROLLOUT_OK=== 0 released/); assert.equal(pins.length, 2)
   })
+  await t('a new text of the instruction goes out alone: from a tag to the same tag no file differs', async () => {
+    put(root, { 'lib/instructions/element/build.mjs': read(root, 'lib/instructions/element/build.mjs').replaceAll('the common part', 'the new common part') })
+    const r = await run(['--since', 'v0.1.1', '--elements', 'epsilon', '--message', 'the instruction'])
+    assert.equal(r.rc, 0, r.out); assert.deepEqual(pins.pop(), ['epsilon', 'v1.0.1', 'v1.0.2'])
+    assert.equal(git(repo('epsilon'), 'diff', '--name-only', 'v1.0.1', 'v1.0.2'), 'CLAUDE.md'); assert.match(git(repo('epsilon'), 'show', 'v1.0.2:CLAUDE.md'), /the new common part$/)
+  })
   await t('its own work goes out by name, merged with the template’s', async () => {
     const r = await run(['--since', 'v0.1.0', '--elements', 'beta', '--with-own-commits', 'beta'])
     assert.equal(r.rc, 0, r.out); assert.equal(read(shop('beta'), 'lib/both.mjs'), lines(9, { 1: 'my own', 8: 'of the template' }))

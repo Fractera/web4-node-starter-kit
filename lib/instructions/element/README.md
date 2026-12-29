@@ -27,12 +27,10 @@ Only by the owner's word: sections 1–10 are fixed, and a change reaches every 
 3. The templates: `npm run template -- clone <custom|native>` (working clones in `data/workshop/`), then
    `npm run instruction:element -- templates --dry`, then without `--dry`; commit in each workshop clone and release it
    (`npm run template -- release …`, `pin …`) — skill `release-template`. There is no root template since 915: root is an ordinary custom element.
-4. The elements: `npm run instruction:element -- element WEB4-ITEMS/<core|user>/<folder> --dry`, then without `--dry` — the common part
-   plus the element's own section 11, word for word. Check it:
-   `node lib/instructions/element/verify-elements.mjs WEB4-ITEMS core/<folder> …` → `===ELEMENTS_OK===`.
-5. Publish each element: `npm run template -- rollout <kind> <pinned template tag> --elements <id> --also CLAUDE.md,scripts/instruction.seal
-   --message "…"` — one commit of those files, its next patch tag, the push and the pin.
-6. `npm run node:readiness` — every repository, one line each.
+4. The elements: `npm run template -- rollout <kind> <pinned template tag> --since <the same tag> --message "…" --dry`, then without `--dry`. No file differs
+   between a tag and itself, so each element's clone in the workshop takes the common part alone, its own section 11 stays word for word; it is proven whole and
+   goes out with its next patch tag and its pin (skill `release-template`, step 5). The element born here takes it with the template, by `offer`.
+5. `npm run node:readiness` — every repository, one line each.
 
 ## Proven by
 Federal step 621-4: from this folder `templates --dry` and `element --dry` over all twelve elements gave «nothing to change» (the move

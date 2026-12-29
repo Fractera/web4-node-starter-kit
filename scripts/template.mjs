@@ -17,16 +17,12 @@
 //   pin <custom|native> <vX.Y.Z> [--dry]
 //        the core's pin (WEB4-ITEMS-REGISTRY/item-template.json | native-template.json): the working file and one commit of that file
 //        alone, through a separate index — someone's staged work and the node's state never ride along.
-//   rollout <custom|native> <vX.Y.Z> <path…> [--elements a,b] [--skip a,b] [--keep-own-rows <old tag>] [--also <path,…>]
-//           [--remove <path,…>] [--message "…"] [--dry]
-//        copy the paths from the template's tag into every element of that kind (by the registry and the passport's elementType, or
-//        --elements), run the element's dependency-free guards, commit ONLY those paths (the node's state stays uncommitted), tag the
-//        next patch, push main + tag, then pin the new versions in the registry: the working lines and one commit of HEAD's file.
-//        --keep-own-rows <old tag>: for a Markdown table file — the element keeps its own rows (those not in the template's file at
-//        <old tag>); --also: files the element already changed itself that go into the same commit; --with-own-commits <id,…>: a named
-//        element whose HEAD is its pin plus commits of its own agent (made on the core's task, meant for release) is rolled too — the
-//        new tag carries both; never a default. --leave-conflicts: a path whose merge (--merge-base) conflicts in an element stays as the
-//        element has it, named by ===TEMPLATE_LEFT=== for its own agent; the rest goes on.
+//   rollout <custom|native> <vX.Y.Z> --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--skip a,b]
+//           [--with-own-commits a,b] [--remove <path,…>] [--message "…"] [--dry]
+//        every element of that kind that is not born here takes what changed between the two tags (or the paths alone) IN ITS CLONE in the workshop,
+//        is proven there whole and goes out through the lock with its next patch tag and its pin (scripts/template-workshop.mjs says how). The live
+//        folder is not touched: npm run services:install -- --only <id>. --dry leaves the proven commit in the clone, the next run lets it out.
+//        --with-own-commits: a named element whose clone holds commits after its pin besides the template's; never a default.
 //   offer <custom|native> <element id> [--note "<what else the core asks of this element>"] [--dry]
 //        859: a BORN element of that template takes the pinned tag ITSELF — the core never writes into a born element (its code is its
 //        agent's). The core names the tag it last took (registry `templateTaken`, else `born.version`), the pinned tag and how many paths
@@ -39,22 +35,19 @@
 // elements' repositories — the owner's node has it; elsewhere the push stops at the dry push with ===TEMPLATE_NO_RIGHT=== (the right of
 // a key is proven only by a push). The token is never printed.
 import { execFileSync, execSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { doTake, planTake } from '../lib/parts/take.mjs'
-import { premergeRows } from '../lib/web4-items/skill-rows.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const [cmd, kind, ...rest] = process.argv.slice(2)
 const flag = (name) => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : null }
 const has = (name) => rest.includes(name)
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--') && !['--dry', '--install', '--leave-conflicts'].includes(rest[i - 1])))
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--') && !['--dry', '--install'].includes(rest[i - 1])))
 const DRY = has('--dry')
 const KINDS = { custom: 'item-template.json', native: 'native-template.json' }
-// Guards that need nothing but node itself: the element's own checks a rollout runs (the template's release runs its whole prebuild).
-const ELEMENT_GUARDS = ['check-scripts-syntax', 'check-skill-process', 'check-instruction', 'check-instruction-skills', 'check-instruction-modes', 'check-dev-docs', 'check-architecture-rule']
 
 const fail = (code, msg) => { console.log(`===TEMPLATE_${code}=== ${msg}`); process.exit(1) }
 const readJson = (file, fallback) => { try { return JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, '')) } catch { return fallback } }
@@ -102,17 +95,6 @@ function push(dir, repo, tag) {
   const tagCommit = (remote.split('\n').find((l) => l.endsWith(`${tag}^{}`)) ?? '').split(/\s+/)[0]
   if (tagCommit !== git(dir, ['rev-parse', 'HEAD'])) fail('PUSH_FAIL', `tag ${tag} on GitHub is not HEAD`)
 }
-
-// 778: a folder the rollout created for a new file goes away with it — an empty skill folder left behind fails the element's guard
-// (✗ 2026-11-17: «build-skills/telegram-mini-app: нет SKILL.md» after a failed run).
-function dropEmptyParents(dir, rel) {
-  let p = dirname(join(dir, rel))
-  while (p.startsWith(dir) && p !== dir) {
-    try { fs_rmdirIfEmpty(p) } catch { return }
-    p = dirname(p)
-  }
-}
-function fs_rmdirIfEmpty(p) { if (readdirSync(p).length) throw new Error('not empty'); rmdirSync(p) }
 
 // Commit ONE file of the core through a separate index: HEAD's tree plus this blob — nothing else staged rides along.
 function commitOne(rel, content, message) {
@@ -275,206 +257,20 @@ if (cmd === 'pin') {
 
 if (cmd === 'rollout') {
   const [version, ...paths] = positional
-  const also = (flag('--also') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
-  // 910-8: `--remove <path,…>` — a file or folder the template DROPPED leaves every element in the same commit (`git rm`); a dry run
-  // and a broken guard put it back. ✗ 910-8 (measured on the native template's v0.1.98): the natives kept messenger-skills/use-h2a, which
-  // the regenerated instruction no longer names, and both the old and the new check-skill-process went red on it.
-  const remove = (flag('--remove') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
-  // No template path but --also: publish what the elements changed themselves (an instruction from `npm run instruction:element`).
-  if (!/^v\d+\.\d+\.\d+$/.test(version ?? '') || (!paths.length && !also.length && !remove.length)) fail('USAGE', 'rollout <custom|native> <vX.Y.Z> [<path…>] [--elements a,b] [--keep-own-rows <old tag>] [--also a,b] [--remove a,b] [--regen <script,…>] [--merge-base <tag>] [--with-own-commits a,b] [--message "…"] [--dry]')
+  if (!/^v\d+\.\d+\.\d+$/.test(version ?? '')) fail('USAGE', 'rollout <custom|native> <vX.Y.Z> --since <tag> [<path…>] [--elements a,b] [--skip a,b] [--with-own-commits a,b] [--remove a,b] [--message "…"] [--dry]')
   if (!gitOk(shop, ['rev-parse', `${version}^{commit}`])) fail('FAIL', `the workshop has no tag ${version} — npm run template -- clone ${kind}`)
-  const keepFrom = flag('--keep-own-rows')
-  // 761-16d: `--append-section "## Heading"` brings one new section of a Markdown file into an element that lacks it, keeping the
-  // element's own text; package.json only ever gains the template's scripts the element lacks — an element's package.json is its own.
-  const appendHead = flag('--append-section')
-  const only = flag('--elements') ? new Set(flag('--elements').split(',').map((s) => s.trim())) : null
-  const skip = new Set((flag('--skip') ?? '').split(',').map((s) => s.trim()).filter(Boolean))
-  // 920-10: `--with-own-commits <id,…>` — a NAMED element whose HEAD is its pin plus commits of its own agent is rolled too; the new tag
-  // carries its own commits and the template's files together. Never a default: an element ahead of its pin may hold unfinished work.
-  // ✗ 2026-12-06: the client «Маркетплейс» committed 36d1da5 on the core's task (920-8), the rollout left it alone, no tool released it.
-  const withOwn = new Set((flag('--with-own-commits') ?? '').split(',').map((s) => s.trim()).filter(Boolean))
-  // 920-10: `--leave-conflicts` — a path whose three-way merge conflicts in an element is left out of THAT element's commit (its file
-  // stays as it is) and named at the end for its own agent to merge; the rest of the rollout goes on. ✗ 2026-12-06: auth's own edits of
-  // add-door/SKILL.md stopped the whole native rollout of v0.1.100 at the first element.
-  const leaveConflicts = has('--leave-conflicts')
-  const leftForAgents = []
-  // 920-10: an element's file equal to ANY earlier version of the template's file was never changed by the element — it is only behind
-  // (a rollout never carried that path) and takes the template's file whole, no merge. ✗ 2026-12-06: scripts/ask-person.mjs «conflicted»
-  // in all seven natives against v0.1.99 — the same older template file in each, not seven agents' edits.
-  const templateBlobs = new Map()
-  const templateHad = (p, text) => {
-    if (!templateBlobs.has(p)) {
-      const raw = gitOk(shop, ['log', '--format=', '--raw', '--no-abbrev', version, '--', p]) ?? ''
-      templateBlobs.set(p, new Set(raw.split('\n').map((l) => l.trim().split(/\s+/)[3]).filter(Boolean)))
-    }
-    const id = execFileSync('git', ['hash-object', '--stdin'], { input: text.replace(/\r\n/g, '\n'), encoding: 'utf8', windowsHide: true }).trim()
-    return templateBlobs.get(p).has(id)
+  const registryRel = 'WEB4-ITEMS-REGISTRY/web4-items.json', registryDir = join(ROOT, 'WEB4-ITEMS-REGISTRY')
+  // the working registry keeps the node's state; the commit is HEAD's registry with these versions alone
+  const pinRows = (rows) => {
+    const set = (text) => { const j = JSON.parse(text.replace(/^\uFEFF/, '')); for (const [id, , tag] of rows) { const e = j.services.find((x) => x.id === id); if (e) e.version = tag } return JSON.stringify(j, null, 2) + '\n' }
+    writeFileSync(join(ROOT, registryRel), set(readFileSync(join(ROOT, registryRel), 'utf8')))
+    return commitOne(registryRel, set(gitFile(ROOT, 'HEAD', registryRel)), `Pin ${rows.map(([id, , tag]) => `${id} ${tag}`).join(', ')} (npm run template -- rollout ${kind} ${version})`)
   }
-  const message = flag('--message') ?? `files of the ${kind} template ${version}`
-  // 778: `--regen build-parts-map` — a file an element GENERATES from its own tree (its parts map) is never copied from the template: the
-  // element's own generator runs after the template's files land, and its output rides along when it is named in `--also`. ✗ 2026-11-17:
-  // root's PARTS.json held 6.7 KB of root's own parts the template's copy would have erased (its build would fail check:parts-map).
-  const regen = (flag('--regen') ?? '').split(',').map((x) => x.trim()).filter(Boolean)
-  // 778: `--merge-base <the tag the elements were rolled from>` — a file the element changed itself is MERGED with the template's change
-  // (`git merge-file`: base = that tag, ours = the element, theirs = this version), never overwritten; a conflict stops the rollout
-  // naming the file (its own agent merges it). ✗ 2026-11-17: root's own rows of .claude/modes/build.md were erased, its guard failed.
-  const mergeBase = flag('--merge-base')
-  if (mergeBase && !gitOk(shop, ['rev-parse', `${mergeBase}^{commit}`])) fail('FAIL', `the workshop has no tag ${mergeBase}`)
-  const registryRel = 'WEB4-ITEMS-REGISTRY/web4-items.json'
-  const registry = readJson(join(ROOT, registryRel), { services: [] }).services ?? []
-  const want = kind === 'native' ? 'native' : 'custom'
-  const rows = (text) => text.replace(/\r\n/g, '\n').split('\n').filter((l) => /^\|/.test(l))
-  const pins = []
-  for (const s of registry) {
-    if (skip.has(s.id) || (only && !only.has(s.id))) continue
-    const dir = join(ROOT, 'WEB4-ITEMS', s.kind === 'core' ? 'core' : 'user', s.address ?? s.id)
-    if (!existsSync(join(dir, '.git'))) continue
-    const type = readJson(join(dir, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), {}).elementType ?? 'custom'
-    if (!only && type !== want) continue
-    const at = git(dir, ['describe', '--tags', '--always'])
-    const ownAhead = at !== s.version && withOwn.has(s.id) && gitOk(dir, ['merge-base', '--is-ancestor', s.version, 'HEAD']) !== null
-    if (at !== s.version && !ownAhead) { console.log(`· ${s.id}: HEAD ${at} is not its pin ${s.version} — left alone`); continue }
-    const own = ownAhead ? git(dir, ['log', '--format=%h', `${s.version}..HEAD`]).split('\n').filter(Boolean) : []
-    let ownNote = own.length ? ` + its own commit(s) ${own.join(', ')}` : ''
-    const changed = []
-    const created = []
-    const left = []
-    const behind = []
-    // 778: the same restore as below, usable before the commit step (a generator that fails leaves nothing behind).
-    const restore0 = () => {
-      const back = changed.filter((p) => !created.includes(p))
-      if (back.length) git(dir, ['checkout', 'HEAD', '--', ...back])
-      for (const p of created) { rmSync(join(dir, p), { force: true }); dropEmptyParents(dir, p) }
-    }
-    for (const p of paths) {
-      let next = gitFile(shop, version, p)
-      const file = join(dir, p)
-      const now = existsSync(file) ? readFileSync(file, 'utf8') : null
-      if (keepFrom && now !== null && p.endsWith('.md')) {
-        const inherited = new Set(rows(gitFile(shop, keepFrom, p)))
-        const templateRows = new Set(rows(next))
-        const own = rows(now).filter((r) => !inherited.has(r) && !templateRows.has(r))
-        if (own.length) {
-          const lines = next.replace(/\r\n/g, '\n').split('\n')
-          const sep = lines.findIndex((l) => /^\|\s*-/.test(l))
-          if (sep < 0) fail('FAIL', `${s.id}: ${p} of the template has no table to keep the element's ${own.length} own row(s)`)
-          lines.splice(sep + 1, 0, ...own)
-          next = lines.join('\n')
-        }
-      }
-      if (now !== null && p === 'package.json') {
-        const mine = JSON.parse(now); const theirs = JSON.parse(next)
-        // only a script whose file this rollout brings (✗ 2026-11-16 first run: every missing template script came along, some to files
-        // the element lacks)
-        const add = Object.entries(theirs.scripts ?? {}).filter(([k, v]) => !(k in (mine.scripts ?? {})) && paths.some((q) => q !== 'package.json' && String(v).includes(q)))
-        if (!add.length) continue
-        mine.scripts = { ...(mine.scripts ?? {}), ...Object.fromEntries(add) }
-        next = JSON.stringify(mine, null, 2) + '\n'
-      } else if (now !== null && appendHead && p.endsWith('.md')) {
-        if (now.includes(appendHead)) continue
-        const i = next.indexOf(appendHead)
-        if (i < 0) fail('FAIL', `${p} of the template has no section «${appendHead}»`)
-        const rest = next.slice(i + appendHead.length); const end = rest.search(/\n## /)
-        next = `${now.replace(/\s*$/, '')}\n\n${appendHead}${end < 0 ? rest : rest.slice(0, end + 1)}`.replace(/\s*$/, '\n')
-      }
-      // 920-10: package.json and an appended section are merged by their structure already (the element's own text kept) — a three-way
-      // merge over them only invents conflicts.
-      if (mergeBase && now !== null && p !== 'package.json' && !(appendHead && p.endsWith('.md'))) {
-        let base = null
-        try { base = gitFile(shop, mergeBase, p) } catch { base = null }
-        if (base !== null && base.replace(/\r\n/g, '\n') !== now.replace(/\r\n/g, '\n') && templateHad(p, now)) behind.push(p)
-        else if (base !== null && base.replace(/\r\n/g, '\n') !== now.replace(/\r\n/g, '\n')) {
-          const tmp = mkdtempSync(join(tmpdir(), 'merge-'))
-          const [o, b0, t] = ['ours', 'base', 'theirs'].map((n) => join(tmp, n))
-          // 920-10: a skills row both sides changed is merged by its entries first (lib/web4-items/skill-rows.mjs)
-          const [o1, b1, t1] = p.endsWith('.md') ? premergeRows(now, base, next) : [now, base, next]
-          writeFileSync(o, o1); writeFileSync(b0, b1); writeFileSync(t, t1)
-          let clean = true
-          try { execFileSync('git', ['merge-file', '-q', o, b0, t], { stdio: 'ignore', windowsHide: true }) } catch { clean = false }
-          const merged = readFileSync(o, 'utf8')
-          rmSync(tmp, { recursive: true, force: true })
-          if (!clean && leaveConflicts) { left.push(p); continue }
-          if (!clean) { restore0(); fail('FAIL', `${s.id}: ${p} — the element changed it and the merge with ${version} conflicts; leave it out and let its own agent merge it (or --leave-conflicts) — its files are back as they were`) }
-          next = merged
-        }
-      }
-      if (now !== null && now.replace(/\r\n/g, '\n') === next.replace(/\r\n/g, '\n')) continue
-      if (now === null) created.push(p)
-      // 778: a file the template brings into a folder the element does not have yet (a new branch, a new skill) — the folder first.
-      // ✗ 2026-11-17: the rollout of v0.3.215 stopped with ENOENT on `.claude/skills/build-skills/skills/telegram-mini-app/SKILL.md`.
-      if (now === null) mkdirSync(dirname(file), { recursive: true })
-      writeFileSync(file, now !== null && now.includes('\r\n') ? next.replace(/\r?\n/g, '\r\n') : next)
-      changed.push(p)
-    }
-    if (behind.length) ownNote += ` — behind the template, taken whole: ${behind.join(', ')}`
-    if (left.length) { leftForAgents.push([s.id, left]); ownNote += ` — left for its own agent: ${left.join(', ')}` }
-    // 778: the element's own generators over the new tree; a generated file that was clean before comes back from HEAD on a dry run.
-    const cleanBefore = also.filter((p) => !git(dir, ['status', '--porcelain', '--', p]))
-    for (const g of regen) {
-      const script = join(dir, 'scripts', `${g}.mjs`)
-      if (!existsSync(script)) { restore0(); fail('FAIL', `${s.id}: no scripts/${g}.mjs to regenerate with — its files are back as they were`) }
-      try { execFileSync(process.execPath, [script], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) {
-        restore0(); fail('FAIL', `${s.id}: ${g} — ${String(e.stderr || e.message).trim().split('\n').slice(-2).join(' | ').slice(0, 300)} — its files are back as they were`)
-      }
-    }
-    const alsoChanged = also.filter((p) => git(dir, ['status', '--porcelain', '--', p]))
-    const removed = []
-    for (const r of remove) {
-      const tracked = git(dir, ['ls-files', '--', r]).split('\n').map((l) => l.trim()).filter(Boolean)
-      if (!tracked.length) continue
-      git(dir, ['rm', '-r', '-q', '--', r])
-      removed.push(...tracked)
-    }
-    const all = [...changed, ...alsoChanged, ...removed]
-    if (!all.length) { console.log(`· ${s.id} ${at}: already current${own.length ? ` — its own commit(s) ${own.join(', ')} stay unreleased: this run brings it nothing` : ''}`); continue }
-    // a file the rollout created has no HEAD to come back to: it is removed; the others come back from HEAD
-    const restore = () => {
-      const back = changed.filter((p) => !created.includes(p))
-      if (back.length) git(dir, ['checkout', 'HEAD', '--', ...back])
-      for (const p of created) { rmSync(join(dir, p), { force: true }); dropEmptyParents(dir, p) }
-      // 910-8: a removed file comes back from HEAD (its index entry is back by the reset before every restore)
-      if (removed.length) git(dir, ['checkout', 'HEAD', '--', ...removed])
-    }
-    // 778: a generated file that was clean before the rollout comes back from HEAD too (a dry run, a broken guard).
-    const restoreGen = () => { const gen = cleanBefore.filter((p) => git(dir, ['status', '--porcelain', '--', p])); if (gen.length) git(dir, ['checkout', 'HEAD', '--', ...gen]) }
-    // a removed file is already staged by `git rm` — `git add` would refuse its path (it is in neither the tree nor the index)
-    const toAdd = [...changed, ...alsoChanged]
-    if (toAdd.length) git(dir, ['add', '--', ...toAdd])
-    // 904-7 (aifa.dev's report 2026-12-03, Roma 3374: 1.3.18 failed on 7 native elements — their CLAUDE.md names «secret-form» and
-    // «proactivity», which were never committed): the guards read the working tree, so a skill file lying there uncommitted made them green
-    // here while the commit went out without it. A file under .claude/ or scripts/ that is not in the commit stops the rollout by name.
-    const lines = (out) => out.split('\n').map((l) => l.trim()).filter(Boolean)
-    const loose = [...lines(git(dir, ['diff', '--name-only', '--', '.claude', 'scripts', 'CLAUDE.md'])), ...lines(git(dir, ['ls-files', '--others', '--exclude-standard', '--', '.claude', 'scripts', 'CLAUDE.md']))]
-    if (loose.length) { git(dir, ['reset', '-q', '--', ...all]); restore(); restoreGen(); fail('FAIL', `${s.id}: files the guards would read but the commit would not carry: ${loose.slice(0, 6).join(', ')}${loose.length > 6 ? ' …' : ''} — add them with --also (or remove them); its files are back as they were`) }
-    // 778: the element's guards run on a dry run as well — a dry «OK» that the real run then refuses costs the person a second paste.
-    const broke = runGuards(dir, ELEMENT_GUARDS.filter((g) => existsSync(join(dir, 'scripts', `${g}.mjs`))).map((g) => `node scripts/${g}.mjs`))
-    if (broke) { git(dir, ['reset', '-q', '--', ...all]); restore(); restoreGen(); fail('FAIL', `${s.id}: ${broke} — its files are back as they were`) }
-    if (DRY) {
-      git(dir, ['reset', '-q', '--', ...all]); restore(); restoreGen()
-      console.log(`· ${s.id} ${at}: would change ${all.join(', ')}${ownNote} (its guards are green)`); continue
-    }
-    const tag = nextPatch(s.version)
-    if (!tag || gitOk(dir, ['ls-remote', '--tags', 'origin', `refs/tags/${tag}`])) fail('FAIL', `${s.id}: no free next tag after ${s.version}`)
-    git(dir, ['commit', '-q', '-m', `${message} (template ${kind} ${version})`, '--', ...all])
-    git(dir, ['tag', '-a', tag, '-m', `${tag}: ${message}${own.length ? ` — with its own commit(s) ${own.join(', ')}` : ''}`])
-    // 832-8 (measured 2026-11-21: j58fl's registry `repo` is the TEMPLATE's own repository, and an element born on a dedicated server has
-    // none of its own): an element is pushed only to a repository of its own — never to the template it was born from (its HEAD would
-    // land on the template's main). Without one, the release stays on this node: the commit and the tag here, the pin below.
-    const norm = (u) => String(u ?? '').replace(/\.git$/, '').replace(/\/+$/, '').toLowerCase()
-    if (s.repo && norm(s.repo) !== norm(pin.repo)) push(dir, s.repo, tag)
-    else console.log(`· ${s.id}: no repository of its own — ${tag} stays on this node`)
-    pins.push([s.id, s.version, tag])
-    console.log(`✓ ${s.id} ${s.version} → ${tag} (${all.join(', ')})${ownNote}`)
-  }
-  for (const [id, files] of leftForAgents) console.log(`===TEMPLATE_LEFT=== ${id}: ${files.join(', ')} — the element changed them itself; its own agent merges the change of ${version} (npm run task)`)
-  if (DRY) { console.log(`===TEMPLATE_DRY_OK=== rollout ${kind} ${version}: nothing written`); process.exit(0) }
-  if (!pins.length) { console.log(`===TEMPLATE_ROLLOUT_OK=== nothing to change`); process.exit(0) }
-  // Pins: the working registry (node state stays in it) and one commit of HEAD's registry with only the versions changed.
-  const setVersions = (text) => { const j = JSON.parse(text.replace(/^﻿/, '')); for (const [id, , tag] of pins) { const e = j.services.find((x) => x.id === id); if (e) e.version = tag } return JSON.stringify(j, null, 2) + '\n' }
-  writeFileSync(join(ROOT, registryRel), setVersions(readFileSync(join(ROOT, registryRel), 'utf8')))
-  const commit = commitOne(registryRel, setVersions(git(ROOT, ['show', `HEAD:${registryRel}`])), `Pin ${pins.map(([id, , t]) => `${id} ${t}`).join(', ')} (npm run template -- rollout ${kind} ${version})`)
-  console.log(`===TEMPLATE_ROLLOUT_OK=== ${pins.length} element(s) released and pinned in ${commit.slice(0, 7)} — push the core: git push origin main`)
-  process.exit(0)
+  const { rolloutInWorkshop } = await import('./template-workshop.mjs')
+  process.exit(await rolloutInWorkshop({
+    root: ROOT, kind, version, shop, paths, flag, has, dry: DRY, nextPatch, push, pin: pinRows, templates: Object.values(KINDS).map((f) => readJson(join(registryDir, f), {}).repo).filter(Boolean),
+    services: readJson(join(ROOT, registryRel), { services: [] }).services ?? [],
+  }))
 }
 
 // 859 (the fractera.ai server, 2026-11-24: «a born element cannot take the template update» — the Update button is only for preinstalled

@@ -1,6 +1,5 @@
-// AN ELEMENT OF FRACTERA TAKES A TEMPLATE IN THE WORKSHOP (core step 1036-10): `npm run template -- rollout <kind> <vX.Y.Z> --in-workshop`.
-// The rollout into the live folders ran seven guards there and pushed from there, past the lock of the workshop (1036-2): an element would go
-// out to every node with its tests never run in another place of the planet. Here the element's clone in `data/workshop` is brought to what
+// AN ELEMENT OF FRACTERA TAKES A TEMPLATE IN THE WORKSHOP (core step 1036-10): `npm run template -- rollout <kind> <vX.Y.Z> --since <tag>`.
+// An element goes out to every node, so its tests run in other places of the planet first (1036-2). Its clone in `data/workshop` is brought to what
 // GitHub has, takes the files, the instruction, the new steps of the prebuild and the guard's first debt, is committed, and is proven whole:
 // every step of its prebuild, its tests in four zones, its days on the stand. Only a proven commit gets a tag, through the lock, and its pin.
 // The live folder is not touched: it takes the tag as on any node, `npm run services:install -- --only <id>`.
@@ -124,7 +123,7 @@ async function prebuild(dir, log) {
 export async function rolloutInWorkshop({ root, kind, version, shop, templates, services, flag, has, paths, dry, nextPatch, push, pin, zones = join(root, 'scripts', 'proofs-by-zone.mjs') }) {
   const names = (n) => new Set(String(flag(n) ?? '').split(',').map((s) => s.trim()).filter(Boolean))
   const since = flag('--since'), only = names('--elements'), skip = names('--skip'), withOwn = names('--with-own-commits'), mark = `(template ${kind} ${version})`
-  if (!since && !paths.length) { console.log('===TEMPLATE_USAGE=== rollout <kind> <vX.Y.Z> --in-workshop --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--with-own-commits a,b] [--dry]'); return 1 }
+  if (!since && !paths.length) { console.log('===TEMPLATE_USAGE=== rollout <kind> <vX.Y.Z> --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--with-own-commits a,b] [--dry]'); return 1 }
   if (since && ask(shop, 'rev-parse', `${since}^{commit}`) === null) { console.log(`===TEMPLATE_FAIL=== the workshop has no tag ${since}`); return 1 }
   const change = since ? changedSince(shop, since, version) : { take: [], drop: [] }
   const take = (paths.length ? paths : change.take).filter((p) => !MADE.includes(p)), drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
@@ -139,12 +138,18 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
   const mine = services.filter((s) => !s.born && s.repo && !homes.has(norm(s.repo)) && !skip.has(s.id) && (!only.size || only.has(s.id)))
   for (const id of only) if (!mine.some((s) => s.id === id)) red.push([id, 'no such element with a repository of its own here'])
   for (const s of mine) {
-    const dir = cloneOf(root, s.repo), stood = bring(dir, s.repo, s.version, mark)
-    if (!stood.refused) {
-      const type = (() => { try { return JSON.parse(readFileSync(join(dir, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), 'utf8').replace(/^\uFEFF/, '')).elementType ?? 'custom' } catch { return 'custom' } })()
-      if (type !== kind) { if (only.has(s.id)) red.push([s.id, `it is a ${type} element, not a ${kind} one`]); continue }
+    const dir = cloneOf(root, s.repo)
+    const other = () => {
+      let type = 'custom'
+      try { type = JSON.parse(readFileSync(join(dir, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), 'utf8').replace(/^\uFEFF/, '')).elementType ?? type } catch { /* a passport that says nothing is a custom one's */ }
+      if (type !== kind && only.has(s.id)) red.push([s.id, `it is a ${type} element, not a ${kind} one`])
+      return type !== kind
     }
+    // the clone of an element of the other kind is not even brought up to date
+    if (existsSync(dir) && other()) continue
+    const stood = bring(dir, s.repo, s.version, mark)
     if (stood.refused) { red.push([s.id, stood.refused]); continue }
+    if (other()) continue
     if (stood.own.length && !withOwn.has(s.id)) { red.push([s.id, `commits of its own after ${s.version}: ${stood.own.join(', ')} — they go out with it by name: --with-own-commits ${s.id}`]); continue }
     // the files were laid by a run before this one: what stands after them is a hand's mending, and only the proof is asked
     if (list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))) { ready.push({ s, dir, own: stood.own }); continue }

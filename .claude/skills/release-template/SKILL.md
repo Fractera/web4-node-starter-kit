@@ -30,15 +30,14 @@ and wait for the owner's «yes» before the first commit.
 4. `npm run template -- pin <kind> <vX.Y.Z>` — the core's pin, one file in one commit through its own index; then `git push origin
    main:workbench`. A release that carries a newer tool of the core: the core's branch with that tool goes into `main` first, then the pin —
    it compares with the core's own copy (✗ 2026-12-26, v0.3.340: released, the pin refused). The fork's `main` moves only with a release: Fractera's `main` first, then the same commit (`.githooks/pre-push`).
-5. Existing elements do not change by themselves. To bring files in: `npm run template -- rollout <kind> <vX.Y.Z> <path…> --dry`, read
-   the list, then without `--dry`. `--keep-own-rows <previous tag>` keeps an element's own rows of a Markdown table (anti-patterns);
-   `--also <path>` adds a file the element itself already changed; `--remove <path,…>` takes out a file or folder the template DROPPED
-   (a skill group, a script — ✗ 910-8: the natives kept `messenger-skills`, which their regenerated instruction no longer names, and
-   their skill guard went red); `--elements a,b` narrows it. With `--merge-base <the tag the elements were rolled from>` a file equal to
-   any earlier template version is only behind and taken whole, a skills row both sides changed merges by its entries, and
-   `--leave-conflicts` leaves a real conflict to that element's agent (`===TEMPLATE_LEFT===`, give it with `npm run task`) instead of
-   stopping everyone; `--with-own-commits <id>` releases a named element's own commits made on your task in the same tag (920-10). Each element gets one commit of only those paths, its next patch tag, a
-   push, and its pin; the node's state in the element stays uncommitted.
+5. Existing elements do not change by themselves. A preinstalled one takes a release IN ITS CLONE in the workshop, never in its live folder:
+   `npm run template -- rollout <kind> <vX.Y.Z> --since <the tag they were rolled from> --dry` in the background (`--elements a,b` narrows it, paths may be named
+   instead of `--since`). The clone comes to GitHub's `main`, takes what changed between the two tags, the instruction from its generator, the new steps of the
+   prebuild and the first debt of `check:two-places`; then its whole prebuild, four zones and the days on the stand, two elements at a time, `logs/rollout/<id>.log`.
+   A file only behind the template is taken whole, one the element changed is merged, one it has lived without stays away and is named. A `✗` is mended by hand in
+   the clone, in one commit there, then again with `--with-own-commits <id>` (its own commits go out only by that name); `--remove <path,…>` takes out what the
+   template dropped before `--since`. Without `--dry`, by the owner's press: the next patch tag, the push through the lock, the pin of each at once. Then the live
+   folders, one by one: `npm run services:install -- --only <id>`.
 6. `npm run node:readiness` — every repository of the node, one line each; a `✗` names its reason.
 
 ## A born element takes the pinned template itself (859)
@@ -72,8 +71,8 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
   the last line says whose fault a red is; what the dry run proved of a commit holds for its release). Every clone of the workshop is locked on the way out
   (`npm run workshop:lock`): git refuses a push of a commit without that proof, a native's and a site's too → `npm run proofs:zones -- <the clone>` first. Nobody
   tests released code again where it is installed (1032).
-- An element's guards read its working tree: a file there the commit does not carry made 1.3.18's natives green here and red on both
-  servers (secret-form, proactivity). The rollout now stops on such a file by name — carry it with `--also`, never delete it to pass.
+- An element is proven in a clean clone: a file in its live folder that the commit did not carry made 1.3.18's natives green here and red on both servers
+  (secret-form, proactivity). What its prebuild writes past the commit is red too.
 - A pin commits only its own file: someone's staged work and the node's state never ride along.
 - A change of an element's code needs that element rebuilt (`npm run services:install -- --only <id>` — the id, not the address);
   documents and skills do not.
