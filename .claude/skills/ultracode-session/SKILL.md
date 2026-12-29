@@ -12,7 +12,7 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
 ## What it is (Claude Code 2.1.319, read in its own code — node step 666)
 
 - Ultracode is standing dynamic-workflow orchestration at any effort level: you write a workflow script, Claude Code's runtime runs it,
-  and its agents run on this computer with this session's tools and permissions — their file edits are auto-approved.
+  and its agents run on the node's machine with this session's tools and permissions — their file edits are auto-approved.
 - The node turns it on for one session: `--model opus --effort max --settings {"enableWorkflows":true,"ultracode":true}`, and a folder
   with its own tool list (`.claude/launch-tools.txt`) gets `Agent,Workflow`. Every other session of the node starts with workflows off,
   ultracode off and an explicit effort — medium unless the person chose another (`bridge.cjs`, 666).

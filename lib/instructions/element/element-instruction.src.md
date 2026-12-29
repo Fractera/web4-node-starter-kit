@@ -335,7 +335,7 @@ server, client or combined function. One page changes nothing: it is still a ser
 - **A finished task ends with the evidence, not a promise:** each check from your plan, what it showed (the command and its line, the
   live answer) and what was not checked and why.
 - **A build is weighed before it starts** (the owner of the node, 2026-11-22:
-  «с минимальным расходом токенов и времени»): before a rebuild or a deploy — the cases the change touches (this computer and a server;
+  «с минимальным расходом токенов и времени»): before a rebuild or a deploy — the cases the change touches (a home computer and a server;
   a person nine hours away from it; your address as born, renamed, on an own domain), each with its proof, and what else in your plan could ride in the same build; one
   build for all of it, a question to your person when the wait or the choice is theirs (skill `before-a-build`).
 - **A build only after your person's explicit yes** (the owner of the node, 2026-12-03:

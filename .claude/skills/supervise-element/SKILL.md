@@ -43,9 +43,12 @@ work without an agreed plan, the elements' guard refuses the write and the commi
 1. **Collect what was agreed BEFORE you ask** — the diary and the step records by the subject (`npm run remind`), the pictures kept in `logs/`
    and `data/services/<id>/`; the person's later word beats the earlier one. List every agreed screen with its picture. ✗ Geochron: six map
    screens were agreed in four days, one reached the task; «мы не будем говорить о Google картах» was a day old, and its picture put Google first.
-2. `npm run task -- <id> --plan-only "<their words «…» · every agreed screen · what must be checked first>"`. Nothing is built.
-3. **Assess it yourself, never pass it on as it came:** can it be done HERE — primary sources, this computer's processor and system, the
-   servers too · is every agreed screen inside · is anything inside that nobody asked for · what the person will SEE when it is done · the
+2. `npm run task -- <id> --plan-only "<their words «…» · every agreed screen · what must be checked first>"`. Nothing is built. The plan
+   comes back with the table `## Two places` — what is needed · whose it is, the machine's or the person's · by which road it comes
+   (CLAUDE.md §2, core step 1036): without it `assess` refuses the plan.
+3. **Assess it yourself, never pass it on as it came:** can it be done HERE — primary sources, the node's processor and system, the
+   servers too · **does it hold for a person who lives elsewhere: another hour, another country, another device** — read its table line by
+   line, a thing of the person's taken from the machine is a «no» · is every agreed screen inside · is anything inside that nobody asked for · what the person will SEE when it is done · the
    calls and tokens. `npm run plan -- assess <id> --can yes|partly|no --tokens "…" "…"`.
 4. **The person reads it on one screen:** what they get, what may fail, the price. Their «да» → `npm run plan -- approve <id> --said "…"`. Your own
    yes (`--mine "…"`) only when the plan carries out an order they already gave and shows them nothing new.

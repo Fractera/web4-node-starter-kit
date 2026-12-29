@@ -83,7 +83,7 @@ export type GithubWords = {
 const DICT: Record<string, GithubWords> = {
   en: {
     loading: "Asking the node…",
-    forbidden: "Only the architect can see this, and only from this computer or your own domain.",
+    forbidden: "Only the architect can see this, and only from the node's machine or your own domain.",
     intro:
       "This page answers one question: which repository this node works with right now. It asks git itself, so a renamed or replaced repository shows up here instead of surprising you on the day you publish.",
 
@@ -160,7 +160,7 @@ const DICT: Record<string, GithubWords> = {
   },
   ru: {
     loading: "Спрашиваю узел…",
-    forbidden: "Эту страницу видит только архитектор и только с этого компьютера или со своего домена.",
+    forbidden: "Эту страницу видит только архитектор и только с компьютера, где стоит узел, или со своего домена.",
     intro:
       "Страница отвечает на один вопрос: с каким репозиторием работает этот узел прямо сейчас. Она спрашивает сам git, поэтому подменённый или переименованный репозиторий виден здесь, а не в день публикации.",
 

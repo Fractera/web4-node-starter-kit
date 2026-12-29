@@ -20,8 +20,13 @@ Write it into the step's plan as a table before the build; every touched cell ge
 
 | Plane | What differs there |
 |---|---|
-| this computer | the owner at the machine passes gates a server refuses; no wall; no nginx |
+| the node's own machine at home (localhost) | the owner at the machine passes gates a server refuses; no wall; no nginx |
 | a server | the wall per element (skill `server-wall`), nginx in front (`fromInternet`), next.config redirects before the proxy |
+
+| The server and the person | What differs there |
+|---|---|
+| in one room (a home node) | every fault of two places is green here: it proves nothing about the row below |
+| nine hours apart: the server in Madrid, the person in Vladivostok | the hour and the day on their wall, «tomorrow», a reminder, a date on a screen; their device, its zone, their Chrome, files and Claude account (CLAUDE.md §2) |
 
 | Address of an element | What differs there |
 |---|---|

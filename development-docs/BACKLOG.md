@@ -209,3 +209,4 @@ What it costs: a native element (new repository, its release), a core build, a t
 - **The proof of the zones is lost when a commit is made while it runs (found 2026-12-28, step 1032):** `scripts/proofs-by-zone.mjs` writes its record on the commit it finds
   at its END, and `--proven` takes a record of an ancestor only; a commit of words made in between put the record on a descendant and the release of 1.3.49 did not see ten
   minutes of green tests. To do: keep the commit of the START, and take a difference of words alone in both directions; until then no commit in the folder while it runs.
+- **`scripts/launch-footprint.test.mjs` is red on 31aa3dda0 and before it** (found 2026-12-29 in 1036-1, not caused by it: the same two cases fail on a clean checkout; it is not in the prebuild, so nobody saw it): «each server answers from itself», «only the map of pins changed on this computer». To be read with the next change of the server's launch.

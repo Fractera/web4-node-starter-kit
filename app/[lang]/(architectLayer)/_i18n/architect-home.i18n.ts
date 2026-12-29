@@ -87,7 +87,9 @@ const DICT: Record<string, ArchitectHomeUi> = {
       tab: 'Glossary',
       title: 'The node’s glossary',
       items: [
-        { key: 'node', word: 'Node', text: 'your computer or a VPS server where the [[core|core]] and all the [[elements|element]] run.' },
+        { key: 'node', word: 'Node', text: 'the machine where the [[core|core]] and all the [[elements|element]] run: a home computer or a server. Its people may live anywhere.' },
+        { key: 'machine-side', word: 'The machine’s side', text: 'what belongs to the machine the [[node|node]] stands on: its clock, its disk, its programs.' },
+        { key: 'person-side', word: 'The person’s side', text: 'what belongs to the person of an [[element|element]], who may live in another country: the hour on their wall, their place, language, phone, browser, files and Claude account. The node learns it only from them.' },
         { key: 'own-computer', word: 'Own computer', aside: 'a node at home', text: 'the node on your Mac or PC. It works while the computer is on and online; when it is off, visitors see saved copies of the pages without their live parts. At the keyboard you open the panel with no password. There is no [[wall|wall]] between elements here, and apps of their own for other people are not born.' },
         { key: 'dedicated-server', word: 'Dedicated server', aside: 'a node on a VPS', text: 'the node on your Ubuntu server: it works around the clock, answers on its own domain with a certificate, and the panel opens only after sign-in. Every custom element has its own [[wall|wall]], so apps of their own for other people are born here. A server is launched from the page «Activate a dedicated server»; your computer stays a node of its own.' },
         { key: 'core', word: 'Core', text: 'the centre of the node: the panel you are looking at, the registry of elements, their installation and the links between them. The core is not born from a template and is not replaced: it comes with the node.' },
@@ -182,7 +184,9 @@ const DICT: Record<string, ArchitectHomeUi> = {
       tab: 'Глоссарий',
       title: 'Глоссарий узла',
       items: [
-        { key: 'node', word: 'Узел', text: 'ваш компьютер или VPS-сервер, на котором работают [[ядро|core]] и все [[элементы|element]].' },
+        { key: 'node', word: 'Узел', text: 'машина, на которой работают [[ядро|core]] и все [[элементы|element]]: домашний компьютер или сервер. Его люди могут жить где угодно.' },
+        { key: 'machine-side', word: 'Сторона сервера', text: 'то, что принадлежит машине, где стоит [[узел|node]]: её часы, диск и программы.' },
+        { key: 'person-side', word: 'Сторона человека', text: 'то, что принадлежит человеку [[элемента|element]], а он может жить в другой стране: час на его стене, место, язык, телефон, браузер, файлы и аккаунт Claude. Узел узнаёт это только от него самого.' },
         { key: 'own-computer', word: 'Собственный компьютер', aside: 'узел у вас дома', text: 'узел на вашем Mac или ПК. Работает, пока компьютер включён и в сети; когда он выключен, посетители видят сохранённые копии страниц без живых частей. За клавиатурой вы входите в пульт без пароля. [[Стены|wall]] между элементами здесь нет, а самостоятельные приложения для других людей не рождаются.' },
         { key: 'dedicated-server', word: 'Выделенный сервер', aside: 'узел на VPS', text: 'узел на вашем сервере с Ubuntu: работает круглые сутки, отвечает по своему домену с сертификатом, пульт открывается только после входа. У каждого кастомного элемента своя [[стена|wall]], поэтому здесь рождают самостоятельные приложения для других людей. Сервер запускают со страницы «Активация выделенного сервера»; ваш компьютер при этом остаётся своим узлом.' },
         { key: 'core', word: 'Ядро', text: 'центр узла: пульт, который вы сейчас видите, реестр элементов, их установка и связи между ними. Ядро не рождается из шаблона и не заменяется: оно приходит вместе с узлом.' },

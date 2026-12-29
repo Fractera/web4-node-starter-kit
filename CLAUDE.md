@@ -511,7 +511,7 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   (`lib/node/bot-alive.cjs` for bots); a refusal gives the one who pressed a window in words and the one who can fix it a card; silence
   is never death.
 - **A build is weighed before it starts** (the owner, 2026-11-22: «решить задачу с минимальным расходом токенов и времени»): a core
-  build, a template release or a server update — first the cases it touches (this computer and a server; a person nine hours away from it; a cuid
+  build, a template release or a server update — first the cases it touches (a home computer and a server; a person nine hours away from it; a cuid
   address, a renamed one, an own domain), each with its proof, and what else waits to ride in it; one build for all of it, a question to the architect
   when the wait or the choice is theirs — skill `before-a-build`; a change an element on a server crosses the wall with — `server-wall`.
 - **A build only after the person's explicit yes** (the owner, 2026-12-03, Telegram 3319: «перед тем как уходить на сборку ты явно спрашивал

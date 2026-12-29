@@ -1,5 +1,5 @@
 // THE GUARD OF ONE READER OF «WHERE THE NODE LIVES» (node step 741-7; the owner approved 2026-11-14: «да, утверждаю 741 и D31–D37 -> go»).
-// Where the node lives — a person's computer or a dedicated server — has ONE answer: the record its installation wrote
+// Where the node lives — a home computer or a dedicated server — has ONE answer: the record its installation wrote
 // (`lib/hosting/place.mjs`, 741-2), asked by the browser through `/api/node/place` (`components/node-state/use-node-place.client.ts`).
 // ✗ Before 741 each widget decided by itself: the hosting page read a quick-tunnel name as «server» (measured 2026-11-14), and an SSH
 // window to a server said «localhost» — «this computer» — on a server. This guard refuses a NEW file that decides it on its own:

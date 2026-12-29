@@ -20,12 +20,12 @@ The node's own screens come first: the domain and the Cloudflare key (the core's
 people's sites: a domain registrar, Resend, Google Cloud Console, Google Docs, a form on a government or business site.
 
 ## First question — where is the person?
-Telegram does not tell you whether they write from a phone or from this computer, and the browser is Chrome **on this computer** (on a
-dedicated server — the person's Chrome on any computer, next section). Before any
-browser work ask one short question in their language: «Это делается в Chrome на компьютере, где работает узел. Вы сейчас за ним?» On a
+Telegram does not tell you which device they write from, and the Chrome is **theirs, on the device where they opened it**: with a home
+node most often the node's own machine, with a dedicated server any computer of theirs (next section). Before any
+browser work ask one short question in their language: «Это делается в вашем Chrome с расширением Claude. Вы сейчас рядом с ним?» On a
 phone — suggest moving to the computer first (owner, 2026-10-30: «если ты общаешься с пользователем через мобильное устройство то такие задачи
 решить невозможно … навык должен предложить сначала перейти на общение через компьютер»): they can keep writing to you in Telegram there,
-but signing in and CAPTCHA need their hands at this computer. Start only after they say they are there; until then you may only explain.
+but signing in and CAPTCHA need their hands at that Chrome. Start only after they say they are there; until then you may only explain.
 
 ## On a dedicated server — the person's Chrome wherever they sit (node step 751, measured 2026-11-15)
 The owner, 2026-11-15: «считай что ноутбук не существует … если проект находится на сервере что доступно пользователю»; his scenario: an
@@ -97,7 +97,7 @@ your hands in a browser exist only there.
 7. Report in one or two lines: what changed and where they can see it.
 
 ## Driving the browser from Telegram (node step 767, measured with the owner 2026-11-16)
-The person writes from the phone; the browser is Chrome on this computer. Three hands, each for its own part:
+A home node alone: the person writes from the phone, the browser is the Chrome of the node's own machine. Three hands, each for its own part:
 - **A — `npm run browser`** (macOS AppleScript: every window and profile, no extension, no model, no tokens): `tabs` (titles and hosts,
   never full addresses — they carry tokens), `focus <address, host or words>` (that tab comes onto the person's screen; nothing found —
   nothing opened, say so), `open <https://…> [--profile <name or account>]`, `profiles`. The very first call waits for the person's OK in
@@ -115,7 +115,7 @@ Routing a wish (the owner: «соотносится ли это с возмож�
 Show with `open` or `focus` (no tokens); read or act with the extension only when the task needs the page's content. An element inside its
 field acts and brings the tab forward with its own `npm run browser -- focus` (the core's door `/api/node/browser`: an address or a host,
 no list, no titles); outside its field it passes the words to you by `tell-core`. An element on its own person's subscription and an app
-of its own (step 804) are refused: the browser of this computer is the architect's. Not measured: Windows and Linux (a window can be raised, a tab
+of its own (step 804) are refused: the browser on the node's machine is the architect's. Not measured: Windows and Linux (a window can be raised, a tab
 cannot), Safari, Firefox; a dedicated server has no browser.
 
 ## The person's switch «Мой браузер» (core step 1012)

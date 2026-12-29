@@ -7,7 +7,8 @@
 //
 //   node scripts/check-two-places.mjs [<folder>]     exit 1 with every line that is not in the debt
 //     --list [kind]    every line found, the debt too        --lower   write the debt down to what is left (it never goes up)
-//     --adopt          an element that takes this guard with code of its own: its lines of that day become its own debt, once
+//     --adopt          the first debt of the core or of a template; in an element that takes this guard with code of its own — the lines it had
+//                      before that day become its own debt, once
 //
 // Seven kinds of a sign (one line each; what to do instead is said with the refusal):
 //   hour      a day or an hour of the machine or of Greenwich where the person's is meant
@@ -18,12 +19,12 @@
 //   system    the name of the server's system in a page or a text for a person
 //   words     «this computer», «your computer» said about the server
 // A lawful line says why, on it or on the line above: `// @node — <why it is the machine's>` · `// @utc — <why the day is Greenwich's>`
-// (`<!-- @node — … -->` in a document). A file that carries no comments (JSON) stands in `lawful` of the debt with its reason.
+// · `// @person — <whose own device it is>`: their laptop is theirs, not the server (`<!-- @node — … -->` in a document). A file that carries no comments (JSON) stands in `lawful` of the debt with its reason.
 // 🔒 THE DEBT (`scripts/two-places-debt.json`, in the core `lib/instructions/two-places-debt.json`): what was there on the day the guard came,
 //    by kind and file. It only falls: a line more than it says is refused, and so is a debt raised by hand (compared with the last commit).
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync, writeSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, writeSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 
 const args = process.argv.slice(2)
 const has = (k) => args.includes(k)
@@ -53,7 +54,7 @@ const files = tracked.filter((f) => /\.(tsx?|[mc]?jsx?|json|md)$/.test(f) && !SK
 // ── what a line may be ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const CODE = /\.(tsx?|[mc]?jsx?)$/
 const COMMENT = /^\s*(\/\/|\*|\/\*|\{\/\*|--|#\s)/
-const WHY = /@(node|utc)\s+[—–-]+\s*\S.{3,}/
+const WHY = /@(node|utc|person)\s+[—–-]+\s*\S.{3,}/
 const LOCAL = /\.(get|set)(Hours|Minutes|Date|Day|Month|FullYear)\(/
 const BUILD = /new Date\(\s*[\w.[\]$]+(\([^()]*\))?\s*,\s*[^)]+\)/
 const SHOWN = /\.toLocale(Date|Time)String\(|Intl\.DateTimeFormat\(|new Date\([^)]*\)\.toLocaleString\(/
@@ -121,18 +122,18 @@ const KINDS = {
 }
 
 // ── the reading ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-const found = [] // { kind, f, n, text }
-for (const f of files) {
-  let text = readIf(f)
-  if (text === null || text.length > 900_000) continue
-  if (f === 'CLAUDE.md') text = text.split(CORE ? /^Entries:$/m : /^## 11\. This element/m)[0] // below it are the node's own entries
-  const code = CODE.test(f), client = code && clientOf(f, text), lines = text.split(/\r?\n/)
+/** Every sign of one text: { kind, f, n, text }. */
+const scan = (f, whole) => {
+  const text = f === 'CLAUDE.md' ? whole.split(CORE ? /^Entries:$/m : /^## 11\. This element/m)[0] : whole // below it are the node's own entries
+  const code = CODE.test(f), client = code && clientOf(f, text), lines = text.split(/\r?\n/), out = []
   lines.forEach((l, i) => {
     if (!l.trim() || WHY.test(l) || WHY.test(lines[i - 1] ?? '')) return
     const x = { f, i, text, lines, code, client, comment: code && COMMENT.test(l) }
-    for (const [kind, k] of Object.entries(KINDS)) if ((k.comments || !x.comment) && k.of(l, x)) found.push({ kind, f, n: i + 1, text: l.trim().slice(0, 170) })
+    for (const [kind, k] of Object.entries(KINDS)) if ((k.comments || !x.comment) && k.of(l, x)) out.push({ kind, f, n: i + 1, text: l.trim().slice(0, 170) })
   })
+  return out
 }
+const found = files.flatMap((f) => { const t = readIf(f); return t === null || t.length > 900_000 ? [] : scan(f, t) })
 // The start of an element: the clock is set before the first module that may read an hour (1034).
 if (!CORE && start !== null && existsSync(at('lib', 'clock.mjs'))) {
   const set = start.indexOf('setClock()'), first = start.search(/await import\((?!["'][^"']*lib\/clock)/)
@@ -149,7 +150,17 @@ const count = (list) => { const m = {}; for (const x of list) ((m[x.kind] ??= {}
 const seen = count(found)
 const sum = (owed) => Object.fromEntries(Object.keys(KINDS).map((k) => [k, Object.values(owed?.[k] ?? {}).reduce((a, b) => a + b, 0)]))
 const total = (owed) => Object.values(sum(owed)).reduce((a, b) => a + b, 0)
-const write = (file, owed, extra) => writeFileSync(at(file), JSON.stringify({ ...extra, total: total(owed), owed }, null, 2) + '\n', 'utf8')
+const write = (file, owed, extra) => { mkdirSync(dirname(at(file)), { recursive: true }); writeFileSync(at(file), JSON.stringify({ ...extra, total: total(owed), owed }, null, 2) + '\n', 'utf8') }
+
+/** The last commit of this repository without the guard, or null when it was born with it: only what stood there is an old line. */
+const beforeGuard = () => {
+  let line = []
+  try { line = git('rev-list', '--first-parent', 'HEAD').split('\n').filter(Boolean) } catch { return null }
+  const guarded = (c) => { try { git('cat-file', '-e', `${c}:scripts/check-two-places.mjs`); return true } catch { return false } }
+  let a = 0, b = line.length
+  while (a < b) { const m = (a + b) >> 1; if (guarded(line[m])) a = m + 1; else b = m }
+  return line[a] ?? null
+}
 
 /** What is over the debt, by kind and file; the last lines of a file are named, the newest usually stand there. */
 const over = []
@@ -177,8 +188,11 @@ if (has('--list')) {
 }
 if (has('--adopt') || has('--lower')) {
   if (has('--adopt') && !CORE && ownFile) { console.error(`✗ ${OWN} is there already: an element takes its old lines in once`); process.exit(1) }
-  const first = has('--adopt') && CORE && !readIf(DEBT)
+  const first = has('--adopt') && !readIf(DEBT) // the core's and a template's: an element's comes with its template
   if (has('--adopt') && CORE && !first) { console.error(`✗ ${DEBT} is there already: the core's debt was written once`); process.exit(1) }
+  const before = has('--adopt') && !CORE && !first ? beforeGuard() : null
+  if (has('--adopt') && !CORE && !first && !before) { console.error('✗ this element was born with the guard: it has no old lines, the found ones are mended'); process.exit(1) }
+  const then = (kind, f) => { try { return scan(f, git('show', `${before}:${f}`)).filter((x) => x.kind === kind).length } catch { return 0 } }
   const left = {}, own = {}
   for (const [kind, byFile] of Object.entries(seen)) for (const [f, list] of Object.entries(byFile)) {
     const n = Math.max(0, list.length - lawfulOf(kind, f))
@@ -186,7 +200,7 @@ if (has('--adopt') || has('--lower')) {
     if (first) { (left[kind] ??= {})[f] = n; continue }
     const base = Math.min(n, debtFile.owed?.[kind]?.[f] ?? 0)
     if (base) (left[kind] ??= {})[f] = base
-    const rest = has('--adopt') ? n - base : Math.min(n - base, ownFile?.owed?.[kind]?.[f] ?? 0)
+    const rest = has('--adopt') ? Math.min(n - base, then(kind, f)) : Math.min(n - base, ownFile?.owed?.[kind]?.[f] ?? 0)
     if (rest > 0) (own[kind] ??= {})[f] = rest
   }
   const { owed: _o, total: _t, ...head } = debtFile
@@ -206,7 +220,9 @@ if (over.length || raised.length) {
     for (const { f, list, free } of mine) for (const x of list.slice(-Math.min(list.length, list.length - free + (free ? 2 : 0), 12))) console.error(`    ${f}:${x.n} ${x.text}${free ? `   (${list.length} here, ${free} in the debt)` : ''}`)
   }
   for (const r of raised) console.error(`\n  the debt was raised by hand — ${r}: it only falls`)
-  console.error('\n  A line that is lawfully the machine\'s says why: // @node — <why>\n===TWO_PLACES_FAILED===')
+  console.error('\n  A line that is lawfully the machine\'s says why: // @node — <why>; one about the person\'s own device: // @person — <whose it is>')
+  if (!CORE && !ownFile && beforeGuard()) console.error('  This element took the guard with code of its own: its old lines become its own debt once — npm run check:two-places -- --adopt')
+  console.error('===TWO_PLACES_FAILED===')
   process.exit(1)
 }
 const left = found.length - Object.entries(seen).reduce((n, [k, m]) => n + Object.entries(m).reduce((a, [f, l]) => a + Math.min(l.length, lawfulOf(k, f)), 0), 0)

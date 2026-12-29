@@ -587,7 +587,7 @@ function saveMessages(service, raw) {
 const FALLBACK = {
   active: 'This message was sent by your node. Your terminal is active — write, Claude Code answers.',
   inactive: 'This message was sent by your node. Your terminal is not active — Claude Code will not answer. Open the node terminal and start the agent.',
-  noSubscription: 'This message was sent by your node. Claude Code on this computer is not signed in to a subscription. Sign in first, then start the agent in the terminal.',
+  noSubscription: 'This message was sent by your node. Claude Code on the node’s machine is not signed in to a subscription. Sign in first, then start the agent in the terminal.',
 }
 
 // 689: у элемента на подписке своего человека «вошёл ли» спрашивается в ЕГО папке Claude Code, а не у узла.
@@ -1002,7 +1002,7 @@ const ASK = {
     offEmpty: (a) => `Agent ${a} is off. Turn it on?`,
     // 846: the session runs, but without the channel — «off» was a lie there (cmdfc, 2026-11-23 15:53, Telegram 1210).
     deaf: (a) => `Agent ${a} is running without Telegram and cannot hear you. Restart it with Telegram (the conversation stays) and pass your message?`,
-    ultraMissing: (a) => `Ultracode did not turn on for agent ${a}: Claude Code on this computer did not show it — it needs a fresh Claude Code and workflows allowed for your account. The agent works on Opus · max without workflows.`,
+    ultraMissing: (a) => `Ultracode did not turn on for agent ${a}: Claude Code on the node's machine did not show it — it needs a fresh Claude Code and workflows allowed for your account. The agent works on Opus · max without workflows.`,
     noCalls: (c) => `Not now — ${c} gets a refusal`, noHuman: 'Not now',
     startedCalls: (a, c) => `Agent ${a} is on and answering ${c}.`,
     startedHuman: (a) => `Agent ${a} is on and got your message.`,
@@ -1012,7 +1012,7 @@ const ASK = {
     memory: (a, f, n, top) => `Agent ${a} was not turned on: not enough memory — ${f} MB available, ${n} MB needed.` +
       (top?.length ? `\nUsing the most memory now: ${top.map((x) => `${x.name} — ${x.mb >= 1024 ? `${(x.mb / 1024).toFixed(1)} GB` : `${x.mb} MB`}`).join(', ')}.` : '') +
       `\nClose what you do not need — the Claude Code installation chat, spare browser tabs — and press «Turn on» again.` +
-      `\nIf this happens often, the node is cramped on this computer: ask the main agent which computer or VPS to move to.`,
+      `\nIf this happens often, the node is cramped on its machine: ask the main agent which computer or VPS to move to.`,
     failed: (a, r) => `Agent ${a} did not turn on: ${r}. Press «Turn on» again.`,
     noAccount: (a, link) => `On the server agent ${a} works only on its own Claude account — it has none yet. Sign in to Claude on the element's page «Claude Code subscription»: ${link}\nThen press «Turn on». Until then, write to me in the main bot — I will do it myself.`,
     noAccountAdmin: (a, link) => `Agent ${a} works on your own Claude subscription — connect it once on the element's page «Claude Code subscription»: ${link}\nThen write to me here again.`,
@@ -1030,7 +1030,7 @@ const ASK = {
     keyRejected: (why) => `OpenAI did not accept the key (${why}) — the old key stays.`,
     keyNotDeleted: 'The bot could not delete the message with the key — delete it yourself.',
     // 737-11a: the bot of a dedicated server that is still rehearsing.
-    silentServer: 'This bot is connected to your dedicated server. The project still runs on your computer — after the move the main agent will answer you here.',
+    silentServer: 'This bot is connected to your dedicated server. The project still runs in its former place — after the move the main agent will answer you here.',
     // 804-7c: the bot of an app of its own, to the person it just admitted.
     ownAppBot: (a) => `This is the bot of «${a}», an app of its own: it has its own owner and its own people, apart from the rest of the project. Its agent will get to know you in your first conversation.`,
     trustLine: 'Its folder is not trusted in Claude Code yet — «Turn on» trusts it as well.',
@@ -1038,7 +1038,7 @@ const ASK = {
     // 597-4: «turn on» typed to a sleeping agent's bot — the agent starts with no task.
     onNow: (a) => `Agent ${a} is on — write to it.`,
     // 604: the folder trust question, asked in the main agent's chat.
-    trustAsk: (a) => `Agent ${a} asks to work in its own folder on this computer. Claude Code asks this once for every folder. Allow? Reply «yes».`,
+    trustAsk: (a) => `Agent ${a} asks to work in its own folder on the node's machine. Claude Code asks this once for every folder. Allow? Reply «yes».`,
     trustDone: (a) => `Done: agent ${a} works in its folder. This question will not come again.`,
     trustGone: (a) => `Agent ${a} is no longer waiting for this answer — it was answered or turned off.`,
     // 614-1: the session was born, but its Telegram channel did not come up — the node closed it and reads the bot again.
@@ -1069,7 +1069,7 @@ const ASK = {
     modeIs: (m) => `Режим: ${m}.`,
     offEmpty: (a) => `Агент ${a} выключен. Включить его?`,
     deaf: (a) => `Агент ${a} работает без Telegram и вас не слышит. Перезапустить его с Telegram (разговор сохранится) и передать сообщение?`,
-    ultraMissing: (a) => `Ultracode у агента ${a} не включился: Claude Code на этом компьютере его не показал — нужна свежая версия Claude Code и разрешённые для вашей учётной записи рабочие процессы. Агент работает на Opus · max без рабочих процессов.`,
+    ultraMissing: (a) => `Ultracode у агента ${a} не включился: Claude Code на компьютере, где стоит узел, его не показал — нужна свежая версия Claude Code и разрешённые для вашей учётной записи рабочие процессы. Агент работает на Opus · max без рабочих процессов.`,
     noCalls: (c) => `Не сейчас — ${c} получит отказ`, noHuman: 'Не сейчас',
     startedCalls: (a, c) => `Агент ${a} включён и отвечает ${c}.`,
     startedHuman: (a) => `Агент ${a} включён и получил ваше сообщение.`,
@@ -1078,7 +1078,7 @@ const ASK = {
     memory: (a, f, n, top) => `Агент ${a} не включён: не хватает памяти — доступно ${f} МБ, нужно ${n} МБ.` +
       (top?.length ? `\nБольше всего памяти сейчас занимают: ${top.map((x) => `${x.name} — ${x.mb >= 1024 ? `${(x.mb / 1024).toFixed(1).replace('.', ',')} ГБ` : `${x.mb} МБ`}`).join(', ')}.` : '') +
       `\nЗакройте лишнее — установочный чат Claude Code, ненужные вкладки браузера — и нажмите «Включить» ещё раз.` +
-      `\nЕсли так бывает часто, узлу тесно на этом компьютере: спросите главного агента, на какой компьютер или VPS перейти.`,
+      `\nЕсли так бывает часто, узлу тесно на его компьютере: спросите главного агента, на какой компьютер или VPS перейти.`,
     failed: (a, r) => `Агент ${a} не включился: ${r}. Нажмите «Включить» ещё раз.`,
     // 832-4 (the owner, Telegram 625: «Агент marina не включился: no-account. Нажмите «Включить» ещё раз» — the press can never help)
     noAccount: (a, link) => `Агент ${a} на сервере работает только на своём аккаунте Claude — его ещё нет. Войдите в Claude на странице элемента «Подписка Claude Code»: ${link}\nПосле входа нажмите «Включить». А пока всё, что нужно, пишите мне в главный бот — сделаю сам.`,
@@ -1094,12 +1094,12 @@ const ASK = {
     keySaved: 'OpenAI принял ключ — узел его сохранил, сообщение с ключом удалено.',
     keyRejected: (why) => `OpenAI не принял ключ (${why}) — остаётся прежний.`,
     keyNotDeleted: 'Бот не смог удалить сообщение с ключом — удалите его сами.',
-    silentServer: 'Этот бот подключён к вашему выделенному серверу. Проект пока работает на вашем компьютере — после переезда здесь вам ответит главный агент.',
+    silentServer: 'Этот бот подключён к вашему выделенному серверу. Проект пока работает на прежнем месте — после переезда здесь вам ответит главный агент.',
     ownAppBot: (a) => `Это бот «${a}» — самостоятельного приложения: у него свой хозяин и свои люди, отдельно от остального проекта. Агент приложения познакомится с вами в первом разговоре.`,
     trustLine: 'Его папка ещё не подтверждена в Claude Code — «Включить» подтвердит и её.',
     waitingTerminal: (a, link) => `Агент ${a} ждёт вашего ответа в терминале: ${link}`,
     onNow: (a) => `Агент ${a} включён — пишите ему.`,
-    trustAsk: (a) => `Агент ${a} просит разрешения работать в своей папке на этом компьютере. Claude Code спрашивает об этом один раз для каждой папки. Разрешить? Ответьте «да».`,
+    trustAsk: (a) => `Агент ${a} просит разрешения работать в своей папке на компьютере, где стоит узел. Claude Code спрашивает об этом один раз для каждой папки. Разрешить? Ответьте «да».`,
     trustDone: (a) => `Готово: агент ${a} работает в своей папке. Больше этот вопрос не появится.`,
     trustGone: (a) => `Агент ${a} уже не ждёт этого ответа — вопрос закрыт или агент выключен.`,
     channelHeld: (a, since) => `Ваше сообщение ждёт: агент ${a} с ${since} держит очередь и не отвечает. Узел уже сказал главному агенту, он вернёт его в строй.`,
