@@ -57,6 +57,15 @@ await t('what repeats goes by the wall they live by today; of a place — by the
   element('memory', { kind: 'core', schedules: [{ ...daily, tz: undefined }] }); assert.equal(next('memory', 'core'), '2026-12-30T07:00:00.000Z', 'a native keeps an hour of before as it was written')
   element('memory', { kind: 'core', schedules: [{ ...daily, tz: CAN }] }); assert.equal(next('memory', 'core'), '2026-12-30T08:00:00.000Z', 'and a new one by the zone it was made in')
 })
+await t('told while it slept: a matter\'s hour of before is the machine\'s until its element has turned the file, so nobody is raised hours late', () => {
+  const s = { id: 'm', event: 'node-notice', name: 'Звонок', time: '20:00', repeat: 'once', start: '2026-12-30', thread: 'm1', enabled: true }, from = new Date('2026-12-29T12:00:00Z') // «14:00» of New York, as the former version wrote it down in Madrid
+  const next = (one, more = {}) => { element('vlad'); put(`${dirOf('vlad')}/data/cron.json`, { schedules: [{ ...s, ...one }], ...more }); return calendar.nextDue(calendar.readPlan(join(root, dirOf('vlad')), { root, id: 'vlad' }), from).at.toISOString() }
+  bot('vlad', ['7002'], { tz: NYC, at: '2026-12-29T02:00:00Z', source: 'shared', who: '7002' })
+  assert.equal(next({}), '2026-12-30T19:00:00.000Z')
+  assert.equal(next({ time: '00:30', repeat: 'weekdays', start: '2026-12-28' }), '2026-12-29T23:30:00.000Z', 'what repeats: 18:30 of theirs')
+  assert.equal(next({ thread: undefined }), '2026-12-31T01:00:00.000Z', 'a plain hour stands as it was said'); assert.equal(next({ time: '10:00', check: 1 }), '2026-12-30T15:00:00.000Z', 'the code\'s ten o\'clock is theirs')
+  assert.equal(next({}, { zoned: { was: 'Europe/Madrid', ahead: 1 } }), '2026-12-31T01:00:00.000Z', 'a turned file: an hour with no zone is theirs')
+})
 await t('asleep, it is woken two minutes before its person\'s hour; the minute to set off comes first', () => {
   put('WEB4-ITEMS-REGISTRY/web4-items.json', { services: REGISTRY.map((s) => (s.id === 'vlad' ? { ...s, off: { byRule: true, reason: { ru: 'спит', en: 'asleep' } } } : s)) })
   bot('vlad', ['7002'], { tz: VLA, at: '2026-12-29T01:00:00Z', source: 'widget', who: '7002' })

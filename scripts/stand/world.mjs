@@ -85,8 +85,12 @@ export async function world({ folder, server, machine, person, at, loud = false 
     PORT: String(own), HOSTNAME: '127.0.0.1',
   }
   const log = []
-  const child = spawn(process.execPath, [server], { cwd: el, env: { ...env, STAND_BEAT: lived }, stdio: ['ignore', 'pipe', 'pipe'] })
-  for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { log.push(String(d)); if (loud) process.stdout.write(d) })
+  const start = () => {
+    const c = spawn(process.execPath, [server], { cwd: el, env: { ...env, STAND_BEAT: lived }, stdio: ['ignore', 'pipe', 'pipe'] })
+    for (const s of [c.stdout, c.stderr]) s.on('data', (d) => { log.push(String(d)); if (loud) process.stdout.write(d) })
+    return c
+  }
+  let child = start()
   /** How far its server has lived: by the mark its own clock leaves, else by the timers of its process. */
   const beat = () => { try { return statSync(join(el, 'data', 'cron-beat')).mtimeMs } catch { try { return Number(readFileSync(lived, 'utf8')) } catch { return 0 } } }
   /** The element's own minute clock has begun that minute. */
@@ -108,6 +112,10 @@ export async function world({ folder, server, machine, person, at, loud = false 
     await wait(250)
   }
   try { await reached(at - (at % MINUTE)) } catch (e) { end(); throw e }
+  /** It is turned off, as a node lets sleep whom nobody needs now; time goes on. */
+  const sleep = () => new Promise((ok) => { child.once('exit', ok); child.kill('SIGKILL') })
+  /** It is up again at that moment, and its clock has begun that minute. */
+  const rise = async (t) => { set(t); child = start(); await reached(t - (t % MINUTE)) }
   /** A command of the element's agent, on that machine at that moment. */
   function run(script, ...args) {
     const r = spawnSync(process.execPath, [join(el, 'scripts', script), ...args], { cwd: el, env, encoding: 'utf8' })
@@ -115,7 +123,7 @@ export async function world({ folder, server, machine, person, at, loud = false 
   }
   function end() { child.kill('SIGKILL'); net.closeAllConnections?.(); net.close(); rmSync(base, { recursive: true, force: true }) }
   return {
-    el, svc, folder, env, heard, log, run, walk, zone, end, url: `http://127.0.0.1:${own}`, person: PERSON,
+    el, svc, folder, env, heard, log, run, walk, zone, sleep, rise, end, url: `http://127.0.0.1:${own}`, person: PERSON,
     has: (script) => existsSync(join(folder, 'scripts', script)),
     now: () => now,
     plan: () => JSON.parse(readFileSync(join(el, 'data', 'cron.json'), 'utf8')),

@@ -118,7 +118,8 @@ await t('968-G1a-1 (j): a bot connected by its link alone learns its person\'s l
     put(`${at}/activation.json`, JSON.stringify({ createdAt: Date.now(), nonce: NONCE }))
     const file = () => { try { return JSON.parse(readFileSync(join(tmp, at, 'person.json'), 'utf8')) } catch { return null } }
     let atButton = 'the button was never set'
-    globalThis.__web4TgMenu = { refreshElement: async () => { atButton = file()?.lang ?? null }, ensureElement: async () => null }
+    const button = async () => { atButton = file()?.lang ?? null } // 1036-8: the admission goes by `ensureElement`, which sets the button and asks whose hour it is
+    globalThis.__web4TgMenu = { refreshElement: button, ensureElement: button }
     updates = [{ update_id: 9, message: { message_id: 9, chat: { id: from.id, type: 'private' }, from, text: text ?? `/start ${NONCE}` } }]
     await telegram.idleTick(id)
     await settle()

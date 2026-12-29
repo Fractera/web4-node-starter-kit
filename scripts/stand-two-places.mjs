@@ -3,17 +3,19 @@
 // developer share one clock, and so it was found by the people. Here an element lives through its days with its server in one place and its
 // person in another: its own built server, its own commands, no Chrome, no Claude account, an empty HOME. What was said is set by every pen the
 // element has; what is compared is the MOMENT the person hears it, counted apart from the element's code (scripts/stand/world.mjs `moment`).
+// Beside it stands the core (1036-8): it never asks an element when it rings, it reads the file from outside, to raise a sleeping one in time and to say «it did not ring». So before every
+// walk it foretells the minutes by its own road and on the machine's clock (scripts/stand/core-reads.mjs), and what was heard is held against that too.
 //
 //   node scripts/stand-two-places.mjs <folder> [--life <n>[,<n>]] [--loud]    the folder of a template or of a native element; it is built when it changed
 // The stand itself is held by scripts/stand-two-places.test.mjs: a small element that counts right, one that lives by its machine, one that is deaf.
 //
 // Who asks: scripts/proofs-by-zone.mjs, for a folder that keeps a calendar: without this day its commit does not leave the workshop.
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { basename, join, resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dayIn, MINUTE, moment, wall, world } from './stand/world.mjs'
 
 const HOUR = 60 * MINUTE
@@ -28,11 +30,14 @@ const PAIRS = [
 ]
 const CITY = { 'Europe/Madrid': 'Madrid', 'Asia/Vladivostok': 'Vladivostok', 'Asia/Kolkata': 'Kolkata', 'Pacific/Kiritimati': 'Kiritimati', 'America/New_York': 'New York', 'Europe/London': 'London' }
 
-/** The element's server, built from the files as they are now. */
+/** The element's server, built from the files as they are now: the very same files need no second build because they were committed meanwhile. */
 function built() {
-  const git = (...a) => spawnSync('git', a, { cwd: folder, encoding: 'utf8', maxBuffer: 1 << 28 }).stdout ?? ''
-  const files = git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean)
-  const now = createHash('sha256').update(git('rev-parse', 'HEAD') + git('diff', 'HEAD') + files.map((f) => f + readFileSync(join(folder, f))).join('\n')).digest('hex').slice(0, 16)
+  const index = join(mkdtempSync(join(tmpdir(), 'stand-files-')), 'index'), own = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_/.test(k)))
+  const git = (...a) => spawnSync('git', a, { cwd: folder, env: { ...own, GIT_INDEX_FILE: index }, encoding: 'utf8' }).stdout?.trim() ?? ''
+  git('read-tree', 'HEAD'); git('add', '-A')
+  const now = git('write-tree')
+  rmSync(dirname(index), { recursive: true, force: true })
+  if (!/^[0-9a-f]{40,}$/.test(now)) end(2, `===STAND_FAILED=== ${folder} is no repository: which files its server is built from cannot be said`)
   const mark = join(folder, '.next', 'stand.json'), server = join(folder, '.next', 'standalone', 'server.js')
   const had = (() => { try { return JSON.parse(readFileSync(mark, 'utf8')).files } catch { return null } })()
   if (had === now && existsSync(server)) return server
@@ -44,6 +49,32 @@ function built() {
   if (r.status !== 0 || !existsSync(server)) end(2, `${(r.stdout + r.stderr).trim().split('\n').slice(-15).join('\n')}\n===STAND_FAILED=== ${basename(folder)} does not build: its prebuild first, then the stand`)
   writeFileSync(mark, JSON.stringify({ files: now }))
   return server
+}
+
+const READS = join(dirname(fileURLToPath(import.meta.url)), 'stand', 'core-reads.mjs')
+/** The core of that node beside the element. `reads(from, to)` — what it finds in the calendar between two moments; `walk` — the world's walk with its word given BEFORE it and never after: a clock changed on the
+ *  way moves what repeats. An entry the element made itself on the way (the next check of a matter) is read after it. While the machine sleeps (`leap`) only the minutes that are gone through one by one are held. */
+function core(w, machine, row) {
+  const root = join(dirname(w.el), 'core'), services = join(root, 'data', 'services')
+  mkdirSync(services, { recursive: true }); symlinkSync(w.svc, join(services, 'element'))
+  const reads = (from, to) => {
+    const r = spawnSync(process.execPath, [READS, root, 'element', w.el, String(from), String(to)], { env: { PATH: process.env.PATH, TZ: machine }, encoding: 'utf8' })
+    if (r.status !== 0) throw new Error(`the core cannot read this calendar: ${r.stderr.trim().split('\n').slice(0, 6).join(' ')}`)
+    return JSON.parse(r.stdout)
+  }
+  const walk = async (to, near = [], { leap = false } = {}) => {
+    const from = w.now() - (w.now() % MINUTE) + MINUTE, n = w.heard.length, before = reads(from, to)
+    await w.walk(to, leap ? near : [...near, ...before.rings.map((r) => r.at)], { leap })
+    const after = reads(from, to), looked = ({ at }) => !leap || near.some((x) => at >= x - 8 * MINUTE && at <= x + 4 * MINUTE)
+    const said = [...before.rings.filter((r) => !r.ran), ...after.rings.filter((r) => !before.entries.some((e) => e.id === r.id))].filter(looked)
+    const heard = w.heard.slice(n).map((h) => ({ at: h.at - (h.at % MINUTE), text: h.text })).filter(looked)
+    const meets = (r, h) => r.at === h.at && h.text.includes(r.words), say = (r) => `«${r.words ?? r.text.slice(0, 40)}» ${wall(r.at, machine).slice(5)}`
+    const never = said.filter((r) => !heard.some((h) => meets(r, h))), extra = heard.filter((h) => [...before.entries, ...after.entries].some((e) => h.text.includes(e.words)) && !said.some((r) => meets(r, h))), silent = after.silent.filter(looked)
+    if (!said.length && !extra.length && !silent.length) return
+    const why = [never.length && `foretold and not heard at that minute: ${never.map(say).join(', ')}`, extra.length && `heard and not foretold: ${extra.map(say).join(', ')}`, silent.length && `it would say «did not ring» of ${silent.map(say).join(', ')}`].filter(Boolean)
+    row(!why.length, 'the core, by its own reading, on the machine’s clock', why.length ? why.join('; ') : `foretold ${said.length} of ${said.length}: ${said.map(say).join(', ')}`)
+  }
+  return { reads, walk }
 }
 
 const rows = []
@@ -69,7 +100,8 @@ async function life(title, server, { machine, person, at }, what) {
       if (got.length === due.length && got.every((t, i) => t === due[i])) return row(!at.some((h) => /Опоздало|Late after/.test(h.text)), words, `rang ${due.map(say).join(' and ')}`)
       row(false, words, got.length ? `rang ${got.map(say).join(' and ')}; it was to ring ${due.map(say).join(' and ')}${got[0] === due[0] ? '' : `: ${away(got[0] - due[0])}`}` : `never rang; it was to ring ${due.map(say).join(' and ')}`)
     }
-    await what({ w, pen, heard, row, machine, person })
+    const { reads, walk } = core(w, machine, row)
+    await what({ w: { ...w, walk }, pen, heard, row, reads, machine, person })
   } catch (e) { row(false, title, String(e.message).slice(0, 900)) } finally { w?.end() }
   console.log(`\n${title}\n${said.join('\n')}`)
 }
@@ -249,6 +281,26 @@ async function before({ w, heard, row, machine, person }) {
   row(z?.ahead === matters.length + 1, 'they are told how many hours ahead to look at', `${JSON.stringify(z ?? null)}, entries ahead: ${matters.length + 1}`)
 }
 
+/** It sleeps, and the core alone reads its calendar and raises it two minutes before (663-4). Meanwhile its person told their clock in another element of theirs, and the node handed it over: the hours a matter had before the
+ *  zones are still the machine's in this file, they are turned only when the element is up. Their west of the machine is the hard side: read by their wall, such an hour is hours late. */
+async function asleep({ w, pen, heard, row, reads, person, machine }) {
+  const day = dayIn(w.now(), person, 1), at = moment(day, '14:00', person), said = '«завтра в 14:00», the element sleeps'
+  if (w.has('projects.mjs')) {
+    const r = w.run('projects.mjs', 'add', 'customers/new', 'asleep-14', '--text', 'asleep-14', '--at', `${day} 14:00`, '--event', 'asleep-14')
+    if (r.rc !== 0) return row(false, said, `the pen did not take it: ${r.out.split('\n').at(-1).slice(0, 170)}`)
+    const [start, time] = wall(at, machine).split(' ')
+    w.zone(null)
+    w.calendar({ repeatsPaused: false, schedules: w.plan().schedules.filter((s) => s.name === 'asleep-14').map(({ tz, said: _, ...s }) => ({ ...s, start, time })) }) // as the version before wrote a matter's hour
+  } else if (!pen('asleep-14', said, '--time', '14:00', '--repeat', 'once', '--start', day)) return
+  await w.sleep()
+  w.zone(person)
+  const { wake } = reads(w.now() + MINUTE, at + 48 * HOUR), say = (t) => (t ? `${wall(t, person).slice(5)} in ${CITY[person]} (${wall(t, machine).slice(11)} on the server)` : 'never')
+  row(wake === at, 'the core finds the minute in the calendar of one that sleeps', `${say(wake)}${wake === at ? '' : `; it is ${say(at)}`}`)
+  await w.rise((wake ?? at) - 2 * MINUTE)
+  await w.walk(Math.max(at, wake ?? 0) + 10 * MINUTE, [at])
+  heard('asleep-14', `${said} and is raised for it`, [at], person)
+}
+
 if (!existsSync(join(folder, 'lib', 'cron'))) end(0, `===STAND_TWO_PLACES_OK=== ${basename(folder)} keeps no calendar: nothing here lives by an hour`)
 const server = built(), t0 = Date.now()
 const noon = '2026-12-29T12:00:00Z' // 22:00 in Vladivostok, 13:00 in Madrid: his «tomorrow»
@@ -261,6 +313,7 @@ const lives = [
   () => life('Things in London, set in Madrid, heard in Vladivostok, the server in Kolkata', server, { machine: 'Asia/Kolkata', person: 'Europe/Madrid', at: '2027-01-04T09:00:00Z' }, abroad),
   () => life('The calendar of before the zones, then the clock is confirmed', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, before),
   () => life('They have moved: Madrid yesterday, London today, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-01-05T09:12:00Z' }, moved),
+  () => life('It sleeps in Madrid, its person is in New York, and the core raises it', server, { machine: 'Europe/Madrid', person: 'America/New_York', at: noon }, asleep),
 ].filter((_, i) => pick === null || pick.includes(i))
 // three worlds side by side: each is a server of its own, and the node beside them must have its memory
 await Promise.all([0, 1, 2].map(async () => { while (lives.length) await lives.shift()() }))
