@@ -62,13 +62,13 @@ const BACKUP_CRON: Record<string, CronWords> = {
 }
 const AUTOMATION_CRON: Record<string, CronWords> = {
   en: {
-    lead: "When the main agent is woken by the clock and what it is asked to do. The core server checks the schedule once a minute by the clock of the node's machine; every run is a session of the main agent on your Claude subscription. While that machine is off, runs are skipped and not made up later.",
+    lead: "When the main agent is woken by the clock and what it is asked to do. The core server checks the schedule once a minute; its hours are yours, wherever the node's machine stands. Every run is a session of the main agent on your Claude subscription. While that machine is off, runs are skipped and not made up later.",
     examplesTitle: "For example, tell the main agent:",
     examples: ["Every morning at 08:00 check the news on my topic and give the blog agent a post to write if one fits", "On Mondays at 10:00 ask every element for a short report", "Pause the morning news check"],
     empty: "Nothing is automated yet. Describe it in «Add an event» and add it to development.",
   },
   ru: {
-    lead: "Когда часы будят главного агента и что ему поручено. Сервер ядра сверяется с расписанием раз в минуту по часам компьютера узла; каждый запуск — сессия главного агента по вашей подписке Claude. Пока компьютер выключен, запуски пропускаются и потом не делаются.",
+    lead: "Когда часы будят главного агента и что ему поручено. Сервер ядра сверяется с расписанием раз в минуту; часы в нём ваши, где бы ни стоял компьютер узла. Каждый запуск — сессия главного агента по вашей подписке Claude. Пока компьютер узла выключен, запуски пропускаются и потом не делаются.",
     examplesTitle: "Например, скажите главному агенту:",
     examples: ["Каждое утро в 08:00 проверяй новости по моей теме и, если найдётся подходящая, дай агенту блога написать пост", "По понедельникам в 10:00 попроси у каждого элемента короткий отчёт", "Приостанови утреннюю проверку новостей"],
     empty: "Пока ничего не автоматизировано. Опишите это в «Добавить событие» и добавьте в разработку.",

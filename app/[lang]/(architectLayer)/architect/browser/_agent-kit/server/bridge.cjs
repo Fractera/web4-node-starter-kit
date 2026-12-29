@@ -34,6 +34,8 @@ const dialog = require(path.join(process.cwd(), 'lib', 'agent-kit', 'dialog.cjs'
 const resume = require(path.join(process.cwd(), 'lib', 'agent-kit', 'resume.cjs'))
 // 811-5b: a custom element's agent on a dedicated server runs as its own Linux user (`lib/agent-kit/walled-session.cjs`).
 const walledSession = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'walled-session.cjs'))
+// 1036-8: `date` and «today» of an element's session are its person's, not the machine's; nothing while nobody told whose hour it is
+const theirDay = (element, dir) => require(path.join(process.cwd(), 'lib', 'node', 'person-side.cjs')).sessionClock(process.cwd(), element, dir)
 const ownAppOf = (id) => { try { return require(path.join(process.cwd(), 'lib', 'web4-items', 'element-app.cjs')).isOwnApp(id, process.cwd()) } catch { return false } }
 // 837-0e: whose Claude account an element runs on, and its own folder made when it may run only on its own (lib/agent-kit/claude-account.cjs)
 const ownAccountRule = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-account.cjs'))
@@ -386,7 +388,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   // Windows («'hello' is not recognized…»). Без оболочки выход агента и есть конец сессии: страница
   // говорит «Агент завершил работу» и снова даёт кнопку запуска.
   const shell = shellPath()
-  let env = shellEnv(shell)
+  let env = { ...shellEnv(shell), ...theirDay(element, cwd) }
   // 689: элемент на подписке своего человека — вся его сессия идёт через его папку Claude Code (`CLAUDE_CONFIG_DIR`), до запуска канала,
   // чтобы и он видел ту же папку. Нет папки — подписка узла, как прежде.
   // 811-5b (the owner, Telegram 128): on a server the element's agent runs only on its own Claude account — never on the node's token.
@@ -581,7 +583,7 @@ const builder = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'buil
 /** Whose Claude account a run of this element spends: its own login when it has one (a walled element and an app of its own — only that), else the node's.
  *  `folders` — what that login must trust. → { ok, env, bin, walled } | { ok: false, reason } */
 function accountEnv(element, dir, folders) {
-  let env = shellEnv(shellPath())
+  let env = { ...shellEnv(shellPath()), ...theirDay(element, dir) }
   const walled = walledSession().walledAt(process.cwd(), dir)
   const only = walled || ownAppOf(element)
   let ownHome = ownClaudeDir(element)

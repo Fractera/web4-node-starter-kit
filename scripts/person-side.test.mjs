@@ -94,6 +94,16 @@ await t('the session of an agent starts by its person\'s clock, only where its v
   assert.deepEqual(side.sessionClock(root, 'vlad', join(root, dirOf('vlad'))), { TZ: VLA, TZ_GIVEN: 'Europe/Madrid' })
   element('vlad', { old: true }); assert.deepEqual(side.sessionClock(root, 'vlad', join(root, dirOf('vlad'))), {}); assert.deepEqual(side.sessionClock(root, 'fresh', join(root, dirOf('fresh'))), {}); assert.deepEqual(side.sessionClock(root, 'build', root), {})
 })
+await t('an hour for the deep memory: theirs with its zone; a memory of before gets the machine\'s; nobody told the zone — as it was said', () => {
+  const dir = join(root, dirOf('memory', 'core')), at = '2027-01-05 14:30'
+  bot('build', ['7001'], { tz: CAN, at: '2026-12-03T12:00:00Z', source: 'person' }); element('memory', { kind: 'core' }); assert.deepEqual(side.hourFor(root, dir, at), { known: true, hour: { at, tz: CAN } })
+  element('memory', { kind: 'core', old: true }); assert.deepEqual(side.hourFor(root, dir, at), { known: true, hour: { at: '2027-01-05 15:30' } })
+  bot('build', ['7001']); assert.deepEqual(side.hourFor(root, dir, at), { known: false, hour: { at } })
+})
+await t('what an agent\'s session starts on the node is no part of its person\'s day', () => {
+  const { cleanEnv } = require('../lib/node/clean-env.cjs')
+  assert.deepEqual(cleanEnv({ root, env: { PATH: '/bin', TZ: VLA, TZ_GIVEN: 'Europe/Madrid' } }), { PATH: '/bin' }); assert.deepEqual(cleanEnv({ root, env: { PATH: '/bin', TZ: 'UTC' } }), { PATH: '/bin', TZ: 'UTC' }, 'the machine\'s own setting stays')
+})
 
 // ── one person, one clock ──
 const T = (h) => `2026-12-29T${String(h).padStart(2, '0')}:00:00.000Z`
@@ -112,11 +122,26 @@ await t('they moved: the newest word wins wherever it was said, the main agent\'
   assert.deepEqual(given([e('build', ['1'], NYC, 'agent', 9), e('hq', ['1'], CAN, 'widget', 5), e('new', ['1']), e('sold', ['2'], VLA, 'widget', 2)]), [`build>hq:${NYC}`, `hq>new:${CAN}`])
   assert.deepEqual(given([e('build', ['1'], CAN, 'person', 1), e('family', ['1', '2'], VLA, 'widget', 9, { who: '2' }), e('hers', ['2'])]), [`family>hers:${VLA}`], 'of several people the clock is of the one who pressed')
 })
+await t('«I stay by Madrid here» is said once too: the rest of theirs do not ask about this trip again, a native and the main bot keep nothing of it', () => {
+  const stay = [e('build', ['1'], CAN, 'shared', 5), { ...e('memory', [], CAN, 'shared', 5), native: true }, e('hq', ['1'], CAN, 'widget', 9, { against: VLA }), e('shop', ['1'], CAN, 'shared', 5)]
+  assert.deepEqual(share.toShare(stay), [{ id: 'shop', tz: CAN, from: 'hq', who: '1', at: T(9), against: VLA }])
+  assert.deepEqual(share.toShare(stay.map((x) => (x.id === 'shop' ? { ...x, kept: { tz: CAN, source: 'shared', at: T(10), against: VLA } } : x))), [])
+})
 await t('given by the node: the file is written with whose word it is, a second round gives nothing; the minute clock starts it once', () => {
   bot('build', ['7001'], { tz: CAN, at: T(1), source: 'person' }); bot('canary', ['7001'], { tz: NYC, at: T(9), source: 'widget', who: '7001' }); bot('fresh', ['7001']); bot('vlad', ['7002'], { tz: VLA, at: T(2), source: 'widget' }); bot('memory', [])
   const starts = []; assert.equal(share.clockTick(root, () => starts.push(1)).length, 3); share.clockTick(root, () => starts.push(1)); assert.equal(starts.length, 1)
   assert.deepEqual(share.shareClocks(root).map((r) => [r.id, r.ok]), [['build', true], ['memory', true], ['fresh', true]]); assert.deepEqual(share.shareClocks(root), [])
   assert.deepEqual([zones.own(root, 'fresh').tz, zones.own(root, 'fresh').from, zones.own(root, 'fresh').at, zones.own(root, 'vlad').tz], [NYC, 'canary', T(9), VLA]); assert.match(readFileSync(join(root, 'data/main-agent/CLAUDE.user.md'), 'utf8'), /America\/New_York/)
+})
+await t('their first «Start» asks whose hour it is, whoever heard it, and once; known, said elsewhere, no clock of its own, a rehearsal — silence', async () => {
+  const menu = require('../lib/node/tg-menu.cjs'), asked = [], opts = { fetchImpl: async () => ({ ok: true }), dirOf: (id) => join(root, dirOf(id)), clock: { start: (_, dir, args) => asked.push([dir.split('/').at(-1), ...args]) } }
+  const start = async (id, chat) => { asked.length = 0; await menu.ensureElement(root, id, chat, opts); return asked.flat().join(' ') }, own = (id, kind) => put(`${dirOf(id, kind)}/scripts/clock.mjs`, '')
+  for (const id of ['canary', 'vlad', 'fresh', 'sold', 'memory']) put(`data/services/${id}/channel/telegram/.env`, 'TELEGRAM_BOT_TOKEN=123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_-12\n')
+  element('sold'); own('sold'); bot('sold', ['7003']); assert.equal(await start('sold', '7003'), 'sold scripts/clock.mjs ask --chat 7003'); assert.equal(await start('sold', '7003'), '', 'the next message costs nothing')
+  own('canary'); bot('canary', ['7001'], { tz: NYC, at: T(9), source: 'widget', who: '7001' }); assert.equal(await start('canary', '7001'), '', 'the clock is known')
+  element('fresh'); own('fresh'); bot('fresh', ['7001']); assert.equal(await start('fresh', '7001'), '', 'they said it in another element: it is on its way')
+  element('vlad', { old: true }); bot('vlad', ['7004']); assert.equal(await start('vlad', '7004'), '', 'a version with no clock of its own')
+  rmSync(join(root, 'logs/tg-menu-elements.json')); put('data/node/server.json', { phase: 'silent' }); assert.equal(await start('sold', '7003'), '', 'a server that rehearses'); rmSync(join(root, 'data/node/server.json'))
 })
 process.chdir(here)
 rmSync(root, { recursive: true, force: true })

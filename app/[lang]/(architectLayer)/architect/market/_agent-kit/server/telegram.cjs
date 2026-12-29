@@ -707,7 +707,7 @@ async function idleTick(service) {
     // role) from the menu button of the person it just admitted. The module is mounted by `lib/agent-kit/mount.cjs` (a path from the
     // core's root does not resolve in the build — 552-6).
     if (activated && service !== 'build') {
-      try { await globalThis.__web4TgMenu?.refreshElement(ROOT, String(service).split('--')[0]) } catch { /* a convenience — `npm run tg-app -- menu <id>` sets it again */ }
+      try { await globalThis.__web4TgMenu?.ensureElement(ROOT, String(service).split('--')[0], sender) } catch { /* a convenience — `npm run tg-app -- menu <id>` sets it again */ }
     }
     // 846 (aifa.dev, cmdfc, 2026-11-23): admitted while the agent's session runs without the channel — the bridge restarts the same
     // conversation with the channel after the turn in flight; the poller never waits for it (a restart may wait hours for a quiet screen).

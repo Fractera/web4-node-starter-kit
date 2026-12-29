@@ -44,7 +44,7 @@
       "why": "the install agent speaks from the very computer the node is being put on"
     }
   ],
-  "total": 412,
+  "total": 411,
   "owed": {
     "desktop": {
       ".claude/skills/review-page/shots.mjs": 1,
@@ -181,7 +181,6 @@
       "scripts/install-window.mjs": 1,
       "scripts/item-birth.mjs": 3,
       "scripts/main-agent-cli.mjs": 10,
-      "scripts/memory.mjs": 1,
       "scripts/migrate-sections.mjs": 1,
       "scripts/money.mjs": 1,
       "scripts/parts-audit.mjs": 2,

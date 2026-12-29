@@ -10,7 +10,7 @@
 //                               UserPromptSubmit hook (lib/agent-kit/memory/recall.cjs); nothing related — «nothing».
 // The person controls the memory (595-9; the main agent runs these on the person's words, skill know-the-architect):
 //   npm run memory -- show      what the node remembers: the picture, the diary by agent and day, the notes, the switch — plain words
-//   npm run memory -- forget --day <YYYY-MM-DD>   the diary lines and notes of that day (this computer's clock) are deleted
+//   npm run memory -- forget --day <YYYY-MM-DD>   the diary lines and notes of that day (the architect's own) are deleted
 //   npm run memory -- forget --all                every diary line and note is deleted; the marks of read sessions stay, so nothing
 //                               comes back. The picture is separate: the main agent deletes a fact's file and its index line.
 //   npm run memory -- off | on  the switch data/node/memory/settings.json: off — no agent writes the diary, gets the last exchange at
@@ -100,8 +100,9 @@ if (cmd === 'adopt') {
   const require = createRequire(import.meta.url)
   const { EPISODES, SETTINGS, memoryOn } = require('../lib/agent-kit/memory/record.cjs')
   const { indexEntries, PICTURE, NOTES } = require('../lib/agent-kit/memory/brief.cjs')
-  // A day is the person's day — this computer's clock (the node runs at home); the diary keeps UTC times.
-  const localDay = (t) => { const d = new Date(t); return Number.isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+  // A day is the person's day, by the clock they told the node; nobody told it — the machine's. The diary keeps moments.
+  const zones = require('../lib/node/person-zone.cjs'), { wallAt } = require('../lib/node/moment.cjs'), WALL = zones.get(ROOT)?.tz ?? zones.machine()
+  const theirDay = (t) => { const ms = new Date(t).getTime(); return Number.isNaN(ms) ? '' : wallAt(ms, WALL).start }
   const months = () => (existsSync(EPISODES) ? readdirSync(EPISODES).filter((f) => /^\d{4}-\d{2}\.jsonl$/.test(f)).sort().map((f) => join(EPISODES, f)) : [])
   const lines = (file) => (existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter((l) => l.trim()) : [])
   const parse = (l) => { try { return JSON.parse(l) } catch { return null } }
@@ -152,19 +153,19 @@ if (cmd === 'adopt') {
     const removed = []
     for (const file of months()) {
       const all_ = lines(file)
-      const keep = all ? [] : all_.filter((l) => localDay(parse(l)?.t) !== day)
+      const keep = all ? [] : all_.filter((l) => theirDay(parse(l)?.t) !== day)
       for (const l of all_) if (!keep.includes(l)) { const r = parse(l); if (r) removed.push(r) }
       if (keep.length !== all_.length) { rewrite(file, keep); files += 1 }
       gone += all_.length - keep.length
       kept += keep.length
     }
     const notes = lines(NOTES)
-    const notesKept = all ? [] : notes.filter((l) => localDay(parse(l)?.t) !== day)
+    const notesKept = all ? [] : notes.filter((l) => theirDay(parse(l)?.t) !== day)
     if (notesKept.length !== notes.length) rewrite(NOTES, notesKept)
     // 595-8б: a forgotten line's vector goes too — the vector element keeps the line's text beside it.
     const ids = all ? Object.keys(embed.ledger().ids) : removed.map((r) => embed.rowId(r)).filter((id) => embed.ledger().ids[id])
     const v = await embed.forget(ids)
-    const what = all ? 'everything' : `${day} (the clock of the node’s machine)`
+    const what = all ? 'everything' : `${day} (by the clock of ${WALL})`
     console.log(`===MEMORY_FORGET_OK=== ${what}: ${gone} diary line(s) in ${files} month file(s), ${v.gone} vector(s) and ${notes.length - notesKept.length} note(s) deleted; ${kept} line(s) of other days kept. ` +
       (v.left ? `⚠ ${v.left} vector(s) could not be deleted now (the vector element did not answer) — run the same command again. ` : '') +
       'The marks of read sessions stay, so nothing comes back. Claude Code keeps its own session logs until it deletes them itself (cleanupPeriodDays); the picture is separate — the main agent deletes a fact\'s file and its index line.')
@@ -178,7 +179,7 @@ if (cmd === 'adopt') {
     for (const r of rows) {
       who[r.who] = (who[r.who] ?? 0) + 1
       byAgent[r.agent] = (byAgent[r.agent] ?? 0) + 1
-      const d = localDay(r.t)
+      const d = theirDay(r.t)
       byDay[d] = (byDay[d] ?? 0) + 1
     }
     const days = Object.keys(byDay).sort()
@@ -188,7 +189,7 @@ if (cmd === 'adopt') {
       ...picture.map((e) => `- ${e.title} ${e.rest}`.trim()),
       ...(records.length > picture.length ? [`+ ${records.length - picture.length} more record(s) about the work (project or reference), not about the person.`] : []),
       rows.length
-        ? `The diary — what was said, copied without a model: ${rows.length} line(s), ${days[0]} … ${days[days.length - 1]} (the clock of the node’s machine): the person said ${who.person} thing(s), the agents answered ${who.agent} time(s), the node wrote ${who.node} text(s).`
+        ? `The diary — what was said, copied without a model: ${rows.length} line(s), ${days[0]} … ${days[days.length - 1]} (by the clock of ${WALL}): the person said ${who.person} thing(s), the agents answered ${who.agent} time(s), the node wrote ${who.node} text(s).`
         : 'The diary is empty.',
       ...(rows.length ? [`By agent: ${Object.entries(byAgent).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a === 'build' ? 'main agent' : a} ${n}`).join(' · ')}`,
         `By day (newest first): ${days.slice().reverse().slice(0, 14).map((d) => `${d} — ${byDay[d]}`).join(' · ')}${days.length > 14 ? ` · and ${days.length - 14} earlier day(s)` : ''}`] : []),

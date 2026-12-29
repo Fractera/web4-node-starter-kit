@@ -10,7 +10,7 @@ description: "Work process. The main agent's own clock (node step 558-3). Load i
 The core wakes you on a clock: entries in `data/cron.json`, event `agent-task`; an entry's `message` is your task when it fires
 (ordered by the owner, step 558-3).
 
-- Fields: `time` HH:MM, `repeat` once | daily | weekdays | weekly | monthly, `start` YYYY-MM-DD, `enabled`, `message`.
+- Fields: `time` HH:MM, `start` YYYY-MM-DD, `tz` the person's zone (`npm run zone`), `repeat` once | daily | weekdays | weekly | monthly | yearly, `enabled`, `message`. The hour is theirs; with no `tz` it is the hour of the node's machine.
 - Write the entry only after the person's «yes» to one line: what, when, how often.
 - When it fires, the work goes to the element that does it (`npm run task -- <id> "<task>"`), not to you.
 - The core shows it in «Automated management → Cron events».
@@ -21,7 +21,7 @@ The core wakes you on a clock: entries in `data/cron.json`, event `agent-task`; 
 «Напомни мне через неделю про день рождения мамы», «напомни завтра в 10», «напоминай каждый год …» — a reminder, not a question to
 the memory («напомни о …» without a time is `npm run remind`). A reminder is the deep memory's own essence (the owner, 2026-11-03:
 «сейчас мы говорим о памяти у которой напоминания являются её собственной сутью»), so it goes there:
-1. Count the date and time yourself from today on the person's wall (`npm run zone`; the command turns it into the node's hour itself); no time named — 09:00.
+1. Count the date and time yourself from today on the person's wall (`npm run zone`; the command keeps their hour and its zone itself); no time named — 09:00.
 2. `npm run remember -- "<the person's words>" --remind-at "<YYYY-MM-DD HH:MM>" [--repeat yearly|…] --remind-text "<what to remind,
    in the person's language — «Сегодня день рождения мамы»>"`. The memory keeps the phrase (the fact: mum's birthday) and puts the
    reminder into its own calendar; the memory element stays on while a reminder waits in it.

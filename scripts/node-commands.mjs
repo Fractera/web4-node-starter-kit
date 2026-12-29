@@ -22,18 +22,15 @@ import { createRequire } from 'node:module'
 import { basename, dirname, extname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// 902-3: the person's wall time («YYYY-MM-DD HH:MM» in their zone) → this machine's wall time; no zone yet — as said, with a line about it
-function onMachineWall(said) {
-  const zone = createRequire(import.meta.url)(join(dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'node', 'person-zone.cjs'))
-  const z = zone.get(dirname(dirname(fileURLToPath(import.meta.url))), 'build')
-  if (!z) { console.log(`(the person's time zone is unknown — ${said} is taken on this machine's wall, ${zone.machine()}; ask them: npm run zone)`); return said }
-  const out = zone.convert(said, z.tz)
-  if (out && out !== said) console.log(`(the person's ${said} ${z.tz} = ${out} on this machine, ${zone.machine()})`)
-  return out ?? said
-}
-
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
+
+/** 1036-8: the hour goes to the memory as they said it, with its zone. */
+function remindWhen(said) {
+  const { known, hour } = require('../lib/node/person-side.cjs').hourFor(ROOT, require('../lib/web4-items/paths.cjs').itemDirAt(ROOT, 'memory', 'core'), said)
+  if (!known) console.log(`(the person's time zone is unknown — ${said} is taken by the machine's clock, ${require('../lib/node/person-zone.cjs').machine()}; ask them: npm run zone)`)
+  return hour
+}
 const commands = require('../lib/agent-kit/commands.cjs')
 
 const readJson = (p, fallback = null) => { try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return fallback } }
@@ -192,10 +189,8 @@ if (cmd === 'remember') {
   if (!text && !files.length) fail('REMEMBER', 'nothing to keep — remember "<the words>" [--file <path>]')
   // 636 (владелец узла 2026-11-03: «сейчас мы говорим о памяти у которой напоминания являются её собственной сутью»): срок — дата, которую
   // посчитал главный агент; память кладёт фразу и запись в свой календарь, а в срок передаёт слова главному агенту (`tell-core`).
-  // 902-3 (Roma 3120): the time the person named is on THEIR wall; the memory reads a bare time on this machine's wall — convert it here
   const said = flags('--remind-at')[0]
-  const at = said ? onMachineWall(said) : undefined
-  const remind = at ? { at, repeat: flags('--repeat')[0] ?? 'once', ...(flags('--remind-text')[0] ? { text: flags('--remind-text')[0] } : {}) } : null
+  const remind = said ? { ...remindWhen(said), repeat: flags('--repeat')[0] ?? 'once', ...(flags('--remind-text')[0] ? { text: flags('--remind-text')[0] } : {}) } : null
   for (const f of files) if (!existsSync(f) || !statSync(f).isFile()) fail('REMEMBER', `no such file: ${f}`)
   if (!personMemoryOn()) fail('REMEMBER', 'the person switched the node\'s memory off («не запоминай») — nothing is kept until they say «запоминай снова» (npm run memory -- on)')
   const up = memoryUp()
@@ -210,7 +205,7 @@ if (cmd === 'remember') {
   // 636: память сохранила фразу целиком, но не смогла её разобрать (например, `think-no-money`) — напоминание стоит, отказ разбора
   // называется ниже словами самой памяти.
   if (!b.ok && !kept) fail('REMEMBER', `${b.reason ?? b.refusal ?? b.error ?? b.what_happened ?? `HTTP ${r.status}`}${b.text ? ` — «${String(b.text).slice(0, 300)}»` : ''} · memory element: ${down}`)
-  if (remind && !kept) fail('REMINDER', `the phrase is kept, the reminder is not: ${b.reminder?.why ?? b.reminder?.error ?? 'the memory element does not know «remind» yet (memory v2.2.13)'} — set it in your own calendar: npm run reminder -- add "${at}" "<the words>"`)
+  if (remind && !kept) fail('REMINDER', `the phrase is kept, the reminder is not: ${b.reminder?.why ?? b.reminder?.error ?? 'the memory element does not know «remind» yet (memory v2.2.13)'} — set it in your own calendar: npm run reminder -- add "${said}" "<the words>"`)
   console.log(b.ok
     ? `===REMEMBER_OK=== the deep memory answered in ${seconds(took)}${files.length ? `, with ${files.length} thing(s)` : ''}`
     : `===REMEMBER_PARTIAL=== the deep memory kept the words, not all of the rest (${b.refusal ?? b.error ?? 'see below'}) — tell the person both, in ${seconds(took)}`)
@@ -218,7 +213,7 @@ if (cmd === 'remember') {
   if (b.answer_id) console.log(`(answer ${b.answer_id})`)
   if (kept) {
     const x = b.reminder
-    console.log(`===REMINDER_SET=== ${x.id} · ${x.start} ${x.time} (${x.words}) · ${x.repeat} · «${x.text}»`)
+    console.log(`===REMINDER_SET=== ${x.id} · ${x.start} ${x.time}${x.tz ? ` ${x.tz}` : ''} (${x.words}) · ${x.repeat} · «${x.text}»`)
     console.log(`in the memory's calendar: ${memoryCalendarLink()} (${LANG === 'ru' ? 'Память → Крон события' : 'Memory → Cron events'}); at that minute the memory's agent tells you, and you tell the person (skill answer-element)`)
   }
   console.log(`Memory element: ${down}.`)

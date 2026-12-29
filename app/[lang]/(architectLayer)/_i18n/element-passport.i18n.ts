@@ -110,7 +110,7 @@ const DICT: Record<"en" | "ru", ElementPassportUi> = {
       envName: "Environment variable",
     },
     cron: {
-      lead: "Schedules are set by talking to your Claude Code agent — in this element's terminal or in Telegram. Say what you need in your own words: the agent writes the schedule, and it appears here. The element's own server checks the clock once a minute and runs what is due, by the clock of the node's machine. While it is off or the element is stopped, runs are skipped and not made up later.",
+      lead: "Schedules are set by talking to your Claude Code agent — in this element's terminal or in Telegram. Say what you need in your own words: the agent writes the schedule, and it appears here. The element's own server checks the clock once a minute and runs what is due. The hours are those of this element's person; until they have said whose clock it is, those of the node's machine. While the machine is off or the element is stopped, runs are skipped and not made up later.",
       examplesTitle: "For example, tell the agent:",
       examples: [
         "Remind me every day at 10:00 that I have this project",
@@ -198,7 +198,7 @@ const DICT: Record<"en" | "ru", ElementPassportUi> = {
       envName: "Переменная окружения",
     },
     cron: {
-      lead: "Расписание ставится разговором с вашим агентом Claude Code — в терминале этого элемента или в Telegram. Скажите своими словами, что нужно: агент запишет расписание, и оно появится здесь. Сервер элемента сверяется с часами раз в минуту и запускает то, чему пришло время, — по часам компьютера узла. Пока он выключен или элемент остановлен, запуски пропускаются и потом не догоняются.",
+      lead: "Расписание ставится разговором с вашим агентом Claude Code — в терминале этого элемента или в Telegram. Скажите своими словами, что нужно: агент запишет расписание, и оно появится здесь. Сервер элемента сверяется с часами раз в минуту и запускает то, чему пришло время. Часы в расписании — человека этого элемента, а пока он их не подтвердил — компьютера узла. Пока компьютер выключен или элемент остановлен, запуски пропускаются и потом не догоняются.",
       examplesTitle: "Например, скажите агенту:",
       examples: [
         "Напоминай мне каждый день в 10:00, что у меня есть этот проект",
