@@ -35,6 +35,8 @@ function built() {
   if (had === now && existsSync(server)) return server
   console.log(`${basename(folder)}: its server is built (once for these files)`)
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(__NEXT|NEXT_|AGI_|WEB4_|FRACTERA_|PORT$|HOSTNAME$|ELEMENT_|SERVICE_DATA_DIR|REMOTE_)/.test(k)))
+  // what a build reads and git does not keep (the lists of the articles, the previews) is made by the folder's own `predev`
+  if (JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')).scripts?.predev) spawnSync('npm', ['run', 'predev'], { cwd: folder, env, stdio: 'ignore', shell: process.platform === 'win32' })
   const r = spawnSync(process.execPath, [join(folder, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build'], { cwd: folder, env: { ...env, NODE_ENV: 'production' }, encoding: 'utf8', maxBuffer: 1 << 28 })
   if (r.status !== 0 || !existsSync(server)) end(2, `${(r.stdout + r.stderr).trim().split('\n').slice(-15).join('\n')}\n===STAND_FAILED=== ${basename(folder)} does not build: its prebuild first, then the stand`)
   writeFileSync(mark, JSON.stringify({ files: now }))
