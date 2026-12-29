@@ -8,6 +8,8 @@ His words, 5862: «целая масса новых экранов для под
 
 **What is there.** `https://browser.throughsongs.com/ru`: 43 numbered screens, 43 pictures. The drawings of 25–26 December (`logs/1011/browser/shots/one`, twelve sheets by three) stand there by `logs/1011/browser/spec.mjs`. The six of the night of 27 December are kept in `data/main-agent/screens/1021/`. **He approved ALL six** (5117, 27 December, 09:17: «Все экраны которые ты представил в полной мере удовлетворяет мои ожидания … если нет проверь и обнови»); I answered «Экраны встанут на свои места» and put three: 4 the home, 39 the choice, 40 the end. **My mistake: nobody counted six of six.**
 
+**DONE 29 December, 11:39: `browser` `8c83ee9`, 45 screens live (44 the helper, 45 the page on the computer, the new picture of 10); points 1 and 2 are closed, 3 waits for his yes, 4 goes with the code.**
+
 **What it owes:**
 1. a new screen 44, the helper knows that the connection is there (`3-helper.png`); screen 10, «Работа в браузере», its OLD picture without the Gmail → `5-work.png`; a new screen 45, the page on the computer (`6-computer.png`), beside 39;
 2. in words: these windows are empty today in Telegram on a Mac with an old macOS (part 0); a screen «the window did not start» needs a drawing and his yes first;
