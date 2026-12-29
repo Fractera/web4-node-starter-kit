@@ -44,7 +44,7 @@
       "why": "the install agent speaks from the very computer the node is being put on"
     }
   ],
-  "total": 433,
+  "total": 454,
   "owed": {
     "desktop": {
       ".claude/skills/review-page/shots.mjs": 1,
@@ -144,6 +144,17 @@
       "scripts/proofs-by-zone.mjs": 1,
       "scripts/router-replay.mjs": 2,
       "scripts/services-install.mjs": 2
+    },
+    "now": {
+      "_tools/thread-timeline/types/when.ts": 11,
+      "app/[lang]/(architectLayer)/_components/cron-calendar.client.tsx": 2,
+      "components/ai-elements/prompt-input.tsx": 1,
+      "components/architect/person-ask.client.tsx": 1,
+      "components/domain/static-copy.client.tsx": 1,
+      "components/hosting/server-launch-rungs.ts": 2,
+      "components/shell/project-footer.tsx": 1,
+      "components/super-node/test-table.tsx": 1,
+      "lib/hosting/server-repo.mjs": 1
     },
     "screen": {
       "app/[lang]/(architectLayer)/_components/cron-calendar.client.tsx": 21,
