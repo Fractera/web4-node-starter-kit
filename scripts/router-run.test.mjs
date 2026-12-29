@@ -50,7 +50,7 @@ await t('the ladder: doubt goes to the top once; a second witness of the same ma
   assert.deepEqual([two.calls.length, q.unsure, q.decision.parts[0].matter], [1, false, 'm1'])
 })
 await t('the letter: read as soon as it can be no other, its number, one line without quotes; a word is no letter', () => {
-  assert.deepEqual(R.letterOf('M2 «The gasket is here.»\nmore'), { letter: 'M', m: 2, line: 'The gasket is here.' })
+  assert.deepEqual(R.letterOf('M2 «The gasket is here.»\nmore'), { letter: 'M', m: 2, moved: null, line: 'The gasket is here.' })
   assert.deepEqual([R.letterOf('H')?.letter, R.letterOf('**P** — Отлично')?.line, R.letterOf('Hello there'), R.letterOf('План готов'), R.letterOf('')], ['H', 'Отлично', null, null, null])
   assert.deepEqual([R.letterOf('L')?.letter, R.letterOf('L ', { whole: false })?.letter, R.letterOf('Let me see'), R.letterOf('L', { whole: false })], ['L', 'L', null, null])
   assert.deepEqual([R.letterOf('S', { whole: false }), R.letterOf('M', { whole: false }), R.letterOf('M1', { whole: false }), R.letterOf('S ', { whole: false })?.letter, R.letterOf('M12 T', { whole: false })?.m], [null, null, null, 'S', 12])
@@ -61,7 +61,15 @@ await t('the quick one: its letter is told before the line is whole; no letter, 
   assert.deepEqual([r.letter, r.m, r.line, at.length, at[0].letter, at[0].m], ['M', 1, 'Кран готов', 1, 'M', 1])
   assert.ok(R.bareOk(heard[0]) && heard[0].includes('--include-partial-messages') && /quick\.md$/.test(heard[0][heard[0].indexOf('--system-prompt-file') + 1]))
   assert.equal((await R.quick('x', { run: run('Конечно, помогу!') })).letter, null)
-  assert.equal((await R.quick('x', { run: run('P You\'ve hit your limit', { is_error: true }) })).letter, null)
+  const away = await R.quick('x', { run: run('P You\'ve hit your limit', { is_error: true }) }), alone = await R.ask('x', { run: run('You\'ve hit your limit', { is_error: true }) })
+  assert.deepEqual([away.letter, away.refused, away.err, alone.text, alone.refused], [null, true, 'refused: P You\'ve hit your limit', null, true], 'a call turned away says why: it is no answer of a model')
+  // 1036-6: they are in another place now — the mark before the letter, and nothing is told while it still comes
+  const L = R.letterOf
+  assert.deepEqual([L('[Europe/London] T С прибытием!'), L('T [Europe/London] С прибытием!'), L('[America/Argentina/Buenos_Aires] M2 Уже там'), L('[Etc/GMT+5] P ok').moved, L('[Токио] P Напомню').moved, L('T С прибытием!').moved],
+    [{ letter: 'T', m: null, moved: 'Europe/London', line: 'С прибытием!' }, { letter: 'T', m: null, moved: 'Europe/London', line: 'С прибытием!' }, { letter: 'M', m: 2, moved: 'America/Argentina/Buenos_Aires', line: 'Уже там' }, 'Etc/GMT+5', 'Токио', null])
+  for (const part of ['[', '[Europe/Lon', '[Europe/London]', '[Europe/London] ', '[Europe/London] T']) assert.equal(L(part, { whole: false }), null, part)
+  assert.equal(L('[Europe/London] T ', { whole: false }).moved, 'Europe/London', 'the place is there with the letter: the work starts knowing it')
+  assert.equal((await R.quick('x', { run: run('[Asia/Tokyo] P Запланирую!') })).moved, 'Asia/Tokyo')
   assert.deepEqual([(await R.quick('x', { run: (b, a, o, done) => done(new Error('no answer in 12 s')) })).letter], [null])
 })
 await t('what the quick one reads: the talk, the numbered matters, its own lines, the message, the language', () => {

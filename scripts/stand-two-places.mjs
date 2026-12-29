@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { dayIn, MINUTE, moment, wall, world } from './stand/world.mjs'
 
 const HOUR = 60 * MINUTE
@@ -154,6 +155,46 @@ async function place({ w, pen, heard, row, person }) {
   if (every) heard('monday-20', 'the same call after London went over to summer', [summer], lon, n)
 }
 
+/** The person has moved (1036-6): Madrid yesterday, London today. Their phone tells the element's own door where it stands, as the page does; they are asked once, an hour named in the meantime waits, and one answer settles all. */
+async function moved({ w, pen, heard, row, person }) {
+  if (!w.has('clock.mjs') || !existsSync(join(folder, 'lib', 'clock-moved.mjs'))) return row(true, 'they have moved', 'this element never asks: nothing here opens on their phone')
+  const lon = 'Europe/London', { mintTicket } = await import(pathToFileURL(join(folder, 'lib', 'auth', 'telegram-ticket.mjs')).href)
+  /** The door of the clock, from the phone of the element's person: Telegram gives their Mini App a fresh ticket at every opening. */
+  const door = async (body) => (await fetch(`${w.url}/en/tg/api/clock`, { ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}), headers: { 'content-type': 'application/json', cookie: `fractera-telegram=${mintTicket(w.person, 'stand', w.now())}`, origin: w.url, 'sec-fetch-site': 'same-origin' } })).json()
+  const opens = (tz, off, before) => door({ do: 'here', phone: { tz, off }, before }), alarms = () => w.heard.filter((h) => h.by === 'sendMessage' && h.keys?.keyboard).length
+  const until = async (done) => { for (let i = 0; i < 60 && !done(); i++) await new Promise((r) => setTimeout(r, 50)) }, settle = async (n) => { await until(() => alarms() >= n); return alarms() }
+  const receipts = () => w.heard.filter((h) => h.by === 'sendMessage' && h.keys?.remove_keyboard)
+  const a = pen('madrid-18', 'left behind: «послезавтра в 18:00» of Madrid', '--time', '18:00', '--repeat', 'once', '--start', '2027-01-07')
+  const b = pen('daily-08', 'what repeats: «каждый день в 08:00»', '--time', '08:00', '--repeat', 'daily', '--start', '2027-01-06')
+
+  const home = await opens(person, 60, null)
+  row(home.ok && home.road === 'same' && !home.moved && alarms() === 0, 'at home their phone is heard and nothing is asked', home.road ?? JSON.stringify(home).slice(0, 170))
+  const away = await opens(lon, 0, person), first = await settle(1), again = await opens(lon, 0, person)
+  row(away.road === 'moved' && away.moved?.tz === lon && away.tz === person && first === 1, 'in London they are asked, on the home and in the chat, and the clock goes on by Madrid', `${away.road}, the clock ${away.tz}, alarms ${first}`)
+  row(again.road === 'stands' && again.moved?.tz === lon && (await settle(2)) === 1, 'another opening: the same question, no second alarm', `${again.road}, alarms ${alarms()}`)
+  const early = w.run('calendar.mjs', 'add', '--event', 'node-notice', '--name', 'early-15', '--message', 'early-15', '--time', '15:00', '--repeat', 'once', '--start', '2027-01-06')
+  row(early.rc !== 0 && !w.plan().schedules.some((s) => s.name === 'early-15'), 'an hour named before they answered is taken by neither of the two clocks', early.rc === 0 ? 'taken in silence' : early.out.split('\n').at(-1).slice(0, 170))
+  const yes = await door({ do: 'confirm', tz: lon, phone: { tz: lon, off: 0 } }), seen = await door()
+  row(yes.ok && yes.kept?.tz === lon && !seen.moved && seen.tz === lon, '«Да, совпадает»: the clock is London’s and nothing is asked', `${seen.tz}, asked ${Boolean(seen.moved)}`)
+  await until(() => receipts().length)
+  row(/madrid-18/.test(receipts()[0]?.text ?? ''), 'the chat hears it too: its list is closed, and what stays by Madrid is named', (receipts()[0]?.text ?? 'nothing').replace(/\s+/g, ' ').slice(0, 170))
+  const told = w.heard.length // the receipt names the entries: from here on only what rings is counted
+  const c = pen('early-15', 'the same hour after the answer', '--time', '15:00', '--repeat', 'once', '--start', '2027-01-06')
+  const stay = await opens(lon, 0, lon), desk = await opens(person, 60, person), paris = await opens('Europe/Paris', 60, person)
+  row(!stay.moved && !desk.moved && !paris.moved && alarms() === 1, 'a phone that stays, a computer left at home in Madrid, the same one in Paris: silence', [stay, desk, paris].map((x) => x.road).join(', '))
+
+  const eight = moment('2027-01-06', '08:00', lon), three = moment('2027-01-06', '15:00', lon), left = moment('2027-01-07', '18:00', person)
+  await w.walk(left + 10 * MINUTE, [eight, eight - HOUR, three, three - HOUR, eight + 24 * HOUR, eight + 23 * HOUR, left, left + HOUR], { leap: true })
+  if (b) heard('daily-08', 'what repeats goes by London', [eight, eight + 24 * HOUR], lon, told)
+  if (c) heard('early-15', '«в 15:00», said in London', [three], lon, told)
+  if (a) heard('madrid-18', 'left behind: «18:00» of Madrid', [left], person, told)
+
+  const back = await opens(person, 60, lon), n = await settle(2)
+  row(back.road === 'moved' && back.moved?.tz === person && n === 2, 'the flight home asks again', `${back.road}, alarms ${n}`)
+  const stays = await door({ do: 'confirm', tz: lon, sure: true, phone: { tz: person, off: 60 } }), other = await opens(person, 60, null)
+  row(stays.ok && stays.kept?.tz === lon && !other.moved && (await settle(3)) === 2, '«Остаюсь по Лондону»: the clock goes on, and a new device in Madrid does not ask the same', `${stays.kept?.tz}, ${other.road}`)
+}
+
 /** A calendar of before the zones: a matter's hour stands there turned into the machine's, a plain one as it was said; then the person confirms their clock. */
 async function before({ w, heard, row, machine, person }) {
   const day = dayIn(w.now(), person, 1), at = moment(day, '14:00', person), said = moment(day, '16:00', person), eight = moment(day, '08:00', person)
@@ -185,6 +226,7 @@ const lives = [
   () => life('Nobody has confirmed the clock yet', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, unknown),
   () => life('An hour of London, set in Vladivostok, heard in New York', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: '2027-01-01T12:00:00Z' }, place),
   () => life('The calendar of before the zones, then the clock is confirmed', server, { machine: 'Europe/Madrid', person: 'Asia/Vladivostok', at: noon }, before),
+  () => life('They have moved: Madrid yesterday, London today, the server in Vladivostok', server, { machine: 'Asia/Vladivostok', person: 'Europe/Madrid', at: '2027-01-05T09:12:00Z' }, moved),
 ].filter((_, i) => pick === null || pick.includes(i))
 // three worlds side by side: each is a server of its own, and the node beside them must have its memory
 await Promise.all([0, 1, 2].map(async () => { while (lives.length) await lives.shift()() }))

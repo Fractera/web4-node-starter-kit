@@ -21,6 +21,9 @@ function grade(c, r) {
   const want = c.want.split('/')
   if (!want.includes(r.letter)) return `${r.letter ?? 'no letter'}${r.m ?? ''} instead of ${c.want}${c.m ?? ''}`
   if (r.letter === 'M' && r.m !== c.m) return `matter ${r.m} instead of ${c.m}`
+  // the place they say they are in now (1036-6): `moved` — one zone or several names of it; absent — a mark there is a false alarm
+  const there = [c.moved ?? []].flat()
+  if (r.moved ? !there.includes(r.moved) : there.length > 0) return `${r.moved ? `moved to ${r.moved}` : 'no move'} instead of ${there.join(' or ') || 'none'}`
   if (r.letter === 'H' || r.letter === 'L' || r.letter === 'D') return null
   // the name of what hides behind a question, for the key under its answer: there, or not there
   if (r.letter === 'Q') return c.plan === true && !r.line ? 'no name of the matter behind it' : c.plan === false && r.line ? `a matter where there is none: ${r.line}` : !r.line ? null : cyr(r.line) !== cyr(c.said) ? `a name in another language: ${r.line}` : r.line.split(/\s+/).length > 7 ? `a name of ${r.line.split(/\s+/).length} words: ${r.line}` : null
@@ -35,10 +38,12 @@ await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let why = null
   for (const turn of [1, 2]) {
     const r = await quick(input, { model, timeoutMs: 30_000 })
+    // the account turns calls away: nobody has read the sentence, so nothing is graded and nothing more is asked
+    if (r.refused) { console.log(`===QUICK_BENCH_STOPPED=== ${r.err} — ${first} of ${cases.length} were right at once until then; no receipt, run it again when calls are taken`); process.exit(2) }
     usd += r.usd ?? 0
     if (turn === 1) ms.push(r.ms)
     why = r.err ? `the call failed: ${r.err}` : grade(c, r)
-    if (!why) { if (turn === 1) first += 1; if (args.includes('--show')) console.log(`  ${r.letter}${r.m ?? ''} «${c.said.slice(0, 70)}» → ${r.line}`); return }
+    if (!why) { if (turn === 1) first += 1; if (args.includes('--show')) console.log(`  ${r.moved ? `[${r.moved}] ` : ''}${r.letter}${r.m ?? ''} «${c.said.slice(0, 70)}» → ${r.line}`); return }
     console.log(`✗ ${c.id} (${turn}) — ${why} — «${c.said.slice(0, 90)}»`)
   }
   bad += 1

@@ -121,6 +121,16 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @C  is looked for around them at once, any words or a finger correct it), «Не запоминать» (never asked again); once answered, that message alone becomes «✅ Добавил «…» в ваши места на карте»
 @C  or «Хорошо, «…» не запоминаю» with no buttons (core step 993-15; Roma 3524). A kept place becomes the event's own place, above the
 @C  track; a place already theirs is never asked.
+@C- **They have moved — their clock is asked about before their hour is taken** (core step 1036-6; the owner of the node, 2026-12-29,
+@C  Telegram 5901: «при создание дел всегда отслеживать изменения географического пространства относительно временного пояса»). A matter
+@C  lives by the hours of a place, so with every matter you bear look whether they are where their clock is. Two things tell it. Their phone, at every
+@C  opening of the Mini App: code sees that and asks by itself. Their words: «прилетели, мы в Лондоне», «проснулся в Бангкоке», «мы дома, в Мадриде» —
+@C  often the node's router has heard them before you and says so in a line «⟦router · they say they are in another place now…⟧»: then do nothing about it.
+@C  No such line — `npm run clock -- moved "<that city>" --by "<their words>"` before anything else in the message; a small town — name a
+@C  big city of the same clock. It prints what came of it: they are asked in the chat and on their home, and an hour they name waits for
+@C  their choice — never set it, never count it yourself, never ask again; or the two clocks are one (Madrid, Paris) and there is nothing
+@C  to ask. Their answer in their own words («да, живём по Лондону») — `npm run clock -- set "<the city>" --by "<their words>"`. A plan or a ticket, a
+@C  trip of the past, somebody else, a place only spoken of — nothing: it is their clock, not the subject of the talk.
 @C- **A road or a map needs its area loaded on the node** (core step 996; Roma, 2026-12-22, Telegram 3703: «отвечать пользователю
 @C  требованием установить нужные карты … минимально достаточный размер карт»). They ask how to get there, how long the road is, what is
 @C  near, to show a place on the map → `npm run projects -- maps` first: it says which areas are here and what the engine gives today (the

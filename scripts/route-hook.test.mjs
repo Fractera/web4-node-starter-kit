@@ -87,7 +87,8 @@ const event = (text) => ({ prompt: msg(text), cwd: dir, session_id: 's1' })
 
 try {
   ok(await hook.handle(event('Привет'), 'el1', io({ route: decision([{ desk: 'answer', reply: 'Привет!' }]) })) === null, 'no router.json — the hook does nothing')
-  ok(modes.routeHooks('el1') === null, 'no router.json — the face gets no hook (modes)')
+  const alone = modes.routeHooks('el1')?.UserPromptSubmit[0].hooks[0]
+  ok(alone?.args[0].endsWith('lib/agent-kit/clock-press.cjs') && alone.args[1] === 'el1', 'no router.json — the face gets the hand of the clock\'s key alone, never the router (modes)')
   flag(false)
   ok(await hook.handle(event('Привет'), 'el1', io({ route: decision([{ desk: 'answer', reply: 'Привет!' }]) })) === null, '{ on: false } — the hook does nothing')
   flag(true)
@@ -424,6 +425,40 @@ try {
     q = await go('Привет', async () => { throw new Error('no claude') }, [{ desk: 'answer', reply: 'Привет!' }])
     ok(q?.decision === 'block' && thought.length === 1 && sent[0].text === 'Привет!' && liveRow().letter === '?', 'the letter did not come: the thinking router alone, as before')
     ok(hook.linesOf(root, 'el1').length <= 6 && hook.linesOf(root, 'el1').some((l) => /три вещи/.test(l)), 'its own lines are kept, so the next one begins another way')
+    // 1036-6: they are in another place now — the mark before the letter, and the key of the list that stands
+    {
+      const CHAT = '9296863226', flown = join(dir, 'lib', 'clock-moved.mjs'), told = (r) => (cmd, args) => { calls.push(args); return { status: 0, stdout: args[0] === 'scripts/clock.mjs' ? `===CLOCK_${args[1].toUpperCase()}=== ${JSON.stringify(r)}\n` : '' } }
+      const at = (letter, line = '') => async (_i, { onLetter }) => { const l = { letter, m: null, moved: 'Europe/London' }; onLetter?.({ ...l, line: '' }); return { ...l, line, model: 'sonnet', start: 1, tokens: { in: 1, cw: 0, cr: 0, out: 9 }, ms: 9, first: 5, usd: 0 } }
+      const clocks = () => calls.filter((c) => c[0] === 'scripts/clock.mjs'), said = '⚠️ Вчера вы находились в часовом поясе Мадрид', words = 'Прилетели, мы в Лондоне!'
+      mkdirSync(join(dir, 'lib'), { recursive: true })
+      let r = await go(words, at('T', 'С мягкой посадкой!'), [], { spawn: told({ road: 'moved', told: true, text: said }) })
+      ok(clocks().length === 0 && sent.length === 1, 'negative: an element that does not know the command — the line of the quick router, as before')
+      writeFileSync(flown, '// a stand-in')
+      r = await go(words, at('T', 'С мягкой посадкой!'), [], { spawn: told({ road: 'moved', told: true, text: said }) })
+      ok(r?.decision === 'block' && sent.length === 0 && thought.length === 0 && JSON.stringify(clocks()) === JSON.stringify([['scripts/clock.mjs', 'moved', 'Europe/London', '--by', words, '--chat', CHAT, '--router']]), `they landed: the question is the whole answer, no model, no second line ${JSON.stringify([r, sent, clocks()])}`)
+      r = await go(words, at('T', 'С мягкой посадкой!'), [], { spawn: told({ road: 'same', told: false }) })
+      ok(r?.decision === 'block' && sent.length === 1 && /посадкой/.test(sent[0].text), 'Paris after Madrid: nothing is asked, the line is said as to any word')
+      r = await go(words, at('T', 'С мягкой посадкой!'), [], { spawn: told({ road: 'moved', told: false, text: said }) })
+      ok(r?.decision !== 'block' ? r?.hookSpecificOutput?.additionalContext.includes(said) : sent.length === 1, `the chat did not take the question: never silence ${JSON.stringify([r, sent])}`)
+      writeFileSync(join(dir, 'lib', 'engine', 'acts.mjs'), '// a stand-in')
+      r = await go('Мы в Лондоне, перенеси стрижку на пять', at('D'), [], { spawn: (cmd, args) => { calls.push(args); return { status: 0, stdout: args[0] === 'scripts/clock.mjs' ? `===CLOCK_MOVED=== ${JSON.stringify({ road: 'moved', told: true, text: said })}\n` : args[1] === 'acts' ? `===PROJECTS_PLANNED=== ${JSON.stringify({ road: 'acts', did: [], ask: null, sent: true, said: ['Стрижка'], plans: [] })}\n` : '' } } })
+      const order2 = calls.filter((c) => c[0] === 'scripts/clock.mjs' || c[1] === 'acts').map((c) => c[1])
+      ok(r?.decision === 'block' && JSON.stringify(order2) === JSON.stringify(['moved', 'acts']), `an hour in the same message: the question stands before their diary is touched ${JSON.stringify(order2)}`)
+      rmSync(join(dir, 'lib', 'engine', 'acts.mjs'))
+      // the key
+      const askFile = join(root, 'data', 'services', 'el1', 'channel', 'telegram', 'clock-ask.json'), never = async () => { throw new Error('the quick router ran') }, receipt = '✅ Часы идут по Лондону, сейчас 09:13.'
+      const key = async (text, reply, q) => { mkdirSync(join(askFile, '..'), { recursive: true }); if (q) writeFileSync(askFile, JSON.stringify(q)); else rmSync(askFile, { force: true }); return go(text, q === null ? at('T', 'Привет') : reply?.road === 'none' ? async () => ({ letter: 'T', m: null, moved: null, line: 'Привет', ms: 1 }) : never, [], { spawn: told(reply) }) }
+      const Q = { kind: 'moved', tz: 'Europe/London', was: 'Europe/Madrid', chat: CHAT }
+      r = await key('Лондон · 09:12', { road: 'set', told: true, text: receipt }, Q)
+      ok(r?.decision === 'block' && sent.length === 0 && JSON.stringify(clocks()) === JSON.stringify([['scripts/clock.mjs', 'press', 'Лондон · 09:12', '--chat', CHAT, '--router']]) && diaryRows().at(-1).text === receipt, `the key of the list: by code, no model, the exchange kept ${JSON.stringify([r, clocks()])}`)
+      r = await key('Лондон · 09:12', { road: 'set', told: false, text: receipt }, Q)
+      ok(r?.decision !== 'block' && r?.hookSpecificOutput?.additionalContext.includes(receipt), 'the receipt did not reach the chat: the agent says it, never silence')
+      r = await key('Привет', { road: 'none', told: false }, Q)
+      ok(r?.decision !== 'block' && sent.length === 0 && clocks().length === 1 && r?.hookSpecificOutput?.additionalContext.includes('npm run clock -- set'), `words that are no key, with nothing to do in them: the agent reads them and knows of the question ${JSON.stringify([r, sent])}`)
+      r = await key('Лондон · 09:12', { road: 'set', told: true, text: receipt }, { ...Q, chat: '77' })
+      ok(clocks().every((c) => c[1] !== 'press'), 'the question stands in another chat: this one is not asked')
+      rmSync(askFile, { force: true }); rmSync(flown)
+    }
     // the reserve: a letter that errs often is thought over first
     const jf = join(root, 'data', 'node', 'router-live', 'el1.jsonl'), was = readFileSync(jf, 'utf8')
     writeFileSync(jf, Array.from({ length: 30 }, (_, i) => JSON.stringify({ letter: 'T', after: i % 5 ? 'same' : 'new', lineMs: 1500 + i })).join('\n') + '\n')
@@ -491,7 +526,7 @@ try {
   ok(!hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', spot: 'Лос-Гигантес', what: 'event' }] }).includes('--place'), 'negative: no time — no flags')
 
   const h = modes.routeHooks('el1')
-  ok(h === null, 'modes reads the switch of the core it runs in, not a scratch node (negative control for the next line)')
+  ok(!/route-hook/.test(h?.UserPromptSubmit[0].hooks[0].args[0] ?? 'route-hook'), 'modes reads the switch of the core it runs in, not a scratch node (negative control for the next line)')
 } finally {
   rmSync(base, { recursive: true, force: true })
 }
@@ -506,6 +541,9 @@ try {
   const cmd = h?.UserPromptSubmit?.[0]?.hooks?.[0]
   ok(cmd && cmd.args[0].endsWith('lib/agent-kit/route-hook.cjs') && cmd.args[1] === probeId && cmd.timeout >= 150, 'the switch on — the face gets the hook (exec form, its id, a timeout for the ladder)')
   ok(modes.routeHooks('build') === null, 'the main agent never gets it')
+  // 1036-6: behind a server's wall both are one relayed name, and the door knows it
+  const relay = require('../lib/agent-kit/hook-relay-run.cjs'), at = { node: '/n', relay: '/r.cjs' }, twin = relay.relayHooks(h, at)
+  ok(JSON.stringify(twin.hooks.UserPromptSubmit[0].hooks[0].args) === JSON.stringify(['/r.cjs', 'clock-press']) && !twin.dropped.length && relay.NAMES.includes('clock-press') && /clock-press\.cjs$/.test(relay.planOf(process.cwd(), 'clock-press', probeId).script), 'a walled session: the router\'s hook is relayed as the hand of the clock\'s key')
 } finally {
   if (existsSync(probeDir)) rmSync(probeDir, { recursive: true, force: true })
 }
