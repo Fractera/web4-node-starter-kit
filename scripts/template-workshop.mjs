@@ -54,7 +54,8 @@ const node = (dir, ...args) => { try { execFileSync(process.execPath, args, { cw
 
 /**
  * A clone that `bring` made ready takes the template and is committed: the texts of the core's generator, the files, the texts once more (a new
- * skill gets its row), what the template dropped, the element's own snapshot of its tree, the first debt of the guard. A refusal leaves it as it was.
+ * skill gets its row), what the template dropped, the element's own snapshot of its tree, the first debt of the guard. A refusal leaves it as it was;
+ * a file whose merge conflicts stays as the element has it and is named, the rest is committed: a hand brings that one change in.
  * @param {string} root the core @param {string} dir the clone @param {{ lay: ReturnType<typeof layer>, drop: string[], message: string }} o
  * @returns {{ refused?: string, files: string[], got?: ReturnType<ReturnType<typeof layer>> }}
  */
@@ -127,11 +128,11 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
   if (since && ask(shop, 'rev-parse', `${since}^{commit}`) === null) { console.log(`===TEMPLATE_FAIL=== the workshop has no tag ${since}`); return 1 }
   const change = since ? changedSince(shop, since, version) : { take: [], drop: [] }
   const take = (paths.length ? paths : change.take).filter((p) => !MADE.includes(p)), drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
-  const lay = layer({ shop, version, paths: take, mergeBase: flag('--merge-base') ?? since, leaveConflicts: has('--leave-conflicts'), prebuild: true, leaveAbsent: !paths.length })
+  const lay = layer({ shop, version, paths: take, mergeBase: flag('--merge-base') ?? since, leaveConflicts: true, prebuild: true, leaveAbsent: !paths.length })
   const message = flag('--message') ?? `files of the ${kind} template ${version}`, norm = (u) => String(u ?? '').replace(/\.git$/, '').replace(/\/+$/, '').toLowerCase()
   const logs = join(root, 'logs', 'rollout'); mkdirSync(logs, { recursive: true })
   const greens = join(root, 'data', 'workshop', '.prebuild-green.json'), green = () => { try { return JSON.parse(readFileSync(greens, 'utf8')) } catch { return {} } }
-  const ready = [], red = [], left = []
+  const ready = [], red = []
 
   // a born element takes the template itself (`offer`), one without a home of its own is pushed nowhere: a template's own clone is never touched here
   const homes = new Set(templates.map(norm))
@@ -145,13 +146,14 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
     }
     if (stood.refused) { red.push([s.id, stood.refused]); continue }
     if (stood.own.length && !withOwn.has(s.id)) { red.push([s.id, `commits of its own after ${s.version}: ${stood.own.join(', ')} — they go out with it by name: --with-own-commits ${s.id}`]); continue }
+    // the files were laid by a run before this one: what stands after them is a hand's mending, and only the proof is asked
+    if (list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))) { ready.push({ s, dir, own: stood.own }); continue }
     const { refused, files, got } = dress(root, dir, { lay, drop, message: `${message} ${mark}` })
     if (refused) { red.push([s.id, refused]); continue }
-    const waits = list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))
-    if (!files.length && !waits && !stood.own.length) { console.log(`· ${s.id} ${s.version}: already current`); continue }
-    if (got.left.length) left.push([s.id, got.left])
+    if (got.left.length) { red.push([s.id, `${got.left.join(', ')}: the element changed it and the merge with ${version} conflicts. The rest is committed; bring that change in by hand (git -C ${shop} diff ${since ?? `${version}~1`} ${version} -- <file>)`]); continue }
+    if (!files.length && !stood.own.length) { console.log(`· ${s.id} ${s.version}: already current`); continue }
     ready.push({ s, dir, own: stood.own })
-    console.log(`· ${s.id} ${s.version}: ${files.length || 'no'} new file(s)${got.behind.length ? `, ${got.behind.length} were only behind` : ''}${got.absent.length ? `, lives without ${got.absent.length} older one(s) of the template` : ''}${got.steps.length ? `, prebuild + ${got.steps.map((x) => x.replace(/^node /, '')).join(', ')}` : ''}${stood.own.length ? `, with its own ${stood.own.join(', ')}` : ''}`)
+    console.log(`· ${s.id} ${s.version}: ${files.length || 'no'} new file(s)${got.behind.length ? `, ${got.behind.length} were only behind` : ''}${got.absent.length ? `, lives without ${got.absent.join(', ')}` : ''}${got.steps.length ? `, prebuild + ${got.steps.map((x) => x.replace(/^node /, '')).join(', ')}` : ''}${stood.own.length ? `, with its own ${stood.own.join(', ')}` : ''}`)
   }
 
   // a clone that came just now is let out by nobody unproven, like every other one (1036-2)
@@ -188,9 +190,8 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
     pins.push(s.id)
     console.log(`✓ ${s.id} ${s.version} → ${tag}, pinned in ${commit.slice(0, 7)}`)
   }
-  for (const [id, files] of left) console.log(`===TEMPLATE_LEFT=== ${id}: ${files.join(', ')} — it changed them itself, the merge conflicts: mend it in ${id}'s clone and commit there`)
   for (const [id, why] of red) console.log(`✗ ${id}: ${why}`)
-  if (red.length) console.log(`  the logs: ${logs}/<id>.log; mend in the element's clone, commit there, run again with --with-own-commits <id>`)
+  if (red.length) console.log(`  the logs: ${logs}/<id>.log; mend in the element's clone, commit there, run again with --with-own-commits <id>; the files anew: git -C <the clone> reset --hard origin/main`)
   if (dry) console.log(`===TEMPLATE_DRY_${red.length ? 'RED' : 'OK'}=== rollout ${kind} ${version}: ${proven.length} proven and waiting in the workshop${red.length ? `, ${red.length} red` : ''}; nothing tagged, pushed or pinned`)
   else console.log(`===TEMPLATE_ROLLOUT_${red.length ? 'RED' : 'OK'}=== ${pins.length} released and pinned${red.length ? `, ${red.length} red` : ''}${pins.length ? ` — push the core: git push origin main:workbench; the live folders: npm run services:install -- --only <id> for ${pins.join(', ')}` : ''}`)
   return red.length ? 1 : 0

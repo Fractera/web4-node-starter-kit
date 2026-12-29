@@ -51,19 +51,19 @@ try {
   const TREE = '.claude/skills/build-skills/skills/use-element-tree/tree-manifest.json'
   const snapshot = `import { execSync } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nwriteFileSync('${TREE}', execSync('git ls-files lib', { encoding: 'utf8' }))\n`
   const old = { 'scripts/instruction.seal': 'the seal of the template\n', 'scripts/tree-manifest.mjs': snapshot, [TREE]: 'the tree of the template\n', 'OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json': '{ "elementType": "native" }\n', '.gitignore': 'node_modules\n', 'CLAUDE.md': '# an element\n', 'README.md': 'the template\n', 'app/[lang]/(publicLayer)/_data/face.ts': 'its words\n',
-    'lib/taken.mjs': 'one\n', 'lib/older.mjs': 'the first\n', 'lib/both.mjs': lines(9), 'lib/clash.mjs': lines(3), 'lib/gone.mjs': 'x\n', 'scripts/a.mjs': fine, 'scripts/long-ago.mjs': fine, 'scripts/z.mjs': fine, 'package.json': pack('a.mjs', 'long-ago.mjs', 'z.mjs') }
+    'lib/taken.mjs': 'one\n', 'lib/older.mjs': 'the first\n', 'lib/both.mjs': lines(9), 'lib/clash.mjs': lines(3), 'lib/gone.mjs': 'x\n', 'lib/helper.mjs': 'export const h = 1\n', 'scripts/lonely.mjs': '', 'scripts/a.mjs': fine, 'scripts/long-ago.mjs': fine, 'scripts/z.mjs': fine, 'package.json': pack('a.mjs', 'long-ago.mjs', 'z.mjs') }
   const template = home('toy-template', old, 'v0.0.9')
   commit(template, 'second', { 'lib/older.mjs': 'the second\n' }); git(template, 'tag', '-a', 'v0.1.0', '-m', 'v0.1.0')
   rmSync(join(template, 'lib/gone.mjs'))
   commit(template, 'third', { 'README.md': 'the template, new\n', 'app/[lang]/(publicLayer)/_data/face.ts': 'its new words\n', 'lib/taken.mjs': 'two\n', 'lib/older.mjs': 'the third\n', 'lib/both.mjs': lines(9, { 8: 'of the template' }), 'lib/clash.mjs': lines(3, { 2: 'of the template' }),
     'scripts/instruction.seal': 'the new seal of the template\n', [TREE]: 'the new tree of the template\n', 'scripts/long-ago.mjs': `${fine}// changed\n`,
-    'lib/fresh/new.mjs': 'new\n', 'scripts/new.test.mjs': `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.TOY_SEEN, process.cwd() + '\\n')\n`,
+    'lib/fresh/new.mjs': "import { h } from '../helper.mjs'\nexport default h\n", 'scripts/lonely.test.mjs': "import './lonely.mjs'\n", 'lib/a-helper.test.mjs': "import './helper.mjs'\n", 'scripts/new.test.mjs': `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.TOY_SEEN, process.cwd() + '\\n')\n`,
     'scripts/check-two-places.mjs': "import { existsSync, writeFileSync } from 'node:fs'\nif (process.argv.includes('--adopt')) writeFileSync('scripts/two-places.debt', 'taken in\\n')\nif (!existsSync('scripts/two-places.debt')) { console.error('old lines without a debt'); process.exit(1) }\n",
-    'package.json': pack('a.mjs', 'long-ago.mjs', 'new.test.mjs', 'z.mjs', 'check-two-places.mjs') })
+    'package.json': pack('a.mjs', 'long-ago.mjs', 'new.test.mjs', 'lonely.test.mjs', 'z.mjs', 'check-two-places.mjs') })
   git(template, 'tag', '-a', 'v0.1.1', '-m', 'v0.1.1'); git(template, 'push', '-q', 'origin', 'main', 'v0.1.0', 'v0.1.1')
   cloned('toy-template')
 
-  const { 'scripts/long-ago.mjs': _, ...without } = old
+  const without = Object.fromEntries(Object.entries(old).filter(([p]) => !['scripts/long-ago.mjs', 'scripts/lonely.mjs', 'lib/helper.mjs'].includes(p)))
   const element = { ...without, 'README.md': 'my own face\n', 'scripts/instruction.seal': 'my own seal\n', [TREE]: 'my own tree\n', 'package.json': pack('a.mjs', 'my.mjs', 'z.mjs'), 'scripts/my.mjs': fine }
   const lock = JSON.stringify({ name: 'toy', lockfileVersion: 3, requires: true, packages: { '': { name: 'toy' } } }, null, 2) + '\n'
   const made = {
@@ -104,19 +104,22 @@ try {
   })
   await t('files: only behind → whole; its own edit → merged; the face of the template stays at home; what it dropped goes away', () => {
     const d = shop('alpha')
-    assert.deepEqual(['lib/taken.mjs', 'lib/older.mjs', 'lib/fresh/new.mjs', 'README.md', 'app/[lang]/(publicLayer)/_data/face.ts'].map((p) => read(d, p).trim()), ['two', 'the third', 'new', 'my own face, with a guide', 'its words'])
+    assert.deepEqual(['lib/taken.mjs', 'lib/older.mjs', 'README.md', 'app/[lang]/(publicLayer)/_data/face.ts'].map((p) => read(d, p).trim()), ['two', 'the third', 'my own face, with a guide', 'its words'])
     assert.equal(existsSync(join(d, 'lib/gone.mjs')), false); assert.match(read(d, 'CLAUDE.md'), /the common part/)
     assert.equal(git(d, 'status', '--porcelain'), ''); assert.equal(git(d, 'log', '-1', '--format=%s'), 'files of the native template v0.1.1 (template native v0.1.1)')
   })
   await t('what generators write is made by them, never merged: the instruction, its seal, the snapshot of its own tree', () => {
     const d = shop('alpha')
     assert.equal(read(d, 'scripts/instruction.seal'), 'sealed for alpha\n')
-    assert.equal(read(d, TREE), 'lib/both.mjs\nlib/clash.mjs\nlib/fresh/new.mjs\nlib/older.mjs\nlib/taken.mjs\n')
+    assert.equal(read(d, TREE), 'lib/a-helper.test.mjs\nlib/both.mjs\nlib/clash.mjs\nlib/fresh/new.mjs\nlib/helper.mjs\nlib/older.mjs\nlib/taken.mjs\n')
   })
   await t('prebuild: a new step stands after the one it follows there, one it always lacked does not come, its own stays', () => {
     assert.equal(JSON.parse(read(shop('alpha'), 'package.json')).scripts.prebuild, ['a.mjs', 'new.test.mjs', 'my.mjs', 'z.mjs', 'check-two-places.mjs'].map((s) => `node scripts/${s}`).join(' && '))
-    assert.equal(read(shop('alpha'), 'scripts/two-places.debt'), 'taken in\n'); assert.equal(existsSync(join(shop('alpha'), 'scripts/long-ago.mjs')), false)
-    assert.match(dry.out, /· alpha v1\.0\.0: \d+ new file\(s\), 1 were only behind, lives without 1 older one\(s\) of the template, prebuild \+ scripts\/new\.test\.mjs, scripts\/check-two-places\.mjs/)
+    assert.equal(read(shop('alpha'), 'scripts/two-places.debt'), 'taken in\n')
+    assert.match(dry.out, /· alpha v1\.0\.0: \d+ new file\(s\), 1 were only behind, lives without scripts\/long-ago\.mjs, scripts\/lonely\.test\.mjs, prebuild \+ scripts\/new\.test\.mjs, scripts\/check-two-places\.mjs/)
+  })
+  await t('what it lived without stays away, a new test of it too; code that came brings what it stands on', () => {
+    assert.deepEqual(['scripts/long-ago.mjs', 'scripts/lonely.mjs', 'scripts/lonely.test.mjs', 'lib/fresh/new.mjs', 'lib/helper.mjs', 'lib/a-helper.test.mjs'].map((p) => existsSync(join(shop('alpha'), p))), [false, false, false, true, true, true])
   })
   await t('a clone comes to what GitHub has, a missing one comes by itself, and every one of them is behind the lock', () => {
     assert.equal(git(shop('alpha'), 'rev-parse', 'HEAD~1'), git(repo('alpha'), 'rev-parse', 'main'))
@@ -130,12 +133,12 @@ try {
     assert.match(dry.out, new RegExp(`✗ beta: commits of its own after v1\\.0\\.0: ${own} — .*--with-own-commits beta`))
     assert.equal(git(shop('beta'), 'symbolic-ref', '--short', 'HEAD'), 'main'); assert.equal(git(shop('beta'), 'rev-parse', 'HEAD~1'), git(repo('beta'), 'rev-parse', 'main'))
   })
-  await t('a conflict and a broken instruction are refusals in words, and the folder is as it was', () => {
-    assert.match(dry.out, /✗ gamma: lib\/clash\.mjs: the element changed it and the merge with v0\.1\.1 conflicts/); assert.match(dry.out, /✗ zeta: the instruction: its section 1 is not found/)
-    for (const id of ['gamma', 'zeta']) {
-      assert.equal(git(shop(id), 'status', '--porcelain'), '', id); assert.equal(git(shop(id), 'rev-parse', 'HEAD'), stood[id], id)
-      assert.equal(existsSync(join(shop(id), 'lib/fresh')), false, id); assert.equal(existsSync(join(shop(id), 'lib/gone.mjs')), true, id)
-    }
+  await t('a conflict is named and the rest is committed, nothing of it goes to be proven; a broken instruction leaves the folder as it was', () => {
+    assert.match(dry.out, /✗ gamma: lib\/clash\.mjs: the element changed it and the merge with v0\.1\.1 conflicts\. The rest is committed; .* diff v0\.1\.0 v0\.1\.1 -- <file>/)
+    assert.equal(read(shop('gamma'), 'lib/clash.mjs'), lines(3, { 2: 'my own' })); assert.equal(git(shop('gamma'), 'rev-parse', 'HEAD~1'), stood.gamma); assert.equal(proofs('gamma'), 0)
+    assert.match(dry.out, /✗ zeta: the instruction: its section 1 is not found/); assert.equal(git(shop('zeta'), 'rev-parse', 'HEAD'), stood.zeta)
+    assert.deepEqual(['lib/fresh', 'lib/gone.mjs'].map((p) => existsSync(join(shop('zeta'), p))), [false, true])
+    for (const id of ['gamma', 'zeta']) assert.equal(git(shop(id), 'status', '--porcelain'), '', id)
   })
   await t('a red prebuild names every red step at once', () => assert.match(dry.out, /✗ delta: 2 of 5 steps of its prebuild are red:\n {4}scripts\/my\.mjs: my first red\n {4}scripts\/z\.mjs: my second red/))
 
@@ -161,6 +164,7 @@ try {
     assert.equal(loose.rc, 1); assert.match(loose.out, /✗ delta: its clone holds something not committed: \?\? lib\/written\.mjs/)
     commit(d, 'its written file'); const ok = await run(args)
     assert.equal(ok.rc, 0, ok.out); assert.equal(git(repo('delta'), 'rev-parse', 'v1.0.1^{commit}'), git(d, 'rev-parse', 'HEAD'))
+    assert.equal(git(d, 'log', '--format=%s').split('\n').filter((l) => l.endsWith('(template native v0.1.1)')).length, 1) // the files are laid once
   })
   await t('a rollout that lies about the hours is stopped by the lock: nothing on GitHub, no pin', async () => {
     commit(shop('gamma'), 'mended', { 'lib/clash.mjs': lines(3, { 2: 'of the template' }) })
