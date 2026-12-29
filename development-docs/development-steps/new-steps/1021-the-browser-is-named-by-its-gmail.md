@@ -21,6 +21,8 @@ His words, 5862: «целая масса новых экранов для под
 
 His words: «одна и та же кнопка дает разные состояния … он предлагает абсолютно пустой стартовый окно и текст ответь кнопкой или напиши слова словами? Кнопки нет а что словами писать я понятия не имею».
 
+**THE PLAN OF THE CODE STANDS AT THE FOOT OF THIS FILE (29 December).**
+
 **Why.** Telegram for Mac draws a Mini App with the WebKit of the SYSTEM, neither Chrome nor Safari.app's own newer one: macOS 12.7.6 → WebKit 17613.3.9 (the level of Safari 15.6). Two places in the page's 26 chunks are syntax it cannot read, and a chunk with one such place dies whole:
 1. ours: `_tools/chat/client/chat-bubbles.client.tsx:91`, a lookbehind `(?<![\p{L}\p{N}_])_` for italics (the core's tool, the template holds its copy);
 2. Next's own client code: `static contextType = AppRouterContext` built as `static{…}` (Next 16.2.0, no `browserslist` in the template or in the core).
@@ -95,3 +97,38 @@ His words: «Мне кажется что это часть должна ост�
 **What is there.** The core is in step: its `help-in-browser` names the switch «Мой браузер» and «Браузер». The custom element is not: its agent starts with `--no-chrome` and the tools denied (`lib/agent-kit/chrome-lock.cjs`, `sessionLock`), while `lib/instructions/element/element-instruction.src.md:353` and `:387` («do it in the browser yourself») and five files put the extension into the agent's own hands: `help-in-browser`, `act-for-the-person`, its `references/browser-first-experience.md`, `original-ideas`, `connect-own-domain`. Not one names «Браузер», the switch or the window (searched in Russian and in English).
 
 **The proposal.** 1. The core's part stays as it is. 2. The custom element, one rule: someone else's site → ask «Браузер», its state first; ready → the job goes to it; not ready → the key of our window, which opens at the right step by itself; never the installation in words. 3. The steps of the installation live in the window alone; the five files lose theirs and lead to one skill; `browser-first-experience.md` becomes the core's alone. 4. A check in the template refuses the old words in an element's skills. 5. It goes out with the window, never before it.
+
+## THE PLAN OF THE CODE (29 December, written at effort high from the code itself; NOT STARTED)
+
+Roma, 5874 (12:02): «настройки экрана сделали верными». 5877 (12:03, inside a tool's note): a detailed plan first, he reads it, then he switches me to max and asks me to check the plan again, and only after that the code. So: this plan → his word → max → the check of the plan → the code.
+Read for it: the browser's public starter 0.1.0 (the live element is 0.2.0, its agent confirms the lines), the custom template v0.3.345, the core.
+
+**Found while reading, not in the older parts:**
+- The mark needs no new page and no new run: the proof by deed already opens `/<lang>/try?code=<one-time code>` in the chosen browser (`lib/browser/probe.mjs`, `app/[lang]/(publicLayer)/api/try/route.ts`). The code IS the mark.
+- `ready.mjs`, `ask()`: `mine = … ?? (!chosen ? list[0] : …)`. With two browsers and none chosen the FIRST is taken in silence. Against screen 39 («Сам агент не выберет»): with none chosen it is taken only when it is alone, else `reason: choose`.
+- `take()` and `setBrowser` keep `{ id, name }` alone: a Gmail put anywhere else is lost at the next check.
+- Its head says «Chrome's profile folder is not read»: stays true for «Браузер», the core reads it. The sentence is made exact.
+- `reading.mjs`: only those near (the headquarters, the node) get the account; the Gmail goes the same way, other elements never see it.
+- `help.mjs` gets the step and nothing of the state; its fifth line and «Done, check it» are English inside a Russian answer.
+- `connect.client.tsx`: `closed: busy !== null` leaves the old keys alive after the end; `b.name || nameless` gives «Browser 1».
+
+**A. The windows live on an old Mac (custom template, native template, core).**
+1. The two lookbehinds of part 0 go, with a test of the same sentences before and after. Every other one in `lib/` is looked for in the BUILT chunks, not in the sources: most live on the server alone.
+2. Next's own `static{}`: SOLVED, tried on a scratch copy of the template (29 December, 12:10, 76 s): `browserslist` chrome 111, edge 111, firefox 111, safari 15.6, ios_saf 15.6 → `static{` in 1 file before, in 0 after. A setting never lowers a lookbehind.
+   **The trial found two places more than part 0 names:** `lib/artifacts/text.mjs:23`, whose chunk is loaded by nearly every page behind the sign-in, `/browser` too; and a library, `mdast-util-gfm-autolink-literal` 2.0.1, `lib/index.js:135`, by way of `remark-gfm` (loaded late, its page not found by the manifest): a pin to a version without it, or our own patch, looked at before the code. Without the first the window may stay empty on another path.
+3. The first words of the helper stand in the page itself; an empty note is no note (`chat.client.tsx:134`); the code did not start in five seconds → the page says so and gives a way on (its words and drawing go to Roma first: a screen he has not seen).
+4. A guard over the built chunks in both templates and the core. Its negative control: the lookbehind put back → red.
+Proof: `logs/1021/webkit.swift` on the seven addresses, a press on each; then his own Telegram on the Mac.
+
+**B. The core: whose browser is it.** `lib/node/browser.cjs` → `whoseMark(host, mark)`: in each profile of `Local State` only `IndexedDB/https_<host>_0.indexeddb.leveldb`, only files `.log` and `.ldb`, up to 4 MB each, ten looks by 100 ms. `POST /api/node/browser { from, do: "whose", mark }`: only the keeper of the switch (`lock.keeper`), the host from the registry and never from the request, the mark 24 signs of base64url. The answer `{ found, profile, google }` and nothing else; the log says «found» without the address. macOS and Linux paths, Windows by `LOCALAPPDATA`; no disk to look at → `unknown`, the page asks.
+Proof: two profiles of a Chrome of its own; a mark never written; another element → 403; a profile with no Google account.
+
+**C. «Браузер».** 1. `/try` writes the code into IndexedDB of our address, then says `seen`; it draws screen 45. 2. After `seen` it asks the core and keeps `{ id: { google, profile, at } }` in its own data, 0600. 3. `browser`, `browsers`, `was` carry `google` and `profile`, for those near alone. 4. `do: "show"` opens the page in every browser not named yet, one after another. 5. None chosen and two there → `choose`. 6. The helper gets the state, the time of the check and the names of the keys in the person's language. 7. No disk → the page asks «Увидели это?», «Как назвать этот браузер?».
+Proof: its tests with a stand-in of the core; live, his two browsers.
+
+**D. The custom template.** One function `nameOfBrowser(browser, words)` in `lib/browser/face.ts`: the Gmail, else the profile, else the old name. Every place calls it: the choice (39), the end (40), the helper's card (44), the row of the home (4, `browser-plate.client.tsx:37`), «Работа в браузере» (10), the message about another browser (13, `moved.mjs`), the key of the mail (21, `agent.client.tsx:39`, `authuser`). `closed` when done too. «Управление браузером» in the place of the dead «Попробовать вместе».
+Proof: `face.test.mjs`, `moved.test.mjs`; an old «Браузер» with no `google` → the screens of today; each built screen beside its drawing, on 390 px and in the system WebKit.
+
+**The order.** A → B → C → D → both templates released together with the clocks (1034: v0.3.345 and v0.1.114 are ready and not out, so the numbers go up by one) → `kub97` takes the template, «Браузер» its own version → ONE core build, his explicit yes before it → I walk the whole path 6 7 8 39 45 9 40 44 10 → he walks it → the marks of the document ⬜ → 🟧, ✅ only by his press.
+**Not in it:** the two risks and the screenshots (part 2), the feed «Браузер ждёт вас», Turbo, the rule of part 3 (his yes), the site of the browser, C, D, E of the mail.
+**Risks:** the extension may ask a permission for our page in a browser not chosen yet · the public address may write its store slower than the loopback · each opening is a paid run of Claude, its price is not measured · an update of Chrome may move the store: then «not found» and the old words, never a wrong Gmail.
