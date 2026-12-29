@@ -71,6 +71,24 @@ The twin is built from the SAME sections as the page. A separate hand-written co
 edit and nobody notices, because nobody opens a markdown twin in a browser — today that divergence is a
 model quoting a price you changed last month.
 
+## 4a. 🔒 A picture is told in words, so that an answer can point at it
+
+The owner, 29 December 2026 (Telegram 5874): the alt must be so detailed that a model understands the picture without seeing it, and a
+person who asks a search engine «how does Fractera choose between accounts when it controls a browser?» gets an answer that names the very
+picture and may show it. So every screen of a page:
+
+- **Look at the picture first**, never write from its old caption or from the text beside it.
+- **The first clause answers a question a person would ask**, in their words («How to tell which Chrome window the agent controls: …»). Then
+  what is SEEN: the state, the names and numbers on it, the words of the buttons, what happens after a press. The product's name once.
+- **230-420 signs in English**, two to four sentences, no two alike and no two that begin alike. No «image of», no list of keywords, nothing
+  the picture does not show, no `[` or `]` (they break the Markdown). A drawing for the mood alone keeps a short alt.
+- **It is written once, in the page's own source.** The page, its `index.md` and `llms-full.txt` take it from there (section 4), each with
+  the picture's absolute address. In `llms.txt` the page's line says which questions its pictures answer.
+- **Search shows only what it may index.** On a `noindex` page the descriptions wait for the day it opens: say so, promise nothing. No one can
+  promise that a search engine puts a picture into its answer.
+- **The proof, free:** twenty questions of real people against all the descriptions through the node's vectors; the right picture first for
+  most, in the first three for nearly all. Measured on 45 screens of «Browser»: short captions 3 first and 9 in three, these 16 and 19.
+
 ## 5. What goes in the map, and what never does
 
 **What the format is FOR, in the words of its own specification: inference, not training.** A model
