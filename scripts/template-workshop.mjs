@@ -1,0 +1,169 @@
+// AN ELEMENT OF FRACTERA TAKES A TEMPLATE IN THE WORKSHOP (core step 1036-10): `npm run template -- rollout <kind> <vX.Y.Z> --in-workshop`.
+// The rollout into the live folders ran seven guards there and pushed from there, past the lock of the workshop (1036-2): an element would go
+// out to every node with its tests never run in another place of the planet. Here the element's clone in `data/workshop` is brought to what
+// GitHub has, takes the files, the instruction, the new steps of the prebuild and the guard's first debt, is committed, and is proven whole:
+// every step of its prebuild, its tests in four zones, its days on the stand. Only a proven commit gets a tag, through the lock, and its pin.
+// The live folder is not touched: it takes the tag as on any node, `npm run services:install -- --only <id>`.
+//   --dry   everything but the tag, the push and the pin: the commit waits in the clone and the next run without --dry lets it out
+import { execFileSync, spawn } from 'node:child_process'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, delimiter, join } from 'node:path'
+import { changedSince, dropEmptyParents, FACE, layer } from '../lib/web4-items/template-files.mjs'
+
+const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|PREFIX|COMMON_DIR)$/.test(k)))
+const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, maxBuffer: 64 * 1024 * 1024 }).trim()
+const ask = (dir, ...a) => { try { return git(dir, ...a) } catch { return null } }
+const list = (t) => String(t ?? '').split('\n').filter(Boolean)
+/** Words of the project itself: a commit of them alone rides with any release. */
+const words = (p) => FACE.some((r) => r.test(p)) || p.startsWith('development-docs/')
+
+/** The clone of an element: its folder is named by its repository. */
+export const cloneOf = (root, repo) => join(root, 'data', 'workshop', basename(String(repo)).replace(/\.git$/, ''))
+
+/**
+ * The clone stands on main, holds everything GitHub's main holds, and the element's pin is behind it. Nothing of anybody is thrown away: what
+ * cannot be brought together by itself is a refusal in words.
+ * @returns {{ refused?: string, own: string[] }} `own` — commits after the pin that change more than words
+ */
+export function bring(dir, repo, pin, mark) {
+  if (!existsSync(join(dir, '.git'))) git(join(dir, '..'), 'clone', '--quiet', repo, dir)
+  git(dir, 'fetch', '--quiet', '--tags', 'origin')
+  const dirty = list(ask(dir, 'status', '--porcelain'))
+  if (dirty.length) return { own: [], refused: `its clone holds something not committed: ${dirty.slice(0, 4).map((l) => l.trim()).join(', ')}` }
+  const inside = (a, b) => ask(dir, 'merge-base', '--is-ancestor', a, b) !== null
+  if (ask(dir, 'symbolic-ref', '-q', '--short', 'HEAD') !== 'main') {
+    if (ask(dir, 'rev-parse', '-q', '--verify', 'refs/heads/main') === null || inside('main', 'HEAD')) git(dir, 'checkout', '-q', '-B', 'main')
+    else if (inside('HEAD', 'main')) git(dir, 'checkout', '-q', 'main')
+    else return { own: [], refused: 'its clone stands apart from its own main: bring them together by hand' }
+  }
+  if (!inside('origin/main', 'HEAD')) {
+    if (inside('HEAD', 'origin/main')) git(dir, 'merge', '-q', '--ff-only', 'origin/main')
+    else if (ask(dir, 'rebase', '-q', 'origin/main') === null) { ask(dir, 'rebase', '--abort'); return { own: [], refused: 'its commits here and on GitHub touch the same lines: bring them together by hand' } }
+  }
+  if (!inside(pin, 'HEAD')) return { own: [], refused: `its pin ${pin} is not behind its main` }
+  const own = list(git(dir, 'log', '--format=%h %s', `${pin}..HEAD`)).filter((l) => !l.endsWith(mark) && !list(git(dir, 'show', '--format=', '--name-only', l.split(' ')[0])).every(words)).map((l) => l.split(' ')[0])
+  return { own }
+}
+
+/** One program of the element → { rc, out }; its log grows meanwhile. */
+const run = (dir, log, cmd, args, shell = false) => new Promise((done) => {
+  const path = Object.keys(clean).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH'
+  const c = spawn(cmd, args, { cwd: dir, shell, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...clean, [path]: `${join(dir, 'node_modules', '.bin')}${delimiter}${clean[path] ?? ''}` } })
+  let out = ''
+  for (const s of [c.stdout, c.stderr]) s.on('data', (d) => { out += d; appendFileSync(log, d) })
+  c.on('error', (e) => done({ rc: 1, out: e.message }))
+  c.on('close', (rc) => done({ rc: rc ?? 1, out }))
+})
+
+/** What the element runs on: `npm ci` once for a lock file, said by a mark beside the modules. */
+async function modules(dir, log) {
+  const mark = join(dir, 'node_modules', '.workshop-lock'), want = ask(dir, 'rev-parse', 'HEAD:package-lock.json')
+  if (!want || (existsSync(mark) && readFileSync(mark, 'utf8') === want)) return null
+  const r = await run(dir, log, 'npm', ['ci', '--no-audit', '--no-fund'], true)
+  if (r.rc) return `npm ci: ${r.out.trim().split('\n').slice(-2).join(' | ').slice(0, 300)}`
+  mkdirSync(join(dir, 'node_modules'), { recursive: true })
+  writeFileSync(mark, want)
+  return null
+}
+
+/** Every step of the prebuild in its order: all the red ones are named at once, a second round for each fault costs an hour on thirteen elements. */
+async function prebuild(dir, log) {
+  const steps = String(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts?.prebuild ?? '').split('&&').map((s) => s.trim()).filter(Boolean), red = []
+  for (const s of steps) {
+    appendFileSync(log, `\n--- ${s}\n`)
+    const r = await run(dir, log, s, [], true)
+    if (r.rc) red.push(`${s.replace(/^node /, '')}: ${r.out.trim().split('\n').slice(-3).join(' | ').slice(0, 400)}`)
+  }
+  const moved = list(ask(dir, 'status', '--porcelain'))
+  if (!red.length && moved.length) red.push(`its prebuild writes files the commit does not hold: ${moved.map((l) => l.trim()).join(', ')}`)
+  return { steps: steps.length, red }
+}
+
+/**
+ * @param {{ root: string, kind: string, version: string, shop: string, templateRepo: string, services: any[], flag: (n: string) => string | null, has: (n: string) => boolean,
+ *   paths: string[], dry: boolean, nextPatch: (v: string) => string | null, push: (dir: string, repo: string, tag: string) => void, pin: (pins: [string, string, string][]) => string, zones?: string }} o
+ * @returns {Promise<number>} the exit code
+ */
+export async function rolloutInWorkshop({ root, kind, version, shop, templateRepo, services, flag, has, paths, dry, nextPatch, push, pin, zones = join(root, 'scripts', 'proofs-by-zone.mjs') }) {
+  const names = (n) => new Set(String(flag(n) ?? '').split(',').map((s) => s.trim()).filter(Boolean))
+  const since = flag('--since'), only = names('--elements'), skip = names('--skip'), withOwn = names('--with-own-commits'), mark = `(template ${kind} ${version})`
+  if (!since && !paths.length) { console.log('===TEMPLATE_USAGE=== rollout <kind> <vX.Y.Z> --in-workshop --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--with-own-commits a,b] [--dry]'); return 1 }
+  if (since && ask(shop, 'rev-parse', `${since}^{commit}`) === null) { console.log(`===TEMPLATE_FAIL=== the workshop has no tag ${since}`); return 1 }
+  const change = since ? changedSince(shop, since, version) : { take: [], drop: [] }
+  const take = paths.length ? paths : change.take, drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
+  const lay = layer({ shop, version, paths: take, mergeBase: flag('--merge-base') ?? since, leaveConflicts: has('--leave-conflicts'), prebuild: true })
+  const message = flag('--message') ?? `files of the ${kind} template ${version}`, norm = (u) => String(u ?? '').replace(/\.git$/, '').replace(/\/+$/, '').toLowerCase()
+  const logs = join(root, 'logs', 'rollout'); mkdirSync(logs, { recursive: true })
+  const greens = join(root, 'data', 'workshop', '.prebuild-green.json'), green = () => { try { return JSON.parse(readFileSync(greens, 'utf8')) } catch { return {} } }
+  const ready = [], red = [], left = []
+
+  // a born element takes the template itself (`offer`), one without a home of its own is pushed nowhere
+  const mine = services.filter((s) => !s.born && s.repo && norm(s.repo) !== norm(templateRepo) && !skip.has(s.id) && (!only.size || only.has(s.id)))
+  for (const id of only) if (!mine.some((s) => s.id === id)) red.push([id, 'no such element with a repository of its own here'])
+  for (const s of mine) {
+    const dir = cloneOf(root, s.repo), stood = bring(dir, s.repo, s.version, mark)
+    if (!stood.refused) {
+      const type = (() => { try { return JSON.parse(readFileSync(join(dir, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), 'utf8').replace(/^\uFEFF/, '')).elementType ?? 'custom' } catch { return 'custom' } })()
+      if (type !== kind) { if (only.has(s.id)) red.push([s.id, `it is a ${type} element, not a ${kind} one`]); continue }
+    }
+    if (stood.refused) { red.push([s.id, stood.refused]); continue }
+    if (stood.own.length && !withOwn.has(s.id)) { red.push([s.id, `commits of its own after ${s.version}: ${stood.own.join(', ')} — they go out with it by name: --with-own-commits ${s.id}`]); continue }
+    const got = lay(dir), back = () => { git(dir, 'reset', '-q', '--hard'); for (const p of got.created) { rmSync(join(dir, p), { force: true }); dropEmptyParents(dir, p) } }
+    if (got.refused) { back(); red.push([s.id, got.refused]); continue }
+    for (const p of drop) if (list(ask(dir, 'ls-files', '--', p)).length) git(dir, 'rm', '-r', '-q', '-f', '--', p)
+    // the instruction and everything its generator carries: the common part from the core, the element's own sections stay
+    const text = ask(root, 'rev-parse', '--git-dir') && existsSync(join(root, 'lib', 'instructions', 'element', 'build.mjs')) && existsSync(join(dir, 'CLAUDE.md'))
+      ? (() => { try { return execFileSync(process.execPath, [join(root, 'lib', 'instructions', 'element', 'build.mjs'), 'element', dir], { env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { return { bad: String(e.stdout || e.stderr || e.message).trim().split('\n').pop() } } })() : ''
+    if (typeof text === 'object') { git(dir, 'add', '-A'); git(dir, 'reset', '-q', '--hard'); red.push([s.id, `the instruction: ${text.bad}`]); continue }
+    git(dir, 'add', '-A')
+    // the guard of two places comes with the lines the element had before it: HEAD still stands without the guard, so git tells them apart
+    if (ask(dir, 'cat-file', '-e', 'HEAD:scripts/check-two-places.mjs') === null && existsSync(join(dir, 'scripts', 'check-two-places.mjs'))) {
+      try { execFileSync(process.execPath, ['scripts/check-two-places.mjs', '--adopt'], { cwd: dir, env: clean, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { red.push([s.id, `check:two-places --adopt: ${String(e.stderr || e.message).trim().split('\n').pop()}`]) }
+      git(dir, 'add', '-A')
+    }
+    const files = list(git(dir, 'diff', '--cached', '--name-only', 'HEAD')), waits = list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))
+    if (files.length) git(dir, 'commit', '-q', '-m', `${message} ${mark}`)
+    if (!files.length && !waits && !stood.own.length) { console.log(`· ${s.id} ${s.version}: already current`); continue }
+    if (got.left.length) left.push([s.id, got.left])
+    ready.push({ s, dir, own: stood.own })
+    console.log(`· ${s.id} ${s.version}: ${files.length || 'no'} new file(s)${got.behind.length ? `, ${got.behind.length} were only behind` : ''}${got.steps.length ? `, prebuild + ${got.steps.map((x) => x.replace(/^node /, '')).join(', ')}` : ''}${stood.own.length ? `, with its own ${stood.own.join(', ')}` : ''}`)
+  }
+
+  // two at a time: each one builds and lives through its days, and this machine has four cores
+  const queue = [...ready], proven = []
+  await Promise.all([0, 1].map(async () => {
+    for (let x; (x = queue.shift());) {
+      const { s, dir } = x, head = git(dir, 'rev-parse', 'HEAD'), log = join(logs, `${s.id}.log`), t0 = Date.now(), took = () => `${Math.round((Date.now() - t0) / 1000)} s`
+      const onRecord = async () => (await run(dir, log, process.execPath, [zones, '--proven', 'HEAD'])).rc === 0
+      if (green()[s.id] === head && await onRecord()) { proven.push(x); console.log(`✓ ${s.id}: proven already, ${head.slice(0, 8)}`); continue }
+      writeFileSync(log, `${s.id} ${head} · ${new Date().toISOString()}\n`)
+      const bad = await modules(dir, log)
+      if (bad) { red.push([s.id, bad]); continue }
+      const all = await prebuild(dir, log)
+      if (all.red.length) { red.push([s.id, `${all.red.length} of ${all.steps} steps of its prebuild are red:\n    ${all.red.join('\n    ')}`]); console.log(`✗ ${s.id}: its prebuild is red, ${took()}`); continue }
+      writeFileSync(greens, JSON.stringify({ ...green(), [s.id]: head }, null, 2) + '\n')
+      const r = await run(dir, log, process.execPath, [zones, dir])
+      if (r.rc || !await onRecord()) { red.push([s.id, `its hours: ${r.out.trim().split('\n').filter((l) => /^✗|===/.test(l)).slice(-4).join(' | ').slice(0, 700)}`]); console.log(`✗ ${s.id}: its hours are red, ${took()}`); continue }
+      proven.push(x)
+      console.log(`✓ ${s.id}: ${all.steps} steps of its prebuild, ${r.out.trim().split('\n').pop().replace(/^===\w+=== /, '')}; ${took()}`)
+    }
+  }))
+
+  const pins = []
+  if (!dry) for (const { s, dir, own } of proven) {
+    const tag = nextPatch(s.version)
+    if (!tag || ask(dir, 'ls-remote', '--tags', 'origin', `refs/tags/${tag}`)) { red.push([s.id, `no free next tag after ${s.version}`]); continue }
+    if (ask(dir, 'rev-parse', '-q', '--verify', `refs/tags/${tag}`) === null) git(dir, 'tag', '-a', tag, '-m', `${tag}: ${message}${own.length ? ` — with its own commit(s) ${own.join(', ')}` : ''}`)
+    push(dir, s.repo, tag)
+    // the pin at once: what is out on GitHub is never left without its line here when the next one stops
+    const commit = pin([[s.id, s.version, tag]])
+    pins.push(s.id)
+    console.log(`✓ ${s.id} ${s.version} → ${tag}, pinned in ${commit.slice(0, 7)}`)
+  }
+  for (const [id, files] of left) console.log(`===TEMPLATE_LEFT=== ${id}: ${files.join(', ')} — it changed them itself, the merge conflicts: mend it in ${id}'s clone and commit there`)
+  for (const [id, why] of red) console.log(`✗ ${id}: ${why}`)
+  if (red.length) console.log(`  the logs: ${logs}/<id>.log; mend in the element's clone, commit there, run again with --with-own-commits <id>`)
+  if (dry) console.log(`===TEMPLATE_DRY_${red.length ? 'RED' : 'OK'}=== rollout ${kind} ${version}: ${proven.length} proven and waiting in the workshop${red.length ? `, ${red.length} red` : ''}; nothing tagged, pushed or pinned`)
+  else console.log(`===TEMPLATE_ROLLOUT_${red.length ? 'RED' : 'OK'}=== ${pins.length} released and pinned${red.length ? `, ${red.length} red` : ''}${pins.length ? ` — push the core: git push origin main:workbench; the live folders: npm run services:install -- --only <id> for ${pins.join(', ')}` : ''}`)
+  return red.length ? 1 : 0
+}
