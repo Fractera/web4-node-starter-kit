@@ -80,11 +80,11 @@ async function prebuild(dir, log) {
 }
 
 /**
- * @param {{ root: string, kind: string, version: string, shop: string, templateRepo: string, services: any[], flag: (n: string) => string | null, has: (n: string) => boolean,
+ * @param {{ root: string, kind: string, version: string, shop: string, templates: string[], services: any[], flag: (n: string) => string | null, has: (n: string) => boolean,
  *   paths: string[], dry: boolean, nextPatch: (v: string) => string | null, push: (dir: string, repo: string, tag: string) => void, pin: (pins: [string, string, string][]) => string, zones?: string }} o
  * @returns {Promise<number>} the exit code
  */
-export async function rolloutInWorkshop({ root, kind, version, shop, templateRepo, services, flag, has, paths, dry, nextPatch, push, pin, zones = join(root, 'scripts', 'proofs-by-zone.mjs') }) {
+export async function rolloutInWorkshop({ root, kind, version, shop, templates, services, flag, has, paths, dry, nextPatch, push, pin, zones = join(root, 'scripts', 'proofs-by-zone.mjs') }) {
   const names = (n) => new Set(String(flag(n) ?? '').split(',').map((s) => s.trim()).filter(Boolean))
   const since = flag('--since'), only = names('--elements'), skip = names('--skip'), withOwn = names('--with-own-commits'), mark = `(template ${kind} ${version})`
   if (!since && !paths.length) { console.log('===TEMPLATE_USAGE=== rollout <kind> <vX.Y.Z> --in-workshop --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--with-own-commits a,b] [--dry]'); return 1 }
@@ -97,8 +97,9 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templateRep
   const greens = join(root, 'data', 'workshop', '.prebuild-green.json'), green = () => { try { return JSON.parse(readFileSync(greens, 'utf8')) } catch { return {} } }
   const ready = [], red = [], left = []
 
-  // a born element takes the template itself (`offer`), one without a home of its own is pushed nowhere
-  const mine = services.filter((s) => !s.born && s.repo && norm(s.repo) !== norm(templateRepo) && !skip.has(s.id) && (!only.size || only.has(s.id)))
+  // a born element takes the template itself (`offer`), one without a home of its own is pushed nowhere: a template's own clone is never touched here
+  const homes = new Set(templates.map(norm))
+  const mine = services.filter((s) => !s.born && s.repo && !homes.has(norm(s.repo)) && !skip.has(s.id) && (!only.size || only.has(s.id)))
   for (const id of only) if (!mine.some((s) => s.id === id)) red.push([id, 'no such element with a repository of its own here'])
   for (const s of mine) {
     const dir = cloneOf(root, s.repo), stood = bring(dir, s.repo, s.version, mark)
@@ -118,7 +119,7 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templateRep
     git(dir, 'add', '-A')
     // the guard of two places comes with the lines the element had before it: HEAD still stands without the guard, so git tells them apart
     if (ask(dir, 'cat-file', '-e', 'HEAD:scripts/check-two-places.mjs') === null && existsSync(join(dir, 'scripts', 'check-two-places.mjs'))) {
-      try { execFileSync(process.execPath, ['scripts/check-two-places.mjs', '--adopt'], { cwd: dir, env: clean, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { red.push([s.id, `check:two-places --adopt: ${String(e.stderr || e.message).trim().split('\n').pop()}`]) }
+      try { execFileSync(process.execPath, ['scripts/check-two-places.mjs', '--adopt'], { cwd: dir, env: clean, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { git(dir, 'add', '-A'); git(dir, 'reset', '-q', '--hard'); red.push([s.id, `check:two-places --adopt: ${String(e.stderr || e.stdout || e.message).trim().split('\n').pop()}`]); continue }
       git(dir, 'add', '-A')
     }
     const files = list(git(dir, 'diff', '--cached', '--name-only', 'HEAD')), waits = list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))
@@ -128,6 +129,9 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templateRep
     ready.push({ s, dir, own: stood.own })
     console.log(`· ${s.id} ${s.version}: ${files.length || 'no'} new file(s)${got.behind.length ? `, ${got.behind.length} were only behind` : ''}${got.steps.length ? `, prebuild + ${got.steps.map((x) => x.replace(/^node /, '')).join(', ')}` : ''}${stood.own.length ? `, with its own ${stood.own.join(', ')}` : ''}`)
   }
+
+  // a clone that came just now is let out by nobody unproven, like every other one (1036-2)
+  try { execFileSync(process.execPath, [join(import.meta.dirname, 'workshop-lock.mjs')], { env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) } catch (e) { console.log(`===TEMPLATE_FAIL=== ${String(e.stdout || e.message).trim()}`); return 1 }
 
   // two at a time: each one builds and lives through its days, and this machine has four cores
   const queue = [...ready], proven = []
