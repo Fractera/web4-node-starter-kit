@@ -28,9 +28,27 @@ An element's process stands beside the core, on the node's machine. Its PERSON l
 
 With it: «Everything runs on this computer» (core, §4), the two glossaries, `.claude/node-knowledge/` (local-node, computer-off), the skills' lines, the words on the screens of a node that stands on a server.
 **2. One door of the person's side.** What is kept in five places (`zone.json`, `person.json`, the HQ's places, «Браузер», the element's account) is asked through one reader by the element's id: a value or «not known», with no silent fall to the machine's or the architect's. The first tenant is part 4 of 1034: the core gives each element its person's hours at the start. Reuses the files as they are.
+**2a. THE PERSON'S CLOCK IS A STEP OF AN ELEMENT'S BIRTH (Roma, 29 December, 12:28, Telegram 5894).** His words: «Синхронизация часов должна стать одним из важнейших шагов при запуске нового элемента прежде всего потому что … крон события либо могут жить либо де факты всегда живут на сервере и если пользователь ставит во Владивостоке напоминания завтра в 14:00 речь идёт именно о Владивостоке а что запишет сервер?»
+He is right about where they live: `data/cron.json` in the element's folder, read once a minute by its own process. **Tried on his very case** (`logs/1035/ring.sh`, a server in Madrid, «tomorrow 14:00» said in Vladivostok):
+| The tree | Written | Rings in Vladivostok |
+|---|---|---|
+| v0.3.344, live today | `2026-12-30`, `14:00`, no zone | 23:00, nine hours late |
+| the same, the zone even known to the node | the same | 23:00: nobody reads it |
+| v0.3.345 (1034, ready, not out), the zone not asked | the same | 23:00 |
+| v0.3.345, the zone asked | the same | 14:00 |
+
+So 1034 cures it only where the zone is known, and NOBODY ASKS IT of an element's person: the card asks the architect alone (`start-cards.cjs:96`, `zone.get(root, 'build')`), the birth has no word of it, an element without a zone takes the architect's in silence. On this node one zone is written for twenty channels. `lib/cron/pen.mjs`, `parseAt`, says the mistake aloud: «on this computer's clock (the person's wall)».
+The shape (told to him, waits for his yes):
+- **At the birth:** the element's first step is its person's clock. The Mini App, the site or the connect page reads the zone of their device, one press confirms; who has the chat alone is asked «Сколько у вас сейчас времени?». The birth is not finished without it; until then the element takes no reminder with an hour: it asks first, never guesses.
+- **The entry carries its own zone and the exact moment** (`tz`, `at`), beside the wall words. The server rings by the moment, wherever it stands or moves to; a repeat counts each next time from the wall and the zone (summer time). The readers of other elements' calendars take it too: `element-calendar.cjs`, `all-clocks.cjs`, `main-agent-cli.mjs:1294`.
+- **The receipt says the place:** «завтра, 30 декабря, в 14:00 по Владивостоку».
+- **They moved:** the device's zone differs from the kept one when they open the app → one question; a repeat («каждый день в 8») goes with them, a date with an hour keeps its moment (my decision of 1034).
+- **The old entries** get the zone of their person once, before the element starts in the new way (part 5 of 1034).
+Proof: `ring.sh` on all four rows gives 14:00 or a refusal «the zone is not known»; never 23:00.
+
 **3. The lock on a plan.** A table «what is needed · whose it is · by which road it comes when the node is in Madrid and the person in Vladivostok». `npm run plan -- assess` refuses without it; `check:steps` refuses a plan of the core's own from 1035 on. The words «on this machine» of the gate change.
 **4. The lock on code,** `check:two-places` in the core and both templates, grown from `check:clock`: hour, day and zone of the machine; folders and programs of a desktop; `auth status`; a system's name deciding for the person; «this computer» said to a person. A lawful line carries `// @node — <why>`. Its red control.
-**5. The stand «Madrid–Vladivostok»,** grown from `proofs:zones`: the machine's zone and the person's differ BY TEN HOURS and none is Greenwich, no Chrome and no desktop at home, the system named Linux, the time limits of a slower machine. A lock on the way out: every push into a repository of Fractera from the workshop, never «by hand». On a person's server the tests of a commit run by one fixed clock and by the limits of that machine.
+**5. The stand «Madrid–Vladivostok»,** grown from `proofs:zones`: the machine's zone and the person's differ by nine hours in winter, eight in summer (Madrid, Vladivostok; «ten» told to him in 5892 was wrong), and none is Greenwich, no Chrome and no desktop at home, the system named Linux, the time limits of a slower machine. A lock on the way out: every push into a repository of Fractera from the workshop, never «by hand». On a person's server the tests of a commit run by one fixed clock and by the limits of that machine.
 **6. The acceptance.** What touches the person's device is «ready» only after a walk with the node on a server and the device elsewhere. The walk at home is a rehearsal.
 
 **The guarantee, honestly.** Held by locks: no plan without the table, no code with a known sign, nothing leaves the workshop unproven far away. Not promised: a sign nobody has met yet; it goes into the list of 4 and 5 the day it is met, for all elements at once.
