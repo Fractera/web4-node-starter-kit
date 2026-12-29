@@ -1510,7 +1510,10 @@ if (cmd === 'create') {
       '## Substeps',
       '',
       // 890-3 (Roma 2669, 2671: «дай мне гарантию что управление браузером будет активно»): a newborn says what it is ready with.
-      '0. Readiness — before anything else, each check once, no build: **skills** — the tool `skills_find` answers one query about your',
+      // 1036-4 (Roma, 2026-12-29, Telegram 5894: «Синхронизация часов должна стать одним из важнейших шагов при запуске нового элемента»)
+      '0. Your person\'s clock comes first: `npm run clock`. Nobody has confirmed it → `npm run clock -- ask`: the question goes into their',
+      '   chat with a key to the clock; until they answer no hour of theirs is kept, and you say nothing more about it. Then readiness —',
+      '   each check once, no build: **skills** — the tool `skills_find` answers one query about your',
       '   request; **memory** — `npm run memory -- recall "<your request in a few words>"` answers (off or silent → red, with its line);',
       '   **browser** — the Claude in Chrome tool `list_connected_browsers` names a browser (none or no tool → red, and your person gets',
       '   the onboarding of `act-for-the-person/references/browser-first-experience.md`); **marketplace** — `npm run a2a -- card market`',
@@ -1526,7 +1529,7 @@ if (cmd === 'create') {
       '',
       '## Done when',
       '',
-      '- the four readiness lines were said (substep 0);',
+      '- your person\'s clock is confirmed or asked about, the four readiness lines were said (substep 0);',
       '- step 2 is planned and waits for the «yes», or the questions are with the main agent;',
       '- `npm run check:product` and `npm run check:dev-docs` are green.',
       '',
@@ -1550,7 +1553,7 @@ if (cmd === 'create') {
         // 953 (Roma, 2026-12-11, Telegram 391 on fractera.ai: «Никакие тяжелые задачи такие как Quiz или риверс инжиниринг не запускаются без
         // явного требования пользователя»): a newborn waits for its person — it answers them and offers the quiz in one line, never runs it.
         '**Next action:** wait for your person\'s words; answer them and offer in one line what you can start (the quiz above); step 1 starts',
-        'only when they ask for it.',
+        'only when they ask for it. Their clock first: `npm run clock`, not confirmed yet → `npm run clock -- ask` (an hour is kept only by it).',
       ]),
       '',
       '**Queue:** empty.',

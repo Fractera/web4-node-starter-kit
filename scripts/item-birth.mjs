@@ -434,6 +434,8 @@ async function askAdmin() {
 const address = await connectAddress()
 stage(address.note)
 await askAdmin()
+// 1036-4 (Roma, 2026-12-29, Telegram 5894): the person of a custom element may live anywhere, and the machine does not know their hour
+if (!native) stage('первым делом его человек сверит часы: они стоят сверху на главном экране мини-приложения; до «Да, совпадает» элемент не поставит ни одного напоминания на час')
 // 553: новый элемент — в каталоге «Все проекты» у всех элементов, подключённых к CONFIG (по действию человека, не по таймеру).
 await require('../lib/web4-items/catalog-notify.cjs').notifyCatalog('birth', ROOT)
 say(`===BIRTH_OK=== ${id} port ${port} url ${address.url}${address.answers ? ` answers ${address.answers}` : ''}`)
