@@ -58,8 +58,12 @@ Write it into the step's plan as a table before the build; every touched cell ge
 | the release brings a new native element | it comes after the core, alone; it fails → only it stays out, the person hears its name, the next press brings it |
 | its last update died (`running`, a dead process) | the next press meets a node mended since: nothing set since then may be rolled back |
 | an element started by a hand from the core's process or an agent's terminal | it carries the core's environment and never reads its own (`npm run check:process-env`) |
+| an element sleeps, and somebody calls it while the elements or the core are being built | the call woke it into folders that stood aside, and the whole update went back (✗ 2026-12-30, fractera.ai, 1.3.52) → the stand's cases T, U, W, X |
+| its machine restarts in the middle of a core build, or a helper of the node comes back from a boot «stopped» | the core would start over half a build; nobody would wake the sleeping → `npm run test:boot`, `npm run test:wake-refused` |
 
 The update's own stand holds every row of the last table as a case: `scripts/node-update.test.mjs` (its head names them by letter); a new kind of node gets its case there first.
+Every state an element can be in (works · asleep · off · being built) × whatever can come from outside in those minutes (a call · a clock · the load rule) is a
+case of the stand, or it is named to the person as not proven. ✗ 2026-12-30: 46 cases of 46 were green, and not one of them had a sleeping element.
 GitHub runs that stand after every push of the core to Fractera's main. Read its answer before a server is updated, as you read the starter's: `gh run list -R
 Fractera/web4-node-starter-kit --branch main -L 1`. Red → the reason is found, and the stand runs here first, its cases side by side (`NODE_UPDATE_ONLY`,
 `NODE_UPDATE_PORTS`, six lanes at most). ✗ 2026-12-30: it was red from 1.3.49 to 1.3.52 for a control of our own test, nobody looked, and no case of it ran there.

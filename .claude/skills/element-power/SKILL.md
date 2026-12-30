@@ -58,6 +58,9 @@ It runs at the core's start, after a build, before an agent session and after a 
   choice of way, 670-8): `npm run a2a` of every element waits up to 30 s for a neighbour asleep by the rule, and a neighbour off by
   its person is refused at once with its reason — the registry door names `sleep: by-rule | off` (step 671). An outside order (a2a, plan 672) gets an A2A Task at once and never sees it.
 - **A calendar entry** — the core's minute clock wakes an asleep element 2 minutes before its entry, and the rule decides 5 minutes after it.
+- **While the core is being built nobody is woken** (1038-13): the closed lid stops the gatekeeper first and starts it last. A call in those
+  minutes is refused, the first one after the build wakes the element. `power … on` answers `===POWER_FAILED===` with its reason and leaves the
+  registry as it was: turn it on after the build. The load rule rests through a build or an update and looks again when it is over.
 
 ## Commands (from your folder)
 

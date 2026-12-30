@@ -23,6 +23,11 @@ to its record — or finishes it when its check had passed — and says so in on
 the update's last word like after any update: read `logs/node-update.log` (the recovery's lines follow the cut run's), never start a
 second recovery by hand while the state says `recover`.
 
+**The elements, not only the agents** (1038-13): the closed lid stops the gatekeeper of the sleeping elements and the elements' watch first and
+starts them last, so no call wakes an element into a build. After an update that went back, whoever worked before it works and whoever slept
+sleeps. A machine that restarts in the middle of a core build comes up on the previous build by itself, and 45 seconds after every start of the
+core the node looks who is to work and stands, and starts them: read the last lines of `logs/boot.log` before you raise anybody by hand.
+
 An element that says «done» while the build runs does not wake you — the closed lid would kill that session, and it is not on the
 return list. Its words wait in `data/node/held-for-main.json` and come to you after the build, good or failed, together with the
 work sessions it cut — even if you were asleep before it (step 696): the node wakes you with them; do what each line asks, then
