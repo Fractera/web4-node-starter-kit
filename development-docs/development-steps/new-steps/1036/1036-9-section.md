@@ -28,3 +28,9 @@
 - The plan is approved with his words (`npm run plan`, until 31 December 18:10 UTC); the agent started at 18:14 on Opus high, a clean window; the message is `logs/1036/geochron/task-b-start.txt`.
 - **Then:** its report → my look at its shots beside the still → the deploy of s1f03 → `npm run eyes` at 390 and 1440 on the live page → one picture from the phone to him.
 - 🔒 The section says «Геохрон считает по его часам» about every matter: it is true of the live door since 18:03; the cabin has to send the zones for it to be true on a phone, so my edit of the custom template goes on beside it.
+
+## 30 December, 18:40: the section is live
+
+- Its agent reported at 18:34: commits `775a4bb`, `0272ee2`, `6383bbf`, `523369d`; its checks 64 of 64, the film the same under three zones, four spoiled copies caught. Deployed by me at 18:37–18:40 (141 s, the service up), looked at on the live page at 390 and 1440 (`logs/1041/live-390.png`, `live-1440.png`): the same as the still. The one 401 of the console is `api/me` for a guest, the same on every element. Told him in 6361; its agent is turned off.
+- It differs from the still: on a phone the words of the note and of the drawer are larger and the drawer takes 80 % of the height. Not proven: smoothness on a real phone.
+- Left: two visible lines that call the counting of the day «the next step» (`day-<lang>.json` intro, B7 of `how-<lang>.json`), false since part A went live. The window of that agent stands at 310 thousand: clear it before the next task.
