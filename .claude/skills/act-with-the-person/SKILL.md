@@ -77,6 +77,11 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   A one-line command is copied as `! <command>`, ready for Claude Code's prompt (step 874; the owner, 2026-11-30: «я должен понимать
   базовый синтаксис … а другой клиент нет») — never write the «!» yourself and never tell them to add it. Plain text they paste elsewhere
   (a DNS value, a name) goes with `--copy-text`, copied as written.
+- **What they pass on to somebody else is a FILE of its own** (Roma, 2026-12-30, Telegram 6320: «нужно присылать отдельным файлом то что нужно
+  переслать и описание этого действия»): a task for another server's bot, a text for a person or an agent — `reply` with `files`, one tap
+  forwards it. The file is whole and speaks to its reader alone; to whom, when and what comes next stands in the message beside it, and the card
+  only names the file. ✗ that day the text stood in a card as `--copy-text`: on a phone it can be neither forwarded nor selected. That flag is
+  for a value pasted into a field.
 - One request per act. A request that no longer fits — `npm run ask-person -- drop <id>`; open ones — `npm run ask-person -- list`.
 - An element's agent has the same command from its template (761-16d): its window names the element, the press wakes that agent, and
   it closes its own card the same way (`done` / `again`).
