@@ -9,17 +9,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-30, 11:20: step 1038-9, Architecture and Home are written and shown; NOW, ON SONNET, their two temporary Russian copies; nothing goes out)
+## Letter to my next session — THE CURRENT ONE (2026-12-30, 11:20: step 1038-9, Architecture and Home are written and shown; their two temporary Russian copies are shown; STOP, his word is awaited; nothing goes out)
 
 **🔨 THE WORK NOW: `new-steps/1038/1038-9.md`, its log ends with where it stands.** In this order:
 1. ✓ The redraw is mended (`5be3c03`), the voice is finished on Opus (`0e055ab`); both told to him in 6227, with the samples. His 6224: Sonnet ONLY writes texts; portraits, instructions, skills, code are Opus.
 2. ✓ The two pages are written on Sonnet and on the show (clone `b81e8da`), sent to him with three pictures.
-3. **Next action (11:16: the switch to Sonnet is ordered; if you are Sonnet, start here at once).** **🔨 NOW, on Sonnet (his «Yes» of 11:13 to the card about 6228: «Главное опубликуй также на русском языке тем же навыкам и архитектуру также продублируй на русском языке тем же навыкам. Потом удали их»):**
-   - read `voice-of-the-guide` (in the clone, `.claude/skills/build-skills/skills/`), `logs/1038/ru/WORDS.md`, then the skill `humanizer`;
-   - write `logs/1038/ru/ru-home.md` and `logs/1038/ru/ru-architecture.md` in Russian: today they hold the ENGLISH text with their heads ready. Keep `name`, `title`, `order: 990`, `changed`; write `heading`, `answer`, the body. `## In short` and `## Questions` stay in English in the file (the code looks for them, the screen says «Коротко», «Вопросы»). `{{files}}` stays; `{{areas}}` is replaced by a numbered list of 28 lines in Russian, the numbers and folders of `guide/areas.json`. Fences `fan`, `road`, `files`: the shape and addresses stay, the words are Russian;
-   - `sh logs/1038/show-ru.sh` in the background (a minute), look at both by `npm run eyes` at 390;
-   - to him: the links `/ru-home` and `/ru-architecture` of the show, one line that the labels of the frame and of the menu there are English, and that both are deleted when he has read them. **Delete = `sh logs/1038/show-build.sh`**, then both addresses must answer 404;
-   - then `npm run session -- model opus`.
+3. ✓ 11:20, the two Russian copies are on the show (`/ru-home`, `/ru-architecture`) and sent to him. **When he says he has read them: `sh logs/1038/show-build.sh`**, then both addresses must answer 404. After the sending the session goes back to Opus (`npm run session -- model opus`).
 4. **⛔ STOP: his word on Architecture and Home is awaited** (sent 6230–6233). The other fifteen pages wait for his «да».
 - **His words of 10:46:** 6214 «Какой ещё media элементы ты не трогаешь», 6216 «У нас нет никакого элемента мы ещё ничего не создавали», 6217 «Или я чего-то опять не понимаю из твоих фантазий» → 6219: there is no media element, I make none. **The words «медиа-элемент» are not said to him again.**
 - **6221 (10:48):** «Всё верно Приступай к работе. Текста будешь писать моделью sonnet, добавь это сразу в требования конструкции. То есть любой нативный элемент который будет когда-либо создавать реальную задачу должен использовать тот навык для написания структуры текста какой ты сейчас создаёшь и при этом после этого работать только на модели Sonnet подтверди что ты меня понял» → 6223, confirmed. The rule is written: the template's texts pass (`.claude/modes/build-texts.md`), both skills, the law 5c of `starter-site`. Read as «the texts on Sonnet, the code on Opus», said to him so in 6223.
