@@ -34,7 +34,9 @@ const server = createServer((req, res) => {
   res.writeHead(200, { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
   res.end(JSON.stringify({ ok: true, reader: true, what: WHAT, startedAt, lines: tail() }))
 })
-server.on('error', () => process.exit(0)) // порт занят — молча: страница скажет «журнал недоступен»
+// Порт занят — страница скажет «журнал недоступен», а смотреть за сборкой чтец остаётся. ✗ 1038-12: до 30 декабря 2026 он здесь молча уходил, и оборванную
+// сборку некому было вернуть (с того же порта 25680 начинаются окна к серверу, `lib/hosting/window.mjs`). Проверка: `scripts/build-reader.test.mjs`.
+server.on('error', () => { if (!PARENT) process.exit(0) })
 server.listen(PORT, '127.0.0.1')
 
 const alive = (pid) => { try { process.kill(pid, 0); return true } catch { return false } }
@@ -50,5 +52,6 @@ function recoverAndExit() {
   } catch { /* открыть не вышло — человек: npm run serve:start */ }
   process.exit(0)
 }
-setInterval(() => { if (PARENT && !alive(PARENT)) recoverAndExit() }, 3000).unref()
+const watch = setInterval(() => { if (PARENT && !alive(PARENT)) recoverAndExit() }, 3000)
+if (!PARENT) watch.unref() // есть за кем смотреть — часы держат процесс и без страницы
 setTimeout(() => process.exit(0), 90 * 60_000).unref()
