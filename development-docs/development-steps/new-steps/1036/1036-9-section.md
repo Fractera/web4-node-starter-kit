@@ -19,3 +19,12 @@
 - **The words** are in `COPY` of `still.mjs`. His title was shortened to «Синхронизация часов ИИ-агента при перемещении между часовыми поясами»; told him.
 - **Said to him as a caveat:** «Личный Штаб» keeps one clock for a person and asks once after a landing (1036, part 6); two phones with two clocks at once are the picture of one day by two cities and not a screen of today.
 - Not drawn: the phone width (390), the English text. Both go with the code, by s1f03, after part A is live, together with `llms.txt`, `llms-full.txt`, `index.md` (6334).
+
+## 30 December, 18:14: his yes, and the work is handed to s1f03
+
+- **6342 (17:59, his turn), the answer to «Так? Если да, агент Геохрона соберёт анимацию и секцию и обновит llms.txt, llms-full.txt и index.md»:** «Отлично , продолжай».
+- The whole task lies in the element's data folder, `data/services/s1f03/1041-two-phones/`: `TASK.md` (his words, the film as one moment counted by two zones, what must hold, how it is proven), the two agreed pictures, `still.mjs`, `home.css`, `copy.json` (every word in Russian and English, six matters with their zones), `maps/` (six maps in two languages, `node logs/1041/maps-all.mjs <maplibre dist> <out>`).
+- Added by me to the still, inside his scene: names of the places for the film (Grand Central Oyster Bar, New Amsterdam Theatre, 40 W 40th St), the notes of all six matters, the table of the day for a screen reader and the twins. At the theatre the London phone shows Friday, 18 December, while New York shows Thursday.
+- The plan is approved with his words (`npm run plan`, until 31 December 18:10 UTC); the agent started at 18:14 on Opus high, a clean window; the message is `logs/1036/geochron/task-b-start.txt`.
+- **Then:** its report → my look at its shots beside the still → the deploy of s1f03 → `npm run eyes` at 390 and 1440 on the live page → one picture from the phone to him.
+- 🔒 The section says «Геохрон считает по его часам» about every matter: it is true of the live door since 18:03; the cabin has to send the zones for it to be true on a phone, so my edit of the custom template goes on beside it.
