@@ -131,10 +131,11 @@ try {
   // an element's own repository: a passport, an env example, a lock, and a build.mjs that makes a standalone server — or breaks
   // 1038-13: born asleep, as the mail and the browser are — it wakes on a call
   const SLEEPS = { default: 'off', asleep: true, wakeOnCall: true, switch: 'auto', reason: { en: 'It sleeps until a call', ru: 'Спит до первого вызова' } }
+  const NAPS = { default: 'on', switch: 'auto', wakeOnCall: true } // it works, and the load rule may put it to sleep
   const PRE = { zonetest: 'node check.mjs && node zone.test.mjs', badcheck: 'node check.mjs' }
   const elementFiles = (dir, id, port, version, how, { one = false } = {}) => {
     // `one` — an element with ONE build folder (no distDirEnv): the installer copies its standalone aside before the build (standalone-prev)
-    writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port }, ...(how === 'sleeps' ? { power: SLEEPS } : {}) }, null, 2) + '\n')
+    writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port }, ...(how === 'sleeps' ? { power: SLEEPS } : how === 'naps' ? { power: NAPS } : {}) }, null, 2) + '\n')
     writeFileSync(join(dir, '.gitignore'), '.env\nnode_modules\n.next*\n.install-stamp.json\n') // as the real ones: the packages moved aside are NOT in it
     writeFileSync(join(dir, '.env.example'), `# kind: derived\nPORT=\n${/^(asks|needs)$/.test(how) ? 'GAMMA_URL=\n' : ''}# kind: own\nGREETING=hello\n`)
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: id, version: version.slice(1), private: true, scripts: { ...(PRE[how] ? { prebuild: PRE[how] } : {}), build: 'node build.mjs' } }, null, 2) + '\n')
@@ -156,7 +157,7 @@ try {
   }
   const alphaWork = join(base, 'alpha-work'); mkdirSync(alphaWork)
   git(alphaWork, 'init', '-q', '-b', 'main')
-  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck'], ['v0.0.8', 'asks'], ['v0.0.9', 'needs'], ['v0.1.0', 'sleeps'], ['v0.1.1', 'sleeps']]) {
+  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck'], ['v0.0.8', 'asks'], ['v0.0.9', 'needs'], ['v0.1.0', 'sleeps'], ['v0.1.1', 'sleeps'], ['v0.2.0', 'naps'], ['v0.2.1', 'naps']]) {
     elementFiles(alphaWork, 'alpha', ALPHA, v, how)
     git(alphaWork, 'add', '-A'); git(alphaWork, ...T('commit', '-q', '-m', v)); git(alphaWork, 'tag', v)
   }
@@ -981,11 +982,11 @@ try {
   // return started nobody it had nothing to give back)
   const NEXT = (process.env.NODE_UPDATE_PINS ?? 'v0.1.1,v1.1.0').split(',')
   const pins = (w, a, b) => inRegistry(w, (l) => l.map((x) => ({ ...x, version: { alpha: a, beta: b }[x.id] ?? x.version })))
-  /** A node whose two natives were born asleep and work now: calls woke them, nobody chose anything by word. */
-  const sleepers = async (name) => {
-    const at = commitOn(BASE, 'two natives that are born asleep', (w) => pins(w, 'v0.1.0', 'v1.1.0'))
+  /** A node whose two natives were born asleep and work now: calls woke them, nobody chose anything by word. `alpha`: its version now and next. */
+  const sleepers = async (name, alpha = ['v0.1.0', NEXT[0]]) => {
+    const at = commitOn(BASE, 'two natives that are born asleep', (w) => pins(w, alpha[0], 'v1.1.0'))
     const n = await prepare(name, (d) => { git(d, 'fetch', '-q', 'origin'); git(d, 'reset', '-q', '--hard', at); appendFileSync(join(d, 'development-docs', 'development-steps', 'current-steps.md'), '\nThe node itself.\n') }, { awake: ['alpha', 'beta'] })
-    commitOn(at, 'the next release', (w) => { wholeTree(w); pins(w, ...NEXT); appendFileSync(join(w, 'README.md'), '\nThe next release.\n') })
+    commitOn(at, 'the next release', (w) => { wholeTree(w); pins(w, alpha[1], NEXT[1]); appendFileSync(join(w, 'README.md'), '\nThe next release.\n') })
     return n
   }
   const entryIn = (n, id) => JSON.parse(readFileSync(join(n.dir, REG), 'utf8')).services.find((x) => x.id === id)
@@ -997,6 +998,7 @@ try {
   await t('(T) two asleep, the first called in the middle of the core\'s build → the update ends new, both sleep under guard, a first call wakes each', async () => {
     const n = await sleepers('tt'); const c = called('tt')
     const r = update(n, c.env)
+    assert.equal(c.said(), 'ECONNREFUSED', 'the caller meets a closed door for the time of the build')
     assert.equal(state(n.dir).state, 'done', await seen(n, r))
     for (const id of ['alpha', 'beta']) assert.equal(entryIn(n, id).off?.asleep, true, `${id} sleeps${await seen(n, r)}`)
     const l = await check.look(n.dir)
@@ -1018,6 +1020,40 @@ try {
     assert.equal(await versionAt(ALPHA), NEXT[0], await seen(n, r)); assert.equal(await versionAt(BETA), NEXT[1], await seen(n, r))
     assert.equal(state(n.dir).check?.failures?.length ?? 0, 0, await seen(n, r))
     if (process.env.NODE_UPDATE_SHOW) console.log(await seen(n, r))
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  /** Asleep in earnest, as the load rule or an install leaves it: the mark, no process, the port under guard. */
+  const toBed = async (n, id, { byRule }) => {
+    const r = spawnSync(process.execPath, [join(n.dir, 'scripts', 'element-power.mjs'), id, 'off', 'memory is short', '--by-rule'], { cwd: n.dir, env: n.env, encoding: 'utf8', windowsHide: true })
+    assert.match(r.stdout, /===POWER_OFF===/, r.stdout + r.stderr)
+    if (!byRule) {
+      const reg = JSON.parse(readFileSync(join(n.dir, REG), 'utf8'))
+      reg.services.find((x) => x.id === id).off = { reason: SLEEPS.reason, at: new Date().toISOString(), byDefault: true, asleep: true }
+      writeFileSync(join(n.dir, REG), JSON.stringify(reg, null, 2) + '\n')
+    }
+    await until(async () => (await check.look(n.dir)).elements.find((e) => e.id === id)?.guarded === true, 20_000, `${id} to sleep under guard`)
+  }
+  await t('(W) one that sleeps is called in the middle of its own build → born asleep, it sleeps under guard on the new version; put to sleep by the load rule, it works on the new one', async () => {
+    for (const [name, versions, byRule] of [['wb', ['v0.1.0', 'v0.1.1'], false], ['wr', ['v0.2.0', 'v0.2.1'], true]]) {
+      const n = await sleepers(name, versions); const said = join(base, `call-${name}`)
+      await toBed(n, 'alpha', { byRule }); await toBed(n, 'beta', { byRule: false })
+      const r = update(n, { FAKE_ITEM_CALL: `alpha:${ALPHA}`, FAKE_CORE_CALL_SAID: said })
+      assert.equal(readFileSync(said, 'utf8'), 'taken', 'the gatekeeper stands at its port in this stage')
+      assert.equal(state(n.dir).state, 'done', await seen(n, r))
+      const l = await check.look(n.dir)
+      assert.deepEqual(l.elements.filter((e) => e.guarded !== undefined).map((e) => [e.id, e.guarded]), byRule ? [['beta', true]] : [['alpha', true], ['beta', true]], await seen(n, r))
+      assert.equal(entryIn(n, 'alpha').off?.asleep, byRule ? undefined : true, await seen(n, r))
+      assert.equal(await versionAt(ALPHA), versions[1], await seen(n, r)); assert.equal(await versionAt(BETA), NEXT[1], await seen(n, r))
+      killAll(n.env.PM2_STUB_STATE)
+    }
+  })
+  await t('(X) both work, neither version moves, the core\'s build fails → the whole node back, and both work again', async () => {
+    const n = await sleepers('xx', ['v0.1.0', 'v0.1.0'])
+    const r = update(n, { FAKE_CORE_BUILD: 'fail' }); const s = state(n.dir)
+    assert.equal(`${s.state} at ${s.stage}, returned ${s.returned}`, 'failed at core, returned true', await seen(n, r))
+    for (const id of ['alpha', 'beta']) assert.equal(entryIn(n, id).off, undefined, `${id} works${await seen(n, r)}`)
+    assert.ok(check.verdict(null, await check.look(n.dir)).ok, await seen(n, r))
+    assert.equal(await versionAt(ALPHA), 'v0.1.0'); assert.equal(await versionAt(BETA), 'v1.1.0')
     killAll(n.env.PM2_STUB_STATE)
   })
   // the whole day of that server, on its own two releases alone: the fall, a return that leaves the two silent, both woken by hand, then the way

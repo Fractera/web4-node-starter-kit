@@ -5,9 +5,9 @@
 // 1038-13: FAKE_CORE_CALL=<port> — in the middle of the build somebody calls that port of the node (a neighbour, a visitor); what came of the
 // call goes into FAKE_CORE_CALL_SAID, and the build goes on for FAKE_CORE_CALL_MS more (6 s), as a real one does for minutes.
 import { randomBytes } from 'node:crypto'
-import { connect } from 'node:net'
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { callInTheMiddle } from './call.mjs'
 
 const [tool, verb] = process.argv.slice(2)
 if (tool !== 'next' || verb !== 'build') process.exit(0)
@@ -15,14 +15,7 @@ try { for (const n of readdirSync('.next')) if (n !== 'cache') rmSync(join('.nex
 if (process.env.FAKE_CORE_BUILD === 'fail') { console.error('test: next build fails'); process.exit(1) }
 if (process.env.FAKE_CORE_BUILD === 'hang') { writeFileSync(process.env.FAKE_HANG_MARK, String(process.pid)); setInterval(() => {}, 1 << 30) }
 else {
-if (process.env.FAKE_CORE_CALL) {
-  const said = await new Promise((done) => {
-    const c = connect(Number(process.env.FAKE_CORE_CALL), '127.0.0.1', () => { c.write('GET /api/health HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n'); done('taken') })
-    c.on('error', (e) => done(e.code ?? 'error'))
-  })
-  writeFileSync(process.env.FAKE_CORE_CALL_SAID, said)
-  await new Promise((r) => setTimeout(r, Number(process.env.FAKE_CORE_CALL_MS) || 6000))
-}
+if (process.env.FAKE_CORE_CALL) await callInTheMiddle(process.env.FAKE_CORE_CALL)
 const id = randomBytes(6).toString('hex')
 mkdirSync(join('.next', 'server', 'app'), { recursive: true })
 mkdirSync(join('.next', 'static', 'chunks'), { recursive: true })

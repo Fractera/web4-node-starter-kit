@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { callInTheMiddle } from './call.mjs'
 
 const [cmd, script] = process.argv.slice(2)
 // the interval keeps the process alive; the await stops the module right here — without it the lines below ran and npm answered 0
@@ -32,6 +33,9 @@ if (cmd === 'run' && script === 'build' && existsSync('build.mjs')) {
   // 1032: as the real npm — the folder's own `prebuild` first, unless the caller ran it itself (`--ignore-scripts`)
   const pre = process.argv.includes('--ignore-scripts') ? null : JSON.parse(readFileSync('package.json', 'utf8')).scripts?.prebuild
   if (pre) { const p = spawnSync(pre, { shell: true, stdio: 'inherit', env: process.env, windowsHide: true }); if (p.status !== 0) process.exit(p.status ?? 1) }
+  // 1038-13: FAKE_ITEM_CALL=<id>:<port> — in the middle of that element's build somebody calls the port, as FAKE_CORE_CALL does in the core's
+  const [who, port] = (process.env.FAKE_ITEM_CALL ?? '').split(':')
+  if (who && process.cwd().split(/[\\/]/).includes(who)) await callInTheMiddle(port)
   process.exit(spawnSync(process.execPath, ['build.mjs'], { stdio: 'inherit', env: process.env, windowsHide: true }).status ?? 1)
 }
 process.exit(0)

@@ -94,7 +94,7 @@ keeper?.kill()
 await t('the lid stops the gatekeeper and the elements\' watch first and starts them last; a wake it cut in two is finished; a record with no names goes', () => {
   const lid = lib('deploy/quiet-build.cjs'), say = () => {}
   const HELPERS = ['fractera-gatekeeper', 'fractera-elements-watch'], REST = ['fractera-web4', svc('alpha')]
-  node.killAll(); rmSync(env.PM2_STUB_STATE)
+  node.killAll(); rmSync(env.PM2_STUB_STATE, { force: true })
   for (const n of [...REST, ...HELPERS]) kit('start', 'ecosystem.config.cjs', '--only', n) // gamma is on in the registry, and pm2 does not know it
   let from = node.calls().at
   lid.closeLid(root, say)
