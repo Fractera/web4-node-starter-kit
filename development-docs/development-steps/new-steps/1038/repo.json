@@ -1,7 +1,24 @@
 {
   "what": "The face of the repository Fractera/fractera-native-item-starter on GitHub: set by `gh repo edit` in the same minute as the push of the new tree, after Roma's yes, then read back",
-  "description": "Self-hosted AI tool server: one service does covers, texts and voice-overs for all your apps, each app pays with its own key, and a Claude Code agent inside builds the tools you ask for.",
+  "description": "AI tool server starter kit: an empty native element of Fractera that does one kind of work for all your apps. Connect each service once, choose who pays, and tell the Claude Code agent inside which tools to add.",
   "homepage": "https://fractera.ai/en/starters/service-template",
   "homepageWhenOpen": "https://<name>.fractera.ai, the name is his",
-  "topics": ["ai-tools", "ai-tool-server", "tool-server", "self-hosted", "claude-code", "ai-agents", "agent-tools", "microservices", "internal-tools", "open-source", "nextjs", "typescript", "nodejs", "telegram-bot", "starter-kit", "fractera"]
+  "topics": [
+    "ai-tools",
+    "ai-tool-server",
+    "tool-server",
+    "self-hosted",
+    "claude-code",
+    "ai-agents",
+    "agent-tools",
+    "microservices",
+    "internal-tools",
+    "open-source",
+    "nextjs",
+    "typescript",
+    "nodejs",
+    "telegram-bot",
+    "starter-kit",
+    "fractera"
+  ]
 }
