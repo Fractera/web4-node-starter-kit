@@ -22,6 +22,8 @@ const paths = require('../lib/web4-items/paths.cjs')
 const { readElementProps } = require('../lib/web4-items/element-props.cjs')
 const { visibilityOf } = require('../lib/web4-items/element-web4.cjs')
 const calendar = require('../lib/web4-items/element-calendar.cjs')
+const { wallAt } = require('../lib/node/moment.cjs')
+const { placeWord } = require('../lib/node/person-side.cjs')
 const { availableMb, LIMITS } = require('../lib/free-memory.cjs')
 const { busyOf } = require('../lib/node/element-busy.cjs')
 
@@ -46,13 +48,18 @@ const services = power.readRegistry(ROOT).services || []
 const propsOf = new Map(services.map((s) => [s.id, readElementProps(paths.entryDir(s)) || {}]))
 const callers = (id) => services.filter((s) => (propsOf.get(s.id).calls || []).includes(id)).map((s) => s.id)
 
+// The hour as it was said, by the clock of that element's person, with its place (CLAUDE.md §3, «Cron»). ✗ 1038-13: since 1036-8 this line asked the calendar for
+// two helpers it no longer had, the command fell at the first element with an entry ahead, and the load rule was silent from that day on every node.
+const saidOf = (at, tz) => { const w = wallAt(+at, tz); return `${w.start} ${w.time}, ${placeWord(tz)}` }
+
 const rows = services.map((s) => {
   const props = propsOf.get(s.id)
   const pw = props.power || {}
   const server = apps.get(`fractera-svc-${s.id}`)
   const legacyWatch = apps.get(`fractera-svc-${s.id}-watch`)
   const off = power.offOf(s)
-  const next = calendar.nextDue(calendar.readPlan(paths.entryDir(s), { root: ROOT, id: s.id }))
+  const plan = calendar.readPlan(paths.entryDir(s), { root: ROOT, id: s.id })
+  const next = calendar.nextDue(plan)
   const own = readJson(path.join(ROOT, 'data', 'services', s.id, 'domain.json'))?.domain || null
   const address = paths.addressOf(s.id) || s.id
   return {
@@ -66,7 +73,7 @@ const rows = services.map((s) => {
     asleep: power.asleep(s), // it wakes on a call: put to bed by the rule, or born asleep
     offMb: Number.isFinite(off?.mb) ? off.mb : null,
     mb: (server?.mb || 0) + (legacyWatch?.mb || 0),
-    nextEntry: next ? { at: next.at.toISOString(), local: `${calendar.ymd(next.at)} ${calendar.hm(next.at)}`, id: next.schedule.id, event: next.schedule.event } : null,
+    nextEntry: next ? { at: next.at.toISOString(), local: saidOf(next.at, next.schedule.tz ?? plan.wall), id: next.schedule.id, event: next.schedule.event } : null,
     web4: visibilityOf(s.id, ROOT) === 'network',
     publicAddress: own ? `https://${own}` : zone ? `https://${address}.${zone}` : null,
     calledBy: callers(s.id),

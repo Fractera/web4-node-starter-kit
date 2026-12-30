@@ -63,6 +63,7 @@ if (process.env.GITHUB_ACTIONS === 'true' && process.platform === 'linux' && /^n
   process.exit(real.status ?? 1)
 }
 const check = createRequire(import.meta.url)('../lib/deploy/node-check.cjs')
+const power = createRequire(import.meta.url)('../lib/web4-items/element-power.cjs')
 const base = realpathSync(mkdtempSync(join(tmpdir(), 'node-update-test-')))
 const T = (...a) => ['-c', 'user.name=Test', '-c', 'user.email=test@test.invalid', ...a]
 const git = (cwd, ...a) => {
@@ -128,10 +129,12 @@ try {
   assert.equal(spawnSync('tar', ['-xf', '-'], { cwd: work, input: tar.stdout }).status, 0)
 
   // an element's own repository: a passport, an env example, a lock, and a build.mjs that makes a standalone server — or breaks
+  // 1038-13: born asleep, as the mail and the browser are — it wakes on a call
+  const SLEEPS = { default: 'off', asleep: true, wakeOnCall: true, switch: 'auto', reason: { en: 'It sleeps until a call', ru: 'Спит до первого вызова' } }
   const PRE = { zonetest: 'node check.mjs && node zone.test.mjs', badcheck: 'node check.mjs' }
   const elementFiles = (dir, id, port, version, how, { one = false } = {}) => {
     // `one` — an element with ONE build folder (no distDirEnv): the installer copies its standalone aside before the build (standalone-prev)
-    writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port } }, null, 2) + '\n')
+    writeFileSync(join(dir, 'OWN-SERVICE-PROPS.json'), JSON.stringify({ id, name: id, env: { file: '.env', example: '.env.example' }, runtime: one ? { build: true } : { build: true, distDirEnv: 'NEXT_DIST_DIR' }, health: { path: '/api/health' }, port: { desired: port }, ...(how === 'sleeps' ? { power: SLEEPS } : {}) }, null, 2) + '\n')
     writeFileSync(join(dir, '.gitignore'), '.env\nnode_modules\n.next*\n.install-stamp.json\n') // as the real ones: the packages moved aside are NOT in it
     writeFileSync(join(dir, '.env.example'), `# kind: derived\nPORT=\n${/^(asks|needs)$/.test(how) ? 'GAMMA_URL=\n' : ''}# kind: own\nGREETING=hello\n`)
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: id, version: version.slice(1), private: true, scripts: { ...(PRE[how] ? { prebuild: PRE[how] } : {}), build: 'node build.mjs' } }, null, 2) + '\n')
@@ -153,7 +156,7 @@ try {
   }
   const alphaWork = join(base, 'alpha-work'); mkdirSync(alphaWork)
   git(alphaWork, 'init', '-q', '-b', 'main')
-  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck'], ['v0.0.8', 'asks'], ['v0.0.9', 'needs']]) {
+  for (const [v, how] of [['v0.0.1', 'good'], ['v0.0.2', 'good'], ['v0.0.3', 'nobuild'], ['v0.0.4', 'door404'], ['v0.0.5', 'hang'], ['v0.0.6', 'zonetest'], ['v0.0.7', 'badcheck'], ['v0.0.8', 'asks'], ['v0.0.9', 'needs'], ['v0.1.0', 'sleeps'], ['v0.1.1', 'sleeps']]) {
     elementFiles(alphaWork, 'alpha', ALPHA, v, how)
     git(alphaWork, 'add', '-A'); git(alphaWork, ...T('commit', '-q', '-m', v)); git(alphaWork, 'tag', v)
   }
@@ -162,8 +165,8 @@ try {
   const tagCommit = (v) => git(alphaWork, 'rev-parse', `${v}^{commit}`)
   const betaWork = join(base, 'beta-work'); mkdirSync(betaWork)
   git(betaWork, 'init', '-q', '-b', 'main')
-  for (const v of ['v1.0.0', 'v1.0.1']) {
-    elementFiles(betaWork, 'beta', BETA, v, 'good', { one: true })
+  for (const [v, how] of [['v1.0.0', 'good'], ['v1.0.1', 'good'], ['v1.1.0', 'sleeps'], ['v1.1.1', 'sleeps']]) {
+    elementFiles(betaWork, 'beta', BETA, v, how, { one: true })
     git(betaWork, 'add', '-A'); git(betaWork, ...T('commit', '-q', '-m', v)); git(betaWork, 'tag', v)
   }
   const BETA_GIT = join(base, 'beta.git')
@@ -262,9 +265,10 @@ try {
 
   // ── 873-2: a node that runs — installed elements, a built core, processes up ───────────────────────────────────────────────────
   const vectorsSha = JSON.parse(readFileSync(join(REPO, 'lib', 'agent-kit', 'skills', 'catalog', 'release.json'), 'utf8')).vectorsSha
-  async function prepare(name, own, { deleted = [] } = {}) {
+  async function prepare(name, own, { deleted = [], awake = [] } = {}) {
     const dir = node(name, own)
-    const e = { ...env, PM2_STUB_STATE: join(base, `pm2-${name}.json`), FAKE_NPM_PREBUILD: 'pass' }
+    // 1038-13: `awake` — born asleep, woken since by a call, as on fractera.ai; there the node's own gatekeeper and watch really run
+    const e = { ...env, PM2_STUB_STATE: join(base, `pm2-${name}.json`), FAKE_NPM_PREBUILD: 'pass', ...(awake.length ? { PM2_STUB_REAL: 'fractera-gatekeeper,fractera-elements-watch' } : {}) }
     stubs.push(e.PM2_STUB_STATE)
     copyFileSync(join(dir, '.env.local.example'), join(dir, '.env.local'))
     writeFileSync(join(dir, 'logs', 'runtime.json'), JSON.stringify({ port: CORE, hostname: '127.0.0.1' }) + '\n')
@@ -279,6 +283,7 @@ try {
     const inst = spawnSync(process.execPath, [join(dir, 'scripts', 'services-install.mjs')], { cwd: dir, env: e, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
     assert.equal(inst.status, 0, `the first install: ${inst.stdout.slice(-2500)}${inst.stderr.slice(-800)}`)
     assert.equal(spawnSync(process.execPath, [join(KIT, 'fake-npx.mjs'), 'next', 'build'], { cwd: dir, windowsHide: true }).status, 0)
+    for (const id of awake) power.setOn(id, dir, { byRule: true })
     // as on a real node: the elements, the core, and the two watchers the installer would otherwise start during the update
     for (const app of ['fractera-svc-alpha', 'fractera-svc-beta', 'fractera-svc-solo', 'fractera-web4', 'fractera-elements-watch', 'fractera-gatekeeper']) {
       assert.equal(spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), 'start', 'ecosystem.config.cjs', '--only', app], { cwd: dir, env: e, windowsHide: true }).status, 0, app)
@@ -958,6 +963,77 @@ try {
     assert.equal(s.state, 'done', `${s.reason}${tail(good.r)}`)
     const g = oneChat(good.calls(), s.told, good.r, 0)
     assert.match(g.sent[1].text, /^🔧 Ядро собирается с /, 'the build speaks for itself, and rings'); assert.match(s.told.text, /^🟢 Узел обновлён[^]*«gamma»/)
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  // ── 1038-13: an element that sleeps is called in the middle of the core's build (✗ fractera.ai, 2026-12-30) ─────────────────────────
+  // `NODE_UPDATE_TREE=51ace98db NODE_UPDATE_TO=fef9a965f` — the road of that very server: a node of 1.3.51 updates to 1.3.52. There (T) is red
+  // in the server's own words, and (U) is the way that was given to its person.
+  const TO = process.env.NODE_UPDATE_TO
+  const wholeTree = (w) => {
+    if (!TO) return
+    const registry = readFileSync(join(w, REG))
+    git(w, 'rm', '-r', '-q', '--', '.')
+    const files = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', TO], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
+    assert.equal(files.status, 0, String(files.stderr)); assert.equal(spawnSync('tar', ['-xf', '-'], { cwd: w, input: files.stdout }).status, 0)
+    writeFileSync(join(w, REG), registry); git(w, 'add', '-A')
+  }
+  // the pins of the next release: one of the two moves, the other stays (✗ on that server neither moved: `NODE_UPDATE_PINS=v0.1.0,v1.1.0`, and a
+  // return started nobody it had nothing to give back)
+  const NEXT = (process.env.NODE_UPDATE_PINS ?? 'v0.1.1,v1.1.0').split(',')
+  const pins = (w, a, b) => inRegistry(w, (l) => l.map((x) => ({ ...x, version: { alpha: a, beta: b }[x.id] ?? x.version })))
+  /** A node whose two natives were born asleep and work now: calls woke them, nobody chose anything by word. */
+  const sleepers = async (name) => {
+    const at = commitOn(BASE, 'two natives that are born asleep', (w) => pins(w, 'v0.1.0', 'v1.1.0'))
+    const n = await prepare(name, (d) => { git(d, 'fetch', '-q', 'origin'); git(d, 'reset', '-q', '--hard', at); appendFileSync(join(d, 'development-docs', 'development-steps', 'current-steps.md'), '\nThe node itself.\n') }, { awake: ['alpha', 'beta'] })
+    commitOn(at, 'the next release', (w) => { wholeTree(w); pins(w, ...NEXT); appendFileSync(join(w, 'README.md'), '\nThe next release.\n') })
+    return n
+  }
+  const entryIn = (n, id) => JSON.parse(readFileSync(join(n.dir, REG), 'utf8')).services.find((x) => x.id === id)
+  const lineOf = (n, file) => { try { return readFileSync(join(n.dir, 'logs', file), 'utf8') } catch { return '' } }
+  const versionAt = async (port) => (await (await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(20_000) })).json()).version
+  const called = (name) => { const said = join(base, `call-${name}`); return { said: () => readFileSync(said, 'utf8'), env: { FAKE_CORE_CALL: String(ALPHA), FAKE_CORE_CALL_SAID: said, ...(process.env.NODE_UPDATE_CALL_MS ? { FAKE_CORE_CALL_MS: process.env.NODE_UPDATE_CALL_MS } : {}) } } }
+  /** What the server's own report showed: the state, the look in words, the gatekeeper's log. */
+  const seen = async (n, r) => `\n${state(n.dir).state} at ${state(n.dir).stage}: ${state(n.dir).reason}\n${check.words(await check.look(n.dir)).join('\n')}\n--- gatekeeper.log\n${lineOf(n, 'gatekeeper.log')}--- the update${tail(r)}`
+  await t('(T) two asleep, the first called in the middle of the core\'s build → the update ends new, both sleep under guard, a first call wakes each', async () => {
+    const n = await sleepers('tt'); const c = called('tt')
+    const r = update(n, c.env)
+    assert.equal(state(n.dir).state, 'done', await seen(n, r))
+    for (const id of ['alpha', 'beta']) assert.equal(entryIn(n, id).off?.asleep, true, `${id} sleeps${await seen(n, r)}`)
+    const l = await check.look(n.dir)
+    assert.deepEqual(l.elements.filter((e) => e.guarded !== undefined).map((e) => [e.id, e.guarded]), [['alpha', true], ['beta', true]], await seen(n, r))
+    assert.equal(await versionAt(ALPHA), NEXT[0], await seen(n, r)); assert.equal(await versionAt(BETA), NEXT[1], await seen(n, r))
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(U) the same call, both turned on by the person\'s word before the update → new, both work, nobody sleeps and nobody is at their ports', async () => {
+    const n = await sleepers('uu'); const c = called('uu')
+    for (const id of ['alpha', 'beta']) {
+      const on = spawnSync(process.execPath, [join(n.dir, 'scripts', 'element-power.mjs'), id, 'on'], { cwd: n.dir, env: n.env, encoding: 'utf8', windowsHide: true })
+      assert.match(on.stdout, new RegExp(`===POWER_ON=== ${id} answers /api/health → 200`), on.stdout + on.stderr)
+      assert.ok(entryIn(n, id).powerChosenAt, `${id}: the choice of a person is written`)
+    }
+    const r = update(n, c.env)
+    assert.equal(c.said(), 'ECONNREFUSED', 'the caller meets a closed door for the time of the build')
+    assert.equal(state(n.dir).state, 'done', await seen(n, r))
+    for (const id of ['alpha', 'beta']) assert.equal(entryIn(n, id).off, undefined, `${id} works${await seen(n, r)}`)
+    assert.equal(await versionAt(ALPHA), NEXT[0], await seen(n, r)); assert.equal(await versionAt(BETA), NEXT[1], await seen(n, r))
+    assert.equal(state(n.dir).check?.failures?.length ?? 0, 0, await seen(n, r))
+    if (process.env.NODE_UPDATE_SHOW) console.log(await seen(n, r))
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  // the whole day of that server, on its own two releases alone: the fall, a return that leaves the two silent, both woken by hand, then the way
+  if (TO) await t('(V) fractera.ai, 2026-12-30: the fall, the two woken by hand, both turned on by word, the same update pressed again → new', async () => {
+    const n = await sleepers('vv'); const c = called('vv')
+    const first = update(n, c.env); const fell = state(n.dir)
+    assert.equal(`${fell.state} at ${fell.stage}, returned ${fell.returned}`, 'failed at verify, returned false', await seen(n, first))
+    console.log(`      the fall: ${fell.reason}`)
+    for (const more of [['--by-rule'], []]) for (const id of ['alpha', 'beta']) {
+      const on = spawnSync(process.execPath, [join(n.dir, 'scripts', 'element-power.mjs'), id, 'on', ...more], { cwd: n.dir, env: n.env, encoding: 'utf8', windowsHide: true })
+      assert.match(on.stdout, new RegExp(`===POWER_ON=== ${id} answers /api/health → 200`), on.stdout + on.stderr)
+    }
+    const r = update(n, c.env)
+    assert.equal(state(n.dir).state, 'done', await seen(n, r))
+    assert.equal(await versionAt(ALPHA), NEXT[0], await seen(n, r)); assert.equal(await versionAt(BETA), NEXT[1], await seen(n, r))
+    if (process.env.NODE_UPDATE_SHOW) console.log(await seen(n, r))
     killAll(n.env.PM2_STUB_STATE)
   })
   await t('(m) the one word: done, returned and not fully returned in the person\'s language; a held build message is taken by it', async () => {

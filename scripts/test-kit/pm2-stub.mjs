@@ -7,8 +7,10 @@
 // folder is gone — a cut core build had moved the elements aside — is listed errored, as pm2 would show it).
 // 1032: a process keeps the environment of whoever STARTED it from the ecosystem file (a restart by its name does not renew it), and pm2 shows
 // it: `marked` — it was started with the core's own mark `__NEXT_PROCESSED_ENV`, with which an element's Next never reads its own file.
+// 1038-13: `PM2_STUB_REAL=<names by comma>` — these helpers of the node really run too (the gatekeeper of the sleeping elements, the elements'
+// watch), the node's own code, their words in the file the ecosystem names. ✗ For a month the stand only listed them, and no case saw what they do.
 import { spawn } from 'node:child_process'
-import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,6 +18,7 @@ import { fileURLToPath } from 'node:url'
 const STATE = process.env.PM2_STUB_STATE
 if (!STATE) { console.error('pm2 stub: PM2_STUB_STATE is not set'); process.exit(1) }
 const KIT = dirname(fileURLToPath(import.meta.url))
+const REAL = new Set((process.env.PM2_STUB_REAL ?? '').split(',').filter(Boolean))
 const read = () => { try { return JSON.parse(readFileSync(STATE, 'utf8')) } catch { return { apps: {} } } }
 const save = (s) => writeFileSync(STATE, JSON.stringify(s, null, 2))
 const alive = (pid) => { if (!pid) return false; try { process.kill(pid, 0); return true } catch (e) { return e.code === 'EPERM' } }
@@ -26,16 +29,17 @@ const s = read()
 /** What to run for an app of the node's ecosystem — null for the apps that are only listed. */
 function runOf(app, root) {
   if (app.name === 'fractera-web4') return { args: [join(KIT, 'fake-core.mjs')], cwd: root, env: { FAKE_CORE_ROOT: root } }
-  if (!/^fractera-svc-/.test(app.name)) return null
+  if (!/^fractera-svc-/.test(app.name) && !REAL.has(app.name)) return null
   const env = {}
   for (const [k, v] of Object.entries(app.env ?? {})) if (v !== undefined && v !== null) env[k] = String(v)
-  return { args: [app.script, ...(Array.isArray(app.args) ? app.args : String(app.args ?? '').split(' ').filter(Boolean))], cwd: app.cwd, env }
+  return { args: [app.script, ...(Array.isArray(app.args) ? app.args : String(app.args ?? '').split(' ').filter(Boolean))], cwd: app.cwd, env, ...(REAL.has(app.name) ? { log: app.out_file } : {}) }
 }
 
 function launch(rec) {
   if (!rec.run) return { ...rec, pid: null, stopped: false }
   if (!existsSync(rec.run.cwd)) return { ...rec, pid: null, stopped: false }
-  const child = spawn(process.execPath, rec.run.args, { cwd: rec.run.cwd, env: { ...process.env, ...rec.run.env }, detached: true, stdio: 'ignore', windowsHide: true })
+  const log = rec.run.log ? openSync(rec.run.log, 'a') : 'ignore'
+  const child = spawn(process.execPath, rec.run.args, { cwd: rec.run.cwd, env: { ...process.env, ...rec.run.env }, detached: true, stdio: ['ignore', log, log], windowsHide: true })
   child.unref()
   return { ...rec, pid: child.pid, stopped: false }
 }
