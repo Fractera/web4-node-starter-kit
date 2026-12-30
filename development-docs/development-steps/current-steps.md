@@ -13,6 +13,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **🔒 6262 (11:59, his own turn):** «Выпускай все страницы обновляй readme.md в репозитории такой как у почты - завершаем эту работу !» → 6263: «пятнадцать страниц тем же голосом на Sonnet, каждая через сторожа и чтение глазами, потом README как у почты и репозиторий. Вернусь с готовым». This is his yes to the fifteen pages (he had been told in 6250 that the week is at 90 %) and to the README in the repository. No message in between unless something is truly his. At 12:00 the five hours stood at 71 % (back at 12:40), the week at 90 % (3 January, 11:00): look at `data/node/limits/node.json` before each portion; at 92 % of the five hours wait in the background.
 
+**6264 (12:00, came mid-turn, marked «external»):** «Русский убирай выпускай на английском». It says what point 5 already plans: the Russian copies go with the next build of the show, the site is English alone. Not answered yet: one clause in the last message.
+
 **Done before it** (clone `data/workshop/native-tree-2`, branch `tree-2`, `2eb2076`, clean; 38 of 38, types 0; the show serves it, 15 of 15): the menu, the chat through Google, the drawing `compare`, the guard of the parts (the entry 11:55 of the log), and **the cover** (6260, his picture): `guide/pictures/switchboard.webp`, `cover: file | what is seen` in the head of the home, a line of its own in `lib/site/page-parts.mjs`, in the picture of the link it melts into the paper (`coverOn` of `link-picture.mjs`). Looked at: 390, 1280, the snippet. He has not been shown the cover on the page: it goes with the last message.
 
 **🔨 NEXT ACTION, in this order:**
