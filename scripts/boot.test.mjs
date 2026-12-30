@@ -1,79 +1,44 @@
-// WHOEVER IS TO WORK AND STANDS AFTER A BOOT IS STARTED (node step 1038-13; ✗ the owner's computer, 2026-12-30, twice in one evening the gatekeeper of
+// WHOEVER IS TO WORK AND STANDS AFTER A BOOT IS STARTED (node step 1038-13; ✗ the owner's node, 2026-12-30, twice in one evening the gatekeeper of
 // the sleeping elements came back «stopped»: the system had ended it a moment before pm2 wrote its list). `npm run test:boot`.
-// A scratch node of COPIES (through a link `boot.mjs` would find the live node), the real `scripts/boot.mjs`, `lib/node/residents.cjs` and
-// `lib/deploy/`, pm2 — the kit's stand-in with the list the daemon wrote as it went down (`dump`). Two halves: the login of a Mac
-// (lib/node/autostart.cjs runs the file), and `--look`, which every system runs after each start of the core.
+// A scratch node of copies (`test-kit/scratch-node.mjs`), the real `scripts/boot.mjs`, `lib/node/residents.cjs` and `lib/deploy/`, pm2 — the kit's
+// stand-in with the list the daemon wrote as it went down (`dump`). Two halves: the login of a Mac (lib/node/autostart.cjs runs the file), and
+// `--look`, which every system runs after each start of the core.
 // The control: BOOT_FROM=<a folder with an older core> runs the same on its code; at a333fcebd only «the node is up» is green.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import net from 'node:net'
-import { tmpdir } from 'node:os'
-import { delimiter, dirname, join, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { existsSync, renameSync, rmSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { limit } from './proof-limit.mjs'
+import { cases, json, pause, put, scratchNode, svc, text, until } from './test-kit/scratch-node.mjs'
 
-const HERE = join(dirname(fileURLToPath(import.meta.url)), '..')
-const FROM = resolve(process.env.BOOT_FROM || HERE)
-const KIT = join(HERE, 'scripts', 'test-kit')
-const base = realpathSync(mkdtempSync(join(tmpdir(), 'boot-')))
-const root = join(base, 'node')
-const [STATE, CALLS, LOG] = [join(base, 'pm2.json'), join(base, 'calls'), join(root, 'logs', 'boot.log')]
+const FROM = resolve(process.env.BOOT_FROM || join(dirname(fileURLToPath(import.meta.url)), '..'))
+const off = (more) => ({ off: { at: '2026-12-01T00:00:00Z', ...more } })
+const node = await scratchNode({
+  name: 'boot', from: FROM,
+  copy: ['lib/deploy', 'lib/node', 'lib/web4-items', 'lib/hosting', 'lib/free-memory.cjs', 'ecosystem.config.cjs', 'scripts/boot.mjs'],
+  services: [{ id: 'alpha', kind: 'core' }, { id: 'beta', kind: 'user' }, { id: 'gamma', kind: 'core' },
+    { id: 'idle', kind: 'core', ...off({ reason: 'memory is short', byRule: true }) }, { id: 'quiet', kind: 'core', ...off({ reason: 'not now' }) },
+    { id: 'draft', kind: 'user', installed: false }], // the last is on and never installed: there is nothing to start
+})
+const { root, base, kit, table, killAll, at: { STATE } } = node
+const LOG = join(root, 'logs', 'boot.log')
 const [RECORD, UPDATE, DEPLOY] = ['data/node/quiet-build.json', 'data/node/node-update.json', 'logs/deploy-state.json'].map((f) => join(root, f))
 const [ITEMS, ASIDE, NEXT, COPY] = [join(root, 'WEB4-ITEMS'), `${root}-WEB4-ITEMS-aside`, join(root, '.next'), `${root}-next-backup`]
-const json = (f) => JSON.parse(readFileSync(f, 'utf8'))
-const text = (f) => { try { return readFileSync(f, 'utf8') } catch { return '' } }
-const put = (f, v) => { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v, null, 2)) }
-
-for (const f of ['lib/deploy', 'lib/node', 'lib/web4-items', 'lib/hosting', 'lib/free-memory.cjs', 'ecosystem.config.cjs', 'scripts/boot.mjs']) {
-  mkdirSync(dirname(join(root, f)), { recursive: true }); cpSync(join(FROM, f), join(root, f), { recursive: true })
-}
-
-// pm2 of the node's own calls: every call is written down; PM2_SILENT — a daemon that speaks and gives no list
-put(join(base, 'pm2-seen.mjs'), `import { appendFileSync } from 'node:fs'
-appendFileSync(${JSON.stringify(CALLS)}, process.argv.slice(2).join(' ') + '\\n')
-if (process.env.PM2_SILENT) { console.log('[PM2] Spawning PM2 daemon with pm2_home=/x'); process.exit(1) }
-await import(${JSON.stringify(pathToFileURL(join(KIT, 'pm2-stub.mjs')).href)})
-`)
-const bin = join(base, 'bin')
-put(join(bin, 'pm2'), `#!/bin/sh\nexec "${process.execPath}" "${join(base, 'pm2-seen.mjs')}" "$@"\n`); chmodSync(join(bin, 'pm2'), 0o755)
-put(join(bin, 'pm2.cmd'), `@"${process.execPath}" "${join(base, 'pm2-seen.mjs')}" %*\r\n`)
-const env = {}
-for (const [k, v] of Object.entries(process.env)) if (!/^(GIT_|CLAUDECODE|NEXT_|__NEXT|FRACTERA_|PM2_|FAKE_|TZ_GIVEN)/.test(k)) env[k] = v
-Object.assign(env, { PATH: `${bin}${delimiter}${process.env.PATH}`, PM2_STUB_STATE: STATE })
-
-const free = () => new Promise((done) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => done(port)) }) })
-const pause = (ms) => new Promise((done) => setTimeout(done, ms))
 const gone = spawnSync(process.execPath, ['-e', '']).pid // whoever had this pid is dead
 
 const [CORE, WATCH, QUICK, DOMAIN, KEEPER, HEALTH] = ['fractera-web4', 'fractera-web4-watch', 'fractera-web4-tunnel', 'fractera-web4-domain', 'fractera-gatekeeper', 'fractera-elements-watch']
-const svc = (id) => `fractera-svc-${id}`
-const services = []
-for (const [id, kind, off] of [['alpha', 'core'], ['beta', 'user'], ['gamma', 'core'],
-  ['idle', 'core', { reason: 'memory is short', byRule: true }], ['quiet', 'core', { reason: 'not now' }]]) {
-  services.push({ id, kind, port: await free(), ...(off ? { off: { ...off, at: '2026-12-01T00:00:00Z' } } : {}) })
-}
-services.push({ id: 'draft', kind: 'user', port: await free() }) // on, and never installed: there is nothing to start
-const ports = { core: await free() }
 const ON = [CORE, WATCH, ...['alpha', 'beta', 'gamma'].map(svc), KEEPER, HEALTH]
 const TO_WORK = [...ON, DOMAIN]
 
-const kit = (...args) => { const r = spawnSync(process.execPath, [join(KIT, 'pm2-stub.mjs'), ...args], { cwd: root, env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return r.stdout }
-const table = () => Object.fromEntries(JSON.parse(kit('jlist')).map((a) => [a.name, a.pm2_env.status]))
-const killAll = () => { for (const a of Object.values(existsSync(STATE) ? json(STATE).apps : {})) if (a.pid) try { process.kill(a.pid) } catch { /* gone */ } }
 const build = (dir, id) => { rmSync(dir, { recursive: true, force: true }); put(join(dir, 'BUILD_ID'), id); put(join(dir, 'fake-built-at'), id); put(join(dir, 'static/chunks/a.js'), id) }
 let first = null // the table of the node's first start: the next cases begin from it with one call
 /** The whole node works: its files in their places, everybody started, the quick tunnel stopped by its person (`serve:unpublish`). */
 function works() {
   killAll()
-  for (const p of [ITEMS, ASIDE, COPY, RECORD, UPDATE, DEPLOY, STATE, CALLS, LOG]) rmSync(p, { recursive: true, force: true })
+  for (const p of [ITEMS, ASIDE, COPY, RECORD, UPDATE, DEPLOY, STATE, LOG]) rmSync(p, { recursive: true, force: true })
   build(NEXT, 'whole')
-  put(join(root, 'logs/runtime.json'), { port: ports.core, hostname: '127.0.0.1' })
-  put(join(root, 'WEB4-ITEMS-REGISTRY/web4-items.json'), { services })
-  for (const s of services) {
-    const dir = join(ITEMS, s.kind, s.id)
-    put(join(dir, 'server.js'), 'require("node:http").createServer((q, r) => r.end("ok")).listen(Number(process.env.PORT), "127.0.0.1")\n')
-    if (s.id !== 'draft') put(join(dir, '.install-stamp.json'), { port: s.port, start: { args: ['server.js'], cwd: dir } })
-  }
+  node.lay()
   if (first) { put(STATE, { apps: {}, dump: first }); kit('resurrect'); return put(STATE, { apps: json(STATE).apps }) }
   for (const n of [...TO_WORK, QUICK]) kit('start', 'ecosystem.config.cjs', '--only', n)
   kit('stop', QUICK)
@@ -93,10 +58,10 @@ function midBuild(who) {
   rmSync(NEXT, { recursive: true }); put(join(NEXT, 'BUILD_ID'), 'half')
 }
 function boot(args = [], more = {}) {
-  const [was, seen] = [text(LOG).length, text(CALLS).length]
-  const r = spawnSync(process.execPath, [join(root, 'scripts', 'boot.mjs'), ...args], { cwd: base, env: { ...env, ...more }, encoding: 'utf8', timeout: 60_000 })
+  const [was, seen] = [text(LOG).length, node.calls().at]
+  const r = spawnSync(process.execPath, [join(root, 'scripts', 'boot.mjs'), ...args], { cwd: base, env: { ...node.env, ...more }, encoding: 'utf8', timeout: limit(60_000) })
   assert.equal(r.status, 0, r.stderr)
-  return { log: text(LOG).slice(was), calls: text(CALLS).slice(seen).trim().split('\n').filter(Boolean) }
+  return { log: text(LOG).slice(was), calls: [...node.calls(seen)] }
 }
 const look = (more) => boot(['--look'], more)
 const starts = (calls) => calls.filter((c) => c.startsWith('start ')).map((c) => c.split(' ').at(-1)).sort()
@@ -104,13 +69,13 @@ const allWork = () => { const t = table(); assert.deepEqual(TO_WORK.filter((n) =
 const saved = () => Object.entries(json(STATE).dump).filter(([, a]) => !a.stopped).map(([n]) => n).sort()
 /** On which build did the core start (the stand-in reads it once, as Next does)? */
 async function startedOn() {
-  for (let i = 0; i < 100; i += 1) { try { return (await (await fetch(`http://127.0.0.1:${ports.core}/api/health`)).json()).builtAt } catch { await pause(100) } }
-  return 'silent'
+  let on = 'silent'
+  await until(async () => { try { on = (await (await fetch(`http://127.0.0.1:${node.core}/api/health`)).json()).builtAt; return true } catch { return false } })
+  return on
 }
 
 const LOGIN = process.platform !== 'win32' // the login half is a Mac's; Windows and Linux have their own call of `pm2 resurrect`
-let bad = 0
-const t = async (name, f) => { try { await f(); console.log(`  ✓ ${name}`) } catch (e) { bad += 1; console.log(`  ✗ ${name}\n      ${String(e.message).split('\n').slice(0, 3).join(' ')}`) } }
+const { t, end } = cases('BOOT')
 
 if (LOGIN) {
   await t('the shutdown caught the gatekeeper, the core\'s watch, an element and the tunnel of the domain; one element was never in the list → all work, the list is saved', () => {
@@ -164,7 +129,7 @@ await t('the look after the core\'s start: the gatekeeper stopped, an element fa
 })
 await t('one that does not start is named, and the list is not saved without it', () => {
   works(); kit('stop', svc('beta')); put(STATE, { ...json(STATE), dump: { kept: { stopped: true } } })
-  rmSync(join(ITEMS, 'user', 'beta', 'server.js')); const st = json(STATE); st.apps[svc('beta')].run.cwd = join(base, 'nowhere'); put(STATE, st)
+  const st = json(STATE); st.apps[svc('beta')].run.cwd = join(base, 'nowhere'); put(STATE, st)
   const { log } = look()
   assert.match(log, /silent still: fractera-svc-beta/); assert.deepEqual(Object.keys(json(STATE).dump), ['kept'])
 })
@@ -196,6 +161,4 @@ await t('pm2 is silent, or holds somebody else\'s core → nobody is started', (
   assert.deepEqual(starts(other.calls), []); assert.match(other.log, /pm2 does not hold this node/)
 })
 
-killAll(); rmSync(base, { recursive: true, force: true })
-console.log(bad ? `\n===BOOT_FAILED=== ${bad} red` : '\n===BOOT_OK===')
-process.exit(bad ? 1 : 0)
+node.end(); end()

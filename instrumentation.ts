@@ -68,7 +68,7 @@ async function askFactoryAtBirth() {
   await spawnFree(process.cwd(), ["start-cards.mjs"], "[node/start-cards] старт ядра — четыре действия, чтобы начать: подписка, Telegram, фабрика, первый элемент (894-6, 899-3)")
 }
 
-// 1038-13 (✗ 2026-12-30, two restarts of the owner's computer in one evening: pm2 brought the gatekeeper of the sleeping elements back «stopped»): one look
+// 1038-13 (✗ 2026-12-30, the node's machine restarted twice in one evening: pm2 brought the gatekeeper of the sleeping elements back «stopped»): one look
 // 45 s after each start of the core, before the load rule measures — whoever of the node is to work and stands is started (lib/node/residents.cjs).
 async function raiseWhoStands() {
   await spawnFree(process.cwd(), ["boot.mjs", "--look", "--settle", "45"], "[boot] через 45 с посмотрю, все ли жители узла работают (1038-13)")
