@@ -5,6 +5,7 @@
 // The live folder is not touched: it takes the tag as on any node, `npm run services:install -- --only <id>`.
 //   --dry   everything but the tag, the push and the pin: the commit waits in the clone and the next run without --dry lets it out
 import { machineArgs } from '../lib/deploy/git-identity.mjs'
+import { stepLines } from '../lib/deploy/prebuild-list.mjs'
 import { execFileSync, spawn } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, delimiter, join } from 'node:path'
@@ -108,7 +109,7 @@ async function modules(dir, log) {
 
 /** Every step of the prebuild in its order: all the red ones are named at once, a second round for each fault costs an hour on thirteen elements. */
 async function prebuild(dir, log) {
-  const steps = String(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts?.prebuild ?? '').split('&&').map((s) => s.trim()).filter(Boolean), red = []
+  const steps = await stepLines(dir, JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts?.prebuild), red = []
   for (const s of steps) {
     appendFileSync(log, `\n--- ${s}\n`)
     const r = await run(dir, log, s, [], true)

@@ -4,6 +4,8 @@
 //   B — a double quote inside a native program's argument: 5.1 strips it (`node -p 'a.split(".")'` reached Node as `split(.)`);
 //   H — `*>>` into a log: 5.1 writes UTF-16LE, the readers of that log (the install window) see no mark.
 // Every tracked .ps1 of the core is held to all three. `node scripts/check-ps1.mjs` — ===PS1_OK=== or the file and the line.
+//   L — a command of package.json longer than cmd.exe takes, 8191 characters (1038-14). ✗ 1.3.48, 2026-12-28: `prebuild` grew to 9112, and
+//       for three days nobody could install Fractera on Windows: «The command line is too long.» A release of a template asks it too.
 import { readFileSync, realpathSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
@@ -25,10 +27,14 @@ export function faults(buf) {
   return out
 }
 
+/** The commands of a package.json that cmd.exe would refuse → [{ name, length }]. Under its 8191: npm adds the words of its own call. */
+export const longLines = (scripts, most = 8000) => Object.entries(scripts ?? {}).map(([name, line]) => ({ name, length: String(line).length })).filter((x) => x.length > most)
+
 const isMain = (() => { try { return realpathSync(process.argv[1] ?? '') === realpathSync(fileURLToPath(import.meta.url)) } catch { return false } })()
 if (isMain) {
   let bad = 0
   for (const f of files) for (const x of faults(readFileSync(join(ROOT, f)))) { bad++; console.error(`✗ ${f}:${x.line} ${x.why}`) }
+  for (const x of longLines(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts)) { bad++; console.error(`✗ package.json: the command «${x.name}» has ${x.length} characters, Windows takes 8191 — make it a script with a list (L)`) }
   if (bad) { console.error(`===PS1_FAILED=== ${bad}`); process.exit(1) }
   console.log(`===PS1_OK=== ${files.length} file(s)`)
 }

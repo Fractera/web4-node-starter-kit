@@ -51,6 +51,11 @@ Write it into the step's plan as a table before the build; every touched cell ge
 | another time zone | «today», the edge of a day and a test's «now» fall on another day (✗ 2026-12-28, the mail: green here, red in Berlin and Tokyo); an hour a person named rings by the server's wall (✗ every release up to v0.3.344) → `npm run proofs:zones` with the stand «Madrid–Vladivostok», below §2 |
 | slower cores | a limit measured here ends a good test or a good wait there (✗ the same day: 240 s given, 303 s needed) → in a test `limit(ms)` of `scripts/proof-limit.mjs`, the node times its machine and gives the factor; elsewhere the limit comes from that machine, or the step says where it stands instead |
 
+| The machine's system and size | What differs there |
+|---|---|
+| Windows | a command of package.json goes through `cmd.exe`, 8191 characters at most (✗ 1.3.48 to 1.3.53: the line of checks had 9112, for days nobody could install Fractera there) → `npm run check:ps1` holds every command under 8000; there is no Windows here, so after a release its job on GitHub is read (`gh run list`), not only the Linux one |
+| a server of 8 GB | an update is silence for its visitors, about 13 minutes on fractera.ai, and its sleeping elements want memory after it → the person hears the price at once, together with the button (Roma, 2026-12-30) |
+
 | A node that takes an update | What only it shows |
 |---|---|
 | one release behind | the ordinary path |

@@ -57,7 +57,7 @@ architecture, with drawings, is on the page [Self-hosted AI agent architecture](
 
 - 1.19 million lines of code, of which about 280,000 are distinct
 - written by one developer in less than a year
-- 198 steps that must pass before the core is built
+- more than 250 steps that must pass before the core is built
 
 The lines were counted on a fresh install, without documentation, JSON and lockfiles. Most of them repeat on purpose, so that any
 service can be built and replaced alone. The steps were counted in `package.json` on 24 December 2026.
@@ -93,10 +93,10 @@ and the checks in place.
 <br clear="left">
 
 **How it is built.** The orchestrator knows who lives in the node. It gives birth to a service from the template, puts in a ready one
-and helps two agents meet. Its own build starts only after 198 steps of checking, testing and preparing files. One failure is enough
+and helps two agents meet. Its own build starts only after more than 250 steps of checking, testing and preparing files. One failure is enough
 to stop it, and an agent cannot argue its way past.
 
-**Check it yourself.** Read the `prebuild` line of [package.json](https://github.com/Fractera/web4-node-starter-kit/blob/main/package.json): the steps stand there one after
+**Check it yourself.** Read [scripts/prebuild.mjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/prebuild.mjs): the steps stand there one after
 another.
 
 **Take it.** You are in the right repository: the panel, the registry, the rules and the main agent are all here.

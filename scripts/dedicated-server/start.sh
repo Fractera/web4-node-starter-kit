@@ -17,7 +17,7 @@ emit start running
 # The last copy brought this computer's element env files back (with its paths): the installer writes them again for this machine —
 # quick when packages and builds are already here — and rebuilds only what the copy changed.
 stage elements 'npm run services:install'
-stage build 'head=$(git rev-parse HEAD); if [ ! -f .next/BUILD_ID ] || [ "$(cat logs/dedicated-server/build.sha 2>/dev/null)" != "$head" ]; then npm run build && echo "$head" > logs/dedicated-server/build.sha; fi'
+stage build 'head=$(git rev-parse HEAD); if [ ! -f .next/BUILD_ID ] || [ "$(cat logs/dedicated-server/build.sha 2>/dev/null)" != "$head" ]; then npm run guards:short && npm run build --ignore-scripts && echo "$head" > logs/dedicated-server/build.sha; fi'
 # 811-2: the wall between elements before anything starts — Claude Code shared read-only with element users, the node's files closed to
 # them (an update brings new files with the default umask, so every start applies it again).
 soft_stage claude-share 'sudo -n /usr/local/sbin/fractera-element claude-share'

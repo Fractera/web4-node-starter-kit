@@ -133,23 +133,31 @@ try {
     assert.equal(check.verdict(whole, now, { knownOnly: true }).ok, true, 'a return does not')
   })
   await t('1032: a healthy server closes its idle connections while this process is busy → «200» every time; a question that keeps its connection calls it dead (the control)', async () => {
-    const port = await serve((req, res) => { res.writeHead(200, { connection: 'keep-alive' }); res.end('ok'); setTimeout(() => req.socket.destroy(), 30) })
+    const asked = new Set()
+    const port = await serve((req, res) => { asked.add(req.socket); res.writeHead(200, { connection: 'keep-alive', 'content-length': 2 }); res.end('ok'); setTimeout(() => req.socket.destroy(), 30) })
     // the asking is a process of its own (the server lives in this one), in the order of `settle`: a pause, a long blocking call (`pm2 jlist` on
     // a busy server), the question
     const run = (code) => new Promise((done) => {
       const c = spawn(process.execPath, ['-e', `
         const { probe } = require(${JSON.stringify(join(import.meta.dirname, '..', 'lib', 'deploy', 'node-check.cjs'))})
-        const http = require('node:http')
-        const agent = new http.Agent({ keepAlive: true })
-        const keeps = () => new Promise((ok, no) => http.get(url, { agent }, (a) => { a.on('error', no); a.on('end', ok); a.resume() }).on('error', no))
+        let kept = null
+        const keeps = () => new Promise((ok, no) => {
+          if (!kept) kept = require('node:net').connect(${port}, '127.0.0.1').on('error', () => {})
+          const s = kept; let said = ''
+          const hear = (d) => { said += d; if (said.endsWith('ok')) end(ok) }, gone = () => { kept = null; end(no) }
+          const end = (how) => { s.off('data', hear); s.off('close', gone); how(new Error('the connection was closed')) }
+          s.on('data', hear); s.on('close', gone); s.write(['GET / HTTP/1.1', 'host: x', '', ''].join(String.fromCharCode(13, 10)))
+        })
         const busy = () => { const end = Date.now() + 250; while (Date.now() < end); }
         const url = 'http://127.0.0.1:${port}/'
         ;(async () => { let bad = 0; for (let i = 0; i < 8; i++) { ${code}; await new Promise((r) => setTimeout(r, 1)); busy() } console.log('bad ' + bad) })()`], { stdio: ['ignore', 'pipe', 'inherit'] })
       let out = ''; c.stdout.on('data', (d) => { out += d }); c.on('close', () => done(Number(/bad (\d+)/.exec(out)?.[1] ?? -1)))
     })
-    assert.equal(await run("if ((await probe(url, 3000)).status !== 200) bad++"), 0, 'a new connection for every question')
-    // ✗ 1038-12: until 30 December 2026 the control was `fetch` itself. On Node 22.24 it comes through, so this file was red on GitHub from 1.3.49 to
-    // 1.3.52, and the whole stand of the update, which starts after it, did not run there. The control is the fault now, not a program that had it.
+    assert.equal(await run("if ((await probe(url, 3000)).status !== 200) bad++"), 0, 'a healthy server is healthy, every time')
+    assert.equal(asked.size, 8, 'a new connection for every question: counted by the server')
+    // ✗ 1038-12, 1038-14: the control was `fetch`, then `http.Agent`: both come through on GitHub's Linux with Node 22.24, so this file was red there from
+    // 1.3.49 to 1.3.53, and the whole stand of the update, which starts after it, did not run. The control is a bare connection now, kept by this very
+    // code: no version of Node stands between the question and the socket the server has closed.
     assert.ok(await run("try { await keeps() } catch { bad++ }") > 0, 'the control: a kept connection is found closed, and the healthy server is called dead')
   })
   await t('1032: a silent server, a page that never ends, a circle of redirects — every question ends in its own time', async () => {

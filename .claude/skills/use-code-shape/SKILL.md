@@ -78,9 +78,9 @@ build locally: **`npm run check:types` and `npm run check:i18n`**.
 | `check:encoding` | a control byte left where an accented letter was — the file still parses |
 | `check:types` | what a local `npm run dev` will not tell you |
 
-**Read `package.json` rather than trusting this table.** It is the authority: `prebuild` plus the
-`check:*` scripts beside it. Two gates sat outside `prebuild` for weeks and were found only by
-reading that file — a gate that has to be remembered is a gate that does not run.
+**Read `scripts/prebuild.mjs` rather than trusting this table.** Its two lists are the whole `prebuild`; the
+`check:*` scripts of `package.json` are the same guards by hand. Two gates sat outside `prebuild` for weeks and
+were found only by reading the list — a gate that has to be remembered is a gate that does not run.
 
 🔒 **A red gate everybody has learned to ignore is worse than no gate.** `check:content` was red for six
 routes and unnoticed because it was not in `prebuild`. If a gate is wrong, fix the gate in the same

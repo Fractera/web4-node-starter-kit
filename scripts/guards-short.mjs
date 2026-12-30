@@ -3,14 +3,18 @@
 // clock, its speed) stops servers for nothing (✗ 21 Dec 2026, the certificates' clock; ✗ 28 Dec, the mail's day). What only this node can say is
 // checked here: its registry, its settings, its elements. So: the generators and the checks of `prebuild`, one by one, each by its name; the
 // tests stay with the release. A build by hand and a release keep the whole `npm run prebuild`.
+// 1038-14: a first installation is released code too, at home (scripts/launch.mjs) and on a server (scripts/dedicated-server/install.sh, start.sh):
+// it runs this and then `npm run build --ignore-scripts`. The steps come from the list itself (scripts/prebuild.mjs).
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { stepLines } from '../lib/deploy/prebuild-list.mjs'
 
 const { planOf, passingIn, failureOf, WHY } = createRequire(import.meta.url)('../lib/deploy/install-check.cjs')
 const WIN = process.platform === 'win32'
 const t0 = Date.now()
-const plan = planOf(JSON.parse(readFileSync('package.json', 'utf8')).scripts, { proven: true })
+const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+const plan = planOf({ ...scripts, prebuild: (await stepLines('.', scripts.prebuild)).join(' && ') }, { proven: true })
 if (!plan.apart) {
   console.log('The line of `prebuild` cannot be cut into steps — npm runs it whole.')
   process.exit(spawnSync('npm', ['run', 'prebuild'], { stdio: 'inherit', shell: WIN, windowsHide: true }).status ?? 1)
