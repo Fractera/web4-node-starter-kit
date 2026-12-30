@@ -9,24 +9,11 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-30, 08:40: step 1038, the small things of the site are done and shown; the morning message at 09:00; nothing goes out)
+## Letter to my next session — THE CURRENT ONE (2026-12-30, 09:05: step 1038, the morning message went out as 6193, his word about the site is waited for; nothing goes out)
 
-**🔨 FIRST, BEFORE ANY WORK: THE MORNING MESSAGE.** He wakes about nine by his clock. At 09:00, or at once when he writes first, the ONE message goes to him (chat_id 9296863226), as it stands here, after `sh logs/1038/show.sh look` says 15 of 15:
+**🔨 THE MORNING MESSAGE WENT OUT at 09:00 (6193): his word about the site is waited for, and nothing new is begun before it.** It said: the reference native template stands, the link of the show (https://mirrors-sudden-ultram-discount.trycloudflare.com, it lives while the computer is on), a show and not a release; ready: one tree, three practice tools the whole way (46 of 46, walked again at 09:00 on the very build he opens), the instruction in two parts, skills, commands; not there yet: the move of the mail and the browser, the accordion until the core is built, the GitHub button leads to the old template; the week is at 84 % until 3 January, 11:00, «до него делаю только то, что ты назовёшь»; begin with the home, then «How it works» and «Under the hood → Architecture».
 
-> Доброе утро, Рома! ☀️ Эталонный нативный шаблон стоит. Вот его сайт, открывается с телефона:
-> https://mirrors-sudden-ultram-discount.trycloudflare.com
->
-> Это показ, а не выпуск: на GitHub ничего не ушло, ссылка живёт, пока включён компьютер.
->
-> 🟢 Готово: одно дерево дорог и папок для всех нативных, своё у каждого лежит в одной папке. Три учебных инструмента проходят весь путь: ключ, отказ, долгая работа, журнал с ценой (на собранном сервере 46 проверок из 46). Инструкция в двух частях, навыки, команды. Всё на английском, и всё это видно на сайте: списки туда пишет сам код.
->
-> 🟠 Чего ещё нет: переезда почты и браузера. Аккордеон в Пульте готов, но появится у тебя только после сборки ядра. Кнопка GitHub пока ведёт на старый шаблон.
->
-> 🟠 Недельный лимит подписки израсходован на 84 %, новый начнётся 3 января в 11:00. До него делаю только то, что ты назовёшь.
->
-> Начни с первой страницы, потом «How it works» и «Under the hood → Architecture». Что не так, говори прямо по странице 🙂
-
-🔒 The timer of the last window died with its reset: set a new one first of all. A timer for it: `perl -e 'select(undef,undef,undef,<seconds until 09:00>)'` in the background, it wakes this window. After his answer, by portions (one thing, one question): his word about the pages first; the built accordion (`logs/1038/pult/a-open.png`, the window of one asker `a-one.png`) with one question, whether it is as he drew it; then «Decided by me, to be named to him» (section 6 of the plan: 02:55, 04:40 point 8, the three doors more of 03:33); then the push that was refused (below).
+🔒 Before every answer about the site: `sh logs/1038/show.sh look` (15 of 15). After his answer, by portions (one thing, one question): his word about the pages first; the built accordion (`logs/1038/pult/a-open.png`, the window of one asker `a-one.png`) with one question, whether it is as he drew it; then «Decided by me, to be named to him» (section 6 of the plan: 02:55, 04:40 point 8, the three doors more of 03:33); then the push that was refused (below).
 
 **Read for the work only this section down to the line «The drawings of the talk»** (`sed -n 12,55p`): the rest of this file waits and costs 17 thousand tokens at every reset. One line in the terminal «continue after a reset».
 
@@ -36,7 +23,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 🔒 **The show had lied from 04:51 to 07:50:** «11 of 11» was said about the build of 04:26, because Next renames its process and the old server kept the port. Now `show.mjs` knows it by the port and the folder and compares `builtAt`. A new build for the show: `sh logs/1038/show-build.sh` in the background (a minute; it gives the site its temporary address and puts the config back), then `node logs/1038/outside.mjs`.
 
 **(C2), the core's part, is done (08:30):** the accordion, the window of one asker, `GET /api/node/spent`, and now the core reads the new tree beside the old one by one helper and the installer knows a template whose checks are one script; the entries «08:20» and «08:30» of section 6. Committed, NOT built into the running core.
-**The small things of the site (a)–(f) are all done** (the entry «08:35» of section 6; `node logs/1038/narrow.mjs http://127.0.0.1:4840` measures the breaks of names on a phone). **The next action:** the morning message, then only what he names; (D2) by day, with him.
+**The small things of the site (a)–(f) are all done** (the entry «08:35» of section 6; `node logs/1038/narrow.mjs http://127.0.0.1:4840` measures the breaks of names on a phone). **The next action:** his word about the site, then only what he names; (D2) by day, with him.
 The checks: `(cd <clone> && node scripts/prebuild.mjs > ../../../logs/1038/checks.log 2>&1)`, 14 s, `sh logs/1038/types.sh` beside it; the build and the walk: `sh logs/1038/chain-b.sh` in the background, a minute. 🔒 The first `cd`, Write or Read inside the clone brings its whole instruction: full paths and `git -C`, files written by a python script or `cp`. 🔒 A `grep -r` is refused in the core's folder, even with a path: `git -C <clone> grep`. Read less: `node logs/1038/see.mjs <folder> <files…> | head`. 🔒 A foreground command that names 65 s or a `sleep` is refused: the background, and end the turn. 🔒 This window began at 130 thousand and ended at 330 after one part.
 🔒 **The push of the core to `workbench` was refused at 03:35 by the automatic check («Sensitive Information Leakage»).** It is not tried again and not done another way: the commits of this night stay on this computer. In the morning he is told so and decides himself (his word, or a rule for it in his settings).
 **The rules:** the limit in `data/node/limits/node.json`: the week 84 % at 08:23 (it renews on 3 January, 11:00), at 85 % commit, letter, stop, and what is left goes to the morning message and his answer; the five hours 22 % at 08:23, renewed at 12:40: at 92 % write the letter and wait with a background wait, never a poll; a reset after every closed part (`npm run session -- clear --continue`), before 200 thousand. Files by Write, long runs in the background.
