@@ -4,8 +4,9 @@
 // left out); the verdict without a record and against one (an element already down before is no failure; a gone one is, unless allowed;
 // the core's commit); settle — it waits out a cold start, gives up after its limit, and tells a crash loop from an app that was already
 // restarting. Runs in CI on three systems with the other update tests.
-// 1032 — the question itself (`probe`): a healthy server that closes its idle connections is healthy after a long synchronous call of this process (`fetch`
-// calls it dead — the control), a silent server and a request that holds nothing both end in time, a redirect is followed, a circle ends.
+// 1032 — the question itself (`probe`): a healthy server that closes its idle connections is healthy after a long synchronous call of this process (a
+// question that keeps its connection calls it dead — the control), a silent server and a request that holds nothing both end in time, a redirect is
+// followed, a circle ends.
 import assert from 'node:assert/strict'
 import { chmodSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -131,20 +132,25 @@ try {
     assert.deepEqual(check.verdict(whole, now).failures, ['born-since: дверь /api/health не отвечает (нет ответа)'], 'an update answers for what it added')
     assert.equal(check.verdict(whole, now, { knownOnly: true }).ok, true, 'a return does not')
   })
-  await t('1032: a healthy server closes its idle connections while this process is busy → «200» every time; fetch calls it dead (the control)', async () => {
+  await t('1032: a healthy server closes its idle connections while this process is busy → «200» every time; a question that keeps its connection calls it dead (the control)', async () => {
     const port = await serve((req, res) => { res.writeHead(200, { connection: 'keep-alive' }); res.end('ok'); setTimeout(() => req.socket.destroy(), 30) })
     // the asking is a process of its own (the server lives in this one), in the order of `settle`: a pause, a long blocking call (`pm2 jlist` on
     // a busy server), the question
     const run = (code) => new Promise((done) => {
       const c = spawn(process.execPath, ['-e', `
         const { probe } = require(${JSON.stringify(join(import.meta.dirname, '..', 'lib', 'deploy', 'node-check.cjs'))})
+        const http = require('node:http')
+        const agent = new http.Agent({ keepAlive: true })
+        const keeps = () => new Promise((ok, no) => http.get(url, { agent }, (a) => { a.on('error', no); a.on('end', ok); a.resume() }).on('error', no))
         const busy = () => { const end = Date.now() + 250; while (Date.now() < end); }
         const url = 'http://127.0.0.1:${port}/'
         ;(async () => { let bad = 0; for (let i = 0; i < 8; i++) { ${code}; await new Promise((r) => setTimeout(r, 1)); busy() } console.log('bad ' + bad) })()`], { stdio: ['ignore', 'pipe', 'inherit'] })
       let out = ''; c.stdout.on('data', (d) => { out += d }); c.on('close', () => done(Number(/bad (\d+)/.exec(out)?.[1] ?? -1)))
     })
     assert.equal(await run("if ((await probe(url, 3000)).status !== 200) bad++"), 0, 'a new connection for every question')
-    assert.ok(await run("try { const r = await fetch(url, { signal: AbortSignal.timeout(3000) }); await r.arrayBuffer() } catch { bad++ }") > 0, 'the control: fetch takes the closed connection and says «no answer»')
+    // ✗ 1038-12: until 30 December 2026 the control was `fetch` itself. On Node 22.24 it comes through, so this file was red on GitHub from 1.3.49 to
+    // 1.3.52, and the whole stand of the update, which starts after it, did not run there. The control is the fault now, not a program that had it.
+    assert.ok(await run("try { await keeps() } catch { bad++ }") > 0, 'the control: a kept connection is found closed, and the healthy server is called dead')
   })
   await t('1032: a silent server, a page that never ends, a circle of redirects — every question ends in its own time', async () => {
     const silent = await serve(() => {})

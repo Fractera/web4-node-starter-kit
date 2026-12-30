@@ -60,6 +60,9 @@ Write it into the step's plan as a table before the build; every touched cell ge
 | an element started by a hand from the core's process or an agent's terminal | it carries the core's environment and never reads its own (`npm run check:process-env`) |
 
 The update's own stand holds every row of the last table as a case: `scripts/node-update.test.mjs` (its head names them by letter); a new kind of node gets its case there first.
+GitHub runs that stand after every push of the core to Fractera's main. Read its answer before a server is updated, as you read the starter's: `gh run list -R
+Fractera/web4-node-starter-kit --branch main -L 1`. Red → the reason is found, and the stand runs here first, its cases side by side (`NODE_UPDATE_ONLY`,
+`NODE_UPDATE_PORTS`, six lanes at most). ✗ 2026-12-30: it was red from 1.3.49 to 1.3.52 for a control of our own test, nobody looked, and no case of it ran there.
 
 ## 2. Prove before the build what can be proven before it
 
