@@ -71,6 +71,9 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
   the last line says whose fault a red is; what the dry run proved of a commit holds for its release). Every clone of the workshop is locked on the way out
   (`npm run workshop:lock`): git refuses a push of a commit without that proof, a native's and a site's too → `npm run proofs:zones -- <the clone>` first. Nobody
   tests released code again where it is installed (1032).
+- A native starter is proven by a WHOLE birth with `scripts/item-birth.mjs` in a copy of the node whose git leaves WEB4-ITEMS out: once with a
+  description and a vector in Russian, once bare, as the button does it. ✗ 30 Dec 2026: my rehearsal took the clone with its own .git, was green, and
+  Fractera 1.3.51 bore no native element.
 - An element is proven in a clean clone: a file in its live folder that the commit did not carry made 1.3.18's natives green here and red on both servers
   (secret-form, proactivity). What its prebuild writes past the commit is red too.
 - A pin commits only its own file: someone's staged work and the node's state never ride along.

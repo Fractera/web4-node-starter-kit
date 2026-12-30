@@ -1175,10 +1175,11 @@ for (const entry of registry.services) {
   // (`lib/web4-items/element-env-keys.mjs`); a native element keeps both, as before.
   // 1030: a native that reads foreign words (`keys: "own"` of its registry entry) holds only its own key too.
   const ownKey = holdsOwnKey(entry)
+  const ownTree = require('../lib/web4-items/element-tree.cjs').isOwnTree(entryDir(entry)) // 1038-12: a native of the new tree is never «of an older template»
   for (const v of vars) {
     const own = nodeKeyValue(v.name, entry, sharedSecret)
     if (own !== undefined) {
-      if (v.name === 'DATA_SECRET' && entry.kind === 'user') say(`  ⚠ DATA_SECRET is withheld from the custom element «${entry.id}» (818-7c): its .env.example is of an older template — take the template update; its own key (ELEMENT_KEY) opens its stores`)
+      if (v.name === 'DATA_SECRET' && entry.kind === 'user' && !ownTree) say(`  ⚠ DATA_SECRET is withheld from the custom element «${entry.id}» (818-7c): its .env.example is of an older template — take the template update; its own key (ELEMENT_KEY) opens its stores`)
       lines.push(`${v.name}=${own}`)
     } else if (v.kind === 'secret') {
       lines.push(`${v.name}=${sharedSecret(v.name)}`)
@@ -1462,7 +1463,11 @@ const running = runningAtStart
     if (!entry) continue
     if (power.seedPower(s.id, readElementProps(entryDir(entry)), ROOT)) say(`  ${s.id}: выключен по умолчанию своего паспорта — включить: npm run element:power -- ${s.id} on`)
     const off = power.offOf((power.readRegistry(ROOT).services || []).find((e) => e.id === s.id))
-    if (off) say(`  ${s.id}: выключен (${power.reasonIn(off, 'ru')}) — не запускаю`)
+    if (off) {
+      say(`  ${s.id}: выключен (${power.reasonIn(off, 'ru')}) — не запускаю`)
+      // 1038-12: сон записан — процесс уходит сразу, а не когда до него дойдёт очередь ниже: порт ждёт привратник
+      if (running.includes(`fractera-svc-${s.id}`)) run(pm2cmd, ['delete', `fractera-svc-${s.id}`], ROOT, { quiet: true })
+    }
   }
 }
 

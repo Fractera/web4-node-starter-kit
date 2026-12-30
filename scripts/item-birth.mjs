@@ -23,7 +23,7 @@ import { machineArgs } from '../lib/deploy/git-identity.mjs'
 import { nodePlace } from '../lib/hosting/place.mjs'
 import { ownAppAllowed } from '../lib/hosting/home-rules.mjs'
 // 915-1: the clone of the tag, the passport and the first commit — one source with the installer's birth of root.
-import { bornMessage, cloneTemplate, firstCommit, passportFile, stampPassport, wearLook, writeWho } from '../lib/web4-items/birth-clone.mjs'
+import { bornMessage, cloneTemplate, firstCommit, ownGit, passportFile, stampPassport, wearLook, writeWho } from '../lib/web4-items/birth-clone.mjs'
 
 const require = createRequire(import.meta.url)
 const { isOwnTree } = require('../lib/web4-items/element-tree.cjs')
@@ -131,7 +131,11 @@ if (clone.rc !== 0) fail(`${repoUrl ? 'репозиторий' : starter ? 'ст
 stage(repoUrl ? 'репозиторий скачан' : starter ? `стартер скопирован (${starter.slug} ${starter.tag}, sha256 ${String(starter.sha256 ?? '').slice(0, 12)}…)` : 'шаблон скачан')
 
 // 3. Своя история вместо истории шаблона (у репозитория человека история его — остаётся).
-if (!repoUrl) rmSync(join(dir, '.git'), { recursive: true, force: true })
+// 1038-12: своя история начинается сразу: проверки самого стартера спрашивают git, а git узла этой папки не видит.
+if (!repoUrl) {
+  const g = ownGit(dir)
+  if (!g.ok) fail(`своя история не заведена (${g.reason})`, dir)
+}
 if (repoUrl) {
   const { prepareRepoElement } = await import('./repo-element.mjs')
   const r = prepareRepoElement({ dir, id, template, root: ROOT, git })
@@ -153,7 +157,7 @@ const bornDescribe = (argOf('--describe') ?? '').replace(/\s+/g, ' ').trim().sli
 // 325-1: СВОЁ ОПИСАНИЕ, А НЕ ШАБЛОННОЕ. ✗ Замерено: рождённый `as8kp` описывал себя словами шаблона («The template of a node
 // element…»). Первичная запись говорит, кто это и откуда; что элемент умеет, пишет его агент (Настройки → Описание, 325-2).
 const bornWords = bornDescribe
-  ? `${bornDescribe} (Preliminary — written by the core's main agent at birth on ${new Date().toISOString().slice(0, 10)}, from ${origin.from} ${origin.version}; the element's agent refines it.)`
+  ? `${bornDescribe} (Preliminary: written by the core's main agent at birth on ${new Date().toISOString().slice(0, 10)}, from ${origin.from} ${origin.version}; the element's agent refines it.)`
   : `WEB4 element ${id}, born from ${origin.from} ${origin.version} on ${new Date().toISOString().slice(0, 10)}. Its capabilities are written by its agent from Settings → Capabilities description.`
 const props = stampPassport(dir, { id, name: bornName || id, words: bornWords })
 

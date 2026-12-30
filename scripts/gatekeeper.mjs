@@ -24,6 +24,7 @@ const paths = require('../lib/web4-items/paths.cjs')
 const { readElementProps } = require('../lib/web4-items/element-props.cjs')
 
 const COLD_START_MS = 120_000
+const RETRY_MS = Number(process.env.FRACTERA_GATE_RETRY_MS) || 1000 // shortened only by tests
 const log = (m) => console.log(`[gatekeeper ${new Date().toISOString()}] ${m}`)
 const guarded = new Map() // id → { port, server, waking, held: Socket[] }
 
@@ -91,9 +92,13 @@ function guard(id, entry) {
   })
   let tries = 0
   g.server.on('error', (e) => {
-    // Процесс элемента ещё отпускает порт (его только что усыпили) — несколько попыток с паузой.
-    if (e.code === 'EADDRINUSE' && tries++ < 20 && guarded.get(id) === g && !g.waking) setTimeout(() => g.server.listen(entry.port, '127.0.0.1'), 1000)
-    else log(`${id}: порт ${entry.port} не взят: ${e.code || e.message}`)
+    // Процесс элемента ещё отпускает порт (его только что усыпили). ✗ 1038-12, fractera.ai, 30 декабря 2026: установщик записал сон Почте и
+    // Браузеру и лишь через 27 секунд остановил их; двадцати попыток по секунде не хватило шести секунд, и разбудить их стало некому.
+    // Поэтому порт ждут, пока элемент спит: двадцать попыток по секунде, дальше раз в пять секунд.
+    if (e.code !== 'EADDRINUSE') return log(`${id}: порт ${entry.port} не взят: ${e.code || e.message}`)
+    if (guarded.get(id) !== g || g.waking) return
+    if (++tries === 20) log(`${id}: порт ${entry.port} ещё занят прежним процессом — жду, пока освободится`)
+    setTimeout(() => { if (guarded.get(id) === g && !g.waking) g.server.listen(entry.port, '127.0.0.1') }, tries < 20 ? RETRY_MS : RETRY_MS * 5)
   })
   g.server.on('listening', () => log(`${id}: сплю — слушаю порт ${entry.port}, разбужу на первый вызов`))
   g.server.listen(entry.port, '127.0.0.1')

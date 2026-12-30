@@ -173,6 +173,20 @@ try {
     const old = run("fetch('http://127.0.0.1:1/', { signal: AbortSignal.timeout(200) })")
     assert.equal(old.status, 13, 'the control: exactly the end of the updater on fractera.ai'); assert.match(old.stderr, /unsettled top-level await/)
   })
+  await t('1038-12: one that sleeps until a call is judged by who stands at its port, and is not woken by the question; off by a person — not asked', async () => {
+    let calls = 0
+    const gate = await serve((req, res) => { calls += 1; res.end() })
+    const nap = { reason: { en: 'x' }, byDefault: true, asleep: true }
+    registry([{ id: 'napper', kind: 'core', port: gate, off: nap }, { id: 'orphan', kind: 'core', port: deadPort, off: nap }])
+    for (const id of ['napper', 'orphan', 'sleepy']) {
+      put(join(root, 'WEB4-ITEMS', 'core', id, '.install-stamp.json'), { health: '/api/health' })
+      put(join(root, 'WEB4-ITEMS', 'core', id, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), { id, name: id, power: { default: 'off', asleep: true, wakeOnCall: true, reason: { en: 'x' } } })
+    }
+    const now = await check.look(root), said = check.words(now)
+    assert.deepEqual(['napper', 'orphan', 'sleepy'].map((id) => el(now, id).guarded), [true, false, undefined]); assert.equal(calls, 0)
+    assert.ok(said.includes('  napper — спит, первый вызов его разбудит') && said.some((x) => /^ {2}orphan — ⚠ спит, но разбудить его некому/.test(x)) && said.includes('  sleepy — выключен, не проверяется'), said.join('\n'))
+    registry()
+  })
   await t('the words name the core and every element, the one off as off', () => {
     const w = check.words(whole)
     assert.match(w[0], /^ядро: процесс online, перезапусков 0 · \/api\/health 200, сборка abc12345/)

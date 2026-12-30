@@ -112,5 +112,27 @@ await t('a call: the gatekeeper wakes the one born asleep and the call is answer
     for (const pid of (() => { try { return readFileSync(join(root, 'pids'), 'utf8').trim().split('\n') } catch { return [] } })()) try { process.kill(Number(pid)) } catch { /* gone */ }
   }
 })
+await t('1038-12: the port of the one put to sleep is given up late: the gatekeeper waits past its twenty tries and wakes it then', async () => {
+  power.setOff('born', 'memory is short', root, { byRule: true })
+  let old = null
+  for (let i = 0; i < 100 && !old; i += 1) { // the one woken by the test before is still letting the port go
+    const s = net.createServer((c) => c.destroy())
+    old = await new Promise((done) => { s.once('error', () => setTimeout(() => done(null), 50)); s.listen(portOf('born'), '127.0.0.1', () => done(s)) })
+  }
+  const keeper = spawn(process.execPath, [join(root, 'scripts/gatekeeper.mjs')], { cwd: root, env: { ...process.env, FRACTERA_GATE_RETRY_MS: '20' }, stdio: ['ignore', 'pipe', 'pipe'] })
+  let log = ''
+  const heard = (what) => new Promise((done) => { const end = setTimeout(() => done(false), 8000), look = setInterval(() => { if (what.test(log)) { clearInterval(look); clearTimeout(end); done(true) } }, 20) })
+  keeper.stdout.on('data', (d) => { log += d }); keeper.stderr.on('data', (d) => { log += d })
+  try {
+    assert.ok(await heard(/ещё занят прежним процессом/), log)
+    await new Promise((done) => setTimeout(done, 250)); assert.ok(!/слушаю порт/.test(log), 'the port is still the old process\'s')
+    await new Promise((done) => old.close(done))
+    assert.ok(await heard(/born: сплю — слушаю порт/), log)
+    assert.equal(await fetch(`http://127.0.0.1:${portOf('born')}/day`, { signal: AbortSignal.timeout(15_000) }).then((r) => r.text()), 'awake /day')
+  } finally {
+    keeper.kill()
+    for (const pid of (() => { try { return readFileSync(join(root, 'pids'), 'utf8').trim().split('\n') } catch { return [] } })()) try { process.kill(Number(pid)) } catch { /* gone */ }
+  }
+})
 process.chdir(tmpdir()); rmSync(root, { recursive: true, force: true })
 console.log(bad ? `\n${bad} red` : '\nall green'); process.exit(bad ? 1 : 0)
