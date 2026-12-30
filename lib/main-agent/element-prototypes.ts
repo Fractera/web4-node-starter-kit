@@ -2,9 +2,11 @@ import "server-only"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { elementDir } from "@/lib/web4-items/element-github"
+import elementTree from "@/lib/web4-items/element-tree.cjs"
 
 // ПРОТОТИПЫ ДИЗАЙНА ЭЛЕМЕНТА ГЛАЗАМИ ЯДРА (узел, шаг 711-5). Прототипы пишет агент элемента в своей папке
-// (`app/[lang]/(protectedLayer)/prototypes/_pages/<id>/`, шаблон кастомного элемента v0.3.179); ядро их только читает — как документы
+// (`app/[lang]/(protectedLayer)/prototypes/_pages/<id>/`, шаблон кастомного элемента v0.3.179; у нативного нового дерева —
+// `own/prototypes/<id>/`, шаг 1038: место называет `lib/web4-items/element-tree.cjs`); ядро их только читает — как документы
 // элемента (`lib/web4-items/element-docs.ts`): запись, статус и снимки для вкладки «Строительство → Дизайн».
 // 🔒 Путь собирается из проверенного имени прототипа и известных папок, никогда из запроса целиком.
 
@@ -23,8 +25,7 @@ export type ElementPrototype = {
   archived: boolean
 }
 
-const branch = (root: string) => join(root, "app", "[lang]", "(protectedLayer)", "prototypes")
-const places = (root: string) => [{ dir: join(branch(root), "_pages"), archived: false }, { dir: join(branch(root), "_archive"), archived: true }]
+const places = (root: string) => { const at = elementTree.prototypesOf(root); return [{ dir: at.live, archived: false }, { dir: at.closed, archived: true }] }
 
 function read(dir: string, id: string, archived: boolean): ElementPrototype | null {
   try {
@@ -40,7 +41,7 @@ function read(dir: string, id: string, archived: boolean): ElementPrototype | nu
 /** Все прототипы элемента: сначала идущие, потом архив; новые первыми. Элемент не того шаблона — пусто и `supported: false`. */
 export function elementPrototypes(element: string): { supported: boolean; list: ElementPrototype[] } {
   const root = elementDir(element)
-  if (!root || !existsSync(branch(root))) return { supported: false, list: [] }
+  if (!root || !elementTree.prototypesOf(root).supported) return { supported: false, list: [] }
   const list: ElementPrototype[] = []
   for (const { dir, archived } of places(root)) {
     if (!existsSync(dir)) continue

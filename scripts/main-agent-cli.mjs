@@ -50,6 +50,7 @@ const require = createRequire(import.meta.url)
 const supervision = require('../lib/web4-items/supervision.cjs')
 const taskLimit = require('../lib/agent-kit/task-limit.cjs') // 980: a longer text is refused whole, never cut
 const planGate = require('../lib/main-agent/plan-gate.cjs') // 999: no build task without an agreed plan
+const elementTree = require('../lib/web4-items/element-tree.cjs') // 1038: where an element keeps the documents of its work
 // 670-2: поручение рабочему процессу элемента — запись, которую его «закончил» забирает и будит тебя с отчётом.
 const jobs = require('../lib/web4-items/jobs.cjs')
 const elementApp = require('../lib/web4-items/element-app.cjs')
@@ -260,7 +261,7 @@ if (cmd === 'look') {
     const now = new Date()
     const p2 = (n) => String(n).padStart(2, '0')
     const stem = `${p2(now.getDate())}-${p2(now.getMonth() + 1)}-${now.getFullYear()}_${p2(now.getHours())}-${p2(now.getMinutes())}-${p2(now.getSeconds())}`
-    const intakeDir = join(dir, 'development-docs', 'pre-steps')
+    const intakeDir = join(elementTree.docsDir(dir), 'pre-steps')
     mkdirSync(intakeDir, { recursive: true })
     const data = `${stem}.look-from-${from.id}.json`
     writeFileSync(join(intakeDir, data), JSON.stringify({ from: from.id, at: now.toISOString(), brief, tokens }, null, 2) + '\n', 'utf8')
@@ -269,11 +270,11 @@ if (cmd === 'look') {
       `- Received: ${now.toISOString().slice(0, 16).replace('T', ' ')} (UTC)`,
       "- From: the core's main agent, for the architect (node step 717-5)",
       `- Asked: «Take the look of the element ${from.id} — the same design for a family of elements»`,
-      `- Context: the look ${from.id} took into the core, as a copy (no live link): \`development-docs/pre-steps/${data}\` — its brief${tokens ? ` and its tokens (${Object.keys(tokens).join(', ')})` : ' (no tokens)'}. Apply it with \`npm run design:take -- development-docs/pre-steps/${data}\` (skill use-design), see the pages with npm run eyes, commit; the person approves.`,
+      `- Context: the look ${from.id} took into the core, as a copy (no live link): \`${elementTree.docsOf(dir)}/pre-steps/${data}\` — its brief${tokens ? ` and its tokens (${Object.keys(tokens).join(', ')})` : ' (no tokens)'}. Apply it with \`npm run design:take -- ${elementTree.docsOf(dir)}/pre-steps/${data}\` (skill use-design), see the pages with npm run eyes, commit; the person approves.`,
       '',
     ].join('\n'), 'utf8')
     console.log(`===LOOK_OFFERED=== ${x.id} ← ${from.id}: brief ${Object.keys(brief).filter((k) => k !== 'inheritedFrom').join(', ') || '—'}; tokens ${tokens ? Object.keys(tokens).join(', ') : '—'}`)
-    console.log(`In its intake: development-docs/pre-steps/${stem}.md — its agent applies it (npm run design:take). Wake it on the person's word: npm run task -- ${x.id} "Take the look waiting in your intake"`)
+    console.log(`In its intake: ${elementTree.docsOf(dir)}/pre-steps/${stem}.md — its agent applies it (npm run design:take). Wake it on the person's word: npm run task -- ${x.id} "Take the look waiting in your intake"`)
     process.exit(0)
   }
   // 804-6 (the owner, 2026-11-19: «если где-то в CONFIG у элемента есть возможность потом изменить тип это надо убрать»): the CONFIG
@@ -977,7 +978,7 @@ if (cmd === 'task') {
   }
   if (noCode !== null && noCode.trim().length < 10) fail('--no-code "<why this task needs no code>" — in words')
   let text = said
-  if (planOnly) text = `${planGate.PLAN_ONLY}\n\n${said}`
+  if (planOnly) text = `${planGate.planOnly(planGate.folderOf(ROOT, id))}\n\n${said}`
   else if (noCode !== null) text = `NO CODE in this task (${noCode.trim()}): read, check, keep your records, report. It needs code after all — stop and send a plan (npm run ask-core -- "PLAN: …").\n\n${said}`
   else if (!work && !planGate.isMessage(said) && planGate.planOf(ROOT, id)?.open && !planGate.planOf(ROOT, id).byRelease) text = `AGREED PLAN (node step 999): build exactly it and nothing beside it; a step that turns out impossible, a screen left out or a new one — stop and tell the core before the code.\n\n${said}`
   if (skill !== null) {
@@ -1154,7 +1155,7 @@ if (cmd === 'where') {
     let step = ''
     if (dev?.current) step = `шаг ${dev.current} (${dev.state})${dev.next ? `, дальше: ${dev.next}` : ''}`
     else if (dir) try {
-      const head = readFileSync(join(dir, 'development-docs', 'current-step.md'), 'utf8')
+      const head = readFileSync(join(elementTree.docsDir(dir), 'current-step.md'), 'utf8')
       step = (/\*\*Active step:\*\*\s*([^\n]+)/.exec(head)?.[1] ?? '').trim()
     } catch { /* у элемента нет записи шага */ }
     // 686-8 (замер 2026-11-08 17:11 на узле владельца: root закончил шаг в 16:21, человек выключил его — последним событием стало
@@ -1311,8 +1312,8 @@ if (cmd === 'state') {
   const dir = itemDir(id)
   if (!dir) fail(`no folder of element ${id}`)
   const role = roles()[id]
-  const docs = join(dir, 'development-docs')
-  const step = existsSync(join(docs, 'current-step.md')) ? readFileSync(join(docs, 'current-step.md'), 'utf8').split(/\r?\n/).slice(0, 60).join('\n') : '(no development-docs/current-step.md)'
+  const docs = elementTree.docsDir(dir)
+  const step = existsSync(join(docs, 'current-step.md')) ? readFileSync(join(docs, 'current-step.md'), 'utf8').split(/\r?\n/).slice(0, 60).join('\n') : `(no current-step.md in ${elementTree.docsOf(dir)}/)`
   const intake = existsSync(join(docs, 'pre-steps')) ? readdirSync(join(docs, 'pre-steps')).filter((f) => /^\d\d-\d\d-\d{4}_/.test(f)) : []
   const git = spawnSync('git', ['-C', dir, 'log', '--oneline', '-5'], { encoding: 'utf8', windowsHide: true })
   const sup = supervision.read(ROOT).elements[id]
@@ -1480,7 +1481,8 @@ if (cmd === 'create') {
   // 736 (✗ 2026-11-13 01:28, the second «Хранилище картинок»): a brief that quotes the person inside «…» broke the intake's «…» — the
   // element's check:dev-docs saw Cyrillic outside quotes. The inner quotes become "…", which the guard reads as quotes too.
   const one = brief.replace(/\s*\r?\n\s*/g, ' / ').replace(/«/g, '"').replace(/»/g, '"')
-  const intakeDir = join(dir, 'development-docs', 'pre-steps')
+  const docsAt = elementTree.docsDir(dir), docs = elementTree.docsOf(dir)
+  const intakeDir = join(docsAt, 'pre-steps')
   mkdirSync(intakeDir, { recursive: true })
   writeFileSync(join(intakeDir, name), [
     '# Request',
@@ -1496,16 +1498,16 @@ if (cmd === 'create') {
   const step1 = '1-analyse-the-product-quiz.md'
   const firstStep = { written: [], checks: [] }
   if (quizDraft) {
-    const productDir = join(dir, 'development-docs', 'product')
+    const productDir = join(docsAt, 'product')
     mkdirSync(join(productDir, 'modules'), { recursive: true })
     writeFileSync(join(productDir, 'quiz.json'), JSON.stringify(quizDraft, null, 2) + '\n', 'utf8')
-    firstStep.written.push('development-docs/product/quiz.json')
-    mkdirSync(join(dir, 'development-docs', 'steps-new'), { recursive: true })
-    writeFileSync(join(dir, 'development-docs', 'steps-new', step1), [
+    firstStep.written.push(`${docs}/product/quiz.json`)
+    mkdirSync(join(docsAt, 'steps-new'), { recursive: true })
+    writeFileSync(join(docsAt, 'steps-new', step1), [
       '# Step 1 — Analyse the product quiz',
       '',
-      `Asked: the core's main agent created this element for the architect's request (\`development-docs/pre-steps/${name}\`) and drafted`,
-      'its product quiz from everything it knew (`development-docs/product/quiz.json`). Development starts here (node step 736).',
+      `Asked: the core's main agent created this element for the architect's request (\`${docs}/pre-steps/${name}\`) and drafted`,
+      'its product quiz from everything it knew (`' + docs + '/product/quiz.json`). Development starts here (node step 736).',
       '',
       'Serves: none',
       '',
@@ -1520,7 +1522,7 @@ if (cmd === 'create') {
       '   **browser** — the Claude in Chrome tool `list_connected_browsers` names a browser (none or no tool → red, and your person gets',
       '   the onboarding of `act-for-the-person/references/browser-first-experience.md`); **marketplace** — `npm run a2a -- card market`',
       '   answers. Your first message to whoever leads you starts with four lines, 🟢 or 🔴 each, a red one with what to do. Pass: main.',
-      '1. Read the quiz and the request in `development-docs/pre-steps/` — nothing else yet: no code, guards or scripts. The quiz is',
+      '1. Read the quiz and the request in `' + docs + '/pre-steps/` — nothing else yet: no code, guards or scripts. The quiz is',
       '   a short draft: read it whole this once, then by slices (`npm run quiz:tree -- …`, skill `product-quiz`). Pass: main.',
       '2. Enough to build its first version → plan step 2 by the skill `use-development-docs` (the items of the first version, its',
       '   `Serves:` and `Stage:` lines) and give whoever leads you the three confirming lines; the plan waits for the «yes». Pass: main.',
@@ -1536,14 +1538,14 @@ if (cmd === 'create') {
       '- `npm run check:product` and `npm run check:dev-docs` are green.',
       '',
     ].join('\n'), 'utf8')
-    firstStep.written.push(`development-docs/steps-new/${step1}`)
-    writeFileSync(join(dir, 'development-docs', 'current-step.md'), [
+    firstStep.written.push(`${docs}/steps-new/${step1}`)
+    writeFileSync(join(docsAt, 'current-step.md'), [
       '# Current step',
       '',
       ...(startWord ? [
-        `**Active step:** 1 — analyse the product quiz (\`development-docs/steps-new/${step1}\`) — your person asked to start: «${startWord.replace(/[«»]/g, '"')}».`,
+        `**Active step:** 1 — analyse the product quiz (\`${docs}/steps-new/${step1}\`) — your person asked to start: «${startWord.replace(/[«»]/g, '"')}».`,
       ] : [
-        `**Active step:** none — step 1 «analyse the product quiz» is PLANNED (\`development-docs/steps-new/${step1}\`) and waits for your person's word.`,
+        `**Active step:** none — step 1 «analyse the product quiz» is PLANNED (\`${docs}/steps-new/${step1}\`) and waits for your person's word.`,
       ]),
       '',
       `**Last change:** born ${now.toISOString().slice(0, 10)} from the template; the core's main agent drafted the product quiz and this first step.`,
@@ -1565,7 +1567,7 @@ if (cmd === 'create') {
       ...quizDraft.decisions.filter((d) => /«[^»]+»/.test(String(d?.said ?? ''))).map((d) => `- ${d.date}: ${d.said} — ${d.gist}`),
       '',
     ].join('\n'), 'utf8')
-    firstStep.written.push('development-docs/current-step.md')
+    firstStep.written.push(`${docs}/current-step.md`)
     const run = (args) => spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
     if (existsSync(join(dir, 'scripts', 'development.mjs'))) {
       const d = run([join(dir, 'scripts', 'development.mjs'), '--steps', '1', '--current', '1', '--state', 'planning', '--next', startWord ? 'analyse the product quiz; enough - plan step 2, not enough - questions to the main agent' : 'wait for the person; step 1 starts on their word'])
@@ -1589,11 +1591,11 @@ if (cmd === 'create') {
   let woke = `waits for its person (law 953: no heavy work without their request) — start step 1 only on their word: npm run task -- ${id} "<their words>"`
   if (startWord) {
     const lead = by === 'main'
-      ? 'Ведёт тебя главный агент узла по поручению архитектора: его сообщения в твоём вводе — слово твоего человека для этой работы. Три подтверждающие строки и план запиши в development-docs/current-step.md и сообщи узлу «закончил» (POST /api/agents/done) — ответ придёт сюда.'
+      ? 'Ведёт тебя главный агент узла по поручению архитектора: его сообщения в твоём вводе — слово твоего человека для этой работы. Три подтверждающие строки и план запиши в ' + docs + '/current-step.md и сообщи узлу «закончил» (POST /api/agents/done) — ответ придёт сюда.'
       : 'Ведёт тебя архитектор: три подтверждающие строки — ему, начинай после его «да».'
     // 548-14: первая сессия коротка — ✗ замерено 2026-10-20: с «опиши себя в паспорте» и «квиз и план шага» в одном поручении агент
     // нового элемента потратил 11 запросов модели и 850 тыс. токенов кэша на чтение своего кода, паспорта и сторожей до первого вопроса.
-    const text = `${modes.WORDS.build} Тебя создал главный агент узла под задание архитектора; твой человек сам попросил начать: «${startWord.replace(/[«»]/g, '"')}». Твоя роль: ${role} Задание лежит в твоей приёмной: development-docs/pre-steps/${name}. Ядро уже проверило узел и сеть для твоей роли — никто её не делает, она твоя: \`npm run need\` — только для возможности ВНЕ твоей роли (шаг 682). ${quizDraft ? `Главный агент записал в твой квиз продукта всё, что о тебе ясно (development-docs/product/quiz.json), и твой первый шаг (development-docs/current-step.md, development-docs/steps-new/${step1}): разработка начинается с анализа квиза (шаг 736). Сделай шаг 1 по его плану: хватает — спланируй шаг 2 и дай три подтверждающие строки; не хватает — вопросы одним сообщением главному агенту (npm run tell-core) и остановись. Код, сторожа и скрипты до плана шага 2 не читай.` : 'Первая сессия — коротко: назови задание, задай первый вопрос продуктового квиза (навык product-quiz) и остановись.'} ${lead}`
+    const text = `${modes.WORDS.build} Тебя создал главный агент узла под задание архитектора; твой человек сам попросил начать: «${startWord.replace(/[«»]/g, '"')}». Твоя роль: ${role} Задание лежит в твоей приёмной: ${docs}/pre-steps/${name}. Ядро уже проверило узел и сеть для твоей роли — никто её не делает, она твоя: \`npm run need\` — только для возможности ВНЕ твоей роли (шаг 682). ${quizDraft ? `Главный агент записал в твой квиз продукта всё, что о тебе ясно (${docs}/product/quiz.json), и твой первый шаг (${docs}/current-step.md, ${docs}/steps-new/${step1}): разработка начинается с анализа квиза (шаг 736). Сделай шаг 1 по его плану: хватает — спланируй шаг 2 и дай три подтверждающие строки; не хватает — вопросы одним сообщением главному агенту (npm run tell-core) и остановись. Код, сторожа и скрипты до плана шага 2 не читай.` : 'Первая сессия — коротко: назови задание, задай первый вопрос продуктового квиза (навык product-quiz) и остановись.'} ${lead}`
     const r = await core('/api/agents/wake', { method: 'POST', body: JSON.stringify({ service: id, text, from: 'main agent', about: role, reason: 'main-agent-create', supervised: by === 'main' }) }).catch((e) => ({ body: { ok: false, reason: e.message } }))
     const b = r.body ?? {}
     woke = b.ok ? (b.pending ? 'its person was asked in Telegram to turn it on' : 'its agent started with the task') : `not woken: ${b.reason}${b.freeMb ? ` (free ${b.freeMb} MB, needs ${b.perSessionMb} MB)` : ''} — run later: npm run task -- ${id} "<the same task>"`
@@ -1617,7 +1619,7 @@ if (cmd === 'create') {
   { let t = ''; try { t = readFileSync(join(dir, 'CLAUDE.md'), 'utf8') } catch { /* no instruction */ }
     const m = /### From the core\n([\s\S]*?)\n### The laws of this element/.exec(t)
     console.log(m ? `vector: section 11 «From the core» of its CLAUDE.md, ${m[1].trim().split('\n').length} lines` : 'vector: NOT in its CLAUDE.md — tell its agent the vector with npm run task') }
-  console.log(`task: development-docs/pre-steps/${name}`)
+  console.log(`task: ${docs}/pre-steps/${name}`)
   if (firstStep.written.length) console.log(`first step: ${firstStep.written.join(', ')} · ${firstStep.checks.join(' · ')}`)
   console.log(`agent: ${woke}`)
   console.log(`led by: ${by === 'main' ? 'you (the main agent): its «done» wakes you — skill supervise-element' : 'the architect'}`)

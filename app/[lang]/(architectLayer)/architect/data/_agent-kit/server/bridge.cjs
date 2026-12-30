@@ -1324,18 +1324,14 @@ function hasConversation(cwd, configDir = null) {
  */
 function resetLine(service) {
   const nodeLine = require(path.join(process.cwd(), 'lib', 'agent-kit', 'node-line.cjs'))
-  const where = modes.baseOf(service) === 'build'
-    ? 'development-docs/development-steps/current-steps.md'
-    : 'development-docs/current-step.md'
+  const where = require(path.join(process.cwd(), 'lib', 'web4-items', 'element-tree.cjs')).recordOf(process.cwd(), modes.baseOf(service))
   return `${nodeLine.head('context-reset', modes.baseOf(service))}The node cleared your context window at your own request. Read your letter to your next session — the section «Letter to my next session» of ${where} — and go on from it. Ask nobody; tell the person in one line that you continue after a reset.`
 }
 
 /** 772-0: the line that wakes a session restarted on another model at its own request, mid-task. */
 function modelLine(service, model, effort) {
   const nodeLine = require(path.join(process.cwd(), 'lib', 'agent-kit', 'node-line.cjs'))
-  const where = modes.baseOf(service) === 'build'
-    ? 'development-docs/development-steps/current-steps.md'
-    : 'development-docs/current-step.md'
+  const where = require(path.join(process.cwd(), 'lib', 'web4-items', 'element-tree.cjs')).recordOf(process.cwd(), modes.baseOf(service))
   return `${nodeLine.head('model-switch', modes.baseOf(service))}You are the restarted session: the node switched you to ${model}${effort ? ` (effort ${effort})` : ''} at your own request, and this is the same conversation — the switch is DONE, nothing is still to come. Read «Next action» of ${where} and go on with it now. Ask nobody; tell the person in one line only if they wait for you.`
 }
 

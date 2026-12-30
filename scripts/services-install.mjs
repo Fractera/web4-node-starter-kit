@@ -702,7 +702,9 @@ async function checksOf(id, dir, plan, env) {
     const bad = await act(id, dir, s.text, s.cmd, s.args, { env: s.proof ? forProof(env) : env, proof: s.proof, what: 'check' })
     if (bad) return bad
   }
-  if (plan.steps.length) say(`  проверок пройдено: ${plan.steps.length} за ${Math.round((Date.now() - t0) / 1000)} с${plan.left ? `; тесты (${plan.left}) прошли там, где эта версия выпущена` : ''}`)
+  const took = `за ${Math.round((Date.now() - t0) / 1000)} с`
+  if (plan.own) say(`  проверки элемента пройдены его одним списком ${took}; тесты прошли там, где эта версия выпущена`)
+  else if (plan.steps.length) say(`  проверок пройдено: ${plan.steps.length} ${took}${plan.left ? `; тесты (${plan.left}) прошли там, где эта версия выпущена` : ''}`)
   return null
 }
 /** The build alone, after the checks above; a line only npm could read brings its own checks with it. */

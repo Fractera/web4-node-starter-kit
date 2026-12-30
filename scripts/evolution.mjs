@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url'
 import { machineArgs } from '../lib/deploy/git-identity.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const JOURNALS = ['development-docs/owner-decisions-on-skill-changes.md', 'lib/main-agent/owner-decisions-on-skill-changes.md']
+const JOURNALS = ['development-docs/owner-decisions-on-skill-changes.md', 'own/development/owner-decisions-on-skill-changes.md', 'lib/main-agent/owner-decisions-on-skill-changes.md']
 const JOURNAL = JOURNALS.find((p) => existsSync(join(ROOT, p))) ?? JOURNALS[0]
 const JOURNAL_HEAD = [
   "# The person's decisions on skill changes",

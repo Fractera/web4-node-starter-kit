@@ -12,6 +12,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
+import elementTree from '../lib/web4-items/element-tree.cjs'
 
 const IS_WIN = process.platform === 'win32'
 const KIT = (root) => join(root, 'lib', 'web4-items', 'repo-element')
@@ -147,7 +148,7 @@ export function prepareRepoElement({ dir, id, template, root, git }) {
   else if (!text.includes('@FRACTERA.md')) appendFileSync(claude, `${text.endsWith('\n') ? '' : '\n'}\n@FRACTERA.md\n`, 'utf8')
   const skills = copyTemplateSkills(dir, template, git)
   // 407: записи состояния — `development-docs/current-step.md`, как у элемента из шаблона (412): его читает агент при каждом пробуждении.
-  const docs = join(dir, 'development-docs')
+  const docs = elementTree.docsDir(dir) // 1038: a native of the new tree keeps them in own/development
   if (!existsSync(join(docs, 'current-step.md')) && !existsSync(join(docs, 'current-steps.md'))) {
     mkdirSync(docs, { recursive: true })
     writeFileSync(join(docs, 'current-step.md'), '# Current step\n\nNothing started yet. The element was born from its own repository (Fractera node, step 367-4).\n', 'utf8')

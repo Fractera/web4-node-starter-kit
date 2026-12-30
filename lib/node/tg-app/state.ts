@@ -122,7 +122,7 @@ function stepOf(dir: string | null): string | null {
   const dev = readJson<{ development?: { current?: string; state?: string; next?: string } } | null>(join(dir, "OWN-SERVICE-PROPS", "OWN-SERVICE-PROPS.json"), null)?.development
   if (dev?.current && !/^none\.?$/i.test(dev.current.trim())) return sentence(`${dev.current}${dev.state ? ` (${dev.state})` : ""}${dev.next ? ` → ${dev.next}` : ""}`, 120)
   try {
-    const head = readFileSync(join(dir, "development-docs", "current-step.md"), "utf8")
+    const head = readFileSync(join(elementTree.docsDir(dir), "current-step.md"), "utf8")
     const line = /\*\*Active step:\*\*\s*([^\n]+)/.exec(head)?.[1] ?? null
     return line && !/^none\.?$/i.test(line.trim()) ? sentence(line, 120) : null
   } catch { return null }

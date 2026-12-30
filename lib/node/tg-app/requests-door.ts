@@ -21,7 +21,9 @@ const STATUS: Record<string, number> = { "no-requests": 404, "bad-who": 400, "ba
 export async function requestsAction(lang: Lang, body: { id?: unknown; who?: unknown; span?: unknown; tz?: unknown } | null) {
   const id = typeof body?.id === "string" ? body.id : ""
   const who = typeof body?.who === "string" ? body.who : null
-  const tz = (zones.valid(body?.tz) as string | null) ?? (zones.get(ROOT) as { tz: string } | null)?.tz ?? "UTC"
+  // the zone of the phone that looks; a phone that names none — the one the person told the node; neither — said aloud, no day is counted by another wall
+  const tz = (zones.valid(body?.tz) as string | null) ?? (zones.get(ROOT) as { tz: string } | null)?.tz
+  if (!tz) return { ok: false as const, reason: "no-zone", status: 400 }
   const said = (await requests.read(ROOT, id, { who, span: typeof body?.span === "string" ? body.span : "day", tz })) as Heard | { ok: false; reason: string }
   if (!said.ok) return { ok: false as const, reason: said.reason, status: STATUS[said.reason] ?? 503 }
   const known = new Set((power.readRegistry(ROOT)?.services as { id: string }[] | undefined ?? []).map((e) => e.id))

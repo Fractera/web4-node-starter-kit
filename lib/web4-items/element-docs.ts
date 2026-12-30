@@ -2,11 +2,14 @@ import "server-only"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { elementDir } from "@/lib/web4-items/element-github"
+import elementTree from "@/lib/web4-items/element-tree.cjs"
 
 // DOCUMENTS OF ONE ELEMENT FOR THE CORE'S PAGES (step 412-2). The person, 2026-10-06: the development documents go back to the
 // left menu — but only real files (on 2026-10-05 nine empty stubs were removed exactly because nothing stood behind them).
 // 🔒 One rule: a menu item exists only while its file or folder exists in the element's folder; the page reads the file as it is.
 // The element's own agent writes these files (`development-docs/README.md` there); the core only reads them.
+// 1038: the menu names a document by its place in the old tree; a native of the new one keeps it in `own/development/`, and the page shows the
+// name it really has. Its instruction is two files there, the second one taken in by the first: the page shows both.
 
 // 416 (владелец 2026-10-06: «Возвращай интерфейс навыки и Хуки чтобы я мог их просматривать во время разработки»): `deep` —
 // папка навыков: её файлы плюс `SKILL.md` каждой подпапки; страница показывает их свёрнутыми, по имени.
@@ -14,12 +17,13 @@ import { elementDir } from "@/lib/web4-items/element-github"
 // шаг — своя папка (`new-steps/706/706-main.md`): её `.md` и `.md` каждой подпапки; не больше MAX_FILES, самые новые имена последними.
 export type DocSource = { file: string; folder?: boolean; deep?: boolean; nested?: boolean }
 const MAX_FILES = 60
+const OWN_INSTRUCTION = "own/INSTRUCTION.md"
 export type DocFile = { name: string; text: string; json: boolean }
 
 /** Absolute path of a document inside a folder (an element's, or the core's — 710), or null when the folder or the file is missing. */
 function pathIn(dir: string | null, file: string): string | null {
   if (!dir) return null
-  const p = join(dir, file)
+  const p = join(dir, elementTree.fileIn(dir, file))
   return existsSync(p) ? p : null
 }
 
@@ -45,13 +49,15 @@ export function readDocAt(dir: string | null, src: DocSource): DocFile[] | null 
   if (!hasDocAt(dir, src)) return null
   const p = pathIn(dir, src.file)!
   const one = (path: string, name: string): DocFile => ({ name, text: readFileSync(path, "utf8"), json: name.endsWith(".json") })
-  if (!src.folder) return [one(p, src.file)]
+  const file = elementTree.fileIn(dir!, src.file)
+  const second = join(dir!, OWN_INSTRUCTION)
+  if (!src.folder) return file === "CLAUDE.md" && elementTree.isOwnTree(dir) && existsSync(second) ? [one(p, file), one(second, OWN_INSTRUCTION)] : [one(p, file)]
   return readdirSync(p)
     // 417: only texts a person reads — Markdown and JSON; code next to them (server.ts of the passport) is not shown.
     .filter((n) => !n.startsWith(".") && /\.(md|json)$/.test(n) && statSync(join(p, n)).isFile())
     // 417: README first — the explanation goes above the file it explains.
     .sort((a, b) => (a === "README.md" ? -1 : b === "README.md" ? 1 : a.localeCompare(b)))
-    .map((n) => one(join(p, n), `${src.file}/${n}`))
+    .map((n) => one(join(p, n), `${file}/${n}`))
     .concat(
       src.deep
         ? readdirSync(p)
