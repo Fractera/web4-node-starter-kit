@@ -9,3 +9,13 @@
 **The road:** a still made of the live page's own phones (`logs/1041/`), to him → his «да» → the code by s1f03 after part A, with `llms.txt`, `llms-full.txt` and `index.md` in the same work.
 
 **Where it lives:** the Geochron page has a section with two phones already, `gt100` «Проживём один день успешного человека в большом городе»: phones on the left, words on the right, labels with a line to each phone. The board «Дела» is drawn 390 wide: 30.5 px an hour, the line of now at 72 px, a strip every 30 px.
+
+## 30 December, 17:58: the still is drawn and sent, his word is awaited
+
+`node logs/1041/still.mjs` (half a minute) makes it on the live page: `logs/1041/section.png` (New York, 15:30, with the words) and `moments.png` (London 07:30, the air). `gt100` of the Geochron page gives the frames, the labels and the place of the words; the board «Дела» comes from the home of fractera.ai with its rules (`home.css`, `phone-map.html`); the maps are OpenFreeMap with roads by OSRM (`maps.mjs`): 31 km and 38 minutes to Heathrow, 5 540 km by air, 340 m on foot.
+- **The day, kept as moments, written by each phone's city** (London in December is UTC, New York −5, Frankfurt +1): the taxi 07:30 London · the flight 10:00–18:00 London = 05:00–13:00 New York · Bryant Park Hotel 14:30 · Bank of America, One Bryant Park, 15:30–17:00 New York = 20:30 London = 21:30 Frankfurt · dinner with Rebecca 18:00 · the theatre 21:00 New York.
+- **The three states:** the pill «Роберт сейчас здесь» (green, with a halo round that phone) over the label of the phone whose city he is in; in the air both phones are a little dimmed, a dashed arc with a plane and «Роберт сейчас в пути» stand between the labels.
+- **The film after his «да»** goes as on the home: the note with the yellow edge (`noteOn`) → the drawer with the map and the short head of the matter (`drawerOn`), on both phones in the same second.
+- **The words** are in `COPY` of `still.mjs`. His title was shortened to «Синхронизация часов ИИ-агента при перемещении между часовыми поясами»; told him.
+- **Said to him as a caveat:** «Личный Штаб» keeps one clock for a person and asks once after a landing (1036, part 6); two phones with two clocks at once are the picture of one day by two cities and not a screen of today.
+- Not drawn: the phone width (390), the English text. Both go with the code, by s1f03, after part A is live, together with `llms.txt`, `llms-full.txt`, `index.md` (6334).
