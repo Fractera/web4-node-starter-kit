@@ -5,6 +5,8 @@
 // Commands: jlist · start <ecosystem file> --only <name> · start|stop|restart|delete <name> · resurrect · anything else answers 0.
 // 873-3: `resurrect` — the boot after a power cut: every app of the table starts again, as pm2 brings back its saved list (an app whose
 // folder is gone — a cut core build had moved the elements aside — is listed errored, as pm2 would show it).
+// 1038-13: a state with a `dump` (the list the daemon wrote as it went down) — `resurrect` brings back from it whoever is not in the table, a
+// stopped one as stopped, as the real pm2 does; `save` writes it anew.
 // 1032: a process keeps the environment of whoever STARTED it from the ecosystem file (a restart by its name does not renew it), and pm2 shows
 // it: `marked` — it was started with the core's own mark `__NEXT_PROCESSED_ENV`, with which an element's Next never reads its own file.
 // 1038-13: `PM2_STUB_REAL=<names by comma>` — these helpers of the node really run too (the gatekeeper of the sleeping elements, the elements'
@@ -73,7 +75,13 @@ if (cmd === 'start' && /\.(c?js|json)$/.test(name ?? '')) {
   process.exit(0)
 }
 if (cmd === 'resurrect') {
-  for (const [k, a] of Object.entries(s.apps)) { kill(a.pid); s.apps[k] = launch({ ...a, at: Date.now() }) }
+  if (s.dump) { for (const [k, a] of Object.entries(s.dump)) if (!s.apps[k]) s.apps[k] = a.stopped ? { ...a, pid: null } : launch({ ...a, at: Date.now() }) }
+  else for (const [k, a] of Object.entries(s.apps)) { kill(a.pid); s.apps[k] = launch({ ...a, at: Date.now() }) }
+  save(s)
+  process.exit(0)
+}
+if (cmd === 'save' && s.dump) {
+  s.dump = Object.fromEntries(Object.entries(s.apps).map(([k, a]) => [k, { ...a, pid: null }]))
   save(s)
   process.exit(0)
 }

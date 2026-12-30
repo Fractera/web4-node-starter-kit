@@ -26,9 +26,7 @@ const log = (line) => {
 if (process.argv.includes('--look')) {
   const settle = Number(process.argv[process.argv.indexOf('--settle') + 1])
   if (process.argv.includes('--settle') && settle > 0) await new Promise((r) => setTimeout(r, settle * 1000))
-  const why = residents.resting(ROOT)
-  if (why) log(`the core started; nobody is looked at: ${why}`)
-  else residents.raise(ROOT, { say: (m) => log(`the core started; ${m}`) })
+  residents.afterStart(ROOT, { say: (m) => log(`the core started; ${m}`) })
   process.exit(0)
 }
 
