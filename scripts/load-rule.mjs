@@ -25,6 +25,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const power = require('../lib/web4-items/element-power.cjs')
 const { LIMITS } = require('../lib/free-memory.cjs')
 const { sleepOrder } = require('../lib/node/element-busy.cjs')
+const lid = require('../lib/deploy/quiet-build.cjs')
+const { alive } = require('../lib/deploy/agent-return.cjs')
 
 const args = process.argv.slice(2)
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined)
@@ -92,6 +94,11 @@ const line = (e) => {
 }
 
 if (settle > 0) await new Promise((r) => setTimeout(r, settle * 1000))
+// 1038-13: it rests while the node is built or updated — an element put to sleep between the installer and the build would be one more state
+// nobody expects there. The update calls it at its own end (`scripts/node-update.mjs`), the core at its start.
+const update = readJson(join(ROOT, 'data', 'node', 'node-update.json'), {})
+const under = lid.closedNow(ROOT) ? 'the core is being built' : update.state === 'running' && alive(update.pid) ? 'the node is being updated' : null
+if (under) { say(`===LOAD_RULE=== ${why}: rests, ${under}`); process.exit(0) }
 const state = readJson(STATE, {})
 if (!dry && forcedFree === null && state.lastRunAt && Date.now() - Date.parse(state.lastRunAt) < 120_000) {
   console.log(`===LOAD_RULE=== пропуск: прошлый замер ${state.lastRunAt} (меньше 2 минут)`)

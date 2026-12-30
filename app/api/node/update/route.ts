@@ -41,7 +41,9 @@ async function runPreflight(): Promise<{ preflight: Verdict | null; detail: stri
   let preflight: Verdict | null = null
   try { if (line) preflight = JSON.parse(line.slice("===NODE_UPDATE_PREFLIGHT=== ".length)) as Verdict } catch { /* an unreadable verdict is no verdict */ }
   // the key after the run: stage 0 fetched the fork, so origin/main is the one this verdict was made for
-  if (preflight) verdict.last = { key: await target(), preflight, at: Date.now() }
+  // 1038-13 (✗ fractera.ai, 2026-12-30: «an element is being deployed» was answered from memory long after that deploy had ended): only what the merge
+  // itself says is kept for this target; a refusal of the moment is asked again
+  if (preflight && (preflight.ok || preflight.conflicts?.length)) verdict.last = { key: await target(), preflight, at: Date.now() }
   return { preflight, detail: r.out.slice(-400) }
 }
 

@@ -74,10 +74,21 @@ if (action === 'off') {
 }
 
 // on
+// 1038-13 (✗ fractera.ai, 2026-12-30: a call came while the core was being built and the elements' folder stood aside; the registry said «on», nothing
+// could start, and the update's check returned the whole node). The mark goes only when there is something to start, and comes back when
+// nothing started: «on» without a process is a state this command never leaves behind.
+const lid = require('../lib/deploy/quiet-build.cjs')
+const refuse = (why) => { say(`===POWER_FAILED=== ${id}: ${why}`); process.exit(1) }
+if (lid.closedNow(ROOT)) refuse('the core is being built and the node is stopped for it; turn it on after the build')
+if (!lid.startable(entry, ROOT)) refuse(`it is not installed here (no install stamp): npm run services:install -- --only ${id}`)
+const was = { off: entry.off, powerChosenAt: entry.powerChosenAt }
 power.setOn(id, ROOT, { byRule })
-pageWords(false)
 const r = pm2(['start', join(ROOT, 'ecosystem.config.cjs'), '--only', names.join(',')])
-if (r.status !== 0) { say(`===POWER_FAILED=== pm2 start: ${(r.stderr || r.stdout || '').trim().split('\n').pop()}`); process.exit(1) }
+if (r.status !== 0) {
+  power.setBack(id, was, ROOT)
+  refuse(`pm2 start: ${(r.stderr || r.stdout || '').trim().split('\n').pop()}`)
+}
+pageWords(false)
 watch.ensureElementsWatch(ROOT)
 const health = require('../lib/web4-items/element-props.cjs').readElementProps(require('../lib/web4-items/paths.cjs').entryDir(entry))?.health?.path ?? '/'
 let answered = 0

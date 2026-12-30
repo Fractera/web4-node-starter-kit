@@ -593,10 +593,15 @@ mkdirSync(SERVICES_DIR, { recursive: true })
 // Что было запущено ДО установки — спрашивается один раз, в начале: шаг 4
 // останавливает живые службы перед заменой зависимостей, шаг 8 поднимает их.
 const pm2cmd = IS_WIN ? 'pm2.cmd' : 'pm2'
-const runningAtStart = (() => {
+const knownNow = () => {
   const listed = run(pm2cmd, ['jlist'], ROOT, { quiet: true })
   try { return JSON.parse(listed.out.slice(listed.out.indexOf('['))).map((a) => a.name) } catch { return [] }
-})()
+}
+const runningAtStart = knownNow()
+// 1038-13: a pass takes minutes, and a call may wake a sleeping element in the middle of it. It is not in the list of the start: nobody stopped it
+// before its files were replaced, nobody started it on its new build, and its old build folder went at the end from under it. So whoever
+// pm2 knows by then counts as well — asked again before an element is stopped and before the last starts.
+const works = (name) => runningAtStart.includes(name) || knownNow().includes(name)
 const stoppedByInstaller = new Set()
 
 let failed = 0
@@ -1066,7 +1071,7 @@ for (const entry of registry.services) {
     // 663-6: личного сторожа у элемента больше нет — общий (`fractera-elements-watch`) остановленный элемент не трогает.
     for (const suffix of ['']) {
       const name = `fractera-svc-${entry.id}${suffix}`
-      if (runningAtStart.includes(name) && run(pm2cmd, ['stop', name], ROOT, { quiet: true }).rc === 0) {
+      if (works(name) && run(pm2cmd, ['stop', name], ROOT, { quiet: true }).rc === 0) {
         stoppedByInstaller.add(name)
       }
     }
@@ -1310,7 +1315,7 @@ for (const entry of registry.services) {
       // записывала новый. Служба жила из памяти до первого перезапуска, после него — вход мёртв.
       for (const suffix of ['']) {
         const name = `fractera-svc-${entry.id}${suffix}`
-        if (runningAtStart.includes(name) && !stoppedByInstaller.has(name) &&
+        if (!stoppedByInstaller.has(name) && works(name) &&
             run(pm2cmd, ['stop', name], ROOT, { quiet: true }).rc === 0) {
           stoppedByInstaller.add(name)
         }
@@ -1451,7 +1456,7 @@ if (newNodeVars.size > 0) {
 // 🔒 ЗАПУСКАЕМ ТОЛЬКО ТО, ЧТО УЖЕ БЫЛО ЗАПУЩЕНО. Установка — не команда «подними
 // узел»: её зовут и на свежей машине, где сайт ещё не поднимали. Подняться
 // целиком — дело `npm run serve:start`.
-const running = runningAtStart
+const running = [...new Set([...runningAtStart, ...knownNow()])]
 
 // 567: умолчание элемента из паспорта (`power.default: "off"`) — в реестр узла, пока человек не выбирал сам; выключенный — строкой.
 // Ниже поднимается только то, что работало, а выключенный не работает и в ecosystem его нет — запуска не будет.
@@ -1465,8 +1470,9 @@ const running = runningAtStart
     const off = power.offOf((power.readRegistry(ROOT).services || []).find((e) => e.id === s.id))
     if (off) {
       say(`  ${s.id}: выключен (${power.reasonIn(off, 'ru')}) — не запускаю`)
-      // 1038-12: сон записан — процесс уходит сразу, а не когда до него дойдёт очередь ниже: порт ждёт привратник
-      if (running.includes(`fractera-svc-${s.id}`)) run(pm2cmd, ['delete', `fractera-svc-${s.id}`], ROOT, { quiet: true })
+      // 1038-12: сон записан — процесс уходит сразу, а не когда до него дойдёт очередь ниже: порт ждёт привратник. 1038-13: и тот, кого
+      // разбудили в эту самую минуту, уже после списка
+      if (running.length > 0) run(pm2cmd, ['delete', `fractera-svc-${s.id}`], ROOT, { quiet: true })
     }
   }
 }

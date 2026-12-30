@@ -180,7 +180,15 @@ const wordOut = () => (inStage.saying ? within(30_000, () => inStage.saying) : n
 // после начала сборки его будит ждун `serve.mjs rebuild` — второй раз не будим.
 let building = false
 function wakeIfStopped(state, why) {
-  if (building || process.env.FRACTERA_NO_WAKE === '1') return
+  if (process.env.FRACTERA_NO_WAKE === '1') return
+  const free = (...args) => spawnSync(process.execPath, [join(ROOT, 'scripts', 'spawn-free.mjs'), ...args], { cwd: ROOT, windowsHide: true })
+  if (building) {
+    // 1038-13: a build killed before its own end left nobody to wait for this word — the waiter is started here
+    if (!agents.waiterAlive(ROOT)) free(join(ROOT, 'scripts', 'agent-return.mjs'), '--after-update', String(Date.parse(startedAt)))
+    // the load rule rested while the update went on: the look it owed at the core's start comes now
+    free(join(ROOT, 'scripts', 'load-rule.mjs'), '--settle', '60', '--why', 'update')
+    return
+  }
   spawnSync(process.execPath, [join(ROOT, 'scripts', 'spawn-free.mjs'), join(ROOT, 'scripts', 'agent-return.mjs'), '--update-stopped', state, String(why ?? '').slice(0, 600)], { cwd: ROOT, windowsHide: true })
 }
 function finish(state, extra = {}) {
@@ -579,7 +587,7 @@ async function returnCut(c, rec, dir, oldReg, { prelude, broken = null }) {
     back: () => givenBack('all'),
     newIds, lid: broken ? broken.core : true, coreBuilt: (!broken || broken.core) && buildTouched && disk.copyIsThis, modules: !broken || broken.core ? modules : false,
     ...(broken ? { only: broken.ids, judge: { builtAt: null, allowGone: broken.gone, knownOnly: true } } : {}),
-    ensureOnline: true, say, settle: SETTLE,
+    say, settle: SETTLE,
   })
   for (const l of r.failures) say(`  ✗ ${l}`)
   for (const l of r.notes) say(`  · ${l}`)
