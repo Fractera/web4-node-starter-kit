@@ -39,6 +39,16 @@ t('962-3 born elements behind their pin are listed; a current, a foreign starter
   assert.equal(list[0].card, lag.cardId('old', 'v0.3.290'))
   assert.match(list[0].card, /^[a-f0-9]{8}$/)
 })
+t('1038-10 a pin of the new tree: an element of the old one is led to the last version of its own line, never across; one of the new tree takes the pin', () => {
+  w('WEB4-ITEMS-REGISTRY/native-template.json', { from: 'fractera-native-item-starter', version: 'v0.2.0', tree: 'own', before: 'v0.1.106' })
+  assert.deepEqual(lag.bornLagging(root, { now: NOW }).filter((x) => x.kind === 'native').map((x) => x.target), ['v0.1.106'])
+  w('WEB4-ITEMS-REGISTRY/native-template.json', { from: 'fractera-native-item-starter', version: 'v0.2.0', tree: 'own' })
+  assert.equal(lag.bornLagging(root, { now: NOW }).some((x) => x.kind === 'native'), false, 'no version of its line: no card')
+  w('WEB4-ITEMS/user/nat/own/tools/registry.json', {})
+  assert.deepEqual(lag.bornLagging(root, { now: NOW }).filter((x) => x.kind === 'native').map((x) => x.target), ['v0.2.0'])
+  rmSync(join(root, 'WEB4-ITEMS', 'user', 'nat', 'own'), { recursive: true })
+  w('WEB4-ITEMS-REGISTRY/native-template.json', { from: 'fractera-native-item-starter', version: 'v0.1.106' })
+})
 t('962-5 the card: versions, the notes between base and target only, clean words, two options; an element older than v0.3.287 gets the one-button line', () => {
   const c = lag.card(root, lag.bornLagging(root, { now: NOW })[0], 'ru')
   assert.equal(c.text.split('\n')[0], 'Готова версия v0.3.290 — у вас v0.3.285')

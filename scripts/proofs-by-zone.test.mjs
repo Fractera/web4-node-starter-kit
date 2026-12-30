@@ -72,6 +72,19 @@ try {
     const r = run(); assert.equal(r.rc, 2); assert.match(r.last, /cannot be cut into steps/)
     assert.equal(run([join(base, 'nowhere')]).rc, 2)
   })
+  // 1038-10: the starter of the new tree keeps its checks in one script, and its twenty tests were counted as none
+  t('a prebuild of one script: its own list is asked, a red test in it is red; no test at all is red and is not on record', () => {
+    mkdirSync(join(dir, 'scripts'), { recursive: true })
+    const list = (...checks) => put('scripts/prebuild.mjs', `export const WRITERS = ['gen.mjs']\nexport const CHECKS = ${JSON.stringify(checks)}\nif (process.argv[1].endsWith('prebuild.mjs')) throw new Error('the list is read, the script is not run')\n`)
+    put('package.json', JSON.stringify({ scripts: { prebuild: 'node scripts/prebuild.mjs' } }))
+    list('check.mjs', '--no-warnings good.test.mjs'); const sha = commit('one script')
+    const r = run(); assert.equal(r.rc, 0, r.out); assert.match(r.last, /=== 1 tests × 4 zones/); assert.equal(record()[sha].tests, 1)
+    list('check.mjs', 'day.test.mjs'); commit('a red one in the list')
+    const bad = run(); assert.equal(bad.rc, 1, bad.out); assert.match(bad.last, /1 of 1 — day\.test\.mjs: green in UTC/)
+    list('check.mjs'); const none = commit('no test')
+    const z = run(); assert.equal(z.rc, 1, z.out); assert.match(z.last, /its prebuild names no test/); assert.equal(record()[none], undefined)
+    rmSync(join(dir, 'scripts'), { recursive: true })
+  })
   // 1036-2: whatever leaves the workshop
   t('a site without a prebuild is proven by its test; built pages alone run nothing and are on record; code without a test is refused', () => {
     put('package.json', JSON.stringify({ scripts: { test: 'node good.test.mjs' } })); const site = commit('a site')

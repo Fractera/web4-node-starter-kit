@@ -699,9 +699,10 @@
    "core": "self-review"
   },
   "serve-callers": {
-   "class": "element",
+   "class": "cut",
    "since": "920-1",
-   "note": "a native's paying door: who calls from the key, whose key pays (card payer, spends), the cost back, history per caller"
+   "note": "the old line of the natives (branch line-0.1): its paying door; in the new tree the starter does this itself, the reading of who asked is `who-asked`",
+   "by": "1038-10"
   },
   "shadcn": {
    "class": "shared",
@@ -882,6 +883,36 @@
    "core": "why-i-am-alive",
    "since": "910-5",
    "note": "the philosophical question, from one hand of the node"
+  },
+  "add-a-tool": {
+   "class": "element",
+   "only": "native",
+   "since": "1038-10",
+   "note": "a native of the new tree: a new tool in own/tools, from the wish to the sheet and its proof"
+  },
+  "add-an-engine": {
+   "class": "element",
+   "only": "native",
+   "since": "1038-10",
+   "note": "a native of the new tree: an outside service behind a tool, its sheet, price and key"
+  },
+  "voice-of-the-guide": {
+   "class": "element",
+   "only": "native",
+   "since": "1038-10",
+   "note": "a native of the new tree: how the pages of the guide are written, two portraits, so and not so"
+  },
+  "write-the-guide": {
+   "class": "element",
+   "only": "native",
+   "since": "1038-10",
+   "note": "a native of the new tree: a page of the guide, its parts and its check"
+  },
+  "who-asked": {
+   "class": "element",
+   "only": "native",
+   "since": "1038-10",
+   "note": "a native of the new tree: who used it, what was refused, what it cost"
   }
  }
 }

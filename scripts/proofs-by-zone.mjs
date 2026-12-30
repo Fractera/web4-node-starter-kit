@@ -13,6 +13,7 @@
 // 1036-2: a folder that keeps a calendar (`lib/cron`) also lives through its days with the server in one place and the person in another
 // (scripts/stand-two-places.mjs): without that day it is not on record. A site without a prebuild is proven by its `test`; a folder of
 // built pages alone runs nothing and is said to be so.
+// 1038-10: a prebuild that is one script names its checks itself (lib/deploy/prebuild-list.mjs), and a folder of code without one test is red.
 // 1036-3: one module counts the moment of a calendar entry for the whole node. A folder whose copy of it is not the core's, byte for byte, is refused
 // here and at the push: an element and the core would read one entry as two different minutes.
 import { spawn, spawnSync } from 'node:child_process'
@@ -20,6 +21,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stepLines } from '../lib/deploy/prebuild-list.mjs'
 
 const require = createRequire(import.meta.url)
 const { stepsOf, failureOf, nameOf } = require('../lib/deploy/install-check.cjs')
@@ -68,10 +70,12 @@ const line = (() => { try { const { scripts } = JSON.parse(readFileSync(join(dir
 const code = line === null ? paths(git(dir, 'ls-files')).filter((p) => /\.([mc]?tsx?|[mc]js|jsx|sh|py)$/.test(p)) : []
 if (line === null && (code.length || !git(dir, 'rev-parse', 'HEAD'))) end(2, `===PROOFS_BY_ZONE_FAILED=== no package.json in ${dir}${code.length ? `, and code without a test: ${code.slice(0, 3).join(', ')}` : ''}`)
 if (existsSync(join(dir, MOMENT)) && another(git(dir, 'hash-object', MOMENT))) end(1, `===PROOFS_BY_ZONE_FAILED=== ${ANOTHER}`)
-const steps = stepsOf(line ?? '', { hasBin: (name) => existsSync(join(dir, 'node_modules', '.bin', name)) })
+const steps = stepsOf((await stepLines(dir, line)).join(' && '), { hasBin: (name) => existsSync(join(dir, 'node_modules', '.bin', name)) })
 if (!steps) end(2, `===PROOFS_BY_ZONE_FAILED=== the line of prebuild in ${dir} cannot be cut into steps (lib/deploy/install-check.cjs stepsOf)`)
 // a guard's test of itself knows no clock; the template's own runner of zones sets them itself
 const tests = steps.filter((s) => s.proof && !/ --(?:self|spoil)\b|[\\/]test-zones\.mjs\b/.test(s.text) && (!only || s.text.includes(only)))
+// 1038-10: «0 tests × 4 zones» was said as OK about a starter with twenty tests: where there is code and nothing to run, nothing is proven
+if (line !== null && !tests.length) end(1, `===PROOFS_BY_ZONE_FAILED=== ${only ? `no test of its prebuild is named «${only}»` : 'its prebuild names no test: nothing of its code can be proven'}`)
 
 const offset = (tz) => spawnSync(process.execPath, ['-e', 'console.log(new Date(2027, 0, 15, 9).getTimezoneOffset())'], { env: { ...process.env, TZ: tz }, encoding: 'utf8', windowsHide: true }).stdout.trim()
 if (offset('Europe/Berlin') !== '-60' || offset('Asia/Tokyo') !== '-540') end(2, '===PROOFS_BY_ZONE_FAILED=== this machine does not take a time zone from TZ: nothing can be proven here')

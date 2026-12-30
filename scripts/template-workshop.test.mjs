@@ -184,6 +184,14 @@ try {
     assert.equal(r.rc, 1); assert.match(r.out, /✗ nobody: no such element with a repository of its own here/)
     assert.match((await run(['--since', 'v9.9.9'])).out, /===TEMPLATE_FAIL=== the workshop has no tag v9\.9\.9/); assert.match((await run([])).out, /===TEMPLATE_USAGE===/)
   })
+  await t('1038-10: a version of the new tree is never laid over an element of the old one: named, it is red; unnamed, it stays as it is', async () => {
+    const stands = git(shop('beta'), 'rev-parse', 'HEAD'), had = pins.length
+    const r = await run(['--since', 'v0.1.0', '--elements', 'beta', '--with-own-commits', 'beta', '--dry'], { own: true })
+    assert.equal(r.rc, 1); assert.match(r.out, /✗ beta: it stands on the old tree and v0\.1\.1 on the new one: no update leads there/)
+    const all = await run(['--since', 'v0.1.0', '--skip', 'gamma,delta,epsilon,zeta', '--dry'], { own: true })
+    assert.match(all.out, /· beta v[\d.]+: another tree, left as it is/)
+    assert.equal(git(shop('beta'), 'rev-parse', 'HEAD'), stands); assert.equal(pins.length, had)
+  })
   console.log(`===TEMPLATE_WORKSHOP_TEST_OK=== ${n} checks`)
 } finally {
   rmSync(base, { recursive: true, force: true })

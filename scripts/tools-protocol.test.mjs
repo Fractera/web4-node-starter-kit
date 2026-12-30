@@ -52,6 +52,8 @@ for (const kind of onlyKind ? [onlyKind] : Object.keys(KINDS)) {
         if (v && k === "element-key" && v[1] !== "ELEMENT_KEY") red.push(`${kind} ${version} · .env.example: ${v[1]} falls under «# kind: element-key» — it would get the element's key; start its group with its own # kind:`)
       }
     }
+    // 1038-10: a native of the new tree is a service behind doors: it carries no tool of an interface and no command to take one
+    if (!JSON.parse(readFileSync(join(tmp, "package.json"), "utf8")).scripts?.["tool:take"]) { checked++; lines.push(`${kind} takes none`); console.log(`· ${kind} ${version}: it has no command tool:take, nothing is asked of it`); continue }
     let ok = 0
     for (const t of tools) {
       const plan = planTake({ source: ROOT, from: "core", receiver: tmp, tool: t.id })

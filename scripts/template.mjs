@@ -39,6 +39,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { stepLines } from '../lib/deploy/prebuild-list.mjs'
 import { doTake, planTake } from '../lib/parts/take.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -69,6 +70,8 @@ const pin = readJson(pinFile, null)
 // 915-4: retired templates whose live elements take the custom template by `offer` (the history is shared) — the name → its repository.
 // 962: one map, kept in lib/web4-items/template-lag.cjs (the cards of born elements behind their template read it too)
 const { RETIRED_INTO_CUSTOM, byHand } = createRequire(import.meta.url)('../lib/web4-items/template-lag.cjs')
+const { isOwnTreeAt, versionFor } = createRequire(import.meta.url)('../lib/web4-items/element-tree.cjs')
+const { itemDirAt } = createRequire(import.meta.url)('../lib/web4-items/paths.cjs')
 const planGate = createRequire(import.meta.url)('../lib/main-agent/plan-gate.cjs')
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
@@ -189,7 +192,7 @@ if (cmd === 'release') {
   git(shop, ['fetch', '--quiet', 'origin', 'main'])
   if (gitOk(shop, ['merge-base', '--is-ancestor', 'origin/main', 'HEAD']) === null) fail('FAIL', 'GitHub main has commits this clone does not — pull first')
   if (!existsSync(join(shop, 'node_modules'))) fail('FAIL', `no node_modules — npm run template -- clone ${kind} --install (a release runs the whole prebuild)`)
-  const guards = (readJson(join(shop, 'package.json'), {}).scripts?.prebuild ?? '').split('&&').map((s) => s.trim()).filter(Boolean)
+  const guards = await stepLines(shop, readJson(join(shop, 'package.json'), {}).scripts?.prebuild)
   console.log(`release ${kind} ${version}: ${guards.length} prebuild guard(s), one by one`)
   const broke = runGuards(shop, guards)
   if (broke) fail('FAIL', `guard ${broke}`)
@@ -231,7 +234,11 @@ if (cmd === 'pin') {
   if (pin.version === version) { console.log(`===TEMPLATE_PINNED=== ${kind} already ${version}`); process.exit(0) }
   const rel = `WEB4-ITEMS-REGISTRY/${KINDS[kind]}`
   const headText = git(ROOT, ['show', `HEAD:${rel}`])
-  const next = JSON.stringify({ ...JSON.parse(headText), version }, null, 2) + '\n'
+  // 1038-10: the pin says on which tree this version stands and keeps the last one of the old line for the elements that stand there (`versionFor`)
+  const was = JSON.parse(headText), own = existsSync(join(shop, '.git')) && isOwnTreeAt((a) => gitOk(shop, a), version)
+  const next = JSON.stringify({ ...was, version, ...(own ? { tree: 'own', before: was.tree === 'own' ? was.before : was.version } : {}) }, null, 2) + '\n'
+  if (kind === 'native' && !gitOk(shop, ['rev-parse', '-q', '--verify', `${version}^{commit}`])) fail('NO_WORKSHOP', `the clone has no tag ${version}, and only it knows on which tree the version stands — npm run template -- clone native`)
+  if (was.tree === 'own' && !own) fail('FAIL', `${version} stands on the old tree or is not in the workshop; the pin ${was.version} stands on the new one`)
   // 735 A1: a template whose newborn cannot take every «any» tool of the core is not pinned (the matrix test; no clone here — skipped).
   try { console.log(execFileSync(process.execPath, [join(ROOT, 'scripts', 'tools-protocol.test.mjs'), kind, version], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }).trim()) } catch (e) {
     fail('PROTOCOL', `${String(e.stderr || '').trim().split('\n').slice(-4).join(' | ').slice(0, 600)} — fix the template (or the core's tool), release the next patch, pin that`)
@@ -268,7 +275,7 @@ if (cmd === 'rollout') {
   }
   const { rolloutInWorkshop } = await import('./template-workshop.mjs')
   process.exit(await rolloutInWorkshop({
-    root: ROOT, kind, version, shop, paths, flag, has, dry: DRY, nextPatch, push, pin: pinRows, templates: Object.values(KINDS).map((f) => readJson(join(registryDir, f), {}).repo).filter(Boolean),
+    root: ROOT, kind, version, own: isOwnTreeAt((a) => gitOk(shop, a), version), shop, paths, flag, has, dry: DRY, nextPatch, push, pin: pinRows, templates: Object.values(KINDS).map((f) => readJson(join(registryDir, f), {}).repo).filter(Boolean),
     services: readJson(join(ROOT, registryRel), { services: [] }).services ?? [],
   }))
 }
@@ -298,7 +305,8 @@ if (cmd === 'offer' || cmd === 'taken') {
     process.exit(0)
   }
   const base = entry.templateTaken?.version ?? entry.born.version
-  const target = pin.version
+  const target = versionFor(pin, itemDirAt(ROOT, id, entry.kind))
+  if (!target) fail('FAIL', `${id} stands on another tree than the ${kind} template ${pin.version}, and there is no version for it: such a move is a work of its own, never an update`)
   if (!gitOk(shop, ['rev-parse', `${target}^{commit}`])) fail('FAIL', `the workshop has no tag ${target} — npm run template -- clone ${kind}`)
   // the retired template's tag comes into the workshop under its own name space, never as a tag of the custom template
   const baseRef = retired ? `refs/retired/${entry.born.from}/${base}` : base

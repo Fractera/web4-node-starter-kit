@@ -23,9 +23,10 @@ import { machineArgs } from '../lib/deploy/git-identity.mjs'
 import { nodePlace } from '../lib/hosting/place.mjs'
 import { ownAppAllowed } from '../lib/hosting/home-rules.mjs'
 // 915-1: the clone of the tag, the passport and the first commit — one source with the installer's birth of root.
-import { bornMessage, cloneTemplate, firstCommit, passportFile, stampPassport } from '../lib/web4-items/birth-clone.mjs'
+import { bornMessage, cloneTemplate, firstCommit, passportFile, stampPassport, wearLook, writeWho } from '../lib/web4-items/birth-clone.mjs'
 
 const require = createRequire(import.meta.url)
+const { isOwnTree } = require('../lib/web4-items/element-tree.cjs')
 const { REGISTRY_FILE, itemDir, entryDir } = require('../lib/web4-items/paths.cjs')
 
 const ROOT = process.cwd()
@@ -161,11 +162,14 @@ const props = stampPassport(dir, { id, name: bornName || id, words: bornWords })
 // инструкции элемента подразделом «From the core» — до первого коммита, рядом с паспортом: после любой перезагрузки элемент знает, зачем
 // он и как его строить. Печать инструкции §11 не читает; держит его сам элемент с человеком (§5 запечатанной части). Без вектора — как прежде.
 const vectorFile = argOf('--vector-file')
+let ownVector = null
 if (vectorFile) {
   if (!existsSync(vectorFile)) fail(`нет файла стартового вектора ${vectorFile}`, dir)
   const vector = readFileSync(vectorFile, 'utf8').replace(/\r\n/g, '\n').trim()
   const vectorLines = vector.split('\n').length
   if (!vector || vectorLines > 40 || vector.length > 4000) fail(`стартовый вектор — от 1 до 40 строк и до 4000 знаков (сейчас ${vectorLines} строк, ${vector.length} знаков): он грузится в каждую сессию элемента`, dir)
+  if (isOwnTree(dir)) ownVector = vector
+  else {
   const claudeFile = join(dir, 'CLAUDE.md')
   const PLACE = '(Nothing yet. What only this element does, and the laws of it, are written here by its agent in the build process.)'
   const claude = existsSync(claudeFile) ? readFileSync(claudeFile, 'utf8') : ''
@@ -182,6 +186,13 @@ if (vectorFile) {
     PLACE,
   ].join('\n')), 'utf8')
   stage(`стартовый вектор записан в §11 инструкции элемента (${vectorLines} строк)`)
+  }
+}
+// 1038-10: натив нового дерева: кто он и вектор ядра лежат в own/INSTRUCTION.md
+if (isOwnTree(dir) && !repoUrl && !starter) {
+  const who = writeWho(dir, { name: bornName || id, words: bornWords, vector: ownVector })
+  if (!who.ok) fail(who.reason, dir)
+  stage(`кто он${ownVector ? ' и стартовый вектор ядра' : ''}: own/INSTRUCTION.md`)
 }
 
 // 4б. ЭЛЕМЕНТ РОЖДАЕТСЯ В ОБЛИКЕ ПРОЕКТА (слово владельца 2026-10-01: «стартовый шаблон … по дефолту должен сразу подключиться к
@@ -214,9 +225,10 @@ if (look === 'project') {
   const source = await import('../lib/web4-items/project-settings-source.mjs')
   const design = await source.projectDesign({ root: ROOT, registry })
   if (design.ok) {
-    mkdirSync(join(dir, 'DESIGN-CONFIG'), { recursive: true })
-    writeFileSync(join(dir, 'DESIGN-CONFIG', 'design-config.json'), JSON.stringify(design.config, null, 2) + '\n', 'utf8')
-    stage(`оформление проекта взято у «${design.provider}» (DESIGN-CONFIG)`)
+    const worn = wearLook(dir, design.config)
+    stage(worn.ok
+      ? `оформление проекта взято у «${design.provider}» (DESIGN-CONFIG)`
+      : `⚠ цвета проекта на страницах этого элемента не прочесть (${worn.reason}): он родится оформлением стартера`)
   } else {
     stage(`⚠ оформление проекта не получено (${design.reason}) — элемент родится оформлением шаблона`)
   }

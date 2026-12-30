@@ -41,6 +41,7 @@ const strict = STRICT_FLAG || owner || !installed
 // has» — a forgotten copy of ONE template in data/workshop (v0.1.91, since 25.11) made the guard take the server for the owner's workshop.
 // The workshops are checked only where the guard is strict (the owner's node, a development clone); on another person's node a workshop
 // copy is a debt line. «No template has it» needs all three workshops. `--workshops <dir>`, `--as-other-node`, `--as-owner-node` — its test (✗ 1.3.21 on fractera.ai: a case without a forced mode read the server as another person's node).
+const { isOwnTree } = createRequire(import.meta.url)('../lib/web4-items/element-tree.cjs')
 const WORKSHOP_ROOT = path.resolve(arg('--workshops') ?? path.join(ROOT, 'data', 'workshop'))
 const shopsChecked = args.includes('--as-owner-node') || (strict && !args.includes('--as-other-node'))
 
@@ -117,7 +118,8 @@ for (const [tpl, folder] of Object.entries(WORKSHOPS)) {
   const variant = tpl === 'native' ? 'native' : 'custom'
   // 999-3: a skill of one kind of element (`only`) never lies in the other kind's template
   for (const [, name] of skills) if (!carriedBy(variant)(name)) (STRICT_FLAG ? bad : debts).push(`${tpl}: ${name} — a ${reg.element[name].only} element's skill alone; npm run instruction:element -- templates removes it`)
-  for (const [group, name, from] of travellingSkills(variant)) for (const f of readdirSync(from)) {
+  // 1038-10: the native starter of the new tree writes its own skills, held by its own seal: a copy of ours is not expected there
+  if (!isOwnTree(dir)) for (const [group, name, from] of travellingSkills(variant)) for (const f of readdirSync(from)) {
     if (!statSync(path.join(from, f)).isFile()) continue
     const at = path.join(base, group, 'skills', name, f === 'SKILL.src.md' ? 'SKILL.md' : f)
     const have = existsSync(at) ? lf(readFileSync(at, 'utf8')) : null

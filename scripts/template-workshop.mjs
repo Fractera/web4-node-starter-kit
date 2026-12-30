@@ -8,7 +8,10 @@ import { machineArgs } from '../lib/deploy/git-identity.mjs'
 import { execFileSync, spawn } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, delimiter, join } from 'node:path'
+import { createRequire } from 'node:module'
 import { changedSince, FACE, layer } from '../lib/web4-items/template-files.mjs'
+
+const { isOwnTree } = createRequire(import.meta.url)('../lib/web4-items/element-tree.cjs')
 
 const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|PREFIX|COMMON_DIR)$/.test(k)))
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { env: clean, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, maxBuffer: 64 * 1024 * 1024 }).trim()
@@ -118,16 +121,16 @@ async function prebuild(dir, log) {
 
 /**
  * @param {{ root: string, kind: string, version: string, shop: string, templates: string[], services: any[], flag: (n: string) => string | null, has: (n: string) => boolean,
- *   paths: string[], dry: boolean, nextPatch: (v: string) => string | null, push: (dir: string, repo: string, tag: string) => void, pin: (pins: [string, string, string][]) => string, zones?: string }} o
+ *   own?: boolean, paths: string[], dry: boolean, nextPatch: (v: string) => string | null, push: (dir: string, repo: string, tag: string) => void, pin: (pins: [string, string, string][]) => string, zones?: string }} o
  * @returns {Promise<number>} the exit code
  */
-export async function rolloutInWorkshop({ root, kind, version, shop, templates, services, flag, has, paths, dry, nextPatch, push, pin, zones = join(root, 'scripts', 'proofs-by-zone.mjs') }) {
+export async function rolloutInWorkshop({ root, kind, version, own = false, shop, templates, services, flag, has, paths, dry, nextPatch, push, pin, zones = join(root, 'scripts', 'proofs-by-zone.mjs') }) {
   const names = (n) => new Set(String(flag(n) ?? '').split(',').map((s) => s.trim()).filter(Boolean))
   const since = flag('--since'), only = names('--elements'), skip = names('--skip'), withOwn = names('--with-own-commits'), mark = `(template ${kind} ${version})`
   if (!since && !paths.length) { console.log('===TEMPLATE_USAGE=== rollout <kind> <vX.Y.Z> --since <the tag the elements were rolled from> [<path…>] [--elements a,b] [--with-own-commits a,b] [--dry]'); return 1 }
   if (since && ask(shop, 'rev-parse', `${since}^{commit}`) === null) { console.log(`===TEMPLATE_FAIL=== the workshop has no tag ${since}`); return 1 }
   const change = since ? changedSince(shop, since, version) : { take: [], drop: [] }
-  const take = (paths.length ? paths : change.take).filter((p) => !MADE.includes(p)), drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
+  const take = (paths.length ? paths : change.take).filter((p) => own || !MADE.includes(p)), drop = [...(paths.length ? [] : change.drop), ...names('--remove')]
   const lay = layer({ shop, version, paths: take, mergeBase: flag('--merge-base') ?? since, leaveConflicts: true, prebuild: true, leaveAbsent: !paths.length })
   const message = flag('--message') ?? `files of the ${kind} template ${version}`, norm = (u) => String(u ?? '').replace(/\.git$/, '').replace(/\/+$/, '').toLowerCase()
   const logs = join(root, 'logs', 'rollout'); mkdirSync(logs, { recursive: true })
@@ -151,6 +154,8 @@ export async function rolloutInWorkshop({ root, kind, version, shop, templates, 
     const stood = bring(dir, s.repo, s.version, mark)
     if (stood.refused) { red.push([s.id, stood.refused]); continue }
     if (other()) continue
+    // 1038-10: a version of the new tree laid over an element of the old one (or back) would leave neither; the element moves by a work of its own
+    if (isOwnTree(dir) !== own) { if (only.has(s.id)) red.push([s.id, `it stands on the ${own ? 'old' : 'new'} tree and ${version} on the ${own ? 'new' : 'old'} one: no update leads there`]); else console.log(`· ${s.id} ${s.version}: another tree, left as it is`); continue }
     if (stood.own.length && !withOwn.has(s.id)) { red.push([s.id, `commits of its own after ${s.version}: ${stood.own.join(', ')} — they go out with it by name: --with-own-commits ${s.id}`]); continue }
     // the files were laid by a run before this one: what stands after them is a hand's mending, and only the proof is asked
     if (list(git(dir, 'log', '--format=%s', `${s.version}..HEAD`)).some((l) => l.endsWith(mark))) { ready.push({ s, dir, own: stood.own }); continue }

@@ -24,6 +24,11 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { createRequire } from 'node:module'
+import { stepLines } from '../lib/deploy/prebuild-list.mjs'
+
+// 1038-10: a native of the new tree keeps the documents of its work in own/development
+const { docsOf, isOwnTree } = createRequire(import.meta.url)('../lib/web4-items/element-tree.cjs')
 
 const ROOT = resolve(import.meta.dirname, '..')
 const args = process.argv.slice(2)
@@ -80,7 +85,7 @@ for (const t of targets) {
 }
 
 // The template's document set — the yardstick for elements (native elements by the native template, the rest by the custom one).
-const docSet = (t) => (t && !t.missing && existsSync(join(t.dir, '.git')) ? tracked(t.dir, 'development-docs') : null)
+const docSet = (t) => (t && !t.missing && existsSync(join(t.dir, '.git')) ? tracked(t.dir, docsOf(t.dir)) : null)
 const customSet = docSet(targets.find((t) => t.kind === 'template' && /custom/.test(t.name)))
 const nativeSet = docSet(targets.find((t) => t.kind === 'template' && /native/.test(t.name)))
 const tableRows = (text) => text.split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l)).length - (/^\|/m.test(text) ? 1 : 0)
@@ -120,8 +125,8 @@ for (const t of targets) {
     }
   }
 
-  const docs = join(t.dir, 'development-docs')
-  const texts = ['CLAUDE.md', 'README.md', ...tracked(t.dir, 'development-docs').filter((f) => f.endsWith('.md'))]
+  const at_ = docsOf(t.dir), docs = join(t.dir, at_), history = OWN_HISTORY.map((p) => p.replace('development-docs', at_))
+  const texts = ['CLAUDE.md', 'README.md', ...tracked(t.dir, at_).filter((f) => f.endsWith('.md'))]
   const pointing = texts.filter((f) => existsSync(join(t.dir, f)) && TO_FEDERAL.test(readFileSync(join(t.dir, f), 'utf8')))
   if (pointing.length) bad.push(`document(s) point to the federal folder /code: ${pointing.join(', ')}`)
   if (t.kind === 'core') {
@@ -140,28 +145,30 @@ for (const t of targets) {
     }
   } else {
     const isNative = readJson(join(t.dir, 'OWN-SERVICE-PROPS', 'OWN-SERVICE-PROPS.json'), {}).elementType === 'native' || (t.kind === 'template' && /native/.test(t.name))
-    const yard = isNative ? nativeSet : customSet
-    const have = tracked(t.dir, 'development-docs')
-    if (!yard) info.push('document set not compared: no template copy')
+    const nativeT = targets.find((x) => x.kind === 'template' && /native/.test(x.name))
+    const other = isNative && nativeSet && isOwnTree(t.dir) !== isOwnTree(nativeT.dir)
+    const yard = other ? null : isNative ? nativeSet : customSet
+    const have = tracked(t.dir, at_)
+    if (!yard) info.push(other ? 'document set not compared: the template stands on another tree' : 'document set not compared: no template copy')
     else {
       const index = existsSync(join(docs, 'README.md')) ? readFileSync(join(docs, 'README.md'), 'utf8') : ''
-      const extra = have.filter((f) => !yard.includes(f) && !OWN_HISTORY.some((p) => f.startsWith(p)) && !index.includes(f.replace('development-docs/', '')))
+      const extra = have.filter((f) => !yard.includes(f) && !history.some((p) => f.startsWith(p)) && !index.includes(f.replace(`${at_}/`, '')))
       const missing = yard.filter((f) => !have.includes(f))
       if (extra.length) bad.push(`excess document(s) the index does not name: ${extra.join(', ')}`)
       if (missing.length) bad.push(`missing document(s): ${missing.join(', ')}`)
-      const own = have.filter((f) => OWN_HISTORY.some((p) => f.startsWith(p)) && !f.endsWith('.gitkeep') && !f.endsWith('README.md'))
+      const own = have.filter((f) => history.some((p) => f.startsWith(p)) && !f.endsWith('.gitkeep') && !f.endsWith('README.md'))
       if (own.length) info.push(`${own.length} own record(s)`)
     }
     const ap = existsSync(join(docs, 'anti-patterns.md')) ? readFileSync(join(docs, 'anti-patterns.md'), 'utf8').replace(/\r\n/g, '\n') : null
-    if (ap === null) bad.push('no development-docs/anti-patterns.md')
+    if (ap === null) bad.push(`no ${at_}/anti-patterns.md`)
     else if (t.kind === 'template' && tableRows(ap) > 0) bad.push(`anti-patterns.md has ${tableRows(ap)} row(s) — a template hands out the empty form`)
     else if (t.kind === 'element' && tableRows(ap) > 0) info.push(`anti-patterns: ${tableRows(ap)} row(s)`)
     if (t.kind === 'template') {
       const cur = existsSync(join(docs, 'current-step.md')) ? readFileSync(join(docs, 'current-step.md'), 'utf8') : ''
       if (!/\*\*Active step:\*\* none\./.test(cur)) bad.push('current-step.md is not the empty form (Active step: none.)')
     }
-    const prebuild = readJson(join(t.dir, 'package.json'), {}).scripts?.prebuild ?? ''
-    for (const g of ['check-instruction', 'check-skill-process']) if (!prebuild.includes(g)) bad.push(`prebuild does not run ${g}`)
+    const prebuild = (await stepLines(t.dir, readJson(join(t.dir, 'package.json'), {}).scripts?.prebuild)).join(' && ')
+    for (const g of isOwnTree(t.dir) ? ['check-instruction', 'check-tree'] : ['check-instruction', 'check-skill-process']) if (!prebuild.includes(g)) bad.push(`prebuild does not run ${g}`)
   }
   results.push({ t, bad, info, at })
 }
