@@ -2,7 +2,7 @@
 // «Пульт узла» page with a stubbed state to `logs/eyes/tg-app-preview-<lang>.html` and prints its file address — `npm run eyes` opens it at
 // 390 px (`--width 390 --height 844`, `--dark`). The page is the very `lib/node/tg-app/page.cjs`; only its door is replaced by a stub that
 // answers `state` with sample elements (nothing of this node is read, no key, no address). No server, no Telegram, no model.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -54,6 +54,25 @@ const state = {
   limits: [{ who: 'node', account: 'owner@example.com', current: 'owner@example.com', stale: false, at: now, fiveHour: { used: 41, resetsAt: now }, sevenDay: { used: 63, resetsAt: now } }],
   at: now,
 }
+// 1038-7: `--requests [file]` — a native that writes its requests down: the accordion in its card and the window of one asker, with the day
+// Roma approved (1 392 requests of three askers); a file — a real native's answers instead, `{ "<who>|<span>": what requests-door.ts gives }`
+const rqAt = args.indexOf('--requests')
+const rqAnswers = {}
+if (rqAt >= 0) {
+  const T = (a, b) => (ru ? a : b), native = (id, name, description, over = {}) => ({ build: null, serve: null, claude: 'node', subscription: null, id, name, native: true, required: false, on: true, offReason: null, live: false, step: null, turn: null, agent: agent({ model: null, effort: 'medium' }), description, site: null, botLink: null, glance: { account: null, context: 9, fiveHour: 92 }, ...over })
+  state.elements.push(native('vectors', T('Embeddings — векторы', 'Embeddings'), null), native('content', T('Генератор контента', 'Content maker'), T('Рисует картинки, озвучивает и пишет тексты для всех элементов узла.', 'Draws pictures, reads aloud and writes texts for every element of the node.'), { requests: true, site: 'https://example.com', agent: agent({ model: null, effort: 'medium', bot: 'example_content_bot' }), turn: { event: 'turn-end', at: now, last: null } }), native('graph', T('Граф', 'Graph'), null))
+  const file = args[rqAt + 1] && !args[rqAt + 1].startsWith('--') ? args[rqAt + 1] : null
+  const s = (requests, cents, refused = 0) => ({ requests, answered: requests - refused, refused, micros: cents * 10_000, unpriced: 0, last: now })
+  const clock = (h, m) => { const d = new Date(); d.setHours(h, m, 0, 0); return d.toISOString() } // @person — the bench plays the phone of whoever looks
+  const hands = [{ code: 'no_money', whose: 'asker', who: 'root', group: 'sound', engine: 'speaker', count: 9, since: clock(13, 40), last: clock(13, 48), service: 'Sample Voice', page: 'https://example.com/billing' }]
+  if (file) Object.assign(rqAnswers, JSON.parse(readFileSync(file, 'utf8')))
+  else for (const [span, k] of [['day', 1], ['week', 6], ['month', 25]]) {
+    const base = { ok: true, span, kept: false, off: false, at: Date.now(), hands }
+    rqAnswers[`|${span}`] = { ...base, total: s(1392 * k, 340 * k, 9), callers: [{ who: 'root', name: T('Личный Штаб', 'Personal Headquarters'), ...s(1284 * k, 310 * k, 9) }, { who: 'shop', name: T('Студия керамики', 'Ceramics studio'), ...s(96 * k, 28 * k) }, { who: 'voice', name: T('Голос', 'Voice'), ...s(12 * k, 2 * k) }] }
+    rqAnswers[`root|${span}`] = { ...base, name: T('Личный Штаб', 'Personal Headquarters'), matters: true, total: s(1284 * k, 310 * k, 9), groups: [{ group: 'pictures', ...s(912 * k, 261 * k), tools: [{ tool: 'cover', ...s(640 * k, 180 * k) }, { tool: 'illustration', ...s(212 * k, 66 * k) }, { tool: 'background', ...s(60 * k, 15 * k) }] }, { group: 'texts', ...s(331 * k, 34 * k), tools: [{ tool: 'post', ...s(331 * k, 34 * k) }] }, { group: 'sound', ...s(41 * k, 15 * k, 9), tools: [{ tool: 'voice-over', ...s(41 * k, 15 * k, 9) }] }], orders: [{ order: '214', ...s(38, 31), groups: ['pictures', 'texts'] }, { order: '209', ...s(12, 4, 9), groups: ['sound'] }], moreOrders: 0 }
+    rqAnswers[`shop|${span}`] = { ...base, hands: [], name: T('Студия керамики', 'Ceramics studio'), matters: false, total: s(96 * k, 28 * k), groups: [{ group: 'pictures', ...s(96 * k, 28 * k), tools: [{ tool: 'cover', ...s(96 * k, 28 * k) }] }], orders: [], moreOrders: 0 }
+  }
+}
 const LINK = 'https://claude.ai/oauth/authorize?code=true&client_id=example&state=bench'
 // 967-2: the talk behind the sample reminder — 12 neutral lines; the first page is the last 10, «before» gives the first 2
 const talkLines = (ru ? [['person', 'Нужен пост о новой коллекции на эту неделю'], ['agent', 'Сделаю. Какой тон: спокойный или с юмором?'], ['person', 'Спокойный, без восклицаний'], ['agent', 'Принято. Набросок текста готов, картинки заказал у соседа по генерации.'], ['person', 'Покажи варианты картинок'], ['agent', 'Три варианта в деле: вазы на окне, мастерская, крупный план глазури.'], ['person', 'Второй и третий нравятся'], ['agent', 'Оставляю их. Текст подгоню под два кадра.'], ['person', 'Когда публикуем?'], ['agent', 'Предлагаю четверг в 10:00 — в это время у вас больше всего охвата.'], ['person', 'Давай четверг'], ['agent', 'Поставил на четверг 10:00. Напомню в среду вечером согласовать картинки.']]
@@ -63,7 +82,7 @@ const talkLines = (ru ? [['person', 'Нужен пост о новой колл�
 const VASE = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420"><rect width="640" height="420" fill="#dfe8ee"/><rect x="40" y="30" width="560" height="300" fill="#f6f3ee" stroke="#c9c2b8" stroke-width="10"/><line x1="320" y1="30" x2="320" y2="330" stroke="#c9c2b8" stroke-width="8"/><rect y="330" width="640" height="90" fill="#d8cfc3"/><path d="M250 330c-40-50-30-120 10-150v-40h60v40c40 30 50 100 10 150z" fill="#3d6b8c"/><path d="M372 330c-22-30-18-80 6-100v-26h36v26c24 20 28 70 6 100z" fill="#b5704f"/></svg>').toString('base64')
 const talkFirst = JSON.stringify({ ok: true, lines: talkLines.slice(2), more: true, newer: false, found: 'found' }).replace(/</g, '\\u003c')
 const talkUp = JSON.stringify({ ok: true, lines: talkLines.slice(0, 2), more: false }).replace(/</g, '\\u003c')
-const stub = `<script>window.fetch=function(u,o){var b={};try{b=JSON.parse(o&&o.body||'{}')}catch(e){}var r=b.action==='talkFile'?{ok:true,type:'image/svg+xml',data:'${VASE}'}:b.action==='talk'?(b.before?${talkUp}:${talkFirst}):b.action==='report'&&b.do==='read'?{ok:true,text:'Узел fractera.ai (architect.fractera.ai)\\n\\n## Кратко\\nОкно отчёта разработчику есть только в панели…'}:b.action==='claude-login'?(b.do==='start'?{ok:true,link:'${LINK}'}:b.do==='code'?{ok:false,reason:'code-rejected'}:{ok:true}):{ok:true,state:${JSON.stringify(state).replace(/</g, '\\u003c')}};return Promise.resolve({json:function(){return Promise.resolve(r)}})}</script>`
+const stub = `<script>window.fetch=function(u,o){var b={};try{b=JSON.parse(o&&o.body||'{}')}catch(e){}var r=b.action==='requests'?(${JSON.stringify(rqAnswers).replace(/</g, '\\u003c')}[(b.who||'')+'|'+b.span]||{ok:false,reason:'silent'}):b.action==='talkFile'?{ok:true,type:'image/svg+xml',data:'${VASE}'}:b.action==='talk'?(b.before?${talkUp}:${talkFirst}):b.action==='report'&&b.do==='read'?{ok:true,text:'Узел fractera.ai (architect.fractera.ai)\\n\\n## Кратко\\nОкно отчёта разработчику есть только в панели…'}:b.action==='claude-login'?(b.do==='start'?{ok:true,link:'${LINK}'}:b.do==='code'?{ok:false,reason:'code-rejected'}:{ok:true}):{ok:true,state:${JSON.stringify(state).replace(/</g, '\\u003c')}};return Promise.resolve({json:function(){return Promise.resolve(r)}})}</script>`
 const html = page.html(lang).replace('<script>', `${stub}<script>`)
 const out = join(ROOT, 'logs', 'eyes', `tg-app-preview-${lang}.html`)
 mkdirSync(dirname(out), { recursive: true })

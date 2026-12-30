@@ -379,5 +379,17 @@ await t('933-fix: an offline node is one human reason, and «Понятно» pr
   new Function(ru.slice(ru.lastIndexOf('<script>') + 8, ru.lastIndexOf('</script>')))
 })
 
+await t('1038-7: what was asked of a native — a plate only in the card of one that writes it down, closed by default, every word in both languages', () => {
+  const { WORDS: Q } = req(join(ROOT, 'lib', 'node', 'tg-app', 'requests-window.cjs')), ru = page.html('ru')
+  assert.deepEqual(Object.keys(Q.ru).sort(), Object.keys(Q.en).sort(), 'the same words in both languages')
+  for (const k of ['rqTitles', 'rqSpans', 'rqErrs', 'rqHands', 'rqDo', 'rqGroups']) assert.deepEqual(Object.keys(Q.ru[k]).sort(), Object.keys(Q.en[k]).sort(), k)
+  assert.ok(ru.includes('if(e.requests)d.appendChild(rqPlate(e))') && ru.includes('var rqOpen=null'), 'only a native with a journal; closed until pressed')
+  assert.ok(ru.includes("tap();rqFresh();load()") && ru.includes("win.kind==='requests'?rqWin()"), '↻ asks anew; an asker opens in a window of the Pult')
+  const { rqUsd, rqSay } = new Function('lang', `${ru.slice(ru.indexOf('function rqNum('), ru.indexOf('function rqEl('))}; return { rqUsd, rqSay }`)('ru')
+  const flat = (s) => s.replace(/\s/g, ' ')
+  assert.deepEqual([3_400_000, 4_000, 0].map((m) => flat(rqUsd(m))), ['3,40 $', '< 0,01 $', '0 $'], 'less than a cent is said so, never as nought')
+  assert.deepEqual([1, 22, 9, 1392].map((n) => flat(rqSay(Q.ru.rqAsks, n))), ['1 просьба', '22 просьбы', '9 просьб', '1 392 просьбы'])
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===TG_APP_FAILED=== ${passed} passed` : `===TG_APP_OK=== ${passed} passed`)

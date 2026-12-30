@@ -19,6 +19,7 @@ import mainChannel from "@/lib/node/main-channel.cjs"
 import autostart from "@/lib/node/autostart.cjs"
 import power from "@/lib/web4-items/element-power.cjs"
 import paths from "@/lib/web4-items/paths.cjs"
+import elementTree from "@/lib/web4-items/element-tree.cjs"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 import { isNativeElement } from "@/lib/a2a/element-passport"
 import { pultRelease, type TgRelease } from "@/lib/node/tg-app/update-door"
@@ -81,7 +82,7 @@ export type TgStop = { kind: "five" | "week" | "inactive" | "none"; until: strin
 /** 898-2: the state of the Claude account the agent runs on — noted by the node where it saw a refused call, cleared by a good turn
  *  (`lib/agent-kit/claude-state.cjs`). `until` — a limit's reset. Never a word of the session. */
 export type TgClaude = { state: "ok" | "none" | "inactive" | "limit"; until: string | null; at: string | null }
-export type TgElement = { browser: boolean; build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean; shared: boolean }
+export type TgElement = { browser: boolean; requests: boolean; build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean; shared: boolean }
 /** 840-2 (the owner, Telegram 942: «на каждом элементе сразу видно его учетную запись … контекстного окна … расход подписки»). */
 export type TgGlance = { account: string | null; context: number | null; fiveHour: number | null }
 /**
@@ -380,6 +381,8 @@ function elementsOf(lang: Lang, builds: TgBuilds, procs: Map<string, string> | n
       description: descriptionOf(e),
       site: e.kind === "user" ? siteOf(e.id) : null,
       browser: e.id === browserKeeper,
+      // 1038-7: a native that writes its requests down — its card holds the accordion (requests-door.ts)
+      requests: elementTree.isOwnTree(dir),
       botLink: null,
       glance: glanceOf(e),
       // 852-8: the Pult lists only the elements whose quiz tree has started, with a link to each one's bot.

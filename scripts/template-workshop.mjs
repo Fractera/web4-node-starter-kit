@@ -4,6 +4,7 @@
 // every step of its prebuild, its tests in four zones, its days on the stand. Only a proven commit gets a tag, through the lock, and its pin.
 // The live folder is not touched: it takes the tag as on any node, `npm run services:install -- --only <id>`.
 //   --dry   everything but the tag, the push and the pin: the commit waits in the clone and the next run without --dry lets it out
+import { machineArgs } from '../lib/deploy/git-identity.mjs'
 import { execFileSync, spawn } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, delimiter, join } from 'node:path'
@@ -41,7 +42,7 @@ export function bring(dir, repo, pin, mark) {
   }
   if (!inside('origin/main', 'HEAD')) {
     if (inside('HEAD', 'origin/main')) git(dir, 'merge', '-q', '--ff-only', 'origin/main')
-    else if (ask(dir, 'rebase', '-q', 'origin/main') === null) { ask(dir, 'rebase', '--abort'); return { own: [], refused: 'its commits here and on GitHub touch the same lines: bring them together by hand' } }
+    else if (ask(dir, ...machineArgs(), 'rebase', '-q', 'origin/main') === null) { ask(dir, 'rebase', '--abort'); return { own: [], refused: 'its commits here and on GitHub touch the same lines: bring them together by hand' } }
   }
   if (!inside(pin, 'HEAD')) return { own: [], refused: `its pin ${pin} is not behind its main` }
   const own = list(git(dir, 'log', '--format=%h %s', `${pin}..HEAD`)).filter((l) => !l.endsWith(mark) && !list(git(dir, 'show', '--format=', '--name-only', l.split(' ')[0])).every(words)).map((l) => l.split(' ')[0])

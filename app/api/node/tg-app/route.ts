@@ -35,6 +35,7 @@ import { reportAction } from "@/lib/node/tg-app/report-door"
 import { lagAction } from "@/lib/node/tg-app/lag-door"
 import { snoozeAction, talkAction, talkFileAction } from "@/lib/node/tg-app/notice-door"
 import { wordsAction, wordsSeenAction } from "@/lib/node/tg-app/words-door"
+import { requestsAction } from "@/lib/node/tg-app/requests-door"
 import cardCancel from "@/lib/node/card-cancel.cjs"
 import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
@@ -134,6 +135,11 @@ export async function POST(req: NextRequest) {
   }
   // 1002 (Roma 3855): what the elements wrote — the words themselves, asked by the open list alone; «Прочитано всё»
   if (action === "words") return NextResponse.json(wordsAction(lang), { headers: HEADERS })
+  // 1038-7 (Roma 6171): what was asked of a native, by whom, for how much — asked when its card is open
+  if (action === "requests") {
+    const out = await requestsAction(lang, body as { id?: unknown; who?: unknown; span?: unknown; tz?: unknown } | null)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
   if (action === "wordsSeen") {
     const out = wordsSeenAction((body as { upto?: unknown } | null)?.upto)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
