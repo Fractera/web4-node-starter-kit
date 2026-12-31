@@ -1,18 +1,16 @@
 {
-  "version": "1.3.53",
-  "date": "2026-12-30",
+  "version": "1.3.54",
+  "date": "2026-12-31",
   "notes": {
     "en": [
-      "An update no longer goes back because somebody opened a sleeping element, such as the Mail, in the middle of it. After the update the element wakes up at the first call, as before.",
-      "If an update does go back, everything that worked before it works again after it.",
-      "After a restart of the computer or the server the node checks who should be working and starts them, even if the restart cut a build in the middle.",
-      "The node watches its memory again: in 1.3.51 and 1.3.52 this check failed when an element had something in its calendar."
+      "On Windows a new installation starts its build again: since 1.3.48 it stopped there. If this happened to you, press «Sync fork» on your fork's page on GitHub and install into a new empty folder.",
+      "A first installation is shorter on every system: released code is installed without the developer's tests, as it already is in an update.",
+      "The «Deploy core» button is faster on a computer with four processors or more: the checks of the core run side by side."
     ],
     "ru": [
-      "Обновление больше не откатывается из-за того, что посреди него кто-то открыл спящий элемент, например Почту. После обновления элемент, как и раньше, просыпается при первом обращении.",
-      "Если обновление всё же вернулось назад, всё, что работало до него, работает и после.",
-      "После перезагрузки компьютера или сервера узел сам проверяет, кто должен работать, и запускает их, даже если перезагрузка оборвала сборку на середине.",
-      "Узел снова следит за памятью: в 1.3.51 и 1.3.52 эта проверка падала, если у элемента было что-то в календаре."
+      "На Windows новая установка снова начинает сборку: с 1.3.48 она здесь останавливалась. Если так было у вас, нажмите «Sync fork» на странице форка в GitHub и поставьте узел в новую пустую папку.",
+      "Первая установка короче на любой системе: выпущенный код ставится без проверок разработчика, как это уже делают обновления.",
+      "Кнопка «Deploy core» работает быстрее на компьютере, у которого четыре процессора или больше: проверки ядра идут рядом, а не одна за другой."
     ]
   }
 }
