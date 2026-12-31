@@ -40,6 +40,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { stepLines } from '../lib/deploy/prebuild-list.mjs'
+import { longLines } from './check-ps1.mjs'
 import { doTake, planTake } from '../lib/parts/take.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -192,7 +193,9 @@ if (cmd === 'release') {
   git(shop, ['fetch', '--quiet', 'origin', 'main'])
   if (gitOk(shop, ['merge-base', '--is-ancestor', 'origin/main', 'HEAD']) === null) fail('FAIL', 'GitHub main has commits this clone does not — pull first')
   if (!existsSync(join(shop, 'node_modules'))) fail('FAIL', `no node_modules — npm run template -- clone ${kind} --install (a release runs the whole prebuild)`)
-  const guards = await stepLines(shop, readJson(join(shop, 'package.json'), {}).scripts?.prebuild)
+  const { scripts } = readJson(join(shop, 'package.json'), {}), long = longLines(scripts)
+  if (long.length) fail('FAIL', `a command longer than Windows takes (8191 characters): ${long.map((x) => `${x.name}, ${x.length}`).join('; ')}`)
+  const guards = await stepLines(shop, scripts?.prebuild)
   console.log(`release ${kind} ${version}: ${guards.length} prebuild guard(s), one by one`)
   const broke = runGuards(shop, guards)
   if (broke) fail('FAIL', `guard ${broke}`)

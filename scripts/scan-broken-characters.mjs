@@ -56,7 +56,9 @@ const SKIP_PATH = ["data/study"]
 // 626 (2026-11-03): the data folders of the installed elements (`data/services/<id>`, their SERVICE_DATA_DIR) are machine data, never
 // source — the element `embeddings` keeps its model there, and the tokenizer's 17 MB hold control characters by design (measured: 36
 // findings in `data/services/embeddings/model/tokenizer.json` would stop the core's prebuild on every node with that element).
-const SKIP_PATH_PREFIX = ["data/catalog", "data/services"]
+// 1038-14: the clones of the workshop (`data/workshop/<repo>`) are other repositories, each with this very check in its own prebuild; walking
+// them took 66 s of a minute's work on the node that releases Fractera.
+const SKIP_PATH_PREFIX = ["data/catalog", "data/services", "data/workshop"]
 
 // The single detection rule (mirrors hasBrokenChar in the content emitters). Returns the codepoint
 // of the first offending char in a string, or -1. Allows tab(09)/LF(0A)/CR(0D).

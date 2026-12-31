@@ -14,7 +14,7 @@
 // Reads only files in git (never data/), so it runs the same on this computer, on a server and in a fresh clone.
 //   node scripts/check-packs.mjs [--dir <a folder with locks.json and the packs>]   — --dir is for the negative controls.
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -151,7 +151,7 @@ export function checkAll(dir = DIR) {
   return { problems, held }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) { // a linked folder: never silently green
   const { problems, held } = checkAll()
   if (problems.length) {
     for (const p of problems) console.log(`✗ ${p}`)

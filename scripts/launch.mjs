@@ -163,7 +163,9 @@ if (head && readStamp().build === head && existsSync(path.join(root, '.next', 'B
 } else {
   progress('checks')
   const watch = [[/Creating an optimized production build/, 'compile'], [/Generating static pages/, 'pages']]
-  if (!(await npmRunWatched(watch, 'run', 'build'))) fail('npm run build')
+  // 1038-14: released code was proven where it was released; here run the checks only this computer can answer, one by one, as in an update
+  if (!(await npmRunWatched([], 'run', 'guards:short'))) fail('npm run guards:short')
+  if (!(await npmRunWatched(watch, 'run', 'build', '--ignore-scripts'))) fail('npm run build')
   writeStamp({ build: head, buildAt: new Date().toISOString() })
 }
 

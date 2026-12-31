@@ -32,7 +32,7 @@ stage deps 'lock=$(sha256sum package-lock.json | cut -c1-16); if [ ! -d node_mod
 # dependencies, each verified — FATAL: a server whose agents cannot hear Telegram is not a finished server (scripts/telegram-ready.mjs).
 stage telegram 'node scripts/telegram-ready.mjs'
 soft_stage eyes 'sudo -n /usr/local/sbin/fractera-root playwright-deps && npm run -s eyes:install'
-stage build 'head=$(git rev-parse HEAD); if [ ! -f .next/BUILD_ID ] || [ "$(cat logs/dedicated-server/build.sha 2>/dev/null)" != "$head" ]; then npm run build && echo "$head" > logs/dedicated-server/build.sha; fi'
+stage build 'head=$(git rev-parse HEAD); if [ ! -f .next/BUILD_ID ] || [ "$(cat logs/dedicated-server/build.sha 2>/dev/null)" != "$head" ]; then npm run guards:short && npm run build --ignore-scripts && echo "$head" > logs/dedicated-server/build.sha; fi'
 # Every element: its packages and its build for Linux, its env file regenerated with this machine's paths (own and foreign keys kept),
 # the graph's Python by its own prebuild. Nothing is started here — services:install restarts only what already runs.
 stage elements 'npm run services:install'
